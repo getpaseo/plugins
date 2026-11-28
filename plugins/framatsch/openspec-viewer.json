@@ -1,0 +1,21 @@
+{
+  "id": "framatsch/openspec-viewer",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/framatsch/paseo-openspec.git",
+    "commit": "a4d31291b03bddf094c45754c90c36c34d7a2ec3",
+    "tag": "v0.2.1"
+  },
+  "repository": {
+    "url": "https://github.com/framatsch/paseo-openspec",
+    "commit": "a4d31291b03bddf094c45754c90c36c34d7a2ec3"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-11-28T21:52:37Z",
+  "submittedBy": "framatsch",
+  "publishedAt": "2026-11-28T22:01:56Z",
+  "reviewedAt": "2026-11-28T22:01:56Z"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "shensmart/agent-profile-switcher",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/shensmart/paseo-plugins.git",
+    "commit": "d7a2d15e39a1e1152abb761c3a5ae2ea8c301579",
+    "pluginPath": "agent-profile-switcher",
+    "tag": "agent-profile-switcher-v0.0.1"
+  },
+  "repository": {
+    "url": "https://github.com/shensmart/paseo-plugins",
+    "commit": "d7a2d15e39a1e1152abb761c3a5ae2ea8c301579"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-11-29T11:10:33Z",
+  "submittedBy": "shensmart",
+  "publishedAt": "2026-11-29T12:03:25Z",
+  "reviewedAt": "2026-11-29T12:03:25Z"
+}

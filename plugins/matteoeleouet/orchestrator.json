@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/MatteoEleouet/paseo-orchestrator.git",
-    "commit": "63a8639d0b73ccd28f9bb3b5e6a9d9eadee7ef40"
+    "commit": "e53f96eec20bf28249d27201b2c91113384e94fa",
+    "tag": "v0.2.2"
   },
   "repository": {
     "url": "https://github.com/MatteoEleouet/paseo-orchestrator",
-    "commit": "63a8639d0b73ccd28f9bb3b5e6a9d9eadee7ef40"
+    "commit": "e53f96eec20bf28249d27201b2c91113384e94fa"
   },
   "categories": [
     "orchestration",
@@ -16,5 +17,5 @@
   "submittedAt": "2026-11-29T11:12:55Z",
   "submittedBy": "MatteoEleouet",
   "publishedAt": "2026-11-29T12:03:15Z",
-  "reviewedAt": "2026-11-29T12:03:15Z"
+  "reviewedAt": "2026-11-29T12:12:34Z"
 }

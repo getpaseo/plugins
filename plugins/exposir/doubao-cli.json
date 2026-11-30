@@ -1,0 +1,25 @@
+{
+  "id": "exposir/doubao-cli",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/exposir/doubao-cli-paseo-provider.git",
+    "commit": "4ecf7016c907274322e47887a09c559304540b53"
+  },
+  "repository": {
+    "url": "https://github.com/exposir/doubao-cli-paseo-provider",
+    "commit": "4ecf7016c907274322e47887a09c559304540b53"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-11-30T11:48:30Z",
+  "submittedBy": "exposir",
+  "publishedAt": "2026-11-30T12:03:14Z",
+  "reviewedAt": "2026-11-30T12:03:14Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/exposir/doubao-cli-paseo-provider/4ecf7016c907274322e47887a09c559304540b53/docs/assets/acp-approval.png",
+      "https://raw.githubusercontent.com/exposir/doubao-cli-paseo-provider/4ecf7016c907274322e47887a09c559304540b53/docs/assets/demo.gif"
+    ]
+  }
+}

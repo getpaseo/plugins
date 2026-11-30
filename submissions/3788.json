@@ -1,0 +1,13 @@
+{
+  "issue": 3788,
+  "title": "Copy-on-write worktrees",
+  "submittedBy": "rolginroman",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/rolginroman/paseo-cow-worktrees"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ]
+}

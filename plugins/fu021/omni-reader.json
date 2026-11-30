@@ -1,0 +1,21 @@
+{
+  "id": "fu021/omni-reader",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-omni-reader",
+    "version": "0.1.4",
+    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.4.tgz",
+    "integrity": "sha512-s1XLJcBOnmHfaRTlRFHDAgk5Iv29F84d9gvIzkY0W8iFXNywmghXX0lpr1iA8bOc1TS7Zki07Ooi67Mmh7dbvQ=="
+  },
+  "repository": {
+    "url": "https://github.com/Fu021/paseo-omni-reader"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-11-27T11:03:13Z",
+  "submittedBy": "Fu021",
+  "publishedAt": "2026-11-27T12:04:40Z",
+  "reviewedAt": "2026-11-28T22:51:36Z"
+}

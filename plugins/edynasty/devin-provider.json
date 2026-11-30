@@ -1,0 +1,20 @@
+{
+  "id": "edynasty/devin-provider",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/edynasty/paseo-plugin-devin.git",
+    "commit": "91f033c2d43c62260a54eab25d460aa18cac287f",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/edynasty/paseo-plugin-devin",
+    "commit": "91f033c2d43c62260a54eab25d460aa18cac287f"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-11-29T02:18:56Z",
+  "submittedBy": "edynasty",
+  "publishedAt": "2026-11-29T04:01:05Z",
+  "reviewedAt": "2026-11-29T04:01:05Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "zwmmm/personal-assistants",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
+    "tag": "v0.1.5",
+    "commit": "1d8ac80d13684354564e5bafadbda401254b1557"
+  },
+  "repository": {
+    "url": "https://github.com/zwmmm/paseo-bots-plugin",
+    "commit": "1d8ac80d13684354564e5bafadbda401254b1557"
+  },
+  "categories": [
+    "sidebar",
+    "orchestration"
+  ],
+  "submittedAt": "2026-11-28T01:27:36Z",
+  "submittedBy": "zwmmm",
+  "publishedAt": "2026-11-28T04:02:15Z",
+  "reviewedAt": "2026-11-28T06:01:32Z"
+}

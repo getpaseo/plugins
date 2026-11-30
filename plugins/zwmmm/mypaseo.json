@@ -1,0 +1,24 @@
+{
+  "id": "zwmmm/mypaseo",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zwmmm/my-paseo.git",
+    "commit": "4982789b0e39c3cd77a4137f0210570b181bdb59"
+  },
+  "repository": {
+    "url": "https://github.com/zwmmm/my-paseo",
+    "commit": "4982789b0e39c3cd77a4137f0210570b181bdb59"
+  },
+  "categories": [
+    "extras",
+    "utils",
+    "workspaces"
+  ],
+  "submittedAt": "2026-11-29T12:03:29Z",
+  "submittedBy": "zwmmm",
+  "publishedAt": "2026-11-29T12:11:59Z",
+  "reviewedAt": "2026-11-29T14:03:33Z",
+  "listing": {
+    "description": "Quote selected chat text into the composer and auto-generate workspace titles, in Simplified Chinese by default."
+  }
+}

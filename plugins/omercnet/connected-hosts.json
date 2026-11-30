@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-connected-hosts",
-    "version": "0.2.4",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-connected-hosts/-/paseo-connected-hosts-0.2.4.tgz",
-    "integrity": "sha512-s8f+n5ndDqkbrRdds9YOMQrDIlvy6XNTn6qF5L2miKeJM+C/yR2x1XtW9fn6V0R8r9ywqtTlwPDImALWzRcrhg=="
+    "version": "0.2.5",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-connected-hosts/-/paseo-connected-hosts-0.2.5.tgz",
+    "integrity": "sha512-A1HF9pEOFp1eI0aq+51p+W5Pf/C1MkHvI3YhXNvsQ2+kzcC+6hafN4xHKOZmvHYAujmPMrzj4mFuRpeHLUEUow=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/connected-hosts",
-    "commit": "1ee1ca1892baf2c332fecbc5fcb98fa69e14e707"
+    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
   },
   "categories": [
     "daemon-management",
@@ -19,5 +19,5 @@
   "submittedAt": "2026-10-24T14:22:22Z",
   "submittedBy": "omercnet",
   "publishedAt": "2026-10-24T14:31:17Z",
-  "reviewedAt": "2026-11-20T23:13:52Z"
+  "reviewedAt": "2026-11-30T17:10:26Z"
 }

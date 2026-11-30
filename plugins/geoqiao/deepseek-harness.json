@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-deepseek-harness",
-    "version": "0.1.0-beta.22",
-    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.22.tgz",
-    "integrity": "sha512-2dEBOFJIB/O7JAnu9HettnYjYuFJUtgfXOyv6msfjxAnphjStqNVcvkReJ0N2AVLtHvDBn5nBbX0Cb9BMNqtCQ=="
+    "version": "0.1.0-beta.23",
+    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.23.tgz",
+    "integrity": "sha512-cduv9vC/SunUy75e0PxhJBCTZL6yza/NFBu8SWl/ERb4c16QaVI/dO6Es4otYdGUXz6B6NLuYTb9kFe+TPTVmw=="
   },
   "repository": {
     "url": "https://github.com/geoqiao/paseo-stuff/tree/HEAD/plugins/deepseek-harness",
-    "commit": "942f90fb81b8ae8c9370b430fa2c28d107aa996b"
+    "commit": "30726d878e56d1cf0243d9a81e0fda1c4351ab4f"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-12",
   "submittedBy": "geoqiao",
   "publishedAt": "2026-09-12",
-  "reviewedAt": "2026-11-28T14:19:48Z",
+  "reviewedAt": "2026-11-30T17:07:01Z",
   "listing": {
     "name": "DeepSeek Harness",
     "media": [

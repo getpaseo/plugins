@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-open-with",
-    "version": "0.2.4",
-    "resolved": "https://registry.npmjs.org/paseo-open-with/-/paseo-open-with-0.2.4.tgz",
-    "integrity": "sha512-3yac4yrZYcynIUKDdYWKNcLmTdRsI+WcnW/AHv9mhQ7DVo19wZfMxvJL8z8OIMwO7qyaNZp/NY3x58zkwVQVJQ=="
+    "version": "0.2.5",
+    "resolved": "https://registry.npmjs.org/paseo-open-with/-/paseo-open-with-0.2.5.tgz",
+    "integrity": "sha512-/tKSDgrZ0kERmIhUkSPlyIAbfNJwI1b5zX9Wsvy2lfk/w4THWKVStkvAIkBzixlR730KXlRvnOAf9hMBbe2REQ=="
   },
   "repository": {
     "url": "https://github.com/stv1024/paseo-open-with",
-    "commit": "1fd8aeee52a4b10d5001f45bc24650c4204c1486"
+    "commit": "0454ecd9ca98e7bad0c87efe7ff8b4a709efb3e5"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,5 @@
   "submittedAt": "2026-10-28T13:04:58Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:04:58Z",
-  "reviewedAt": "2026-11-26T01:06:35Z"
+  "reviewedAt": "2026-11-30T17:16:22Z"
 }

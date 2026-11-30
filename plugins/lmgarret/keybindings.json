@@ -1,13 +1,15 @@
 {
   "id": "lmgarret/keybindings",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/lmgarret/paseo-keybindings.git",
-    "commit": "ac4f024d804577c27dff2decb20ff484f73a7e0c"
+    "kind": "npm",
+    "package": "@lmgarret/paseo-keybindings",
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/@lmgarret/paseo-keybindings/-/paseo-keybindings-0.3.0.tgz",
+    "integrity": "sha512-ovhU/juPOYQ/9r2tmK70DaQsz6O4AXzSIyZ93kS3JtpUgugv8SSE0VDdcVNkufxUkcupvp6R6J+Ge5mKKD4JeA=="
   },
   "repository": {
     "url": "https://github.com/lmgarret/paseo-keybindings",
-    "commit": "ac4f024d804577c27dff2decb20ff484f73a7e0c"
+    "commit": "d9170efa69fa28c6379e4b281b468e5dc7837979"
   },
   "categories": [
     "extras",

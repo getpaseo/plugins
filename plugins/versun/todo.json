@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-todo.git",
-    "commit": "a12e213100029b7a478a995f6a3035652de9bd76"
+    "commit": "115accd686a29c5d1030f8e0b60c036986e4ba03",
+    "tag": "v0.3.3"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-todo",
-    "commit": "a12e213100029b7a478a995f6a3035652de9bd76"
+    "commit": "115accd686a29c5d1030f8e0b60c036986e4ba03"
   },
   "categories": [
     "sidebar",
@@ -16,5 +17,5 @@
   "submittedAt": "2026-11-16T12:56:20Z",
   "submittedBy": "versun",
   "publishedAt": "2026-11-16T13:01:30Z",
-  "reviewedAt": "2026-11-27T16:02:23Z"
+  "reviewedAt": "2026-11-30T08:09:18Z"
 }

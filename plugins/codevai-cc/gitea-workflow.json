@@ -1,0 +1,72 @@
+{
+  "id": "codevai-cc/gitea-workflow",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/CoDevAI-cc/paseo-gitea-workflow.git",
+    "commit": "eb0bee2ccc465e014681d32cb3be7631bb2d3ef6",
+    "tag": "v0.10.3"
+  },
+  "repository": {
+    "url": "https://github.com/CoDevAI-cc/paseo-gitea-workflow",
+    "commit": "eb0bee2ccc465e014681d32cb3be7631bb2d3ef6"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-01T08:41:53Z",
+  "submittedBy": "goodideal",
+  "publishedAt": "2026-12-01T14:02:25Z",
+  "reviewedAt": "2026-12-01T14:02:25Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3922",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit exists on the source repository and tag v0.10.3 resolves to it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies to install and no install scripts; all packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "credentials",
+        "summary": "Gitea tokens are sent only to hosts bound to a known Gitea server, and never over plain HTTP."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Gitea API",
+        "summary": "Calls the Gitea API of your projects to read issues, open pull requests and post comments.",
+        "details": "server/gitea-client.ts sends Authorization: token to the base URL chosen by server/resolver.ts; tokens attach only for hosts bound by GITEA_TOKEN_<HOST>, a tea login URL/ssh_host, or an identity server URL."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Gitea credentials",
+        "summary": "Reads Gitea tokens from environment variables, the tea CLI configuration and the Team Collab plugin, and keeps run tokens in files only your user can read.",
+        "details": "server/resolver.ts and server/identity-bridge.ts read GITEA_TOKEN_<HOST>, GITEA_TOKEN, tea config and tea login list, and team-collab roster.json/secrets.json or RPCs; run state is mode 0600 in a 0700 directory."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git, tea and ssh to inspect repositories and push branches, and runs the project npm typecheck, lint and test scripts as a quality gate.",
+        "details": "execFile without a shell; server/adapters/quality-gate.ts runs npm scripts in the run worktree; git push adds a per-origin extraHeader only when the origin matches the Gitea base URL."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Starts agents",
+        "summary": "Polls enabled projects for ready issues and starts agents with the issue title and body in their prompt.",
+        "details": "Issue polling is off by default and runs only for projects you enable (server/poller.ts)."
+      }
+    ]
+  }
+}

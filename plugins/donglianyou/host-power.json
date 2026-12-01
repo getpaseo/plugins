@@ -1,0 +1,22 @@
+{
+  "id": "donglianyou/host-power",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/donglianyou/paseo-host-power.git",
+    "commit": "ddb7527f3b05d93130cd707cbddad66db3838d3b",
+    "tag": "v1.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/donglianyou/paseo-host-power",
+    "commit": "ddb7527f3b05d93130cd707cbddad66db3838d3b"
+  },
+  "categories": [
+    "daemon-management",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-11-29T17:29:32Z",
+  "submittedBy": "donglianyou",
+  "publishedAt": "2026-11-29T18:04:56Z",
+  "reviewedAt": "2026-12-01T06:03:23Z"
+}

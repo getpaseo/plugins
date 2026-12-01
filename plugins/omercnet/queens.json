@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-queens",
-    "version": "5.0.0",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-queens/-/paseo-queens-5.0.0.tgz",
-    "integrity": "sha512-lI1CF2ua4RSX5U/p4/FhUDg9ZPgWnaL4IAjrd3YK7vKwZMZmzESP7CCkS4Edj9hoHm3/ZV2cpJdplPMkTJx5uQ=="
+    "version": "5.0.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-queens/-/paseo-queens-5.0.1.tgz",
+    "integrity": "sha512-1adoaMt/0506vRCkpdnfLU5gnGBDKLiZ8hSABLOwD3FfEhSLlWV965NvCgscGB9nXLyqbOAWzkuS6CtOtiOOWg=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/queens",
-    "commit": "daddcfc1fa3a46a9789d0d5131b1b8df29c26c22"
+    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
   },
   "categories": [
     "extras",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-20",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-20",
-  "reviewedAt": "2026-11-22T13:32:06Z",
+  "reviewedAt": "2026-11-30T17:14:10Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/queens/docs/images/queens-wide.png",

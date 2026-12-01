@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lthieu96/paseo-chat-polish.git",
-    "commit": "4b0221af2224fdb88bfd96364ccc93e65c69e26f",
-    "tag": "v0.18.1"
+    "commit": "4ad7bcce9f7e3aba9c023e18973b47cc8ea60852",
+    "tag": "v0.19.0"
   },
   "repository": {
     "url": "https://github.com/lthieu96/paseo-chat-polish",
-    "commit": "4b0221af2224fdb88bfd96364ccc93e65c69e26f"
+    "commit": "4ad7bcce9f7e3aba9c023e18973b47cc8ea60852"
   },
   "categories": [
     "themes",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-10-15T09:56:56Z",
   "submittedBy": "lthieu96",
   "publishedAt": "2026-10-15T10:09:22Z",
-  "reviewedAt": "2026-12-01T12:02:50Z",
+  "reviewedAt": "2026-12-01T18:55:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/chat.png",
@@ -34,16 +34,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3930",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3969",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 4b0221af, which tag v0.18.1 identifies."
+        "summary": "Reviewed tree is pinned to commit 4ad7bcc, which tag v0.19.0 identifies; it descends from the previous pin 4b0221a."
       },
       {
         "id": "update-diff",
-        "summary": "Compared with v0.18.0: one file-chip display fix and a version bump."
+        "summary": "Compared with v0.18.1: agent tools accept an .html file path, local image detection is tightened, and chart, source-view and window styles change."
       },
       {
         "id": "dependencies",
@@ -74,8 +74,8 @@
       {
         "id": "cap.filesystem",
         "label": "Reads and stores files",
-        "summary": "Reads image and HTML files referenced in replies from the host, and keeps settings, a prompt stash and caches in its plugin cache folder.",
-        "details": "server/image.ts reads referenced images up to 12 MiB, not limited to the workspace; server/composer.ts writes <PASEO_HOME>/plugin-cache/paseo-chat-polish/stash.json and stash-images/."
+        "summary": "Reads image and HTML files referenced in replies or passed by agents from the host, and keeps settings, a prompt stash and caches in its plugin cache folder.",
+        "details": "server/image.ts reads referenced images up to 12 MiB, not limited to the workspace; server/html.ts reads an absolute .html path an agent passes to html_render or html_preview (up to 200,000 characters); server/composer.ts writes <PASEO_HOME>/plugin-cache/paseo-chat-polish/stash.json and stash-images/."
       },
       {
         "id": "cap.network",
@@ -95,6 +95,12 @@
         "summary": "When HTML pages are turned on, new agents get html_render and html_preview tools served from a local token-protected server.",
         "details": "server/html.ts listens on 127.0.0.1 and adds an MCP server and system prompt section to new agents."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

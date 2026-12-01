@@ -188,7 +188,10 @@ test("a tagged monorepo artifact is pinned, validated and built through both sub
       assert.equal(detail.icon, `${base}assets/icon.png`);
       assert.deepEqual(detail.media, [`${base}assets/demo.mp4`, `${base}assets/screen.png`]);
       const summary = index.plugins.find((item: { id: string }) => item.id === detail.id);
-      const { readme, ...expectedSummary } = detail;
+      const { readme, health, review, history, ...expectedSummary } = detail;
+      assert.equal(health.grade, "excellent");
+      assert.equal(history.length, 1);
+      assert.equal(review, undefined);
       assert.deepEqual(summary, expectedSummary);
     }
     const overview = join(registry, "plugins/acme/example.md");

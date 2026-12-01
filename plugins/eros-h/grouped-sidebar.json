@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Eros-H/Grouped-Sidebar.git",
-    "commit": "f86aa54afc7d5cef127e1d6044bf4284ef2d7ebe",
-    "tag": "v0.9.0"
+    "commit": "2dd6483f7f5ea3ca80d977becf5ede85de3ef8db"
   },
   "repository": {
     "url": "https://github.com/Eros-H/Grouped-Sidebar",
-    "commit": "f86aa54afc7d5cef127e1d6044bf4284ef2d7ebe"
+    "commit": "2dd6483f7f5ea3ca80d977becf5ede85de3ef8db"
   },
   "categories": [
     "sidebar",
@@ -17,5 +16,49 @@
   "submittedAt": "2026-11-28T08:40:13Z",
   "submittedBy": "Eros-H",
   "publishedAt": "2026-11-28T12:07:50Z",
-  "reviewedAt": "2026-11-28T12:07:50Z"
+  "reviewedAt": "2026-12-01T18:45:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3971",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit 2dd6483 is on the repository's main branch and descends from the previous pin f86aa54."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "This update adds a desktop hover card and renames two menu labels; it adds no network requests, commands or file access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar view",
+        "summary": "Replaces the project list with collapsible groups and shows workspace, PR and check details on hover.",
+        "details": "client/grouped-sidebar.tsx, client/workspace-hover-card.tsx; PR and checks links open in the browser only when you select them."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Project icons",
+        "summary": "Reads Paseo's cached custom project icons from the Paseo home directory.",
+        "details": "server/project-icons.ts."
+      }
+    ]
+  }
 }

@@ -14,8 +14,40 @@
     "utils",
     "workspaces"
   ],
-  "submittedAt": "2026-12-01T08:10:14Z",
+  "submittedAt": "2026-12-01T07:47:57Z",
   "submittedBy": "goodideal",
-  "publishedAt": "2026-12-01T08:10:14Z",
-  "reviewedAt": "2026-12-01T08:10:14Z"
+  "publishedAt": "2026-12-01T10:03:48Z",
+  "reviewedAt": "2026-12-01T10:03:48Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3915",
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Pinned commit exists on the source repository and tag v0.1.0 resolves to it." },
+      { "id": "dependencies", "summary": "No runtime dependencies to install; code imports only Paseo host modules and Node built-ins." },
+      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified or generated code." },
+      { "id": "remote-code", "summary": "No eval, dynamic code loading, subprocesses or outbound network requests." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Stores global and per-project quick prompts as private JSON files in the Paseo plugin data directory.",
+        "details": "server/quick-prompts-store.ts writes quick-prompts.json and project-quick-prompts.json under <PASEO_HOME>/plugin-data/quick-tools/ with atomic 0600 writes, and once reads legacy quick-prompts files under PASEO_HOME to migrate them."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent messages and model",
+        "summary": "Sends the selected quick prompt to the current agent and can switch its model first when the prompt sets a target model.",
+        "details": "client/prompt-executor.ts calls paseo.agents.ref(id).send(content) on a user click or slash command (index.client.tsx); model switching uses composer.setModel or the agent handle in client/host-capabilities.ts. client/popover.tsx reads the last 10 timeline items to offer yes/no and choice suggestions."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace labels",
+        "summary": "Adds Local or WT labels to workspaces automatically on creation and on manual sync.",
+        "details": "index.server.ts registers the workspace.create.after hook and a sync RPC; server/workspace-tagger.ts lists workspaces and calls setLabel, removing the opposite label. Controlled by the autoLabelWorkspaces setting."
+      }
+    ]
+  }
 }

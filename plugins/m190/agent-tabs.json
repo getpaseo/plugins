@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/m190/paseo-agent-tabs.git",
-    "commit": "2207db870f7602fb20b0ec111b6991c6460e75a5",
-    "tag": "v0.2.5"
+    "commit": "c998e1cec18d697ec8e4646aed42493e5665254a",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/m190/paseo-agent-tabs",
-    "commit": "2207db870f7602fb20b0ec111b6991c6460e75a5"
+    "commit": "c998e1cec18d697ec8e4646aed42493e5665254a"
   },
   "categories": [
     "orchestration",
@@ -17,5 +17,55 @@
   "submittedAt": "2026-11-11T10:33:40Z",
   "submittedBy": "m190",
   "publishedAt": "2026-11-11T10:33:40Z",
-  "reviewedAt": "2026-11-18T20:01:17Z"
+  "reviewedAt": "2026-12-01T18:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3976",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.3.0 resolves to the pinned commit c998e1c, which descends from the previous pin 2207db8."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; the lockfile changes only Paseo SDK and ws development versions."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "remote-code",
+        "summary": "The new notification code adds no network requests, subprocesses, eval or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Terminal and agent tabs",
+        "summary": "Reads Paseo's terminals, agents and projects on each host and the last lines of terminal screens to show tab status.",
+        "details": "server/host-daemon.ts, server/tab-source.ts, server/status.ts."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Sends a Paseo notification when a Claude Code dialog or Codex Action Required title has waited for 10 seconds.",
+        "details": "server/notifier.ts polls every 5 seconds and calls the host notifications API; client/notice.ts opens the tab on tap."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Sidebar, board and header buttons",
+        "summary": "Adds a sidebar view, a board screen and header buttons that open and close tabs.",
+        "details": "client/ui.tsx, client/board.tsx, client/header-buttons.ts."
+      }
+    ]
+  }
 }

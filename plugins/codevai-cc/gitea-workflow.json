@@ -1,0 +1,22 @@
+{
+  "id": "codevai-cc/gitea-workflow",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/CoDevAI-cc/paseo-gitea-workflow.git",
+    "commit": "4f3e03fc9658f06231690d958865876f2c78d53c",
+    "tag": "v0.10.2"
+  },
+  "repository": {
+    "url": "https://github.com/CoDevAI-cc/paseo-gitea-workflow",
+    "commit": "4f3e03fc9658f06231690d958865876f2c78d53c"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-01T08:41:53Z",
+  "submittedBy": "goodideal",
+  "publishedAt": "2026-12-01T10:06:00Z",
+  "reviewedAt": "2026-12-01T10:06:00Z"
+}

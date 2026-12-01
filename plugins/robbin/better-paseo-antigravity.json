@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "2a71c60945cfd6400b1393b48a5550c1edf5d8fb",
-    "tag": "v0.7.0"
+    "commit": "397fcdbcae6ed64c9b41d9bf28729bfa4c0ebefb",
+    "tag": "v0.7.1"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "2a71c60945cfd6400b1393b48a5550c1edf5d8fb"
+    "commit": "397fcdbcae6ed64c9b41d9bf28729bfa4c0ebefb"
   },
   "categories": [
     "providers"
@@ -16,5 +16,31 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-01T06:04:11Z"
+  "reviewedAt": "2026-12-01T14:01:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3959",
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Reviewed tree is pinned to commit 397fcdbc, which tag v0.7.1 identifies." },
+      { "id": "update-diff", "summary": "Changes since v0.7.0 add a catalog cache key that lets equivalent agy launches share model discovery, with tests and docs; no new dependencies or install steps." },
+      { "id": "dependencies", "summary": "No runtime dependencies; all packages are development-only and fixed by pnpm-lock.yaml." },
+      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Antigravity CLI (agy) on the daemon host for agent sessions, status checks, and plan-quota usage.",
+        "details": "server/transport.ts spawns the configured agy acp command without a shell; server/usage.ts runs agy -p /usage --output-format json through spawnProcess."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Plugin settings",
+        "summary": "Stores the usage-reporting toggle and stall-recovery options in host plugin settings.",
+        "details": "server/settings-store.ts and shared/settings.ts; client/settings-screen.tsx renders the settings screen."
+      }
+    ]
+  }
 }

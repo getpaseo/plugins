@@ -2,13 +2,20 @@ import { readRegistry } from "./lib/registry.ts";
 // Generates dist/: index.json for the list pages and plugins/<id>.json for the detail pages.
 import { appendFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { type PublishedIndex, resolvePlugin, summarize } from "./lib/listing.ts";
+import { computePluginHealth, createGitHubEnricher } from "./lib/health.ts";
+import { readPluginHistory } from "./lib/history.ts";
+import { buildScorecardSummary, type PublishedIndex, resolvePlugin, summarize } from "./lib/listing.ts";
 import { createNpmClient } from "./lib/npm.ts";
 import { readOverview, readOverviewTranslations } from "./lib/overview.ts";
 
 const DIST = join(process.cwd(), "dist");
+const REVIEW_POLICY_URL =
+  process.env.REVIEW_POLICY_URL ?? "https://github.com/getpaseo/plugins/blob/main/REVIEW.md";
 const { categories, records, featured, problems } = readRegistry(false);
 const client = createNpmClient();
+const github = createGitHubEnricher({
+  token: process.env.SKIP_GITHUB_ENRICHMENT === "1" ? undefined : process.env.GITHUB_TOKEN,
+});
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, "plugins"), { recursive: true });
@@ -48,16 +55,51 @@ try {
 } catch (error) {
   console.warn(`Installs unavailable: ${String(error)}`);
 }
-for (const detail of details) {
+
+const now = new Date();
+await mapLimit(details, CONCURRENCY, async (detail) => {
   if (installs[detail.id] !== undefined) detail.installs = installs[detail.id];
+  const history = readPluginHistory(detail.id);
+  if (history && history.length > 0) detail.history = history;
+
+  const [repoStats, userProfile] = await Promise.all([
+    github.repo(detail.repository.url),
+    github.user(detail.author.github),
+  ]);
+  if (userProfile) {
+    if (!detail.author.name && userProfile.name) detail.author.name = userProfile.name;
+    if (userProfile.bio) detail.author.bio = userProfile.bio;
+    if (userProfile.website) detail.author.website = userProfile.website;
+  }
+
+  detail.health = computePluginHealth({
+    readme: detail.readme,
+    icon: detail.icon,
+    media: detail.media,
+    license: detail.license,
+    requirements: detail.requirements,
+    updatedAt: detail.updatedAt,
+    installs: detail.installs,
+    history: detail.history,
+    repo: repoStats,
+    now,
+  });
+  const scorecardSummary = buildScorecardSummary(detail.health, detail.review);
+  if (scorecardSummary) detail.scorecardSummary = scorecardSummary;
+
   mkdirSync(dirname(join(DIST, "plugins", `${detail.id}.json`)), { recursive: true });
   writeFileSync(join(DIST, "plugins", `${detail.id}.json`), `${JSON.stringify(detail, null, 2)}\n`);
-}
+});
+
 const publishedIds = new Set(details.map((detail) => detail.id));
 const index: PublishedIndex = {
   schemaVersion: 1,
-  registry: { name: "Paseo plugins", url: process.env.REGISTRY_URL ?? "https://plugins.paseo.sh" },
-  generatedAt: new Date().toISOString(),
+  registry: {
+    name: "Paseo plugins",
+    url: process.env.REGISTRY_URL ?? "https://plugins.paseo.sh",
+    reviewPolicyUrl: REVIEW_POLICY_URL,
+  },
+  generatedAt: now.toISOString(),
   categories,
   featured: featured.filter((id) => publishedIds.has(id)),
   plugins: details.map(summarize).sort((a, b) => a.id.localeCompare(b.id)),

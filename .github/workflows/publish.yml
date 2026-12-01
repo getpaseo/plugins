@@ -29,10 +29,14 @@ jobs:
       publish: ${{ steps.build.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - id: build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/build.ts
       - uses: actions/upload-pages-artifact@v3
         if: steps.build.outputs.publish == 'true'

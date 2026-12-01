@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "74f3bca31c0e0312d8100b7ac504920e13fc22fb",
-    "tag": "v0.1.2"
+    "commit": "bc44179d80ba658f29ad61ea5cbb747c8990b0d4",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "74f3bca31c0e0312d8100b7ac504920e13fc22fb"
+    "commit": "bc44179d80ba658f29ad61ea5cbb747c8990b0d4"
   },
   "categories": [
     "orchestration",
@@ -20,5 +20,67 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-01T08:03:27Z"
+  "reviewedAt": "2026-12-01T10:03:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3916",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v0.2.0 resolves to the pinned commit bc44179, which descends from the previous pin 74f3bca."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies are installed; the lockfile, scripts and workflows are unchanged from the previous version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "remote-code",
+        "summary": "The new sound alert code adds no network requests, subprocesses, file writes, eval, or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Git credentials",
+        "summary": "Reads gh, tea and glab CLI logins on the daemon host, stores per-member tokens in a local secrets file, and injects the workspace owner's Git identity and tokens into agents.",
+        "details": "server/host-discovery.ts and server/secret-store.ts (<PASEO_HOME>/plugin-data/team-collab/secrets.json, mode 0600); env injection on agent.open.before in index.server.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git and related CLI commands on the daemon host to configure worktrees and move workspaces between hosts.",
+        "details": "execFile without a shell in server/git-configurator.ts, server/cross-host-git.ts, server/host-discovery.ts and server/triage-monitor.ts."
+      },
+      {
+        "id": "cap.network",
+        "label": "Git hosting APIs",
+        "summary": "Calls each discovered Gitea login's own server to look up the account's user details.",
+        "details": "GET <tea login URL>/api/v1/user with the login's token in server/host-discovery.ts; cross-host handoff may git clone from the repository remote."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace and plugin files",
+        "summary": "Writes worktree Git config, credential helper scripts, a usage database and handoff files on the daemon host.",
+        "details": "server/git-configurator.ts, server/usage-ledger.ts (usage.sqlite), server/handoff-file-mirror.ts (.paseo/HANDOFF.md), server/cross-host-git.ts."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent and workspace control",
+        "summary": "Attributes workspaces and agents to team members, blocks unclaimed Git commit and push approvals, and plays local sound alerts for agent events across connected hosts.",
+        "details": "server/attribution-guard.ts, server/triage-monitor.ts, server/sound-alert-hub.ts; tones are synthesized locally in client/sound-engine.ts."
+      }
+    ]
+  }
 }

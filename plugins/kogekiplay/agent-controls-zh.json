@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-agent-controls-zh.git",
-    "commit": "10a7cd0065a0b885d82a85acc419dd2f2536f524",
-    "tag": "v0.3.3"
+    "commit": "a25d8a5b9fc3c14573f68fdff10a45dec90e73bd",
+    "tag": "v0.3.4"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-agent-controls-zh",
-    "commit": "10a7cd0065a0b885d82a85acc419dd2f2536f524"
+    "commit": "a25d8a5b9fc3c14573f68fdff10a45dec90e73bd"
   },
   "categories": [
     "utils"
@@ -16,5 +16,33 @@
   "submittedAt": "2026-11-16T08:58:24Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-16T09:05:44Z",
-  "reviewedAt": "2026-12-01T06:04:24Z"
+  "reviewedAt": "2026-12-01T10:03:55Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3924",
+    "platforms": ["desktop", "web", "ios", "android"],
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Pinned commit a25d8a5 exists on the author's repository and tag v0.3.4 points at it." },
+      { "id": "dependencies", "summary": "The plugin has no runtime dependencies and needs no install or build step." },
+      { "id": "obfuscation", "summary": "Source is plain readable TypeScript with no bundled or obfuscated code." },
+      { "id": "network", "summary": "The plugin makes no network requests." },
+      { "id": "execution", "summary": "No subprocesses, eval or remote code." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Interface changes",
+        "summary": "Replaces English interface text with Simplified Chinese on the client while keeping submitted values unchanged.",
+        "details": "client/web.ts rewrites text and aria-label/title/placeholder attributes on matched elements; client/native.tsx wraps recognized React Native controls. v0.3.4 adds question-card tabs, placeholders, (Recommended) prefixes and dismiss labels via shared/translations.ts."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local setting",
+        "summary": "Stores its on/off switch in browser local storage.",
+        "details": "localStorage key paseo.agent-controls-zh.enabled in client/web.ts."
+      }
+    ]
+  }
 }

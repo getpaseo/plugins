@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "bc44179d80ba658f29ad61ea5cbb747c8990b0d4",
-    "tag": "v0.2.0"
+    "commit": "25d3e19a7aa657c2368e09d3ad8906a684dcf25c",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "bc44179d80ba658f29ad61ea5cbb747c8990b0d4"
+    "commit": "25d3e19a7aa657c2368e09d3ad8906a684dcf25c"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-01T10:03:50Z",
+  "reviewedAt": "2026-12-01T16:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3916",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3963",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.2.0 resolves to the pinned commit bc44179, which descends from the previous pin 74f3bca."
+        "summary": "Annotated tag v0.3.1 resolves to the pinned commit 25d3e19, which descends from the previous pin bc44179."
       },
       {
         "id": "dependencies",
@@ -47,7 +47,7 @@
       },
       {
         "id": "remote-code",
-        "summary": "The new sound alert code adds no network requests, subprocesses, file writes, eval, or remote code."
+        "summary": "The new sidebar groups, appearance and owner-inheritance code adds no network requests, subprocesses, file writes, eval, or remote code."
       }
     ],
     "capabilities": [
@@ -78,8 +78,8 @@
       {
         "id": "cap.agents",
         "label": "Agent and workspace control",
-        "summary": "Attributes workspaces and agents to team members, blocks unclaimed Git commit and push approvals, and plays local sound alerts for agent events across connected hosts.",
-        "details": "server/attribution-guard.ts, server/triage-monitor.ts, server/sound-alert-hub.ts; tones are synthesized locally in client/sound-engine.ts."
+        "summary": "Attributes workspaces and agents to team members (sub-agents inherit their parent agent's owner), blocks unclaimed Git commit and push approvals, and plays local sound alerts for agent events across connected hosts.",
+        "details": "server/attribution-guard.ts (parent-agent owner lookup in agent.create.before), server/triage-monitor.ts, server/sound-alert-hub.ts; tones are synthesized locally in client/sound-engine.ts."
       }
     ]
   }

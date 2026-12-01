@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "da62c00e2a181aa29316414cec6100bcfcd71528",
-    "tag": "v0.7.0"
+    "commit": "5780d96f0cc26e642013495b02dc7eeb288b5c33",
+    "tag": "v0.8.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "da62c00e2a181aa29316414cec6100bcfcd71528"
+    "commit": "5780d96f0cc26e642013495b02dc7eeb288b5c33"
   },
   "categories": [
     "sidebar",
@@ -19,5 +19,61 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-11-28T04:02:17Z"
+  "reviewedAt": "2026-12-01T18:40:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3973",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.8.0 resolves to the pinned commit 5780d96, which descends from the previous pin da62c00."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; the lockfile changes only the package version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.8.0 changes sidebar display, a device setting and the after-archive navigation; it adds no network requests, commands or file access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the claude, codex and agy CLIs to list and, after you confirm, change MCP servers and plugins, and read-only git for branch badges.",
+        "details": "Separate processes without a shell, as listed in OVERVIEW.md; macOS also reads extra Claude logins with /usr/bin/security."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Account data",
+        "summary": "Reads Claude and Codex account files on the daemon host to show usage limits for extra accounts.",
+        "details": "Reads .claude.json, .credentials.json and auth.json; sends each extra Claude account's OAuth token only to api.anthropic.com/api/oauth/usage."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agents and chats",
+        "summary": "Reads agents, timelines and workspaces across your Paseo hosts and sends pane messages to agents you choose.",
+        "details": "Paseo daemon API; the chat.send RPC checks the target host, agent and workspace."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores sidebar order in the Paseo home, keeps General chats in ~/.paseo-chat and edits Antigravity MCP config only when you add or remove a server.",
+        "details": "~/.paseo/atrium/project-order.json, ~/.paseo-chat, ~/.gemini/config/mcp_config.json or <project>/.agents/mcp_config.json."
+      }
+    ]
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "06f54396ece5f7f3629a2c9eb119880e144012bb",
-    "tag": "v0.10.1"
+    "commit": "2d55fe44cebbbb214be4b9db6c10d817475138ac",
+    "tag": "v0.11.1"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "06f54396ece5f7f3629a2c9eb119880e144012bb"
+    "commit": "2d55fe44cebbbb214be4b9db6c10d817475138ac"
   },
   "categories": [
     "sidebar",
@@ -19,5 +19,61 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
-  "reviewedAt": "2026-11-28T18:02:32Z"
+  "reviewedAt": "2026-12-01T22:04:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3995",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit 2d55fe4 is tag v0.11.1 and descends from the previous pin 06f5439 (v0.10.1)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; the lockfile changes only the version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.11.1 adds Mark as read, whole-group archive of the Inactive group and row animations, and stops marking finished sub-agents unread."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar view",
+        "summary": "Replaces the sidebar with an agent tree and can archive, rename and mark sessions read when you ask.",
+        "details": "client/nested-sidebar.tsx, client/tree/*; Inactive-group archive opens the existing batch archive dialog."
+      },
+      {
+        "id": "cap.daemon",
+        "label": "Local daemon connection",
+        "summary": "Opens one connection to the Paseo daemon it runs in to clear unread marks for the sessions you choose.",
+        "details": "server/core/local-daemon.ts loads Paseo's own daemon client from the host installation and its local credential; server/agent.ts only calls clearAgentAttention, and only when the requested host ID matches this daemon."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI to rename agents or remove a project after confirmation, and read-only git commands for worktree badges.",
+        "details": "server/agent.ts, server/core/exec.ts; git rev-parse, worktree list, symbolic-ref, for-each-ref."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Paseo config",
+        "summary": "Reads Paseo's config.json and server-id from the Paseo home directory.",
+        "details": "Used to detect the Custom Title plugin and the host ID."
+      }
+    ]
+  }
 }

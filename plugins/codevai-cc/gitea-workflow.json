@@ -18,16 +18,16 @@
   "submittedAt": "2026-12-01T08:41:53Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T14:02:25Z",
-  "reviewedAt": "2026-12-01T14:02:25Z",
+  "reviewedAt": "2026-12-01T16:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3922",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3962",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit exists on the source repository and tag v0.10.3 resolves to it."
+        "summary": "Annotated tag v0.11.0 resolves to the pinned commit 63ec4f9, which descends from the previous pin eb0bee2."
       },
       {
         "id": "dependencies",
@@ -40,6 +40,10 @@
       {
         "id": "credentials",
         "summary": "Gitea tokens are sent only to hosts bound to a known Gitea server, and never over plain HTTP."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with v0.10.3: run state moves into the Paseo home directory and diagnostics no longer query projects you have not enabled; no new network, dependency or command paths."
       }
     ],
     "capabilities": [
@@ -53,7 +57,7 @@
         "id": "cap.credentials",
         "label": "Gitea credentials",
         "summary": "Reads Gitea tokens from environment variables, the tea CLI configuration and the Team Collab plugin, and keeps run tokens in files only your user can read.",
-        "details": "server/resolver.ts and server/identity-bridge.ts read GITEA_TOKEN_<HOST>, GITEA_TOKEN, tea config and tea login list, and team-collab roster.json/secrets.json or RPCs; run state is mode 0600 in a 0700 directory."
+        "details": "server/resolver.ts and server/identity-bridge.ts read GITEA_TOKEN_<HOST>, GITEA_TOKEN, tea config and tea login list, and team-collab roster.json/secrets.json or RPCs; run state is kept under <PASEO_HOME>/plugins/gitea-workflow with mode 0600 files in a 0700 directory."
       },
       {
         "id": "cap.subprocesses",
@@ -65,7 +69,7 @@
         "id": "cap.agents",
         "label": "Starts agents",
         "summary": "Polls enabled projects for ready issues and starts agents with the issue title and body in their prompt.",
-        "details": "Issue polling is off by default and runs only for projects you enable (server/poller.ts)."
+        "details": "Issue polling and diagnostics queries run only for projects you enable (server/poller.ts, server/diagnostics.ts)."
       }
     ]
   }

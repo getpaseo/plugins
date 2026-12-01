@@ -199,3 +199,56 @@ test("listing translations round-trip and reject invalid locales and fields", ()
     assert.throws(() => parseRecord({ ...valid, listing: { translations } }, known), /listing\./);
   }
 });
+
+test("review scorecard and listing links/funding/requirements round-trip and reject malformed inputs", () => {
+  const review = {
+    status: "passed" as const,
+    score: 4,
+    reviewUrl: "https://github.com/getpaseo/plugins/pull/1842",
+    platforms: ["desktop", "web", "ios", "android"],
+    notes: [],
+    passed: [{ id: "integrity", summary: "Pinned npm SHA-512 verified." }],
+    capabilities: [
+      {
+        id: "cap.subprocesses",
+        label: "Local commands",
+        summary: "Runs git commands on the daemon host.",
+        details: "Calls execFile in src/server/index.ts.",
+      },
+    ],
+  };
+  const listing = {
+    links: [{ label: "Docs", url: "https://example.com/docs", icon: "book" }],
+    funding: [{ platform: "github", url: "https://github.com/sponsors/omercnet" }],
+    requirements: { paseo: ">=0.8.0" },
+  };
+  const record = parseRecord({ ...valid, review, listing }, known);
+  const serialized = JSON.parse(serializeRecord(record));
+  assert.deepEqual(serialized.review, review);
+  assert.deepEqual(serialized.listing, listing);
+
+  assert.throws(
+    () => parseRecord({ ...valid, review: { ...review, status: "safe" } }, known),
+    /review\.status/,
+  );
+  assert.throws(
+    () => parseRecord({ ...valid, review: { ...review, score: 5 } }, known),
+    /review\.score/,
+  );
+  assert.throws(
+    () =>
+      parseRecord(
+        { ...valid, listing: { links: [{ label: "Bad", url: "javascript:alert(1)" }] } },
+        known,
+      ),
+    /https URL/,
+  );
+  assert.throws(
+    () =>
+      parseRecord(
+        { ...valid, listing: { funding: [{ url: "http://example.com" }] } },
+        known,
+      ),
+    /https URL/,
+  );
+});

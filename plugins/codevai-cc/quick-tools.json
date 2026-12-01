@@ -1,0 +1,20 @@
+{
+  "id": "codevai-cc/quick-tools",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/CoDevAI-cc/paseo-quick-tools.git",
+    "commit": "7556f14dcfe813a643e6048e4f613b8b60db34fa",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/CoDevAI-cc/paseo-quick-tools",
+    "commit": "7556f14dcfe813a643e6048e4f613b8b60db34fa"
+  },
+  "categories": [
+    "prompts",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-01T08:10:14Z",
+  "submittedBy": "goodideal"
+}

@@ -99,6 +99,44 @@ Source unavailability does not establish malice. If code cannot be adequately in
 state the specific obstacle and what evidence is missing. Do not claim either a completed
 security review or a confirmed exploit from a scan alone.
 
+### Structured review scorecard
+
+When approving a new submission or version bump, write a `review` block onto
+`plugins/<owner>/<slug>.json` so Paseo's website and app display what you checked and what
+capabilities the plugin uses:
+
+```json
+"review": {
+  "status": "passed",
+  "score": 4,
+  "reviewUrl": "https://github.com/getpaseo/plugins/pull/1842",
+  "platforms": ["desktop", "web", "ios", "android"],
+  "notes": [],
+  "passed": [
+    { "id": "integrity", "summary": "Artifact matches pinned npm SHA-512 integrity hash." },
+    { "id": "obfuscation", "summary": "No obfuscation detected." }
+  ],
+  "capabilities": [
+    {
+      "id": "cap.subprocesses",
+      "label": "Local commands",
+      "summary": "Runs git commands on the daemon host before creating worktrees.",
+      "details": "Calls execFile(\"git\", ...) without a shell in src/server/fresh-worktrees.ts."
+    }
+  ]
+}
+```
+
+- `status` is `"passed"` (score `4`) when checks pass with no caveats, or `"passed_with_notes"`
+  (score `2` or `3`) when non-blocking caveats or inspection limits remain (list them in `notes`).
+- Keep `capabilities` neutral and separate from `notes`. Purposeful capabilities (running
+  subprocesses, reading workspace files, accessing multiple connected hosts, calling external APIs)
+  are factual disclosures and never lower `score` or turn `"passed"` into `"passed_with_notes"`.
+- Keep each `summary` to one plain sentence and put file paths, APIs, or technical evidence inside
+  optional `details` (collapsed until expanded by the user).
+- Automatic bump PRs clear `review` when repinning so every new artifact receives a fresh review
+  before merge.
+
 ## Complete the listing
 
 Use the submission, PR discussion, artifact, README, available documentation and assets to

@@ -6,6 +6,43 @@ import { githubOwner } from "./repository.ts";
 import { parseMedia } from "./media.ts";
 import { isRecordDate, isRecordTimestamp, RECORD_DATE_FORMAT, recordTime } from "./dates.ts";
 
+export interface PluginActionLink {
+  label: string;
+  url: string;
+  icon?: string;
+}
+
+export interface PluginFundingLink {
+  url: string;
+  platform?: string;
+  label?: string;
+}
+
+export interface PluginRequirementsSummary {
+  paseo?: string;
+}
+
+export type PluginReviewStatus = "passed" | "passed_with_notes" | "unreviewed";
+
+export interface PluginReviewItem {
+  id: string;
+  label?: string;
+  summary: string;
+  details?: string;
+}
+
+export interface PluginReviewRecord {
+  status: PluginReviewStatus;
+  score: number;
+  reviewedAt?: string;
+  reviewUrl?: string;
+  policyUrl?: string;
+  platforms?: string[];
+  notes: PluginReviewItem[];
+  passed: PluginReviewItem[];
+  capabilities: PluginReviewItem[];
+}
+
 /** One file in plugins/. Humans edit categories and listing; the bot writes the rest. */
 export interface PluginRecord {
   id: string;
@@ -23,6 +60,8 @@ export interface PluginRecord {
   publishedAt: string;
   /** When the pinned version was approved. Updates move it. */
   reviewedAt: string;
+  /** Structured findings and neutral capability disclosures from the latest artifact review. */
+  review?: PluginReviewRecord;
   /** Per-field overrides for metadata from the pinned paseo-plugin.json. */
   listing?: PluginListingOverrides;
 }
@@ -33,6 +72,9 @@ export interface PluginListingOverrides {
   description?: string;
   icon?: string;
   media?: string[];
+  links?: PluginActionLink[];
+  funding?: PluginFundingLink[];
+  requirements?: PluginRequirementsSummary;
 }
 
 export const RECORDS_DIR = fileURLToPath(new URL("../../plugins", import.meta.url));
@@ -41,6 +83,7 @@ const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PACKAGE_PATTERN = /^(@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/;
 const INTEGRITY_PATTERN = /^sha512-[A-Za-z0-9+/]+=*$/;
 const COMMIT_PATTERN = /^[0-9a-f]{40}$/;
+const REVIEW_STATUSES = new Set<string>(["passed", "passed_with_notes", "unreviewed"]);
 const RECORD_KEYS = [
   "id",
   "artifact",
@@ -50,8 +93,188 @@ const RECORD_KEYS = [
   "submittedBy",
   "publishedAt",
   "reviewedAt",
+  "review",
   "listing",
 ] as const;
+
+export function parseHttpsUrl(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" ? parsed.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function parseActionLinks(raw: unknown, prefix: string): PluginActionLink[] {
+  if (!Array.isArray(raw)) throw new Error(`${prefix} must be an array`);
+  return raw.map((entry, index) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      throw new Error(`${prefix}[${index}] must be an object`);
+    }
+    const obj = entry as Record<string, unknown>;
+    for (const key of Object.keys(obj)) {
+      if (key !== "label" && key !== "url" && key !== "icon") {
+        throw new Error(`unknown field "${prefix}[${index}].${key}"`);
+      }
+    }
+    if (typeof obj.label !== "string" || !obj.label.trim()) {
+      throw new Error(`${prefix}[${index}].label must be a non-empty string`);
+    }
+    const url = parseHttpsUrl(obj.url);
+    if (!url) throw new Error(`${prefix}[${index}].url must be an https URL`);
+    if (obj.icon !== undefined && (typeof obj.icon !== "string" || !obj.icon.trim())) {
+      throw new Error(`${prefix}[${index}].icon must be a non-empty string`);
+    }
+    return {
+      label: obj.label.trim(),
+      url,
+      ...(typeof obj.icon === "string" ? { icon: obj.icon.trim() } : {}),
+    };
+  });
+}
+
+export function parseFundingLinks(raw: unknown, prefix: string): PluginFundingLink[] {
+  if (!Array.isArray(raw)) throw new Error(`${prefix} must be an array`);
+  return raw.map((entry, index) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      throw new Error(`${prefix}[${index}] must be an object`);
+    }
+    const obj = entry as Record<string, unknown>;
+    for (const key of Object.keys(obj)) {
+      if (key !== "url" && key !== "platform" && key !== "label") {
+        throw new Error(`unknown field "${prefix}[${index}].${key}"`);
+      }
+    }
+    const url = parseHttpsUrl(obj.url);
+    if (!url) throw new Error(`${prefix}[${index}].url must be an https URL`);
+    if (obj.platform !== undefined && (typeof obj.platform !== "string" || !obj.platform.trim())) {
+      throw new Error(`${prefix}[${index}].platform must be a non-empty string`);
+    }
+    if (obj.label !== undefined && (typeof obj.label !== "string" || !obj.label.trim())) {
+      throw new Error(`${prefix}[${index}].label must be a non-empty string`);
+    }
+    return {
+      url,
+      ...(typeof obj.platform === "string" ? { platform: obj.platform.trim() } : {}),
+      ...(typeof obj.label === "string" ? { label: obj.label.trim() } : {}),
+    };
+  });
+}
+
+export function parseRequirements(raw: unknown, prefix: string): PluginRequirementsSummary {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error(`${prefix} must be an object`);
+  }
+  const obj = raw as Record<string, unknown>;
+  for (const key of Object.keys(obj)) {
+    if (key !== "paseo") throw new Error(`unknown field "${prefix}.${key}"`);
+  }
+  if (obj.paseo !== undefined && (typeof obj.paseo !== "string" || !obj.paseo.trim())) {
+    throw new Error(`${prefix}.paseo must be a non-empty string`);
+  }
+  return typeof obj.paseo === "string" ? { paseo: obj.paseo.trim() } : {};
+}
+
+function parseReviewItems(raw: unknown, field: string): PluginReviewItem[] {
+  if (!Array.isArray(raw)) throw new Error(`review.${field} must be an array`);
+  return raw.map((entry, index) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      throw new Error(`review.${field}[${index}] must be an object`);
+    }
+    const obj = entry as Record<string, unknown>;
+    for (const key of Object.keys(obj)) {
+      if (key !== "id" && key !== "label" && key !== "summary" && key !== "details") {
+        throw new Error(`unknown field "review.${field}[${index}].${key}"`);
+      }
+    }
+    if (typeof obj.id !== "string" || !obj.id.trim()) {
+      throw new Error(`review.${field}[${index}].id must be a non-empty string`);
+    }
+    if (typeof obj.summary !== "string" || !obj.summary.trim()) {
+      throw new Error(`review.${field}[${index}].summary must be a non-empty string`);
+    }
+    if (obj.label !== undefined && (typeof obj.label !== "string" || !obj.label.trim())) {
+      throw new Error(`review.${field}[${index}].label must be a non-empty string`);
+    }
+    if (obj.details !== undefined && (typeof obj.details !== "string" || !obj.details.trim())) {
+      throw new Error(`review.${field}[${index}].details must be a non-empty string`);
+    }
+    return {
+      id: obj.id.trim(),
+      ...(typeof obj.label === "string" ? { label: obj.label.trim() } : {}),
+      summary: obj.summary.trim(),
+      ...(typeof obj.details === "string" ? { details: obj.details.trim() } : {}),
+    };
+  });
+}
+
+function parseReviewRecord(raw: unknown): PluginReviewRecord {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error("review must be an object");
+  }
+  const obj = raw as Record<string, unknown>;
+  const allowed = new Set([
+    "status",
+    "score",
+    "reviewedAt",
+    "reviewUrl",
+    "policyUrl",
+    "platforms",
+    "notes",
+    "passed",
+    "capabilities",
+  ]);
+  for (const key of Object.keys(obj)) {
+    if (!allowed.has(key)) throw new Error(`unknown field "review.${key}"`);
+  }
+  if (typeof obj.status !== "string" || !REVIEW_STATUSES.has(obj.status)) {
+    throw new Error('review.status must be "passed", "passed_with_notes", or "unreviewed"');
+  }
+  if (
+    typeof obj.score !== "number" ||
+    !Number.isInteger(obj.score) ||
+    obj.score < 1 ||
+    obj.score > 4
+  ) {
+    throw new Error("review.score must be an integer from 1 to 4");
+  }
+  if (obj.reviewedAt !== undefined && !isRecordDate(obj.reviewedAt)) {
+    throw new Error(`review.reviewedAt must be ${RECORD_DATE_FORMAT}`);
+  }
+  let reviewUrl: string | undefined;
+  if (obj.reviewUrl !== undefined) {
+    reviewUrl = parseHttpsUrl(obj.reviewUrl);
+    if (!reviewUrl) throw new Error("review.reviewUrl must be an https URL");
+  }
+  let policyUrl: string | undefined;
+  if (obj.policyUrl !== undefined) {
+    policyUrl = parseHttpsUrl(obj.policyUrl);
+    if (!policyUrl) throw new Error("review.policyUrl must be an https URL");
+  }
+  let platforms: string[] | undefined;
+  if (obj.platforms !== undefined) {
+    if (!Array.isArray(obj.platforms)) throw new Error("review.platforms must be an array");
+    platforms = obj.platforms.map((entry, index) => {
+      if (typeof entry !== "string" || !entry.trim()) {
+        throw new Error(`review.platforms[${index}] must be a non-empty string`);
+      }
+      return entry.trim();
+    });
+  }
+  return {
+    status: obj.status as PluginReviewStatus,
+    score: obj.score,
+    ...(typeof obj.reviewedAt === "string" ? { reviewedAt: obj.reviewedAt } : {}),
+    ...(reviewUrl ? { reviewUrl } : {}),
+    ...(policyUrl ? { policyUrl } : {}),
+    ...(platforms ? { platforms } : {}),
+    notes: parseReviewItems(obj.notes ?? [], "notes"),
+    passed: parseReviewItems(obj.passed ?? [], "passed"),
+    capabilities: parseReviewItems(obj.capabilities ?? [], "capabilities"),
+  };
+}
 
 export function parseRecord(raw: unknown, knownCategories: Set<string>): PluginRecord {
   const problems: string[] = [];
@@ -130,6 +353,12 @@ export function parseRecord(raw: unknown, knownCategories: Set<string>): PluginR
   }
   if (new Set(categories).size !== categories.length) problems.push("categories must not repeat");
 
+  let review: PluginReviewRecord | undefined;
+  if (value.review !== undefined) {
+    try { review = parseReviewRecord(value.review); }
+    catch (error) { problems.push((error as Error).message); }
+  }
+
   let listing: PluginListingOverrides | undefined;
   if (value.listing !== undefined) {
     const raw = value.listing as Record<string, unknown>;
@@ -160,8 +389,20 @@ export function parseRecord(raw: unknown, knownCategories: Set<string>): PluginR
         try { listing.media = parseMedia(raw.media); }
         catch (error) { problems.push(`listing.${(error as Error).message}`); }
       }
+      if (raw.links !== undefined) {
+        try { listing.links = parseActionLinks(raw.links, "listing.links"); }
+        catch (error) { problems.push((error as Error).message); }
+      }
+      if (raw.funding !== undefined) {
+        try { listing.funding = parseFundingLinks(raw.funding, "listing.funding"); }
+        catch (error) { problems.push((error as Error).message); }
+      }
+      if (raw.requirements !== undefined) {
+        try { listing.requirements = parseRequirements(raw.requirements, "listing.requirements"); }
+        catch (error) { problems.push((error as Error).message); }
+      }
       for (const key of Object.keys(raw)) {
-        if (!["name", "description", "icon", "media", "translations"].includes(key))
+        if (!["name", "description", "icon", "media", "translations", "links", "funding", "requirements"].includes(key))
           problems.push(`unknown field "listing.${key}"`);
       }
     }
@@ -177,6 +418,7 @@ export function parseRecord(raw: unknown, knownCategories: Set<string>): PluginR
     ...(submittedBy ? { submittedBy } : {}),
     publishedAt,
     reviewedAt,
+    ...(review ? { review } : {}),
     ...(listing ? { listing } : {}),
   };
 }

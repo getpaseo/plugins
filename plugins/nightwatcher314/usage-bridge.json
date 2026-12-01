@@ -1,0 +1,21 @@
+{
+  "id": "nightwatcher314/usage-bridge",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NightWatcher314/paseo-usage-bridge.git",
+    "commit": "80f6172cfa7369de04180de08cd658c996a79f2c",
+    "tag": "v0.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/NightWatcher314/paseo-usage-bridge",
+    "commit": "80f6172cfa7369de04180de08cd658c996a79f2c"
+  },
+  "categories": [
+    "providers",
+    "utils"
+  ],
+  "submittedAt": "2026-11-27T10:41:20Z",
+  "submittedBy": "NightWatcher314",
+  "publishedAt": "2026-11-27T12:04:25Z",
+  "reviewedAt": "2026-11-28T18:02:24Z"
+}

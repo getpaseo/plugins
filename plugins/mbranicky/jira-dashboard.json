@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-jira-sprint-workspace",
-    "version": "1.4.0",
-    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-1.4.0.tgz",
-    "integrity": "sha512-QH14IUhMmnTmHyTk559a+TK0CDkvCtWF80iul6IwTchGI7WHwgVBTnanEWcsq+YHUuRhYxAMPV/ufJtlkYzkPg=="
+    "version": "1.4.3",
+    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-1.4.3.tgz",
+    "integrity": "sha512-RJ5LQwVJRfEcMvF4OzVALYxawPcJAq5L9WnmC9XTVblsgAdNs3Ypu7U3AokHZwxrvMhS79295fsxQ0grAym3ZA=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/jira-dashboard",
-    "commit": "f5c3648436c32e17e521a7600ced71d21df20e5b"
+    "commit": "fa206f49f3304cfb2823f59e5a47ed5425272fcc"
   },
   "categories": [
     "orchestration",
@@ -19,5 +19,5 @@
   "submittedAt": "2026-11-06T21:43:59Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-11-06T22:01:47Z",
-  "reviewedAt": "2026-11-17T00:51:35Z"
+  "reviewedAt": "2026-11-28T00:35:29Z"
 }

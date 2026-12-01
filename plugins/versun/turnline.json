@@ -1,0 +1,20 @@
+{
+  "id": "versun/turnline",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/versun/paseo-turnline.git",
+    "commit": "1608f1f2d2facd081afcc371f5be5861346af573"
+  },
+  "repository": {
+    "url": "https://github.com/versun/paseo-turnline",
+    "commit": "1608f1f2d2facd081afcc371f5be5861346af573"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-11-24T22:04:50Z",
+  "submittedBy": "versun",
+  "publishedAt": "2026-11-24T22:04:50Z",
+  "reviewedAt": "2026-11-30T08:04:01Z"
+}

@@ -272,7 +272,10 @@ test("localized Git build preserves v1 defaults and selects changes to reviewer 
   assert.equal(detail.readme, "A fixture plugin.");
   assert.deepEqual(detail.translations, { "zh-CN": { name: "审阅名称", description: "中文描述" } });
   assert.deepEqual(detail.overviewTranslations, { "zh-CN": "作者概述", fr: "Présentation du réviseur" });
-  const { readme, overviewTranslations, ...summary } = detail;
+  const { readme, overviewTranslations, health, review, history, ...summary } = detail;
+  assert.ok(health);
+  assert.equal(review, undefined);
+  assert.equal(history, undefined);
   assert.deepEqual(index.plugins, [summary]);
   // Old consumers still use the same string fields and installation pin.
   assert.equal(typeof summary.name, "string"); assert.equal(typeof summary.description, "string");

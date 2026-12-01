@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-jj-companion",
-    "version": "0.1.1",
-    "resolved": "https://registry.npmjs.org/paseo-jj-companion/-/paseo-jj-companion-0.1.1.tgz",
-    "integrity": "sha512-qK2gubyWZIjYqO7KMI2EG62d+OUpHdchgksw53rEYTSY++xjRa2UIkSjranQnmGxqiLFJOn1nCYgpDL3umyYcQ=="
+    "version": "0.1.2",
+    "resolved": "https://registry.npmjs.org/paseo-jj-companion/-/paseo-jj-companion-0.1.2.tgz",
+    "integrity": "sha512-f0TWhOuavwIZCpRuDAPkqE8DvkNdIaTFTIMxn+4Bw6jpzbTubMLu/kq+CdoJOD4obJcMm8+Sz7IQpg5WEo66cA=="
   },
   "repository": {
     "url": "https://github.com/wuzzeb/jj-companion-paseo",
-    "commit": "8e49647db1f16cd9b8f9b49253ce247447ec7b03"
+    "commit": "6d1a4eaf3b0538824f86da7650e92eddba2eee68"
   },
   "categories": [
     "workspaces",
@@ -19,5 +19,5 @@
   "submittedAt": "2026-11-17T17:04:26Z",
   "submittedBy": "wuzzeb",
   "publishedAt": "2026-11-17T18:01:53Z",
-  "reviewedAt": "2026-11-17T18:01:53Z"
+  "reviewedAt": "2026-11-30T17:16:56Z"
 }

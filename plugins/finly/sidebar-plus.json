@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/finly/paseo-sidebar-plus.git",
-    "commit": "5c95921928eb4e3e7a01f23114a7fa3281bdcba6",
-    "tag": "v0.3.0"
+    "commit": "1883801c1480a86e79b2db6d16b3f3eb26256bfe",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/finly/paseo-sidebar-plus",
-    "commit": "5c95921928eb4e3e7a01f23114a7fa3281bdcba6"
+    "commit": "1883801c1480a86e79b2db6d16b3f3eb26256bfe"
   },
   "categories": [
     "sidebar"
@@ -16,5 +16,38 @@
   "submittedAt": "2026-11-26T08:35:53Z",
   "submittedBy": "finly",
   "publishedAt": "2026-11-26T10:04:20Z",
-  "reviewedAt": "2026-11-28T16:06:03Z"
+  "reviewedAt": "2026-12-01T10:04:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3913",
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Reviewed tree is pinned to commit 1883801c, which tag v0.4.0 identifies." },
+      { "id": "update-diff", "summary": "Changes since v0.3.0 are sidebar view options, header tooltips, collapse all, translations, and removal of an unused dev dependency." },
+      { "id": "dependencies", "summary": "No runtime dependencies; all packages are development-only and fixed by package-lock.json." },
+      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code." },
+      { "id": "execution", "summary": "Runs no subprocesses and evaluates no generated or remote code." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Reads workspaces, projects, and hosts, and renames, pins, labels, or archives workspaces when you choose that action.",
+        "details": "client/workspace-actions.tsx and client/bulk-archive.tsx call paseo.workspaces.ref(...) actions; bulk archive needs an explicit selection and confirm."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Plugin settings",
+        "summary": "Saves groups, order, appearance, and display preferences in host plugin settings, and filters and collapsed state on each device.",
+        "details": "index.server.ts registers settings from shared/groups.ts, shared/appearance.ts, shared/display-settings.ts, shared/workspace-order.ts and shared/pinned-order.ts."
+      },
+      {
+        "id": "cap.external-links",
+        "label": "Opens links",
+        "summary": "Opens a pull request link in your browser when you press it.",
+        "details": "client/pull-request-fields.tsx calls openExternalUrl(url) on press."
+      }
+    ]
+  }
 }

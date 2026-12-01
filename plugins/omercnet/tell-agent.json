@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-tell-agent",
-    "version": "2.0.3",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-tell-agent/-/paseo-tell-agent-2.0.3.tgz",
-    "integrity": "sha512-anj+fT09xGq9KZIh/P8QAUdgC0ZXFWVC+UNqrN3hYrotqD6UHxci1PcSMFNsoiAEAv9S9sQ+bkHBgsnUxudGCg=="
+    "version": "2.0.4",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-tell-agent/-/paseo-tell-agent-2.0.4.tgz",
+    "integrity": "sha512-ZE+z5ZPkj7zno+8ZpECb1M6msiUh84E5WcswyqvwecEeQI54HlkvGz6XTZ/4WzVwkMhjzjQuZ7Pb5NAJ59L/yQ=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/tell-agent",
-    "commit": "1ee1ca1892baf2c332fecbc5fcb98fa69e14e707"
+    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
   },
   "categories": [
     "orchestration"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-11-20T23:17:41Z",
+  "reviewedAt": "2026-11-30T17:15:14Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/tell-agent/docs/images/tell-agent-picker.png",

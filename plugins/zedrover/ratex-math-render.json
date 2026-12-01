@@ -17,12 +17,70 @@
   "submittedAt": "2026-09-22",
   "submittedBy": "ZedRover",
   "publishedAt": "2026-09-22",
-  "reviewedAt": "2026-12-01T07:47:47Z",
+  "reviewedAt": "2026-12-01T10:04:24Z",
   "listing": {
     "name": "RaTeX",
     "media": [
       "https://raw.githubusercontent.com/ZedRover/ratex-paseo/0edeec1573d18bac57997cad49bdc5af166417a4/assets/screenshot-chat.png",
       "https://raw.githubusercontent.com/ZedRover/ratex-paseo/0edeec1573d18bac57997cad49bdc5af166417a4/assets/screenshot-scratchpad.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3908",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity hash and npm metadata.",
+        "details": "ratex-math-render@0.1.10 published by GitHub Actions trusted publishing from gitHead 6fb51fa535f8284b9fc7e12a10059bb45ced364a."
+      },
+      {
+        "id": "diff",
+        "summary": "Changes from 0.1.9 are limited to render batching, streaming performance, and the screen/sidebar API migration.",
+        "details": "Bundled ratex_wasm_bg.wasm, server/vendor/ratex-wasm-bytes.ts, fonts and build scripts are byte-identical to 0.1.9; new file shared/render-batch.ts."
+      },
+      {
+        "id": "install",
+        "summary": "No dependency installation is needed for the npm artifact.",
+        "details": "scripts/prepare-plugin.mjs runs npm ci only when package-lock.json exists, which the npm tarball does not ship; ratex-wasm 0.1.14 is bundled under node_modules."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source ships as readable TypeScript.",
+        "details": "The only opaque payloads are the RaTeX WASM binary and embedded KaTeX fonts, unchanged from the previously reviewed version."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Chat rendering",
+        "summary": "Renders messages that contain complete LaTeX formulas with its own Markdown renderer.",
+        "details": "Timeline transformer in index.client.tsx using hasCompleteMath from shared/math.ts; client/message.tsx renders the message."
+      },
+      {
+        "id": "cap.daemon-rpc",
+        "label": "Daemon rendering",
+        "summary": "Sends formula TeX, display mode and color to the plugin's daemon side, which typesets them with bundled WASM.",
+        "details": "ratex.render and ratex.render-batch RPCs in shared/ratex.ts handled by server/render.ts and server/ratex.ts; formulas over 4096 characters are rejected."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Open files",
+        "summary": "Clicking a file link in a formula message asks Paseo to open that file in the workspace.",
+        "details": "client/open-file.ts and shared/file-link.ts; web only."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Reads app settings",
+        "summary": "Reads Paseo's stored Appearance text sizes on web and desktop to size formula messages.",
+        "details": "client/appearance.ts reads the @paseo:app-settings key from localStorage."
+      }
     ]
   }
 }

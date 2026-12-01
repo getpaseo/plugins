@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "756712014ca56d629a96b0968d2bb4d464cc910f",
-    "tag": "v0.3.4"
+    "commit": "71eefbd761a24328a248ebfa694dfcf88e1b04dd",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "756712014ca56d629a96b0968d2bb4d464cc910f"
+    "commit": "71eefbd761a24328a248ebfa694dfcf88e1b04dd"
   },
   "categories": [
     "orchestration",
@@ -19,5 +19,39 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-01T04:03:30Z"
+  "reviewedAt": "2026-12-01T10:06:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3932",
+    "platforms": ["desktop", "web", "ios", "android"],
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Pinned commit 71eefbd exists on the author's repository and tag v0.4.1 points at it." },
+      { "id": "dependencies", "summary": "The plugin has no runtime dependencies and needs no install or build step." },
+      { "id": "obfuscation", "summary": "Source is plain readable TypeScript with no bundled or obfuscated code." },
+      { "id": "network", "summary": "The plugin makes no external network requests." },
+      { "id": "execution", "summary": "No subprocesses, eval or remote code." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent configuration",
+        "summary": "Adds team instructions and roster tools to top-level agents and fills in model, thinking level and provider options for role subagents.",
+        "details": "index.server.ts registers agent create/open hooks; server/hooks.ts fills unset model, thinkingOptionId, modeId and providerOptions from the role's model pool, applying a session mode only when the user configured one; server/tools.ts exposes team_get_roster and team_update_member_model."
+      },
+      {
+        "id": "cap.providers",
+        "label": "Provider catalog",
+        "summary": "Reads the host's ready providers and models to pick a model for each role.",
+        "details": "server/provider-catalog-cache.ts and server/rpc.ts query the Paseo host catalog; shared/catalog-defaults.ts selects models and allows the high-cost codex/auto/gpt-6.2-astra only for the advisor default pool."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Plugin settings",
+        "summary": "Stores team presets and roles in Paseo plugin settings.",
+        "details": "shared/settings.ts defines the v4 settings schema and migrates earlier versions in place, adding an empty additionalModels list to each member."
+      }
+    ]
+  }
 }

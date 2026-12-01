@@ -1,0 +1,55 @@
+{
+  "id": "wimrhei/graphite-blue-theme",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/WimRhei/paseo-graphite-blue-theme.git",
+    "commit": "0a44654c2f75836a09da8e0c1b2a5213c85bddd8"
+  },
+  "repository": {
+    "url": "https://github.com/WimRhei/paseo-graphite-blue-theme",
+    "commit": "0a44654c2f75836a09da8e0c1b2a5213c85bddd8"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-01T13:19:00Z",
+  "submittedBy": "WimRhei",
+  "publishedAt": "2026-12-01T14:02:14Z",
+  "reviewedAt": "2026-12-01T14:02:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3957",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 0a44654c, the head of main at review."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies; the only packages are development-only type tools fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "One short, readable TypeScript file with no bundled or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs no commands and has no server component."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.theme",
+        "label": "Theme",
+        "summary": "Adds the Graphite Blue dark color theme to Paseo's theme picker.",
+        "details": "index.client.ts calls client.addTheme with fixed color values only."
+      }
+    ]
+  }
+}

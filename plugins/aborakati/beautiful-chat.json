@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ABorakati/beautiful-chat.git",
-    "commit": "42b61d8301b5400a67821bbbfcf99fa8b681dc37"
+    "commit": "2879830bba15e94dc01efb438e22b5995313ace6"
   },
   "repository": {
     "url": "https://github.com/ABorakati/beautiful-chat",
-    "commit": "42b61d8301b5400a67821bbbfcf99fa8b681dc37"
+    "commit": "2879830bba15e94dc01efb438e22b5995313ace6"
   },
   "categories": [
     "utils"
@@ -18,14 +18,14 @@
   "reviewedAt": "2026-09-15",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/42b61d8301b5400a67821bbbfcf99fa8b681dc37/images/hero.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/42b61d8301b5400a67821bbbfcf99fa8b681dc37/images/thread.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/42b61d8301b5400a67821bbbfcf99fa8b681dc37/docs/images/tool-bash.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/42b61d8301b5400a67821bbbfcf99fa8b681dc37/docs/images/tool-read.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/42b61d8301b5400a67821bbbfcf99fa8b681dc37/docs/images/tool-image.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/42b61d8301b5400a67821bbbfcf99fa8b681dc37/docs/images/tool-edit.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/42b61d8301b5400a67821bbbfcf99fa8b681dc37/docs/images/tool-thinking.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/42b61d8301b5400a67821bbbfcf99fa8b681dc37/docs/images/tool-mcp.png"
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2879830bba15e94dc01efb438e22b5995313ace6/images/hero.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2879830bba15e94dc01efb438e22b5995313ace6/images/thread.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2879830bba15e94dc01efb438e22b5995313ace6/docs/images/tool-bash.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2879830bba15e94dc01efb438e22b5995313ace6/docs/images/tool-read.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2879830bba15e94dc01efb438e22b5995313ace6/docs/images/tool-image.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2879830bba15e94dc01efb438e22b5995313ace6/docs/images/tool-edit.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2879830bba15e94dc01efb438e22b5995313ace6/docs/images/tool-thinking.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2879830bba15e94dc01efb438e22b5995313ace6/docs/images/tool-mcp.png"
     ],
     "description": "Restyles the chat stream with themed, syntax-highlighted cards for tool calls, reasoning, prompts, and replies."
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-quick-tools.git",
-    "commit": "7556f14dcfe813a643e6048e4f613b8b60db34fa",
-    "tag": "v0.1.0"
+    "commit": "cc72e14f9429b9e26124dc5d4c5915168db414e5",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-quick-tools",
-    "commit": "7556f14dcfe813a643e6048e4f613b8b60db34fa"
+    "commit": "cc72e14f9429b9e26124dc5d4c5915168db414e5"
   },
   "categories": [
     "utils",
@@ -17,17 +17,33 @@
   "submittedAt": "2026-12-01T07:47:57Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T10:03:48Z",
-  "reviewedAt": "2026-12-01T10:03:48Z",
+  "reviewedAt": "2026-12-01T12:02:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3915",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3933",
     "notes": [],
     "passed": [
-      { "id": "integrity", "summary": "Pinned commit exists on the source repository and tag v0.1.0 resolves to it." },
-      { "id": "dependencies", "summary": "No runtime dependencies to install; code imports only Paseo host modules and Node built-ins." },
-      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified or generated code." },
-      { "id": "remote-code", "summary": "No eval, dynamic code loading, subprocesses or outbound network requests." }
+      {
+        "id": "integrity",
+        "summary": "Pinned commit exists on the source repository and tag v0.1.1 resolves to it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies to install; code imports only Paseo host modules and Node built-ins."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "remote-code",
+        "summary": "No eval, dynamic code loading, subprocesses or outbound network requests."
+      },
+      {
+        "id": "diff",
+        "summary": "Changes since v0.1.0 are limited to the package version and README version badges; no code changes."
+      }
     ],
     "capabilities": [
       {

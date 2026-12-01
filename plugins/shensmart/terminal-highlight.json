@@ -1,0 +1,47 @@
+{
+  "id": "shensmart/terminal-highlight",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/shensmart/terminal-highlight.git",
+    "commit": "68a4ea218bb19bd694725c052cc03bb8168ac116",
+    "tag": "v0.0.2"
+  },
+  "repository": {
+    "url": "https://github.com/shensmart/terminal-highlight",
+    "commit": "68a4ea218bb19bd694725c052cc03bb8168ac116"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-01T07:45:47Z",
+  "submittedBy": "shensmart",
+  "publishedAt": "2026-12-01T12:02:10Z",
+  "reviewedAt": "2026-12-01T12:02:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3903",
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Reviewed tree is pinned to commit 68a4ea21, which tag v0.0.2 identifies." },
+      { "id": "dependencies", "summary": "No runtime npm dependencies; development packages are fixed by package-lock.json and the Python re2 package is pinned with hashes." },
+      { "id": "obfuscation", "summary": "Plain TypeScript and Python source with no bundled, minified, or obfuscated code." },
+      { "id": "network", "summary": "Makes no network requests." },
+      { "id": "execution", "summary": "Starts Python in isolated mode with argument arrays, so workspace files and PYTHONPATH cannot replace its modules." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Terminal relay",
+        "summary": "Wraps newly opened terminals in a local Python relay that colors matching output.",
+        "details": "index.server.ts sets wrap: [python, \"-I\", \"-c\", highlightSource] using the venv at ~/.local/share/paseo-terminal-highlight/venv; rule previews run the same script with --preview and a 5 s timeout."
+      },
+      {
+        "id": "cap.terminal",
+        "label": "Sees terminal text",
+        "summary": "The relay reads terminal input and output on the host to apply highlight rules, without recording or sending it.",
+        "details": "server/highlight.py relays the PTY and writes only match statistics to ~/.cache/paseo-terminal-highlight/<pid>.json."
+      }
+    ]
+  }
+}

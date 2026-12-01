@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "16daa64bed34d654f8a9f68a73b7991d19269290",
-    "tag": "v0.18.1.2"
+    "commit": "ee1fa8f98888231e48b2d62eb6ef81860fb27c8a",
+    "tag": "v0.18.2.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "16daa64bed34d654f8a9f68a73b7991d19269290"
+    "commit": "ee1fa8f98888231e48b2d62eb6ef81860fb27c8a"
   },
   "categories": [
     "utils"
@@ -16,23 +16,74 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-11-29T14:03:06Z",
+  "reviewedAt": "2026-12-01T16:40:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-card.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-pill.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-sheet-narrow.png",
-      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/16daa64bed34d654f8a9f68a73b7991d19269290/docs/images/what-i-said-month-light.png"
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/16daa64bed34d654f8a9f68a73b7991d19269290/docs/images/what-i-said-month-light.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/ee1fa8f98888231e48b2d62eb6ef81860fb27c8a/docs/images/b-01-search-results-wide.png"
     ],
     "translations": {
       "zh-CN": {
         "name": "Clear Chat",
-        "description": "回答卡片：回复里有字母选项题时，用卡片选题或自己写答案，预览后发送；另有「我说的话」整页：左边栏打开的整页是一本日历，按每天发的消息多少上色，点任何一天列出那天你发的消息，点一行打开那条消息所在的对话，每行都能复制或引用。不绘制对话。"
+        "description": "回答卡片：回复里有字母选项题时，用卡片选题或自己写答案，预览后发送，5 秒内可以撤销；另有「我说的话」整页：一本按每天发的消息多少上色的日历，点一天列出那天你发的消息，可以搜索你说过的话、只看你答过的题，顶上列出还没答的题，点一行打开那个对话，每行都能复制或引用。不绘制对话。"
       },
       "ja": {
         "name": "Clear Chat",
-        "description": "回答カード：返信にアルファベットの選択肢があるとき、カードで選ぶか自分で書き、プレビューして送信します。「自分の発言」は、サイドバーから開くカレンダーで、送ったメッセージの多い日ほど濃く表示し、日を選ぶとその日のメッセージを一覧し、行を押すとその会話が開き、各行をコピーまたは引用できます。会話は描きません。"
+        "description": "回答カード：返信にアルファベットの選択肢があるとき、カードで選ぶか自分で書き、プレビューして送信します。送信は 5 秒以内なら取り消せます。「自分の発言」は、送ったメッセージの多い日ほど濃く表示するカレンダーで、日を選ぶとその日のメッセージを一覧し、発言の検索、答えた質問だけの表示、未回答の質問の一覧ができます。行を押すとその会話が開き、各行をコピーまたは引用できます。会話は描きません。"
       }
     }
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3967",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v0.18.2.1 resolves to the pinned commit ee1fa8f, which descends from the previous pin 16daa64."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; the lockfile changes only the package version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "remote-code",
+        "summary": "The new search, decision and unanswered-question code adds no network requests, subprocesses, eval or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Conversation history",
+        "summary": "Reads the messages you sent and agent replies across this host's conversations to build the calendar, search, decisions and unanswered-question lists.",
+        "details": "Paseo timeline API plus a read-only node:sqlite read of Hermes state.db files under ~/.hermes (server/history-reader.ts, server/search-timeline.ts, server/unanswered-questions.ts)."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local history archive",
+        "summary": "Keeps an archive of your messages and decisions on the daemon host and refreshes it every 30 minutes in the background.",
+        "details": "<PASEO_HOME>/plugin-data/clear-chat/history (server/history-archive.ts); scheduled by server/archive-scheduler.ts after a client call or agent turn hands the plugin its host API."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Answer card and screens",
+        "summary": "Adds an answer card under replies with lettered questions, a What I said screen and a settings page; a send can be undone for five seconds.",
+        "details": "client/components/option-card.tsx, client/components/my-messages-screen.tsx, client/settings-page.tsx."
+      }
+    ]
   }
 }

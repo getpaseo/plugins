@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-quick-tools.git",
-    "commit": "7556f14dcfe813a643e6048e4f613b8b60db34fa",
+    "commit": "cc72e14f9429b9e26124dc5d4c5915168db414e5",
     "tag": "v0.1.0"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-quick-tools",
-    "commit": "7556f14dcfe813a643e6048e4f613b8b60db34fa"
+    "commit": "cc72e14f9429b9e26124dc5d4c5915168db414e5"
   },
   "categories": [
     "utils",
@@ -24,10 +24,22 @@
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/3915",
     "notes": [],
     "passed": [
-      { "id": "integrity", "summary": "Pinned commit exists on the source repository and tag v0.1.0 resolves to it." },
-      { "id": "dependencies", "summary": "No runtime dependencies to install; code imports only Paseo host modules and Node built-ins." },
-      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified or generated code." },
-      { "id": "remote-code", "summary": "No eval, dynamic code loading, subprocesses or outbound network requests." }
+      {
+        "id": "integrity",
+        "summary": "Pinned commit exists on the source repository and tag v0.1.0 resolves to it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies to install; code imports only Paseo host modules and Node built-ins."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "remote-code",
+        "summary": "No eval, dynamic code loading, subprocesses or outbound network requests."
+      }
     ],
     "capabilities": [
       {

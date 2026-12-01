@@ -1,0 +1,14 @@
+{
+  "issue": 3940,
+  "title": "Dev container host",
+  "submittedBy": "lmgarret",
+  "source": {
+    "kind": "npm",
+    "package": "@lmgarret/paseo-devcontainer-plugin",
+    "version": "0.3.0"
+  },
+  "categories": [
+    "daemon-management",
+    "workspaces"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "issue": 3972,
+  "title": "Update Atrium to v0.8.0",
+  "submittedBy": "Mr-DooSun",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/Mr-DooSun/atrium",
+    "ref": "5780d96f0cc26e642013495b02dc7eeb288b5c33"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces",
+    "orchestration",
+    "utils"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "wlecki/noctalia-sync",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/paseo-noctalia-sync.git",
+    "commit": "fec3341d116f208d7175753b47ffbda2eb0ff4db",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/paseo-noctalia-sync",
+    "commit": "fec3341d116f208d7175753b47ffbda2eb0ff4db"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-01T13:18:20Z",
+  "submittedBy": "wlecki",
+  "publishedAt": "2026-12-01T14:02:07Z",
+  "reviewedAt": "2026-12-01T14:02:07Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3955",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit fec3341d, which tag v1.0.0 identifies."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies to install; all packages are development-only and fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs no subprocesses, makes no network requests, and evaluates no generated or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Reads a local file",
+        "summary": "Reads the palette file Noctalia writes on the daemon host once per second and sends valid colors to connected clients.",
+        "details": "server/read-palette.ts opens $XDG_STATE_HOME/noctalia-paseo/palette.json read-only, caps it at 4 KB and validates it with a hex-color schema in shared/palette.ts."
+      },
+      {
+        "id": "cap.theme",
+        "label": "Adds a theme",
+        "summary": "Adds a Noctalia theme to Settings → Appearance that updates when the palette changes.",
+        "details": "index.client.ts calls client.addTheme and replaces it on each paletteUpdates event."
+      }
+    ]
+  }
+}

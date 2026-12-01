@@ -1,0 +1,76 @@
+{
+  "id": "nexmoe/conductor-theme",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/nexmoe/paseo-conductor-theme.git",
+    "commit": "e963205723cd4603943c862a5b51c9e2d2ca20a8"
+  },
+  "repository": {
+    "url": "https://github.com/nexmoe/paseo-conductor-theme",
+    "commit": "e963205723cd4603943c862a5b51c9e2d2ca20a8"
+  },
+  "categories": [
+    "themes",
+    "extras"
+  ],
+  "submittedAt": "2026-12-01T12:56:34Z",
+  "submittedBy": "nexmoe",
+  "publishedAt": "2026-12-01T14:02:06Z",
+  "reviewedAt": "2026-12-01T14:02:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3951",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit e9632057 on nexmoe/paseo-conductor-theme."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Dependencies are fixed by package-lock.json, all from registry.npmjs.org, and installed with npm ci --omit=dev --ignore-scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "remote-code",
+        "summary": "Downloads and runs no remote code; the layout check uses a headless shell only if one is already installed."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Restyles the app",
+        "summary": "Adds a light theme and restyles the workspace, chat and composer on desktop and web.",
+        "details": "client.addTheme in index.client.ts; DOM restyling in client/web.ts and client/chat/web/*."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Reads agent timelines",
+        "summary": "Reads the latest agent turn to build file recaps and adds a recap row to the timeline.",
+        "details": "timeline.refetch in server/turn.ts and client/chat/steps.ts; agent.timeline.append in index.server.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands in the agent's workspace to list files changed during a turn.",
+        "details": "execFile(\"git\", ...) without a shell in server/worktree-changes.ts; chrome-headless-shell is spawned by server/page-check.ts only when already present in the plugin cache."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Reads and stores files",
+        "summary": "Reads image files referenced in chat for previews and stores rendered HTML pages in its plugin cache folder.",
+        "details": "server/image.ts reads png/jpg/gif/webp files up to 12 MiB, not limited to the workspace; server/html.ts writes <PASEO_HOME>/plugin-cache/paseo-mineral-light/pages/."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent tools",
+        "summary": "New agents get preapproved html_render and html_preview tools from a local token-protected server, plus matching system prompt instructions.",
+        "details": "server/html.ts listens on 127.0.0.1 and adds an MCP server, toolPolicy preapproval (claude, codex, opencode) and a system prompt section in the agent.create.before hook."
+      }
+    ]
+  }
+}

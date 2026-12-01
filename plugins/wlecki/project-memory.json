@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-project-memory.git",
-    "commit": "55e9c7a2af760f3362e41ac5bd607c2f187621a6"
+    "commit": "dd5f181864a0c6b934189f6500d8f74b7fbbfe2e",
+    "tag": "v1.2.2"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-project-memory",
-    "commit": "55e9c7a2af760f3362e41ac5bd607c2f187621a6"
+    "commit": "dd5f181864a0c6b934189f6500d8f74b7fbbfe2e"
   },
   "categories": [
     "orchestration",
@@ -16,5 +17,38 @@
   "submittedAt": "2026-11-30T18:08:07Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-11-30T22:03:40Z",
-  "reviewedAt": "2026-11-30T22:03:40Z"
+  "reviewedAt": "2026-12-01T10:03:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3926",
+    "platforms": ["desktop", "web", "ios", "android"],
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Tag v1.2.2 resolves to the pinned commit dd5f181, and the diff from the previous pin 55e9c7a changes only documentation and version numbers." },
+      { "id": "dependencies", "summary": "No runtime dependencies are installed; all packages are development-only." },
+      { "id": "obfuscation", "summary": "Readable TypeScript source with no bundled or obfuscated code." },
+      { "id": "remote-code", "summary": "No network requests, eval, or remote code." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Reads and writes Markdown memory files in the plugin's data folder inside the Paseo home on the daemon machine.",
+        "details": "server/store.ts writes under PASEO_HOME (default ~/.paseo)/plugin-data/project-memory; server/rollout.ts reads an optional rollout.json there."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent instructions",
+        "summary": "Adds project memory to agent system prompts and gives agents tools to read and save memories.",
+        "details": "server/hook.ts, server/prompt.ts and server/tools.ts; prompts tell agents to create AGENTS.md and a CLAUDE.md importing it when missing, and Claude agents get CLAUDE_CODE_DISABLE_AUTO_MEMORY set when the setting is on."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Opens the memory folder in the system file manager when you press Open folder.",
+        "details": "server/handlers.ts:169 spawns open (macOS) or xdg-open with the folder path as an argument, without a shell."
+      }
+    ]
+  }
 }

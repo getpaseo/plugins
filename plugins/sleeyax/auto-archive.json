@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "f71d9d17e701edef08f235c54d9c3a0b4b152914",
-    "tag": "auto-archive-v0.1.1",
+    "commit": "73a00ff48d8e64cf7368f071f52571a7f603cede",
+    "tag": "auto-archive-v0.2.0",
     "pluginPath": "plugins/auto-archive"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "f71d9d17e701edef08f235c54d9c3a0b4b152914"
+    "commit": "73a00ff48d8e64cf7368f071f52571a7f603cede"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,49 @@
   "submittedAt": "2026-11-28T15:57:09Z",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-11-28T16:05:31Z",
-  "reviewedAt": "2026-11-28T16:05:31Z"
+  "reviewedAt": "2026-12-01T12:03:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3943",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit exists on the source repository and tag auto-archive-v0.2.0 resolves to it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and Node built-ins."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "No outbound network requests, eval or dynamic code loading."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspaces",
+        "label": "Archives workspaces",
+        "summary": "Archives idle workspaces that match your settings, after you confirm a Preview sweep or turn on Auto-sweep.",
+        "details": "server/sweeper.ts calls paseo.workspaces.archive (server/paseo-host.ts). Auto-sweep is off by default (shared/settings.ts); the timer in index.server.ts only runs while it is on. Before each archive it re-checks that no agent is busy and, for Paseo-created worktrees, that git shows no uncommitted or unpushed work. Archiving a Paseo worktree deletes its directory and keeps the branch. It can also write archive-time metadata to the workspace (stampMetadata, on by default)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git status and git rev-list in worktrees it checks.",
+        "details": "server/git.ts uses execCommand(\"git\", [\"-C\", dir, ...]) without a shell and with a 15 second timeout; no fetch or write commands."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data file",
+        "summary": "Keeps the list of recently archived workspaces in a JSON file in the Paseo plugin data directory.",
+        "details": "server/history-store.ts writes <PASEO_HOME>/plugin-data/auto-archive/archived.json via a temporary file and rename."
+      }
+    ]
+  }
 }

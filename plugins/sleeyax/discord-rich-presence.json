@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "c511fa81bebcf5fa1590f2b0dea75344c324148a",
-    "tag": "discord-rich-presence-v0.2.0",
+    "commit": "5330d82e3a31d611cda3b4f5a8ac1a5e20d46a81",
+    "tag": "discord-rich-presence-v0.4.0",
     "pluginPath": "plugins/discord-rich-presence"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "c511fa81bebcf5fa1590f2b0dea75344c324148a"
+    "commit": "5330d82e3a31d611cda3b4f5a8ac1a5e20d46a81"
   },
   "categories": [
     "extras"
@@ -17,12 +17,66 @@
   "submittedAt": "2026-09-11",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-09-11",
-  "reviewedAt": "2026-10-08",
+  "reviewedAt": "2026-12-01T12:03:38Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/sleeyax/paseo-plugins/41ff25de85931953ace4daa1a7923e20823514c5/plugins/discord-rich-presence/docs/screenshots/presence2.png",
       "https://raw.githubusercontent.com/sleeyax/paseo-plugins/41ff25de85931953ace4daa1a7923e20823514c5/plugins/discord-rich-presence/docs/screenshots/presence1.png",
       "https://raw.githubusercontent.com/sleeyax/paseo-plugins/41ff25de85931953ace4daa1a7923e20823514c5/plugins/discord-rich-presence/docs/screenshots/presence3.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3946",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 5330d82e, which tag discord-rich-presence-v0.4.0 identifies."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Compared with v0.2.0: code changes only one SDK import path; the rest is the manifest name, Paseo 0.13 requirement and documentation."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; all packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs no subprocesses and evaluates no code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Discord activity",
+        "summary": "Sends your current project, workspace name and agent status to the local Discord app, which shows it on your Discord profile.",
+        "details": "server/discord.ts connects to Discord's local IPC socket (discord-ipc-N under XDG_RUNTIME_DIR, TMPDIR, TMP, TEMP or /tmp, including Snap and Flatpak paths) with node:net and sends SET_ACTIVITY built by shared/presence.ts; the detail level (Detailed, Projects only, Hidden, off) controls what is named."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Daemon connection",
+        "summary": "Opens its own connection to the Paseo daemon, using the daemon password from the environment when set.",
+        "details": "server/daemon.ts reads PASEO_HOST/PASEO_LISTEN, $PASEO_HOME/paseo.pid and the daemon config to find the address, and PASEO_PASSWORD for the password, then uses @getpaseo/client over WebSocket."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Reads workspaces and agents",
+        "summary": "Reads workspaces, projects and agent states from the daemon to build the presence.",
+        "details": "Subscribes to workspace and agent updates in server/daemon.ts; shared/snapshot.ts reduces them to the most recently active project."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Plugin settings",
+        "summary": "Saves the on/off switch, detail levels, per-project levels and Discord application ID in host plugin settings.",
+        "details": "shared/settings.ts defines the settings document; per-project levels are keyed by project path."
+      }
     ]
   }
 }

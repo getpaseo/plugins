@@ -287,7 +287,17 @@ a directory client is that same entry with `readme` (Markdown).
 }
 ```
 
-Optional fields: `license` (string), `author.name`, `author.npm`,
+Optional fields on `registry`: `reviewPolicyUrl` (HTTPS link to the registry's review policy).
+
+Optional fields on each listing: `license` (string), `requirements` (`{ "paseo": ">=0.8.0" }`),
+`author.name`, `author.npm`, `author.bio`, `author.website`, `links` (`[{ "label", "url", "icon?" }]`),
+`funding` (`[{ "url", "platform?", "label?" }]`), `scorecardSummary` (`{ "health"?: { "grade" }, "review"?: { "status", "score", "noteCount?" } }`),
+
+Detail documents (`plugins/<owner>/<slug>.json`) may also include `health` (`{ "grade", "summary", "signals": [{ "id", "label?", "summary" }] }`),
+`review` (`{ "status", "score", "reviewedAt?", "reviewUrl?", "policyUrl?", "platforms?", "notes", "passed", "capabilities" }`),
+and `history` (`[{ "label", "kind", "version?", "commit?", "tag?", "publishedAt", "url?", "reviewUrl?" }]`).
+
+Other optional fields:
 `repository.commit` (full commit SHA), `icon` (HTTPS PNG URL), and `installs`
 (nonnegative integer). Media are HTTPS URLs whose paths end in the extensions
 `png`, `jpg`, `jpeg`, `webp`, `gif`, `mp4`, or

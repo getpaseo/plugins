@@ -8,6 +8,10 @@ export interface VersionDoc {
   version: string;
   description?: string;
   license?: string;
+  homepage?: string;
+  bugs?: string | { url?: string };
+  funding?: string | { url?: string; type?: string } | Array<string | { url?: string; type?: string }>;
+  engines?: Record<string, string>;
   author?: string | { name?: string; email?: string; url?: string };
   maintainers?: { name: string; email?: string }[];
   _npmUser?: { name: string; trustedPublisher?: unknown };

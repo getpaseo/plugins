@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "e5ea056c6381acdbd554c7acd51e03c4bb40d160",
-    "tag": "catppuccin-theme-v0.1.0",
+    "commit": "ebfd6e6b61190a3abd13d75be907a225c243ad39",
+    "tag": "catppuccin-theme-v0.2.1",
     "pluginPath": "plugins/catppuccin-theme"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "e5ea056c6381acdbd554c7acd51e03c4bb40d160"
+    "commit": "ebfd6e6b61190a3abd13d75be907a225c243ad39"
   },
   "categories": [
     "themes"
@@ -17,13 +17,49 @@
   "submittedAt": "2026-10-07",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-10-06",
-  "reviewedAt": "2026-10-07",
+  "reviewedAt": "2026-12-01T12:03:00Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/e5ea056c6381acdbd554c7acd51e03c4bb40d160/plugins/catppuccin-theme/docs/screenshots/latte.png",
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/e5ea056c6381acdbd554c7acd51e03c4bb40d160/plugins/catppuccin-theme/docs/screenshots/frappe.png",
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/e5ea056c6381acdbd554c7acd51e03c4bb40d160/plugins/catppuccin-theme/docs/screenshots/macchiato.png",
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/e5ea056c6381acdbd554c7acd51e03c4bb40d160/plugins/catppuccin-theme/docs/screenshots/mocha.png"
+      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/ebfd6e6b61190a3abd13d75be907a225c243ad39/plugins/catppuccin-theme/docs/screenshots/latte.png",
+      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/ebfd6e6b61190a3abd13d75be907a225c243ad39/plugins/catppuccin-theme/docs/screenshots/frappe.png",
+      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/ebfd6e6b61190a3abd13d75be907a225c243ad39/plugins/catppuccin-theme/docs/screenshots/macchiato.png",
+      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/ebfd6e6b61190a3abd13d75be907a225c243ad39/plugins/catppuccin-theme/docs/screenshots/mocha.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3947",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit ebfd6e6b, which tag catppuccin-theme-v0.2.1 identifies."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install scripts; all packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs no commands; the plugin only registers four color themes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "App themes",
+        "summary": "Adds four Catppuccin color themes that you can pick under Settings, Appearance.",
+        "details": "index.client.ts calls client.addTheme for Latte, Frappé, Macchiato and Mocha; there is no server entry."
+      }
     ]
   }
 }

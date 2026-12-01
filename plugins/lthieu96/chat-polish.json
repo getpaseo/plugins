@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lthieu96/paseo-chat-polish.git",
-    "commit": "f7b5397e81f58f07188dd40a563c19dade409e99",
-    "tag": "v0.18.0"
+    "commit": "4b0221af2224fdb88bfd96364ccc93e65c69e26f",
+    "tag": "v0.18.1"
   },
   "repository": {
     "url": "https://github.com/lthieu96/paseo-chat-polish",
-    "commit": "f7b5397e81f58f07188dd40a563c19dade409e99"
+    "commit": "4b0221af2224fdb88bfd96364ccc93e65c69e26f"
   },
   "categories": [
     "themes",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-10-15T09:56:56Z",
   "submittedBy": "lthieu96",
   "publishedAt": "2026-10-15T10:09:22Z",
-  "reviewedAt": "2026-12-01T08:03:27Z",
+  "reviewedAt": "2026-12-01T12:02:50Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/chat.png",
@@ -29,6 +29,72 @@
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/rich-text.png",
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/messages.png",
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/image-stacks.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3930",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 4b0221af, which tag v0.18.1 identifies."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Compared with v0.18.0: one file-chip display fix and a version bump."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Dependencies are fixed by package-lock.json, all from registry.npmjs.org, and installed with lifecycle scripts disabled."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "remote-code",
+        "summary": "The optional headless browser download is started by the user and checked against a pinned SHA-256 hash."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Restyles the app",
+        "summary": "Changes how the chat, composer, sidebar and window look by editing Paseo's page on desktop and web.",
+        "details": "Timeline transformers and renderers plus DOM restyling in client/web/*; a theme registered from client/theme-registry.ts."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Reads agent timelines",
+        "summary": "Reads agent timelines, agents and provider models to build step rows, recaps and agent or model mentions.",
+        "details": "paseo.agents.list, paseo.providers.snapshot and timeline.refetch in server/composer.ts, server/turn.ts and client/steps.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Reads and stores files",
+        "summary": "Reads image and HTML files referenced in replies from the host, and keeps settings, a prompt stash and caches in its plugin cache folder.",
+        "details": "server/image.ts reads referenced images up to 12 MiB, not limited to the workspace; server/composer.ts writes <PASEO_HOME>/plugin-cache/paseo-chat-polish/stash.json and stash-images/."
+      },
+      {
+        "id": "cap.network",
+        "label": "Downloads assets",
+        "summary": "Downloads icon packages from npm and, only when you press Download, Chrome for Testing's headless shell from Google storage.",
+        "details": "server/icons.ts fetches two pinned registry.npmjs.org tarballs; server/headless-shell.ts fetches storage.googleapis.com/chrome-for-testing-public and checks a pinned SHA-256."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo CLI to check for and apply its own updates, and runs the headless shell to check HTML pages when installed.",
+        "details": "server/update.ts spawns `paseo plugin ... --json` with an argument array; server/page-check.ts spawns chrome-headless-shell with a temporary profile that it removes afterwards."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent tools",
+        "summary": "When HTML pages are turned on, new agents get html_render and html_preview tools served from a local token-protected server.",
+        "details": "server/html.ts listens on 127.0.0.1 and adds an MCP server and system prompt section to new agents."
+      }
     ]
   }
 }

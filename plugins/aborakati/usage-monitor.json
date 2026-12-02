@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-08",
   "submittedBy": "ABorakati",
   "publishedAt": "2026-10-09",
-  "reviewedAt": "2026-10-09",
+  "reviewedAt": "2026-12-02T06:03:11Z",
   "listing": {
     "name": "Usage Monitor",
     "media": [
@@ -25,5 +25,69 @@
       "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824/docs/images/usage-history.png"
     ],
     "description": "Shows provider quotas, remaining balances, and token history in usage screens, panels, and composer pills."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4026",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit c4d8a0f is on the author's main branch, was merged by the author, and descends from the previous pin 4b97586."
+      },
+      {
+        "id": "dependencies",
+        "summary": "This version drops the npm build step; the daemon compiles the source and every import is a Node built-in or a module Paseo provides.",
+        "details": "paseo-plugin.json no longer declares build; imports are @getpaseo/plugin*, react, react-native, @tanstack/react-query, zod and node: modules. package.json lists only devDependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "This update stops ordinary assistant replies from being shown as usage-limit alerts, adds Muse Code to usage history, and adds no new network destinations or commands.",
+        "details": "shared/limit-detect.shared.ts adds detectAssistantUsageLimit and requires labelled 429/402 status codes; server/history.server.ts reads <XDG_DATA_HOME or ~/.local/share>/muse/sessions/**/session.jsonl read-only; server/pricing.server.ts maps muse- models to meta/ rates."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Provider usage APIs",
+        "summary": "Sends configured provider credentials to each provider's usage endpoint and fetches public model prices from LiteLLM's GitHub table.",
+        "details": "server/source.server.ts, server/*-probe.server.ts; server/pricing.server.ts fetches raw.githubusercontent.com/BerriAI/litellm without credentials."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Reads existing Claude Code, Codex and other provider logins from local files, environment variables and the system credential store.",
+        "details": "server/credentials.server.ts; keys entered in settings are stored in an owner-only secrets file under the Paseo home."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local session logs",
+        "summary": "Reads local agent session logs to build token history and writes its own configuration and caches under the Paseo home.",
+        "details": "server/history.server.ts reads Claude, Codex, OMP, Pi and Muse Code logs without writing to them."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs custom command sources you configure, and installs an optional Claude status-line hook only after you select Install.",
+        "details": "node:child_process in server/source.server.ts (command sources), server/claude-hook.server.ts (status-line hook), server/credentials.server.ts (system credential store) and server/antigravity-probe.server.ts; the hook backs up and restores Claude Code settings."
+      },
+      {
+        "id": "cap.agent-control",
+        "label": "Agent automation",
+        "summary": "After a usage-limit refusal, can schedule a continuation or hand the request to another agent; automatic resume and handoff are off by default.",
+        "details": "server/limit-alerts.server.ts."
+      }
+    ]
   }
 }

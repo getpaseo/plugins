@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "2ca7846649fb02ab1e953679c85290658b53e753",
-    "tag": "v0.3.3"
+    "commit": "a705958f913fd51867607cf79397fd1c533af4c1",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "2ca7846649fb02ab1e953679c85290658b53e753"
+    "commit": "a705958f913fd51867607cf79397fd1c533af4c1"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-02T04:01:33Z",
+  "reviewedAt": "2026-12-02T06:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4014",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4039",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.3.3 resolves to the pinned commit 2ca7846, which descends from the previous pin 7a9a013 (v0.3.2)."
+        "summary": "Annotated tag v0.4.0 resolves to the pinned commit a705958, which descends from the previous pin 2ca7846 (v0.3.3)."
       },
       {
         "id": "dependencies",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.3.3 is a performance release: sidebar list virtualization, short-lived caches for Git, secrets, roster and workspace lookups, and usage totals computed in SQLite, with no new network, command or file access."
+        "summary": "Version 0.4.0 adds opt-in rule-based naming for workspaces and agents plus a batch rename action, and 0.3.4 applies the device member filter to merged-PR archive prompts and sound alerts."
       }
     ],
     "capabilities": [
@@ -60,8 +60,8 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs git and related CLI commands on the daemon host to configure worktrees and move workspaces between hosts.",
-        "details": "execFile without a shell in server/git-configurator.ts, server/cross-host-git.ts, server/host-discovery.ts and server/triage-monitor.ts."
+        "summary": "Runs git, related CLI commands and the Paseo CLI on the daemon host to configure worktrees, move workspaces between hosts and rename agents.",
+        "details": "execFile without a shell in server/git-configurator.ts, server/cross-host-git.ts, server/host-discovery.ts and server/triage-monitor.ts; paseo agent update in server/naming-manager.ts."
       },
       {
         "id": "cap.network",
@@ -80,6 +80,12 @@
         "label": "Agent and workspace control",
         "summary": "Attributes workspaces and agents to team members (sub-agents inherit their parent agent's owner), blocks unclaimed Git commit and push approvals, and plays local sound alerts for agent events across connected hosts.",
         "details": "server/attribution-guard.ts (parent-agent owner lookup in agent.create.before), server/triage-monitor.ts, server/sound-alert-hub.ts; tones are synthesized locally in client/sound-engine.ts."
+      },
+      {
+        "id": "cap.naming",
+        "label": "Automatic naming",
+        "summary": "When naming is turned on in settings (off by default), sends the task prompt, project, branch and owner to a background agent on your configured model and renames the workspace or agent from its answer.",
+        "details": "server/naming-manager.ts: paseo.agents.create with background, autoArchive and an outputSchema (15 s timeout, at most 3 at once); titles are applied through the plugin SDK, or by execFile(\"paseo\", [\"agent\", \"update\", id, \"--name=...\"]) without a shell as a fallback. Manual rename commands and the batch rename bar run it on request."
       }
     ]
   }

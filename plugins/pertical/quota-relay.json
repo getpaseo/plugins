@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Pertical/quota-relay.git",
-    "commit": "e6eda8b238d84ccd797efd2d4fad622ed7d6143a",
-    "tag": "v0.1.0"
+    "commit": "d5c532ae1d8e056b82b76a8939e2b69d6accece7",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/Pertical/quota-relay",
-    "commit": "e6eda8b238d84ccd797efd2d4fad622ed7d6143a"
+    "commit": "d5c532ae1d8e056b82b76a8939e2b69d6accece7"
   },
   "categories": [
     "providers",
@@ -17,5 +17,61 @@
   "submittedAt": "2026-11-25T06:02:46Z",
   "submittedBy": "Pertical",
   "publishedAt": "2026-11-25T06:02:46Z",
-  "reviewedAt": "2026-11-25T06:02:46Z"
+  "reviewedAt": "2026-12-02T06:02:25Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4034",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.2.0 points to the pinned commit d5c532a, which descends from the previous pin v0.1.0 (e6eda8b)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies and the lockfile changes only the version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "This update shows waiting sessions by live name and project and picks switch-account targets from Paseo's providers and models; it adds no network, process or credential access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-control",
+        "label": "Agent automation",
+        "summary": "Sends a continue prompt to an agent stopped at a usage limit once the stated reset passes.",
+        "details": "api.agents.ref(id).send(DEFAULT_PROMPT) in server/engine.ts; up to three tries per stop, and skipped if you replied since the stop."
+      },
+      {
+        "id": "cap.agent-create",
+        "label": "Account handoff",
+        "summary": "When you turn on account switching, starts a new agent on another provider with a brief of your recent requests.",
+        "details": "workspaces.ref(id).agents.create in server/engine.ts; key and token shapes are redacted, and the stopped agent's last message is included only if you enable it."
+      },
+      {
+        "id": "cap.agent-read",
+        "label": "Agent and provider data",
+        "summary": "Reads agent timelines, agent names and projects, and Paseo's provider list and usage data.",
+        "details": "agents.list, agents.ref().timeline.refetch, providers.snapshot and providers.listUsage in index.server.ts and server/engine.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Stores scheduled resumes, account cooldowns and 24 hours of outcomes in its own plugin data folder.",
+        "details": "$PASEO_HOME/plugin-data/quota-relay/ with 0600 files and 0700 directories (server/jobs.ts, server/accounts-store.ts, server/history.ts)."
+      }
+    ]
+  }
 }

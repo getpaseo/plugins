@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "f895df49fbe6ecd51d9f06c6c5f5c94a420cc2b8",
-    "tag": "v2.2.0"
+    "commit": "8354d69f1ef864a1ba33af7c3106615bc794db40",
+    "tag": "v2.5.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "f895df49fbe6ecd51d9f06c6c5f5c94a420cc2b8"
+    "commit": "8354d69f1ef864a1ba33af7c3106615bc794db40"
   },
   "categories": [
     "orchestration",
@@ -17,5 +17,61 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-01T06:04:46Z"
+  "reviewedAt": "2026-12-02T06:02:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4038",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v2.5.1 resolves to the pinned commit 8354d69, which descends from the previous pin f895df4 (v2.2.0)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies, install scripts or build command; the lockfile change is only the version number."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Versions 2.3.0 to 2.5.1 add the sidebar Bots section with tooltips, a row menu and an archive action for bot chats; they add no network requests or commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Slack, GitHub and Jira",
+        "summary": "Connects to Slack, GitHub and Jira from the daemon host when you connect them in a bot's Connectors tab.",
+        "details": "Slack Web API and Socket Mode, GitHub API polling, Jira Basic auth to *.atlassian.net; unchanged since v2.2.0."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Connector tokens",
+        "summary": "Stores connector tokens in the plugin data folder and reads your GitHub CLI token for GitHub access.",
+        "details": "Tokens saved with mode 0600; gh auth token run as an argument array and cached in memory; unchanged since v2.2.0."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agents and worktrees",
+        "summary": "Starts bot chats and worker agents in their own worktrees, and archives a bot chat when you choose Archive chat in the sidebar menu.",
+        "details": "archiveChatRpc in server/rpc.ts refuses chats that are not bound to a bot."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Sidebar and screens",
+        "summary": "Adds Botwise screens, a Botwise attention entry and a Bots section of open bot chats to the sidebar.",
+        "details": "index.client.tsx and client/; on web, client/rail-lift.ts moves the section above the workspace list and client/tooltip.ts draws text-only hover cards."
+      }
+    ]
+  }
 }

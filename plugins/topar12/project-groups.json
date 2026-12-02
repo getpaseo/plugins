@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "84b3a1cbe6fae353abacc5ed999937d2ae1505ec",
-    "tag": "v1.5.1"
+    "commit": "98cfd0b99f7258ea453ef00c5532a1c09d8b6ff4",
+    "tag": "v1.6.0"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "84b3a1cbe6fae353abacc5ed999937d2ae1505ec"
+    "commit": "98cfd0b99f7258ea453ef00c5532a1c09d8b6ff4"
   },
   "categories": [
     "sidebar"
@@ -16,5 +16,49 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-11-28T04:01:56Z"
+  "reviewedAt": "2026-12-02T08:02:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4045",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v1.6.0 resolves to the pinned commit 98cfd0b, which descends from the previous pin 84b3a1c (v1.5.1)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no install or build step; all dependencies are development-only and fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.6.0 shows the branch, labels and Branch title in By relation rows and keeps relationship lines steady when the sidebar is hidden."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-daemon",
+        "label": "Local Paseo daemon",
+        "summary": "Connects to the Paseo daemon on the same host to read project icons and label colors, mark workspaces read or unread, and remove a project when you choose Remove.",
+        "details": "server/project-icon.ts loads the host daemon client from the running Paseo install and connects with the local daemon credential; server/remove-project.ts checks the project belongs to this daemon before removing it. No subprocesses and no outside network requests."
+      },
+      {
+        "id": "cap.plugin-settings",
+        "label": "Plugin settings",
+        "summary": "Stores your groups, colors and icons in its own plugin settings on the daemon.",
+        "details": "shared/settings.ts registers the groups and decorations settings documents; appearance and folding are stored per device."
+      }
+    ]
+  }
 }

@@ -17,26 +17,31 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-02T06:20:00Z",
+  "reviewedAt": "2026-12-02T10:30:00Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4040",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4068",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "translated-overview",
+        "summary": "The Chinese overview (OVERVIEW.zh-CN.md) still says HTML previews never run page scripts; the English overview and the in-preview notice describe the new opt-in."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.5.5 resolves to the pinned commit e38ef47, which descends from the previous pin 23379d5 (v1.5.4)."
+        "summary": "Annotated tag v1.5.6 resolves to the pinned commit fa45f91, which descends from the previous pin e38ef47 (v1.5.5)."
       },
       {
         "id": "dependencies",
-        "summary": "Runtime dependencies are unchanged and fixed by package-lock.json; the build installs them with scripts disabled."
+        "summary": "Dependencies are unchanged and fixed by package-lock.json; the build installs them with scripts disabled."
       },
       {
         "id": "obfuscation",
@@ -44,7 +49,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.5.5 resolves agent document links that start with the workspace folder name and updates the development SDK to 0.18.1."
+        "summary": "Version 1.5.6 adds a Run scripts action for HTML previews that contain scripts; scripts stay blocked until you click it."
       }
     ],
     "capabilities": [
@@ -53,6 +58,12 @@
         "label": "Workspace files",
         "summary": "Lists, searches and reads files in the current workspace to show the file tree and document previews.",
         "details": "server/docs.ts resolves every path against the workspace root and refuses to read paths, including symlink targets, outside it; reads are capped at 2 MB for text and 30 MB for binary files. The plugin does not write or delete files."
+      },
+      {
+        "id": "cap.html-scripts",
+        "label": "HTML scripts on request",
+        "summary": "Runs inline scripts in an HTML preview only after you click Run scripts.",
+        "details": "client/preview.tsx shows the action only for HTML containing <script> and resets it when you open another file. The frame uses sandbox=\"allow-scripts\" without allow-same-origin, so scripts cannot reach Paseo or other files. client/web.ts sets a content security policy that allows inline scripts and eval but blocks fetch, XHR, WebSocket, remote resources, frames, objects and form submission."
       }
     ]
   }

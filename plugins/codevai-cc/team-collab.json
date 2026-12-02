@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "7a9a013d22001aeaa8a11b3a0f19bdc0e7628af8",
-    "tag": "v0.3.2"
+    "commit": "2ca7846649fb02ab1e953679c85290658b53e753",
+    "tag": "v0.3.3"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "7a9a013d22001aeaa8a11b3a0f19bdc0e7628af8"
+    "commit": "2ca7846649fb02ab1e953679c85290658b53e753"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-02T00:01:00Z",
+  "reviewedAt": "2026-12-02T04:01:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4006",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4014",
     "platforms": [
       "desktop",
       "web",
@@ -35,11 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.3.2 resolves to the pinned commit 7a9a013, which descends from the previous pin 25d3e19 (v0.3.1)."
+        "summary": "Annotated tag v0.3.3 resolves to the pinned commit 2ca7846, which descends from the previous pin 7a9a013 (v0.3.2)."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies are installed; the lockfile, scripts and workflows are unchanged from the previous version."
+        "summary": "No runtime dependencies are installed; the lockfile, manifest and overview are unchanged from the previous version."
       },
       {
         "id": "obfuscation",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.3.2 only changes the client: on touch and compact screens the workspace row menu opens in a modal, so scrolling no longer closes it and Archive is reachable."
+        "summary": "Version 0.3.3 is a performance release: sidebar list virtualization, short-lived caches for Git, secrets, roster and workspace lookups, and usage totals computed in SQLite, with no new network, command or file access."
       }
     ],
     "capabilities": [

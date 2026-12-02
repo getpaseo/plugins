@@ -93,6 +93,7 @@ export async function resolvePlugin(
   record: PluginRecord,
   overview: string | null = null,
   registryOverviewTranslations: Record<string, string> = {},
+  githubFunding?: readonly PluginFundingLink[],
 ): Promise<PublishedPluginDetail> {
   const files = await readArtifactFiles(client, record.artifact);
   const readme = requireOverview(files.overview, overview, record.id);
@@ -101,7 +102,7 @@ export async function resolvePlugin(
   const doc = artifact.kind === "npm"
     ? resolveVersion(await client.packument(artifact.package), artifact.version)
     : undefined;
-  const metadata = resolveMetadata(files, record, doc);
+  const metadata = resolveMetadata(files, record, doc, githubFunding);
   const reviewedAt = new Date(record.reviewedAt).toISOString();
   const review = record.review
     ? {

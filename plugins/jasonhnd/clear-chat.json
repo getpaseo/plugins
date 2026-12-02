@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "ee1fa8f98888231e48b2d62eb6ef81860fb27c8a",
-    "tag": "v0.18.2.1"
+    "commit": "52a80aec4a7599beff73f88e2b75c23c9018c6d3",
+    "tag": "v0.18.2.2"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "ee1fa8f98888231e48b2d62eb6ef81860fb27c8a"
+    "commit": "52a80aec4a7599beff73f88e2b75c23c9018c6d3"
   },
   "categories": [
     "utils"
@@ -16,30 +16,31 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-01T16:40:00Z",
+  "reviewedAt": "2026-12-02T10:30:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-card.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-pill.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-sheet-narrow.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/16daa64bed34d654f8a9f68a73b7991d19269290/docs/images/what-i-said-month-light.png",
-      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/ee1fa8f98888231e48b2d62eb6ef81860fb27c8a/docs/images/b-01-search-results-wide.png"
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/ee1fa8f98888231e48b2d62eb6ef81860fb27c8a/docs/images/b-01-search-results-wide.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/52a80aec4a7599beff73f88e2b75c23c9018c6d3/docs/images/e-01-settings-question-toggle.png"
     ],
     "translations": {
       "zh-CN": {
         "name": "Clear Chat",
-        "description": "回答卡片：回复里有字母选项题时，用卡片选题或自己写答案，预览后发送，5 秒内可以撤销；另有「我说的话」整页：一本按每天发的消息多少上色的日历，点一天列出那天你发的消息，可以搜索你说过的话、只看你答过的题，顶上列出还没答的题，点一行打开那个对话，每行都能复制或引用。不绘制对话。"
+        "description": "回答卡片：回复里有字母选项题时，用卡片选题或自己写答案，预览后发送，5 秒内可以撤销；有回复在等你答题时发一条 Paseo 通知，点开进入那个对话；另有「我说的话」整页：一本按每天发的消息多少上色的日历，点一天列出那天你发的消息，可以搜索你说过的话、只看你答过的题，顶上列出还没答的题，点一行打开那个对话，每行都能复制或引用。不绘制对话。"
       },
       "ja": {
         "name": "Clear Chat",
-        "description": "回答カード：返信にアルファベットの選択肢があるとき、カードで選ぶか自分で書き、プレビューして送信します。送信は 5 秒以内なら取り消せます。「自分の発言」は、送ったメッセージの多い日ほど濃く表示するカレンダーで、日を選ぶとその日のメッセージを一覧し、発言の検索、答えた質問だけの表示、未回答の質問の一覧ができます。行を押すとその会話が開き、各行をコピーまたは引用できます。会話は描きません。"
+        "description": "回答カード：返信にアルファベットの選択肢があるとき、カードで選ぶか自分で書き、プレビューして送信します。送信は 5 秒以内なら取り消せます。回答待ちの返信があると Paseo の通知が 1 件届き、押すとその会話が開きます。「自分の発言」は、送ったメッセージの多い日ほど濃く表示するカレンダーで、日を選ぶとその日のメッセージを一覧し、発言の検索、答えた質問だけの表示、未回答の質問の一覧ができます。行を押すとその会話が開き、各行をコピーまたは引用できます。会話は描きません。"
       }
     }
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3967",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4059",
     "platforms": [
       "desktop",
       "web",
@@ -50,11 +51,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.18.2.1 resolves to the pinned commit ee1fa8f, which descends from the previous pin 16daa64."
+        "summary": "Annotated tag v0.18.2.2 resolves to the pinned commit 52a80ae, which descends from the previous pin ee1fa8f."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; the lockfile changes only the package version."
+        "summary": "No runtime dependencies or install scripts; the lockfile changes only the Paseo SDK development packages to 0.18.2."
       },
       {
         "id": "obfuscation",
@@ -62,7 +63,7 @@
       },
       {
         "id": "remote-code",
-        "summary": "The new search, decision and unanswered-question code adds no network requests, subprocesses, eval or remote code."
+        "summary": "The new notification and unanswered-question code adds no network requests, subprocesses, eval or remote code."
       }
     ],
     "capabilities": [
@@ -77,6 +78,12 @@
         "label": "Local history archive",
         "summary": "Keeps an archive of your messages and decisions on the daemon host and refreshes it every 30 minutes in the background.",
         "details": "<PASEO_HOME>/plugin-data/clear-chat/history (server/history-archive.ts); scheduled by server/archive-scheduler.ts after a client call or agent turn hands the plugin its host API."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Paseo notifications",
+        "summary": "Sends one Paseo notification when a recent conversation's latest reply is waiting for an answer to lettered questions; a settings switch turns it off.",
+        "details": "server.notifications.send with the conversation title, question count and first question, opening that agent (server/question-notifications.ts); scans about once a minute and after a turn ends. Announced-reply identities are kept in <PASEO_HOME>/plugin-data/clear-chat/question-notifications.json (server/question-notification-state.ts)."
       },
       {
         "id": "cap.ui",

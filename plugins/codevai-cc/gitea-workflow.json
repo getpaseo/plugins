@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-gitea-workflow.git",
-    "commit": "63ec4f97c1c0a4f0e504feee34d7b8a3ca6b85d3",
-    "tag": "v0.11.0"
+    "commit": "47d4f42c8a36edacc7e2995e4289f3b5f13dee2e",
+    "tag": "v0.12.0"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-gitea-workflow",
-    "commit": "63ec4f97c1c0a4f0e504feee34d7b8a3ca6b85d3"
+    "commit": "47d4f42c8a36edacc7e2995e4289f3b5f13dee2e"
   },
   "categories": [
     "orchestration",
@@ -18,16 +18,16 @@
   "submittedAt": "2026-12-01T08:41:53Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T14:02:25Z",
-  "reviewedAt": "2026-12-01T16:30:00Z",
+  "reviewedAt": "2026-12-02T00:01:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3962",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4000",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.11.0 resolves to the pinned commit 63ec4f9, which descends from the previous pin eb0bee2."
+        "summary": "Annotated tag v0.12.0 resolves to the pinned commit 47d4f42, which descends from the previous pin 63ec4f9."
       },
       {
         "id": "dependencies",
@@ -43,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "Compared with v0.10.3: run state moves into the Paseo home directory and diagnostics no longer query projects you have not enabled; no new network, dependency or command paths."
+        "summary": "Compared with v0.11.0: the client adds English and Simplified Chinese UI text; server code, dependencies and the lockfile are unchanged."
       }
     ],
     "capabilities": [

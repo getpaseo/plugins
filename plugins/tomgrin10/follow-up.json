@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.5.1",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.5.1.tgz",
-    "integrity": "sha512-GAWUxCIqyLo9v2n5AoJcMowpWusDr/ddaOUu1AuNQUxrpTBGlpV9MTNkeY0Iy0Rb5dMPDUPcXMAaNxbFEC9Hnw=="
+    "version": "2.6.0",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.6.0.tgz",
+    "integrity": "sha512-QL45n3aa6H51oJWmCJ5ZyExiCIyoeh4VLAH1Xz51dUyngYP9YloWpWOcEzDIkQ9QB2lxv0DB3z/Z4t15p+9ayg=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "130a8fac12904a1f22723cac6dc01a539b146ed4"
+    "commit": "b75457aa46835aca5981ee57c889730e10dc7e14"
   },
   "categories": [
     "workspaces",
@@ -20,5 +20,81 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-11-28T22:53:01Z"
+  "reviewedAt": "2026-12-02T10:05:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4060",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The paseo-follow-up 2.6.0 tarball matches the pinned SHA-512 integrity and npm's published integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies, and nothing runs at install from the npm registry.",
+        "details": "Only devDependencies are declared. The prepare script (node scripts/build.mjs) does not run for registry installs; it regenerates the *-source.ts string modules from server/*.mjs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript and JavaScript with no minified or obfuscated code.",
+        "details": "server/mcp-source.ts, hook-source.ts and update-watchdog-source.ts were checked line by line against server/mcp.mjs, agent-hook.mjs and update-watchdog.mjs with the shared modules inlined, and match."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 2.6.0 adds a workspace view, a sidebar that looks like Paseo's list, cards that agents use to show screenshots, tables and reports, asking an agent from the panel, and support for the Progress plugin."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Reads and acts on GitHub pull requests and checks, and optionally Graphite merge status and Google Cloud Run deployments.",
+        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Uses your GitHub CLI, Graphite CLI and gcloud sign-ins and the Paseo daemon password, only for those services and the local daemon.",
+        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs gh, git, gcloud and mcpproxy, and starts headless Claude Code, Codex or Pi jobs to rank and summarize work.",
+        "details": "execFile/spawn with argument arrays (server/github.ts, server/daemon.ts, server/source-tools.ts, server/ai-jobs.ts). Claude jobs get a PreToolUse guard that denies tools outside the job's grant (server/job-guard.ts). Wait jobs run a command the agent supplies through sh server/wait-runner.sh."
+      },
+      {
+        "id": "cap.agent-config",
+        "label": "Agent hooks",
+        "summary": "Adds Follow-up hooks to your Claude Code settings and Codex hooks file, and removes them when the plugin stops.",
+        "details": "server/agent-hooks.ts edits $CLAUDE_CONFIG_DIR or ~/.claude/settings.json and $CODEX_HOME or ~/.codex/hooks.json (plus Codex homes from provider settings), with a one-time .follow-up.bak backup. Each hook runs node on agent-hook.mjs in the plugin data folder."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agents and workspaces",
+        "summary": "Gives agents Follow-up tools, sends them follow-ups such as failed checks and your answers, and creates workspaces and agents when you dispatch work.",
+        "details": "The stdio MCP bridge server/mcp.mjs is attached per agent session. The Overseer is created in bypassPermissions mode (server/overseer.ts). For agents already in bypassPermissions or full-access mode, server/trust-bypass.ts allows plain tool-permission prompts and logs them."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads Claude Code and Codex transcripts for titles and activity, and copies image or video files that an agent shows from inside its workspace.",
+        "details": "server/transcript.ts and server/transcript-titles.ts read transcripts; server/cards.ts resolves card paths through symlinks and refuses paths outside the workspace. Progress plugin state is read from ~/.local/state/paseo-progress (server/outside-runs/progress.ts)."
+      },
+      {
+        "id": "cap.runtime-install",
+        "label": "Self-update",
+        "summary": "Checks npm for new Follow-up versions and asks Paseo to install them; this is automatic by default on a fresh install and can be turned off in Settings.",
+        "details": "server/update-registry.ts reads registry.npmjs.org; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs calls the daemon's plugin update and rolls back on failure. Existing installs default to notify."
+      }
+    ]
+  }
 }

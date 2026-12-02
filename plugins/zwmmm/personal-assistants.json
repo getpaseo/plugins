@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "eec2fbf9093bcab526ae863ff7aa07fc991347a2"
+    "commit": "8d5fc0af2aa7128191b1fb126a17627a82812bf4",
+    "tag": "v0.1.18"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "eec2fbf9093bcab526ae863ff7aa07fc991347a2"
+    "commit": "8d5fc0af2aa7128191b1fb126a17627a82812bf4"
   },
   "categories": [
     "sidebar",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-01T18:30:00Z",
+  "reviewedAt": "2026-12-02T04:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3977",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4011",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit eec2fbf exists in the author's repository and descends from the previous pin 9db4c8f (v0.1.10)."
+        "summary": "The pinned commit 8d5fc0a is tagged v0.1.18 in the author's repository and descends from the previous pin eec2fbf (v0.1.16)."
       },
       {
         "id": "dependencies",
-        "summary": "Runtime dependencies are unchanged and fixed by package-lock.json; no install scripts."
+        "summary": "Runtime dependencies are unchanged and fixed by package-lock.json; the build installs with scripts disabled."
       },
       {
         "id": "obfuscation",
@@ -43,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.1.16 adds same-host bot delegation, bots on connected hosts and per-bot agent settings; the overview explains each."
+        "summary": "Version 0.1.18 renames bot mention files to .bot, labels providers with capitals, renders Markdown in approval previews and shows a saving state in the Bot editor."
       }
     ],
     "capabilities": [
@@ -68,8 +69,8 @@
       {
         "id": "cap.filesystem",
         "label": "Bot data",
-        "summary": "Stores bot profiles, memory, Skills, task records and delegation records in its plugin data folder on the host.",
-        "details": "<PASEO_HOME>/plugin-data/personal-assistants, written with owner-only permissions."
+        "summary": "Stores bot profiles, memory, Skills, task records, delegation records and bot mention files in its plugin data folder on the host.",
+        "details": "<PASEO_HOME>/plugin-data/personal-assistants, written with owner-only permissions. server/bot-mentions.ts replaces its own earlier .md mention files with .bot files and only deletes files whose content is the bot ID it wrote."
       },
       {
         "id": "cap.providers",
@@ -77,6 +78,18 @@
         "summary": "After replies, sends up to 2,000 characters each of user and assistant text to the first usable provider to extract memories, unless you turn it off.",
         "details": "server/memory-extractor.ts."
       }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/paseo-bots-promo.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/sidebar-and-chat.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/bot-delegation.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/bot-advanced.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/bot-profile.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/bot-memory.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/bot-skills.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/bot-schedules.png"
     ]
   }
 }

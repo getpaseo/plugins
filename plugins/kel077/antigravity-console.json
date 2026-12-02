@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Kel077/paseo-antigravity-console.git",
-    "commit": "3af71302f454a6b47b24b4fb28c8f3063e44283f",
-    "tag": "v0.3.2"
+    "commit": "57a39e0e239857347534fe22150cb00f568efd86",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/Kel077/paseo-antigravity-console",
-    "commit": "3af71302f454a6b47b24b4fb28c8f3063e44283f"
+    "commit": "57a39e0e239857347534fe22150cb00f568efd86"
   },
   "categories": [
     "providers",
@@ -18,5 +18,61 @@
   "submittedAt": "2026-11-22T03:02:13Z",
   "submittedBy": "Kel077",
   "publishedAt": "2026-11-22T04:01:24Z",
-  "reviewedAt": "2026-12-01T08:03:27Z"
+  "reviewedAt": "2026-12-02T04:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4021",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.4.0 resolves to the pinned commit 57a39e0, which descends from the previous pin 3af7130 (v0.3.2)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; the lockfile change is only the version number."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.4.0 changes account storage, sign-in cleanup, routing and the client views; it adds no network requests or new kinds of commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Antigravity CLI on the daemon host for sign-in, quota, plan and identity checks.",
+        "details": "spawn of the agy binary without a shell in server/agy.ts and server/signin.ts, with a per-account HOME from server/paths.ts."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Account sign-ins",
+        "summary": "Keeps each added Google account's Antigravity sign-in in its own profile folder and deletes it when you remove the account.",
+        "details": "server/profile.ts limits deletion to known credential files under the profile's .gemini folder (isSafeDeletableCredentialPath); the keychain is not read."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Antigravity data",
+        "summary": "Reads Antigravity conversations, artifacts and logs under ~/.gemini/antigravity-cli and writes the global Orchestrator setting there when you choose one.",
+        "details": "server/stats.ts, server/artifacts.ts, server/subagents.ts; account index and caches are stored in Paseo's plugin data folder by server/store.ts."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Screens and panels",
+        "summary": "Adds an Accounts screen, sidebar quota popover, composer pills, Artifacts and Subagents panels, and timeline cards.",
+        "details": "index.client.tsx and client/."
+      }
+    ]
+  }
 }

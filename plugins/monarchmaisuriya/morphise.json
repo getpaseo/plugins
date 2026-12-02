@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "156e75f9f9c63e6dd13bbf53f07594cb384ec7ed",
-    "tag": "v0.92.1"
+    "commit": "65161e2681c8c27e0e9934fbe74e1e2babda1edb",
+    "tag": "v0.92.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "156e75f9f9c63e6dd13bbf53f07594cb384ec7ed"
+    "commit": "65161e2681c8c27e0e9934fbe74e1e2babda1edb"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-02T14:02:08Z",
+  "reviewedAt": "2026-12-02T18:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4095",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4132",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.92.1 resolves to the pinned commit 156e75f, which descends from the previous pin c12c97b."
+        "summary": "Tag v0.92.2 resolves to the pinned commit 65161e2, which descends from the previous pin 156e75f."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 0.92.0 and 0.92.1 show GitHub and Jira attachments in item details, with Jira images read through the connected account on the daemon and no new commands, uploads or deletions."
+        "summary": "Version 0.92.2 moves attachments into a compact gallery and adds a larger original-image view that reads the Jira attachment from the same connected site, with redirects refused and a 10 MiB limit."
       }
     ],
     "capabilities": [
@@ -64,7 +64,7 @@
         "id": "cap.network",
         "label": "External services",
         "summary": "Connects to Jira Cloud with credentials you enter, loads GitHub and Jira attachment images in item details, fetches GitHub avatars, and downloads hash-checked icon sets and a headless Chrome only for options you turn on.",
-        "details": "server/connections/jira.ts (Jira Cloud *.atlassian.net only, redirects refused; attachment thumbnails read by the daemon after an issue membership check, 2 MiB raster limit in server/connections/attachments.ts, token never sent to the app), client/task-attachments.tsx (GitHub upload-host images loaded directly), server/github-avatars.ts, server/polish/media/icons.ts (npm tarballs, SHA-512 checked), server/polish/pages/headless-shell.ts (Chrome for Testing zip, SHA-256 checked)."
+        "details": "server/connections/jira.ts (Jira Cloud *.atlassian.net only, redirects refused; attachment thumbnails (2 MiB) and, when you open one, the original image (10 MiB) read by the daemon after an issue membership check, raster-only in server/connections/attachments.ts, token never sent to the app), client/task-attachments.tsx (GitHub upload-host images loaded directly), server/github-avatars.ts, server/polish/media/icons.ts (npm tarballs, SHA-512 checked), server/polish/pages/headless-shell.ts (Chrome for Testing zip, SHA-256 checked)."
       },
       {
         "id": "cap.filesystem",

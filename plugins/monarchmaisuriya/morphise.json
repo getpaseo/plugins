@@ -17,5 +17,61 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-02T08:02:14Z"
+  "reviewedAt": "2026-12-02T10:02:40Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4074",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.91.0 resolves to the pinned commit 7276490, which descends from the previous pin cebb42b."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The build runs npm ci without lifecycle scripts from a lockfile that changes only the package version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.91.0 adds GitHub and Jira detail windows and local reminders for those items, plus one read-only GitHub request through the existing gh login."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Interface changes",
+        "summary": "Adds a status-sorted sidebar, a task board with reminders, and settings-driven changes to Paseo's headers, composer, timeline and theme.",
+        "details": "index.client.tsx and client/."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs commands you start with /run or a Run button in the chat's folder, and calls the paseo, gh and git command-line tools.",
+        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/register.ts and server/connections/github.ts (gh, including gh api repos/<owner>/<repo>/issues/<n> for detail descriptions), server/project-icons.ts (git remote get-url), server/polish/update.ts (paseo plugin update)."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Connects to Jira Cloud with credentials you enter, fetches GitHub avatars, and downloads hash-checked icon sets and a headless Chrome only for options you turn on.",
+        "details": "server/connections/jira.ts, server/github-avatars.ts, server/polish/media/icons.ts (npm tarballs, SHA-512 checked), server/polish/pages/headless-shell.ts (Chrome for Testing zip, SHA-256 checked)."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local data",
+        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders.",
+        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise."
+      }
+    ]
+  }
 }

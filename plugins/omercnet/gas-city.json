@@ -18,12 +18,50 @@
   "submittedAt": "2026-09-11",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-11",
-  "reviewedAt": "2026-12-02T14:35:31Z",
+  "reviewedAt": "2026-12-02T20:02:34Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-wide-overview.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-wide-events.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-compact-overview.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4111",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 2.1.6 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "execution",
+        "summary": "No subprocesses, eval or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Gas City supervisor API",
+        "summary": "The daemon calls the configured Gas City supervisor HTTP API, which is on the local machine unless you allow a remote endpoint.",
+        "details": "server/gas-city-client.ts uses fetch with manual redirect handling; endpoints with credentials, query strings or fragments are rejected."
+      },
+      {
+        "id": "cap.agent-control",
+        "label": "Gas City actions",
+        "summary": "Can dispatch work, control sessions and answer permission and input requests in Gas City after you turn on mutations and confirm each action.",
+        "details": "Mutations are off by default and each one needs confirmation in the interface."
+      }
     ]
   }
 }

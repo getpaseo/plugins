@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-omni-reader",
-    "version": "0.1.8",
-    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.8.tgz",
-    "integrity": "sha512-SPKWVOX6Tv0wdKF155/1zfRC8hNXbv6JkgYVXgdqMP+O8yy9XrqLl1zTteP4Uv/3lc3enEFFl9xiWPt24KtEXA=="
+    "version": "0.1.9",
+    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.9.tgz",
+    "integrity": "sha512-nEX9i/1PEVonVNYmx7hs80kONu7JY9473onmDtEvLcxbQ968QYkfanstWWRqJ+K/73FpyQHdBplNOJR0jkjFEg=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-omni-reader"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-27T11:03:13Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-27T12:04:40Z",
-  "reviewedAt": "2026-12-02T06:06:24Z",
+  "reviewedAt": "2026-12-02T12:03:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4030",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4075",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The downloaded paseo-omni-reader 0.1.8 tarball matches the pinned SHA-512 integrity and npm's published value."
+        "summary": "The downloaded paseo-omni-reader 0.1.9 tarball matches the pinned SHA-512 integrity and npm's published value."
       },
       {
         "id": "dependencies",
-        "summary": "Bundled dependencies, npm-shrinkwrap.json entries and the vendored Office renderer are unchanged from 0.1.7, and there are no npm lifecycle scripts."
+        "summary": "Bundled dependencies and npm-shrinkwrap.json entries are unchanged from 0.1.8 apart from the version number, and there are no npm lifecycle scripts."
       },
       {
         "id": "build",
@@ -45,12 +45,13 @@
       },
       {
         "id": "obfuscation",
-        "summary": "Plugin source is readable TypeScript; the generated document worker is a minified bundle whose changes match the source changes."
+        "summary": "Plugin source is readable TypeScript; the generated document worker is a minified bundle whose only change matches the source change.",
+        "details": "The rebuilt vendor/office2pdf/office2pdf_bg.wasm has the same imports, exports and function sizes as 0.1.8; it differs only in embedded build paths and the data offsets that follow from them."
       },
       {
         "id": "changes",
-        "summary": "Version 0.1.8 adds configurable reader keyboard shortcuts, including holding Space to drag over text, and raises preview size limits; it adds no new network, subprocess or file access.",
-        "details": "New client/reader-shortcuts.ts and shared/reader-shortcuts.ts; limits in shared/file-limits.ts are 192 MiB for PDF, 48 MiB for Word and PowerPoint, 64 MiB for Excel."
+        "summary": "Version 0.1.9 removes a leading UTF-8 byte order mark from Word and PowerPoint XML parts before parsing and expands the overview; it adds no new network, subprocess or file access.",
+        "details": "One-line changes in server/office-preview.ts and server/office-xml.ts, mirrored in server/generated/document-worker.ts."
       }
     ],
     "capabilities": [

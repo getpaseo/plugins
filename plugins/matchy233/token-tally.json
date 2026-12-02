@@ -1,0 +1,79 @@
+{
+  "id": "matchy233/token-tally",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/matchy233/paseo-token-tally.git",
+    "commit": "36f47811ef1a36ecf40a051065e7f2f75130d79c",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/matchy233/paseo-token-tally",
+    "commit": "36f47811ef1a36ecf40a051065e7f2f75130d79c"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-02T06:52:29Z",
+  "submittedBy": "matchy233",
+  "publishedAt": "2026-12-02T08:02:36Z",
+  "reviewedAt": "2026-12-02T08:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4052",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 36f4781, which tag v0.1.0 identifies."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step; all packages are development-only and fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "credentials",
+        "summary": "Local Claude and Cursor sign-in tokens are sent only to the service that issued them, and never to any other host."
+      },
+      {
+        "id": "user-control",
+        "summary": "Spending a Claude or Codex reset credit always asks for confirmation first."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local session files",
+        "summary": "Reads coding-agent session files on the daemon host to count tokens.",
+        "details": "Read-only scans of ~/.claude, ~/.claude.*, $CLAUDE_CONFIG_DIR, ~/.codex, $CODEX_HOME, Pi, Grok, Muse, OpenCode and Antigravity stores (server/usage/*.ts), plus workspace .git/config and ~/.ssh/config to group worktrees by project. Writes only a scan cache and a pricing cache under $PASEO_HOME/plugin-data/token-tally."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Agent sign-in tokens",
+        "summary": "Uses your local Claude and Cursor sign-ins to read account usage and reset credits.",
+        "details": "Cursor: token from CURSOR_ACCESS_TOKEN/CURSOR_TOKEN, Cursor's state.vscdb or ~/.config/cursor/auth.json, sent only to https://api2.cursor.sh/aiserver.v1.DashboardService with redirects disabled (server/usage/cursor.ts). Claude: accessToken from <config dir>/.credentials.json (not on macOS), sent only to https://api.anthropic.com with a claude-cli user agent (server/resetCredits/claude.ts)."
+      },
+      {
+        "id": "cap.network",
+        "label": "External APIs",
+        "summary": "Downloads the public LiteLLM pricing table and calls the Cursor and Anthropic account APIs.",
+        "details": "Pricing: raw.githubusercontent.com/BerriAI/litellm (GitHub Contents API fallback), no credentials or user data sent, cached for 24 hours (server/usage/rates.ts)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the local claude and codex CLIs to read the Claude version and Codex reset credits.",
+        "details": "execCommand(\"claude\", [\"--version\"]) and spawnProcess(\"codex\", [\"app-server\"]) with fixed arguments and shell: false (server/resetCredits/daemon.ts); Codex calls are account/read, account/rateLimits/read and, after confirmation, account/rateLimitResetCredit/consume."
+      }
+    ]
+  }
+}

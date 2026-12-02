@@ -1,0 +1,81 @@
+{
+  "id": "lazy9sascha/p-999k",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lazy9sascha/p-999k.git",
+    "commit": "d27ae8286440857e1dbdb75dceade3c84cfee4f5",
+    "pluginPath": "plugins/paseo-p-999k"
+  },
+  "repository": {
+    "url": "https://github.com/lazy9sascha/p-999k",
+    "commit": "d27ae8286440857e1dbdb75dceade3c84cfee4f5"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-02T08:55:13Z",
+  "submittedBy": "lazy9sascha",
+  "publishedAt": "2026-12-02T10:03:04Z",
+  "reviewedAt": "2026-12-02T10:03:04Z",
+  "listing": {
+    "media": [
+      "https://cdn.jsdelivr.net/gh/lazy9sascha/p-999k@d27ae8286440857e1dbdb75dceade3c84cfee4f5/plugins/paseo-p-999k/assets/demo.mp4",
+      "https://cdn.jsdelivr.net/gh/lazy9sascha/p-999k@d27ae8286440857e1dbdb75dceade3c84cfee4f5/plugins/paseo-p-999k/assets/poster.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4071",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit d27ae82 on main, under plugins/paseo-p-999k."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step; all packages are development-only and fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "user-control",
+        "summary": "Nothing is attached to agents until you turn attachment on and save complete settings."
+      },
+      {
+        "id": "credentials",
+        "summary": "The plugin passes the bearer file path to the CLI and never reads the secret itself."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.mcp",
+        "label": "Agent tools",
+        "summary": "Adds a local P-999K mailbox MCP server to agents opened after you turn attachment on.",
+        "details": "The agent.open.before hook in index.server.ts adds a stdio MCP server named p-999k that runs `<binary> stdio-mcp --home <hub> --mailbox <name> --bearer-file <file> [--peer <peer>]` with an argument array. An existing p-999k entry is left unchanged. Paths must be absolute without `..`; mailbox and peer names are limited to lowercase letters, digits, `_`, `-` (and `.` for peer)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the separately installed 999k CLI, by default from ~/.local/bin/999k, for the mailbox server and the optional demo check.",
+        "details": "The Run demo button calls execFile(<binary>, [\"demo\", \"--json\"]) with no shell, a 10 second timeout, a 64 KiB output limit, the temp directory as cwd and only PATH and HOME in the environment. Only two booleans from its JSON output are returned. The 999k CLI is not part of this plugin and was not reviewed."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Host settings",
+        "summary": "Stores the binary path, hub home, mailbox name, bearer file path and peer filter in host-scoped plugin settings.",
+        "details": "defineSettings({ id: \"mailbox\", scope: \"host\" }) in contracts.ts; edited in the P-999K settings screen (index.client.tsx)."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matchy233/paseo-better-alerts.git",
-    "commit": "7e380d457ea5cbba26e91e391767b34e3fe3049b",
-    "tag": "v0.2.0"
+    "commit": "8e78e6f5485ef1f5c9d34fb9538b85e07068562f",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-better-alerts",
-    "commit": "7e380d457ea5cbba26e91e391767b34e3fe3049b"
+    "commit": "8e78e6f5485ef1f5c9d34fb9538b85e07068562f"
   },
   "categories": [
     "utils"
@@ -16,5 +16,54 @@
   "submittedAt": "2026-11-30T16:37:34Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-11-30T18:02:40Z",
-  "reviewedAt": "2026-12-01T06:04:21Z"
+  "reviewedAt": "2026-12-02T08:02:45Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4053",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v0.2.1 resolves to the pinned commit 8e78e6f, which descends from the previous pin 7e380d4 (v0.2.0)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies and no install or build command; the lockfile changed only its version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript, C# and PowerShell source with no bundled or obfuscated code.",
+        "details": "server/floating/helper-sources.generated.ts was compared with server/floating/helper/core.cs, view.cs and helper.ps1 and matches them exactly."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.2.1 adds a card font setting that follows Paseo's UI font, improves Chinese, Japanese and Korean text in Windows floating cards, updates the icon and screenshots, and reorganizes the code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "On Windows, starts a local PowerShell helper that draws floating alert cards.",
+        "details": "server/floating/windows-driver.ts writes core.cs, view.cs and helper.ps1 to a temporary folder and runs powershell.exe with the execution policy bypassed for that process; the helper reads JSON card commands on stdin and deletes its files on exit. The font name is filtered by toWpfFontFamily in shared/font.ts before it is sent."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads the custom sound files you choose in settings and sends them to the window that plays them.",
+        "details": "server/sound-file.ts reads absolute WAV or MP3 paths from the plugin settings, up to 1 MiB."
+      },
+      {
+        "id": "cap.settings",
+        "label": "System settings",
+        "summary": "On Windows, reads your preferred display languages so Chinese, Japanese and Korean text uses the right script.",
+        "details": "server/floating/helper/view.cs reads HKCU\\Control Panel\\International\\User Profile\\Languages; nothing is written."
+      }
+    ]
+  }
 }

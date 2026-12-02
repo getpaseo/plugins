@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "17829cadf142fd0022e600df27711b1d97aa70be",
-    "tag": "v0.90.2"
+    "commit": "156e75f9f9c63e6dd13bbf53f07594cb384ec7ed",
+    "tag": "v0.92.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "17829cadf142fd0022e600df27711b1d97aa70be"
+    "commit": "156e75f9f9c63e6dd13bbf53f07594cb384ec7ed"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-02T06:00:00Z",
+  "reviewedAt": "2026-12-02T14:02:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4028",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4095",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.90.2 resolves to the pinned commit 17829ca, which descends from the previous pin 23fb731."
+        "summary": "Tag v0.92.1 resolves to the pinned commit 156e75f, which descends from the previous pin c12c97b."
       },
       {
         "id": "dependencies",
-        "summary": "The build runs npm ci without lifecycle scripts from a lockfile that changes only the package version."
+        "summary": "The build still runs npm ci without lifecycle scripts; the lockfile changes only the package version."
       },
       {
         "id": "obfuscation",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.90.2 changes only sidebar layout, tooltips and accessible labels, with no new network, file, credential or command access."
+        "summary": "Versions 0.92.0 and 0.92.1 show GitHub and Jira attachments in item details, with Jira images read through the connected account on the daemon and no new commands, uploads or deletions."
       }
     ],
     "capabilities": [
@@ -58,13 +58,13 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs commands you start with /run or a Run button in the chat's folder, and calls the paseo, gh and git command-line tools.",
-        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/register.ts (gh), server/project-icons.ts (git remote get-url), server/polish/update.ts (paseo plugin update)."
+        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/register.ts and server/connections/github.ts (gh, including gh api repos/<owner>/<repo>/issues/<n> for detail descriptions), server/project-icons.ts (git remote get-url), server/polish/update.ts (paseo plugin update)."
       },
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Connects to Jira Cloud with credentials you enter, fetches GitHub avatars, and downloads hash-checked icon sets and a headless Chrome only for options you turn on.",
-        "details": "server/connections/jira.ts, server/github-avatars.ts, server/polish/media/icons.ts (npm tarballs, SHA-512 checked), server/polish/pages/headless-shell.ts (Chrome for Testing zip, SHA-256 checked)."
+        "summary": "Connects to Jira Cloud with credentials you enter, loads GitHub and Jira attachment images in item details, fetches GitHub avatars, and downloads hash-checked icon sets and a headless Chrome only for options you turn on.",
+        "details": "server/connections/jira.ts (Jira Cloud *.atlassian.net only, redirects refused; attachment thumbnails read by the daemon after an issue membership check, 2 MiB raster limit in server/connections/attachments.ts, token never sent to the app), client/task-attachments.tsx (GitHub upload-host images loaded directly), server/github-avatars.ts, server/polish/media/icons.ts (npm tarballs, SHA-512 checked), server/polish/pages/headless-shell.ts (Chrome for Testing zip, SHA-256 checked)."
       },
       {
         "id": "cap.filesystem",

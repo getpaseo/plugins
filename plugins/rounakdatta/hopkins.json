@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/rounakdatta/hopkins.git",
-    "commit": "85ba58f966ed533cd43e1851cad21e703befa9db"
+    "commit": "f7ada525c2982542c7d1a422f24752f455c5d06f"
   },
   "repository": {
     "url": "https://github.com/rounakdatta/hopkins",
-    "commit": "85ba58f966ed533cd43e1851cad21e703befa9db"
+    "commit": "f7ada525c2982542c7d1a422f24752f455c5d06f"
   },
   "categories": [
     "utils",
@@ -17,5 +17,62 @@
   "submittedAt": "2026-11-17T21:01:08Z",
   "submittedBy": "rounakdatta",
   "publishedAt": "2026-11-17T21:01:08Z",
-  "reviewedAt": "2026-11-18T13:02:35Z"
+  "reviewedAt": "2026-12-02T14:02:45Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4091",
+    "platforms": ["desktop", "web", "ios", "android"],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit f7ada52 is the head of main and descends from the previous reviewed pin 85ba58f."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies, and the lockfile change adds only a development peer entry for react."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Connects only to the Paseo daemon, its own localhost MCP server, an Anthropic-compatible model API when you add a key, and addresses that tasks name in net: checks."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Starts and manages agents",
+        "summary": "Starts agents for scheduled tasks, sends them follow-up messages, and archives finished run tabs.",
+        "details": "Runs use the provider, mode and folder in settings. server/tab-closer.ts archives a done task's run tabs a minute after its report reaches you, and finished runs are archived after 14 days; both are settings and nothing is deleted. Follow-up messages are limited to resume notes, one report request, and your answers and nudges."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs gpg-connect-agent and git log for task checks, and shell commands that you write yourself into checks.json.",
+        "details": "server/prereqs.ts runs `gpg-connect-agent keyinfo --list` for a task's gpg check and runs /bin/sh -c only for commands in checks.json in the plugin's data folder; the plugin never writes that file. server/signals.ts runs `git -C <repo> log -1 ... <ref> --` without a shell, with the ref checked against [\\w./-]+."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Reads run records",
+        "summary": "Reads Claude Code session files, task progress files and host load and memory to show how a run is doing.",
+        "details": "server/transcript.ts reads file times and the last part of a Claude Code session file under ~/.claude/projects (or CLAUDE_CONFIG_DIR). server/signals.ts reads the first 4 KB of a progress file that a task names, /proc/meminfo and cgroup files. The plugin stores its own state as JSON in its data folder."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Tools for other agents",
+        "summary": "Runs a token-protected MCP server on localhost so your agents can set and change reminders and tasks.",
+        "details": "server/mcp-server.ts writes the token and a stdio bridge script into the plugin's data folder with mode 0600 and adds the bridge to new Claude Code, Codex and OpenCode sessions."
+      },
+      {
+        "id": "cap.network",
+        "label": "Model API",
+        "summary": "Sends typed conversation text, history excerpts and task failures to an Anthropic-compatible API only when you add a key.",
+        "details": "server/llm.ts reads the key from llm-key in the plugin's data folder. It is used for noticing, the one-time history import and retry decisions. Task net:<url> checks send a HEAD request to the named address."
+      }
+    ]
+  }
 }

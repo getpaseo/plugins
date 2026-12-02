@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "a705958f913fd51867607cf79397fd1c533af4c1",
-    "tag": "v0.4.0"
+    "commit": "3c69f45643e85746ceed0e554668a6886ebdd989",
+    "tag": "v0.4.3"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "a705958f913fd51867607cf79397fd1c533af4c1"
+    "commit": "3c69f45643e85746ceed0e554668a6886ebdd989"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-02T06:15:00Z",
+  "reviewedAt": "2026-12-02T12:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4039",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4076",
     "platforms": [
       "desktop",
       "web",
@@ -35,11 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.4.0 resolves to the pinned commit a705958, which descends from the previous pin 2ca7846 (v0.3.3)."
+        "summary": "Annotated tag v0.4.3 resolves to the pinned commit 3c69f45, which descends from the previous pin 6a621da (v0.4.1)."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies are installed; the lockfile, manifest and overview are unchanged from the previous version."
+        "summary": "No runtime dependencies are installed; the lockfile, manifest, overview and plugin entry files are unchanged from the previous version."
       },
       {
         "id": "obfuscation",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.4.0 adds opt-in rule-based naming for workspaces and agents plus a batch rename action, and 0.3.4 applies the device member filter to merged-PR archive prompts and sound alerts."
+        "summary": "Versions 0.4.2 and 0.4.3 replace the sidebar hover card with a workspace details dialog opened by click, adding run duration, a running-agent summary, and copy and open-link actions."
       }
     ],
     "capabilities": [

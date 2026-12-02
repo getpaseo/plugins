@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-context.git",
-    "commit": "fab7829d5f074f32839844016878d30557a874f9",
-    "tag": "v0.2.17"
+    "commit": "0f6f2cb7144ff0bb0c45a0f6a72b5b1fa8ab0baf",
+    "tag": "v0.2.18"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-context",
-    "commit": "fab7829d5f074f32839844016878d30557a874f9"
+    "commit": "0f6f2cb7144ff0bb0c45a0f6a72b5b1fa8ab0baf"
   },
   "categories": [
     "orchestration",
@@ -19,5 +19,55 @@
   "submittedAt": "2026-11-17T09:45:37Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-17T10:04:47Z",
-  "reviewedAt": "2026-11-26T10:03:03Z"
+  "reviewedAt": "2026-12-02T08:02:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4048",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v0.2.18 resolves to the pinned commit 0f6f2cb, which descends from the previous pin fab7829 (v0.2.17)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All dependencies are development-only and fixed by package-lock.json; the build installs them with scripts disabled, and the build scripts are unchanged."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; the embedded upstream interface bundle changed only in its version string."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.2.18 removes the stuck \"Preparing tabs\" composer pill and reworks client-side default tab creation; server code is unchanged."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local session logs",
+        "summary": "Reads local Codex, Claude and Antigravity session logs on the daemon host to show context and request history.",
+        "details": "server/native-paths.ts resolves CODEX_HOME, CLAUDE_CONFIG_DIR and ANTIGRAVITY_HOME (or their home-directory defaults) and lists and reads session files with readdir and stat; the plugin does not modify them."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Fetches model pricing, its own latest release version and a recommendation list from public URLs.",
+        "details": "server/pricing.ts fetches https://models.dev/api.json; server/metadata.ts fetches api.github.com releases for kogekiplay/paseo-context and the RECOM_DATA_URL JSON on raw.githubusercontent.com, caching results under XDG_CACHE_HOME/paseo-context (default ~/.cache/paseo-context) with mode 0600."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "DeepSeek key",
+        "summary": "When DEEPSEEK_API_KEY is set on the daemon host, uses it to show the DeepSeek account balance.",
+        "details": "server/metadata.ts sends the key as a Bearer token only to https://api.deepseek.com/user/balance; without the variable no request is made."
+      }
+    ]
+  }
 }

@@ -167,9 +167,20 @@ The existing record's `listing` values override the manifest **per field**:
 | Description | `listing.description` | npm package `description` for npm artifacts, manifest `description` for Git |
 | Icon | `listing.icon` | Manifest `icon`, or no icon |
 | Media | `listing.media` | Manifest `media`, or an empty array |
+| Funding | `listing.funding` | Manifest `funding`, then `package.json` `funding` (npm and Git), then GitHub `FUNDING.yml` |
 
-An explicit `listing.media: []` replaces all manifest media. The submission
-bot saves the issue title as `listing.name`. Maintainers can keep using the
+An explicit `listing.media: []` replaces all manifest media. An explicit `listing.funding: []` or manifest `funding: []` hides funding links from all lower sources.
+
+The registry collects funding links in this order and stops at the first source that provides links:
+
+1. `listing.funding` in the registry record.
+2. `funding` in `paseo-plugin.json`, as an array of `{ "url", "platform?", "label?" }` objects with HTTPS URLs.
+3. `funding` in `package.json` for both npm and Git plugins, in npm's string, object, or array form.
+4. GitHub `repository.fundingLinks`, read from `.github/FUNDING.yml` in the plugin repository or in the owner's `.github` repository.
+
+Owner-level GitHub Sponsors profiles are not added automatically unless `.github/FUNDING.yml` or one of the higher sources opts in. The registry normalizes `platform` identifiers for GitHub Sponsors (`github`), Ko-fi (`kofi`), Buy Me a Coffee (`buymeacoffee`), Open Collective (`opencollective`), Patreon (`patreon`), Polar (`polar`), Liberapay (`liberapay`), and PayPal (`paypal`), infers the platform from the URL when omitted or generic, omits `platform` for generic custom links, and deduplicates by canonical URL.
+
+The submission bot saves the issue title as `listing.name`. Maintainers can keep using the
 same overrides without changing existing records.
 
 The registry does not read `paseo-listing.json`. Move its metadata into the

@@ -17,11 +17,42 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-02T14:34:43Z",
+  "reviewedAt": "2026-12-02T20:02:15Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/paseo-dracula/screenshot.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/paseo-dracula/screenshot-alucard.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4109",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 2.0.5 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript theme definitions with no minified or obfuscated code."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "execution",
+        "summary": "Client-only themes with no daemon code, network access, subprocesses or file access."
+      }
+    ],
+    "capabilities": []
   }
 }

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-shared-browser",
-    "version": "4.1.12",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-shared-browser/-/paseo-shared-browser-4.1.12.tgz",
-    "integrity": "sha512-QO8jfRyibtN2XeT67LvBcnDp+yJN5SQ7W2pjHfdGKlx7uYV46GP+HVodinqwRPpXsIh/PRqu+RmvC4eM415A8A=="
+    "version": "4.3.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-shared-browser/-/paseo-shared-browser-4.3.1.tgz",
+    "integrity": "sha512-ASEJflnhpkqqjq+b9nmfX+EHhg/rvlcLfEr+4PX5WiDpOVFBsw7sNiqVZFIgagxxaEIdCLHPw8jLIRK0DpX4vQ=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-shared-browser",
-    "commit": "5e26f04f677483a7034e1a8e873eb48cfde818f6"
+    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
   },
   "categories": [
     "workspaces"
@@ -17,11 +17,75 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-11-16T13:49:38Z",
+  "reviewedAt": "2026-12-02T14:37:08Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-shared-browser/docs/images/shared-browser-wide.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-shared-browser/docs/images/shared-browser-compact.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4115",
+    "notes": [
+      {
+        "id": "inspection-scope",
+        "summary": "Every code change since 4.1.12 was read in full; unchanged code was checked with targeted searches, not line by line."
+      },
+      {
+        "id": "chromium-download",
+        "summary": "Chromium is downloaded at install time by the pinned agent-browser installer, not from a URL the plugin pins itself."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 4.3.1 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Runtime dependencies are fixed by npm-shrinkwrap.json; all 146 entries resolve to registry.npmjs.org with integrity hashes, and this release only updates their versions."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript and JavaScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "execution",
+        "summary": "No eval or dynamic code loading; subprocesses run with fixed arguments and no shell."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local browser process",
+        "summary": "Runs a Chromium browser and a supervisor process on the daemon host.",
+        "details": "server/browser.ts starts the supervisor with process.execPath; server/agent-browser-runtime.ts runs the pinned agent-browser 0.45.0 binary with execFile; server/virtual-display.ts can start a virtual display on Linux."
+      },
+      {
+        "id": "cap.network",
+        "label": "Web browsing",
+        "summary": "The browser can open any address the daemon host can reach, including local development servers.",
+        "details": "Navigation goes through server/browser-policy.ts; the plugin itself sends no data to outside services."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Browser profiles",
+        "summary": "Keeps one private browser profile per workspace in the Paseo data directory, which survives workspace archiving.",
+        "details": "Runtime, Chromium and profiles live under <PASEO_HOME>/plugin-data/shared-browser with 0700 directories and 0600 files."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent browser tool",
+        "summary": "Gives new agents an MCP tool to view, control and navigate the shared browser, and a setting chooses which agents get it.",
+        "details": "index.server.ts adds a stdio MCP server through agent.create (or agent.session_open for agents chosen by label) with a per-agent ticket; the Shared Browser settings screen limits it to listed providers, workspaces, projects or labels. The default is every new agent."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Settings",
+        "summary": "Stores display preferences and the agent-access lists as host settings."
+      }
     ]
   }
 }

@@ -1,0 +1,71 @@
+{
+  "id": "xcspl/agent-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/xcspl/paseo-agent-sidebar.git",
+    "commit": "f42f0923819a0e19aab69ab2dd93d98600d5948a",
+    "tag": "v0.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/xcspl/paseo-agent-sidebar",
+    "commit": "f42f0923819a0e19aab69ab2dd93d98600d5948a"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-02T02:26:06Z",
+  "submittedBy": "sumantagogoi",
+  "publishedAt": "2026-12-02T04:02:19Z",
+  "reviewedAt": "2026-12-02T04:02:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4010",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit f42f092 is tag v0.1.2 and the head of the repository main branch."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies; the lockfile only covers development type-checking tools, and nothing is built or installed at install time."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs `paseo project delete` on the daemon when you confirm Close project in its dialog.",
+        "details": "index.server.ts runs execFile(\"paseo\", [\"project\", \"delete\", projectId]) without a shell, triggered only by the agentsidebar.project-delete RPC from the confirmation modal in client/view.tsx."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Reads your projects, workspaces and agents, and archives a workspace when you confirm Close workspace.",
+        "details": "client/view.tsx uses the plugin client hooks and paseo.workspaces.ref(...).archive()."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local storage",
+        "summary": "Remembers which project rows and agent groups are expanded.",
+        "details": "client/view.tsx stores key lists in localStorage when available."
+      }
+    ]
+  }
+}

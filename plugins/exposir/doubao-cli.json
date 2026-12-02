@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/exposir/doubao-cli-paseo-provider.git",
-    "commit": "ede255fa9b59034fe3fb0a7a388094faf4418b80",
-    "tag": "v0.2.0"
+    "commit": "d61db6eecc264308620fa33c97273ce9185adcd5",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/exposir/doubao-cli-paseo-provider",
-    "commit": "ede255fa9b59034fe3fb0a7a388094faf4418b80"
+    "commit": "d61db6eecc264308620fa33c97273ce9185adcd5"
   },
   "categories": [
     "providers"
@@ -16,5 +16,61 @@
   "submittedAt": "2026-11-30T11:48:30Z",
   "submittedBy": "exposir",
   "publishedAt": "2026-11-30T12:03:14Z",
-  "reviewedAt": "2026-11-30T14:02:51Z"
+  "reviewedAt": "2026-12-02T04:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4013",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.3.0 resolves to the pinned commit d61db6e, which descends from the previous pin ede255f (v0.2.0)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Versions 0.2.1 and 0.3.0 make ACP the default transport, map saved permission modes across transports, and stop repeating the startup notice on restored sessions."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.provider",
+        "label": "Agent provider",
+        "summary": "Adds the Doubao coding agent CLI as an agent provider in Paseo.",
+        "details": "index.server.ts registers the provider from server/provider.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the doubao CLI installed on the daemon host for agent turns, model lists and session lists.",
+        "details": "spawnProcess and execCommand from @getpaseo/plugin/server in server/cli.ts; doubao acp serve in server/acp-protocol.ts; ps is used to clean up orphaned doubao processes."
+      },
+      {
+        "id": "cap.network",
+        "label": "Doubao cloud service",
+        "summary": "Prompts, file excerpts, images and tool output reach Doubao's cloud service through the doubao CLI; the plugin makes no network requests itself.",
+        "details": "No fetch or HTTP client calls in server/; all traffic goes through the CLI subprocess."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace and temporary files",
+        "summary": "Lets the agent read text files inside the workspace and writes image attachments to private temporary files.",
+        "details": "Workspace-confined fs/read_text_file handler and 0700/0600 temporary image files in server/acp-session.ts."
+      }
+    ]
+  }
 }

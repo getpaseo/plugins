@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-fresh-worktrees",
-    "version": "4.0.1",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-fresh-worktrees/-/paseo-fresh-worktrees-4.0.1.tgz",
-    "integrity": "sha512-orumHKl5Yp8uBH8DP0OEixYqDSDwrAnI5MYGLAj2K7hRgYlfQqsFm1mJC9t20Sge55Ofbqp0qhotP1F7m19b6g=="
+    "version": "4.0.2",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-fresh-worktrees/-/paseo-fresh-worktrees-4.0.2.tgz",
+    "integrity": "sha512-Eo+lEeXI647yGzWnaLoThDbo8yAG+FK+ZbcpI64CWl/IOCNHvDsipkDZzavtDjqWs2NTnJCmofQkEW479nSuMQ=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/fresh-worktrees",
-    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
+    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
   },
   "categories": [
     "git"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-11-30T17:12:00Z",
+  "reviewedAt": "2026-12-02T14:35:07Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/fresh-worktrees/docs/images/fresh-worktrees-behind.png",

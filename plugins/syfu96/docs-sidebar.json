@@ -17,5 +17,43 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-11-26T10:03:50Z"
+  "reviewedAt": "2026-12-02T06:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4040",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v1.5.5 resolves to the pinned commit e38ef47, which descends from the previous pin 23379d5 (v1.5.4)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Runtime dependencies are unchanged and fixed by package-lock.json; the build installs them with scripts disabled."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.5.5 resolves agent document links that start with the workspace folder name and updates the development SDK to 0.18.1."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-files",
+        "label": "Workspace files",
+        "summary": "Lists, searches and reads files in the current workspace to show the file tree and document previews.",
+        "details": "server/docs.ts resolves every path against the workspace root and refuses to read paths, including symlink targets, outside it; reads are capped at 2 MB for text and 30 MB for binary files. The plugin does not write or delete files."
+      }
+    ]
+  }
 }

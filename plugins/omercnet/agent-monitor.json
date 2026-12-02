@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-agent-monitor",
-    "version": "4.4.7",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-monitor/-/paseo-agent-monitor-4.4.7.tgz",
-    "integrity": "sha512-NqFEfWgd2d6mcPZq1ecsw2YYihWdkpyn3DCuBfjnWBsabPZdJSYy3rh49SfHnO4blmTQ7/852SGzFGX2zQaTCQ=="
+    "version": "4.4.8",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-monitor/-/paseo-agent-monitor-4.4.8.tgz",
+    "integrity": "sha512-WwnHuWjngUO0gm9n0tUbcvhUy5xYBAano6zNpD9dz3l1hnQFPmSxAx4EOBFRM3884pl8khVHoLy2y5paHFmdtg=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/agent-monitor",
-    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
+    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
   },
   "categories": [
     "orchestration"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-11-30T17:09:21Z",
+  "reviewedAt": "2026-12-02T14:33:06Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-monitor/docs/images/agent-monitor-roster.png",

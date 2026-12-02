@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wvliteam/paseo-hook-actions.git",
-    "commit": "9a91222c19796d1bb4c439dd66bb99ad24000324"
+    "commit": "58ed96d5fefbc74a5eb856881c88bf637f805f25"
   },
   "repository": {
     "url": "https://github.com/wvliteam/paseo-hook-actions",
-    "commit": "9a91222c19796d1bb4c439dd66bb99ad24000324"
+    "commit": "58ed96d5fefbc74a5eb856881c88bf637f805f25"
   },
   "categories": [
     "utils"
@@ -15,5 +15,73 @@
   "submittedAt": "2026-11-30T08:56:25Z",
   "submittedBy": "wvliteam",
   "publishedAt": "2026-11-30T10:03:24Z",
-  "reviewedAt": "2026-12-01T06:04:15Z"
+  "reviewedAt": "2026-12-02T04:01:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4016",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit 58ed96d is the current main of the source repository and descends from the previous pin 9a91222."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies, and the lockfile is unchanged."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "This update hardens lock recovery, fixes rule and notification handling, and reworks the rule list UI; it adds no new network destinations."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-control",
+        "label": "Agent automation",
+        "summary": "Sends /compact and configured follow-up prompts to the original agent session when a matching rule triggers.",
+        "details": "server/controller.ts, server/recovery.ts and server/hook-runner.ts; only the Codex turn-limit rule is enabled by default."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Automatic permission responses",
+        "summary": "Can answer tool permission requests automatically when you configure a rule for them.",
+        "details": "server/event-runtime.ts re-validates the live request, options, workspace and rule before responding; question, plan and mode requests are never answered."
+      },
+      {
+        "id": "cap.network",
+        "label": "Webhook notifications",
+        "summary": "Sends notification requests to webhook URLs you configure, without following redirects.",
+        "details": "fetch with redirect: \"manual\" in server/feedback.ts; headers can reference daemon environment variables by name."
+      },
+      {
+        "id": "cap.session-config",
+        "label": "Session startup configuration",
+        "summary": "Can add system instructions, environment variables, built-in agent tools and MCP servers to new sessions in workspaces you select.",
+        "details": "Configured stdio MCP servers are started by the agent session; the plugin downloads nothing."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs ps to check whether the process holding a stale lock is still alive.",
+        "details": "execFile(\"ps\", [\"-p\", pid, \"-o\", \"lstart=,comm=\"]) without a shell in server/store.ts; skipped on Windows."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Stores recovery journals, locks and recent execution history in its own plugin data folder.",
+        "details": "plugin-data/paseo-turn-limit-recovery/ with 0600 files and 0700 directories; request journals older than 30 days are pruned."
+      }
+    ]
+  }
 }

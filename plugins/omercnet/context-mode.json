@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-context-mode",
-    "version": "4.0.9",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-context-mode/-/paseo-context-mode-4.0.9.tgz",
-    "integrity": "sha512-gU94775L3lHIs9bGBGpYZ9vZWthYzJix/wEYSA2EhzLlXCDrZ/S1/GnYifq4oxs/UG4wDEQefNcAlKhaxq1ecg=="
+    "version": "4.0.10",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-context-mode/-/paseo-context-mode-4.0.10.tgz",
+    "integrity": "sha512-utg7Y5SiU9F86YGjeGCcqRZRA1sp6vODV1Ek10IpElHfx0wqaNQL8SQQ/GglfvkzJO+OW9/iFFcvaGIkwThjNQ=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/context-mode",
-    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
+    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
   },
   "categories": [
     "providers",
@@ -18,11 +18,70 @@
   "submittedAt": "2026-09-26",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-26",
-  "reviewedAt": "2026-11-30T17:10:58Z",
+  "reviewedAt": "2026-12-02T18:04:34Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/context-mode/screenshot.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/context-mode/screenshot-compact.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4108",
+    "notes": [
+      {
+        "id": "inspection-scope",
+        "summary": "Every change in this release was read in full; unchanged code was checked with targeted searches, not line by line."
+      },
+      {
+        "id": "bundled-dependency",
+        "summary": "The bundled context-mode 2.2.4 package was checked by integrity and install scripts only; its code was not read."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 4.0.10 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The one runtime dependency, context-mode 2.2.4, is fixed by npm-shrinkwrap.json with a registry.npmjs.org SHA-512 that matches npm, and has no install scripts."
+      },
+      {
+        "id": "execution",
+        "summary": "Starts Context Mode with fixed arguments and no shell; no eval or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Context Mode process",
+        "summary": "Starts the bundled Context Mode server on the daemon host.",
+        "details": "server/mcp-process.ts spawns it with shell: false; server/binary.ts locates it and runs --version."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent MCP server",
+        "summary": "Adds a Context Mode MCP server to new Claude, Codex, Copilot and OpenCode agents unless turned off.",
+        "details": "server/integration.ts adds mcpServers on agent creation and skips it when Context Mode is already configured."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Provider config and Context Mode data",
+        "summary": "Reads provider config files to detect an existing Context Mode setup and reads Context Mode's local databases for the dashboard.",
+        "details": "Checks files under ~/.claude, ~/.codex, ~/.copilot and the OpenCode config directory; forgetting a source, project or session deletes indexed data after a second confirmation."
+      },
+      {
+        "id": "cap.network",
+        "label": "URL indexing",
+        "summary": "Indexing a URL makes Context Mode download that page from the daemon host.",
+        "details": "Only on a user's index request from the knowledge panel."
+      }
     ]
   }
 }

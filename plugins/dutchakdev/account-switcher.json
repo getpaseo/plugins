@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-account-switcher",
-    "version": "0.11.3",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.11.3.tgz",
-    "integrity": "sha512-evzQy5sKPuIRkVVKq3B6jSKjHxxZanl4URiKGKsNnrwU0Q/oU2g8eOwvaZRsF9zypqgPcGdImpTmT8vJh0M6hw=="
+    "version": "0.11.6",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.11.6.tgz",
+    "integrity": "sha512-h3itUxNHh0yb9fiXLcaR5HggqfBkF4S8ATMYPSmaaDbUko2gmgYWQHyTjBQu8vEyvpJ5UKIFKM+9Y6iLxWQPoQ=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-account-switcher",
-    "commit": "6700748e04b42e22b0b97735e26c1adf5227c23f"
+    "commit": "291e2f95d5f4c8b2d6387b098b40a998001ad10e"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-12-02T19:25:08Z",
+  "reviewedAt": "2026-12-02T20:33:35Z",
   "listing": {
     "name": "Account Switcher",
     "icon": "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/56583a986d6592fcc53d814b6382839ba8eb8c7e/docs/assets/icon.png",

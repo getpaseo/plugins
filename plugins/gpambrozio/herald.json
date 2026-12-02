@@ -23,5 +23,55 @@
       "https://raw.githubusercontent.com/gpambrozio/paseo-plugins/385af515bbaaeceb2a0dc0bc05b5b9a038b93c30/herald/docs/panel.png",
       "https://raw.githubusercontent.com/gpambrozio/paseo-plugins/385af515bbaaeceb2a0dc0bc05b5b9a038b93c30/herald/docs/timeline-card.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4100",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.8.0 matches the pinned SHA-512 integrity hash and the registry's published value."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies and no install or lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.8.0 adds optional local Kokoro speech on the daemon, rewrites technical terms so they are easier to hear, and lists daemon voices only when asked."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Helper agents",
+        "summary": "Starts a short-lived helper agent with the model you choose to write each spoken sentence, sending it your last message and the agent's reply or request.",
+        "details": "server/summarize.ts; the prompt is editable in Herald settings."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo command to delete helper sessions, and say or kokoro on the daemon to render speech.",
+        "details": "spawn without a shell in server/cleanup.ts, server/say.ts (/usr/bin/say) and server/kokoro.ts (kokoro speak, text on stdin, WAV to a temporary file that is deleted)."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data",
+        "summary": "Stores its settings and the waiting list in its own data directory.",
+        "details": "server/config.ts, server/store.ts, server/data-dir.ts."
+      }
+    ]
   }
 }

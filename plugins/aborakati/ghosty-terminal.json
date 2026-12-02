@@ -1,0 +1,74 @@
+{
+  "id": "aborakati/ghosty-terminal",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ABorakati/ghosty-terminal.git",
+    "commit": "ad85d2a03566b9dbe0bc3a4692d4f25edb267cc6"
+  },
+  "repository": {
+    "url": "https://github.com/ABorakati/ghosty-terminal",
+    "commit": "ad85d2a03566b9dbe0bc3a4692d4f25edb267cc6"
+  },
+  "categories": [
+    "workspaces",
+    "extras"
+  ],
+  "submittedAt": "2026-12-02T19:06:48Z",
+  "submittedBy": "ABorakati",
+  "publishedAt": "2026-12-02T22:01:28Z",
+  "reviewedAt": "2026-12-02T22:01:28Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4146",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit ad85d2a is the head of main in the author's repository, as the author asked on the PR."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The build runs npm ci with scripts disabled from a lockfile whose packages come from the npm registry with integrity hashes, then rebuilds node-pty and inlines the terminal's WebAssembly files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests of its own; WebAssembly assets are inlined at install time."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Shells",
+        "summary": "Runs your chosen shell on the daemon host in a terminal session, with your user's environment and file access.",
+        "details": "node-pty spawn in server/sessions.ts; font discovery runs fc-list or reg query through execFile in server/fonts.ts."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Gives interactive agents tools to start terminals, type keys and read terminal output; a setting turns this off.",
+        "details": "server/agent-tools.ts, added by the agent.open.before hook when the agentTools setting is on (default on)."
+      },
+      {
+        "id": "cap.terminal-takeover",
+        "label": "Terminal takeover",
+        "summary": "When you turn it on, terminals opened from Paseo's Terminal button open as Ghostty tabs instead.",
+        "details": "terminal.create.before hook in server/takeover.ts wraps client terminals with a Node script that redeems a single-use token on a private local socket or named pipe; off by default."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Saves pasted images and dropped files to a private temporary folder on the daemon host and deletes them after 30 minutes.",
+        "details": "server/attachments.ts: 0o700 directory, 0o600 files, 24 MiB per file, 128 MiB total."
+      }
+    ]
+  }
+}

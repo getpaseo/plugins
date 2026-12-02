@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "da1cd6b53cba30a62ed54b60bb29034805a545c7",
-    "tag": "v0.1.20"
+    "commit": "877d2f38ffb4650aebf45c35a87a194adcdaea0f",
+    "tag": "v0.1.22"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "da1cd6b53cba30a62ed54b60bb29034805a545c7"
+    "commit": "877d2f38ffb4650aebf45c35a87a194adcdaea0f"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-02T08:15:00Z",
+  "reviewedAt": "2026-12-02T18:25:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4043",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4130",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit da1cd6b is tagged v0.1.20 in the author's repository and descends from the previous pin 8d5fc0a (v0.1.18)."
+        "summary": "The pinned commit 877d2f3 is tagged v0.1.22 in the author's repository and descends from the previous pin da1cd6b (v0.1.20)."
       },
       {
         "id": "dependencies",
-        "summary": "Runtime dependencies are unchanged and fixed by package-lock.json; the build installs with scripts disabled."
+        "summary": "The new runtime dependency yauzl 3.4.0 and its dependency pend 1.2.0 are fixed in package-lock.json with npm integrity hashes, and the build installs with scripts disabled."
       },
       {
         "id": "obfuscation",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.1.20 lets Skill imports use the daemon's proxy settings and shows a saved Bot name and avatar in the sidebar right away."
+        "summary": "Versions 0.1.21 and 0.1.22 add Bot import from OpenBot and Octop market links, notices for failed or stopped scheduled runs, and review preview updates."
       }
     ],
     "capabilities": [
@@ -52,13 +52,19 @@
         "id": "cap.agents",
         "label": "Bot agents and delegation",
         "summary": "Starts bot chats, scheduled agents and delegated subagent sessions with each bot's saved provider, model and permission mode.",
-        "details": "index.server.ts and server/delegations.ts create agents through the Paseo API; delegated tasks run as visible subagents and their results return to the original chat."
+        "details": "index.server.ts and server/delegations.ts create agents through the Paseo API. A scheduled run that asks for a permission is cancelled and reported to the bot's chat."
       },
       {
         "id": "cap.hosts",
         "label": "Connected hosts",
         "summary": "Lists and manages bots on your other connected Paseo hosts that have the plugin installed.",
         "details": "server/hosts.ts calls the plugin's own RPC on a remote host through the local daemon's host relay; server/host-cache.ts caches the remote bot list."
+      },
+      {
+        "id": "cap.network",
+        "label": "Market imports",
+        "summary": "When you import a Bot, downloads its public listing and Skill files from openbot.run or download.octop.cloud.",
+        "details": "server/bot-import.ts accepts only those two hosts, uses HTTPS GET without credentials, refuses redirects, limits downloads to 32 MiB and archives to 64 MiB and 2,000 entries, and rejects unsafe archive paths. Downloaded files are saved, not run."
       },
       {
         "id": "cap.subprocesses",
@@ -70,7 +76,7 @@
         "id": "cap.filesystem",
         "label": "Bot data",
         "summary": "Stores bot profiles, memory, Skills, task records, delegation records and bot mention files in its plugin data folder on the host.",
-        "details": "<PASEO_HOME>/plugin-data/personal-assistants, written with owner-only permissions. server/bot-mentions.ts only deletes mention files whose content is the bot ID it wrote."
+        "details": "<PASEO_HOME>/plugin-data/personal-assistants, written with owner-only permissions. Market imports are staged in a temporary directory that is removed afterwards. server/bot-mentions.ts only deletes mention files whose content is the bot ID it wrote."
       },
       {
         "id": "cap.providers",
@@ -82,14 +88,14 @@
   },
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/da1cd6b53cba30a62ed54b60bb29034805a545c7/assets/paseo-bots-promo.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/da1cd6b53cba30a62ed54b60bb29034805a545c7/assets/screenshots/sidebar-and-chat.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/da1cd6b53cba30a62ed54b60bb29034805a545c7/assets/screenshots/bot-delegation.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/da1cd6b53cba30a62ed54b60bb29034805a545c7/assets/screenshots/bot-advanced.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/da1cd6b53cba30a62ed54b60bb29034805a545c7/assets/screenshots/bot-profile.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/da1cd6b53cba30a62ed54b60bb29034805a545c7/assets/screenshots/bot-memory.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/da1cd6b53cba30a62ed54b60bb29034805a545c7/assets/screenshots/bot-skills.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/da1cd6b53cba30a62ed54b60bb29034805a545c7/assets/screenshots/bot-schedules.png"
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/877d2f38ffb4650aebf45c35a87a194adcdaea0f/assets/paseo-bots-promo.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/877d2f38ffb4650aebf45c35a87a194adcdaea0f/assets/screenshots/sidebar-and-chat.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/877d2f38ffb4650aebf45c35a87a194adcdaea0f/assets/screenshots/bot-delegation.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/877d2f38ffb4650aebf45c35a87a194adcdaea0f/assets/screenshots/bot-advanced.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/877d2f38ffb4650aebf45c35a87a194adcdaea0f/assets/screenshots/bot-profile.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/877d2f38ffb4650aebf45c35a87a194adcdaea0f/assets/screenshots/bot-memory.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/877d2f38ffb4650aebf45c35a87a194adcdaea0f/assets/screenshots/bot-skills.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/877d2f38ffb4650aebf45c35a87a194adcdaea0f/assets/screenshots/bot-schedules.png"
     ]
   }
 }

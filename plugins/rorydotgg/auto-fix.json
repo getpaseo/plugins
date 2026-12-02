@@ -1,0 +1,64 @@
+{
+  "id": "rorydotgg/auto-fix",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/RoryDotGG/paseo-auto-fix.git",
+    "commit": "ad71f823b58ec1dc72511d9a0e7a4adf5d414c9a"
+  },
+  "repository": {
+    "url": "https://github.com/RoryDotGG/paseo-auto-fix",
+    "commit": "ad71f823b58ec1dc72511d9a0e7a4adf5d414c9a"
+  },
+  "categories": [
+    "git",
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-02T15:26:12Z",
+  "submittedBy": "RoryDotGG",
+  "publishedAt": "2026-12-02T16:02:42Z",
+  "reviewedAt": "2026-12-02T16:02:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4127",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit ad71f82 is the head of main, resolved during review because the submission named no ref."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, zod, React, React Native and TanStack Query."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs only the GitHub CLI with argument lists and no shell, and has no eval or dynamic code loading."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "GitHub CLI",
+        "summary": "Uses your signed-in GitHub CLI on the daemon host to read the watched pull request, its checks, reviews, comments and failed CI logs.",
+        "details": "server/github.ts calls execCommand(\"gh\", args) for gh pr view, gh api graphql (read-only query), gh run view --log-failed and gh api user. The plugin itself makes no writes to GitHub."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent prompts",
+        "summary": "Sends prompts to the watched agent that include pull request review text, comments and CI log excerpts, which reach that agent's model provider.",
+        "details": "server/prompts.ts builds the prompt from the PR snapshot; review and thread comments from any commenter are quoted (conversation comments only when enabled). The prompt asks the agent to push fixes, reply and resolve threads with gh. State is stored in agent metadata (server/store.ts)."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Adds autofix_status, autofix_enable and autofix_disable tools to foreground agents.",
+        "details": "index.server.ts appends the tools in the agent.open.before hook; server/tools.ts."
+      }
+    ]
+  }
+}

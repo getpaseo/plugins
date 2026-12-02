@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-mermaid",
-    "version": "0.5.2",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-mermaid/-/paseo-plugin-mermaid-0.5.2.tgz",
-    "integrity": "sha512-5GlzlBCAPqXyLBAxJHpbydfnMbzLkZdyBWdmEoNwldO60a9UcVl3xjoyB0In2quq5CNURkZtlajm85tvqjrwTQ=="
+    "version": "0.5.3",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-mermaid/-/paseo-plugin-mermaid-0.5.3.tgz",
+    "integrity": "sha512-WCsDTBBm4J6t8JY1FnRIhr8hIAc7tpUGuIfRZTd6ePTS+NjA2WZ/3zJ+8wWJQ3G5JgC6fajuFNHDxo0JiUX/cw=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-mermaid",
-    "commit": "36efcd105e8538f8ede7fb2b1906992af9b017dc"
+    "commit": "27bfb0726b310f58453cc8a2a46c4fbd267671ab"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-11-28T00:04:41Z",
+  "reviewedAt": "2026-12-02T19:25:08Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-mermaid/b5390f229cf289249873ec345fe4e31ecc593f33/docs/preview.png"

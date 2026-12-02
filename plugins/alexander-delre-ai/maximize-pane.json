@@ -1,0 +1,63 @@
+{
+  "id": "alexander-delre-ai/maximize-pane",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/alexander-delre-ai/paseo-maximize-pane.git",
+    "commit": "d69b01a901c685585f97ad1f87c2a16b453d76ef",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/alexander-delre-ai/paseo-maximize-pane",
+    "commit": "d69b01a901c685585f97ad1f87c2a16b453d76ef"
+  },
+  "categories": [
+    "utils",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-02T17:40:27Z",
+  "submittedBy": "alexander-delre-ai",
+  "publishedAt": "2026-12-02T20:01:33Z",
+  "reviewedAt": "2026-12-02T20:01:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4133",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit d69b01a is the commit tagged v0.1.0, as requested in the submission."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests and runs no daemon-side code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.keyboard",
+        "label": "Keyboard shortcut",
+        "summary": "Listens for modified key presses in the Paseo window and clicks Paseo's own Maximize or Restore pane button when the saved shortcut matches.",
+        "details": "client/web.ts adds capture-phase keydown, pointerdown and focusin listeners on web only; keystrokes are compared and discarded, never stored or sent."
+      },
+      {
+        "id": "cap.local-storage",
+        "label": "Local storage",
+        "summary": "Saves the chosen shortcut in this device's browser storage.",
+        "details": "client/web.ts writes localStorage key paseo-maximize-pane.shortcut.v1."
+      }
+    ]
+  }
+}

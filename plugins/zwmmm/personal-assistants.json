@@ -17,10 +17,72 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-01T18:30:00Z",
+  "reviewedAt": "2026-12-02T04:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4011",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit 8d5fc0a is tagged v0.1.18 in the author's repository and descends from the previous pin eec2fbf (v0.1.16)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Runtime dependencies are unchanged and fixed by package-lock.json; the build installs with scripts disabled."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.1.18 renames bot mention files to .bot, labels providers with capitals, renders Markdown in approval previews and shows a saving state in the Bot editor."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Bot agents and delegation",
+        "summary": "Starts bot chats, scheduled agents and delegated subagent sessions with each bot's saved provider, model and permission mode.",
+        "details": "index.server.ts and server/delegations.ts create agents through the Paseo API; delegated tasks run as visible subagents and their results return to the original chat."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Lists and manages bots on your other connected Paseo hosts that have the plugin installed.",
+        "details": "server/hosts.ts calls the plugin's own RPC on a remote host through the local daemon's host relay; server/host-cache.ts caches the remote bot list."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git to import Skills from public GitHub repositories when you ask.",
+        "details": "server/skills.ts uses execFile without a shell, with redirects and credential helpers turned off."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Bot data",
+        "summary": "Stores bot profiles, memory, Skills, task records, delegation records and bot mention files in its plugin data folder on the host.",
+        "details": "<PASEO_HOME>/plugin-data/personal-assistants, written with owner-only permissions. server/bot-mentions.ts replaces its own earlier .md mention files with .bot files and only deletes files whose content is the bot ID it wrote."
+      },
+      {
+        "id": "cap.providers",
+        "label": "Memory extraction",
+        "summary": "After replies, sends up to 2,000 characters each of user and assistant text to the first usable provider to extract memories, unless you turn it off.",
+        "details": "server/memory-extractor.ts."
+      }
+    ]
+  },
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/d12ce23ff93b85c295ca1a631759542c1bf5c61a/assets/paseo-bots-promo.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/paseo-bots-promo.png",
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/sidebar-and-chat.png",
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/bot-delegation.png",
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/8d5fc0af2aa7128191b1fb126a17627a82812bf4/assets/screenshots/bot-advanced.png",

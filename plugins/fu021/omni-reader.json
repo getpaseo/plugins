@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-omni-reader",
-    "version": "0.1.8",
-    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.8.tgz",
-    "integrity": "sha512-SPKWVOX6Tv0wdKF155/1zfRC8hNXbv6JkgYVXgdqMP+O8yy9XrqLl1zTteP4Uv/3lc3enEFFl9xiWPt24KtEXA=="
+    "version": "0.1.9",
+    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.9.tgz",
+    "integrity": "sha512-nEX9i/1PEVonVNYmx7hs80kONu7JY9473onmDtEvLcxbQ968QYkfanstWWRqJ+K/73FpyQHdBplNOJR0jkjFEg=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-omni-reader"
@@ -17,55 +17,5 @@
   "submittedAt": "2026-11-27T11:03:13Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-27T12:04:40Z",
-  "reviewedAt": "2026-12-02T06:06:24Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4030",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The downloaded paseo-omni-reader 0.1.8 tarball matches the pinned SHA-512 integrity and npm's published value."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Bundled dependencies, npm-shrinkwrap.json entries and the vendored Office renderer are unchanged from 0.1.7, and there are no npm lifecycle scripts."
-      },
-      {
-        "id": "build",
-        "summary": "The unchanged build step only checks that bundled files exist and records the plugin's install folder.",
-        "details": "scripts/prepare-office.mjs writes server/generated/office-location.ts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plugin source is readable TypeScript; the generated document worker is a minified bundle whose changes match the source changes."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.1.8 adds configurable reader keyboard shortcuts, including holding Space to drag over text, and raises preview size limits; it adds no new network, subprocess or file access.",
-        "details": "New client/reader-shortcuts.ts and shared/reader-shortcuts.ts; limits in shared/file-limits.ts are 192 MiB for PDF, 48 MiB for Word and PowerPoint, 64 MiB for Excel."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.filesystem",
-        "label": "Workspace files",
-        "summary": "Reads Markdown, PDF and Office files in the current workspace on the host and sends rendered previews to the Paseo client.",
-        "details": "server/workspace-file.ts limits reads to the workspace and to supported extensions."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Renders Word and PowerPoint pages in a separate Node process, and opens a file in the system's default app when you choose Open externally.",
-        "details": "server/office-preview.ts runs process.execPath with server/office-worker.cjs; server/external-file.ts runs open, gio or xdg-open, or PowerShell Invoke-Item, without a shell."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-02T09:41:54Z"
 }

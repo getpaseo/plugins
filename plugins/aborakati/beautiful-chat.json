@@ -15,7 +15,7 @@
   "submittedAt": "2026-09-15",
   "submittedBy": "ABorakati",
   "publishedAt": "2026-09-15",
-  "reviewedAt": "2026-12-02T00:05:00Z",
+  "reviewedAt": "2026-12-02T16:20:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/images/hero.png",
@@ -32,7 +32,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4001",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4129",
     "platforms": [
       "desktop",
       "web",
@@ -43,11 +43,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.0 resolves to the pinned commit 2879830, which descends from the previous pin 42b61d8."
+        "summary": "Tag v0.3.0 resolves to the pinned commit 4e42ef8, which descends from the previous pin 2879830."
       },
       {
         "id": "dependencies",
-        "summary": "The build runs npm ci from a lockfile whose packages all come from the npm registry with integrity hashes."
+        "summary": "Dependencies are unchanged; the build still runs npm ci from a lockfile whose packages come from the npm registry with integrity hashes."
       },
       {
         "id": "obfuscation",
@@ -55,7 +55,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.2.0 moves settings to host plugin settings, adds new cards and folding options, and adds a confirmed open-in-default-app action for file paths."
+        "summary": "Version 0.3.0 changes only client rendering: wait and eval cards and a prompt bubble style setting, with no server, network or file access changes."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/breezjin/paseo-team-forge.git",
-    "commit": "b3786a7b65af855e440f9f12350fed8f1685c46e",
-    "tag": "v0.1.4"
+    "commit": "acd6ea6111bc8cc53134926f0b9c3ab1f1535da6",
+    "tag": "v0.1.5"
   },
   "repository": {
     "url": "https://github.com/breezjin/paseo-team-forge",
-    "commit": "b3786a7b65af855e440f9f12350fed8f1685c46e"
+    "commit": "acd6ea6111bc8cc53134926f0b9c3ab1f1535da6"
   },
   "categories": [
     "orchestration",
@@ -17,5 +17,55 @@
   "submittedAt": "2026-11-28T17:07:40Z",
   "submittedBy": "breezjin",
   "publishedAt": "2026-11-29T16:01:34Z",
-  "reviewedAt": "2026-11-30T06:01:03Z"
+  "reviewedAt": "2026-12-02T04:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4018",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v0.1.5 resolves to the pinned commit acd6ea6, which descends from the previous pin b3786a7 (v0.1.4)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only host-provided and development dependencies; no lifecycle scripts, and the lockfile is unchanged from the previous version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.1.5 hides finished specialist sessions from attention badges after a configurable delay (default 5 minutes); session history is kept."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Team files",
+        "summary": "Reads and writes team templates in the Paseo home folder and a team overlay file in each opted-in workspace.",
+        "details": "~/.paseo/team-forge/teams/*.json and <workspace>/.paseo/team-forge.json; domainContext files must stay inside the workspace root (server/prompt-builder.ts)."
+      },
+      {
+        "id": "cap.workspace-files",
+        "label": "Workspace context",
+        "summary": "Reads listed project files and short excerpts of root project files to build team prompts.",
+        "details": "Up to 64 KB per domainContext file; the Team Builder reads up to 2,400 characters each of AGENTS.md, README.md and root manifests (server/team-generator.ts)."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Adds team instructions to new agents, runs background helper agents with your chosen provider, and can hand work off to a new agent when you enable handoff.",
+        "details": "agent.open.before prompt injection, Team Builder and handoff summarizer in server/team-generator.ts and server/handoff.ts; handoff is off by default."
+      }
+    ]
+  }
 }

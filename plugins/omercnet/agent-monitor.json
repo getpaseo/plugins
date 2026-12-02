@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-agent-monitor",
-    "version": "4.4.7",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-monitor/-/paseo-agent-monitor-4.4.7.tgz",
-    "integrity": "sha512-NqFEfWgd2d6mcPZq1ecsw2YYihWdkpyn3DCuBfjnWBsabPZdJSYy3rh49SfHnO4blmTQ7/852SGzFGX2zQaTCQ=="
+    "version": "4.4.8",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-monitor/-/paseo-agent-monitor-4.4.8.tgz",
+    "integrity": "sha512-WwnHuWjngUO0gm9n0tUbcvhUy5xYBAano6zNpD9dz3l1hnQFPmSxAx4EOBFRM3884pl8khVHoLy2y5paHFmdtg=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/agent-monitor",
-    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
+    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
   },
   "categories": [
     "orchestration"
@@ -17,11 +17,60 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-11-30T17:09:21Z",
+  "reviewedAt": "2026-12-02T18:04:34Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-monitor/docs/images/agent-monitor-roster.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-monitor/docs/images/agent-monitor-settings.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4105",
+    "notes": [
+      {
+        "id": "inspection-scope",
+        "summary": "Every change in this release was read in full; unchanged code was checked with targeted searches, not line by line."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 4.4.8 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "install",
+        "summary": "No install or lifecycle scripts and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies; Paseo libraries are host-provided."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent lists and archiving",
+        "summary": "Reads agents, workspaces and projects on the selected hosts and archives agents when you ask it to.",
+        "details": "Uses the host's existing client connection; client/agent-monitor.tsx calls agents.ref(id).archive() only from the archive action. No connection of its own."
+      },
+      {
+        "id": "cap.timelines",
+        "label": "Agent timelines",
+        "summary": "While the graph view is open, reads recent timeline entries from up to 60 agents to draw message and subagent links.",
+        "details": "client/graph-data.ts refetches up to 200 entries per agent, four at a time."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Settings",
+        "summary": "Stores display settings per host, shared by every connected client.",
+        "details": "index.server.ts registers shared/monitor-settings.ts."
+      }
     ]
   }
 }

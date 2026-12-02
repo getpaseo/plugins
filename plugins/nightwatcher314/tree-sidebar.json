@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "2d55fe44cebbbb214be4b9db6c10d817475138ac",
-    "tag": "v0.11.1"
+    "commit": "15f74e7d8e02034841425bb5b8e951dfdc1902a7",
+    "tag": "v0.12.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "2d55fe44cebbbb214be4b9db6c10d817475138ac"
+    "commit": "15f74e7d8e02034841425bb5b8e951dfdc1902a7"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
-  "reviewedAt": "2026-12-01T22:04:00Z",
+  "reviewedAt": "2026-12-02T22:01:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3995",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4137",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 2d55fe4 is tag v0.11.1 and descends from the previous pin 06f5439 (v0.10.1)."
+        "summary": "The pinned commit 15f74e7 is tag v0.12.0 and descends from the previous pin 2d55fe4 (v0.11.1)."
       },
       {
         "id": "dependencies",
@@ -46,7 +46,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.11.1 adds Mark as read, whole-group archive of the Inactive group and row animations, and stops marking finished sub-agents unread."
+        "summary": "Version 0.12.0 adds a row layout setting and a hover card on web, with no server changes."
       }
     ],
     "capabilities": [
@@ -54,7 +54,7 @@
         "id": "cap.ui",
         "label": "Sidebar view",
         "summary": "Replaces the sidebar with an agent tree and can archive, rename and mark sessions read when you ask.",
-        "details": "client/nested-sidebar.tsx, client/tree/*; Inactive-group archive opens the existing batch archive dialog."
+        "details": "client/nested-sidebar.tsx, client/tree/*; Inactive-group archive opens the existing batch archive dialog. On web, client/hover-card.tsx adds a non-interactive, aria-hidden copy of the card to the page while it is open and removes it on close."
       },
       {
         "id": "cap.daemon",

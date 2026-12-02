@@ -18,5 +18,49 @@
   "submittedAt": "2026-11-24T12:01:09Z",
   "submittedBy": "lmgarret",
   "publishedAt": "2026-11-24T12:01:09Z",
-  "reviewedAt": "2026-12-02T14:32:14Z"
+  "reviewedAt": "2026-12-02T18:05:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4103",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for version 0.4.0 matches the pinned SHA-512 integrity and npm's published metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; all packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.4.0 only changes the shortcuts table to show read-only rows dimmed with a lock icon."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.input",
+        "label": "Keyboard and mouse input",
+        "summary": "Listens to keyboard and mouse events inside the Paseo app on desktop and web to run the bound commands.",
+        "details": "client/keys.ts, client/mouse.ts and client/web.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Keybindings file",
+        "summary": "Reads, writes and watches keybindings.json in the Paseo home folder on the daemon host.",
+        "details": "server/store.ts uses fs.watch, readFile and an atomic rename for writes."
+      }
+    ]
+  }
 }

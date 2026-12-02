@@ -3,25 +3,24 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wvliteam/paseo-hook-actions.git",
-    "commit": "ab9f3c67b5f459fe29b57c7993bc2ad8f7c99f4c",
-    "tag": "v0.1.1"
+    "commit": "87d4dbb90854840ebc7201b3cce2c5834d84c428",
+    "tag": "v0.1.2"
   },
   "repository": {
     "url": "https://github.com/wvliteam/paseo-hook-actions",
-    "commit": "ab9f3c67b5f459fe29b57c7993bc2ad8f7c99f4c"
+    "commit": "87d4dbb90854840ebc7201b3cce2c5834d84c428"
   },
   "categories": [
-    "orchestration",
-    "extras"
+    "utils"
   ],
   "submittedAt": "2026-11-30T08:56:25Z",
   "submittedBy": "wvliteam",
   "publishedAt": "2026-11-30T10:03:24Z",
-  "reviewedAt": "2026-12-02T06:02:18Z",
+  "reviewedAt": "2026-12-02T12:02:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4032",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4087",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit ab9f3c6 is the v0.1.1 tag and current main; its predecessor has the same file tree as the previous pin 58ed96d."
+        "summary": "The pinned commit 87d4dbb is the v0.1.2 tag and current main, and descends directly from the previous pin ab9f3c6."
       },
       {
         "id": "dependencies",
@@ -44,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "This update adds a configurable compact wait with a 30-minute cap for compactions still in progress and per-incident timeline warnings; it adds no new network, file or command access."
+        "summary": "This update shows the progress and result of each automatic rule run as a status entry in the agent timeline; it adds no new network, file or command access."
       }
     ],
     "capabilities": [
@@ -52,7 +51,7 @@
         "id": "cap.agent-control",
         "label": "Agent automation",
         "summary": "Sends /compact and configured follow-up prompts to the original agent session when a matching rule triggers.",
-        "details": "server/controller.ts, server/recovery.ts and server/hook-runner.ts; only the Codex turn-limit rule is enabled by default. Stopped or uncertain recoveries add a warning entry to the agent timeline."
+        "details": "server/controller.ts, server/recovery.ts and server/hook-runner.ts; only the Codex turn-limit rule is enabled by default. Each rule run adds or updates a status entry with fixed summary text in the agent timeline (server/paseo-session.ts); stopped or uncertain recoveries add a warning entry."
       },
       {
         "id": "cap.permissions",

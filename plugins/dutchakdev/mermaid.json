@@ -17,10 +17,35 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-12-02T19:25:08Z",
+  "reviewedAt": "2026-12-02T22:01:45Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-mermaid/b5390f229cf289249873ec345fe4e31ecc593f33/docs/preview.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4147",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.5.3 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.5.2, only the version and README changed; no code changed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": []
   }
 }

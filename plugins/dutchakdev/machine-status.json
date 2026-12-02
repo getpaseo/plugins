@@ -18,11 +18,49 @@
   "submittedAt": "2026-10-15T18:15:32Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-22T14:02:57Z",
-  "reviewedAt": "2026-12-02T19:25:08Z",
+  "reviewedAt": "2026-12-02T22:01:45Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/623eff7da45763537742bd7f7ea749213f85b05f/docs/banner.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/623eff7da45763537742bd7f7ea749213f85b05f/docs/preview.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4147",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.5.2 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.5.1, only the version and a README note about Paseo 0.19 changed; no code changed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "System commands",
+        "summary": "Runs system tools such as ps, df and docker to show machine stats, open ports and containers.",
+        "details": "server/exec.ts uses execFile without a shell; called from metrics.ts, processes.ts and docker.ts."
+      },
+      {
+        "id": "cap.processes",
+        "label": "Container control",
+        "summary": "Starts, stops and restarts Docker containers and the Docker app when you ask it to.",
+        "details": "server/docker.ts."
+      }
     ]
   }
 }

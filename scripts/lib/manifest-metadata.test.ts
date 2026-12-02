@@ -12,7 +12,15 @@ import type { PluginRecord } from "./record.ts";
 import { AuthorError } from "./problems.ts";
 import { validateArtifact } from "./validate-artifact.ts";
 
-function fixture(t: TestContext, kind: "npm" | "git", manifest: unknown, listing?: PluginRecord["listing"], overviews: Record<string, string> = {}, links: string[] = []) {
+function fixture(
+  t: TestContext,
+  kind: "npm" | "git",
+  manifest: unknown,
+  listing?: PluginRecord["listing"],
+  overviews: Record<string, string> = {},
+  links: string[] = [],
+  packageJson?: Record<string, unknown> | string,
+) {
   const root = mkdtempSync(join(tmpdir(), "registry-manifest-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const pluginPath = kind === "npm" ? "package" : "plugins/example";
@@ -20,6 +28,12 @@ function fixture(t: TestContext, kind: "npm" | "git", manifest: unknown, listing
   mkdirSync(join(plugin, "assets"), { recursive: true });
   writeFileSync(join(plugin, "paseo-plugin.json"), JSON.stringify(manifest));
   writeFileSync(join(plugin, "OVERVIEW.md"), "A theme for focused work.");
+  if (packageJson !== undefined) {
+    writeFileSync(
+      join(plugin, "package.json"),
+      typeof packageJson === "string" ? packageJson : JSON.stringify(packageJson),
+    );
+  }
   for (const [name, body] of Object.entries(overviews)) writeFileSync(join(plugin, name), body);
   writeFileSync(join(root, "outside.md"), "Outside plugin");
   for (const name of links) { rmSync(join(plugin, name), { force: true }); symlinkSync(join(root, "outside.md"), join(plugin, name)); }
@@ -53,10 +67,18 @@ function fixture(t: TestContext, kind: "npm" | "git", manifest: unknown, listing
   writeFileSync(join(plugin, "OVERVIEW.md"), "A theme for focused work.");
   for (const [name, body] of Object.entries(overviews)) writeFileSync(join(plugin, name), body);
   const archive = execFileSync("tar", ["-czf", "-", "-C", root, pluginPath]);
-  const doc = { name: "@acme/example", version: "1.0.0", description: "Package description", dist: {
-    tarball: "https://registry.npmjs.org/example/-/example-1.0.0.tgz",
-    integrity: `sha512-${createHash("sha512").update(archive).digest("base64")}`,
-  } };
+  const pkgFunding =
+    typeof packageJson === "object" && packageJson !== null ? packageJson.funding : undefined;
+  const doc = {
+    name: "@acme/example",
+    version: "1.0.0",
+    description: "Package description",
+    ...(pkgFunding !== undefined ? { funding: pkgFunding } : {}),
+    dist: {
+      tarball: "https://registry.npmjs.org/example/-/example-1.0.0.tgz",
+      integrity: `sha512-${createHash("sha512").update(archive).digest("base64")}`,
+    },
+  };
   const client = createNpmClient(async (input) => {
     const url = String(input);
     if (url === doc.dist.tarball) return new Response(archive);
@@ -75,7 +97,8 @@ function fixture(t: TestContext, kind: "npm" | "git", manifest: unknown, listing
   };
   const base = kind === "npm" ? "https://cdn.jsdelivr.net/npm/@acme/example@1.0.0/"
     : `https://github.com/acme/manifest/raw/${commit}/${pluginPath}/`;
-  const detail = () => resolvePlugin(client, record, "Imported overview");
+  const detail = (githubFunding?: PluginRecord["listing"] extends infer L ? L extends { funding?: infer F } ? F : never : never) =>
+    resolvePlugin(client, record, "Imported overview", {}, githubFunding);
   const validate = () => validateArtifact(client, record, { registryOverview: "Imported overview" });
   return { record, client, detail, validate, base };
 }
@@ -249,4 +272,77 @@ for (const kind of ["npm", "git"] as const) {
       await assert.rejects(f.detail(), /regular file|escapes plugin directory/);
     });
   }
+
+  test(`${kind}: funding waterfall resolves listing > manifest > package.json > GitHub fundingLinks`, async (t) => {
+    const githubFallback = [{ url: "https://github.com/sponsors/repo-owner", platform: "github" }];
+
+    // 4. GitHub fallback when nothing higher is declared.
+    const fromGitHub = fixture(t, kind, { id: "example" });
+    assert.deepEqual((await fromGitHub.detail(githubFallback)).funding, githubFallback);
+
+    // 3. package.json funding works for both npm AND git plugins and beats GitHub.
+    const fromPackage = fixture(
+      t,
+      kind,
+      { id: "example" },
+      undefined,
+      {},
+      [],
+      { funding: { type: "individual", url: "https://ko-fi.com/alice" } },
+    );
+    assert.deepEqual((await fromPackage.detail(githubFallback)).funding, [
+      { url: "https://ko-fi.com/alice", platform: "kofi" },
+    ]);
+
+    // 2. Manifest funding beats package.json and GitHub, and explicit [] opts out.
+    const fromManifest = fixture(
+      t,
+      kind,
+      { id: "example", funding: [{ url: "https://buymeacoffee.com/alice" }] },
+      undefined,
+      {},
+      [],
+      { funding: "https://ko-fi.com/alice" },
+    );
+    assert.deepEqual((await fromManifest.detail(githubFallback)).funding, [
+      { url: "https://buymeacoffee.com/alice", platform: "buymeacoffee" },
+    ]);
+
+    const manifestOptOut = fixture(
+      t,
+      kind,
+      { id: "example", funding: [] },
+      undefined,
+      {},
+      [],
+      { funding: "https://ko-fi.com/alice" },
+    );
+    assert.equal((await manifestOptOut.detail(githubFallback)).funding, undefined);
+
+    // 1. Registry listing override beats everything, and explicit [] opts out.
+    const fromListing = fixture(
+      t,
+      kind,
+      { id: "example", funding: [{ url: "https://buymeacoffee.com/alice" }] },
+      { funding: [{ url: "https://polar.sh/alice", label: "Back on Polar" }] },
+    );
+    assert.deepEqual((await fromListing.detail(githubFallback)).funding, [
+      { url: "https://polar.sh/alice", platform: "polar", label: "Back on Polar" },
+    ]);
+
+    const listingOptOut = fixture(
+      t,
+      kind,
+      { id: "example", funding: [{ url: "https://buymeacoffee.com/alice" }] },
+      { funding: [] },
+    );
+    assert.equal((await listingOptOut.detail(githubFallback)).funding, undefined);
+  });
 }
+
+test("git: malformed package.json falls through cleanly to GitHub fundingLinks", async (t) => {
+  const f = fixture(t, "git", { id: "example" }, undefined, {}, [], "{ not valid json");
+  const githubFallback = [{ url: "https://ifdian.net/a/xrsec" }];
+  assert.deepEqual((await f.detail(githubFallback)).funding, githubFallback);
+  assert.deepEqual(await f.validate(), []);
+});

@@ -291,7 +291,8 @@ Optional fields on `registry`: `reviewPolicyUrl` (HTTPS link to the registry's r
 
 Optional fields on each listing: `license` (string), `requirements` (`{ "paseo": ">=0.8.0" }`),
 `author.name`, `author.npm`, `author.bio`, `author.website`, `links` (`[{ "label", "url", "icon?" }]`),
-`funding` (`[{ "url", "platform?", "label?" }]`), `scorecardSummary` (`{ "health"?: { "grade" }, "review"?: { "status", "score", "noteCount?" } }`),
+`funding` (`[{ "url", "platform?", "label?" }]`), `scorecardSummary` (`{ "health"?: { "grade" }, "review"?: { "status", "score", "noteCount?" } }`).
+Each `funding` entry carries an HTTPS `url`, an optional canonical `platform` identifier (`github`, `kofi`, `buymeacoffee`, `opencollective`, `patreon`, `polar`, `liberapay`, `paypal`, or omitted/custom), and an optional display `label`. Clients accept unknown `platform` values and render them as generic sponsor links.
 
 Detail documents (`plugins/<owner>/<slug>.json`) may also include `health` (`{ "grade", "summary", "signals": [{ "id", "label?", "summary" }] }`),
 `review` (`{ "status", "score", "reviewedAt?", "reviewUrl?", "policyUrl?", "platforms?", "notes", "passed", "capabilities" }`),

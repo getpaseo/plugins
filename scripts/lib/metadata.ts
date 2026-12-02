@@ -1,5 +1,10 @@
 import { parseTranslations, mergeTranslations, type ListingTranslations } from "./translations.ts";
 import type { ArtifactFiles } from "./artifact-files.ts";
+import {
+  parsePackageFunding,
+  parsePackageJsonFunding,
+  resolveFundingWaterfall,
+} from "./funding.ts";
 import { mediaKind } from "./media.ts";
 import type { VersionDoc } from "./npm.ts";
 import { AuthorError } from "./problems.ts";
@@ -33,21 +38,24 @@ export function resolveMetadata(
   files: ArtifactFiles,
   record: PluginRecord,
   packageDoc?: Pick<VersionDoc, "description" | "homepage" | "funding" | "engines"> | string,
+  githubFunding?: readonly PluginFundingLink[],
 ): PluginMetadata {
   const artifact = record.artifact;
   const base = artifact.kind === "git"
     ? `${artifact.remote.replace(/\.git$/, "")}/raw/${artifact.commit}/${artifact.pluginPath ? `${encodePath(artifact.pluginPath)}/` : ""}`
     : `https://cdn.jsdelivr.net/npm/${artifact.package}@${artifact.version}/`;
   const doc = typeof packageDoc === "string" ? { description: packageDoc } : packageDoc;
-  return readMetadata(files.manifest, record, base, doc);
+  return readMetadata(files, record, base, doc, githubFunding);
 }
 
 function readMetadata(
-  text: string | null,
+  files: ArtifactFiles,
   record: PluginRecord,
   base: string,
   doc?: Pick<VersionDoc, "description" | "homepage" | "funding" | "engines">,
+  githubFunding?: readonly PluginFundingLink[],
 ): PluginMetadata {
+  const text = files.manifest;
   if (text === null) throw new AuthorError("The package does not contain paseo-plugin.json. Include the manifest and publish a new release.");
   let manifest: Record<string, unknown>;
   try {
@@ -97,8 +105,16 @@ function readMetadata(
   const selectedIcon = record.listing?.icon ?? (icon as string | undefined);
   const selectedMedia = record.listing?.media ?? (media as string[] | undefined) ?? [];
 
-  const packageFunding = parsePackageFunding(doc?.funding);
-  const selectedFunding = record.listing?.funding ?? manifestFunding ?? packageFunding;
+  const packageFunding =
+    doc?.funding !== undefined
+      ? parsePackageFunding(doc.funding)
+      : parsePackageJsonFunding(files.packageJson);
+  const selectedFunding = resolveFundingWaterfall({
+    listing: record.listing?.funding,
+    manifest: manifestFunding,
+    package: packageFunding,
+    github: githubFunding,
+  });
 
   const selectedLinks = mergeHomepageLink(
     record.listing?.links ?? manifestLinks ?? [],
@@ -131,35 +147,6 @@ function readEnginePaseo(engines: unknown): string | undefined {
   if (!engines || typeof engines !== "object" || Array.isArray(engines)) return undefined;
   const paseo = (engines as Record<string, unknown>).paseo;
   return typeof paseo === "string" && paseo.trim() ? paseo.trim() : undefined;
-}
-
-function parsePackageFunding(raw: VersionDoc["funding"]): PluginFundingLink[] | undefined {
-  if (!raw) return undefined;
-  const entries = Array.isArray(raw) ? raw : [raw];
-  const links: PluginFundingLink[] = [];
-  for (const entry of entries) {
-    const url = parseHttpsUrl(typeof entry === "string" ? entry : entry?.url);
-    if (!url) continue;
-    const platform =
-      typeof entry === "object" && entry && typeof entry.type === "string" && entry.type.trim()
-        ? entry.type.trim().toLowerCase()
-        : inferFundingPlatform(url);
-    links.push({ url, ...(platform ? { platform } : {}) });
-  }
-  return links.length > 0 ? links : undefined;
-}
-
-function inferFundingPlatform(url: string): string | undefined {
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
-    if (host === "github.com" && url.includes("/sponsors/")) return "github";
-    if (host === "opencollective.com") return "opencollective";
-    if (host === "ko-fi.com") return "kofi";
-    if (host === "buymeacoffee.com") return "buymeacoffee";
-    return undefined;
-  } catch {
-    return undefined;
-  }
 }
 
 function mergeHomepageLink(

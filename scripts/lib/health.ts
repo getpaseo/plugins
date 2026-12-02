@@ -1,5 +1,6 @@
+import { parseGitHubFundingLinks, type RawGitHubFundingLink } from "./funding.ts";
 import type { PluginRevision } from "./history.ts";
-import { parseHttpsUrl, type PluginRequirementsSummary } from "./record.ts";
+import { parseHttpsUrl, type PluginFundingLink, type PluginRequirementsSummary } from "./record.ts";
 
 export type PluginHealthGrade = "excellent" | "good" | "fair" | "low";
 
@@ -21,6 +22,7 @@ export interface GitHubRepoStats {
   pushedAt?: string;
   archived: boolean;
   homepage?: string;
+  fundingLinks?: PluginFundingLink[];
 }
 
 export interface GitHubUserProfile {
@@ -30,20 +32,77 @@ export interface GitHubUserProfile {
 }
 
 export interface GitHubEnricher {
+  prefetch(input: { repositoryUrls?: readonly string[]; logins?: readonly string[] }): Promise<void>;
   repo(repositoryUrl: string): Promise<GitHubRepoStats | null>;
   user(login: string): Promise<GitHubUserProfile | null>;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const USER_AGENT = "paseo-plugins-registry";
+const GITHUB_GRAPHQL_URL = "https://api.github.com/graphql";
+const REPO_BATCH_SIZE = 40;
+const OWNER_BATCH_SIZE = 50;
+const SAFE_SLUG_SEGMENT = /^[\w.-]+$/;
+
+interface GraphQLRepoNode {
+  stargazerCount?: number;
+  issues?: { totalCount?: number } | null;
+  pushedAt?: string | null;
+  isArchived?: boolean;
+  homepageUrl?: string | null;
+  fundingLinks?: RawGitHubFundingLink[] | null;
+}
+
+interface GraphQLOwnerNode {
+  name?: string | null;
+  bio?: string | null;
+  description?: string | null;
+  websiteUrl?: string | null;
+}
+
+interface GraphQLResponse {
+  data?: Record<string, unknown> | null;
+  errors?: Array<{ type?: string; message?: string }>;
+}
 
 export function parseGitHubRepoSlug(repositoryUrl: string): string | undefined {
-  const match = /^https:\/\/github\.com\/([^/]+\/[^/]+)/i.exec(repositoryUrl.replace(/\.git$/, ""));
-  return match?.[1];
+  const match = /^https:\/\/github\.com\/([^/]+)\/([^/]+)/i.exec(repositoryUrl);
+  if (!match) return undefined;
+  const owner = match[1];
+  const name = match[2].replace(/\.git$/i, "");
+  if (!SAFE_SLUG_SEGMENT.test(owner) || !SAFE_SLUG_SEGMENT.test(name)) return undefined;
+  return `${owner}/${name}`;
+}
+
+function parseRepoNode(node: GraphQLRepoNode | null | undefined): GitHubRepoStats | null {
+  if (!node || typeof node.stargazerCount !== "number") return null;
+  const homepage = parseHttpsUrl(node.homepageUrl ?? undefined);
+  const fundingLinks = parseGitHubFundingLinks(node.fundingLinks);
+  return {
+    stars: node.stargazerCount,
+    openIssues: typeof node.issues?.totalCount === "number" ? node.issues.totalCount : 0,
+    ...(typeof node.pushedAt === "string" ? { pushedAt: node.pushedAt } : {}),
+    archived: node.isArchived === true,
+    ...(homepage ? { homepage } : {}),
+    ...(fundingLinks ? { fundingLinks } : {}),
+  };
+}
+
+function parseOwnerNode(node: GraphQLOwnerNode | null | undefined): GitHubUserProfile | null {
+  if (!node) return null;
+  const website = parseWebsite(node.websiteUrl ?? undefined);
+  const rawBio = node.bio ?? node.description;
+  const bio = typeof rawBio === "string" && rawBio.trim() ? rawBio.trim() : undefined;
+  const name = typeof node.name === "string" && node.name.trim() ? node.name.trim() : undefined;
+  return {
+    ...(name ? { name } : {}),
+    ...(bio ? { bio } : {}),
+    ...(website ? { website } : {}),
+  };
 }
 
 /**
- * Deduplicated GitHub metadata fetcher for build-time enrichment.
+ * Deduplicated, batched GitHub GraphQL metadata fetcher for build-time enrichment.
  * Skips network calls when `token` is absent so local offline builds stay fast and never rate-limit.
  */
 export function createGitHubEnricher(options: {
@@ -56,16 +115,19 @@ export function createGitHubEnricher(options: {
   const users = new Map<string, Promise<GitHubUserProfile | null>>();
   let rateLimited = false;
 
-  async function getJson<T>(url: string): Promise<T | null> {
+  async function postGraphQL(query: string): Promise<Record<string, unknown> | null> {
     if (!token || rateLimited) return null;
     try {
-      const response = await fetchImpl(url, {
+      const response = await fetchImpl(GITHUB_GRAPHQL_URL, {
+        method: "POST",
         headers: {
           Accept: "application/vnd.github+json",
           Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
           "User-Agent": USER_AGENT,
         },
-        signal: AbortSignal.timeout(10_000),
+        body: JSON.stringify({ query }),
+        signal: AbortSignal.timeout(15_000),
       });
       if (
         response.status === 429 ||
@@ -75,13 +137,94 @@ export function createGitHubEnricher(options: {
         return null;
       }
       if (!response.ok) return null;
-      return (await response.json()) as T;
+      const payload = (await response.json()) as GraphQLResponse;
+      if (payload.errors?.some((error) => error.type === "RATE_LIMITED")) {
+        rateLimited = true;
+      }
+      return payload.data ?? null;
     } catch {
       return null;
     }
   }
 
+  async function fetchRepoBatch(slugs: string[]): Promise<Map<string, GitHubRepoStats | null>> {
+    const results = new Map<string, GitHubRepoStats | null>();
+    if (slugs.length === 0) return results;
+    const fields = slugs.map((slug, index) => {
+      const [owner, name] = slug.split("/");
+      return `r${index}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { stargazerCount issues(states: OPEN) { totalCount } pushedAt isArchived homepageUrl fundingLinks { platform url } }`;
+    });
+    const data = await postGraphQL(`query { ${fields.join(" ")} }`);
+    for (let index = 0; index < slugs.length; index += 1) {
+      const node = data?.[`r${index}`] as GraphQLRepoNode | null | undefined;
+      results.set(slugs[index].toLowerCase(), parseRepoNode(node));
+    }
+    return results;
+  }
+
+  async function fetchOwnerBatch(logins: string[]): Promise<Map<string, GitHubUserProfile | null>> {
+    const results = new Map<string, GitHubUserProfile | null>();
+    if (logins.length === 0) return results;
+    const fields = logins.map(
+      (login, index) =>
+        `u${index}: repositoryOwner(login: ${JSON.stringify(login)}) { ... on User { name bio websiteUrl } ... on Organization { name description websiteUrl } }`,
+    );
+    const data = await postGraphQL(`query { ${fields.join(" ")} }`);
+    for (let index = 0; index < logins.length; index += 1) {
+      const node = data?.[`u${index}`] as GraphQLOwnerNode | null | undefined;
+      results.set(logins[index].toLowerCase(), parseOwnerNode(node));
+    }
+    return results;
+  }
+
   return {
+    async prefetch({ repositoryUrls = [], logins = [] }) {
+      if (!token || rateLimited) return;
+      const pendingRepos = new Map<string, string>();
+      for (const url of repositoryUrls) {
+        const slug = parseGitHubRepoSlug(url);
+        if (!slug) continue;
+        const key = slug.toLowerCase();
+        if (!repos.has(key) && !pendingRepos.has(key)) pendingRepos.set(key, slug);
+      }
+      const pendingOwners = new Map<string, string>();
+      for (const login of logins) {
+        if (!login || !SAFE_SLUG_SEGMENT.test(login)) continue;
+        const key = login.toLowerCase();
+        if (!users.has(key) && !pendingOwners.has(key)) pendingOwners.set(key, login);
+      }
+
+      const repoSlugs = [...pendingRepos.values()];
+      for (let i = 0; i < repoSlugs.length; i += REPO_BATCH_SIZE) {
+        const chunk = repoSlugs.slice(i, i + REPO_BATCH_SIZE);
+        const batchPromise = fetchRepoBatch(chunk);
+        for (const slug of chunk) {
+          const key = slug.toLowerCase();
+          repos.set(
+            key,
+            batchPromise.then((map) => map.get(key) ?? null),
+          );
+        }
+        await batchPromise;
+        if (rateLimited) break;
+      }
+
+      const ownerLogins = [...pendingOwners.values()];
+      for (let i = 0; i < ownerLogins.length; i += OWNER_BATCH_SIZE) {
+        if (rateLimited) break;
+        const chunk = ownerLogins.slice(i, i + OWNER_BATCH_SIZE);
+        const batchPromise = fetchOwnerBatch(chunk);
+        for (const login of chunk) {
+          const key = login.toLowerCase();
+          users.set(
+            key,
+            batchPromise.then((map) => map.get(key) ?? null),
+          );
+        }
+        await batchPromise;
+      }
+    },
+
     repo(repositoryUrl) {
       const slug = parseGitHubRepoSlug(repositoryUrl);
       if (!slug || !token) return Promise.resolve(null);
@@ -89,47 +232,19 @@ export function createGitHubEnricher(options: {
       if (!repos.has(key)) {
         repos.set(
           key,
-          getJson<{
-            stargazers_count?: number;
-            open_issues_count?: number;
-            pushed_at?: string;
-            archived?: boolean;
-            homepage?: string;
-          }>(`https://api.github.com/repos/${slug}`).then((data) => {
-            if (!data || typeof data.stargazers_count !== "number") return null;
-            return {
-              stars: data.stargazers_count,
-              openIssues: typeof data.open_issues_count === "number" ? data.open_issues_count : 0,
-              ...(typeof data.pushed_at === "string" ? { pushedAt: data.pushed_at } : {}),
-              archived: data.archived === true,
-              ...(parseHttpsUrl(data.homepage) ? { homepage: parseHttpsUrl(data.homepage) } : {}),
-            };
-          }),
+          fetchRepoBatch([slug]).then((map) => map.get(key) ?? null),
         );
       }
       return repos.get(key)!;
     },
 
     user(login) {
-      if (!login || !token) return Promise.resolve(null);
+      if (!login || !token || !SAFE_SLUG_SEGMENT.test(login)) return Promise.resolve(null);
       const key = login.toLowerCase();
       if (!users.has(key)) {
         users.set(
           key,
-          getJson<{ name?: string; bio?: string; blog?: string }>(
-            `https://api.github.com/users/${encodeURIComponent(login)}`,
-          ).then((data) => {
-            if (!data) return null;
-            const website = parseWebsite(data.blog);
-            const bio = typeof data.bio === "string" && data.bio.trim() ? data.bio.trim() : undefined;
-            const name =
-              typeof data.name === "string" && data.name.trim() ? data.name.trim() : undefined;
-            return {
-              ...(name ? { name } : {}),
-              ...(bio ? { bio } : {}),
-              ...(website ? { website } : {}),
-            };
-          }),
+          fetchOwnerBatch([login]).then((map) => map.get(key) ?? null),
         );
       }
       return users.get(key)!;

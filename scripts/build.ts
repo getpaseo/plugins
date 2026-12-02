@@ -20,6 +20,13 @@ const github = createGitHubEnricher({
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, "plugins"), { recursive: true });
 
+// Batch-fetch GitHub repository stats, fundingLinks, and author profiles up front so
+// resolvePlugin can apply the full funding waterfall and stay well under CI rate limits.
+await github.prefetch({
+  repositoryUrls: records.map((record) => record.repository.url),
+  logins: records.map((record) => record.id.split("/")[0]),
+});
+
 // Bound concurrent requests to package hosts.
 const CONCURRENCY = 3;
 // One plugin never blocks the registry: a record whose pinned source cannot be fetched or
@@ -28,8 +35,15 @@ const skipped = problems.map(({ id, error }) => ({ id, reason: error.message }))
 const details = (
   await mapLimit(records, CONCURRENCY, async (record) => {
     try {
+      const repoStats = await github.repo(record.repository.url);
       // Registry content is the import stopgap after the pinned author overview.
-      return await resolvePlugin(client, record, readOverview(record.id), readOverviewTranslations(record.id));
+      return await resolvePlugin(
+        client,
+        record,
+        readOverview(record.id),
+        readOverviewTranslations(record.id),
+        repoStats?.fundingLinks,
+      );
     } catch (error) {
       skipped.push({ id: record.id, reason: error instanceof Error ? error.message : String(error) });
       return null;

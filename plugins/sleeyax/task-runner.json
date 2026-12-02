@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "64091203e5f27678370c9605c365e6fc3714b426",
-    "tag": "task-runner-v1.0.0",
+    "commit": "6e31a47f7229a2dc56ba4bdc07cbb66cb619b7e4",
+    "tag": "task-runner-v1.0.1",
     "pluginPath": "plugins/task-runner"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "64091203e5f27678370c9605c365e6fc3714b426"
+    "commit": "6e31a47f7229a2dc56ba4bdc07cbb66cb619b7e4"
   },
   "categories": [
     "sidebar",
@@ -18,12 +18,61 @@
   "submittedAt": "2026-11-10T19:55:09Z",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-11-10T20:01:32Z",
-  "reviewedAt": "2026-11-10T20:01:32Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/64091203e5f27678370c9605c365e6fc3714b426/plugins/task-runner/docs/screenshots/panel.png",
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/64091203e5f27678370c9605c365e6fc3714b426/plugins/task-runner/docs/screenshots/running.png",
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/64091203e5f27678370c9605c365e6fc3714b426/plugins/task-runner/docs/screenshots/output.png"
+  "reviewedAt": "2026-12-02T00:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4005",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag task-runner-v1.0.1 resolves to the pinned commit 6e31a47, which descends from the previous pin 6409120 (task-runner-v1.0.0)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.0.1 only adds the screenshots to the manifest and updates the version and changelog."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar panel",
+        "summary": "Adds a Tasks panel to the Explorer and Run Task commands to the Command Center.",
+        "details": "index.client.tsx, client/tasks-panel.tsx, client/task-row.tsx."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the project task you select in a workspace terminal through your login shell.",
+        "details": "server/runs/shell-wrapper.ts wraps the task command in sh -c and \"$SHELL\" -lic; terminals are created through the Paseo terminals API in server/runs/paseo-terminals.ts."
+      },
+      {
+        "id": "cap.repo-code",
+        "label": "Nx inferred targets",
+        "summary": "Runs the repository's own nx graph only after you choose Load inferred targets for a workspace.",
+        "details": "execFile of <workspace>/node_modules/.bin/nx graph without a shell in server/discovery/inferred-targets.ts; the choice is saved per workspace in plugin settings."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace and plugin files",
+        "summary": "Reads task definitions from the workspace and keeps the ten most recent tasks per workspace in the Paseo data directory.",
+        "details": "package.json, Makefile, project.json and .vscode/tasks.json under server/discovery/sources; <PASEO_HOME>/plugin-data/task-runner/recent-tasks.json in server/runs/task-history.ts."
+      }
     ]
   }
 }

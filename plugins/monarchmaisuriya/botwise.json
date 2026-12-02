@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "b5de8559d6d718af5648ee0d710371004ef926c0"
+    "commit": "77c643488bdbe9445252d2bf3974f8aeb69f8653",
+    "tag": "v2.8.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "b5de8559d6d718af5648ee0d710371004ef926c0"
+    "commit": "77c643488bdbe9445252d2bf3974f8aeb69f8653"
   },
   "categories": [
     "orchestration",

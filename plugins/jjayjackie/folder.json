@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jjayjackie/Folder.git",
-    "commit": "207441e7deed0201bb17dcb251d38ac651e8be61"
+    "commit": "498a788fda945838d83d2a17a6ee0910a0ea0748",
+    "tag": "v0.1.0"
   },
   "repository": {
     "url": "https://github.com/jjayjackie/Folder",
-    "commit": "207441e7deed0201bb17dcb251d38ac651e8be61"
+    "commit": "498a788fda945838d83d2a17a6ee0910a0ea0748"
   },
   "categories": [
     "utils"
@@ -15,5 +16,49 @@
   "submittedAt": "2026-11-30T16:41:49Z",
   "submittedBy": "jjayjackie",
   "publishedAt": "2026-11-30T20:02:39Z",
-  "reviewedAt": "2026-11-30T20:02:39Z"
+  "reviewedAt": "2026-12-02T22:10:00Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4143",
+    "notes": [
+      {
+        "id": "review-scope",
+        "summary": "This update adds about 15,000 lines of code, including long inline PowerShell, C#, Python and AppleScript launch helpers; the reviewer read the terminal, SSH and startup-status paths and checked the rest by targeted search, not line by line."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 498a788 is the author's v0.1.0 release tag and descends from the previously reviewed commit 207441e."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no install or build step and no runtime dependencies."
+      },
+      {
+        "id": "network",
+        "summary": "No requests to external services were found; file transfers go between your connected Paseo hosts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Files",
+        "summary": "Reads, writes, moves and deletes files in workspace folders and in extra folders you grant, with a plugin-managed trash.",
+        "details": "Read-only and read-write root grants; Allow Wider Root Grants can be turned off in settings."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Opens your file manager, default app, external, integrated or SSH terminal when you choose those actions, and runs read-only probes to list mounts and read SSH host aliases.",
+        "details": "server/desktop/launch.ts spawns commands from argv arrays. client/local-desktop.ts runs launch and probe scripts (sh, PowerShell -EncodedCommand built from source strings in the file) in a background \"FilePort Desktop Bridge\" workspace on your local Paseo host."
+      },
+      {
+        "id": "cap.multi-host",
+        "label": "Connected hosts",
+        "summary": "Copies and moves files between workspaces on different connected Paseo hosts."
+      }
+    ]
+  }
 }

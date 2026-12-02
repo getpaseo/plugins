@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/muzhi1991/paseo-channel.git",
-    "commit": "728784b9ae2b7798c4f92557f73a67796460af9b"
+    "commit": "d2aa91b019b066b66955622c8b24ed2603dbfbf1"
   },
   "repository": {
     "url": "https://github.com/muzhi1991/paseo-channel",
-    "commit": "728784b9ae2b7798c4f92557f73a67796460af9b"
+    "commit": "d2aa91b019b066b66955622c8b24ed2603dbfbf1"
   },
   "categories": [
     "orchestration"
@@ -15,5 +15,69 @@
   "submittedAt": "2026-11-30T08:26:21Z",
   "submittedBy": "muzhi1991",
   "publishedAt": "2026-11-30T10:03:54Z",
-  "reviewedAt": "2026-11-30T10:03:54Z"
+  "reviewedAt": "2026-12-02T12:03:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4083",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit d2aa91b is the head of the author's main branch and descends from the previously reviewed commit 728784b."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin's npm lockfile is unchanged, and the new WeCom template pins all 111 Bun packages to the npm registry with SHA-512 integrity.",
+        "details": "services/wecom/bun.lock; @wecom/aibot-node-sdk 1.0.7 matches its npm integrity and has no install scripts. The build still runs npm ci --omit=dev --ignore-scripts and scripts/seed-services.mjs, which only copies listed template files into plugin-data."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "This update adds a WeCom AI Bot template and stops reconnect attempts when another client takes over the bot connection; it adds no new commands in the plugin itself.",
+        "details": "services/wecom/*; server/stdio.ts and server/upstream.ts handle exit code 49 as a terminal state; server/config.ts passes PASEO_HOME to local services."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the local channel services you configure, with the daemon user's permissions.",
+        "details": "server/stdio.ts runs the saved command in its own process group; the WeCom template runs bun server.ts."
+      },
+      {
+        "id": "cap.network",
+        "label": "Chat services",
+        "summary": "Connects to the chat service you configure; the WeCom template opens a WebSocket to WeCom with your bot ID and secret.",
+        "details": "services/wecom/src/wecom-client.ts uses @wecom/aibot-node-sdk WSClient; an optional HTTP mode listens on 127.0.0.1:8790 and needs WECOM_HTTP_TOKEN on non-loopback addresses."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local message archive",
+        "summary": "The WeCom template saves all received and sent bot messages in a local SQLite database and stores decrypted attachments on the service host.",
+        "details": "Default location $PASEO_HOME/plugin-data/paseo-channel/state/wecom/ (messages.sqlite3, media/)."
+      },
+      {
+        "id": "cap.file-upload",
+        "label": "File sending",
+        "summary": "Agents can send local files to a WeCom chat with the reply tool; HTTP mode limits this to the archive and directories you allow.",
+        "details": "services/wecom/src/media.ts blocks the service's own credentials, database and state files, and enforces WECOM_ALLOWED_UPLOAD_DIRS in HTTP mode."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Stores service credentials encrypted on the host; the WeCom template reads its bot ID and secret from settings or its state .env file.",
+        "details": "services/wecom/src/config.ts."
+      }
+    ]
+  }
 }

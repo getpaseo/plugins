@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "f6fd650dce44808035d132679f50e966afa986b4",
-    "tag": "v2.7.1"
+    "commit": "b5de8559d6d718af5648ee0d710371004ef926c0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "f6fd650dce44808035d132679f50e966afa986b4"
+    "commit": "b5de8559d6d718af5648ee0d710371004ef926c0"
   },
   "categories": [
     "orchestration",
@@ -17,11 +16,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-02T08:10:00Z",
+  "reviewedAt": "2026-12-02T12:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4056",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4079",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.7.1 resolves to the pinned commit f6fd650, which descends from the previous pin 8354d69 (v2.5.1)."
+        "summary": "Pinned commit b5de855 is on the source main branch and descends from the previous pin f6fd650 (v2.7.1)."
       },
       {
         "id": "dependencies",
@@ -44,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 2.6.0 to 2.7.1 polish the Botwise screens, show provider marks on bot chat rows, fix the sidebar placement and remove the Hub trigger generator; they add no network requests or commands."
+        "summary": "Version 2.7.2 only rewords descriptions, comments, documentation and template text, and adds a wording test; it adds no network requests, commands or stored data."
       }
     ],
     "capabilities": [

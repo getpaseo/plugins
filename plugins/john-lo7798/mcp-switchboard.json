@@ -1,0 +1,74 @@
+{
+  "id": "john-lo7798/mcp-switchboard",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/john-lo7798/paseo-mcp-switchboard.git",
+    "commit": "912f89690be27cbdbaa6827b62ca9cfe5cd9822b",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/john-lo7798/paseo-mcp-switchboard",
+    "commit": "912f89690be27cbdbaa6827b62ca9cfe5cd9822b"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-02T08:18:27Z",
+  "submittedBy": "john-lo7798",
+  "publishedAt": "2026-12-02T10:02:22Z",
+  "reviewedAt": "2026-12-02T10:02:22Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4064",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 912f896, which tag v0.1.0 identifies."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One runtime dependency, smol-toml 1.9.1, installed from the lockfile with install scripts disabled."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "native-configs",
+        "summary": "Reads Claude Code, Codex and Antigravity config files only to warn about duplicate names, and never writes to them."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests of its own."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-config",
+        "label": "Agent MCP servers",
+        "summary": "Adds the enabled servers from your list to agents of the selected providers when they open.",
+        "details": "agent.open.before hook merges the saved servers into request.mcpServers (index.server.ts); history opens and agents labelled paseo-bots.bot are skipped (shared/switchboard.ts). stdio servers run the command you entered when the provider starts them."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Stored tokens",
+        "summary": "Stores the headers and environment variables you enter, including tokens, in plain text in the plugin's host settings.",
+        "details": "Host-scoped plugin settings (defineSettings scope \"host\"); values are passed only to the selected providers' agents."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Native config files",
+        "summary": "Reads three agent config files on the daemon host when you save, to warn about duplicate server names.",
+        "details": "Read-only reads of ~/.claude.json, ~/.codex/config.toml and ~/.gemini/config/mcp_config.json; only server names are compared (server/native-conflicts.ts)."
+      }
+    ]
+  }
+}

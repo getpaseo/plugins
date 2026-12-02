@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-account-switcher",
-    "version": "0.11.2",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.11.2.tgz",
-    "integrity": "sha512-/j9wU6pc9l5S6diOqEZ6MZ6nDqlsv5VYlMrIvQG3PyGrnkAa1IBY6c9p/8yMcOY+NbOcQ51yKTz1ROLMHnTETg=="
+    "version": "0.11.6",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.11.6.tgz",
+    "integrity": "sha512-h3itUxNHh0yb9fiXLcaR5HggqfBkF4S8ATMYPSmaaDbUko2gmgYWQHyTjBQu8vEyvpJ5UKIFKM+9Y6iLxWQPoQ=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-account-switcher",
-    "commit": "c8b86ef67c73a41912fc3c99683be89c1b914bcf"
+    "commit": "291e2f95d5f4c8b2d6387b098b40a998001ad10e"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-11-30T14:03:02Z",
+  "reviewedAt": "2026-12-02T22:01:45Z",
   "listing": {
     "name": "Account Switcher",
     "icon": "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/56583a986d6592fcc53d814b6382839ba8eb8c7e/docs/assets/icon.png",
@@ -25,6 +25,50 @@
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/b0f20f7f0a4aceab6d62c95c90b12ad026562532/docs/preview.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/1ad84192c6d4ffcbbd59a4c3e0d59025b0801c97/docs/assets/accounts.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/1ad84192c6d4ffcbbd59a4c3e0d59025b0801c97/docs/assets/account-dialog.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4147",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.11.6 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.11.2, the changes fix account bindings after a chat changes provider, re-enabling integration, and Claude usage rate limits; no new network destinations or commands."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One runtime dependency (@iarna/toml) pinned from the npm registry by the shipped shrinkwrap, with no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Account credentials",
+        "summary": "Keeps separate Claude and Codex sign-ins in their own profiles and reads them to check each account's limits.",
+        "details": "server/auth.ts and server/usage/; on macOS uses Keychain entries owned by Claude Code."
+      },
+      {
+        "id": "cap.network",
+        "label": "Usage limits",
+        "summary": "Requests each signed-in account's usage limits from Anthropic and OpenAI.",
+        "details": "api.anthropic.com and api.openai.com in server/usage/."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "CLI launcher",
+        "summary": "Replaces the Claude and Codex commands in Paseo's provider settings with its own launcher that starts the CLI on the chosen account.",
+        "details": "server/integration.ts patches provider commands; server/launcher-main.ts and login-process.ts start the CLIs without a shell. Disabling integration restores the original commands."
+      }
     ]
   }
 }

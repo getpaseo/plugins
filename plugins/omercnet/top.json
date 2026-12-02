@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-top",
-    "version": "2.0.1",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-top/-/paseo-top-2.0.1.tgz",
-    "integrity": "sha512-vdI+JhMfosmaClEo0lNCZ8t3dP9DIxYJ7earGwfKzj7M2D9tXKPm0j1VvnkmhAuIRuzVX5igoSPoqBqsT88TgQ=="
+    "version": "2.0.2",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-top/-/paseo-top-2.0.2.tgz",
+    "integrity": "sha512-eECNEvloGYWGnsHsEEbG0HoIMYbWrQtCVCPYYxOTpp+bw3F/zypSYy4t9y58Wj6XT20M+PBwcqAH7YOfR431JA=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/top",
-    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
+    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
   },
   "categories": [
     "sidebar",
@@ -18,5 +18,43 @@
   "submittedAt": "2026-10-18T06:32:51Z",
   "submittedBy": "omercnet",
   "publishedAt": "2026-10-18T06:32:51Z",
-  "reviewedAt": "2026-11-30T17:15:46Z"
+  "reviewedAt": "2026-12-02T20:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4117",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 2.0.2 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 2.0.1, only the Paseo version requirement and matching overview line changed; no code changed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Process and disk stats",
+        "summary": "Reads host CPU, memory, disk and process information to show usage and agent sessions.",
+        "details": "On Linux reads /proc stat, environ and diskstats in server/processes.ts and server/usage.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Process listing",
+        "summary": "On macOS and Windows, runs ps or one PowerShell command to list processes.",
+        "details": "server/platform.ts uses execFile without a shell; PASEO_TOP_SESSIONS=off disables process listing."
+      }
+    ]
+  }
 }

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "b5de8559d6d718af5648ee0d710371004ef926c0"
+    "commit": "77c643488bdbe9445252d2bf3974f8aeb69f8653",
+    "tag": "v2.8.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "b5de8559d6d718af5648ee0d710371004ef926c0"
+    "commit": "77c643488bdbe9445252d2bf3974f8aeb69f8653"
   },
   "categories": [
     "orchestration",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-02T12:20:00Z",
+  "reviewedAt": "2026-12-02T22:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4079",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4134",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit b5de855 is on the source main branch and descends from the previous pin f6fd650 (v2.7.1)."
+        "summary": "Tag v2.8.1 resolves to the pinned commit 77c6434, which descends from the previous pin b5de855."
       },
       {
         "id": "dependencies",
@@ -43,15 +44,15 @@
       },
       {
         "id": "changes",
-        "summary": "Version 2.7.2 only rewords descriptions, comments, documentation and template text, and adds a wording test; it adds no network requests, commands or stored data."
+        "summary": "Version 2.8.1 adds private Skills, owner-reviewed change proposals, bot-to-bot delegation and optional bot memory; management tools only create proposals that the owner approves in Botwise."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "Slack, GitHub and Jira",
-        "summary": "Connects to Slack, GitHub and Jira from the daemon host when you connect them in a bot's Connectors tab.",
-        "details": "Slack Web API and Socket Mode, GitHub API polling, Jira Basic auth to *.atlassian.net; unchanged since v2.2.0."
+        "summary": "Connects to Slack, GitHub and Jira when you connect them in a bot's Connectors tab, and downloads a SKILL.md text file from GitHub only when you preview a Skill import.",
+        "details": "Slack Web API and Socket Mode, GitHub API polling, Jira Basic auth to *.atlassian.net (unchanged since v2.2.0). server/skills.ts previewSkill fetches raw.githubusercontent.com with redirects refused, a 15 s timeout and a 128 KB limit; the text is stored, never run."
       },
       {
         "id": "cap.credentials",
@@ -60,10 +61,16 @@
         "details": "Tokens saved with mode 0600; gh auth token run as an argument array and cached in memory; unchanged since v2.2.0."
       },
       {
+        "id": "cap.filesystem",
+        "label": "Local data",
+        "summary": "Keeps each bot's instructions, memory, Skills, proposals and delegation records in the plugin data folder, and reads Memorise's status file if present.",
+        "details": "server/store.ts and server/skills.ts (symlinks refused, deleted Skills moved to skill-trash); server/memorise-status.ts reads memorise/interop/v1/status.json (4 KB limit)."
+      },
+      {
         "id": "cap.agents",
         "label": "Agents and worktrees",
-        "summary": "Starts bot chats and worker agents in their own worktrees, and archives a bot chat when you choose Archive chat in the sidebar menu.",
-        "details": "archiveChatRpc in server/rpc.ts refuses chats that are not bound to a bot."
+        "summary": "Starts bot chats, worker agents in their own worktrees and delegated child chats for another bot on this host, and archives a bot chat when you choose Archive chat.",
+        "details": "server/delegations.ts creates child agents through paseo.agents.create, only from owner-started bot chats, with cycle checks, a depth limit of 8 and at most 20 open tasks; archiveChatRpc in server/rpc.ts refuses chats not bound to a bot."
       },
       {
         "id": "cap.ui",

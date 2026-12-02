@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-continuity",
-    "version": "0.2.1",
-    "resolved": "https://registry.npmjs.org/paseo-continuity/-/paseo-continuity-0.2.1.tgz",
-    "integrity": "sha512-mEjqBAkGiyuPLEknrx8/IJlBdVakVTNleqEUExYthNZS/jzL7nr1jMUJebLXGkc7xT73zaIqnVBMf94EvtJ1HA=="
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/paseo-continuity/-/paseo-continuity-0.3.0.tgz",
+    "integrity": "sha512-D3t0ZdoyTAF022y4svNTp+VIcf3RImxt02N8uTQV6cvy9rPmy84iYJpfLBT1ldFe9Tn1weXtywBXbddo5IA5Aw=="
   },
   "repository": {
     "url": "https://github.com/keefeere/paseo-continuity",
-    "commit": "063b7e272ee1946f05e9a4845d239821aa02a049"
+    "commit": "ec2382771271d97bfcc3bc148144d08be23c122d"
   },
   "categories": [
     "providers",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-30",
   "submittedBy": "keefeere",
   "publishedAt": "2026-09-30",
-  "reviewedAt": "2026-09-30",
+  "reviewedAt": "2026-12-02T14:31:19Z",
   "listing": {
     "media": []
   }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ABorakati/paseo-usage-monitor.git",
-    "commit": "4b9758691237dda40665c6f107b569e7292dccbc"
+    "commit": "c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824"
   },
   "repository": {
     "url": "https://github.com/ABorakati/paseo-usage-monitor",
-    "commit": "4b9758691237dda40665c6f107b569e7292dccbc"
+    "commit": "c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824"
   },
   "categories": [
     "daemon-management",
@@ -21,8 +21,8 @@
   "listing": {
     "name": "Usage Monitor",
     "media": [
-      "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/4b9758691237dda40665c6f107b569e7292dccbc/docs/images/usage-limits.png",
-      "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/4b9758691237dda40665c6f107b569e7292dccbc/docs/images/usage-history.png"
+      "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824/docs/images/usage-limits.png",
+      "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824/docs/images/usage-history.png"
     ],
     "description": "Shows provider quotas, remaining balances, and token history in usage screens, panels, and composer pills."
   }

@@ -19,11 +19,49 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-02T14:32:39Z",
+  "reviewedAt": "2026-12-02T18:06:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-crew/docs/images/agent-crew-overview.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-crew/docs/images/agent-crew-action.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4104",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for version 4.1.7 matches the pinned SHA-512 integrity and npm's published metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 4.1.7 changes no code; it only widens the supported Paseo versions to 0.13.0 and later."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Shows a workspace's agents as a tree and, after confirmation, sends follow-ups, redirects, detaches or archives agents and answers permission requests.",
+        "details": "client/ actions use the plugin SDK; nothing is approved automatically."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data",
+        "summary": "With Auto open turned on, records opened workspaces in plugin-data/agent-crew/auto-open.json under the Paseo home folder.",
+        "details": "server/auto-open.ts."
+      }
     ]
   }
 }

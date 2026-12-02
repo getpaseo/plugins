@@ -1,0 +1,76 @@
+{
+  "id": "weineel/zootree",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/weineel/paseo-zootree.git",
+    "commit": "b82c172853d43ae655f8c6f7c528e3a13d8558d0"
+  },
+  "repository": {
+    "url": "https://github.com/weineel/paseo-zootree",
+    "commit": "b82c172853d43ae655f8c6f7c528e3a13d8558d0"
+  },
+  "categories": [
+    "workspaces",
+    "git",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-02T13:48:48Z",
+  "submittedBy": "weineel",
+  "publishedAt": "2026-12-02T14:02:37Z",
+  "reviewedAt": "2026-12-02T14:02:37Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4097",
+    "notes": [
+      {
+        "id": "interface-language",
+        "summary": "The board, dialogs, settings and error messages are in Simplified Chinese only. The listing text is in English and Simplified Chinese."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit b82c172 is the commit named in the submission and the head of main on the source repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, zod, React, React Native, TanStack Query and Node built-ins."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no internet requests and has no eval or dynamic code loading; it talks only to the local Zootree daemon."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Zootree CLI to check its version and start its daemon, and runs git to list local branches of registered repositories.",
+        "details": "server/zootree.ts runs `zootree --version`, `zootree config path` and `zootree daemon start` with execFile (no shell), from PATH or the absolute PASEO_ZOOTREE_BIN. server/board.ts runs `git for-each-ref refs/heads` in a registered repository."
+      },
+      {
+        "id": "cap.workspace-changes",
+        "label": "Worktree and branch changes",
+        "summary": "Asks Zootree to create, start, finish, cancel and reopen tasks, which can create or remove worktrees, switch branches, merge and push.",
+        "details": "server/zootree.ts sends these requests to the Zootree daemon over its local socket with the token from the daemon discovery file. Requests forward PATH, SSH agent and terminal-multiplexer variables so Zootree's own hooks and git push use the host's settings. Each action starts from a button press; branch switches and discarding uncommitted changes need a confirmation."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Paseo workspaces and agents",
+        "summary": "Opens a Paseo workspace for each started task and starts an agent with the task title and description as its first message.",
+        "details": "server/board.ts uses paseo.workspaces.open, setTitle and agents.create with the provider you select, and archives that Paseo workspace after Zootree removes the task directory."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores drafts and task state in the Paseo profile and can copy a bundled Zootree skill into the Codex or Claude Code skills directory.",
+        "details": "server/state.ts writes ~/.paseo/paseo-zootree/board.json (0600). server/skills.ts copies server/official-skill.json (documentation only) to <CODEX_HOME or ~/.codex>/skills/zootree-usage or <CLAUDE_CONFIG_DIR or ~/.claude>/skills/zootree-usage only when you choose install, and never overwrites existing files."
+      }
+    ]
+  }
+}

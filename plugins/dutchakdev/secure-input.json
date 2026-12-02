@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-secure-input",
-    "version": "0.4.1",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-secure-input/-/paseo-plugin-secure-input-0.4.1.tgz",
-    "integrity": "sha512-T36mvqLtjvyulvF/gMcWqbdRCNg+qfX1kd7BN+EuWr3LHKpTd1DFN2hiV5/9aqty/yAIpHAb24yBKkzq7qlieA=="
+    "version": "0.4.2",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-secure-input/-/paseo-plugin-secure-input-0.4.2.tgz",
+    "integrity": "sha512-m+9fxz+1RIOfwqp+I92ETquTWmuJFjSy1V+qX+Zldptsz9bWfcLr/GFtCyCZrEGnuNY4uPUrCcPyu7QFbq9rkQ=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-secure-input",
-    "commit": "b85c7caa7fdb11614d2dbf08771b62bf82111e98"
+    "commit": "e473c559022e6921d72e95c3664b75589c031875"
   },
   "categories": [
     "utils"
@@ -17,10 +17,42 @@
   "submittedAt": "2026-10-28T12:01:16Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-28T12:01:16Z",
-  "reviewedAt": "2026-11-28T00:04:49Z",
+  "reviewedAt": "2026-12-02T22:01:45Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-secure-input/c14fba0a86cdee422902009ecae4ae6d0b9b63d5/docs/preview.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4147",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.4.2 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.4.1, only version strings and the README changed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Runtime dependencies (@noble/ciphers, curves, hashes) are pinned from the npm registry by the shipped shrinkwrap, with no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Secret files",
+        "summary": "Writes each secret you enter to a short-lived private file on the daemon host and deletes it after it expires.",
+        "details": "server/io/drop.ts; the agent receives the file path, not the value."
+      }
     ]
   }
 }

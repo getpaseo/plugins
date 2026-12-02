@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-02T06:15:00Z",
+  "reviewedAt": "2026-12-02T08:02:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4039",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4057",
     "platforms": [
       "desktop",
       "web",
@@ -35,11 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.4.0 resolves to the pinned commit a705958, which descends from the previous pin 2ca7846 (v0.3.3)."
+        "summary": "Annotated tag v0.4.1 resolves to the pinned commit 6a621da, which descends from the previous pin a705958 (v0.4.0)."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies are installed; the lockfile, manifest and overview are unchanged from the previous version."
+        "summary": "No runtime dependencies are installed; the lockfile, manifest, overview and server code are unchanged from the previous version."
       },
       {
         "id": "obfuscation",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.4.0 adds opt-in rule-based naming for workspaces and agents plus a batch rename action, and 0.3.4 applies the device member filter to merged-PR archive prompts and sound alerts."
+        "summary": "Version 0.4.1 adds personal project group spaces per member, stored in the existing groups settings, with an option to copy the team groups into them."
       }
     ],
     "capabilities": [

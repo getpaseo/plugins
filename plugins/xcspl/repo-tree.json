@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xcspl/paseo-repo-tree.git",
-    "commit": "65ec69f9d901c61678c2ed0a535fa40b76e79037",
-    "tag": "v0.1.2"
+    "commit": "64360c89d4cb6aea5f21fd7663c0e36a8645a7a4",
+    "tag": "v0.1.3"
   },
   "repository": {
     "url": "https://github.com/xcspl/paseo-repo-tree",
-    "commit": "65ec69f9d901c61678c2ed0a535fa40b76e79037"
+    "commit": "64360c89d4cb6aea5f21fd7663c0e36a8645a7a4"
   },
   "categories": [
     "git",
@@ -17,5 +17,49 @@
   "submittedAt": "2026-12-01T04:12:14Z",
   "submittedBy": "sumantagogoi",
   "publishedAt": "2026-12-01T06:05:08Z",
-  "reviewedAt": "2026-12-01T06:05:08Z"
+  "reviewedAt": "2026-12-02T04:02:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4008",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit 64360c8 is tag v0.1.3 and descends from the previously reviewed v0.1.2."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies were added; the lockfile is unchanged and only covers development type-checking tools."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands in the repositories inside your workspace to show status and commit history.",
+        "details": "server/scan.ts runs execFile(\"git\", ...) without a shell: symbolic-ref, rev-list, status, and for the History pane log, show and diff-tree. Commit hashes are checked against a hex pattern before use."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Lists folders in your workspace and finds repositories up to three levels deep; it never writes files.",
+        "details": "server/scan.ts listDir and scanRepos."
+      }
+    ]
+  }
 }

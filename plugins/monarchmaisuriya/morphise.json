@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "17829cadf142fd0022e600df27711b1d97aa70be",
-    "tag": "v0.90.2"
+    "commit": "cebb42b766bf7ce7ce0b888388d368142a9a388f",
+    "tag": "v0.90.7"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "17829cadf142fd0022e600df27711b1d97aa70be"
+    "commit": "cebb42b766bf7ce7ce0b888388d368142a9a388f"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-02T06:00:00Z",
+  "reviewedAt": "2026-12-02T08:02:14Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4028",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4049",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.90.2 resolves to the pinned commit 17829ca, which descends from the previous pin 23fb731."
+        "summary": "Tag v0.90.7 resolves to the pinned commit cebb42b, which descends from the previous pin 17829ca."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.90.2 changes only sidebar layout, tooltips and accessible labels, with no new network, file, credential or command access."
+        "summary": "Versions 0.90.3 to 0.90.7 change only sidebar layout, the workspace row action menu and rail icons, with no new network, file, credential or command access."
       }
     ],
     "capabilities": [

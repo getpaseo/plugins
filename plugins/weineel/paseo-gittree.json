@@ -1,0 +1,76 @@
+{
+  "id": "weineel/paseo-gittree",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/weineel/paseo-gittree.git",
+    "commit": "b477d36d590c3df2abe12cdf1cf4a427c979d652"
+  },
+  "repository": {
+    "url": "https://github.com/weineel/paseo-gittree",
+    "commit": "b477d36d590c3df2abe12cdf1cf4a427c979d652"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-02T14:40:27Z",
+  "submittedBy": "weineel",
+  "publishedAt": "2026-12-02T16:02:54Z",
+  "reviewedAt": "2026-12-02T16:02:54Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/b477d36d590c3df2abe12cdf1cf4a427c979d652/assets/source-control.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/b477d36d590c3df2abe12cdf1cf4a427c979d652/assets/history-graph.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4122",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit b477d36 is the exact commit named in the submission, with tree a3957c1 as stated by the author."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies, locked with registry.npmjs.org integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no direct network requests and has no eval or dynamic code loading; only Git commands you start contact remotes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the daemon host's git to scan repositories, show diffs and history, and carry out the Git actions you choose.",
+        "details": "server/git-process.ts spawns git with an argument array and shell: false. Paths are passed after `--`, branch names go through `git check-ref-format`, and ref lookups use `--end-of-options`."
+      },
+      {
+        "id": "cap.workspace-changes",
+        "label": "Repository changes",
+        "summary": "Stages, unstages, discards, commits, switches branches, stashes, merges, pulls and pushes when you start those actions.",
+        "details": "server/changes.ts, server/workflows.ts and server/conflicts.ts. Discard shows a review of the affected files first. Push refuses force, delete and mirror configurations; the plugin never fetches, stashes or resets on its own."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Git authentication",
+        "summary": "Shows Git and SSH password or passphrase prompts in the Paseo client that started the operation and passes your answer back to Git.",
+        "details": "server/auth.ts creates a private /tmp/gt-auth-* directory (0700) with an askpass helper and a Unix socket (0600) guarded by a random capability. Answers are not stored and the directory is removed when the operation ends. Git uses your existing configuration, hooks, SSH agent and credential helpers."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Reads repository metadata and files inside the workspace and its nearest containing repository, and writes working files only through the Git actions you choose.",
+        "details": "server/discovery.ts scans the workspace directory without following directory symlinks. server/changes.ts writes partial-line edits through a temporary file in the repository. server/history.ts writes historical file versions to a temporary directory for comparison and removes it."
+      }
+    ]
+  }
+}

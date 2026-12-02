@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ABorakati/paseo-usage-monitor.git",
-    "commit": "c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824"
+    "commit": "1c63d4cf564da7638c6889c09eb348a083283675"
   },
   "repository": {
     "url": "https://github.com/ABorakati/paseo-usage-monitor",
-    "commit": "c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824"
+    "commit": "1c63d4cf564da7638c6889c09eb348a083283675"
   },
   "categories": [
     "daemon-management",
@@ -17,19 +17,18 @@
   "submittedAt": "2026-10-08",
   "submittedBy": "ABorakati",
   "publishedAt": "2026-10-09",
-  "reviewedAt": "2026-12-02T06:03:11Z",
+  "reviewedAt": "2026-12-02T16:30:00Z",
   "listing": {
     "name": "Usage Monitor",
     "media": [
-      "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824/docs/images/usage-limits.png",
-      "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/c4d8a0fe2257f0a5d67bb87656c6c6d8a0e43824/docs/images/usage-history.png"
-    ],
-    "description": "Shows provider quotas, remaining balances, and token history in usage screens, panels, and composer pills."
+      "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/1c63d4cf564da7638c6889c09eb348a083283675/docs/images/usage-limits.png",
+      "https://raw.githubusercontent.com/ABorakati/paseo-usage-monitor/1c63d4cf564da7638c6889c09eb348a083283675/docs/images/usage-history.png"
+    ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4026",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4128",
     "platforms": [
       "desktop",
       "web",
@@ -40,34 +39,34 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit c4d8a0f is on the author's main branch, was merged by the author, and descends from the previous pin 4b97586."
+        "summary": "The pinned commit 1c63d4c is the head of the author's main branch and descends from the previous pin c4d8a0f."
       },
       {
         "id": "dependencies",
-        "summary": "This version drops the npm build step; the daemon compiles the source and every import is a Node built-in or a module Paseo provides.",
-        "details": "paseo-plugin.json no longer declares build; imports are @getpaseo/plugin*, react, react-native, @tanstack/react-query, zod and node: modules. package.json lists only devDependencies."
+        "summary": "No install or build step; the daemon compiles the source, and package.json lists only devDependencies.",
+        "details": "paseo-plugin.json declares no build; new imports are @getpaseo/plugin, @getpaseo/plugin/server/usage, @getpaseo/plugin/client/ui, react and zod. The lockfile changes only update development packages."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "Readable TypeScript source with no bundled or obfuscated code; the new icons are plain path-only SVGs."
       },
       {
         "id": "changes",
-        "summary": "This update stops ordinary assistant replies from being shown as usage-limit alerts, adds Muse Code to usage history, and adds no new network destinations or commands.",
-        "details": "shared/limit-detect.shared.ts adds detectAssistantUsageLimit and requires labelled 429/402 status codes; server/history.server.ts reads <XDG_DATA_HOME or ~/.local/share>/muse/sessions/**/session.jsonl read-only; server/pricing.server.ts maps muse- models to meta/ rates."
+        "summary": "This update registers the plugin's existing provider presets as native Paseo usage sources and remembers the history view; it adds no new network destinations or commands.",
+        "details": "server/paseo-usage-sources.server.ts reuses the existing preset definitions, credential resolver and fetchSourceDocument; shared/history-view.shared.ts stores range, metric, grouping and expanded rows as host settings; server/limit-alerts.server.ts now reads the ended turn through paseo.agents.ref(id).timeline.refetch."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "Provider usage APIs",
-        "summary": "Sends configured provider credentials to each provider's usage endpoint and fetches public model prices from LiteLLM's GitHub table.",
-        "details": "server/source.server.ts, server/*-probe.server.ts; server/pricing.server.ts fetches raw.githubusercontent.com/BerriAI/litellm without credentials."
+        "summary": "Sends configured provider credentials to each provider's usage endpoint, including when Paseo's native Usage settings check its providers, and fetches public model prices from LiteLLM's GitHub table.",
+        "details": "server/source.server.ts, server/*-probe.server.ts, server/paseo-usage-sources.server.ts; server/pricing.server.ts fetches raw.githubusercontent.com/BerriAI/litellm without credentials."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
-        "summary": "Reads existing Claude Code, Codex and other provider logins from local files, environment variables and the system credential store.",
+        "summary": "Reads existing Claude Code, Codex and other provider logins from local files, environment variables and the system credential store, and checks which preset credentials exist so native Usage can list them.",
         "details": "server/credentials.server.ts; keys entered in settings are stored in an owner-only secrets file under the Paseo home."
       },
       {

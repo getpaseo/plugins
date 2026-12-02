@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-dracula",
-    "version": "2.0.4",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-dracula/-/paseo-dracula-2.0.4.tgz",
-    "integrity": "sha512-p6Awymk7y4Nj6mnxkO+Llc/PJ2TuBVMDrD5alkvBWeREjkfsXDLHYMJhLrcpOs2QnrYIYKnSjW8sYrFSJsQADA=="
+    "version": "2.0.5",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-dracula/-/paseo-dracula-2.0.5.tgz",
+    "integrity": "sha512-6AnHjT/56J3A+oPjEwd0JaCZVmxDBJvT4d7aRqjQ1zMjpUqnTL1QTmUsMDFGgeQjuR5pb13YfBMEAz0nWShtYA=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-dracula",
-    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
+    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
   },
   "categories": [
     "themes"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-11-30T17:11:29Z",
+  "reviewedAt": "2026-12-02T14:34:43Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/paseo-dracula/screenshot.png",

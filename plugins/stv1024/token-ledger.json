@@ -17,5 +17,49 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stv1024",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-02T14:38:26Z"
+  "reviewedAt": "2026-12-02T20:22:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4118",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.11.0 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "changes",
+        "summary": "Every change from 0.10.0 was read: pushed live updates replace client polling, and a new setting hides summaries for turns without usage."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "OpenRouter price list",
+        "summary": "Downloads the public OpenRouter model price list in the background unless turned off in settings.",
+        "details": "server/pricing.ts fetches https://openrouter.ai/api/v1/models without credentials or usage data and caches it for 24 hours."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local usage ledger",
+        "summary": "Stores turn usage records, price overrides and the price cache in its own data directory.",
+        "details": "Writes under $PASEO_HOME/plugins/token-ledger in server/store.ts, server/journal.ts and server/pricing.ts."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Timeline summaries",
+        "summary": "Adds a usage summary to the agent timeline after each finished turn, which can be turned off.",
+        "details": "server/timeline.ts; the new 'Summaries without usage' setting skips turns that report no usage."
+      }
+    ]
+  }
 }

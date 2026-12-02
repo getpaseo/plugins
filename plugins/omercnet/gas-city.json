@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-gas-city",
-    "version": "2.1.5",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-gas-city/-/paseo-gas-city-2.1.5.tgz",
-    "integrity": "sha512-/xccF9Sq3Ac29LDnHakzmP9bQ6pK/xBEIGnE8NCWAqmt0tOQXVrxF5FLtbUV7hUm+z9yQZMO0U1MR+Lgb1nNBQ=="
+    "version": "2.1.6",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-gas-city/-/paseo-gas-city-2.1.6.tgz",
+    "integrity": "sha512-fO6SAQrY4Jfc2a9mEiiLtQp1p+Py1rLorVf2fcHmNcbq6jyxWLGXaMjgZvJQTvJcNkBbbuF4QtXlR0VPFKb0Ng=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-gas-city",
-    "commit": "a7a915fbc707e49e73e20ce50076f2356d9eb027"
+    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
   },
   "categories": [
     "orchestration",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-11",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-11",
-  "reviewedAt": "2026-11-30T17:12:31Z",
+  "reviewedAt": "2026-12-02T14:35:31Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-wide-overview.png",

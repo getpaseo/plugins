@@ -1,0 +1,80 @@
+{
+  "id": "stevezheng/better-git",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/stevezheng/paseo-better-git.git",
+    "commit": "2af1024761c11af0553f12415b3d465d1ace2d2e"
+  },
+  "repository": {
+    "url": "https://github.com/stevezheng/paseo-better-git",
+    "commit": "2af1024761c11af0553f12415b3d465d1ace2d2e"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-02T07:59:13Z",
+  "submittedBy": "stevezheng",
+  "publishedAt": "2026-12-02T10:02:37Z",
+  "reviewedAt": "2026-12-02T10:02:37Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4062",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 2af1024, the head of the repository's main branch."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step; all packages are development-only and fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "user-control",
+        "summary": "Every repository change, remote sync and AI request starts only from an action you take in the panel."
+      },
+      {
+        "id": "execution",
+        "summary": "Git commands run with argument lists and no shell, and AI agents start in an empty temporary directory and only return JSON that the plugin validates before use."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git on the daemon host to read history and to stage, commit, switch branches, fetch, pull, push and merge.",
+        "details": "execFile/spawn(\"git\", args) without a shell in server/git.ts; write actions in server/git-index.ts, server/git-sync.ts and server/branch-actions.ts. Pull is fast-forward only; push targets the current branch's upstream or the chosen remote."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Reads and watches the workspace's files and Git metadata, and writes .gitignore rules and AI-resolved conflict files you choose.",
+        "details": "fs.watch on the checkout, .git and refs (server/working-tree-watch.ts); appends selected patterns to .gitignore (server/git-index.ts applyCleanup); writes resolved conflict files and .git/better-git-merge.json during a merge (server/git-ai.ts, server/git-sync.ts)."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Background agents",
+        "summary": "Creates a temporary background Paseo agent with the model you pick and sends it repository data for AI actions.",
+        "details": "paseo.agents.create in server/git-ai.ts. Commit drafting sends the staged diff (up to 65,000 characters; stages all changes first if nothing is staged); cleanup sends .gitignore, file paths, line counts and short previews of new files; merge resolution sends base/ours/theirs/working text of small conflicted files. The agent is archived afterwards."
+      },
+      {
+        "id": "cap.network",
+        "label": "Git remotes",
+        "summary": "Fetches from and pushes to the repository's configured Git remotes using the host's existing Git credentials.",
+        "details": "git fetch/ls-remote/push in server/git-sync.ts and server/branch-actions.ts with GIT_TERMINAL_PROMPT=0. No other network requests."
+      }
+    ]
+  }
+}

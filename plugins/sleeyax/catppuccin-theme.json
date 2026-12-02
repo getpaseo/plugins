@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "ebfd6e6b61190a3abd13d75be907a225c243ad39",
-    "tag": "catppuccin-theme-v0.2.1",
+    "commit": "6e31a47f7229a2dc56ba4bdc07cbb66cb619b7e4",
+    "tag": "catppuccin-theme-v0.2.2",
     "pluginPath": "plugins/catppuccin-theme"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "ebfd6e6b61190a3abd13d75be907a225c243ad39"
+    "commit": "6e31a47f7229a2dc56ba4bdc07cbb66cb619b7e4"
   },
   "categories": [
     "themes"
@@ -17,24 +17,16 @@
   "submittedAt": "2026-10-07",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-10-06",
-  "reviewedAt": "2026-12-01T12:03:00Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/ebfd6e6b61190a3abd13d75be907a225c243ad39/plugins/catppuccin-theme/docs/screenshots/latte.png",
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/ebfd6e6b61190a3abd13d75be907a225c243ad39/plugins/catppuccin-theme/docs/screenshots/frappe.png",
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/ebfd6e6b61190a3abd13d75be907a225c243ad39/plugins/catppuccin-theme/docs/screenshots/macchiato.png",
-      "https://raw.githubusercontent.com/sleeyax/paseo-plugins/ebfd6e6b61190a3abd13d75be907a225c243ad39/plugins/catppuccin-theme/docs/screenshots/mocha.png"
-    ]
-  },
+  "reviewedAt": "2026-12-02T00:01:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3947",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4004",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit ebfd6e6b, which tag catppuccin-theme-v0.2.1 identifies."
+        "summary": "Tag catppuccin-theme-v0.2.2 identifies the pinned commit 6e31a47, which descends from the previous pin ebfd6e6 (v0.2.1)."
       },
       {
         "id": "dependencies",
@@ -51,6 +43,10 @@
       {
         "id": "execution",
         "summary": "Runs no commands; the plugin only registers four color themes."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.2.2 only lists the four screenshots in the manifest and bumps the version; the theme code is unchanged."
       }
     ],
     "capabilities": [

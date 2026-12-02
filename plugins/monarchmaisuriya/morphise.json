@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "7276490457ae7e6946ea7e9295c748125d294dd2",
-    "tag": "v0.91.0"
+    "commit": "c12c97bebd991153d525f65e817f678903a7ae83",
+    "tag": "v0.91.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "7276490457ae7e6946ea7e9295c748125d294dd2"
+    "commit": "c12c97bebd991153d525f65e817f678903a7ae83"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-02T10:02:40Z",
+  "reviewedAt": "2026-12-02T12:02:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4074",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4078",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.91.0 resolves to the pinned commit 7276490, which descends from the previous pin cebb42b."
+        "summary": "Tag v0.91.1 resolves to the pinned commit c12c97b, which descends from the previous pin 7276490."
       },
       {
         "id": "dependencies",
-        "summary": "The build runs npm ci without lifecycle scripts from a lockfile that changes only the package version."
+        "summary": "The build still runs npm ci without lifecycle scripts; the lockfile changes only the package version."
       },
       {
         "id": "obfuscation",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.91.0 adds GitHub and Jira detail windows and local reminders for those items, plus one read-only GitHub request through the existing gh login."
+        "summary": "Version 0.91.1 shows service logos in detail windows, widens desktop item details, and renders GitHub and Jira descriptions as formatted text, with no new requests or commands."
       }
     ],
     "capabilities": [

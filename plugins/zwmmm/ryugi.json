@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/ryugi-paseo-plugin.git",
-    "commit": "d8ad30ae3e9ef103911c835d68ee4c5057a5305d"
+    "commit": "bc1bc5310af3d83c4c547344e05f2dd3ed68c095"
   },
   "repository": {
     "url": "https://github.com/zwmmm/ryugi-paseo-plugin",
-    "commit": "d8ad30ae3e9ef103911c835d68ee4c5057a5305d"
+    "commit": "bc1bc5310af3d83c4c547344e05f2dd3ed68c095"
   },
   "categories": [
     "orchestration",
@@ -16,19 +16,5 @@
   "submittedAt": "2026-11-25T14:04:28Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-25T14:04:28Z",
-  "reviewedAt": "2026-11-25T14:04:28Z",
-  "listing": {
-    "media": [
-      "https://cdn.jsdelivr.net/gh/zwmmm/artideck-paseo-plugin@bc1bc5310af3d83c4c547344e05f2dd3ed68c095/assets/artideck-monitor-promo.png",
-      "https://cdn.jsdelivr.net/gh/zwmmm/artideck-paseo-plugin@d8ad30ae3e9ef103911c835d68ee4c5057a5305d/assets/ryugi-cover.png",
-      "https://cdn.jsdelivr.net/gh/zwmmm/artideck-paseo-plugin@d8ad30ae3e9ef103911c835d68ee4c5057a5305d/assets/ryugi-demo.mp4"
-    ],
-    "name": "Artideck Monitor",
-    "translations": {
-      "zh-CN": {
-        "name": "Artideck Monitor"
-      }
-    },
-    "icon": "https://cdn.jsdelivr.net/gh/zwmmm/artideck-paseo-plugin@bc1bc5310af3d83c4c547344e05f2dd3ed68c095/assets/artideck-icon.png"
-  }
+  "reviewedAt": "2026-11-25T14:04:28Z"
 }

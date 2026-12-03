@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "6ebbd88d5ce7cf54f4d444121915134fecf16a58",
-    "tag": "v1.6.13"
+    "commit": "133e9dfa808cb6f7ff27bd3fd64057c1d34858ae",
+    "tag": "v1.6.14"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "6ebbd88d5ce7cf54f4d444121915134fecf16a58"
+    "commit": "133e9dfa808cb6f7ff27bd3fd64057c1d34858ae"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T11:31:12Z",
+  "reviewedAt": "2026-12-03T11:41:39Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.13 resolves to the pinned commit 6ebbd88, which descends from the previous pin a40a460 (v1.5.10)."
+        "summary": "Annotated tag v1.6.14 resolves to the pinned commit 133e9df, which descends from the previous pin a40a460 (v1.5.10)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.13 renames the plugin to Docs sidebar — read & ask (Chinese: Docs 文档区 — 阅读与提问); the plugin id and install command stay docs-sidebar. It also includes the document-and-quote icon, native text selection in replies, the rewritten description and close button, GFM tables and LaTeX math, drag and resize, per-workspace persistence, panel-visibility gating, and a provider-grouped searchable model picker with thinking levels.",
-        "details": "Compared a40a460..b0ea4bf: 15 files changed. Adds assets/icon.png and assets/icon.svg; new client/doc-quote.ts, plus client/web.ts, docs-panel.tsx and state.ts; server/ and shared/ are unchanged. Agent replies render as text nodes and allow native text selection; math goes through the existing docs.render_math KaTeX RPC (trust: false) and the existing MathML filter."
+        "summary": "Version 1.6.14 updates the marketplace description, both overviews, and the README so the listing leads with opening a local document from an agent's answer in the sidebar, then reading it with the file tree and tabs, and quoting a passage into a side chat. It also includes the renamed listing (Docs sidebar — read & ask), the document-and-quote icon, native text selection in replies, the close button, GFM tables and LaTeX math, drag and resize, per-workspace persistence, panel-visibility gating, and a provider-grouped searchable model picker with thinking levels.",
+        "details": "Compared a40a460..133e9df: 15 files changed, 2402 insertions, 25 deletions. The text-only release updates paseo-plugin.json (English and Chinese descriptions), OVERVIEW.md, OVERVIEW.zh-CN.md, and README.md; no client or server logic changed. The pinned range also adds assets/icon.png, assets/icon.svg and the three quote screenshots, and includes client/doc-quote.ts plus client/web.ts, docs-panel.tsx and state.ts. Agent replies render as text nodes and allow native text selection; math goes through the existing docs.render_math KaTeX RPC (trust: false) and the existing MathML filter."
       }
     ],
     "capabilities": [

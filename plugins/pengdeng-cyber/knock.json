@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/PengDeng-Cyber/paseo-knock.git",
-    "commit": "f15559fe11b64403bc7baefd4657a8b1604c5151",
-    "tag": "v0.1.0"
+    "commit": "30e10ccdaae9ceb669d5691407e7cbc306401f98",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/PengDeng-Cyber/paseo-knock",
-    "commit": "f15559fe11b64403bc7baefd4657a8b1604c5151"
+    "commit": "30e10ccdaae9ceb669d5691407e7cbc306401f98"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-03T05:50:52Z",
   "submittedBy": "PengDeng-Cyber",
   "publishedAt": "2026-12-03T08:15:00Z",
-  "reviewedAt": "2026-12-03T08:15:00Z",
+  "reviewedAt": "2026-12-03T14:01:34Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4220",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4272",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit f15559fe, which tag v0.1.0 on PengDeng-Cyber/paseo-knock identifies."
+        "summary": "Reviewed tree is pinned to commit 30e10cc, which annotated tag v0.2.0 on PengDeng-Cyber/paseo-knock identifies; it descends from the previously reviewed v0.1.0 commit f15559f."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no runtime dependencies; its lockfile lists only development tools from registry.npmjs.org."
+        "summary": "The plugin has no runtime dependencies or install step; its lockfile lists only development tools from registry.npmjs.org."
       },
       {
         "id": "obfuscation",
@@ -44,15 +44,16 @@
       },
       {
         "id": "network",
-        "summary": "Makes no network requests and runs no subprocesses or remote code."
+        "summary": "Makes no network requests and runs no subprocesses or remote code at runtime.",
+        "details": "scripts/health.ts is an optional developer command (npm run health) that runs the paseo CLI and reads ~/.paseo/daemon.log; Paseo never runs it and it is outside package.json files."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Reads agent activity",
-        "summary": "Reads active agents and the latest timeline entry to decide when an orchestrated task is finished or stuck.",
-        "details": "paseo.agents.list and agents.ref(id).timeline.refetch in index.server.ts; decision logic in server/notifier.ts."
+        "summary": "Reads active agents, the latest timeline entry and the workspace title to decide when an orchestrated task is finished or stuck and to label the notification.",
+        "details": "paseo.agents.list, agents.ref(id).timeline.refetch and workspaces.ref(id).refresh in index.server.ts; decision logic in server/notifier.ts."
       },
       {
         "id": "cap.notifications",

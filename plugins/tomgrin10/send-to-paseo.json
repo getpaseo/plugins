@@ -17,5 +17,60 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-03T11:46:52Z"
+  "reviewedAt": "2026-12-03T14:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4270",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The downloaded send-to-paseo 2.6.1 tarball matches the pinned SHA-512 integrity and npm's published value."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies, no install step and no npm lifecycle scripts; the new paseo-plugin-kit entry is a development dependency only.",
+        "details": "Vendored kit files (server/daemon-endpoint, server/settings-feed, client/settings-feed) are included as readable source."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All shipped code is readable TypeScript or plain JavaScript."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 2.6.1 can reach a daemon listening on a local socket or pipe, pushes display settings between clients instead of polling, reports queued delivery when steering a busy agent, and recognizes only Follow-up 2.x; it adds no new external network, credential or command access.",
+        "details": "server/daemon.ts resolves the endpoint from PASEO_DAEMON_URL or daemon.listen and borrows the ws package shipped with Paseo's client; server/follow-up-id.ts drops the old follow-through id."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local HTTP bridge",
+        "summary": "Runs a token-protected HTTP bridge on 127.0.0.1 for the browser extension, and can forward to other Paseo machines you add over HTTPS.",
+        "details": "server/bridge.ts; additional machines use connection codes stored in the plugin's settings file."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agents and workspaces",
+        "summary": "Creates workspaces and agents, or messages an existing agent, when the paired extension sends a pull request."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git and the GitHub CLI to read pull request details, and tailscale serve when you choose Enable private access."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Reads the daemon password, when one is set, to open its own daemon connection, and stores pairing tokens with owner-only permissions."
+      }
+    ]
+  }
 }

@@ -1,0 +1,78 @@
+{
+  "id": "livebruce/auto-router",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/livebruce/paseo-auto-router.git",
+    "commit": "a4cce3b1783489126ce7137f7e14cdb268b595b6",
+    "tag": "v0.5.0",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/livebruce/paseo-auto-router",
+    "commit": "a4cce3b1783489126ce7137f7e14cdb268b595b6"
+  },
+  "categories": [
+    "providers",
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-02T22:46:47Z",
+  "submittedBy": "livebruce",
+  "publishedAt": "2026-12-03T00:02:02Z",
+  "reviewedAt": "2026-12-03T00:02:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4152",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit a4cce3b is the commit tagged v0.5.0, as requested in the submission issue."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests of its own; chats go only to providers the user has already enabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Starts delegate agents",
+        "summary": "Starts a delegate agent on the chosen provider model in the chat's workspace for each Auto chat, and archives the previous delegate when a chat moves.",
+        "details": "server/auto-provider.ts calls paseo.agents.create with the Auto chat as parent and archive() on replaced or unused delegates."
+      },
+      {
+        "id": "cap.conversation-handoff",
+        "label": "Conversation handoff",
+        "summary": "Sends a bounded summary of recent conversation to the new model when a chat is rerouted or restarted.",
+        "details": "server/handoff.ts builds a <chat-history-summary> from the timeline tail fetched through paseo.agents.ref().timeline.refetch."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Relays permission requests",
+        "summary": "Shows delegate permission requests on the Auto chat and passes only your answer back; the permission mode is the one you pick, Ask by default.",
+        "details": "server/auto-provider.ts forwards permission_requested events and calls respondToPermission only from the user's answer."
+      },
+      {
+        "id": "cap.provider-usage",
+        "label": "Reads provider usage",
+        "summary": "Reads your providers' model lists and the usage Paseo reports to skip models above your quota limit.",
+        "details": "paseo.providers.listModels, listUsage and snapshot."
+      }
+    ]
+  }
+}

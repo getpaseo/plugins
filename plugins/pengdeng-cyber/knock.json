@@ -1,0 +1,65 @@
+{
+  "id": "pengdeng-cyber/knock",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/PengDeng-Cyber/paseo-knock.git",
+    "commit": "f15559fe11b64403bc7baefd4657a8b1604c5151",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/PengDeng-Cyber/paseo-knock",
+    "commit": "f15559fe11b64403bc7baefd4657a8b1604c5151"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T05:50:52Z",
+  "submittedBy": "PengDeng-Cyber",
+  "publishedAt": "2026-12-03T08:15:00Z",
+  "reviewedAt": "2026-12-03T08:15:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4220",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit f15559fe, which tag v0.1.0 on PengDeng-Cyber/paseo-knock identifies."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies; its lockfile lists only development tools from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests and runs no subprocesses or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Reads agent activity",
+        "summary": "Reads active agents and the latest timeline entry to decide when an orchestrated task is finished or stuck.",
+        "details": "paseo.agents.list and agents.ref(id).timeline.refetch in index.server.ts; decision logic in server/notifier.ts."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Sends notifications",
+        "summary": "Sends Paseo notifications that open the finished or stuck agent.",
+        "details": "server.notifications.send from agent.turn.before/after, agent.close.after and agent.archive.after hooks in index.server.ts."
+      }
+    ]
+  }
+}

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "3a22740dc05713f406bfd0b6368cbde6b3edd18d",
-    "tag": "v1.0.0",
+    "commit": "1367d437f33916ccc549232c15af3783cbf849df",
+    "tag": "v1.0.1",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "3a22740dc05713f406bfd0b6368cbde6b3edd18d"
+    "commit": "1367d437f33916ccc549232c15af3783cbf849df"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-03T04:30:00Z",
+  "reviewedAt": "2026-12-03T08:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4184",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4213",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 3a22740 is the commit tagged v1.0.0, as requested in the submission issue, and descends from the previously reviewed v0.6.0."
+        "summary": "Pinned commit 1367d43 is the commit tagged v1.0.1, as requested in the submission issue, and descends from the previously reviewed v1.0.0."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Since v1.0.0 only the Paseo version requirement, version numbers and documentation changed; no code, dependency or capability changes."
       },
       {
         "id": "dependencies",

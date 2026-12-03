@@ -1,0 +1,96 @@
+{
+  "id": "moft82/pulse",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/moft82/pulse.git",
+    "commit": "9e2eeab52345e6fa17e272279ab8529ca29d4e2e"
+  },
+  "repository": {
+    "url": "https://github.com/moft82/pulse",
+    "commit": "9e2eeab52345e6fa17e272279ab8529ca29d4e2e"
+  },
+  "categories": [
+    "providers",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T04:17:14Z",
+  "submittedBy": "moft82",
+  "publishedAt": "2026-12-03T06:02:42Z",
+  "reviewedAt": "2026-12-03T10:10:00Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-overview.png",
+      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-accounts.png",
+      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-time.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4203",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 9e2eeab is the head of main on the submitted repository, owned by the submitting account; it adds only listing screenshots to the reviewed commit e7b7bae, which descends from tag v0.1.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the plugin imports Paseo host modules, zod, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "credentials",
+        "summary": "Sign-in tokens are read only to call the matching provider's own usage endpoints and are never returned to the app, logged or exported."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Reads provider sign-ins",
+        "summary": "Reads Claude, Codex and Grok sign-ins from each account's home to show quota and switch accounts.",
+        "details": "server/adapters/claude.ts reads .credentials.json or the macOS keychain item via /usr/bin/security; server/adapters/grok.ts reads auth.json. Tokens are sent only to api.anthropic.com and cli-chat-proxy.grok.com."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the claude, codex, agy and grok CLIs for sign-in, status and usage, git for project roots, and the paseo CLI to reload an agent after an account switch.",
+        "details": "spawn/execFile without a shell in server/process.ts, server/adapters/*.ts, server/project-resolver.ts and server/reopen.ts (paseo agent reload <id>)."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Account homes and ledgers",
+        "summary": "Creates separate provider homes under $PASEO_HOME/paseo-pulse that link to shared history and settings, and keeps a local time ledger and exports.",
+        "details": "server/homes.ts symlinks non-secret entries from ~/.claude, ~/.codex and ~/.grok and copies non-account keys of ~/.claude.json; removeHome only deletes inside the plugin's homes directory."
+      },
+      {
+        "id": "cap.agent-environment",
+        "label": "Changes agent sign-in",
+        "summary": "Chooses which account a Claude, Codex or Grok agent starts with and can switch it when a limit is reached.",
+        "details": "agent.open.before sets CLAUDE_CONFIG_DIR, CODEX_HOME or GROK_HOME; optional OpenCodex mode sets the provider base URL and API key you configure."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Calls provider usage endpoints, and only when you configure them, an alert or ntfy webhook and an OpenCodex gateway.",
+        "details": "server/alerts.ts POSTs alert text and optional Markdown time reports; testOpenCodexGateway GETs <gateway>/v1/models. Claude banked-limit resets are redeemed only on request or with the off-by-default autoRedeem setting."
+      },
+      {
+        "id": "cap.other-plugin-data",
+        "label": "Imports paseo-accounts",
+        "summary": "On start, imports account labels, defaults and folder rules from an existing paseo-accounts install without changing it.",
+        "details": "server/legacy-import.ts reads $PASEO_HOME/paseo-accounts(-pro)/state.json and reuses existing account homes in place."
+      }
+    ]
+  }
+}

@@ -16,10 +16,65 @@
   "submittedAt": "2026-10-25T06:26:05Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T06:31:07Z",
-  "reviewedAt": "2026-10-25T13:37:22Z",
+  "reviewedAt": "2026-12-03T10:20:00Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/memorise/393e0bb6c73df8c28819cf143ff8961199a3a490/assets/screenshot.png"
+      "https://raw.githubusercontent.com/monarchmaisuriya/memorise-paseo-plugin/9ee354f2399aed8f092989e77b1463323a1be7c8/assets/screenshot.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4234",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.17.0 resolves to the pinned commit 9ee354f, which descends from the previous pin c4613d4 (v0.15.1)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The build runs npm ci --omit=dev --ignore-scripts; the lockfile changes only the package's own version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Versions 0.16.0 and 0.17.0 add repeat-safe approval, input references on suggestions, broader session capture and local related-word search, with no new network access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-prompts",
+        "label": "Agent prompts and tools",
+        "summary": "Adds saved memories to new agents' system prompts and gives them local memory search and write tools.",
+        "details": "server/plugin.ts and server/mcp.ts."
+      },
+      {
+        "id": "cap.agent-timelines",
+        "label": "Agent timelines",
+        "summary": "When session suggestions are turned on, reads finished sessions and sends a summary to a model provider through a background worker agent.",
+        "details": "server/timeline.ts, server/transcript.ts and server/capture.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores memories as Markdown files in its own data folder and reads project files when you ask for suggestions from them.",
+        "details": "server/store.ts writes under plugin-data/memorise with validated ids."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git on the daemon host to group memories by repository and check cited files."
+      }
     ]
   }
 }

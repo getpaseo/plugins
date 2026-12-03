@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@ziptie-soft/paseo-plugin-local-decider",
-    "version": "3.3.0",
-    "resolved": "https://registry.npmjs.org/@ziptie-soft/paseo-plugin-local-decider/-/paseo-plugin-local-decider-3.3.0.tgz",
-    "integrity": "sha512-nvosB6Hzs2qqoESgCj37gIK2V7dFKUkgszCBM2AaJaVBlX7GQoDlR4u+Svq5b454PVPQwuvUZcdxKksd/Mu2gg=="
+    "version": "3.3.1",
+    "resolved": "https://registry.npmjs.org/@ziptie-soft/paseo-plugin-local-decider/-/paseo-plugin-local-decider-3.3.1.tgz",
+    "integrity": "sha512-bWzYgBIEUkzDS8bHRvZe33UlxwWjHtE2WFSiefSEXrLVV0CZyApqJ3dqqq67oK7y9iSr2bcQBGeBCHjWvUYYnA=="
   },
   "repository": {
     "url": "https://github.com/ziptie-soft/local-decider/tree/HEAD/packages/paseo-plugin",
-    "commit": "b91e38b1c56b198b561adffa9a3463a884cdbf59"
+    "commit": "e100f5aa4d5a299f3a5f01b091237e4ab5a518a8"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,78 @@
   "submittedAt": "2026-11-15T23:02:56Z",
   "submittedBy": "SkeLLLa",
   "publishedAt": "2026-11-16T04:06:51Z",
-  "reviewedAt": "2026-11-28T14:21:30Z"
+  "reviewedAt": "2026-12-03T22:01:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4333",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash and carries npm provenance from GitHub Actions."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 3.3.1 changes only package.json from the reviewed 3.3.0; the code is identical.",
+        "details": "Version, devDependency versions and localDecider.gateway (3.4.0 to 3.5.0) changed. All other 107 files are byte-identical."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no lifecycle scripts; all packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local gateway",
+        "summary": "Sends agent chat, tool requests and project paths to the local-decider gateway, by default on this machine.",
+        "details": "Default http://127.0.0.1:8765 over the owner-only Unix socket. Remote gateways must use https; tokens go only to the configured origin or loopback."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Auto-allows permissions",
+        "summary": "In act mode, auto-allows tool permission requests the local model is confident about; it never denies.",
+        "details": "Shadow mode by default. Threshold p(allow) >= 0.85 by default, never below 0.80, with a 10 s deadline and rate limits. Edits to the decider's own config directory are never auto-allowed."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent routing",
+        "summary": "In act mode, sets the provider, model, mode and thinking level of new agents from the gateway's routing policy."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Gateway tokens",
+        "summary": "Reads the gateway's report and control tokens from its config directory and sends them only to loopback.",
+        "details": "Remote gateways use LOCAL_DECIDER_TOKEN and LOCAL_DECIDER_TOKEN_ORIGIN from the daemon environment."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the installed gateway in the background and runs its user service commands when you press Start, Stop or Restart.",
+        "details": "server/launcher/launch.ts runs `node <cli> gateway ensure --json`; server/service.ts runs fixed systemctl --user or launchctl commands without a shell. Turn off auto-start with LOCAL_DECIDER_AUTOSTART=0."
+      },
+      {
+        "id": "cap.runtime-install",
+        "label": "Optional gateway install",
+        "summary": "Only with LOCAL_DECIDER_AUTOINSTALL=1, installs the pinned gateway version from npm into its own data folder.",
+        "details": "npm install --ignore-scripts --omit=dev --omit=optional of @ziptie-soft/local-decider@3.5.0 (version from package.json localDecider.gateway) from registry.npmjs.org, refusing releases younger than 72 hours."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Settings, sidebar and chat rows",
+        "summary": "Adds settings, status and statistics screens, a sidebar status item, decision rows in chat and a /decide command."
+      }
+    ]
+  }
 }

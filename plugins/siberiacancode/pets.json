@@ -1,0 +1,71 @@
+{
+  "id": "siberiacancode/pets",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/siberiacancode/paseo-pets.git",
+    "commit": "4e8234e7c83fd6bc81ea0a0b1ccdd863115b3761",
+    "tag": "plugin-v0.5.3"
+  },
+  "repository": {
+    "url": "https://github.com/siberiacancode/paseo-pets",
+    "commit": "4e8234e7c83fd6bc81ea0a0b1ccdd863115b3761"
+  },
+  "categories": [
+    "sidebar",
+    "extras"
+  ],
+  "submittedAt": "2026-12-03T06:11:07Z",
+  "submittedBy": "debabin",
+  "publishedAt": "2026-12-03T10:02:33Z",
+  "reviewedAt": "2026-12-03T10:02:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4226",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag plugin-v0.5.3 resolves to the pinned release commit 4e8234e, built from main c3f5d51."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; the plugin imports only libraries Paseo provides."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client bundle is readable, unminified JavaScript; its size comes from embedded pixel-art images."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests, remote code or downloads; all images ship with the plugin."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar scene",
+        "summary": "Adds an animated pet scene to the top or bottom of the sidebar and a settings screen.",
+        "details": "client/bundle.js contribute(): addSidebarHeaderItem, addSidebarFooterItem, addSettingsScreen."
+      },
+      {
+        "id": "cap.agent-status",
+        "label": "Agent status",
+        "summary": "When \"React to agent activity\" is on, reads the status of agents on the host to change how pets move.",
+        "details": "useAgentActivity in client/bundle.js calls paseo.agents.list with a subscription, falling back to a 2-second poll; it reads only status and attention reason."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Host settings",
+        "summary": "Saves its preferences and your pets in Paseo settings on the selected host.",
+        "details": "shared/preferences.ts defineSettings scope host."
+      }
+    ]
+  }
+}

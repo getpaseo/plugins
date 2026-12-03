@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "2eaf0587f8e2bae5ddba5fe867ed3c29dc8c951a",
-    "tag": "v0.114.2"
+    "commit": "77cb1ab00ca7d21a8a42741e377cb0f6e5ececf6",
+    "tag": "v0.116.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "2eaf0587f8e2bae5ddba5fe867ed3c29dc8c951a"
+    "commit": "77cb1ab00ca7d21a8a42741e377cb0f6e5ececf6"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-03T16:02:23Z",
+  "reviewedAt": "2026-12-03T18:01:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4300",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4310",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.114.2 resolves to the pinned commit 2eaf058, which descends from the previous pin 49a8dce."
+        "summary": "Tag v0.116.2 resolves to the pinned commit 77cb1ab, which descends from the previous pin 2eaf058."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 0.109.0 to 0.114.2 add ordered bottom sidebar sections with a slot for Botwise, a Cursor Dark theme preset, a custom remote base entry, adjustable muted row opacity and Auto-fix header fixes; the server code is unchanged."
+        "summary": "Versions 0.115.0 to 0.116.2 change only client layout and memory-only reading state: Quick Chats scrolls a fixed five-row section, Details keeps each block's wrap, Markdown and scroll position, and Botwise keeps its own chat list height; the server code is unchanged."
       }
     ],
     "capabilities": [

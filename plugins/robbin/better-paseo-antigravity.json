@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "2b2f0fdf02ee1ae8f83af6c1e29ac3683a824b37",
-    "tag": "v0.7.2"
+    "commit": "246d399b97103c9dc4ddb672e994cf0a971ef765",
+    "tag": "v0.8.0"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "2b2f0fdf02ee1ae8f83af6c1e29ac3683a824b37"
+    "commit": "246d399b97103c9dc4ddb672e994cf0a971ef765"
   },
   "categories": [
     "providers"
@@ -16,24 +16,24 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-03T04:20:00Z",
+  "reviewedAt": "2026-12-03T06:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4180",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4194",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 2b2f0fdf, which tag v0.7.2 identifies."
+        "summary": "Reviewed tree is pinned to commit 246d399b, which tag v0.8.0 identifies."
       },
       {
         "id": "update-diff",
-        "summary": "Changes since v0.7.1 restore skill classification for unclassified slash commands, with tests and docs; no new dependencies or install steps."
+        "summary": "Changes since v0.7.2 add Windows support through a Job Object process-cleanup helper; macOS and Linux behavior is unchanged."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; all packages are development-only and fixed by pnpm-lock.yaml."
+        "summary": "No runtime dependencies; all packages are development-only and fixed by pnpm-lock.yaml, which is unchanged in this release."
       },
       {
         "id": "obfuscation",
@@ -46,6 +46,12 @@
         "label": "Local commands",
         "summary": "Runs the Antigravity CLI (agy) on the daemon host for agent sessions, status checks, and plan-quota usage.",
         "details": "server/transport.ts spawns the configured agy acp command without a shell; server/usage.ts runs agy -p /usage --output-format json through spawnProcess."
+      },
+      {
+        "id": "cap.windows-helper",
+        "label": "Windows helper program",
+        "summary": "On Windows, compiles a small helper program from source embedded in the plugin and uses it to launch and clean up the Antigravity CLI.",
+        "details": "server/windows-job.ts runs powershell.exe Add-Type once per source hash to build paseo-antigravity-job-<hash>.exe in the user's temp directory; the C# source only creates a KILL_ON_JOB_CLOSE Job Object and starts agy in it. Nothing is downloaded."
       },
       {
         "id": "cap.settings",

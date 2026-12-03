@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/siberiacancode/paseo-pets.git",
-    "commit": "4e8234e7c83fd6bc81ea0a0b1ccdd863115b3761",
-    "tag": "plugin-v0.5.3"
+    "commit": "075fa2e077f46006c3aa2e50bf0797d5924cf469",
+    "tag": "plugin-v0.6.0"
   },
   "repository": {
     "url": "https://github.com/siberiacancode/paseo-pets",
-    "commit": "4e8234e7c83fd6bc81ea0a0b1ccdd863115b3761"
+    "commit": "075fa2e077f46006c3aa2e50bf0797d5924cf469"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-03T06:11:07Z",
   "submittedBy": "debabin",
   "publishedAt": "2026-12-03T10:02:33Z",
-  "reviewedAt": "2026-12-03T10:02:33Z",
+  "reviewedAt": "2026-12-03T18:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4226",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4308",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag plugin-v0.5.3 resolves to the pinned release commit 4e8234e, built from main c3f5d51."
+        "summary": "Tag plugin-v0.6.0 resolves to the pinned release commit 075fa2e, which follows the previously reviewed 4e8234e; the bundle matches its BUILD-INFO.json SHA-256."
       },
       {
         "id": "dependencies",
@@ -45,6 +45,10 @@
       {
         "id": "network",
         "summary": "No network requests, remote code or downloads; all images ship with the plugin."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Changes since 0.5.3 add a scene, a scene height setting, floor layers and crisper sprites; the update adds no network, file or command access."
       }
     ],
     "capabilities": [

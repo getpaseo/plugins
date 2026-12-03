@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@fdkevin/paseo-agy-acp",
-    "version": "0.2.1",
-    "resolved": "https://registry.npmjs.org/@fdkevin/paseo-agy-acp/-/paseo-agy-acp-0.2.1.tgz",
-    "integrity": "sha512-L0IKx6lq0sDOQztNtorXkMo+j03vMgAu/6+4HjpsB4POqEsfsaGlP3r5Aa5WyXwjIAq5uKRZCvcy7Pc8lJY8gQ=="
+    "version": "0.2.2",
+    "resolved": "https://registry.npmjs.org/@fdkevin/paseo-agy-acp/-/paseo-agy-acp-0.2.2.tgz",
+    "integrity": "sha512-VyTtRUkKMpVjBTZUbJEOx7KmEZ/3ALiLCc958jgMe7LJCXSUlzeRTu0MUiRfqLjjYZ/amTJt49iF49UCfAsM9w=="
   },
   "repository": {
     "url": "https://github.com/fdkevin0/paseo-agy-acp",
-    "commit": "7b5300cd8b8aea24bbd5f6adf2213dc12bc215ba"
+    "commit": "6a89acf174bf85ebc78b0ae18db36aefd08fc9ec"
   },
   "categories": [
     "providers"
@@ -17,5 +17,5 @@
   "submittedAt": "2026-11-12T23:01:26Z",
   "submittedBy": "fdkevin0",
   "publishedAt": "2026-11-12T23:01:26Z",
-  "reviewedAt": "2026-11-28T14:19:21Z"
+  "reviewedAt": "2026-12-03T18:55:09Z"
 }

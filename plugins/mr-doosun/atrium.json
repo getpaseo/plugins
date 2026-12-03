@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "5780d96f0cc26e642013495b02dc7eeb288b5c33",
-    "tag": "v0.8.0"
+    "commit": "744c3d2578490c394e94a047b1a4e4c4e917b11d",
+    "tag": "v0.9.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "5780d96f0cc26e642013495b02dc7eeb288b5c33"
+    "commit": "744c3d2578490c394e94a047b1a4e4c4e917b11d"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-01T18:40:00Z",
+  "reviewedAt": "2026-12-03T02:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3973",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4158",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.8.0 resolves to the pinned commit 5780d96, which descends from the previous pin da62c00."
+        "summary": "Tag v0.9.0 resolves to the pinned commit 744c3d2, which descends from the previous pin 5780d96."
       },
       {
         "id": "dependencies",
@@ -46,15 +46,15 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.8.0 changes sidebar display, a device setting and the after-archive navigation; it adds no network requests, commands or file access."
+        "summary": "Version 0.9.0 adds session and project delete, which run only after you confirm and refuse while a session runs or a checkout has uncommitted changes."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs the claude, codex and agy CLIs to list and, after you confirm, change MCP servers and plugins, and read-only git for branch badges.",
-        "details": "Separate processes without a shell, as listed in OVERVIEW.md; macOS also reads extra Claude logins with /usr/bin/security."
+        "summary": "Runs the claude, codex and agy CLIs to list and, after you confirm, change MCP servers and plugins, read-only git for branch badges, and the Paseo CLI when you confirm a delete.",
+        "details": "Separate processes without a shell, as listed in OVERVIEW.md; macOS also reads extra Claude logins with /usr/bin/security. Deletes call paseo --home <daemon home> delete or project delete in server/delete.ts."
       },
       {
         "id": "cap.credentials",
@@ -73,6 +73,12 @@
         "label": "Local files",
         "summary": "Stores sidebar order in the Paseo home, keeps General chats in ~/.paseo-chat and edits Antigravity MCP config only when you add or remove a server.",
         "details": "~/.paseo/atrium/project-order.json, ~/.paseo-chat, ~/.gemini/config/mcp_config.json or <project>/.agents/mcp_config.json."
+      },
+      {
+        "id": "cap.destructive",
+        "label": "Deletes sessions and projects",
+        "summary": "Permanently deletes a session and its sub-sessions, or removes a project from Paseo, after you confirm; files on disk stay.",
+        "details": "server/delete.ts re-checks idle status, the session tree and git status --porcelain before each paseo delete or project delete, and only runs on the daemon's own host."
       }
     ]
   }

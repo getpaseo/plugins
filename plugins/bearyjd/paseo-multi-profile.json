@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/bearyjd/paseo-multi-profile.git",
-    "commit": "588a8c1d63b8a829c13ff6699ff131189d83efc5",
-    "tag": "v0.1.1"
+    "commit": "082c30c4450ae6cca3859f5de1ad6de61be987ed",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/bearyjd/paseo-multi-profile",
-    "commit": "588a8c1d63b8a829c13ff6699ff131189d83efc5"
+    "commit": "082c30c4450ae6cca3859f5de1ad6de61be987ed"
   },
   "categories": [
     "workspaces",
@@ -17,12 +17,49 @@
   "submittedAt": "2026-11-28T02:08:48Z",
   "submittedBy": "bearyjd",
   "publishedAt": "2026-11-28T02:09:01Z",
-  "reviewedAt": "2026-11-28T04:02:18Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/bearyjd/paseo-multi-profile/3a7be9c23565ce4d8d6211439a7a82285586c67d/docs/screenshots/sidebar-tree.png",
-      "https://raw.githubusercontent.com/bearyjd/paseo-multi-profile/3a7be9c23565ce4d8d6211439a7a82285586c67d/docs/screenshots/workspace-menu.png",
-      "https://raw.githubusercontent.com/bearyjd/paseo-multi-profile/3a7be9c23565ce4d8d6211439a7a82285586c67d/docs/screenshots/profiles-screen.png"
+  "reviewedAt": "2026-12-03T02:01:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4160",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 082c30c is the commit tagged v0.2.1, as requested in the submission, and descends from the previous pin v0.1.1."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests, runs no subprocesses and uses no eval."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.env",
+        "label": "Agent environment",
+        "summary": "Adds the environment variables you set for a profile to agents started in that profile's workspaces.",
+        "details": "agent.open.before hook in server/profiles.ts merges profile.env into request.env, optionally only for listed providers. Values are stored in plugin settings on the host."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace labels",
+        "summary": "Adds and removes profile labels on workspaces when you assign or remove a profile.",
+        "details": "workspace.create.after hook and client/assign.ts call setLabel for profile:<id> labels."
+      }
     ]
   }
 }

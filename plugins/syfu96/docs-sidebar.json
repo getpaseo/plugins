@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T07:52:02Z",
+  "reviewedAt": "2026-12-03T08:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -44,7 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.10 rewrites the listing description, README intro, and bilingual overviews around the combined document workspace and Quote & ask workflow. It also adds a close button to the open quote chat header, so ending a chat no longer requires minimizing it first. The quote side chat renders GFM tables and LaTeX math, can be dragged and resized, persists per workspace, and hides its pill while the Docs panel is not visible."
+        "summary": "Version 1.6.10 adds Quote & ask, which sends a selected passage to a new side-chat agent, and rewrites the description and overviews around it; server code and dependencies are unchanged.",
+        "details": "Compared a40a460..4d1080c: 13 files changed. New client/doc-quote.ts, plus client/web.ts (+1999), docs-panel.tsx and state.ts; server/ and shared/ are unchanged. Agent replies render as text nodes; math goes through the existing docs.render_math KaTeX RPC (trust: false) and the existing MathML filter."
       }
     ],
     "capabilities": [
@@ -63,8 +64,8 @@
       {
         "id": "cap.document-quote",
         "label": "Document quotes",
-        "summary": "Quotes selected text from Markdown previews and text source views into a resizable side chat with a provider/model picker, thinking levels, tables, and math.",
-        "details": "On the desktop client, client/web.ts shows a selection bar inside the preview and client/doc-quote.ts creates a child agent in the same workspace. The quote card defaults to the most recent agent's provider and model and can list the host's providers and models, grouped by provider, with search and the selected model's thinking levels. The selected passage and document path are sent to that agent provider only when the user starts a quote chat. The side window renders GFM pipe tables and LaTeX math through the existing docs.render_math KaTeX RPC. It can be dragged by its header, resized from the bottom-right corner within the viewport (minimum 320x240), and collapsed into a restore pill. The × in the window header or on the pill ends the side chat. The last quote chat is stored in the explorer tab state, scoped to its workspace, so the pill returns after a reload or app restart, hides in another workspace, and returns when switching back. A ResizeObserver also hides the pill while its Docs panel is not visible or off-screen, and restores it at the panel's bottom-left when the panel returns. Rendered HTML, PDF, and Word previews run in isolated frames, so their text cannot be captured."
+        "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
+        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider and model picked in the quote card (which lists the host's providers). The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, renders tables and math, and is saved per workspace in the explorer tab state. Closing the window stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
     ]
   }

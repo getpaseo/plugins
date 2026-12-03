@@ -1,0 +1,14 @@
+{
+  "issue": 4263,
+  "title": "Update Cursor SDK to 5c4a241: restore history on resume",
+  "submittedBy": "fidelix",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/fidelix/paseo-plugins",
+    "ref": "5c4a241ec3bd5f9aa3279cbc2b59e8e614d9e189",
+    "pluginPath": "plugins/cursor-sdk"
+  },
+  "categories": [
+    "providers"
+  ]
+}

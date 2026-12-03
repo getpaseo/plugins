@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T11:41:39Z",
+  "reviewedAt": "2026-12-03T12:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.14 resolves to the pinned commit 133e9df, which descends from the previous pin a40a460 (v1.5.10)."
+        "summary": "Annotated tag v1.6.14 resolves to the pinned commit 133e9df, which descends from the previous pin 4d1080c (v1.6.10)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.14 updates the marketplace description, both overviews, and the README so the listing leads with opening a local document from an agent's answer in the sidebar, then reading it with the file tree and tabs, and quoting a passage into a side chat. It also includes the renamed listing (Docs sidebar — read & ask), the document-and-quote icon, native text selection in replies, the close button, GFM tables and LaTeX math, drag and resize, per-workspace persistence, panel-visibility gating, and a provider-grouped searchable model picker with thinking levels.",
-        "details": "Compared a40a460..133e9df: 15 files changed, 2402 insertions, 25 deletions. The text-only release updates paseo-plugin.json (English and Chinese descriptions), OVERVIEW.md, OVERVIEW.zh-CN.md, and README.md; no client or server logic changed. The pinned range also adds assets/icon.png, assets/icon.svg and the three quote screenshots, and includes client/doc-quote.ts plus client/web.ts, docs-panel.tsx and state.ts. Agent replies render as text nodes and allow native text selection; math goes through the existing docs.render_math KaTeX RPC (trust: false) and the existing MathML filter."
+        "summary": "Version 1.6.14 renames the listing to Docs sidebar — read & ask, adds a plugin icon, rewrites the description and overviews, and keeps text in quote-chat replies selectable; server code and dependencies are unchanged.",
+        "details": "Compared 4d1080c..133e9df: 9 files, +44/-13. client/web.ts adds one line that skips preventDefault for pointer events inside the chat transcript (.messages). Other changes: paseo-plugin.json name, description and icon; OVERVIEW.md, OVERVIEW.zh-CN.md and README.md wording; new assets/icon.png and assets/icon.svg (static); version-only changes in package.json and package-lock.json."
       }
     ],
     "capabilities": [

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/RoundRedDot/better-paseo.git",
-    "commit": "e1c0c35e729361fcd5d5bb125831808f4296f0ac"
+    "commit": "f0b9e27467cde184cc67ecfa31747f6250eaf6d3"
   },
   "repository": {
     "url": "https://github.com/RoundRedDot/better-paseo",
-    "commit": "e1c0c35e729361fcd5d5bb125831808f4296f0ac"
+    "commit": "f0b9e27467cde184cc67ecfa31747f6250eaf6d3"
   },
   "categories": [
     "utils"
@@ -15,7 +15,7 @@
   "submittedAt": "2026-10-19T08:37:12Z",
   "submittedBy": "RRD-dev",
   "publishedAt": "2026-10-19T08:39:57Z",
-  "reviewedAt": "2026-12-01T06:07:59Z",
+  "reviewedAt": "2026-12-03T04:10:26Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@3c57b6ea8f8be3e281ad0410d1ec9c53eb30708b/promo-v14/videos/tasks-web.mp4",
@@ -32,6 +32,74 @@
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@3c57b6ea8f8be3e281ad0410d1ec9c53eb30708b/promo-v14/assets/listing/08-tables.png",
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@3c57b6ea8f8be3e281ad0410d1ec9c53eb30708b/promo-v14/assets/listing/09-card-menu.png",
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@3c57b6ea8f8be3e281ad0410d1ec9c53eb30708b/promo-v14/assets/listing/10-settings.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4201",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag 1.8.1 resolves to the pinned commit f0b9e27, which descends from the previous pin e1c0c35 (tag 1.8.0)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The build still runs npm ci --omit=dev and the bundled client build script; the lockfile changes only the plugin's own version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.8.1 adds linked-file previews and workspace restore in Tasks, more translation and copy actions, and new Antigravity, Codex and Oh My Pi cards, with no new network destinations."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Interface changes",
+        "summary": "Redraws the chat timeline and adds a Tasks board, details panel and settings screens.",
+        "details": "index.client.tsx and client/."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI to stop and unarchive agents and opens files in the system app, browser or chosen editor without a shell.",
+        "details": "server/open-process.ts (on macOS, a file with no default app is revealed with open -R), server/editor-target.ts, server/open-terminal.ts, server/tasks/codex-thread-reader.ts, server/tasks/register.ts."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace restore",
+        "summary": "When you unarchive a task whose workspace was archived, asks the daemon to restore that workspace first.",
+        "details": "server/tasks/register.ts and server/tasks/availability.ts use inspectWorkspaceRecovery and restoreWorkspace."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Sends text you choose to translate to public translation services or your configured endpoint, fetches link titles and favicons, and checks for plugin and agent updates.",
+        "details": "Disclosed in the author's OVERVIEW.md; settings can turn off link titles, Google favicons and update checks."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files on the daemon host",
+        "summary": "Reads files you preview or open and agent session files for token counts, and stores its state under plugin-data/better-paseo.",
+        "details": "Image previews up to 3 MB and text up to 1 MB; network shares and device paths are refused."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Helper agents",
+        "summary": "Generates task titles with a short-lived helper agent when you ask or turn on automatic titles.",
+        "details": "The helper runs in a background workspace in the plugin data folder and is deleted afterward."
+      }
     ]
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "744c3d2578490c394e94a047b1a4e4c4e917b11d",
-    "tag": "v0.9.0"
+    "commit": "b5c27aa84c127a9a4fc37570df9e54f583598928",
+    "tag": "v0.11.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "744c3d2578490c394e94a047b1a4e4c4e917b11d"
+    "commit": "b5c27aa84c127a9a4fc37570df9e54f583598928"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-03T02:20:00Z",
+  "reviewedAt": "2026-12-03T08:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4158",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4215",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.9.0 resolves to the pinned commit 744c3d2, which descends from the previous pin 5780d96."
+        "summary": "Tag v0.11.0 resolves to the pinned commit b5c27aa, which descends from the previous pin 744c3d2."
       },
       {
         "id": "dependencies",
@@ -46,7 +46,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.9.0 adds session and project delete, which run only after you confirm and refuse while a session runs or a checkout has uncommitted changes."
+        "summary": "Version 0.11.0 adds split views, saved pane layouts and in-pane answers to agent questions and permission requests, which are sent only when you press a button."
       }
     ],
     "capabilities": [
@@ -65,14 +65,14 @@
       {
         "id": "cap.agents",
         "label": "Agents and chats",
-        "summary": "Reads agents, timelines and workspaces across your Paseo hosts and sends pane messages to agents you choose.",
-        "details": "Paseo daemon API; the chat.send RPC checks the target host, agent and workspace."
+        "summary": "Reads agents, timelines, workspaces and open permission requests across your Paseo hosts, sends pane messages to agents you choose, and sends your answers to their questions and permission requests.",
+        "details": "Paseo daemon API; the chat.send RPC checks the target host, agent and workspace; client/panes/permission-card.tsx calls respondToPermission only from the Allow, Deny or Submit buttons."
       },
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Stores sidebar order in the Paseo home, keeps General chats in ~/.paseo-chat and edits Antigravity MCP config only when you add or remove a server.",
-        "details": "~/.paseo/atrium/project-order.json, ~/.paseo-chat, ~/.gemini/config/mcp_config.json or <project>/.agents/mcp_config.json."
+        "summary": "Stores sidebar order and pane layouts in the Paseo home, keeps General chats in ~/.paseo-chat and edits Antigravity MCP config only when you add or remove a server.",
+        "details": "~/.paseo/atrium/project-order.json, ~/.paseo/atrium/pane-layout/<host-hash>.json (0600, written atomically in server/core/pane-layout.ts), ~/.paseo-chat, ~/.gemini/config/mcp_config.json or <project>/.agents/mcp_config.json."
       },
       {
         "id": "cap.destructive",

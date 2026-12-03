@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mygrexit/paseo-infisical-agent-vault.git",
-    "commit": "2aaf0d90e281bcda855ffd7bb5ea5b51046a09e8"
+    "commit": "6c464304d7a6741e9fa13b770a6b45487cc44e5d",
+    "tag": "v1.0.1"
   },
   "repository": {
     "url": "https://github.com/mygrexit/paseo-infisical-agent-vault",
-    "commit": "2aaf0d90e281bcda855ffd7bb5ea5b51046a09e8"
+    "commit": "6c464304d7a6741e9fa13b770a6b45487cc44e5d"
   },
   "categories": [
     "workspaces",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-03T10:48:18Z",
   "submittedBy": "mygrexit",
   "publishedAt": "2026-12-03T12:02:25Z",
-  "reviewedAt": "2026-12-03T12:02:25Z",
+  "reviewedAt": "2026-12-03T16:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4260",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4289",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 2aaf0d90 on mygrexit/paseo-infisical-agent-vault."
+        "summary": "Reviewed tree is pinned to commit 6c464304 (tag v1.0.1) on mygrexit/paseo-infisical-agent-vault, which descends from the previously reviewed 2aaf0d90 (v1.0.0)."
       },
       {
         "id": "dependencies",
@@ -44,6 +45,10 @@
       {
         "id": "credentials",
         "summary": "The client ID and secret are sent only to the configured Infisical address and are never returned to the app, logged or placed in error messages."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.0.1 changes only the settings screen: unsaved edits are outlined and kept in memory while Paseo stays open, and Git addresses are shown comma-separated."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "a40a460a8538407db0d1af9e84b8e4e9079b4c79",
-    "tag": "v1.5.10"
+    "commit": "d7e40a65e0e7094c2841f919a6760dfd97fda0f5",
+    "tag": "v1.6.0"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "a40a460a8538407db0d1af9e84b8e4e9079b4c79"
+    "commit": "d7e40a65e0e7094c2841f919a6760dfd97fda0f5"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T04:20:00Z",
+  "reviewedAt": "2026-12-03T05:48:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4185",
+    "reviewUrl": "https://github.com/getpaseo/plugins/compare/main...SyFu96:update-docs-sidebar-v1.6.0?expand=1",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.5.10 resolves to the pinned commit a40a460, which descends from the previous pin 346d046 (v1.5.8)."
+        "summary": "Annotated tag v1.6.0 resolves to the pinned commit d7e40a6, which descends from the previous pin a40a460 (v1.5.10)."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.5.10 runs inline scripts in HTML previews by default, adds a Stop scripts control, and adds a synthetic waveform example and two screenshots."
+        "summary": "Version 1.6.0 adds a desktop selection bar and a compact side chat for quoting document passages; the selected passage and document path are sent to the agent provider only when Quote & ask is used. Adds one marketplace screenshot."
       }
     ],
     "capabilities": [
@@ -59,6 +59,12 @@
         "label": "HTML scripts",
         "summary": "Runs inline scripts in HTML previews by default; Stop scripts switches to a static preview.",
         "details": "client/preview.tsx starts script mode for HTML containing <script> and resets it to on when you open another file. The frame uses sandbox=\"allow-scripts\" without allow-same-origin, so scripts cannot reach Paseo or other files. client/web.ts sets a content security policy that allows inline scripts and eval but blocks fetch, XHR, WebSocket, remote resources, frames, objects and form submission."
+      },
+      {
+        "id": "cap.document-quote",
+        "label": "Document quotes",
+        "summary": "Quotes selected text from Markdown previews and text source views into a side chat with an agent.",
+        "details": "On the desktop client, client/web.ts shows a selection bar inside the preview and client/doc-quote.ts creates a child agent in the same workspace with the most recent agent's provider and model. The selected passage and document path are sent to that agent provider only when the user starts a quote chat. Rendered HTML, PDF, and Word previews run in isolated frames, so their text cannot be captured."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "d7e40a65e0e7094c2841f919a6760dfd97fda0f5",
-    "tag": "v1.6.0"
+    "commit": "5f7eedb8cdd2f0170e8b0af603fdc8ddceca8b5e",
+    "tag": "v1.6.1"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "d7e40a65e0e7094c2841f919a6760dfd97fda0f5"
+    "commit": "5f7eedb8cdd2f0170e8b0af603fdc8ddceca8b5e"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T05:48:27Z",
+  "reviewedAt": "2026-12-03T05:57:09Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.0 resolves to the pinned commit d7e40a6, which descends from the previous pin a40a460 (v1.5.10)."
+        "summary": "Annotated tag v1.6.1 resolves to the pinned commit 5f7eedb, which descends from the previous pin a40a460 (v1.5.10)."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.0 adds a desktop selection bar and a compact side chat for quoting document passages; the selected passage and document path are sent to the agent provider only when Quote & ask is used. Adds one marketplace screenshot."
+        "summary": "Version 1.6.1 adds a desktop selection bar and a compact, draggable side chat for quoting document passages; the selected passage and document path are sent to the agent provider only when Quote & ask is used. Adds one marketplace screenshot."
       }
     ],
     "capabilities": [

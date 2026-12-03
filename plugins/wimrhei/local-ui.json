@@ -1,0 +1,71 @@
+{
+  "id": "wimrhei/local-ui",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/WimRhei/paseo-local-ui.git",
+    "commit": "37b5ecb3d387882a28df3d641e42c04ac6135f65",
+    "tag": "v0.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/WimRhei/paseo-local-ui",
+    "commit": "37b5ecb3d387882a28df3d641e42c04ac6135f65"
+  },
+  "categories": [
+    "themes",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-03T13:01:12Z",
+  "submittedBy": "WimRhei",
+  "publishedAt": "2026-12-03T16:02:12Z",
+  "reviewedAt": "2026-12-03T16:02:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4281",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 37b5ecb3 (tag v0.1.2) on WimRhei/paseo-local-ui."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies, install scripts or build step; all packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "attribution",
+        "summary": "Derived from the MIT-licensed Tree Sidebar with the original copyright notice kept."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar and theme",
+        "summary": "Adds a host-grouped session sidebar, the Graphite Blue theme and typography settings; extra appearance styling applies on desktop and web.",
+        "details": "index.client.tsx, client/nested-sidebar.tsx and client/appearance/; web styling is a stylesheet injected in client/appearance/web.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands for worktree badges and the Paseo CLI to rename agents and to remove a project after you confirm.",
+        "details": "spawn without a shell in server/core/exec.ts; git in server/core/worktree.ts; paseo agent update and paseo project delete in server/agent.ts and server/project.ts, limited to this daemon's own host."
+      },
+      {
+        "id": "cap.files",
+        "label": "Stores sidebar state",
+        "summary": "Keeps sidebar order, pins and hidden projects in its own folder under the Paseo home and reads the daemon configuration to see if Custom Title is enabled.",
+        "details": "$PASEO_HOME/paseo-local-ui/ (copies earlier Tree Sidebar state once); reads $PASEO_HOME/config.json in server/retitle.ts; creates ~/.paseo-chat for chats outside a project in server/chat.ts."
+      }
+    ]
+  }
+}

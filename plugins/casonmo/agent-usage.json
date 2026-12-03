@@ -16,5 +16,62 @@
   "submittedAt": "2026-10-16T03:37:23Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-10-16T04:07:01Z",
-  "reviewedAt": "2026-10-23T06:32:41Z"
+  "reviewedAt": "2026-12-03T10:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4233",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 609903d is the v0.9.1 release on CasonMo/paseo-agent-usage, owned by the submitting account."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with the previously reviewed 5ff8b42, only the version number changes in package.json, package-lock.json and shared/version.ts.",
+        "details": "The author rewrote the repository history; commit 10de85e on the new history has the same tree as the old pin 5ff8b42, and git diff 5ff8b42 609903d touches 3 files, +4/-4."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; the bundled SSH collector is generated from server/remote/collector.ts and is unchanged in this update."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Reads agent session logs",
+        "summary": "Reads local session logs of Claude Code, Codex, OpenCode, Pi, Antigravity CLI and Codebuddy Code to count token usage.",
+        "details": "server/scan/*.ts reads under ~/.claude, ~/.codex, ~/.local/share/opencode, ~/.pi, ~/.gemini/antigravity-cli and ~/.codebuddy; SQLite sources are opened read-only with node:sqlite."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Runs ssh",
+        "summary": "Connects with the system ssh command to remote hosts you configure and runs a read-only usage collector there.",
+        "details": "server/remote/ssh.ts calls spawnProcess(\"ssh\", args); the collector writes only an incremental cache under ~/.cache/agent-usage-plugin on the remote host."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Stores SSH host settings",
+        "summary": "Keeps the SSH host list, including any password or password command you enter, in the plugin data folder with owner-only permissions.",
+        "details": "server/remote/hosts-file.ts writes hosts.json with mode 0600. A configured passwordCommand runs through /bin/sh; the password reaches ssh through an SSH_ASKPASS helper (ssh-askpass.sh in the plugin data folder) that prints an environment variable."
+      },
+      {
+        "id": "cap.network",
+        "label": "Checks for updates",
+        "summary": "Checks GitHub at most once an hour for a newer registry pin of this plugin, without sending your data.",
+        "details": "server/update-check.ts reads the public registry record and package.json from raw.githubusercontent.com and api.github.com."
+      }
+    ]
+  }
 }

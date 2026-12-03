@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "73a00ff48d8e64cf7368f071f52571a7f603cede",
-    "tag": "auto-archive-v0.2.0",
+    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0",
+    "tag": "auto-archive-v0.2.1",
     "pluginPath": "plugins/auto-archive"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "73a00ff48d8e64cf7368f071f52571a7f603cede"
+    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0"
   },
   "categories": [
     "workspaces",
@@ -18,20 +18,20 @@
   "submittedAt": "2026-11-28T15:57:09Z",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-11-28T16:05:31Z",
-  "reviewedAt": "2026-12-01T12:03:08Z",
+  "reviewedAt": "2026-12-03T18:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3943",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4317",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit exists on the source repository and tag auto-archive-v0.2.0 resolves to it."
+        "summary": "Pinned commit exists on the source repository and tag auto-archive-v0.2.1 resolves to it."
       },
       {
         "id": "dependencies",
-        "summary": "No install step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and Node built-ins."
+        "summary": "No install step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and Node built-ins. Version 0.2.1 takes the Paseo API types from the plugin SDK instead of @getpaseo/client."
       },
       {
         "id": "obfuscation",

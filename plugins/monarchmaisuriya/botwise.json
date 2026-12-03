@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-03T16:02:23Z",
+  "reviewedAt": "2026-12-03T18:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4300",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4306",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.10.6 resolves to the pinned commit b4c75de, which descends from the previous pin 8f3822b (2 commits ahead)."
+        "summary": "Tag v2.10.10 resolves to the pinned commit c2d2fa2, which descends from the previous pin b4c75de (4 commits ahead)."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 2.10.5 and 2.10.6 keep status indicator colors when inactive chats are muted and place the Bots section in Morphise's ordered bottom slot when it is present."
+        "summary": "Versions 2.10.7 to 2.10.10 change only the Bots sidebar section: zero-count badges are hidden, Show more and Show less are replaced by a scrolling five-row list, and the row-count setting is removed."
       }
     ],
     "capabilities": [

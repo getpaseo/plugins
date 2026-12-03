@@ -1,0 +1,69 @@
+{
+  "id": "hmdrams-dev/archive-purge",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/HMDRAMS-DEV/paseo-archive-purge.git",
+    "commit": "46704e9d285175f71f07219455a5f57e4a2d0f14"
+  },
+  "repository": {
+    "url": "https://github.com/HMDRAMS-DEV/paseo-archive-purge",
+    "commit": "46704e9d285175f71f07219455a5f57e4a2d0f14"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T15:27:23Z",
+  "submittedBy": "HMDRAMS-DEV",
+  "publishedAt": "2026-12-03T18:01:25Z",
+  "reviewedAt": "2026-12-03T18:01:25Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4303",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 46704e9d on HMDRAMS-DEV/paseo-archive-purge."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies, install scripts or build step; all packages are development-only and resolve from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Deletes threads and transcripts",
+        "summary": "On by default: about a minute after it starts and then every 15 minutes, it permanently deletes threads archived longer than the chosen time (7 days by default) and their provider transcript files.",
+        "details": "server/purge.ts reads <PASEO_HOME>/agents/*/*.json, deletes due threads with `paseo delete <id>`, then removes files and folders named with the thread's session ID under the Claude, Codex, Pi, Muse and Antigravity session folders listed in the overview. Sessions still used by a kept thread are skipped. Transcript deletion and automatic deletion can each be turned off in settings."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI on the daemon host to delete due threads.",
+        "details": "server/purge.ts calls execCommand(cli, [\"delete\", agentId]) with argument arrays and a 60 second timeout. The CLI path comes from PASEO_CLI, common install locations, or PATH."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Settings screen",
+        "summary": "Adds a settings screen with the deletion options, status and a Run now button.",
+        "details": "index.client.tsx registers a settings screen and a Command Center item that opens it."
+      }
+    ]
+  }
+}

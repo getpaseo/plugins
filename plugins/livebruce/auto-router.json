@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "8350a1d49ef06c1c34076fe3554fd0a374a7e458",
-    "tag": "v0.6.0",
+    "commit": "3a22740dc05713f406bfd0b6368cbde6b3edd18d",
+    "tag": "v1.0.0",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "8350a1d49ef06c1c34076fe3554fd0a374a7e458"
+    "commit": "3a22740dc05713f406bfd0b6368cbde6b3edd18d"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-03T02:20:00Z",
+  "reviewedAt": "2026-12-03T04:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4168",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4184",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 8350a1d is the commit tagged v0.6.0, as requested in the submission issue, and descends from the previously reviewed v0.5.0."
+        "summary": "Pinned commit 3a22740 is the commit tagged v1.0.0, as requested in the submission issue, and descends from the previously reviewed v0.6.0."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and React Native."
+        "summary": "No install or build step; package.json has only development dependencies and the lockfile changes only the package version."
       },
       {
         "id": "obfuscation",
@@ -76,14 +76,20 @@
       {
         "id": "cap.classifier",
         "label": "Optional classifier agent",
-        "summary": "When you turn the classifier on, a hidden background agent on the model you choose receives up to 2,000 characters of a new chat's first message that matched no keywords.",
-        "details": "server/classifier.ts creates a background agent labelled auto-router.classifier in Plan mode with the home directory as cwd, replaces it after 20 questions or 30 minutes, and archives leftover helpers with that label on start. Off by default."
+        "summary": "When you turn the classifier on, a hidden background agent on the model you choose receives up to 2,000 characters of a new chat's first message that matched no keywords; each message gets its own session.",
+        "details": "server/classifier.ts creates background agents labelled auto-router.classifier in Plan mode with the home directory as cwd. Each answers one question and is archived; one waiting helper first answers the fixed prompt \"Reply with only the word ready.\", which contains no chat text. Leftover helpers are archived on start. Off by default."
       },
       {
         "id": "cap.system-prompt",
         "label": "Adds delegate instructions",
         "summary": "Adds a short list of your tier models to the system prompt of Claude Code, Codex and Muse delegates so they choose subagent models by task; a setting turns it off.",
         "details": "index.server.ts agent.open.before hook appends shared/subagents.ts subagentInstruction to appendSystemPrompt for Auto delegates."
+      },
+      {
+        "id": "cap.pattern-sandbox",
+        "label": "Time-limited tier patterns",
+        "summary": "Runs your tier patterns on the daemon with a 50 ms limit per message, so a slow pattern cannot stall other chats.",
+        "details": "server/pattern.ts runs the fixed script pattern.test(text) in node:vm with a timeout; the only inputs are your own patterns and the message text. The settings screen's Try it calls the routing.match RPC to use the same check."
       }
     ]
   }

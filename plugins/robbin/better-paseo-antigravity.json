@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "397fcdbcae6ed64c9b41d9bf28729bfa4c0ebefb",
-    "tag": "v0.7.1"
+    "commit": "2b2f0fdf02ee1ae8f83af6c1e29ac3683a824b37",
+    "tag": "v0.7.2"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "397fcdbcae6ed64c9b41d9bf28729bfa4c0ebefb"
+    "commit": "2b2f0fdf02ee1ae8f83af6c1e29ac3683a824b37"
   },
   "categories": [
     "providers"
@@ -16,17 +16,29 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-01T14:01:47Z",
+  "reviewedAt": "2026-12-03T04:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3959",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4180",
     "notes": [],
     "passed": [
-      { "id": "integrity", "summary": "Reviewed tree is pinned to commit 397fcdbc, which tag v0.7.1 identifies." },
-      { "id": "update-diff", "summary": "Changes since v0.7.0 add a catalog cache key that lets equivalent agy launches share model discovery, with tests and docs; no new dependencies or install steps." },
-      { "id": "dependencies", "summary": "No runtime dependencies; all packages are development-only and fixed by pnpm-lock.yaml." },
-      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code." }
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 2b2f0fdf, which tag v0.7.2 identifies."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Changes since v0.7.1 restore skill classification for unclassified slash commands, with tests and docs; no new dependencies or install steps."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies; all packages are development-only and fixed by pnpm-lock.yaml."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      }
     ],
     "capabilities": [
       {

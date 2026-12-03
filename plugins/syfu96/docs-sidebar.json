@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "346d0462f6bb0db5b68f95c1c10e0afe086c6b3a",
-    "tag": "v1.5.8"
+    "commit": "a40a460a8538407db0d1af9e84b8e4e9079b4c79",
+    "tag": "v1.5.10"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "346d0462f6bb0db5b68f95c1c10e0afe086c6b3a"
+    "commit": "a40a460a8538407db0d1af9e84b8e4e9079b4c79"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T02:15:00Z",
+  "reviewedAt": "2026-12-03T04:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4166",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4185",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.5.8 resolves to the pinned commit 346d046, which descends from the previous pin fa45f91 (v1.5.6)."
+        "summary": "Annotated tag v1.5.10 resolves to the pinned commit a40a460, which descends from the previous pin 346d046 (v1.5.8)."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.5.8 changes no runtime code; it updates the Chinese overview to describe the Run scripts opt-in and adds a self-contained scripted HTML example."
+        "summary": "Version 1.5.10 runs inline scripts in HTML previews by default, adds a Stop scripts control, and adds a synthetic waveform example and two screenshots."
       }
     ],
     "capabilities": [
@@ -56,9 +56,9 @@
       },
       {
         "id": "cap.html-scripts",
-        "label": "HTML scripts on request",
-        "summary": "Runs inline scripts in an HTML preview only after you click Run scripts.",
-        "details": "client/preview.tsx shows the action only for HTML containing <script> and resets it when you open another file. The frame uses sandbox=\"allow-scripts\" without allow-same-origin, so scripts cannot reach Paseo or other files. client/web.ts sets a content security policy that allows inline scripts and eval but blocks fetch, XHR, WebSocket, remote resources, frames, objects and form submission."
+        "label": "HTML scripts",
+        "summary": "Runs inline scripts in HTML previews by default; Stop scripts switches to a static preview.",
+        "details": "client/preview.tsx starts script mode for HTML containing <script> and resets it to on when you open another file. The frame uses sandbox=\"allow-scripts\" without allow-same-origin, so scripts cannot reach Paseo or other files. client/web.ts sets a content security policy that allows inline scripts and eval but blocks fetch, XHR, WebSocket, remote resources, frames, objects and form submission."
       }
     ]
   }

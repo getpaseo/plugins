@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "45bd5db064cad91e6bde6c876288ae2fd7e7e52a",
-    "tag": "v0.95.0"
+    "commit": "937ff8d0f3e525459e1a952f10efb75883e675ee",
+    "tag": "v0.101.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "45bd5db064cad91e6bde6c876288ae2fd7e7e52a"
+    "commit": "937ff8d0f3e525459e1a952f10efb75883e675ee"
   },
   "categories": [
     "sidebar",
@@ -17,73 +17,5 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-02T22:30:00Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4149",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Tag v0.95.0 resolves to the pinned commit 45bd5db, which descends from the previous pin 65161e2."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The build still runs npm ci without lifecycle scripts; the lockfile only moves the @getpaseo packages from 0.16.0-beta.1 to 0.18.2 on registry.npmjs.org."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.95.0 adds an opt-in Auto-fix pull request watcher, remembered branch bases with confirmed local branch cleanup, and loader options."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.ui",
-        "label": "Interface changes",
-        "summary": "Adds a status-sorted sidebar, a task board with reminders, and settings-driven changes to Paseo's headers, composer, timeline, loaders and theme.",
-        "details": "index.client.tsx and client/."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs commands you start with /run or a Run button in the chat's folder, and calls the paseo, gh and git command-line tools.",
-        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/ (gh), server/auto-fix/github.ts (read-only gh pr view, gh api graphql, gh run view --log-failed), server/branches.ts (git for-each-ref, rev-list, branch -D), server/project-icons.ts, server/polish/update.ts."
-      },
-      {
-        "id": "cap.git",
-        "label": "Branch deletion",
-        "summary": "Deletes local Git branches you select and confirm in Branch cleanup; remote branches are never deleted.",
-        "details": "server/branches.ts removeBranches re-lists branches and refuses protected, current, worktree, tracked or changed branches before git branch -D."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agent follow-ups",
-        "summary": "When you turn on Auto-fix for an agent, it sends that agent follow-up prompts with pull request failures, reviews and comments.",
-        "details": "server/auto-fix/watcher.ts; consent stored in agent metadata, no GitHub writes by the watcher."
-      },
-      {
-        "id": "cap.network",
-        "label": "External services",
-        "summary": "Connects to Jira Cloud with credentials you enter, loads GitHub and Jira attachment images, fetches GitHub avatars, and downloads hash-checked icon sets and a headless Chrome only for options you turn on.",
-        "details": "server/connections/jira.ts, server/connections/attachments.ts, client/task-attachments.tsx, server/github-avatars.ts, server/polish/media/icons.ts (npm tarballs, SHA-512 checked), server/polish/pages/headless-shell.ts (SHA-256 checked)."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local data",
-        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders.",
-        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-02T22:30:00Z"
 }

@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T15:03:05Z",
+  "reviewedAt": "2026-12-03T16:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -67,7 +67,23 @@
         "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
         "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
-    ],
-    "reviewedAt": "2026-12-03T15:03:05Z"
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/demo.mp4",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/overview.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-quote.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-quote-model.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-quote-table.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-md.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-search.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-documents.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-html.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-html-interactive.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-html-select.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-word.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-file-tree.png"
+    ]
   }
 }

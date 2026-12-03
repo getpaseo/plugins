@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/ryugi-paseo-plugin.git",
-    "commit": "6c52b44051de88d19364dcb7953d28e839d3fd83"
+    "commit": "f347cca84a02e51f0c6082258dc9777d51e6bd9d"
   },
   "repository": {
     "url": "https://github.com/zwmmm/ryugi-paseo-plugin",
-    "commit": "6c52b44051de88d19364dcb7953d28e839d3fd83"
+    "commit": "f347cca84a02e51f0c6082258dc9777d51e6bd9d"
   },
   "categories": [
     "orchestration",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-25T14:04:28Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-25T14:04:28Z",
-  "reviewedAt": "2026-12-02T16:30:00Z",
+  "reviewedAt": "2026-12-03T08:15:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4054",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4211",
     "notes": [
       {
         "id": "dependency-scope",
@@ -30,7 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 6c52b44 is the author's v0.2.8 release tag."
+        "summary": "Pinned commit f347cca is the author's v0.2.9 release tag."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v0.2.8, only the client session subscription, its test and the version number changed; install steps, runtime dependencies and server code are unchanged."
       },
       {
         "id": "dependencies",

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-quick-tools.git",
-    "commit": "cc72e14f9429b9e26124dc5d4c5915168db414e5",
-    "tag": "v0.1.1"
+    "commit": "18690c38fe0b21ec8fcec8970dbdb81962f57ef8",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-quick-tools",
-    "commit": "cc72e14f9429b9e26124dc5d4c5915168db414e5"
+    "commit": "18690c38fe0b21ec8fcec8970dbdb81962f57ef8"
   },
   "categories": [
     "utils",
@@ -17,20 +17,20 @@
   "submittedAt": "2026-12-01T07:47:57Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T10:03:48Z",
-  "reviewedAt": "2026-12-01T12:02:13Z",
+  "reviewedAt": "2026-12-03T08:25:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3933",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4221",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit exists on the source repository and tag v0.1.1 resolves to it."
+        "summary": "Pinned commit exists on the source repository and tag v0.2.0 resolves to it."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies to install; code imports only Paseo host modules and Node built-ins."
+        "summary": "No runtime dependencies to install; the lockfile is unchanged and code imports only Paseo host modules and Node built-ins."
       },
       {
         "id": "obfuscation",
@@ -42,7 +42,7 @@
       },
       {
         "id": "diff",
-        "summary": "Changes since v0.1.0 are limited to the package version and README version badges; no code changes."
+        "summary": "Changes since v0.1.1 add a read-only skills browser that lists and reads SKILL.md files and sends a chosen skill to the agent on user action."
       }
     ],
     "capabilities": [
@@ -53,10 +53,16 @@
         "details": "server/quick-prompts-store.ts writes quick-prompts.json and project-quick-prompts.json under <PASEO_HOME>/plugin-data/quick-tools/ with atomic 0600 writes, and once reads legacy quick-prompts files under PASEO_HOME to migrate them."
       },
       {
+        "id": "cap.workspace-files",
+        "label": "Skill files",
+        "summary": "Lists and reads SKILL.md skill files from the agent's project and the agent provider's personal skill folders.",
+        "details": "server/skills-resolver.ts reads SKILL.md frontmatter under .claude/.codex/.agents and similar skill folders from the agent cwd up to the repository root, personal homes (~/.claude, ~/.codex, ~/.agents, ~/.gemini, ~/.config/opencode, ~/.pi, ~/.omp, ~/.hermes), /etc/codex/skills and installed Claude plugins. server/skills-service.ts only reads a skill body by re-resolving its id; it writes nothing."
+      },
+      {
         "id": "cap.agents",
         "label": "Agent messages and model",
-        "summary": "Sends the selected quick prompt to the current agent and can switch its model first when the prompt sets a target model.",
-        "details": "client/prompt-executor.ts calls paseo.agents.ref(id).send(content) on a user click or slash command (index.client.tsx); model switching uses composer.setModel or the agent handle in client/host-capabilities.ts. client/popover.tsx reads the last 10 timeline items to offer yes/no and choice suggestions."
+        "summary": "Sends the selected quick prompt or skill invocation to the current agent and can switch its model first when the prompt sets a target model.",
+        "details": "client/prompt-executor.ts calls paseo.agents.ref(id).send(content) on a user click or slash command (index.client.tsx); model switching uses composer.setModel or the agent handle in client/host-capabilities.ts. client/popover.tsx reads the last 10 timeline items to offer yes/no and choice suggestions. client/skill-invoke.ts sends /<skill> [args] on Insert/Invoke clicks; server/skills-service.ts calls the agent handle commands() to list provider-reported skills."
       },
       {
         "id": "cap.workspaces",

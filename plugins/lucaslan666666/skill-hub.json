@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/LucasLan666666/paseo-skill-hub.git",
-    "commit": "e27db1b36db6f5f9cf2247aa721c72037ed41866"
+    "commit": "b1985eb684f615aedb612b9bfb340b73a0d7a0f4"
   },
   "repository": {
     "url": "https://github.com/LucasLan666666/paseo-skill-hub",
-    "commit": "e27db1b36db6f5f9cf2247aa721c72037ed41866"
+    "commit": "b1985eb684f615aedb612b9bfb340b73a0d7a0f4"
   },
   "categories": [
     "utils",
@@ -16,5 +16,33 @@
   "submittedAt": "2026-11-26T02:06:52Z",
   "submittedBy": "LucasLan666666",
   "publishedAt": "2026-11-26T06:01:43Z",
-  "reviewedAt": "2026-11-27T20:01:43Z"
+  "reviewedAt": "2026-12-03T00:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4156",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Record pins the reviewed Git commit b1985eb, which descends from the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Scans skill source folders, links them into agent skill directories, and suggests directory names while you type a path.",
+        "details": "server/skills.ts: scan, apply, prune, pull and completePath (readdir of the typed directory, names only, at most 50)."
+      }
+    ]
+  }
 }

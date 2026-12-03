@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "5f7eedb8cdd2f0170e8b0af603fdc8ddceca8b5e",
-    "tag": "v1.6.1"
+    "commit": "8914bd83adcc83b6224a35e478a0598b0845fdb6",
+    "tag": "v1.6.2"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "5f7eedb8cdd2f0170e8b0af603fdc8ddceca8b5e"
+    "commit": "8914bd83adcc83b6224a35e478a0598b0845fdb6"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T05:57:09Z",
+  "reviewedAt": "2026-12-03T06:03:36Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.1 resolves to the pinned commit 5f7eedb, which descends from the previous pin a40a460 (v1.5.10)."
+        "summary": "Annotated tag v1.6.2 resolves to the pinned commit 8914bd8, which descends from the previous pin a40a460 (v1.5.10)."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.1 adds a desktop selection bar and a compact, draggable side chat for quoting document passages; the selected passage and document path are sent to the agent provider only when Quote & ask is used. Adds one marketplace screenshot."
+        "summary": "Version 1.6.2 adds a desktop selection bar and a compact, draggable side chat for quoting document passages; the side chat collapses to a restore pill instead of closing, and the selected passage and document path are sent to the agent provider only when Quote & ask is used. Adds one marketplace screenshot."
       }
     ],
     "capabilities": [
@@ -63,8 +63,8 @@
       {
         "id": "cap.document-quote",
         "label": "Document quotes",
-        "summary": "Quotes selected text from Markdown previews and text source views into a side chat with an agent.",
-        "details": "On the desktop client, client/web.ts shows a selection bar inside the preview and client/doc-quote.ts creates a child agent in the same workspace with the most recent agent's provider and model. The selected passage and document path are sent to that agent provider only when the user starts a quote chat. Rendered HTML, PDF, and Word previews run in isolated frames, so their text cannot be captured."
+        "summary": "Quotes selected text from Markdown previews and text source views into a compact, draggable side chat with an agent.",
+        "details": "On the desktop client, client/web.ts shows a selection bar inside the preview and client/doc-quote.ts creates a child agent in the same workspace with the most recent agent's provider and model. The selected passage and document path are sent to that agent provider only when the user starts a quote chat. The side window can be dragged by its header and collapsed into a restore pill; only the pill's close button ends the side chat. Rendered HTML, PDF, and Word previews run in isolated frames, so their text cannot be captured."
       }
     ]
   }

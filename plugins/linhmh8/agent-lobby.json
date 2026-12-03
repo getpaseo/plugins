@@ -19,5 +19,48 @@
   "submittedAt": "2026-10-13T15:16:09Z",
   "submittedBy": "linhmh8",
   "publishedAt": "2026-10-13T15:36:42Z",
-  "reviewedAt": "2026-10-22T03:35:40Z"
+  "reviewedAt": "2026-12-03T12:25:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4247",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 411692e is tag v0.1.7 on the author's own repository and was compared with the previously listed v0.1.6 (e23536c)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json lists only development dependencies from npmjs and the plugin imports Paseo host modules, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests of its own; all data comes through Paseo's client API."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Reads and acts on agents",
+        "summary": "Shows the agent and workspace lists and recent chat, and on your button press answers permissions, sends a message or archives an agent.",
+        "details": "paseo.agents subscriptions and timeline reads in client/use-feed.ts and client/use-chat.ts; respondToPermission, send and archive in client/detail.tsx run only from button presses."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Workspace panel and screen",
+        "summary": "Adds a Lobby tab to the workspace Explorer and a Lobby surface showing every workspace."
+      }
+    ]
+  }
 }

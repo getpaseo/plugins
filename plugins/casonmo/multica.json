@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-multica.git",
-    "commit": "89a9a8230f307c4c1e8e6d14a0bfba6d6c9cd073"
+    "commit": "c6b4cc28e54804c036c758b35ec0470ebd8ef97c"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-multica",
-    "commit": "89a9a8230f307c4c1e8e6d14a0bfba6d6c9cd073"
+    "commit": "c6b4cc28e54804c036c758b35ec0470ebd8ef97c"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,60 @@
   "submittedAt": "2026-11-20T13:03:24Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-11-21T10:03:06Z",
-  "reviewedAt": "2026-12-01T06:04:18Z"
+  "reviewedAt": "2026-12-03T10:15:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4230",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Commit c6b4cc2 is the head of main and has the same files as the previous pin 89a9a82 apart from the version number."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.4.1 changes only the version in package.json, package-lock.json and shared/version.ts."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; dependencies are development-only and unchanged."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "External service",
+        "summary": "Calls the Multica server you configure, the official cloud or a self-hosted one, with your API token.",
+        "details": "server/multica.ts sends fetch requests to the configured base URL, including multipart uploads to /api/upload-file."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Stores your Multica server address and API token on the daemon host, or reads them from environment variables.",
+        "details": "server/store.ts writes ~/.paseo/multica state with mode 0600 and reads MULTICA_API_TOKEN, MULTICA_BASE_URL and workspace variables."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Attachments",
+        "summary": "Uploads only files you pick in the New task dialog to your Multica server.",
+        "details": "client/web.ts reads picked files; the multica.upload_attachment RPC takes bytes, not paths."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Interface changes",
+        "summary": "Adds a Multica sidebar and workbench for issues, kanban, projects, team, chat, automation, inbox and settings."
+      }
+    ]
+  }
 }

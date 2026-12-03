@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-context.git",
-    "commit": "0f6f2cb7144ff0bb0c45a0f6a72b5b1fa8ab0baf",
-    "tag": "v0.2.18"
+    "commit": "d7723e4b5d9a1dfbb11958f077172379fecc7753",
+    "tag": "v0.2.19"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-context",
-    "commit": "0f6f2cb7144ff0bb0c45a0f6a72b5b1fa8ab0baf"
+    "commit": "d7723e4b5d9a1dfbb11958f077172379fecc7753"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-17T09:45:37Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-17T10:04:47Z",
-  "reviewedAt": "2026-12-02T08:02:43Z",
+  "reviewedAt": "2026-12-03T10:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4048",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4228",
     "platforms": [
       "desktop",
       "web",
@@ -34,19 +34,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.2.18 resolves to the pinned commit 0f6f2cb, which descends from the previous pin fab7829 (v0.2.17)."
+        "summary": "Annotated tag v0.2.19 resolves to the pinned commit d7723e4, which descends from the previous pin 0f6f2cb (v0.2.18)."
       },
       {
         "id": "dependencies",
-        "summary": "All dependencies are development-only and fixed by package-lock.json; the build installs them with scripts disabled, and the build scripts are unchanged."
+        "summary": "All dependencies are development-only and fixed by package-lock.json; the build installs them with scripts disabled, and the build scripts and dependency tree are unchanged."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source; the embedded upstream interface bundle changed only in its version string."
+        "summary": "Readable TypeScript source with no bundled or obfuscated code in this update."
       },
       {
         "id": "changes",
-        "summary": "Version 0.2.18 removes the stuck \"Preparing tabs\" composer pill and reworks client-side default tab creation; server code is unchanged."
+        "summary": "Version 0.2.19 merges upstream dsh-context v0.90.1 and adds timeline metric switching, zoom and throughput display; it adds no new network, file or command access."
       }
     ],
     "capabilities": [

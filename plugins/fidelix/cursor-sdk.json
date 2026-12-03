@@ -2,13 +2,13 @@
   "id": "fidelix/cursor-sdk",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/fidelix/fidelix-paseo-plugins.git",
-    "commit": "1dab22b659b32997fbb09a1cafae4d6f7a694fe1",
+    "remote": "https://github.com/fidelix/paseo-plugins.git",
+    "commit": "5c4a241ec3bd5f9aa3279cbc2b59e8e614d9e189",
     "pluginPath": "plugins/cursor-sdk"
   },
   "repository": {
-    "url": "https://github.com/fidelix/fidelix-paseo-plugins",
-    "commit": "1dab22b659b32997fbb09a1cafae4d6f7a694fe1"
+    "url": "https://github.com/fidelix/paseo-plugins",
+    "commit": "5c4a241ec3bd5f9aa3279cbc2b59e8e614d9e189"
   },
   "categories": [
     "providers"
@@ -16,5 +16,63 @@
   "submittedAt": "2026-11-27T12:01:22Z",
   "submittedBy": "fidelix",
   "publishedAt": "2026-11-27T14:01:42Z",
-  "reviewedAt": "2026-11-27T14:01:42Z"
+  "reviewedAt": "2026-12-03T12:02:40Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4264",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 5c4a241e on fidelix/paseo-plugins, which descends from the previously reviewed 1dab22b6."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Runtime dependencies are fixed by package-lock.json from registry.npmjs.org with integrity hashes, and preparation runs npm ci with --ignore-scripts.",
+        "details": "Runtime deps: @cursor/sdk 1.5.2 (exact), esbuild 0.28.2, zod 4.4.3. New lockfile entries (@noble/*, i18next) are dev-only via @getpaseo/plugin."
+      },
+      {
+        "id": "build",
+        "summary": "The only build step bundles the plugin's own provider worker with esbuild.",
+        "details": "npm run build:worker: esbuild server/provider-worker.ts --bundle --outfile=dist/provider-worker.cjs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.provider",
+        "label": "Agent provider",
+        "summary": "Runs Cursor's coding agent through the official Cursor SDK as a Paseo agent provider.",
+        "details": "server/provider.ts; agents run tools headless, and shells receive the Paseo session env without CURSOR_API_KEY (server/session-env.ts)."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Cursor credentials",
+        "summary": "Uses your Cursor API key or Cursor sign-in to call Cursor's services.",
+        "details": "CURSOR_API_KEY from plugin settings or the daemon env; ~/.cursor/sdk/auth.json for the team command list from api2.cursor.sh."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local data",
+        "summary": "Keeps Cursor agent history in the Cursor SDK's local store and writes diagnostics you can turn off.",
+        "details": "~/.cursor/sdk (or CURSOR_SDK_STATE_ROOT); history is read in bounded pages in server/history.ts; CURSOR_PROVIDER_DIAGNOSTICS=0 disables diagnostics."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "On macOS Desktop, runs the Cursor SDK in a separate Node worker process.",
+        "details": "fork of dist/provider-worker.cjs in server/provider-worker-client.ts."
+      }
+    ]
+  }
 }

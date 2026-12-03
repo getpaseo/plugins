@@ -1,0 +1,76 @@
+{
+  "id": "mygrexit/infisical-agent-vault",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mygrexit/paseo-infisical-agent-vault.git",
+    "commit": "2aaf0d90e281bcda855ffd7bb5ea5b51046a09e8"
+  },
+  "repository": {
+    "url": "https://github.com/mygrexit/paseo-infisical-agent-vault",
+    "commit": "2aaf0d90e281bcda855ffd7bb5ea5b51046a09e8"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T10:48:18Z",
+  "submittedBy": "mygrexit",
+  "publishedAt": "2026-12-03T12:02:25Z",
+  "reviewedAt": "2026-12-03T12:02:25Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4260",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 2aaf0d90 on mygrexit/paseo-infisical-agent-vault."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies to install; it imports only host-provided modules and Node built-ins, and there are no build or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "credentials",
+        "summary": "The client ID and secret are sent only to the configured Infisical address and are never returned to the app, logged or placed in error messages."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Logs in to your Infisical instance to list services and create and revoke Agent Vault sessions, and reads the proxy's CA certificate.",
+        "details": "server/infisical.ts (universal-auth login, /api/v1/agent-vault/services and sessions); server/proxy-ca.ts fetches <proxy>/_agent-vault/ca. Both addresses come from plugin settings; redirects are refused."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Stores the Infisical machine identity's client ID and secret as owner-only files, or reads files you name.",
+        "details": "server/credential-store.ts writes 0600 files under ~/.paseo/plugin-data/agent-vault/credentials; server/credentials.ts reads configured paths (supports ~ and $CREDENTIALS_DIRECTORY)."
+      },
+      {
+        "id": "cap.environment",
+        "label": "Launch environment",
+        "summary": "Adds an Agent Vault proxy address with a session token to agents, terminals and setup commands in trusted workspaces.",
+        "details": "agent.open.before, terminal.create.before and command.run.before hooks in server/plugin.ts; variables built in server/env.ts (AGENT_VAULT_PROXY, Git proxy config, and optionally HTTP(S)_PROXY and CA variables)."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Settings and panel",
+        "summary": "Adds a settings screen, a workspace panel and a workspace row badge.",
+        "details": "index.client.tsx and client/."
+      }
+    ]
+  }
+}

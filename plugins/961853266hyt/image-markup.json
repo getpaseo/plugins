@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-image-markup",
-    "version": "0.3.0",
-    "resolved": "https://registry.npmjs.org/paseo-image-markup/-/paseo-image-markup-0.3.0.tgz",
-    "integrity": "sha512-xgi+wEMg8mXNcgi/3CF2RvDoFDlgz23JuTEx7N1/1G5dFawEgU2in/0bvC+zIKrmtUe0PlCQ+gp3FYZTU4uVJQ=="
+    "version": "0.3.1",
+    "resolved": "https://registry.npmjs.org/paseo-image-markup/-/paseo-image-markup-0.3.1.tgz",
+    "integrity": "sha512-Gdlj2rGep8pAsslnFfrycrjKNZM2P3jJoQNuT/Z5Rz7aB9IjyTi7lIx4ehhQIwzAg8hIdRjZn0Hlf/NwrzD+tQ=="
   },
   "repository": {
     "url": "https://github.com/961853266hyt/paseo-plugins/tree/HEAD/plugins/image-markup"
@@ -16,5 +16,5 @@
   "submittedAt": "2026-11-03T16:00:38Z",
   "submittedBy": "961853266hyt",
   "publishedAt": "2026-11-03T16:33:47Z",
-  "reviewedAt": "2026-12-01T07:46:17Z"
+  "reviewedAt": "2026-12-03T18:53:23Z"
 }

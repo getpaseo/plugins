@@ -16,5 +16,55 @@
   "submittedAt": "2026-11-18T01:36:14Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-18T02:00:57Z",
-  "reviewedAt": "2026-12-03T01:42:19Z"
+  "reviewedAt": "2026-12-03T02:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4165",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 32423f2 is the head of main and descends from the previous pin bfbc763 (tag v0.10.1)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; all dependencies are development-only and fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or generated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.10.2 binds config.json keys to their own gateway address, adds settings-change sync between clients, and reworks history, comparison, routing pills and chart controls."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Magpie gateway",
+        "summary": "Reads quotas, request history, routes and traces from the Magpie gateway you configure, sending your optional API key only to that gateway.",
+        "details": "server/source.ts, server/history.ts, server/route.ts and server/traffic.ts fetch v1/magpie/* paths on the configured URL with redirect: \"error\"; config.ts attaches a config.json key only when the URL matches that file's own address."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Gateway API key",
+        "summary": "Stores an optional gateway key on the daemon host in a private file and reads PASEO_MAGPIE_* settings.",
+        "details": "server/gateway-settings.ts writes ~/.paseo/paseo-magpie/gateway.json and reads it only when owned by the current user with private permissions; config.ts reads PASEO_MAGPIE_URL, PASEO_MAGPIE_API_KEY and config.json."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local Codex session logs",
+        "summary": "Reads the local Codex session log and Magpie Paseo Bridge records to match a completed reply to its gateway requests; it does not modify them.",
+        "details": "server/codex-turn.ts and server/codex-reply-route.ts read a bounded tail under CODEX_HOME (or ~/.codex) and the Bridge index under XDG_CONFIG_HOME after owner, file-type and session-ID checks."
+      }
+    ]
+  }
 }

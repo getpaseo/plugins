@@ -17,5 +17,60 @@
   "submittedAt": "2026-11-12T23:01:26Z",
   "submittedBy": "fdkevin0",
   "publishedAt": "2026-11-12T23:01:26Z",
-  "reviewedAt": "2026-12-03T18:55:09Z"
+  "reviewedAt": "2026-12-03T20:02:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4327",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for @fdkevin/paseo-agy-acp 0.2.2 matches the pinned SHA-512 and npm's published integrity, and was published from tag v0.2.2 with npm provenance."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm-shrinkwrap.json pins the two runtime dependencies, @agentclientprotocol/sdk and zod, from the npm registry with integrity hashes; none has install scripts and both are unchanged from 0.2.1."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.2.2 requires Paseo 0.19.0, adds request cancellation and an installation check in Settings, notes SSH sign-in differences, and handles multi-file edits and unused quota windows."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.provider",
+        "label": "Agent provider",
+        "summary": "Adds Antigravity (ACP) as an agent provider in Paseo.",
+        "details": "server/provider.ts registers the agy provider and its usage source."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the agy CLI installed on the daemon host for agent sessions, version checks and usage reports.",
+        "details": "spawnProcess(agy acp) in server/transport.ts, execCommand(agy --version) in server/preflight.ts, and the /usage command in server/usage.ts, all without a shell."
+      },
+      {
+        "id": "cap.network",
+        "label": "Antigravity service",
+        "summary": "Prompts and tool results reach Antigravity's model service through the agy CLI; the plugin makes no network requests itself."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Antigravity data",
+        "summary": "Reads agy's local conversation logs and login logs to build timelines and usage, and deletes the files of discovery sessions that were never prompted.",
+        "details": "server/brain-io.ts and server/conversation-db.ts read agy data; removeSessionArtifacts in server/preflight.ts deletes only a validated session UUID's files and refuses symlinks. Token contents are not read."
+      }
+    ]
+  }
 }

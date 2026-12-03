@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "5330d82e3a31d611cda3b4f5a8ac1a5e20d46a81",
-    "tag": "discord-rich-presence-v0.4.0",
+    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0",
+    "tag": "discord-rich-presence-v0.4.1",
     "pluginPath": "plugins/discord-rich-presence"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "5330d82e3a31d611cda3b4f5a8ac1a5e20d46a81"
+    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0"
   },
   "categories": [
     "extras"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-11",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-09-11",
-  "reviewedAt": "2026-12-01T12:03:38Z",
+  "reviewedAt": "2026-12-03T18:01:49Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/sleeyax/paseo-plugins/41ff25de85931953ace4daa1a7923e20823514c5/plugins/discord-rich-presence/docs/screenshots/presence2.png",
@@ -28,16 +28,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3946",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4318",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 5330d82e, which tag discord-rich-presence-v0.4.0 identifies."
+        "summary": "Reviewed tree is pinned to commit 11762f85, which tag discord-rich-presence-v0.4.1 identifies."
       },
       {
         "id": "update-diff",
-        "summary": "Compared with v0.2.0: code changes only one SDK import path; the rest is the manifest name, Paseo 0.13 requirement and documentation."
+        "summary": "Compared with v0.4.0: the daemon connection now uses a small built-in websocket client instead of @getpaseo/client; Discord behavior is unchanged."
       },
       {
         "id": "dependencies",
@@ -63,7 +63,7 @@
         "id": "cap.credentials",
         "label": "Daemon connection",
         "summary": "Opens its own connection to the Paseo daemon, using the daemon password from the environment when set.",
-        "details": "server/daemon.ts reads PASEO_HOST/PASEO_LISTEN, $PASEO_HOME/paseo.pid and the daemon config to find the address, and PASEO_PASSWORD for the password, then uses @getpaseo/client over WebSocket."
+        "details": "server/daemon.ts reads PASEO_HOST/PASEO_LISTEN, $PASEO_HOME/paseo.pid and the daemon config to find the address, and PASEO_PASSWORD for the password, then server/paseo-socket.ts sends it in the hello of its own WebSocket connection to that daemon address only."
       },
       {
         "id": "cap.workspaces",

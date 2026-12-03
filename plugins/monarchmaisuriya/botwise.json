@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "8f3822b45275a47fead5bebe964f6ea82277875f",
-    "tag": "v2.10.4"
+    "commit": "b4c75dec0c63d7ed8fe0335c6eb4ba41f0cda969",
+    "tag": "v2.10.6"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "8f3822b45275a47fead5bebe964f6ea82277875f"
+    "commit": "b4c75dec0c63d7ed8fe0335c6eb4ba41f0cda969"
   },
   "categories": [
     "orchestration",
@@ -17,67 +17,5 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-03T14:01:36Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4273",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Tag v2.10.4 resolves to the pinned commit 8f3822b, which descends from the previous pin 586cfd9 (5 commits ahead)."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies, install scripts or build command; the lockfile change is only the version number."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 2.10.4 archives a deleted bot's chats and bot-only folder workspaces, adds optional muted styling for inactive sidebar chats, and simplifies the sidebar header and footer."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.network",
-        "label": "Slack, GitHub and Jira",
-        "summary": "Connects to Slack, GitHub and Jira when you connect them in a bot's Connectors tab, and downloads a SKILL.md text file from GitHub only when you preview a Skill import.",
-        "details": "Slack Web API and Socket Mode, GitHub API polling, Jira Basic auth to *.atlassian.net (unchanged since v2.2.0). server/skills.ts previewSkill fetches raw.githubusercontent.com with redirects refused, a 15 s timeout and a 128 KB limit; the text is stored, never run."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Connector tokens",
-        "summary": "Stores connector tokens in the plugin data folder and reads your GitHub CLI token for GitHub access.",
-        "details": "Tokens saved with mode 0600; gh auth token run as an argument array and cached in memory; unchanged since v2.2.0."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local data",
-        "summary": "Keeps each bot's instructions, memory, Skills, proposals and delegation records in the plugin data folder, and reads Memorise's status file if present.",
-        "details": "server/store.ts and server/skills.ts (symlinks refused, deleted Skills moved to skill-trash); server/memorise-status.ts reads memorise/interop/v1/status.json (4 KB limit)."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agents and worktrees",
-        "summary": "Starts bot chats, worker agents in their own worktrees, hidden background automation runs and delegated child chats for another bot on this host, and archives a bot's chats when you choose Archive chat or delete the bot.",
-        "details": "server/delegations.ts creates child agents through paseo.agents.create, only from owner-started bot chats, with cycle checks, a depth limit of 8 and at most 20 open tasks; archiveChatRpc in server/rpc.ts refuses chats not bound to a bot. server/automation-runs.ts sends a background run's last reply to the bot's Home Chat, labelled as report data, and archives the run agent only after the send is accepted; new Home Chats are created hidden from workspace lists (server/rpc-home.ts). server/bot-cleanup.ts: deleting a bot archives its bound chats and bot-only plain-folder workspaces (shared workspaces, workspaces with terminals and git checkouts or worktrees stay open), refusing chats with unrelated descendants; on plugin startup the same cleanup runs once for bots already in the trash folder, and a notification reports any failures."
-      },
-      {
-        "id": "cap.ui",
-        "label": "Sidebar and screens",
-        "summary": "Adds Botwise screens, a Botwise attention entry and a Bots section of open bot chats to the sidebar.",
-        "details": "index.client.tsx and client/; on web, client/rail-lift.ts moves the section above the workspace list and client/tooltip.ts draws text-only hover cards. Links on items open in the browser only when you select them."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-03T14:01:36Z"
 }

@@ -1,0 +1,74 @@
+{
+  "id": "alt3rn4t0r/gitlab-issues",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/alt3rn4t0r/paseo-gitlab-issues.git",
+    "commit": "65841a65949d7758dc06a634b72c1173a22e4fd3",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/alt3rn4t0r/paseo-gitlab-issues",
+    "commit": "65841a65949d7758dc06a634b72c1173a22e4fd3"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-03T16:25:44Z",
+  "submittedBy": "alt3rn4t0r",
+  "publishedAt": "2026-12-03T18:01:42Z",
+  "reviewedAt": "2026-12-03T18:01:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4313",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 65841a65 (tag v0.1.0) on alt3rn4t0r/paseo-gitlab-issues."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies, install scripts or build step; all packages are development-only and resolve from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Panel, screen and attachments",
+        "summary": "Adds a workspace panel, a sidebar screen, a settings page and a composer attachment source for GitLab issues.",
+        "details": "index.client.tsx registers the views in client/views.tsx and the issueAttachments source from shared/gitlab.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the GitLab CLI (glab) and git on the daemon host to read issues and the workspace remote.",
+        "details": "server/glab.ts and server/issues.ts call execCommand(\"glab\", [\"api\", \"--hostname\", host, endpoint]) and execCommand(\"git\", [\"-C\", dir, \"remote\", ...]) without a shell."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "GitLab login",
+        "summary": "On login, checks a pasted access token with the chosen GitLab host and hands it to glab to store; the plugin keeps no copy.",
+        "details": "server/auth.ts sends the token as PRIVATE-TOKEN to https://<host>/api/v4/user, then pipes it to glab auth login --stdin."
+      },
+      {
+        "id": "cap.network",
+        "label": "GitLab API",
+        "summary": "Reads issues from gitlab.com or the self-managed GitLab host you configure.",
+        "details": "Requests go through glab api with your glab login; no other destinations."
+      }
+    ]
+  }
+}

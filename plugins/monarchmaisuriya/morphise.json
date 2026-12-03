@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "77cb1ab00ca7d21a8a42741e377cb0f6e5ececf6",
-    "tag": "v0.116.2"
+    "commit": "201119bf49b9a1fb3600d44f661ba6aad4684abc",
+    "tag": "v0.118.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "77cb1ab00ca7d21a8a42741e377cb0f6e5ececf6"
+    "commit": "201119bf49b9a1fb3600d44f661ba6aad4684abc"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-03T18:01:24Z",
+  "reviewedAt": "2026-12-03T20:01:02Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4310",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4322",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.116.2 resolves to the pinned commit 77cb1ab, which descends from the previous pin 2eaf058."
+        "summary": "Tag v0.118.0 resolves to the pinned commit 201119b, which descends from the previous pin 77cb1ab."
       },
       {
         "id": "dependencies",
-        "summary": "The build still runs npm ci without lifecycle scripts; the lockfile changes only the plugin's own version and every package resolves from registry.npmjs.org."
+        "summary": "The build still runs npm ci without lifecycle scripts; the lockfile changes only the plugin's own version."
       },
       {
         "id": "obfuscation",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 0.115.0 to 0.116.2 change only client layout and memory-only reading state: Quick Chats scrolls a fixed five-row section, Details keeps each block's wrap, Markdown and scroll position, and Botwise keeps its own chat list height; the server code is unchanged."
+        "summary": "Versions 0.117.0 to 0.118.0 change client display and page styling: Quick Chats status pills, spacing and chart drawing in inline HTML pages, and a frame that shrinks when you close a section; the server only renames the local HTML pages server it reports."
       }
     ],
     "capabilities": [

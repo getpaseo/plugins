@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yiju-zhao/paseo-session-weaver.git",
-    "commit": "61d2b4c793c775c8b48c781c11e320847ce8489f",
-    "tag": "v0.2.0",
+    "commit": "5bef91f71d5725948245a562d20023a361fd12bd",
+    "tag": "v0.2.1",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/yiju-zhao/paseo-session-weaver",
-    "commit": "61d2b4c793c775c8b48c781c11e320847ce8489f"
+    "commit": "5bef91f71d5725948245a562d20023a361fd12bd"
   },
   "categories": [
     "orchestration",
@@ -19,25 +19,25 @@
   "submittedAt": "2026-12-02T23:02:26Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-12-03T00:03:31Z",
-  "reviewedAt": "2026-12-03T06:30:00Z",
+  "reviewedAt": "2026-12-03T20:25:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4196",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4324",
     "notes": [
       {
         "id": "inspection-scope",
-        "summary": "Every changed file in v0.2.0 was read; the rest of the roughly 36,000 bundled lines was reviewed for v0.1.0 by reading the entry points, server, agent and network code and searching the remainder."
+        "summary": "Every file changed in v0.2.1 was read; the rest of the bundled source was reviewed for earlier versions and is unchanged."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 61d2b4c is the commit tagged v0.2.0, as requested in the submission, and descends from the reviewed v0.1.0."
+        "summary": "Pinned commit 5bef91f is the commit tagged v0.2.1, as requested in the submission, and descends from the reviewed v0.2.0."
       },
       {
         "id": "dependencies",
-        "summary": "Both lockfiles are unchanged apart from the version, pin every production package to the npm registry with integrity hashes, and installation runs with --ignore-scripts."
+        "summary": "Both lockfiles change only the version, pin every production package to the npm registry with integrity hashes, and installation runs with --ignore-scripts."
       },
       {
         "id": "build",
@@ -74,8 +74,8 @@
       {
         "id": "cap.remote-center",
         "label": "Remote center",
-        "summary": "Optionally connects a secondary host to another host's Session Weaver center, sending board reads, writes and live updates there with that center's token.",
-        "details": "plugin/server/remote-center.ts: /plugin-rpc/ping, /plugin-rpc/invoke and /plugin-rpc/events require the user token and expose only the board and base RPCs. The remote URL and token are saved in remote-center.json with mode 0600; the URL may be http or https as entered by the user."
+        "summary": "Optionally connects a secondary host to another host's Session Weaver center with a pairing code or URL and token, forwards board requests there, and pushes that host's own Paseo sessions to it unless the primary already collects them.",
+        "details": "plugin/server/remote-center.ts: /plugin-rpc/ping, /invoke, /events and /collector/* require the center's user token. A sw-pair:// code is the center URL and user token encoded in base64url, shown only when the user reveals it in Settings → System; the suggested URL is http:// on a Tailscale or LAN address. Secondary hosts enroll through /plugin-rpc/collector/enroll and push sessions with the same token; the remote URL and token are saved in remote-center.json with mode 0600."
       },
       {
         "id": "cap.agents",

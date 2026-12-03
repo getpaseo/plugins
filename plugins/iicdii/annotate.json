@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-annotate",
-    "version": "0.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.1.0.tgz",
-    "integrity": "sha512-WC+AtSPcjxJ3RSmCQdOwjLQs60jmcK1nHJX0Zet/qbCTyjYrHCi5IPo1bkHGMtBo5dv66AxPgbDMDMeesTkvYg=="
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.2.0.tgz",
+    "integrity": "sha512-IyR/0S/IOdFp5DNYWVI4sQk0ZNU9M8wfw5212b786vAuAdLJuM0PtQvqaOOsYbM8Ts57he9u1shLlM/LVPBlSQ=="
   },
   "repository": {
-    "url": "https://github.com/iicdii/paseo-annotate"
+    "url": "https://github.com/iicdii/paseo-annotate",
+    "commit": "cb7c7fe5de196c6ff23f57f771ede6d0e9e67f91"
   },
   "categories": [
     "utils"
@@ -16,16 +17,22 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-02T16:02:47Z",
+  "reviewedAt": "2026-12-03T20:02:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4124",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4328",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Published npm tarball paseo-annotate 0.1.0 matches the pinned SHA-512 integrity hash."
+        "summary": "Published npm tarball paseo-annotate 0.2.0 matches the pinned SHA-512 integrity hash."
       },
       {
         "id": "dependencies",
@@ -50,8 +57,8 @@
       {
         "id": "cap.ui",
         "label": "Chat page integration",
-        "summary": "Adds a selection toolbar, highlights and number badges to the chat page by reading the app's own markup on desktop and web.",
-        "details": "client/dom/*.ts uses Paseo DOM selectors in client/dom/host.ts and renders static shadow-DOM elements; no user text is written as HTML."
+        "summary": "Adds a selection toolbar, highlights and clickable number badges to the chat page by reading the app's own markup on desktop and web.",
+        "details": "client/dom/*.ts uses Paseo DOM selectors in client/dom/host.ts and renders static shadow-DOM elements; no user text is written as HTML. Clicking a badge edits that annotation's comment and re-adds its composer chips in order (client/runtime.ts, client/edit-plan.ts)."
       },
       {
         "id": "cap.storage",

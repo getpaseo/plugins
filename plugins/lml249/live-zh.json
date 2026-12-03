@@ -1,0 +1,70 @@
+{
+  "id": "lml249/live-zh",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lml249/paseo-live-zh.git",
+    "commit": "48cb9665324e1a127d8c1a2eb90dd6ef12a6444d"
+  },
+  "repository": {
+    "url": "https://github.com/lml249/paseo-live-zh",
+    "commit": "48cb9665324e1a127d8c1a2eb90dd6ef12a6444d"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T02:44:44Z",
+  "submittedBy": "lml249",
+  "publishedAt": "2026-12-03T04:01:55Z",
+  "reviewedAt": "2026-12-03T04:15:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4176",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 48cb966 is the head of main on lml249/paseo-live-zh at review time; the submission supplied no Git reference."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Sends requests only to the chat completions endpoint you configure, and only after you set an API key or a local endpoint."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-timelines",
+        "label": "Reads agent activity",
+        "summary": "Reads the status, pending permission and recent timeline of every non-background agent on the daemon, not only the open workspace.",
+        "details": "server/service.ts uses paseo.agents.list, ref().refresh() and ref().timeline.refetch({ limit: 35 }) from agent.turn and agent.permission hooks."
+      },
+      {
+        "id": "cap.network",
+        "label": "Sends activity to a model API",
+        "summary": "Sends a digest of recent agent steps, including tool arguments and truncated outputs, to the OpenAI-compatible endpoint you configure.",
+        "details": "server/llm.ts POSTs to <baseUrl>/chat/completions with an Authorization Bearer header; the default base URL is opencode.ai, and nothing is sent until an API key is set or the URL is localhost."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Stores an API key",
+        "summary": "Keeps your model API key in Paseo host plugin settings and sends it only to the configured endpoint.",
+        "details": "shared/settings.ts host-scoped settings; server/llm.ts redacts the key from error messages."
+      }
+    ]
+  }
+}

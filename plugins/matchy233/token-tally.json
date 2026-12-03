@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matchy233/paseo-token-tally.git",
-    "commit": "36f47811ef1a36ecf40a051065e7f2f75130d79c",
-    "tag": "v0.1.0"
+    "commit": "6fd526d9149a2dd6906c8b40c6cc5a646b3f7d57",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "36f47811ef1a36ecf40a051065e7f2f75130d79c"
+    "commit": "6fd526d9149a2dd6906c8b40c6cc5a646b3f7d57"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-02T08:20:00Z",
+  "reviewedAt": "2026-12-03T04:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4052",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4182",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 36f4781, which tag v0.1.0 identifies."
+        "summary": "Reviewed tree is pinned to commit 6fd526d, which tag v0.2.0 identifies."
       },
       {
         "id": "dependencies",
@@ -54,7 +54,7 @@
         "id": "cap.filesystem",
         "label": "Local session files",
         "summary": "Reads coding-agent session files on the daemon host to count tokens.",
-        "details": "Read-only scans of ~/.claude, ~/.claude.*, $CLAUDE_CONFIG_DIR, ~/.codex, $CODEX_HOME, Pi, Grok, Muse, OpenCode and Antigravity stores (server/usage/*.ts), plus workspace .git/config and ~/.ssh/config to group worktrees by project. Writes only a scan cache and a pricing cache under $PASEO_HOME/plugin-data/token-tally."
+        "details": "Read-only scans of ~/.claude, ~/.claude.*, $CLAUDE_CONFIG_DIR, ~/.codex, $CODEX_HOME, Pi, Grok, Muse, OpenCode and Antigravity stores (server/usage/*.ts), plus workspace .git/config and ~/.ssh/config to group worktrees by project, and Antigravity trajectory metadata for the session workspace folder. Writes only a scan cache and a pricing cache under $PASEO_HOME/plugin-data/token-tally."
       },
       {
         "id": "cap.credentials",

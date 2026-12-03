@@ -16,5 +16,47 @@
   "submittedAt": "2026-11-03T16:00:38Z",
   "submittedBy": "961853266hyt",
   "publishedAt": "2026-11-03T16:33:47Z",
-  "reviewedAt": "2026-12-03T18:53:23Z"
+  "reviewedAt": "2026-12-03T20:02:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4325",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for paseo-image-markup 0.3.1 matches the pinned SHA-512 and npm's published integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or lifecycle scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.3.1 ignores pointer moves with no button held while drawing, fixing stray pen lines on the macOS desktop app."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Chat image editor",
+        "summary": "Adds an Annotate button to chat images and an editor that pastes the marked-up image into the message box.",
+        "details": "client/dom.ts finds the app's image viewer and composer in the page and dispatches a paste event with the PNG; client/editor.ts draws on a canvas."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies the edited image to the clipboard when you press Copy.",
+        "details": "navigator.clipboard.write in client/editor.ts."
+      }
+    ]
+  }
 }

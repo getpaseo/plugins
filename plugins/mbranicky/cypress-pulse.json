@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-cypress-pulse",
-    "version": "1.4.2",
-    "resolved": "https://registry.npmjs.org/paseo-cypress-pulse/-/paseo-cypress-pulse-1.4.2.tgz",
-    "integrity": "sha512-wO1vsJcNAcHCxEQFHSxSa7IF8w1KK8UiB6ikCmd8JHWbM1xiYDyFJGgkystJRx8rpHxW4NRD8Q1loBbEOD3YEA=="
+    "version": "1.4.3",
+    "resolved": "https://registry.npmjs.org/paseo-cypress-pulse/-/paseo-cypress-pulse-1.4.3.tgz",
+    "integrity": "sha512-TRzbn8/cW5d0agN03GcoFz1XqbElwepv46UURpFc1AS5AuIy2ZtlRU/yqR8br/YJ0HB/1ADsgGg03KFXOSahVg=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/cypress-pulse",
-    "commit": "d0b2b812dcba22aa233cfdf28ac712ffaa44be4f"
+    "commit": "ac5b9e1d3d7126a50d27a8f595a90378c3ae301c"
   },
   "categories": [
     "sidebar",
@@ -18,5 +18,55 @@
   "submittedAt": "2026-10-16T13:58:05Z",
   "submittedBy": "mbranicky-doxee",
   "publishedAt": "2026-10-16T16:17:37Z",
-  "reviewedAt": "2026-11-16T13:48:09Z"
+  "reviewedAt": "2026-12-03T14:01:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4274",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "npm tarball paseo-cypress-pulse 1.4.3 matches the pinned SHA-512 integrity and carries npm provenance."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with the reviewed 1.4.2 tarball, 1.4.3 only widens the supported Paseo range to 0.19 and updates version strings and documentation."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm-shrinkwrap.json fixes the dependency tree, there are no install lifecycle scripts, and the only runtime dependency is typescript 5.9.3."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable, unbundled JavaScript and TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Cypress for agent-launched batch runs and queries local Cypress sessions, the paseo CLI and ps.",
+        "details": "spawn(node, [cypress cli, \"run\", ...]) in server/cli.mjs; Cypress tap via execFile in server/tap.mjs; paseo plugin ls in server/runtime.ts; ps -o lstart in server/store.mjs. No shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Keeps run history in its own state folder and reads spec files, screenshots and videos inside the workspace for previews.",
+        "details": "State directory and helper copies in server/environment.mjs and server/runtime.ts; workspace reads in server/test-source.mjs and server/handlers.ts."
+      },
+      {
+        "id": "cap.skills",
+        "label": "Agent skill",
+        "summary": "When you press Install skill, links its agent skill into ~/.agents/skills, ~/.claude/skills and ~/.codex/skills, skipping existing skills it does not own.",
+        "details": "symlink/unlink of owned links only in server/skill.mjs."
+      }
+    ]
+  }
 }

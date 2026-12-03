@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/muzhi1991/paseo-channel.git",
-    "commit": "d2aa91b019b066b66955622c8b24ed2603dbfbf1"
+    "commit": "13b519641d810cc2b323219d4e1dcfaebd29341f"
   },
   "repository": {
     "url": "https://github.com/muzhi1991/paseo-channel",
-    "commit": "d2aa91b019b066b66955622c8b24ed2603dbfbf1"
+    "commit": "13b519641d810cc2b323219d4e1dcfaebd29341f"
   },
   "categories": [
     "orchestration"
@@ -15,56 +15,63 @@
   "submittedAt": "2026-11-30T08:26:21Z",
   "submittedBy": "muzhi1991",
   "publishedAt": "2026-11-30T10:03:54Z",
-  "reviewedAt": "2026-12-02T12:03:00Z",
+  "reviewedAt": "2026-12-03T06:30:00Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4083",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4189",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "minified-bundle",
+        "summary": "The plugin and its built-in services now run from minified bundles; the reviewer read the matching source in the same commit and checked the bundles against it, without rebuilding them.",
+        "details": "The author's public CI job at this commit rebuilds all bundles from source and lockfiles and found no difference. Bundled third-party libraries were searched for network, execution and storage use, not read line by line."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit d2aa91b is the head of the author's main branch and descends from the previously reviewed commit 728784b."
+        "summary": "The pinned commit 13b5196 is the head of the author's main branch and descends from the previously reviewed commit d2aa91b."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin's npm lockfile is unchanged, and the new WeCom template pins all 111 Bun packages to the npm registry with SHA-512 integrity.",
-        "details": "services/wecom/bun.lock; @wecom/aibot-node-sdk 1.0.7 matches its npm integrity and has no install scripts. The build still runs npm ci --omit=dev --ignore-scripts and scripts/seed-services.mjs, which only copies listed template files into plugin-data."
+        "summary": "There is no install or build step; runtime dependencies are bundled from lockfiles that pin npm registry packages with integrity hashes.",
+        "details": "paseo-plugin.json no longer has a build command and package.json has no postinstall. scripts/build-bundles.mjs is a maintainer build; the author's public CI job (release-bundles.yml, run 47028624501 at this commit) rebuilds every bundle from source and locks and fails on any difference. fakechat adds ws 8.23.1 to its bun.lock."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "id": "bundles",
+        "summary": "The bundled service templates match the service files in the same commit, and the plugin's own code in the bundles matches its source.",
+        "details": "The gzip template payload in server/dist/plugin.mjs decodes to 58 files; 57 are byte-identical to services/*, and the other differs only in line endings in a license notice. Plugin strings and calls from server/contribute.ts, server/catalog.ts and services/discord/server.ts appear in the bundles. Network hosts in the bundles are the chat services' own APIs."
       },
       {
         "id": "changes",
-        "summary": "This update adds a WeCom AI Bot template and stops reconnect attempts when another client takes over the bot connection; it adds no new commands in the plugin itself.",
-        "details": "services/wecom/*; server/stdio.ts and server/upstream.ts handle exit code 49 as a terminal state; server/config.ts passes PASEO_HOME to local services."
+        "summary": "This update runs the WeCom, Telegram and Discord services with Paseo's own Node runtime, restores saved bindings when the app reconnects, and releases a binding when its agent is archived.",
+        "details": "server/catalog.ts runtimeLaunch replaces only the exact built-in launcher with process.execPath dist/server.mjs; server/contribute.ts restoreOnStartup; server/archived-bindings.ts."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Starts the local channel services you configure, with the daemon user's permissions.",
-        "details": "server/stdio.ts runs the saved command in its own process group; the WeCom template runs bun server.ts."
+        "summary": "Starts the local channel services you configure, with the daemon user's permissions, and restarts saved bindings when the app reconnects to the host.",
+        "details": "server/stdio.ts runs the saved command in its own process group. Built-in services run as process.execPath <service>/dist/server.mjs (with ELECTRON_RUN_AS_NODE in the desktop app). Custom commands keep their own interpreter."
       },
       {
         "id": "cap.network",
         "label": "Chat services",
-        "summary": "Connects to the chat service you configure; the WeCom template opens a WebSocket to WeCom with your bot ID and secret.",
-        "details": "services/wecom/src/wecom-client.ts uses @wecom/aibot-node-sdk WSClient; an optional HTTP mode listens on 127.0.0.1:8790 and needs WECOM_HTTP_TOKEN on non-loopback addresses."
+        "summary": "Connects to the chat service you configure, such as WeCom, Telegram or Discord, with the bot credentials you provide.",
+        "details": "WeCom opens a WebSocket to openws.work.weixin.qq.com; Telegram uses api.telegram.org; Discord uses discord.com. WeCom's optional HTTP mode listens on 127.0.0.1:8790 and needs WECOM_HTTP_TOKEN on non-loopback addresses. Fakechat listens on 127.0.0.1."
       },
       {
         "id": "cap.filesystem",
-        "label": "Local message archive",
-        "summary": "The WeCom template saves all received and sent bot messages in a local SQLite database and stores decrypted attachments on the service host.",
-        "details": "Default location $PASEO_HOME/plugin-data/paseo-channel/state/wecom/ (messages.sqlite3, media/)."
+        "label": "Local files",
+        "summary": "Writes the built-in service templates into its plugin data folder, keeps a local WeCom message archive, and records archived agents so their bindings stay released.",
+        "details": "$PASEO_HOME/plugin-data/paseo-channel/services (files you edited are kept), .../state/wecom/ (messages.sqlite3, media/), .../released/<sha256 of agent id>."
       },
       {
         "id": "cap.file-upload",
@@ -75,8 +82,8 @@
       {
         "id": "cap.credentials",
         "label": "Credentials",
-        "summary": "Stores service credentials encrypted on the host; the WeCom template reads its bot ID and secret from settings or its state .env file.",
-        "details": "services/wecom/src/config.ts."
+        "summary": "Stores service credentials encrypted on the host; Telegram and Discord can also read a token from their shared ~/.claude/channels/<name>/.env file.",
+        "details": "server/credentials.ts; services/wecom/src/config.ts."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "49a8dce54e7f8085754c69755ff50ab388c95911",
-    "tag": "v0.108.0"
+    "commit": "2d0565f4411ca3ae1fe2176e696cadbe065c1b0d",
+    "tag": "v0.110.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "49a8dce54e7f8085754c69755ff50ab388c95911"
+    "commit": "2d0565f4411ca3ae1fe2176e696cadbe065c1b0d"
   },
   "categories": [
     "sidebar",
@@ -17,73 +17,5 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-03T12:02:39Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4262",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Tag v0.108.0 resolves to the pinned commit 49a8dce, which descends from the previous pin 45bd5db."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The build still runs npm ci without lifecycle scripts; the lockfile changes only the plugin's own version and every package resolves from registry.npmjs.org."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Versions 0.96.0 to 0.108.0 add title previews with apply and undo, provider version checks, opening files in a local editor, a quick chats sidebar, timeline search and header menus for Detail and Auto-fix."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.ui",
-        "label": "Interface changes",
-        "summary": "Adds a status-sorted sidebar, a task board with reminders, and settings-driven changes to Paseo's headers, composer, timeline, loaders and theme.",
-        "details": "index.client.tsx and client/."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs commands you start with /run or a Run button in the chat's folder, opens files you choose in an installed editor, and calls the paseo, gh, git and provider command-line tools.",
-        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/ (gh), server/auto-fix/github.ts (read-only gh), server/branches.ts (git), server/editor-targets.ts (execFile of code, zed or open; executable files are revealed instead of opened), server/provider-updates.ts (claude, codex and opencode --version), server/project-icons.ts, server/polish/update.ts."
-      },
-      {
-        "id": "cap.git",
-        "label": "Branch deletion",
-        "summary": "Deletes local Git branches you select and confirm in Branch cleanup; remote branches are never deleted.",
-        "details": "server/branches.ts removeBranches re-lists branches and refuses protected, current, worktree, tracked or changed branches before git branch -D."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agent follow-ups",
-        "summary": "Sends follow-up prompts to agents you turn Auto-fix on for, and starts a short background agent when you ask it to propose a chat title.",
-        "details": "server/auto-fix/watcher.ts; server/titles.ts (helper agent archived after each run; a preview renames only when you press Apply)."
-      },
-      {
-        "id": "cap.network",
-        "label": "External services",
-        "summary": "Connects to Jira Cloud with credentials you enter, loads GitHub and Jira attachment images and avatars, checks npm for the latest Claude Code, Codex and OpenCode versions when you ask or turn on daily checks, and downloads hash-checked icon sets and a headless Chrome only for options you turn on.",
-        "details": "server/connections/jira.ts, server/connections/attachments.ts, server/github-avatars.ts, server/provider-updates.ts (GET registry.npmjs.org/<package>/latest, no credentials, daily checks off by default), server/polish/media/icons.ts (SHA-512 checked), server/polish/pages/headless-shell.ts (SHA-256 checked)."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local data",
-        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders.",
-        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise (including provider-checks.json)."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-03T12:02:39Z"
 }

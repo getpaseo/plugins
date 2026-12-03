@@ -17,5 +17,45 @@
   "submittedAt": "2026-10-14T09:46:43Z",
   "submittedBy": "kingsleydon",
   "publishedAt": "2026-10-14T10:02:53Z",
-  "reviewedAt": "2026-11-27T01:03:07Z"
+  "reviewedAt": "2026-12-03T14:30:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4279",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for paseo-quick-prompts 0.5.0 matches the pinned SHA-512 integrity hash, and npm reports the same hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies and no install, build or lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Sends messages to agents",
+        "summary": "Adds prompt pills to each agent's composer that send or insert your saved prompt when you tap them.",
+        "details": "client/pills.ts calls send or insertIntoComposer only on a pill or menu press; client/follow.ts lists agents to place the pills."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Stores prompts on the host",
+        "summary": "Saves your prompts and display options in the plugin's settings on the Paseo host.",
+        "details": "client/settings-screen.tsx and client/autosave.ts read and write plugin settings; export and import use the clipboard text you paste."
+      }
+    ]
+  }
 }

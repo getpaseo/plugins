@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/weineel/paseo-gittree.git",
-    "commit": "b477d36d590c3df2abe12cdf1cf4a427c979d652"
+    "commit": "70426a04dfc6c28499dcc37095c652f5848cfa80",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/weineel/paseo-gittree",
-    "commit": "b477d36d590c3df2abe12cdf1cf4a427c979d652"
+    "commit": "70426a04dfc6c28499dcc37095c652f5848cfa80"
   },
   "categories": [
     "git",
@@ -16,22 +17,24 @@
   "submittedAt": "2026-12-02T14:40:27Z",
   "submittedBy": "weineel",
   "publishedAt": "2026-12-02T16:02:54Z",
-  "reviewedAt": "2026-12-02T16:02:54Z",
+  "reviewedAt": "2026-12-03T12:20:00Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/b477d36d590c3df2abe12cdf1cf4a427c979d652/assets/source-control.png",
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/b477d36d590c3df2abe12cdf1cf4a427c979d652/assets/history-graph.png"
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/70426a04dfc6c28499dcc37095c652f5848cfa80/assets/source-control.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/70426a04dfc6c28499dcc37095c652f5848cfa80/assets/full-file-diff.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/70426a04dfc6c28499dcc37095c652f5848cfa80/assets/history-graph.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/70426a04dfc6c28499dcc37095c652f5848cfa80/assets/merge-conflict.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4122",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4266",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit b477d36 is the exact commit named in the submission, with tree a3957c1 as stated by the author."
+        "summary": "Pinned commit 70426a0 is the commit named in the submission and annotated tag v0.2.0, with tree a61d1c0 as stated by the author."
       },
       {
         "id": "dependencies",
@@ -39,7 +42,8 @@
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+        "summary": "Plain TypeScript source; the only generated file is a minified highlight.js 11.12.0 bundle with its build entry and license included.",
+        "details": "client/vendor/highlight.js is built by scripts/build-highlighter.mjs from scripts/highlighter-entry.ts. It contains no network, eval or storage calls, and client/syntax-highlight.ts turns its output into text tokens without inserting HTML."
       },
       {
         "id": "network",
@@ -56,8 +60,8 @@
       {
         "id": "cap.workspace-changes",
         "label": "Repository changes",
-        "summary": "Stages, unstages, discards, commits, switches branches, stashes, merges, pulls and pushes when you start those actions.",
-        "details": "server/changes.ts, server/workflows.ts and server/conflicts.ts. Discard shows a review of the affected files first. Push refuses force, delete and mirror configurations; the plugin never fetches, stashes or resets on its own."
+        "summary": "Stages, unstages, discards, commits, switches branches, stashes, merges, pulls and pushes when you start those actions, including an optional push or sync right after a commit.",
+        "details": "server/changes.ts, server/workflows.ts and server/conflicts.ts. Discard shows a review of the affected files first. Push refuses force, delete and mirror configurations; the plugin never fetches, stashes or resets on its own. A commit can be followed by a non-force push, publish with --set-upstream or pull-then-push, which you choose in the commit menu (server/workflows.ts)."
       },
       {
         "id": "cap.credentials",

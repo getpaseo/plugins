@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "49a8dce54e7f8085754c69755ff50ab388c95911",
-    "tag": "v0.108.0"
+    "commit": "2eaf0587f8e2bae5ddba5fe867ed3c29dc8c951a",
+    "tag": "v0.114.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "49a8dce54e7f8085754c69755ff50ab388c95911"
+    "commit": "2eaf0587f8e2bae5ddba5fe867ed3c29dc8c951a"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-03T12:02:39Z",
+  "reviewedAt": "2026-12-03T16:02:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4262",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4300",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.108.0 resolves to the pinned commit 49a8dce, which descends from the previous pin 45bd5db."
+        "summary": "Tag v0.114.2 resolves to the pinned commit 2eaf058, which descends from the previous pin 49a8dce."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 0.96.0 to 0.108.0 add title previews with apply and undo, provider version checks, opening files in a local editor, a quick chats sidebar, timeline search and header menus for Detail and Auto-fix."
+        "summary": "Versions 0.109.0 to 0.114.2 add ordered bottom sidebar sections with a slot for Botwise, a Cursor Dark theme preset, a custom remote base entry, adjustable muted row opacity and Auto-fix header fixes; the server code is unchanged."
       }
     ],
     "capabilities": [
@@ -52,7 +52,7 @@
         "id": "cap.ui",
         "label": "Interface changes",
         "summary": "Adds a status-sorted sidebar, a task board with reminders, and settings-driven changes to Paseo's headers, composer, timeline, loaders and theme.",
-        "details": "index.client.tsx and client/."
+        "details": "index.client.tsx and client/; bottom sidebar sections in client/sidebar-accordion.tsx and client/sidebar-view.tsx, with a slot other plugins such as Botwise can use."
       },
       {
         "id": "cap.subprocesses",

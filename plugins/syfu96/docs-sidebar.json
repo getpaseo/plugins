@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "b0ea4bf30208ce26466a853a7c5e44f7d69cad70",
-    "tag": "v1.6.12"
+    "commit": "6ebbd88d5ce7cf54f4d444121915134fecf16a58",
+    "tag": "v1.6.13"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "b0ea4bf30208ce26466a853a7c5e44f7d69cad70"
+    "commit": "6ebbd88d5ce7cf54f4d444121915134fecf16a58"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T11:27:50Z",
+  "reviewedAt": "2026-12-03T11:31:12Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.12 resolves to the pinned commit b0ea4bf, which descends from the previous pin a40a460 (v1.5.10)."
+        "summary": "Annotated tag v1.6.13 resolves to the pinned commit 6ebbd88, which descends from the previous pin a40a460 (v1.5.10)."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.12 adds a document-and-quote app icon for the marketplace listing. It also includes native text selection in replies, the rewritten description and close button, GFM tables and LaTeX math, drag and resize, per-workspace persistence, panel-visibility gating, and a provider-grouped searchable model picker with thinking levels.",
+        "summary": "Version 1.6.13 renames the plugin to Docs sidebar — read & ask (Chinese: Docs 文档区 — 阅读与提问); the plugin id and install command stay docs-sidebar. It also includes the document-and-quote icon, native text selection in replies, the rewritten description and close button, GFM tables and LaTeX math, drag and resize, per-workspace persistence, panel-visibility gating, and a provider-grouped searchable model picker with thinking levels.",
         "details": "Compared a40a460..b0ea4bf: 15 files changed. Adds assets/icon.png and assets/icon.svg; new client/doc-quote.ts, plus client/web.ts, docs-panel.tsx and state.ts; server/ and shared/ are unchanged. Agent replies render as text nodes and allow native text selection; math goes through the existing docs.render_math KaTeX RPC (trust: false) and the existing MathML filter."
       }
     ],

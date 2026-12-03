@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "4d1080c828086141099ee5fdddeb3bd17b0574ef",
-    "tag": "v1.6.10"
+    "commit": "9c9ded7fac92bdbbbd362c4abf4b82b2739db25d",
+    "tag": "v1.6.11"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "4d1080c828086141099ee5fdddeb3bd17b0574ef"
+    "commit": "9c9ded7fac92bdbbbd362c4abf4b82b2739db25d"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T08:20:00Z",
+  "reviewedAt": "2026-12-03T09:16:28Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4218",
+    "reviewUrl": "https://github.com/getpaseo/plugins/compare/main...SyFu96:update-docs-sidebar-v1.6.11?expand=1",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.10 resolves to the pinned commit 4d1080c, which descends from the previous pin a40a460 (v1.5.10)."
+        "summary": "Annotated tag v1.6.11 resolves to the pinned commit 9c9ded7, which descends from the previous pin a40a460 (v1.5.10)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.10 adds Quote & ask, which sends a selected passage to a new side-chat agent, and rewrites the description and overviews around it; server code and dependencies are unchanged.",
-        "details": "Compared a40a460..4d1080c: 13 files changed. New client/doc-quote.ts, plus client/web.ts (+1999), docs-panel.tsx and state.ts; server/ and shared/ are unchanged. Agent replies render as text nodes; math goes through the existing docs.render_math KaTeX RPC (trust: false) and the existing MathML filter."
+        "summary": "Version 1.6.11 adds Quote & ask, which sends a selected passage to a new side-chat agent, rewrites the description and overviews around it, and allows native text selection in replies; server code and dependencies are unchanged.",
+        "details": "Compared a40a460..9c9ded7: 13 files changed. New client/doc-quote.ts, plus client/web.ts, docs-panel.tsx and state.ts; server/ and shared/ are unchanged. Agent replies render as text nodes and allow native text selection; math goes through the existing docs.render_math KaTeX RPC (trust: false) and the existing MathML filter."
       }
     ],
     "capabilities": [
@@ -65,7 +65,7 @@
         "id": "cap.document-quote",
         "label": "Document quotes",
         "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
-        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider and model picked in the quote card (which lists the host's providers). The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, renders tables and math, and is saved per workspace in the explorer tab state. Closing the window stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
+        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
     ]
   }

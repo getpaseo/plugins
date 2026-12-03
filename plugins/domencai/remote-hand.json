@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/DomenCai/paseo-remote-hand.git",
-    "commit": "334fbfceaf01d8d0b535347c97cba7dff9f9cf8b",
-    "tag": "v0.2.0"
+    "commit": "8294dc19a1a58199b5bb4817eb714938b0195e0a",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/DomenCai/paseo-remote-hand",
-    "commit": "334fbfceaf01d8d0b535347c97cba7dff9f9cf8b"
+    "commit": "8294dc19a1a58199b5bb4817eb714938b0195e0a"
   },
   "categories": [
     "providers",
@@ -17,5 +17,62 @@
   "submittedAt": "2026-11-25T14:03:16Z",
   "submittedBy": "DomenCai",
   "publishedAt": "2026-11-25T14:03:16Z",
-  "reviewedAt": "2026-12-01T04:03:30Z"
+  "reviewedAt": "2026-12-03T06:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4198",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 8294dc1 is the commit tagged v0.2.1 and descends from the previously reviewed v0.2.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs production dependencies with npm ci from a lockfile that resolves only to the npm registry with integrity hashes, and skips install scripts.",
+        "details": "Build is npm ci --omit=dev --ignore-scripts; package.json and package-lock.json are unchanged since v0.2.0."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Connects only to the configured relay with end-to-end encryption, and downloads the optional EasyTier binary only after the user opts in, checking pinned SHA-256 hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.remote-agents",
+        "label": "Remote agent sessions",
+        "summary": "Runs agent sessions on a paired machine that also runs Paseo, and creates the remote agent when the first message is sent.",
+        "details": "server/provider/index.ts sends agent.create, agent.prompt and agent.cancel requests to the paired brain over the relay."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Project file access",
+        "summary": "Lets the remote agent read and write files in projects authorized for that machine on this computer.",
+        "details": "server/hand-tools/files.ts; the restricted level limits file tools to authorized project roots."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs shell commands on this computer for the remote agent only when that machine is set to the full access level.",
+        "details": "hand_bash is refused at the default restricted level."
+      },
+      {
+        "id": "cap.runtime-download",
+        "label": "Optional binary download",
+        "summary": "Downloads the EasyTier networking binary for direct connections only after the user turns that on.",
+        "details": "server/direct/easytier-binary.ts verifies the archive against SHA-256 values pinned in server/direct/easytier-release.ts."
+      }
+    ]
+  }
 }

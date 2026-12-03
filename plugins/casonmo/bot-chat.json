@@ -1,0 +1,82 @@
+{
+  "id": "casonmo/bot-chat",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
+    "commit": "7876edfd3a32587cb4bc1894d16a60e74c3b9673"
+  },
+  "repository": {
+    "url": "https://github.com/CasonMo/paseo-bot-chat",
+    "commit": "7876edfd3a32587cb4bc1894d16a60e74c3b9673"
+  },
+  "categories": [
+    "sidebar",
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-03T08:57:43Z",
+  "submittedBy": "CasonMo",
+  "publishedAt": "2026-12-03T10:02:04Z",
+  "reviewedAt": "2026-12-03T10:02:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4251",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 7876edfd on CasonMo/paseo-bot-chat, which descends from the previously reviewed 3aa0fa53."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Two runtime dependencies are fixed by npm-shrinkwrap.json from registry.npmjs.org with integrity hashes, and there are no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "other-plugins",
+        "summary": "The startup migration now moves only this plugin's own former paseo-bot-team data and never touches another plugin's folder."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Runs bot agents",
+        "summary": "Starts and manages Paseo agents for each bot, room topic and routine.",
+        "details": "index.server.ts and server/; room task tools in server/tools/tasks.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local data",
+        "summary": "Stores bot folders, memory, skills, uploads and the room task ledger in its own plugin data folder.",
+        "details": "~/.paseo/plugin-data/paseo-bot-chat and plugin-settings/paseo-bot-chat; group-tasks.json via server/group-tasks.ts."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Connects to Composio, GitHub skill imports and MCP servers you configure, and loads app icons.",
+        "details": "backend.composio.dev with redirect: error; GitHub API/raw for skill URLs; remote MCP servers with OAuth; favicon URLs in shared/apps.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts local MCP servers you configure and calls the paseo CLI without a shell.",
+        "details": "spawn for configured stdio MCP servers; execFile of paseo for agent mode and daemon status."
+      },
+      {
+        "id": "cap.local-server",
+        "label": "Local endpoints",
+        "summary": "Runs a relay, an OAuth callback and routine webhooks on 127.0.0.1, protected by secrets.",
+        "details": "Bearer or 48-hex secrets per endpoint in server/relay.ts and routine webhooks."
+      }
+    ]
+  }
+}

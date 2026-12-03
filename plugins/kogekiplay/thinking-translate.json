@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-thinking-translate.git",
-    "commit": "aa875da0bf1b2e2b46d8ee3c66b2606af0b5268d",
-    "tag": "v0.1.4"
+    "commit": "359a63680ebec8dc85884d122bb68da3b01161b5",
+    "tag": "v0.1.5"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-thinking-translate",
-    "commit": "aa875da0bf1b2e2b46d8ee3c66b2606af0b5268d"
+    "commit": "359a63680ebec8dc85884d122bb68da3b01161b5"
   },
   "categories": [
     "utils"
@@ -16,5 +16,51 @@
   "submittedAt": "2026-11-23T04:03:16Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:03:16Z",
-  "reviewedAt": "2026-12-01T04:03:30Z"
+  "reviewedAt": "2026-12-03T02:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4163",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 359a636 matches tag v0.1.5 and descends from the previously listed v0.1.4."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Translation service",
+        "summary": "Sends reasoning text to the translation endpoint you configure.",
+        "details": "server/providers.ts calls OpenAI-compatible, Anthropic, Gemini or the free Google Translate endpoint; multi-paragraph requests to LLM providers include up to 240 characters of preceding context."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "API keys",
+        "summary": "Stores API keys on the daemon host or reads an approved environment variable, each bound to one endpoint.",
+        "details": "server/credentials.ts keeps keys in plugin-data/paseo-thinking-translate/secrets.json (0600) and reads process.env only for the variable approved for that destination."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Writes a translation cache and reads Paseo and Vivid Activity display settings.",
+        "details": "server/cache.ts writes cache.json (0600); server/compat.ts reads ~/.paseo/config.json and plugin-settings/vivid-activity/display.json read-only."
+      }
+    ]
+  }
 }

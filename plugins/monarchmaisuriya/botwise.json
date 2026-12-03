@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-02T22:30:00Z",
+  "reviewedAt": "2026-12-03T12:02:06Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4134",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4246",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.8.1 resolves to the pinned commit 77c6434, which descends from the previous pin b5de855."
+        "summary": "Tag v2.9.0 resolves to the pinned commit 586cfd9, which descends from the previous pin 77c6434 (3 commits ahead)."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 2.8.1 adds private Skills, owner-reviewed change proposals, bot-to-bot delegation and optional bot memory; management tools only create proposals that the owner approves in Botwise."
+        "summary": "Version 2.9.0 adds sidebar chat count, sorting and activity filters, unified status indicators, and background automations that post their final report to Home Chat."
       }
     ],
     "capabilities": [
@@ -69,8 +69,8 @@
       {
         "id": "cap.agents",
         "label": "Agents and worktrees",
-        "summary": "Starts bot chats, worker agents in their own worktrees and delegated child chats for another bot on this host, and archives a bot chat when you choose Archive chat.",
-        "details": "server/delegations.ts creates child agents through paseo.agents.create, only from owner-started bot chats, with cycle checks, a depth limit of 8 and at most 20 open tasks; archiveChatRpc in server/rpc.ts refuses chats not bound to a bot."
+        "summary": "Starts bot chats, worker agents in their own worktrees, hidden background automation runs and delegated child chats for another bot on this host, and archives a bot chat when you choose Archive chat.",
+        "details": "server/delegations.ts creates child agents through paseo.agents.create, only from owner-started bot chats, with cycle checks, a depth limit of 8 and at most 20 open tasks; archiveChatRpc in server/rpc.ts refuses chats not bound to a bot. server/automation-runs.ts sends a background run's last reply to the bot's Home Chat, labelled as report data, and archives the run agent only after the send is accepted; new Home Chats are created hidden from workspace lists (server/rpc-home.ts)."
       },
       {
         "id": "cap.ui",

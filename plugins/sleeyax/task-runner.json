@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "6e31a47f7229a2dc56ba4bdc07cbb66cb619b7e4",
-    "tag": "task-runner-v1.0.1",
+    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0",
+    "tag": "task-runner-v1.0.2",
     "pluginPath": "plugins/task-runner"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "6e31a47f7229a2dc56ba4bdc07cbb66cb619b7e4"
+    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-10T19:55:09Z",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-11-10T20:01:32Z",
-  "reviewedAt": "2026-12-02T00:20:00Z",
+  "reviewedAt": "2026-12-03T18:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4005",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4319",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag task-runner-v1.0.1 resolves to the pinned commit 6e31a47, which descends from the previous pin 6409120 (task-runner-v1.0.0)."
+        "summary": "Tag task-runner-v1.0.2 resolves to the pinned commit 11762f8, which descends from the previous pin 6e31a47 (task-runner-v1.0.1)."
       },
       {
         "id": "dependencies",
@@ -45,7 +45,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.0.1 only adds the screenshots to the manifest and updates the version and changelog."
+        "summary": "Version 1.0.2 only replaces a type import from @getpaseo/client with a local type, so the plugin installs without that package; runtime behavior is unchanged."
       }
     ],
     "capabilities": [

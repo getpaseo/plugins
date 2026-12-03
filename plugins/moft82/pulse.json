@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/moft82/pulse.git",
-    "commit": "e7b7baecb3de4db467d9bbdbe31a76a7fb27bf23"
+    "commit": "9e2eeab52345e6fa17e272279ab8529ca29d4e2e"
   },
   "repository": {
     "url": "https://github.com/moft82/pulse",
-    "commit": "e7b7baecb3de4db467d9bbdbe31a76a7fb27bf23"
+    "commit": "9e2eeab52345e6fa17e272279ab8529ca29d4e2e"
   },
   "categories": [
     "providers",
@@ -17,7 +17,14 @@
   "submittedAt": "2026-12-03T04:17:14Z",
   "submittedBy": "moft82",
   "publishedAt": "2026-12-03T06:02:42Z",
-  "reviewedAt": "2026-12-03T06:02:42Z",
+  "reviewedAt": "2026-12-03T10:10:00Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-overview.png",
+      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-accounts.png",
+      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-time.png"
+    ]
+  },
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +39,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit e7b7bae is the head of main on the submitted repository, owned by the submitting account, and descends from tag v0.1.0."
+        "summary": "Pinned commit 9e2eeab is the head of main on the submitted repository, owned by the submitting account; it adds only listing screenshots to the reviewed commit e7b7bae, which descends from tag v0.1.0."
       },
       {
         "id": "dependencies",

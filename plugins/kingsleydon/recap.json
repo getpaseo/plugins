@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-recap",
-    "version": "0.3.0",
-    "resolved": "https://registry.npmjs.org/paseo-recap/-/paseo-recap-0.3.0.tgz",
-    "integrity": "sha512-5FWkXD+t0LTTqUSelrWexclNpXf04rXJqsPVwK6OIBP4GjmatB28PSe3eFuJuKTrBrIIiEi/C978rvkQkO5WNw=="
+    "version": "0.5.0",
+    "resolved": "https://registry.npmjs.org/paseo-recap/-/paseo-recap-0.5.0.tgz",
+    "integrity": "sha512-cy06ry7kfkbo6WGTPyUjb3FjfSgFXflPotZeLRwC2aqVtnfNphwOhicbSKBsgSLLHv9pDM7zZfZin0a2HJx2ug=="
   },
   "repository": {
     "url": "https://github.com/kingsleydon/paseo-plugins/tree/HEAD/plugins/recap",
-    "commit": "7285189c21980e012ea879f7d8071973a57369e2"
+    "commit": "203baff2445e99cbaa26d9363194f7243aa79903"
   },
   "categories": [
     "utils"
@@ -17,12 +17,63 @@
   "submittedAt": "2026-10-12",
   "submittedBy": "kingsleydon",
   "publishedAt": "2026-10-12",
-  "reviewedAt": "2026-11-27T01:03:27Z",
+  "reviewedAt": "2026-12-03T14:25:00Z",
   "listing": {
-    "name": "Recap",
-    "media": [
-      "https://raw.githubusercontent.com/kingsleydon/paseo-recap/cdc3dc31046c2311f29b2a8ee148dbd84e0f8b5e/docs/images/recap.png",
-      "https://raw.githubusercontent.com/kingsleydon/paseo-recap/cdc3dc31046c2311f29b2a8ee148dbd84e0f8b5e/docs/images/recap-card.png"
+    "name": "Recap"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4278",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for paseo-recap 0.5.0 matches the pinned SHA-512, and tag recap-v0.5.0 resolves to the recorded source commit."
+      },
+      {
+        "id": "provenance",
+        "summary": "The npm package is maintained by the plugin's author and was published through GitHub trusted publishing."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies and no install or lifecycle scripts."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.5.0 translates the interface, adds recap language and writing style settings, and ships an icon, screenshots and a Chinese overview.",
+        "details": "Server changes are limited to server/prompt.ts, server/scheduler.ts, shared/recap.ts and index.server.ts; no new process, network or file access."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the package ships readable TypeScript source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the claude, codex or opencode command line tool on the host to write each recap, using your existing login.",
+        "details": "server/process.ts spawns with argument arrays and no shell; server/cli.ts runs Claude with no tools or settings, Codex in a read-only sandbox, OpenCode with its plan agent."
+      },
+      {
+        "id": "cap.agent-data",
+        "label": "Conversation text",
+        "summary": "Sends the text of recent messages, the agent title and its current task to the chosen model provider through that tool.",
+        "details": "server/history.ts excludes tool output, file contents and reasoning."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Host files",
+        "summary": "Uses a temporary folder per recap and imports old recaps from its own plugin-data file.",
+        "details": "server/generators.ts (temp dir removed after each run) and server/store.ts (PASEO_HOME/plugin-data/paseo-recap/recaps.json)."
+      }
     ]
   }
 }

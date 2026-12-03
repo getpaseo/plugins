@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-omni-reader",
-    "version": "0.1.9",
-    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.9.tgz",
-    "integrity": "sha512-nEX9i/1PEVonVNYmx7hs80kONu7JY9473onmDtEvLcxbQ968QYkfanstWWRqJ+K/73FpyQHdBplNOJR0jkjFEg=="
+    "version": "0.1.10",
+    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.10.tgz",
+    "integrity": "sha512-wxk7NLt2wHHt9TJLrYqVl4Z6hxM08Fl0AaJEhXXfl1cLDMrN0XG59B/v21wBw/WqTcjIx4P/iDALygaDUgQRTw=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-omni-reader"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-27T11:03:13Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-27T12:04:40Z",
-  "reviewedAt": "2026-12-02T12:03:35Z",
+  "reviewedAt": "2026-12-03T14:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4075",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4267",
     "platforms": [
       "desktop",
       "web",
@@ -32,40 +32,39 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The downloaded paseo-omni-reader 0.1.9 tarball matches the pinned SHA-512 integrity and npm's published value."
+        "summary": "The downloaded paseo-omni-reader 0.1.10 tarball matches the pinned SHA-512 integrity and npm's published value."
       },
       {
         "id": "dependencies",
-        "summary": "Bundled dependencies and npm-shrinkwrap.json entries are unchanged from 0.1.8 apart from the version number, and there are no npm lifecycle scripts."
+        "summary": "Bundled dependencies and npm-shrinkwrap.json entries are unchanged from 0.1.9 apart from the version number, and there are no npm lifecycle scripts."
       },
       {
         "id": "build",
-        "summary": "The unchanged build step only checks that bundled files exist and records the plugin's install folder.",
+        "summary": "The build step only checks that bundled files exist and records the plugin's install folder; 0.1.10 adds the new font module to that check.",
         "details": "scripts/prepare-office.mjs writes server/generated/office-location.ts."
       },
       {
         "id": "obfuscation",
-        "summary": "Plugin source is readable TypeScript; the generated document worker is a minified bundle whose only change matches the source change.",
-        "details": "The rebuilt vendor/office2pdf/office2pdf_bg.wasm has the same imports, exports and function sizes as 0.1.8; it differs only in embedded build paths and the data offsets that follow from them."
+        "summary": "Plugin source is readable; the generated workers differ from 0.1.9 only in embedded build paths and minified names, and the WebAssembly files are unchanged."
       },
       {
         "id": "changes",
-        "summary": "Version 0.1.9 removes a leading UTF-8 byte order mark from Word and PowerPoint XML parts before parsing and expands the overview; it adds no new network, subprocess or file access.",
-        "details": "One-line changes in server/office-preview.ts and server/office-xml.ts, mirrored in server/generated/document-worker.ts."
+        "summary": "Version 0.1.10 lets Word and PowerPoint previews use fonts installed on the host, with compatible substitutes and the bundled Simplified Chinese fallback.",
+        "details": "New server/office-fonts.cjs reads the document's font names, lists fonts with fc-list on Linux or by scanning standard font folders, and reads at most 48 font files (64 MiB) into the renderer. server/office-worker.cjs registers them before the bundled font."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
-        "label": "Workspace files",
-        "summary": "Reads Markdown, PDF and Office files in the current workspace on the host and sends rendered previews to the Paseo client.",
-        "details": "server/workspace-file.ts limits reads to the workspace and to supported extensions."
+        "label": "Workspace and font files",
+        "summary": "Reads Markdown, PDF and Office files in the current workspace, and installed font files on the host, to render previews for the Paseo client.",
+        "details": "server/workspace-file.ts limits document reads to the workspace and supported extensions; server/office-fonts.cjs reads .ttf/.otf/.ttc/.otc files from system and user font folders."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Renders Word and PowerPoint pages in a separate Node process, and opens a file in the system's default app when you choose Open externally.",
-        "details": "server/office-preview.ts runs process.execPath with server/office-worker.cjs; server/external-file.ts runs open, gio or xdg-open, or PowerShell Invoke-Item, without a shell."
+        "summary": "Renders Word and PowerPoint pages in a separate Node process, lists installed fonts with fc-list on Linux, and opens a file in the system's default app when you choose Open externally.",
+        "details": "server/office-preview.ts runs process.execPath with server/office-worker.cjs; server/office-fonts.cjs runs fc-list with fixed arguments and a 2-second timeout; server/external-file.ts runs open, gio or xdg-open, or PowerShell Invoke-Item, without a shell."
       }
     ]
   }

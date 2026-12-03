@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-unit-test-pulse",
-    "version": "1.1.2",
-    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.1.2.tgz",
-    "integrity": "sha512-uXH0yGqcEUZRLEMotY60NuEOqcKr8oCVzc/tdUfsfS9YBpvVw1FIrcOFYRTynnejw0nfHNEsTX/h9aBqARQcvA=="
+    "version": "1.1.3",
+    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.1.3.tgz",
+    "integrity": "sha512-Yf7T5RyJD7usVK5WWbd0oomKOq9BMi6Uot4PfTmSHgNmNLJ+MxzVm0AfIoNwK/X64jd0Y4iFCZjZYeOcBsIShw=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/unit-test-pulse",
-    "commit": "35b7ed12e8f5bfabc9525f8cdeba88379a987d2d"
+    "commit": "ae1bcc1e19b3e2a8eca8dded5f5a4d3e8259efc6"
   },
   "categories": [
     "sidebar",
@@ -18,5 +18,55 @@
   "submittedAt": "2026-10-20T09:33:21Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-10-20T09:40:04Z",
-  "reviewedAt": "2026-11-27T20:02:28Z"
+  "reviewedAt": "2026-12-03T14:30:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4275",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash and npm provenance for the recorded commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Runtime dependencies (typescript, ws) are fixed by the shipped npm-shrinkwrap.json and resolve from the npm registry without install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the package ships readable TypeScript and JavaScript source."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.1.3 updates ws, documents Paseo 0.19 device permission, and adds an optional helper directory setting.",
+        "details": "Compared with 1.1.2: server/runtime.ts adds UNIT_TEST_PULSE_HELPER_DIR (absolute path required, default ~/.local/share/unit-test-pulse); ws 8.22.0 -> 8.23.1 and transitive dev ws/cross-spawn patch updates in npm-shrinkwrap.json; docs and skill text."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the project's installed test runners and the Paseo CLI on the daemon host when tests are launched.",
+        "details": "spawn/fork in server/*-runner.mjs and server/cli.mjs without a shell; execFile(paseo, [\"plugin\",\"ls\",...]) in server/runtime.ts to locate the installed plugin."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files on the daemon host",
+        "summary": "Copies its helper to a local directory, stores test results and logs locally, and can link its agent skill into agent skill folders.",
+        "details": "Helper in ~/.local/share/unit-test-pulse (or UNIT_TEST_PULSE_HELPER_DIR); results in ~/.local/state/unit-test-pulse; Install skill links into ~/.agents, ~/.claude and ~/.codex skills folders (server/skill.mjs)."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Interface",
+        "summary": "Adds a workspace test panel, a composer pill and a settings screen."
+      }
+    ]
+  }
 }

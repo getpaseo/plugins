@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nexmoe/paseo-conductor-theme.git",
-    "commit": "dcf86d4543a1fba4af8a911b7870c4a994ae13d7"
+    "commit": "3f821200be542ef6eeacdbbf2892ae1317c3d220"
   },
   "repository": {
     "url": "https://github.com/nexmoe/paseo-conductor-theme",
-    "commit": "dcf86d4543a1fba4af8a911b7870c4a994ae13d7"
+    "commit": "3f821200be542ef6eeacdbbf2892ae1317c3d220"
   },
   "categories": [
     "themes",
@@ -16,16 +16,16 @@
   "submittedAt": "2026-12-01T12:56:34Z",
   "submittedBy": "nexmoe",
   "publishedAt": "2026-12-01T14:02:06Z",
-  "reviewedAt": "2026-12-03T06:20:00Z",
+  "reviewedAt": "2026-12-03T16:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4187",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4287",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit dcf86d45 on nexmoe/paseo-conductor-theme; it descends from the previously reviewed e9632057."
+        "summary": "Reviewed tree is pinned to commit 3f821200 on nexmoe/paseo-conductor-theme; it descends from the previously reviewed dcf86d45."
       },
       {
         "id": "dependencies",
@@ -41,15 +41,15 @@
       },
       {
         "id": "update-scope",
-        "summary": "This update changes only the overviews, README, manifest description and media list, and adds six screenshots; runtime code and the dependency lock are unchanged."
+        "summary": "This update adds Conductor Dark and Conductor Auto themes in client code and two screenshots; server code and the dependency lock are unchanged."
       }
     ],
     "capabilities": [
       {
         "id": "cap.ui",
         "label": "Restyles the app",
-        "summary": "Adds a light theme and restyles the workspace, chat and composer on desktop and web.",
-        "details": "client.addTheme in index.client.ts; DOM restyling in client/web.ts and client/chat/web/*."
+        "summary": "Adds light, dark and system-following themes and restyles the workspace, chat and composer on desktop and web.",
+        "details": "client.addTheme in index.client.ts and client/system-theme.ts; DOM restyling in client/web.ts and client/chat/web/*."
       },
       {
         "id": "cap.agents",

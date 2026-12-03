@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "a4cce3b1783489126ce7137f7e14cdb268b595b6",
-    "tag": "v0.5.0",
+    "commit": "8350a1d49ef06c1c34076fe3554fd0a374a7e458",
+    "tag": "v0.6.0",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "a4cce3b1783489126ce7137f7e14cdb268b595b6"
+    "commit": "8350a1d49ef06c1c34076fe3554fd0a374a7e458"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-03T00:02:02Z",
+  "reviewedAt": "2026-12-03T02:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4152",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4168",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit a4cce3b is the commit tagged v0.5.0, as requested in the submission issue."
+        "summary": "Pinned commit 8350a1d is the commit tagged v0.6.0, as requested in the submission issue, and descends from the previously reviewed v0.5.0."
       },
       {
         "id": "dependencies",
@@ -45,7 +45,7 @@
       },
       {
         "id": "network",
-        "summary": "Makes no network requests of its own; chats go only to providers the user has already enabled."
+        "summary": "Makes no network requests of its own; chats and the optional classifier go only to providers the user has already enabled."
       }
     ],
     "capabilities": [
@@ -72,6 +72,18 @@
         "label": "Reads provider usage",
         "summary": "Reads your providers' model lists and the usage Paseo reports to skip models above your quota limit.",
         "details": "paseo.providers.listModels, listUsage and snapshot."
+      },
+      {
+        "id": "cap.classifier",
+        "label": "Optional classifier agent",
+        "summary": "When you turn the classifier on, a hidden background agent on the model you choose receives up to 2,000 characters of a new chat's first message that matched no keywords.",
+        "details": "server/classifier.ts creates a background agent labelled auto-router.classifier in Plan mode with the home directory as cwd, replaces it after 20 questions or 30 minutes, and archives leftover helpers with that label on start. Off by default."
+      },
+      {
+        "id": "cap.system-prompt",
+        "label": "Adds delegate instructions",
+        "summary": "Adds a short list of your tier models to the system prompt of Claude Code, Codex and Muse delegates so they choose subagent models by task; a setting turns it off.",
+        "details": "index.server.ts agent.open.before hook appends shared/subagents.ts subagentInstruction to appendSystemPrompt for Auto delegates."
       }
     ]
   }

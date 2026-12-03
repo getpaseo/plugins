@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lml249/paseo-live-zh.git",
-    "commit": "48cb9665324e1a127d8c1a2eb90dd6ef12a6444d"
+    "commit": "edac9ac2f7b45b931030cd227013cca231e710af"
   },
   "repository": {
     "url": "https://github.com/lml249/paseo-live-zh",
-    "commit": "48cb9665324e1a127d8c1a2eb90dd6ef12a6444d"
+    "commit": "edac9ac2f7b45b931030cd227013cca231e710af"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T02:44:44Z",
   "submittedBy": "lml249",
   "publishedAt": "2026-12-03T04:01:55Z",
-  "reviewedAt": "2026-12-03T04:15:00Z",
+  "reviewedAt": "2026-12-03T08:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4176",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4210",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 48cb966 is the head of main on lml249/paseo-live-zh at review time; the submission supplied no Git reference."
+        "summary": "Pinned commit edac9ac is the commit requested in the submission and the head of main on lml249/paseo-live-zh; it is one commit after the previously reviewed 48cb966."
+      },
+      {
+        "id": "update-scope",
+        "summary": "The update from 48cb966 adds only a PNG icon and its manifest entry; code, dependencies and network behavior are unchanged."
       },
       {
         "id": "dependencies",

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yiju-zhao/paseo-session-weaver.git",
-    "commit": "1ffd02e19c2d3c1ca79f1db366119ebf0ca693af",
-    "tag": "v0.1.0",
+    "commit": "61d2b4c793c775c8b48c781c11e320847ce8489f",
+    "tag": "v0.2.0",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/yiju-zhao/paseo-session-weaver",
-    "commit": "1ffd02e19c2d3c1ca79f1db366119ebf0ca693af"
+    "commit": "61d2b4c793c775c8b48c781c11e320847ce8489f"
   },
   "categories": [
     "orchestration",
@@ -19,29 +19,25 @@
   "submittedAt": "2026-12-02T23:02:26Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-12-03T00:03:31Z",
-  "reviewedAt": "2026-12-03T00:03:31Z",
+  "reviewedAt": "2026-12-03T06:30:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4154",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4196",
     "notes": [
       {
         "id": "inspection-scope",
-        "summary": "The plugin bundles about 36,000 lines of TypeScript from the whole repository; the entry points, server, agent and network code were read, and the rest was checked by targeted search."
-      },
-      {
-        "id": "local-reads",
-        "summary": "The local center on 127.0.0.1:7718 answers some read requests, such as session and project lists, without a token, so other programs on the same computer can read them."
+        "summary": "Every changed file in v0.2.0 was read; the rest of the roughly 36,000 bundled lines was reviewed for v0.1.0 by reading the entry points, server, agent and network code and searching the remainder."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 1ffd02e is the commit tagged v0.1.0, as requested in the submission."
+        "summary": "Pinned commit 61d2b4c is the commit tagged v0.2.0, as requested in the submission, and descends from the reviewed v0.1.0."
       },
       {
         "id": "dependencies",
-        "summary": "Both lockfiles pin every production package to the npm registry with integrity hashes, and installation runs with --ignore-scripts."
+        "summary": "Both lockfiles are unchanged apart from the version, pin every production package to the npm registry with integrity hashes, and installation runs with --ignore-scripts."
       },
       {
         "id": "build",
@@ -72,8 +68,14 @@
       {
         "id": "cap.local-server",
         "label": "Local web server",
-        "summary": "Runs a local center with a web page, live updates and an MCP endpoint on 127.0.0.1:7718.",
-        "details": "src/server/center.ts with hono; writes and the MCP endpoint need generated tokens stored in ~/.config/paseo-task-manager/<server-id>/config.json."
+        "summary": "Runs a center with a web page, live updates and an MCP endpoint on 127.0.0.1:7718; every read and write route needs a login or the generated token.",
+        "details": "src/server/http.ts and src/server/domain-routes.ts apply userAuth to all read and write routes; tokens are stored in ~/.config/paseo-task-manager/<server-id>/config.json (0600). The Accept remote hosts switch in Settings → System changes the listen address to 0.0.0.0."
+      },
+      {
+        "id": "cap.remote-center",
+        "label": "Remote center",
+        "summary": "Optionally connects a secondary host to another host's Session Weaver center, sending board reads, writes and live updates there with that center's token.",
+        "details": "plugin/server/remote-center.ts: /plugin-rpc/ping, /plugin-rpc/invoke and /plugin-rpc/events require the user token and expose only the board and base RPCs. The remote URL and token are saved in remote-center.json with mode 0600; the URL may be http or https as entered by the user."
       },
       {
         "id": "cap.agents",

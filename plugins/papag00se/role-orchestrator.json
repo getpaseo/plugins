@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@papagoose/role-orchestrator",
-    "version": "0.6.1",
-    "resolved": "https://registry.npmjs.org/@papagoose/role-orchestrator/-/role-orchestrator-0.6.1.tgz",
-    "integrity": "sha512-x/bMbjAQJ1UoS6FeD1ThXays7jPbXX0RQk8NE75xcIjDNrzd9CTYymZhrLGb4SY0lZNhAoLatOzlJJAoUtOtLg=="
+    "version": "0.6.2",
+    "resolved": "https://registry.npmjs.org/@papagoose/role-orchestrator/-/role-orchestrator-0.6.2.tgz",
+    "integrity": "sha512-3ARNZThfRqB6qnB3B/TOcNIFRR4LMxr2yKQvB8kcqaClhnQmzMZt4/NnTkBPf9xBnUqEPkPMRd/p0rrU8ZGG3g=="
   },
   "repository": {
     "url": "https://github.com/papag00se/paseo-role-orchestrator"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-19T16:41:06Z",
   "submittedBy": "papag00se",
   "publishedAt": "2026-11-20T22:05:53Z",
-  "reviewedAt": "2026-11-23T06:12:30Z",
+  "reviewedAt": "2026-12-03T18:57:38Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/papag00se/paseo-role-orchestrator/483325563f74e29ad0a6adabad19508c096f552b/docs/media/role-setup.png"

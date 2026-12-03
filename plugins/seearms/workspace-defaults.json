@@ -1,0 +1,67 @@
+{
+  "id": "seearms/workspace-defaults",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/seeARMS/paseo-workspace-defaults.git",
+    "commit": "770980e143ac2ad1c3a7ad5ed1edbdf83fc7beef",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/seeARMS/paseo-workspace-defaults",
+    "commit": "770980e143ac2ad1c3a7ad5ed1edbdf83fc7beef"
+  },
+  "categories": [
+    "workspaces",
+    "git"
+  ],
+  "submittedAt": "2026-12-03T13:06:35Z",
+  "submittedBy": "seeARMS",
+  "publishedAt": "2026-12-03T16:02:02Z",
+  "reviewedAt": "2026-12-03T16:02:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4283",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 770980e1 (tag v1.0.0) on seeARMS/paseo-workspace-defaults."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies, install scripts or build step; all packages are development-only and resolve from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "New workspace form",
+        "summary": "Sets the isolation mode and base branch in Paseo's New workspace form when you pick a project.",
+        "details": "index.client.tsx adds a hidden New workspace item that calls setIsolation and setBaseRef."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands in the project folder to find the primary branch.",
+        "details": "server/defaults.ts calls execFile(\"git\", [\"-C\", root, \"remote\" | \"for-each-ref\", ...]) without a shell and with a 4 second timeout."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Saves preferences",
+        "summary": "Saves one small preference file per project in the Paseo home directory.",
+        "details": "server/defaults.ts writes <PASEO_HOME>/workspace-defaults/<sha256(projectId)>.json with mode 0600."
+      }
+    ]
+  }
+}

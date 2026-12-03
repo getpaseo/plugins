@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrfishyoung/paseo-tab-to-draft.git",
-    "commit": "7157082f47e35a10ece512deb2c1ce7b6ebfb7b2"
+    "commit": "52f953dd1adabb72243105f575f73b56ff8de413"
   },
   "repository": {
     "url": "https://github.com/mrfishyoung/paseo-tab-to-draft",
-    "commit": "7157082f47e35a10ece512deb2c1ce7b6ebfb7b2"
+    "commit": "52f953dd1adabb72243105f575f73b56ff8de413"
   },
   "categories": [
     "utils"
@@ -15,5 +15,51 @@
   "submittedAt": "2026-11-27T06:58:14Z",
   "submittedBy": "mrfishyoung",
   "publishedAt": "2026-11-27T08:02:13Z",
-  "reviewedAt": "2026-11-27T08:02:13Z"
+  "reviewedAt": "2026-12-03T16:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4295",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 52f953d on mrfishyoung/paseo-tab-to-draft main; it descends from the previously reviewed 0.1.0 commit 7157082."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no build or install step; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Uses your conversation's provider",
+        "summary": "After a completed turn, sends up to eight recent messages to the conversation's own provider to draft a next message, using that account's quota.",
+        "details": "index.server.ts reads the timeline tail and trims each message to 700 characters; for providers other than Codex and Pi, server/suggest.ts creates a background Paseo workspace in a temporary directory, runs one helper agent in a non-bypass mode with no Paseo MCP server, and archives it afterwards."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "For Codex and Pi conversations, runs the configured Codex or Pi CLI without a shell in a temporary directory.",
+        "details": "server/suggest.ts spawn() with an argument array, prompt on stdin, 60 s timeout and 12,000-character output cap; Codex runs exec --ephemeral --sandbox read-only with shell, apps, plugins, web search and MCP servers disabled; Pi runs with --no-tools."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Reads daemon configuration",
+        "summary": "Reads the daemon config.json to find the provider command and environment.",
+        "details": "index.server.ts reads $PASEO_HOME/config.json (default ~/.paseo/config.json) and parses only agents.providers."
+      }
+    ]
+  }
 }

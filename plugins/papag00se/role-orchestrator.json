@@ -16,10 +16,59 @@
   "submittedAt": "2026-11-19T16:41:06Z",
   "submittedBy": "papag00se",
   "publishedAt": "2026-11-20T22:05:53Z",
-  "reviewedAt": "2026-12-03T18:57:38Z",
+  "reviewedAt": "2026-12-03T20:02:32Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/papag00se/paseo-role-orchestrator/483325563f74e29ad0a6adabad19508c096f552b/docs/media/role-setup.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4331",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 0.6.2 tarball matches the pinned npm SHA-512 integrity, and npm reports the same version and hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No build command, install scripts or runtime imports of dependencies; @getpaseo/client is used only for type imports."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.6.2 requires Paseo 0.18.2, removes the hidden Juke completion-judge feature, keeps periodic prompts and loop pauses for closed agents, and writes loop timeline markers only when ROLE_ORCHESTRATOR_LOOP_MARKERS=1 is set."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agents and prompts",
+        "summary": "Launches role agents and their permitted children, and sends role prompts after compaction and periodic prompts when you enable them for a role.",
+        "details": "server/role-launch.ts creates agents through paseo.workspaces.ref().agents.create; server/compaction-reread.ts and server/periodic-prompts.ts send through paseo.agents.ref().send. In 0.6.2 a due periodic prompt is also sent to a closed (not archived) agent, which reopens it."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data and Pi settings",
+        "summary": "Stores roles and loop state in the plugin data folder, and gives Pi agents with a compaction threshold their own private copy of your Pi settings.",
+        "details": "Files written with mode 0600 under plugin-data. server/launch-options.ts copies ~/.pi/agent/settings.json with one added value and links the rest (directory 0700); server/child-policy.ts writes a paseo CLI shim that refuses to run for restricted workers."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Settings and panels",
+        "summary": "Adds a Roles and delegation settings screen, workspace and agent panels, a Command Center item and loop pause slash commands."
+      }
     ]
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "da2610d5aae3af97a2298ac11af893029a3188f7",
-    "tag": "v1.6.6"
+    "commit": "f4ee76c6dbcc28f9fcf21dc1eba0107cecf3cb4b",
+    "tag": "v1.6.7"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "da2610d5aae3af97a2298ac11af893029a3188f7"
+    "commit": "f4ee76c6dbcc28f9fcf21dc1eba0107cecf3cb4b"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T06:49:40Z",
+  "reviewedAt": "2026-12-03T07:13:29Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.6 resolves to the pinned commit da2610d, which descends from the previous pin a40a460 (v1.5.10)."
+        "summary": "Annotated tag v1.6.7 resolves to the pinned commit f4ee76c, which descends from the previous pin a40a460 (v1.5.10)."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.6 adds a desktop selection bar and a compact side chat for quoting document passages. The side chat renders GFM tables and LaTeX math, can be dragged and resized, stores the last chat across reloads, and the quote card offers a provider-grouped, searchable model picker with thinking levels. The selected passage and document path are sent to the agent provider only when Quote & ask is used. Adds one marketplace screenshot."
+        "summary": "Version 1.6.7 adds a desktop selection bar and a compact side chat for quoting document passages. The side chat renders GFM tables and LaTeX math, can be dragged and resized, stores the last chat per workspace across reloads, and the quote card offers a provider-grouped, searchable model picker with thinking levels. The selected passage and document path are sent to the agent provider only when Quote & ask is used. Adds one marketplace screenshot."
       }
     ],
     "capabilities": [
@@ -64,7 +64,7 @@
         "id": "cap.document-quote",
         "label": "Document quotes",
         "summary": "Quotes selected text from Markdown previews and text source views into a resizable side chat with a provider/model picker, thinking levels, tables, and math.",
-        "details": "On the desktop client, client/web.ts shows a selection bar inside the preview and client/doc-quote.ts creates a child agent in the same workspace. The quote card defaults to the most recent agent's provider and model and can list the host's providers and models, grouped by provider, with search and the selected model's thinking levels. The selected passage and document path are sent to that agent provider only when the user starts a quote chat. The side window renders GFM pipe tables and LaTeX math through the existing docs.render_math KaTeX RPC. It can be dragged by its header, resized from the bottom-right corner within the viewport (minimum 320x240), and collapsed into a restore pill; only the pill's close button ends the side chat. The last quote chat is stored in the explorer tab state, so the pill returns after a panel reload or app restart. Rendered HTML, PDF, and Word previews run in isolated frames, so their text cannot be captured."
+        "details": "On the desktop client, client/web.ts shows a selection bar inside the preview and client/doc-quote.ts creates a child agent in the same workspace. The quote card defaults to the most recent agent's provider and model and can list the host's providers and models, grouped by provider, with search and the selected model's thinking levels. The selected passage and document path are sent to that agent provider only when the user starts a quote chat. The side window renders GFM pipe tables and LaTeX math through the existing docs.render_math KaTeX RPC. It can be dragged by its header, resized from the bottom-right corner within the viewport (minimum 320x240), and collapsed into a restore pill; only the pill's close button ends the side chat. The last quote chat is stored in the explorer tab state, scoped to its workspace, so the pill returns after a reload or app restart, hides in another workspace, and returns when switching back. Rendered HTML, PDF, and Word previews run in isolated frames, so their text cannot be captured."
       }
     ]
   }

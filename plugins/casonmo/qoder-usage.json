@@ -16,5 +16,61 @@
   "submittedAt": "2026-10-16T03:37:04Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-10-16T04:04:22Z",
-  "reviewedAt": "2026-12-01T06:03:49Z"
+  "reviewedAt": "2026-12-03T10:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4232",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Commit 1853361 on main has the same files as the previously reviewed 6358a89, apart from the version number."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; the optional Qoder SDK runtime installs with npm ci from a shipped lockfile on registry.npmjs.org, with scripts disabled, after the user confirms."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.3.3 only changes the version in package.json, package-lock.json and shared/version.ts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Qoder SDK with the local qodercli or qodercn login to read account quota, and stops leftover SDK processes it started.",
+        "details": "server/quota.ts: spawnProcess/execCommand for node and npm, execFileSync(\"ps\") with argument arrays."
+      },
+      {
+        "id": "cap.runtime-install",
+        "label": "Downloads software",
+        "summary": "Downloads the Qoder SDKs (about 30 MB) from npm only after you click Download and install.",
+        "details": "server/quota.ts: npm ci --ignore-scripts --omit=dev into the plugin data directory, using sdk-runtime/package-lock.json."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Saves quota cache, settings and usage history in its data directory and deletes Qoder CLI run logs older than 7 days.",
+        "details": "server/service.ts, server/history.ts; pruneRunLogs in server/quota.ts removes old folders under ~/.qoder/logs/runs or ~/.qoder-cn/logs/runs."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network",
+        "summary": "The Qoder SDK contacts the Qoder service on quota reads, and an hourly update check reads public GitHub files.",
+        "details": "server/update-check.ts fetches the registry record and the plugin's package.json from raw.githubusercontent.com and api.github.com; no data is sent."
+      }
+    ]
+  }
 }

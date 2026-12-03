@@ -17,10 +17,66 @@
   "submittedAt": "2026-11-19T16:41:09Z",
   "submittedBy": "papag00se",
   "publishedAt": "2026-11-20T18:09:42Z",
-  "reviewedAt": "2026-12-03T18:57:05Z",
+  "reviewedAt": "2026-12-03T20:02:32Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/papag00se/paseo-overcommitted/d2764c1fca5894d97657a4f3e94356cf68aa7fe5/docs/media/settings.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4330",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 0.3.2 tarball matches the pinned npm SHA-512 integrity, and npm reports the same version and hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs one runtime dependency, @getpaseo/client 0.18.2, with npm ci from the shipped shrinkwrap with scripts disabled; every entry resolves to registry.npmjs.org with a SHA-512 hash."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.3.2 saves protected-branch and detached-HEAD changes to the interim branch without switching the agent's checkout or clearing its edits, and supports Paseo up to 0.18.x."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Git commands",
+        "summary": "Stages, commits, fetches and pushes in registered Paseo repositories once you turn on automatic commits and pushes.",
+        "details": "server/command.ts runs git and paseo through execFile with argument arrays, no shell, terminal prompts disabled and a 120 s timeout. server/snapshot.ts commits protected-branch backups through a temporary GIT_DIR that shares the repository's objects and refuses to run if the effective Git configuration would differ."
+      },
+      {
+        "id": "cap.network",
+        "label": "Git remotes",
+        "summary": "Pushes repository contents to each repository's configured Git remote and fetches from it.",
+        "details": "Only git push, fetch and ls-remote to the branch's configured remote, rate limited by server/rate-limit.ts. No other network requests."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Repositories and process activity",
+        "summary": "Reads registered repositories and Linux process information to defer work while something is active, and keeps its status in the plugin data folder.",
+        "details": "server/processes.ts reads /proc entries and open file descriptors; server/status.ts and server/rate-limit.ts write under plugin-data."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Optional agent help",
+        "summary": "When you enable agent help, starts an agent in the repository to resolve a failed commit check, sending it the failure details.",
+        "details": "server/agent.ts calls api.agents.create with the provider you choose in settings."
+      }
     ]
   }
 }

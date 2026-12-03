@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "53b30b355e2b3b9c7300ee7fa826bd42d12f8488",
-    "tag": "v0.3.1"
+    "commit": "7f17f4fcdc7e19bea1b2d105ffb6744772cf4946",
+    "tag": "v0.3.2"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "53b30b355e2b3b9c7300ee7fa826bd42d12f8488"
+    "commit": "7f17f4fcdc7e19bea1b2d105ffb6744772cf4946"
   },
   "categories": [
     "sidebar",
@@ -20,14 +20,15 @@
   "reviewedAt": "2026-12-03T06:20:00Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/53b30b355e2b3b9c7300ee7fa826bd42d12f8488/assets/paseo-bots-promo.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/53b30b355e2b3b9c7300ee7fa826bd42d12f8488/assets/screenshots/sidebar-and-chat.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/53b30b355e2b3b9c7300ee7fa826bd42d12f8488/assets/screenshots/bot-delegation.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/53b30b355e2b3b9c7300ee7fa826bd42d12f8488/assets/screenshots/bot-advanced.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/53b30b355e2b3b9c7300ee7fa826bd42d12f8488/assets/screenshots/bot-profile.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/53b30b355e2b3b9c7300ee7fa826bd42d12f8488/assets/screenshots/bot-memory.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/53b30b355e2b3b9c7300ee7fa826bd42d12f8488/assets/screenshots/bot-skills.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/53b30b355e2b3b9c7300ee7fa826bd42d12f8488/assets/screenshots/bot-schedules.png"
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/paseo-bots-promo.png",
+      "https://cdn.jsdelivr.net/gh/zwmmm/plugins@68be738f1ffda7cd7b8bf19b1d05c816dabffdaa/assets/zwmmm/personal-assistants/paseo-bots-demo.mp4",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/sidebar-and-chat.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-delegation.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-advanced.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-profile.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-memory.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-skills.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-schedules.png"
     ]
   }
 }

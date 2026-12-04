@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "1b99f0778c6386242ede3ca70b7240b4d2ab66bb",
-    "tag": "v0.10.0"
+    "commit": "71887be26ec88c1aa2e5990ccab8bdd591c3d8ca",
+    "tag": "v0.11.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "1b99f0778c6386242ede3ca70b7240b4d2ab66bb"
+    "commit": "71887be26ec88c1aa2e5990ccab8bdd591c3d8ca"
   },
   "categories": [
     "extras"
@@ -19,7 +19,7 @@
   "reviewedAt": "2026-12-04T12:38:45Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/98b0f706676c73707534b1b1f17744d12e83084a/assets/screenshot.png"
+      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/71887be26ec88c1aa2e5990ccab8bdd591c3d8ca/assets/screenshot.png"
     ]
   },
   "review": {
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-registry-review",
-        "summary": "Computerise 0.10.0 adds accessibility-based background window discovery, observation, press, text replacement/insertion and advertised scrolling. Automated suite: 321 passed; typecheck passed. Reproducible native background test passed with actual value changes and unchanged foreground/pointer. Unsupported controls refuse without foreground fallback. Registry artifact review is pending."
+        "summary": "Computerise 0.11.0 adds scoped dependable window workflows: conditions/search/verification, capabilities/previews, widgets/menus, per-agent scope/pause, metadata history, large-field ranges, FIFO control and reviewed recipes. 363 automated tests, typecheck/package/rendered checks and expanded native AppKit fixture passed. Independent boundary findings fixed and rechecked. Registry artifact review pending."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Kel077/paseo-antigravity-console.git",
-    "commit": "57a39e0e239857347534fe22150cb00f568efd86",
-    "tag": "v0.4.0"
+    "commit": "7877f22150e1fee89ffa525d7f0bf4171f1caa19",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/Kel077/paseo-antigravity-console",
-    "commit": "57a39e0e239857347534fe22150cb00f568efd86"
+    "commit": "7877f22150e1fee89ffa525d7f0bf4171f1caa19"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-22T03:02:13Z",
   "submittedBy": "Kel077",
   "publishedAt": "2026-11-22T04:01:24Z",
-  "reviewedAt": "2026-12-02T04:20:00Z",
+  "reviewedAt": "2026-12-04T06:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4021",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4383",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.4.0 resolves to the pinned commit 57a39e0, which descends from the previous pin 3af7130 (v0.3.2)."
+        "summary": "Tag v0.4.1 resolves to the pinned commit 7877f22, which descends from the previous pin 57a39e0 (v0.4.0)."
       },
       {
         "id": "dependencies",
@@ -45,7 +45,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.4.0 changes account storage, sign-in cleanup, routing and the client views; it adds no network requests or new kinds of commands."
+        "summary": "Version 0.4.1 defers questions to Paseo's own question card, reads the logged answer back from agy's local transcript, refreshes usage only on request and lets quota-exhausted agents open; it adds no network requests or new kinds of commands."
       }
     ],
     "capabilities": [

@@ -1,0 +1,68 @@
+{
+  "id": "taeddy/paste-as-file",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/taeddy/paseo-paste-as-file.git",
+    "commit": "fb9861674bf8ae0ca3246bbdcffed848a61037ff",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/taeddy/paseo-paste-as-file",
+    "commit": "fb9861674bf8ae0ca3246bbdcffed848a61037ff"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T03:26:04Z",
+  "submittedBy": "taeddy",
+  "publishedAt": "2026-12-04T06:01:16Z",
+  "reviewedAt": "2026-12-04T06:01:16Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4369",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit fb98616 on taeddy/paseo-paste-as-file, tagged v1.0.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only, and there are no install or build scripts."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests of its own and has no server code."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Reads the clipboard's plain text only when you press the shortcut, the composer control or /paste-file.",
+        "details": "readClipboardText in client/web.ts calls navigator.clipboard.readText() from the three user actions."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Composer control",
+        "summary": "Adds a Paste as file composer control, a /paste-file slash command and a Cmd/Ctrl+Shift+V shortcut.",
+        "details": "client.addComposerItem and client.addSlashCommand in index.client.tsx; installPasteShortcut registers a capture-phase keydown listener that acts only inside textarea[data-composer-input]."
+      },
+      {
+        "id": "cap.app-internals",
+        "label": "Paseo internals",
+        "summary": "Attaches the file by sending a drop event to Paseo's composer input, which is not a public plugin API, so a Paseo update can break it.",
+        "details": "attachText in client/web.ts dispatches a DragEvent with a text/plain File; Paseo's own drop handling uploads it to ~/.paseo/uploads on the host."
+      }
+    ]
+  }
+}

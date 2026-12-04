@@ -1,0 +1,81 @@
+{
+  "id": "xenowei/skills-sh",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/xenowei/paseo-skills-sh.git",
+    "commit": "7b5e5384aeb5ae6c40248280362080d3a895515c",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/xenowei/paseo-skills-sh",
+    "commit": "7b5e5384aeb5ae6c40248280362080d3a895515c"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T04:06:11Z",
+  "submittedBy": "xenowei",
+  "publishedAt": "2026-12-04T06:02:01Z",
+  "reviewedAt": "2026-12-04T06:02:01Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4377",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 7b5e538 on xenowei/paseo-skills-sh, tagged v0.1.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only or provided by Paseo, and there are no install or build scripts."
+      },
+      {
+        "id": "confirmation",
+        "summary": "Skills are downloaded or overwritten only after you choose the folder and confirm; automatic updates are off by default."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar screen",
+        "summary": "Adds a Skills.sh sidebar item, a screen with Discover, Installed and Settings tabs, and a settings screen.",
+        "details": "index.client.tsx registers the screen, sidebar item and settings screen from client/."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Searches the public skills.sh catalog and reads skill files from GitHub; no credentials or conversation data are sent.",
+        "details": "server/skills-sh.ts calls https://skills.sh/api/search and /api/skills/<trending|all-time>/0; server/git-skills.ts fetches SKILL.md from raw.githubusercontent.com."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git on the daemon host to check, clone and check out public GitHub repositories that hold skills.",
+        "details": "runGit in server/git-skills.ts calls execFile(\"git\", ...) without a shell, with prompts disabled, against https://github.com/<owner>/<repo>.git for validated owner/repo sources, in a temporary folder."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files on the daemon host",
+        "summary": "Writes downloaded skills into folders you choose, deletes them only when you ask, and keeps its records in ~/.config/paseo-skills-sh.",
+        "details": "copyCleanSubpathAtomic stages and swaps the skill folder, skips .git and symlinks that point outside the skill; safeDeleteSkillDir only deletes inside the recorded target folder. path-complete.ts lists directories for path completion and reads ~/.config/paseo-skill-hub/config.json read-only."
+      },
+      {
+        "id": "cap.background",
+        "label": "Background update checks",
+        "summary": "Checks tracked skills for upstream changes on a schedule (every 60 minutes by default) and can notify you; it replaces local files only if you turn on automatic updates.",
+        "details": "server/updater.ts runs git ls-remote per repository and clones only when HEAD changed; autoPull defaults to false in shared/contracts.ts."
+      }
+    ]
+  }
+}

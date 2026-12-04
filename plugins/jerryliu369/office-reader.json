@@ -1,0 +1,69 @@
+{
+  "id": "jerryliu369/office-reader",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JerryLiu369/paseo-office-reader.git",
+    "commit": "05df55c0140794b5454a5a6ddab4b453647ee9a0",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/JerryLiu369/paseo-office-reader",
+    "commit": "05df55c0140794b5454a5a6ddab4b453647ee9a0"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T03:54:13Z",
+  "submittedBy": "JerryLiu369",
+  "publishedAt": "2026-12-04T06:01:45Z",
+  "reviewedAt": "2026-12-04T06:01:45Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4373",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 05df55c on JerryLiu369/paseo-office-reader, tagged v0.1.1."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only, and there are no install or build scripts."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests; documents are converted and rendered on the daemon host."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "File panel",
+        "summary": "Opens PDF, Word, Excel and PowerPoint files from a workspace in a viewer panel.",
+        "details": "client.addFilePanel in index.client.tsx for pdf, docx, doc, xlsx, xls, pptx and ppt files."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs LibreOffice and Poppler on the daemon host to convert and render the document you open; on Windows without LibreOffice it uses Word or PowerPoint through PowerShell.",
+        "details": "execFile/spawn without a shell in server/converter.ts, server/pdf-renderer.ts and server/tools.ts. server/ms-office-com.ts runs a fixed PowerShell script and passes the file paths through environment variables."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files and cache",
+        "summary": "Reads the document you open and keeps converted copies in a 256 MB cache under ~/.paseo/cache/office-reader.",
+        "details": "handleOpenDocument in server/handlers.ts reads the path from the file panel. Temporary LibreOffice profiles and output folders in the system temp folder are deleted after each conversion; the cache evicts oldest files first."
+      }
+    ]
+  }
+}

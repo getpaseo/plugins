@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wvliteam/paseo-hook-actions.git",
-    "commit": "87d4dbb90854840ebc7201b3cce2c5834d84c428",
-    "tag": "v0.1.2"
+    "commit": "8471ea1ddcac54f9208c1e23c89c7668272bdafc",
+    "tag": "v0.1.3"
   },
   "repository": {
     "url": "https://github.com/wvliteam/paseo-hook-actions",
-    "commit": "87d4dbb90854840ebc7201b3cce2c5834d84c428"
+    "commit": "8471ea1ddcac54f9208c1e23c89c7668272bdafc"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-30T08:56:25Z",
   "submittedBy": "wvliteam",
   "publishedAt": "2026-11-30T10:03:24Z",
-  "reviewedAt": "2026-12-02T12:02:18Z",
+  "reviewedAt": "2026-12-04T04:01:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4087",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4356",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 87d4dbb is the v0.1.2 tag and current main, and descends directly from the previous pin ab9f3c6."
+        "summary": "The pinned commit 8471ea1 is the v0.1.3 tag and current main, and descends directly from the previous pin 87d4dbb."
       },
       {
         "id": "dependencies",
@@ -43,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "This update shows the progress and result of each automatic rule run as a status entry in the agent timeline; it adds no new network, file or command access."
+        "summary": "This update adds a user-triggered webhook test, history retention limits and settings editor improvements; it adds no new dependencies, commands or file locations."
       }
     ],
     "capabilities": [
@@ -62,8 +62,8 @@
       {
         "id": "cap.network",
         "label": "Webhook notifications",
-        "summary": "Sends notification requests to webhook URLs you configure, without following redirects.",
-        "details": "fetch with redirect: \"manual\" in server/feedback.ts; headers can reference daemon environment variables by name."
+        "summary": "Sends notification requests to webhook URLs you configure, and a test request when you press the test button, without following redirects.",
+        "details": "fetch with redirect: \"manual\" in server/feedback.ts (deliverFeedback and testWebhookTarget, the targets.test-webhook RPC); headers can reference daemon environment variables by name."
       },
       {
         "id": "cap.session-config",
@@ -80,8 +80,8 @@
       {
         "id": "cap.filesystem",
         "label": "Plugin data files",
-        "summary": "Stores recovery journals, locks and recent execution history in its own plugin data folder.",
-        "details": "plugin-data/paseo-turn-limit-recovery/ with 0600 files and 0700 directories; request journals older than 30 days are pruned."
+        "summary": "Stores recovery journals, locks and recent execution history in its own plugin data folder, and prunes old history there.",
+        "details": "plugin-data/paseo-turn-limit-recovery/ with 0600 files and 0700 directories; request journals older than 30 days are pruned, and periodic maintenance keeps up to 100 unprotected history records per agent within 30 days (server/hook-runner.ts)."
       }
     ]
   }

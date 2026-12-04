@@ -1,0 +1,73 @@
+{
+  "id": "redrob-labs/redrob-code",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/redrob-labs/redrob-code.git",
+    "commit": "200821a393616f003b2877b5782621734e38d1e4",
+    "pluginPath": "packages/paseo"
+  },
+  "repository": {
+    "url": "https://github.com/redrob-labs/redrob-code",
+    "commit": "200821a393616f003b2877b5782621734e38d1e4"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-04T08:02:40Z",
+  "submittedBy": "its-janghoon",
+  "publishedAt": "2026-12-04T08:02:40Z",
+  "reviewedAt": "2026-12-04T10:02:34Z",
+  "listing": {
+    "name": "Redrob Code",
+    "description": "Adds Redrob Code as an agent provider in Paseo, so you can run it in chats and worktrees with models billed to your Redrob console workspace."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4406",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 200821a on redrob-labs/redrob-code in packages/paseo, the revision the submitter asked to have reviewed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no dependencies and no install or build step; it imports only the Paseo plugin SDK provided by the host."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests itself; prompts and tool results go to the Redrob Code command, as the overview explains."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin is one short readable TypeScript file with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.provider",
+        "label": "Agent provider",
+        "summary": "Adds Redrob Code as an agent provider in Paseo.",
+        "details": "index.server.ts registers provider id redrob through runAcpProvider from the Paseo plugin SDK."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Runs Redrob Code",
+        "summary": "Starts the redrob command on the daemon machine for each Redrob Code agent session.",
+        "details": "The command is [redrob, \"acp\"]. The plugin uses the first existing path among ~/.redrob/bin, /Applications/Redrob Code.app, ~/Applications/Redrob Code.app or %LOCALAPPDATA%\\Redrob\\bin, and otherwise redrob from PATH. The SDK starts it with an argument array."
+      },
+      {
+        "id": "cap.external-ai",
+        "label": "Sends work to Redrob",
+        "summary": "Prompts and tool results go to Redrob Code, which calls models through the user's Redrob console workspace."
+      }
+    ]
+  }
+}

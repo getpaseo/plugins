@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/datawise.git",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49",
-    "tag": "v0.7.0"
+    "commit": "129c7820c01d0889423fffbb18c8906de83816de"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/datawise",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49"
+    "commit": "129c7820c01d0889423fffbb18c8906de83816de"
   },
   "categories": [
     "workspaces",
@@ -18,5 +17,17 @@
   "submittedAt": "2026-11-06T09:01:59Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-06T09:01:59Z",
-  "reviewedAt": "2026-11-14T18:02:08Z"
+  "reviewedAt": "2026-12-04T12:38:45Z",
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "release-gates",
+        "summary": "Draft source update. Rendered UI and disposable-host verification remain pending; do not publish yet."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
+  }
 }

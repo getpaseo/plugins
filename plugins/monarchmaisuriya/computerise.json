@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0",
-    "tag": "v0.8.0"
+    "commit": "69735fa04a63d398e82b34e0e9a7b3162f34ba6d"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0"
+    "commit": "69735fa04a63d398e82b34e0e9a7b3162f34ba6d"
   },
   "categories": [
     "extras"
@@ -16,10 +15,22 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-11-13T09:02:19Z",
+  "reviewedAt": "2026-12-04T12:38:45Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
     ]
+  },
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "release-gates",
+        "summary": "Draft source update. Rendered UI and disposable-host verification remain pending; do not publish yet."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
   }
 }

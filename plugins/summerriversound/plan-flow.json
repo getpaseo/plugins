@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/plan-flow.git",
-    "commit": "4748659f2bf203174931c8899e99a5238e4d205e",
+    "commit": "0287aa1ad45ae5bb4c65dd2dcece5996589943ed",
     "pluginPath": "paseo",
-    "tag": "paseo-v0.1.0"
+    "tag": "paseo-v0.1.1"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/plan-flow",
-    "commit": "4748659f2bf203174931c8899e99a5238e4d205e"
+    "commit": "0287aa1ad45ae5bb4c65dd2dcece5996589943ed"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,72 @@
   "submittedAt": "2026-11-28T08:35:44Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-28T08:36:07Z",
-  "reviewedAt": "2026-11-28T10:03:02Z"
+  "reviewedAt": "2026-12-04T08:01:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4390",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 0287aa1 in the paseo directory, which annotated tag paseo-v0.1.1 on SummerRiversound/plan-flow identifies; it descends from the previously reviewed paseo-v0.1.0 commit 4748659."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies or install step; its lockfile lists only development tools from registry.npmjs.org."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests itself; model calls go through the Claude Code command, as the overview explains."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Runs Claude Code",
+        "summary": "After an agent's turn, runs the claude command on the daemon machine with no tools to update that agent's plan board.",
+        "details": "server/ask.ts spawns claude through spawnProcess with an argument array and no shell: --print --safe-mode --setting-sources '' --strict-mcp-config --no-session-persistence --tools ''. Haiku with a 90 s timeout per turn; Sonnet with a 120 s timeout for reshaping, capped at $2 per agent. Three failed calls in a row pause calls for 15 minutes."
+      },
+      {
+        "id": "cap.external-ai",
+        "label": "Sends turns to Anthropic",
+        "summary": "Sends each turn's request, answer, commands and tool output excerpts to Anthropic through Claude Code, billed to the agent's Claude account.",
+        "details": "The prompt is written to the claude process on stdin. Reshaping calls send a short log of the newest 2,000 timeline entries. Background agents are skipped."
+      },
+      {
+        "id": "cap.process-env",
+        "label": "Reads agent account settings",
+        "summary": "Lists running processes to find which Claude account an agent uses, and reads only that account's two configuration variables.",
+        "details": "server/ask.ts runs execFile('ps', ['axeww', '-o', 'command=']) before each model call, finds the line with PASEO_AGENT_ID=<agent id>, and keeps only CLAUDE_CONFIG_DIR and CLAUDE_SECURESTORAGE_CONFIG_DIR. The process table is not stored or logged."
+      },
+      {
+        "id": "cap.agent-hooks",
+        "label": "Agent hooks",
+        "summary": "Watches agent turns and adds a marker variable to Claude agent sessions so a companion Claude Code plugin stays inactive.",
+        "details": "agent.open.before sets PLAN_FLOW_PASEO=1 for provider claude only; agent.turn.before and agent.turn.after queue the planner."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Saves boards",
+        "summary": "Saves the newest 50 plan boards in plugin-data/plan-flow inside the daemon's Paseo home.",
+        "details": "server/store.ts writes boards.json through a temporary file and rename. The last model failure reason (up to 200 characters) is saved for the panel."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Plan panel",
+        "summary": "Adds a plan panel in the Explorer, a pill above agent composers, a Command Center item and a workspace row badge."
+      }
+    ]
+  }
 }

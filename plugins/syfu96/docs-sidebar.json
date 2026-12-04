@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "2b38711453e6258c8f9efd1c51820c526652ce7a",
-    "tag": "v1.6.15"
+    "commit": "f0deecb9dde8dc47972319018684db481e5be6f0",
+    "tag": "v1.6.16"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "2b38711453e6258c8f9efd1c51820c526652ce7a"
+    "commit": "f0deecb9dde8dc47972319018684db481e5be6f0"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T16:15:00Z",
+  "reviewedAt": "2026-12-04T04:02:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4299",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4364",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.15 resolves to the pinned commit 2b38711, which descends from the previous pin 133e9df (v1.6.14)."
+        "summary": "Annotated tag v1.6.16 resolves to the pinned commit f0deecb, which descends from the previous pin 2b38711 (v1.6.15)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.15 adds a 37-second demo video in English and Chinese, a README GIF that shows the native file-tab vs Docs-sidebar behavior, and a 16:9 overview image. It updates the marketplace media order and the README/overviews. Runtime code and dependencies are unchanged.",
-        "details": "Compared 133e9df..2b38711: 10 files changed, 13 insertions, 7 deletions. Adds assets/demo.mp4, assets/demo-zh.mp4, assets/demo-quote.gif and assets/overview.png; updates paseo-plugin.json (media order), README.md, OVERVIEW.md, OVERVIEW.zh-CN.md and version-only package files. client/ and server/ are unchanged."
+        "summary": "Version 1.6.16 adds a toolbar switch between Chinese and English for the sidebar, the quote card and side chat, and the default language of new quote chats; the choice is saved per explorer tab and defaults to Chinese. Server code, dependencies, the manifest and the build are unchanged.",
+        "details": "Compared 2b38711..f0deecb: 21 files changed, 775 insertions, 125 deletions. Adds client/i18n.ts (static zh/en string tables and an English mapping for known error messages) and client/i18n-react.tsx, and replaces hard-coded strings in docs-panel.tsx, web.ts, preview.tsx, doc-quote.ts, file-tree.tsx, doc-drawer.tsx and markdown-math.ts. Quote markup only interpolates fixed table strings. state.ts adds a language field. The HTML preview sandbox and content security policy are unchanged. Also adds a promo/ folder of marketing files that the plugin does not load, plus README, OVERVIEW and version-only package changes. server/ and shared/ are unchanged."
       }
     ],
     "capabilities": [
@@ -71,19 +71,19 @@
   },
   "listing": {
     "media": [
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/demo.mp4",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/overview.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-quote.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-quote-model.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-quote-table.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-md.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-search.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-documents.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-html.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-html-interactive.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-html-select.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-word.png",
-      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@2b38711453e6258c8f9efd1c51820c526652ce7a/assets/screenshot-file-tree.png"
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/demo.mp4",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/overview.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-quote.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-quote-model.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-quote-table.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-md.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-search.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-documents.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-html.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-html-interactive.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-html-select.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-word.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@f0deecb9dde8dc47972319018684db481e5be6f0/assets/screenshot-file-tree.png"
     ]
   }
 }

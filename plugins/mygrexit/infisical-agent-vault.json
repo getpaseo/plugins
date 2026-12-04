@@ -1,14 +1,15 @@
 {
   "id": "mygrexit/infisical-agent-vault",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/mygrexit/paseo-infisical-agent-vault.git",
-    "commit": "6c464304d7a6741e9fa13b770a6b45487cc44e5d",
-    "tag": "v1.0.1"
+    "kind": "npm",
+    "package": "paseo-infisical-agent-vault",
+    "version": "1.1.1",
+    "resolved": "https://registry.npmjs.org/paseo-infisical-agent-vault/-/paseo-infisical-agent-vault-1.1.1.tgz",
+    "integrity": "sha512-UqMkcUPF3HBid3bz5r3m1tiVeoMOWyXf8Ap9a3vMw1ThgNK/U4G6lqD1nrt1DV2VHCHqCzvADEQJfFosToL4MQ=="
   },
   "repository": {
     "url": "https://github.com/mygrexit/paseo-infisical-agent-vault",
-    "commit": "6c464304d7a6741e9fa13b770a6b45487cc44e5d"
+    "commit": "fcb518d8abe2bb0a081e92cd07a0481abddd033e"
   },
   "categories": [
     "workspaces",

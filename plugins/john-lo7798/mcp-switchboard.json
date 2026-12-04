@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/john-lo7798/paseo-mcp-switchboard.git",
-    "commit": "3dd222cc093f4bf22f659a103265f818ed9ce67f"
+    "commit": "610124dcbb4ef9f10a924bf892083d4366b3db04",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/john-lo7798/paseo-mcp-switchboard",
-    "commit": "3dd222cc093f4bf22f659a103265f818ed9ce67f"
+    "commit": "610124dcbb4ef9f10a924bf892083d4366b3db04"
   },
   "categories": [
     "utils"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-02T08:18:27Z",
   "submittedBy": "john-lo7798",
   "publishedAt": "2026-12-02T10:02:22Z",
-  "reviewedAt": "2026-12-03T04:30:00Z",
+  "reviewedAt": "2026-12-04T04:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4178",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4366",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 3dd222c on main, which is tag v0.4.0 plus updated screenshots."
+        "summary": "Reviewed tree is pinned to commit 610124d, tag v0.5.0, which descends from the previously reviewed 0.4.0 commit."
       },
       {
         "id": "dependencies",
-        "summary": "Three runtime dependencies (smol-toml, oauth4webapi, @resvg/resvg-wasm) install from the lockfile with install scripts disabled."
+        "summary": "Three runtime dependencies (smol-toml, oauth4webapi, @resvg/resvg-wasm) install from the unchanged lockfile with install scripts disabled."
       },
       {
         "id": "obfuscation",

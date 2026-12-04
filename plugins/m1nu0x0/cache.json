@@ -1,0 +1,69 @@
+{
+  "id": "m1nu0x0/cache",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/M1nu0x0/paseo-cache-plugin.git",
+    "commit": "b002d2d70b1309df5436af3bff26e51b302e7992"
+  },
+  "repository": {
+    "url": "https://github.com/M1nu0x0/paseo-cache-plugin",
+    "commit": "b002d2d70b1309df5436af3bff26e51b302e7992"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T05:48:59Z",
+  "submittedBy": "M1nu0x0",
+  "publishedAt": "2026-12-04T08:01:21Z",
+  "reviewedAt": "2026-12-04T08:01:21Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4394",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit b002d2d on M1nu0x0/paseo-cache-plugin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only or provided by Paseo, and there are no install or build scripts."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests; the daemon sends only token counts and timestamps to the app."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Agent transcripts",
+        "summary": "Reads Claude and Codex session transcripts on the daemon host to count prompt cache tokens; it writes nothing.",
+        "details": "server/agents.ts finds <session>.jsonl under $CLAUDE_CONFIG_DIR/projects or $CODEX_HOME/sessions; server/usage.ts reads only the usage fields of each line."
+      },
+      {
+        "id": "cap.app-internals",
+        "label": "Paseo internals",
+        "summary": "Lists agents by reading Paseo's own agent records, which is not a public plugin API, so a Paseo update can stop the pills from showing.",
+        "details": "listAgents in server/agents.ts reads $PASEO_HOME/agents/**/*.json (default ~/.paseo/agents)."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Composer pill",
+        "summary": "Adds a pill to each Claude and Codex agent's composer showing cache hit rate and TTL, refreshed every 15 seconds.",
+        "details": "client.addComposerPill in index.client.tsx, polling the cache.stats RPC."
+      }
+    ]
+  }
+}

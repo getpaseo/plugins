@@ -1,0 +1,74 @@
+{
+  "id": "fanqingxuan/codex-conversations",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/fanqingxuan/paseo-codex-conversations.git",
+    "commit": "234b088126c866c3fd1c97ae784d3a32d03e1536",
+    "tag": "v1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/fanqingxuan/paseo-codex-conversations",
+    "commit": "234b088126c866c3fd1c97ae784d3a32d03e1536"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-04T02:05:38Z",
+  "submittedBy": "fanqingxuan",
+  "publishedAt": "2026-12-04T04:01:16Z",
+  "reviewedAt": "2026-12-04T04:01:16Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4348",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 234b088 on fanqingxuan/paseo-codex-conversations, tagged v1.1.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only, and there are no install or build scripts."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no external network requests; it uses only your existing Paseo connections."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar view",
+        "summary": "Adds a conversations sidebar view and a sidebar layout settings screen.",
+        "details": "client.addSidebarView and client.addSettingsScreen in index.client.tsx; layout is stored as device-scoped plugin settings in shared/preferences.ts."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Archives conversations",
+        "summary": "Archives a conversation, or a project's finished conversations, after you confirm; running chats and chats waiting for permission are skipped.",
+        "details": "archiveConversations in client/archive.ts calls agent.archive() through paseo.agents.ref."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies a conversation's deep link, working directory or user and assistant messages as Markdown to the clipboard when you choose it.",
+        "details": "client/copy.ts pages the conversation timeline and keeps only user_message and assistant_message text."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Opens a project's folder in the file manager on the daemon machine when you choose Open directory.",
+        "details": "server/open-directory.ts checks the project ID against paseo.projects.list, then spawns explorer.exe, open or xdg-open with the folder path and no shell."
+      }
+    ]
+  }
+}

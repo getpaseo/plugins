@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "7f17f4fcdc7e19bea1b2d105ffb6744772cf4946",
-    "tag": "v0.3.2"
+    "commit": "39f85303d9298514e2c334d13ce3851d0199fda2",
+    "tag": "v0.3.3"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "7f17f4fcdc7e19bea1b2d105ffb6744772cf4946"
+    "commit": "39f85303d9298514e2c334d13ce3851d0199fda2"
   },
   "categories": [
     "sidebar",
@@ -17,36 +17,26 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-03T18:02:00Z",
+  "reviewedAt": "2026-12-04T10:30:00Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4311",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4404",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "overview",
-        "summary": "The plugin's overview does not yet describe event tasks or their local webhook listener; the README and the capabilities below describe them."
-      },
-      {
-        "id": "inspection-scope",
-        "summary": "All changed server and shared code was read; the client UI changes were searched for network, storage and code-execution use, not read line by line.",
-        "details": "Compared 14afbfd4 (v0.2.1) with 7f17f4fc (v0.3.2): 53 files, about 2,800 added lines. Server, shared, manifest and package files were read in full."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 7f17f4f is tagged v0.3.2 in the author's repository and descends from the previous pin 14afbfd (v0.2.1)."
+        "summary": "The pinned commit 39f8530 is tagged v0.3.3 in the author's repository and descends from the previous pin 7f17f4f (v0.3.2)."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies are unchanged since v0.2.1; the lockfile changes only the package version and the build installs with scripts disabled."
+        "summary": "Dependencies are unchanged since v0.3.2; the lockfile changes only the package version and the build installs with scripts disabled."
       },
       {
         "id": "obfuscation",
@@ -54,7 +44,16 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 0.2.2 to 0.3.2 add event tasks started by webhooks, new GitHub pull requests or issues, or a finished turn in the Bot's chat, plus Windows filename fixes and shared schedule result cards."
+        "summary": "Version 0.3.3 lets schedules use the provider's default permissions when the provider offers no permission modes, and manual runs confirm their start without waiting for the run to finish."
+      },
+      {
+        "id": "client-review",
+        "summary": "The client changes from v0.2.1 to v0.3.3 were read file by file; they are interface code that calls the plugin's own RPC and opens only Hub links returned by the host.",
+        "details": "17 client files changed from 14afbfd4 to 7f17f4fc and 2 from 7f17f4fc to 39f85303. No fetch, storage or code execution was added. Event task secrets are fetched from the host for the connection screen, shown masked, and copied only when you press Copy."
+      },
+      {
+        "id": "overview",
+        "summary": "The author's overview now describes event tasks, the loopback webhook listener and webhook authentication."
       }
     ],
     "capabilities": [
@@ -62,7 +61,7 @@
         "id": "cap.agents",
         "label": "Bot agents and delegation",
         "summary": "Starts bot chats, scheduled and event-triggered agents, and delegated subagent sessions with each bot's saved provider, model and permission mode.",
-        "details": "index.server.ts, server/delegations.ts and server/event-worker.ts create agents through the Paseo API. A scheduled or event run that asks for a permission is cancelled and reported to the bot's chat."
+        "details": "index.server.ts, server/delegations.ts and server/event-worker.ts create agents through the Paseo API. A scheduled or event run that asks for a permission is cancelled and reported to the bot's chat. For a provider that offers no permission modes, a schedule runs with that provider's default permissions."
       },
       {
         "id": "cap.local-server",

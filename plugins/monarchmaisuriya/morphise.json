@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "1e1eddb38daba2a3baad9b85d884d7d570eb4fae"
+    "commit": "111f2202fbe929c3c6b5e6bc1729af83ec9da840",
+    "tag": "v0.122.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "1e1eddb38daba2a3baad9b85d884d7d570eb4fae"
+    "commit": "111f2202fbe929c3c6b5e6bc1729af83ec9da840"
   },
   "categories": [
     "sidebar",
@@ -22,8 +23,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "release-gates",
-        "summary": "Draft source update. Rendered UI and disposable-host verification remain pending; do not publish yet."
+        "id": "pending-registry-review",
+        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
       }
     ],
     "passed": [],

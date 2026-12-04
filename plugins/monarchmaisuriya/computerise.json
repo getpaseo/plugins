@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "69735fa04a63d398e82b34e0e9a7b3162f34ba6d"
+    "commit": "0a9468f14c9fc6d707b1a9b72a703ffe84b2dea4",
+    "tag": "v0.8.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "69735fa04a63d398e82b34e0e9a7b3162f34ba6d"
+    "commit": "0a9468f14c9fc6d707b1a9b72a703ffe84b2dea4"
   },
   "categories": [
     "extras"
@@ -26,8 +27,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "release-gates",
-        "summary": "Draft source update. Rendered UI and disposable-host verification remain pending; do not publish yet."
+        "id": "pending-registry-review",
+        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
       }
     ],
     "passed": [],

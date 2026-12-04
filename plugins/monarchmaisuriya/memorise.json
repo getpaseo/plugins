@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "4783a9a7641ec2d230a48340ad4aab30e61bffe4"
+    "commit": "f91f62129709cdec34fd6e601c411f31bae9c4bb",
+    "tag": "v0.17.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "4783a9a7641ec2d230a48340ad4aab30e61bffe4"
+    "commit": "f91f62129709cdec34fd6e601c411f31bae9c4bb"
   },
   "categories": [
     "extras"
@@ -26,8 +27,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "release-gates",
-        "summary": "Draft source update. Rendered UI and disposable-host verification remain pending; do not publish yet."
+        "id": "pending-registry-review",
+        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
       }
     ],
     "passed": [],

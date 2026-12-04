@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "33b65b72ef1bb13b33efdcf0cfc43b0ccdafbbb7"
+    "commit": "1140289e1d03a164d074b1143d5e5699f0ee207c",
+    "tag": "v2.11.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "33b65b72ef1bb13b33efdcf0cfc43b0ccdafbbb7"
+    "commit": "1140289e1d03a164d074b1143d5e5699f0ee207c"
   },
   "categories": [
     "orchestration",
@@ -22,8 +23,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "release-gates",
-        "summary": "Draft source update. Rendered UI and disposable-host verification remain pending; do not publish yet."
+        "id": "pending-registry-review",
+        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
       }
     ],
     "passed": [],

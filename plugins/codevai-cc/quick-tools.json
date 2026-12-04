@@ -17,16 +17,16 @@
   "submittedAt": "2026-12-01T07:47:57Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T10:03:48Z",
-  "reviewedAt": "2026-12-03T08:25:00Z",
+  "reviewedAt": "2026-12-04T06:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4221",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4368",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit exists on the source repository and tag v0.2.0 resolves to it."
+        "summary": "Pinned commit exists on the source repository and tag v0.3.1 resolves to it."
       },
       {
         "id": "dependencies",
@@ -42,7 +42,7 @@
       },
       {
         "id": "diff",
-        "summary": "Changes since v0.1.1 add a read-only skills browser that lists and reads SKILL.md files and sends a chosen skill to the agent on user action."
+        "summary": "Changes since v0.2.0 add an Agents panel that reviews, messages and dispatches other Paseo agents on user action."
       }
     ],
     "capabilities": [
@@ -69,6 +69,12 @@
         "label": "Workspace labels",
         "summary": "Adds Local or WT labels to workspaces automatically on creation and on manual sync.",
         "details": "index.server.ts registers the workspace.create.after hook and a sync RPC; server/workspace-tagger.ts lists workspaces and calls setLabel, removing the opposite label. Controlled by the autoLabelWorkspaces setting."
+      },
+      {
+        "id": "cap.agent-collaboration",
+        "label": "Other agents and worktrees",
+        "summary": "Reads other agents' recent conversation, sends them messages, and creates agents or new worktree workspaces when you press the panel's send or dispatch buttons.",
+        "details": "server/agents-service.ts uses paseo.agents.list, agents.ref(id).timeline.refetch for snapshots, agents.ref(id).send, workspaces.create (branch-off worktree) and workspaces.ref(id).agents.create with a host agent profile or the provider, model and mode chosen in the panel. client/agents-panel.tsx calls these only from Send Now, handoff and dispatch buttons."
       }
     ]
   }

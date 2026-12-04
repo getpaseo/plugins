@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "f0deecb9dde8dc47972319018684db481e5be6f0",
-    "tag": "v1.6.16"
+    "commit": "b0750215707053d344eabd1d4b9b0aecbea4db6d",
+    "tag": "v1.6.17"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "f0deecb9dde8dc47972319018684db481e5be6f0"
+    "commit": "b0750215707053d344eabd1d4b9b0aecbea4db6d"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-04T04:02:00Z",
+  "reviewedAt": "2026-12-04T06:15:20Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.16 resolves to the pinned commit f0deecb, which descends from the previous pin 2b38711 (v1.6.15)."
+        "summary": "Annotated tag v1.6.17 resolves to the pinned commit b075021, which descends from the previous pin f0deecb (v1.6.16)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.16 adds a toolbar switch between Chinese and English for the sidebar, the quote card and side chat, and the default language of new quote chats; the choice is saved per explorer tab and defaults to Chinese. Server code, dependencies, the manifest and the build are unchanged.",
-        "details": "Compared 2b38711..f0deecb: 21 files changed, 775 insertions, 125 deletions. Adds client/i18n.ts (static zh/en string tables and an English mapping for known error messages) and client/i18n-react.tsx, and replaces hard-coded strings in docs-panel.tsx, web.ts, preview.tsx, doc-quote.ts, file-tree.tsx, doc-drawer.tsx and markdown-math.ts. Quote markup only interpolates fixed table strings. state.ts adds a language field. The HTML preview sandbox and content security policy are unchanged. Also adds a promo/ folder of marketing files that the plugin does not load, plus README, OVERVIEW and version-only package changes. server/ and shared/ are unchanged."
+        "summary": "Version 1.6.17 fixes the quote chat disappearing after opening the child agent as a regular tab. The quote chat is now minimized and kept in the workspace state, then returns as a pill when the Docs panel is visible again. Runtime code only; dependencies are unchanged.",
+        "details": "Compared f0deecb..b075021: 3 files changed, 6 insertions, 4 deletions. client/web.ts changes openAgentTab to minimize the quote chat instead of discarding it before navigation; package.json and package-lock.json bump the version. server/ and shared/ are unchanged."
       }
     ],
     "capabilities": [
@@ -67,7 +67,8 @@
         "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
         "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
-    ]
+    ],
+    "reviewedAt": "2026-12-04T06:15:20Z"
   },
   "listing": {
     "media": [

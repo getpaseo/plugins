@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lerenn/paseo-playbooks.git",
-    "commit": "54087b0d540fff452a1b1f796b6c0d243f001c38",
-    "tag": "v0.185.2"
+    "commit": "acc15811e7759eb5213048342c0b0c2416730d72",
+    "tag": "v0.212.0"
   },
   "repository": {
     "url": "https://github.com/lerenn/paseo-playbooks",
-    "commit": "54087b0d540fff452a1b1f796b6c0d243f001c38"
+    "commit": "acc15811e7759eb5213048342c0b0c2416730d72"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,70 @@
   "submittedAt": "2026-11-02T17:05:43Z",
   "submittedBy": "lerenn",
   "publishedAt": "2026-11-02T17:32:32Z",
-  "reviewedAt": "2026-11-24T20:04:25Z"
+  "reviewedAt": "2026-12-04T00:40:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4339",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit acc1581 is the exact commit of tag v0.212.0 named in the submission."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The only production dependency, yaml, installs from the committed lockfile with an npm integrity hash; the lockfile is unchanged since v0.185.2 apart from the version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "changes",
+        "summary": "All runtime changes from v0.185.2 were compared; they add panel views, run recovery, limit switches, image previews and a read-only Sidekick lookup, with no new dependencies."
+      },
+      {
+        "id": "network",
+        "summary": "Remote images in Sidekick or gate text load only when you choose to show them."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent orchestration",
+        "summary": "Starts, messages and archives manager, step and Sidekick agents to run your playbooks.",
+        "details": "server/runtime.ts drives runs through the Paseo agents API; agents may run in any mode the playbook sets, including bypassPermissions."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Gives agents tools to report step results, open gates and list, cancel or restart runs.",
+        "details": "server/tools.ts; the new get_sidekick tool only lists agents, on this host or on a connected host given its serverId."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git in workspace folders and runs the script steps and admission scripts your playbooks name.",
+        "details": "server/git.ts uses execFile without a shell; script steps start with spawn in the run's worktree (server/runtime.ts, server/workspace-exec.ts). On Windows, server/script-launch.ts picks Git Bash, PowerShell or cmd by extension."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files",
+        "summary": "Reads playbooks from your projects, keeps run state in its plugin data folder, and shows images up to 5 MB from the temp folder and your workspaces.",
+        "details": "server/rich-image.ts resolves symlinks, keeps reads inside the temp folder, ~/.paseo/worktrees and listed workspace folders, and checks image bytes before returning a data URL."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspaces",
+        "summary": "Creates worktree workspaces for runs and archives them after a run ends when no unrelated agent or uncommitted change is left.",
+        "details": "server/runtime.ts archiveWorkspaceWithRun; canceled runs also keep a workspace that has unpushed commits."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Interface",
+        "summary": "Adds a Playbooks screen, sidebar entries, workspace badges and a Sidekick panel."
+      }
+    ]
+  }
 }

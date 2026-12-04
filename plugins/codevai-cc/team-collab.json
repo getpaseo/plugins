@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "323ceb281048adfc3f9a67f3f6709cce335f2840",
-    "tag": "v0.5.0"
+    "commit": "70d63d853d2c4dda5d589c83194a77edca58555b",
+    "tag": "v0.6.0"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "323ceb281048adfc3f9a67f3f6709cce335f2840"
+    "commit": "70d63d853d2c4dda5d589c83194a77edca58555b"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-03T16:15:00Z",
+  "reviewedAt": "2026-12-04T06:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4301",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4384",
     "platforms": [
       "desktop",
       "web",
@@ -35,11 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.5.0 resolves to the pinned commit 323ceb2, which descends from the previous pin 3c69f45 (v0.4.3)."
+        "summary": "Annotated tag v0.6.0 resolves to the pinned commit 70d63d8, which descends from the previous pin 323ceb2 (v0.5.0)."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies are installed; the lockfile, manifest, overview and plugin entry files are unchanged apart from the package version."
+        "summary": "No runtime dependencies are installed; the lockfile is unchanged and only the package version changed in package.json."
       },
       {
         "id": "obfuscation",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.5.0 groups the sidebar into five status buckets with an unread state, stops non-Git checkouts from being blocked as unclaimed, fails closed for notification sounds when a host's filter cannot load, and no longer treats a title copied from the prompt as a manual name."
+        "summary": "Version 0.6.0 estimates the cost of turns that report tokens without a cost from the models.dev price catalog, adds a model pricing lookup, a backfill action and price overrides, and adds a compact sidebar row menu."
       }
     ],
     "capabilities": [
@@ -65,9 +65,9 @@
       },
       {
         "id": "cap.network",
-        "label": "Git hosting APIs",
-        "summary": "Calls each discovered Gitea login's own server to look up the account's user details.",
-        "details": "GET <tea login URL>/api/v1/user with the login's token in server/host-discovery.ts; cross-host handoff may git clone from the repository remote."
+        "label": "Network requests",
+        "summary": "Calls each discovered Gitea login's own server to look up the account, and downloads the public models.dev price catalog once a day to estimate usage costs.",
+        "details": "GET <tea login URL>/api/v1/user with the login's token in server/host-discovery.ts; cross-host handoff may git clone from the repository remote. server/models-dev-pricing.ts: GET https://models.dev/api.json (no credentials, no data sent, 10 s timeout, 24 h cache in plugin-data/team-collab/models-dev-cache.json) on daemon start and from the Refresh action; on by default, can be turned off or pointed at another URL in settings."
       },
       {
         "id": "cap.filesystem",

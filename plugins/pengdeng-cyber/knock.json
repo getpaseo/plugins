@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/PengDeng-Cyber/paseo-knock.git",
-    "commit": "30e10ccdaae9ceb669d5691407e7cbc306401f98",
-    "tag": "v0.2.0"
+    "commit": "c53958fd928a1285605ecc911183326017dbf961",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/PengDeng-Cyber/paseo-knock",
-    "commit": "30e10ccdaae9ceb669d5691407e7cbc306401f98"
+    "commit": "c53958fd928a1285605ecc911183326017dbf961"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-03T05:50:52Z",
   "submittedBy": "PengDeng-Cyber",
   "publishedAt": "2026-12-03T08:15:00Z",
-  "reviewedAt": "2026-12-03T14:01:34Z",
+  "reviewedAt": "2026-12-04T02:10:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4272",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4344",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 30e10cc, which annotated tag v0.2.0 on PengDeng-Cyber/paseo-knock identifies; it descends from the previously reviewed v0.1.0 commit f15559f."
+        "summary": "Reviewed tree is pinned to commit c53958f, which annotated tag v0.2.1 on PengDeng-Cyber/paseo-knock identifies; it descends from the previously reviewed v0.2.0 commit 30e10cc."
       },
       {
         "id": "dependencies",

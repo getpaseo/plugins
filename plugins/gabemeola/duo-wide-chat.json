@@ -1,0 +1,56 @@
+{
+  "id": "gabemeola/duo-wide-chat",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/gabemeola/paseo-duo-wide-chat.git",
+    "commit": "23306f49ef7f8926819586582343929cbf20476d",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/gabemeola/paseo-duo-wide-chat",
+    "commit": "23306f49ef7f8926819586582343929cbf20476d"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T02:46:02Z",
+  "submittedBy": "gabemeola",
+  "publishedAt": "2026-12-04T04:01:34Z",
+  "reviewedAt": "2026-12-04T04:01:34Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4358",
+    "platforms": [
+      "ios"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 23306f4, tagged v1.0.0 on gabemeola/paseo-duo-wide-chat."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Nothing is installed: the plugin has no runtime dependencies and no install or build scripts.",
+        "details": "package.json lists only devDependencies used for type checks and the author's own tests."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests and stores no data."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "App layout",
+        "summary": "On the iPhone Duo cover screen, changes Paseo's internal window layout so chats use the full width, and adds a Status page in plugin settings.",
+        "details": "client/engine.ts finds Paseo's window geometry state through React internals and publishes a copy without the vertical bar on workspace screens; it restores the original on any mismatch. index.client.tsx adds an invisible sidebar header item and a settings screen."
+      }
+    ]
+  }
+}

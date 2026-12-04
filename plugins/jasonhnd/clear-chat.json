@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "7c04cb9c1234b734cf659aee34e174d14c69b6c6",
-    "tag": "v0.18.2.3"
+    "commit": "9d8acb1db5b6734db623ca362332c381b0f91e2b",
+    "tag": "v0.19.1.2"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "7c04cb9c1234b734cf659aee34e174d14c69b6c6"
+    "commit": "9d8acb1db5b6734db623ca362332c381b0f91e2b"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-03T08:30:00Z",
+  "reviewedAt": "2026-12-04T06:20:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-card.png",
@@ -30,23 +30,27 @@
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/7c04cb9c1234b734cf659aee34e174d14c69b6c6/docs/images/f-03-week-decisions.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/7c04cb9c1234b734cf659aee34e174d14c69b6c6/docs/images/f-04-answer-receipt.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/7c04cb9c1234b734cf659aee34e174d14c69b6c6/docs/images/f-05-last-time.png",
-      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/7c04cb9c1234b734cf659aee34e174d14c69b6c6/docs/images/f-06-reminder-settings.png"
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/7c04cb9c1234b734cf659aee34e174d14c69b6c6/docs/images/f-06-reminder-settings.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-07-send-answered.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-09-approvals.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-10-subagent.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-11-decided-here.png"
     ],
     "translations": {
       "zh-CN": {
         "name": "Clear Chat",
-        "description": "回答卡片：回复里有字母选项题时，用卡片选题或自己写答案，预览后发送，5 秒内可以撤销；侧栏数出还在等回答的对话，卡片上方写你最后说的话和这一轮做了什么；「我说的话」可以按周列出一周的决定，复制为 Markdown 或 CSV；答完留一条回执；同一项目里同一道题会写上次怎么答；题一直没答会在 30 分钟后、可选 2 小时后再提醒，可以设静音时段，也可以「今天不再提醒」。不绘制对话。"
+        "description": "回答卡片：回复里有字母选项题时，用卡片选题或自己写答案，预览后发送；「发送前留 5 秒撤销」打开时（默认打开）5 秒内可以撤销；还没答完时可以先只发已答的题；一道题可以勾多个答案；「答题队列」按先后一次一张卡片列出所有在等的对话；待审批的请求和子代理的题也算在等，侧栏会数出来；卡片上方写你最后说的话、这一轮做了什么和这个对话已经定过的事；答完留一条回执，并补上回答后那一轮做了什么；「我说的话」可以按周列出一周的决定，复制为 Markdown 或 CSV；同一项目里同一道题会写上次怎么答；题一直没答会在 30 分钟后、可选 2 小时后再提醒；agent 可以用一个只读工具查这个项目已经定过的事。不绘制对话。"
       },
       "ja": {
         "name": "Clear Chat",
-        "description": "回答カード：返信にアルファベットの選択肢があるとき、カードで選ぶか自分で書き、プレビューして送信します。送信は 5 秒以内なら取り消せます。サイドバーに回答待ちの会話数を出し、カードの上に最後に送ったメッセージとこのターンの内容を表示します。「自分の発言」では 1 週間の決定を Markdown または CSV としてコピーでき、回答後は受領表示が残り、同じプロジェクトの同じ質問には前回の回答が出ます。回答待ちが続くと 30 分後、任意で 2 時間後にもう一度通知し、通知しない時間帯と「今日は再通知しない」を設定できます。会話は描きません。"
+        "description": "回答カード：返信にアルファベットの選択肢があるとき、カードで選ぶか自分で書き、プレビューして送信します。「送信前に 5 秒間の取り消しを設ける」がオンのとき（既定）は 5 秒以内なら取り消せます。まだ答えていない質問があっても、答えた分だけを先に送れます。1 つの質問に複数の答えを選べます。「回答キュー」では回答待ちの会話を古い順に 1 枚ずつ表示します。承認待ちのリクエストと子エージェントの質問も回答待ちとして数え、サイドバーに表示します。カードの上に最後に送ったメッセージ、このターンの内容、この会話で決めたことを表示します。回答後は受領表示が残り、回答の次のターンで何をしたかも追加されます。「自分の発言」では 1 週間の決定を Markdown または CSV としてコピーでき、同じプロジェクトの同じ質問には前回の回答が出ます。回答待ちが続くと 30 分後、任意で 2 時間後にもう一度通知します。エージェントは読み取り専用のツールで、このプロジェクトで決めたことを調べられます。会話は描きません。"
       }
     }
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4217",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4392",
     "platforms": [
       "desktop",
       "web",
@@ -57,11 +61,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.18.2.3 resolves to the pinned commit 7c04cb9, which descends from the previous pin 52a80ae."
+        "summary": "Annotated tag v0.19.1.2 resolves to the pinned commit 9d8acb1, which descends from the previous pin 7c04cb9."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; the install script and lockfile are unchanged apart from the package version."
+        "summary": "No runtime dependencies; the install script is unchanged and the lockfile only moves the development-only Paseo packages to 0.19.1."
       },
       {
         "id": "obfuscation",
@@ -69,15 +73,15 @@
       },
       {
         "id": "remote-code",
-        "summary": "The new sidebar counts, card context, weekly ledger, receipts, last-answer hint and reminders add no network requests, subprocesses, eval or remote code."
+        "summary": "The Answer queue, approval and sub-agent rows, decision lines, turn outcomes and the project decisions tool add no network requests, subprocesses, eval or remote code."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Conversation history",
-        "summary": "Reads the messages you sent and agent replies across this host's conversations to build the calendar, search, decisions, unanswered counts and last-answer hints.",
-        "details": "Paseo timeline API plus a read-only node:sqlite read of Hermes state.db files under ~/.hermes (server/history-reader.ts, server/search-timeline.ts, server/unanswered-questions.ts, server/decision-recall.ts). Decisions now record the conversation's working directory as the project."
+        "summary": "Reads the messages you sent, agent replies, pending permission requests and sub-agent questions across this host's conversations to build the calendar, search, decisions, waiting list and counts, last-answer hints and answer receipts.",
+        "details": "Paseo timeline API plus a read-only node:sqlite read of Hermes state.db files under ~/.hermes (server/history-reader.ts, server/search-timeline.ts, server/unanswered-questions.ts, server/decision-recall.ts). Decisions now record the conversation's working directory as the project. Permission requests are observed through agent.permission.before/after hooks, which never answer them (server/pending-approvals.ts); turn outcomes are read from the timeline after a card send (server/answer-outcomes.ts)."
       },
       {
         "id": "cap.filesystem",
@@ -88,14 +92,20 @@
       {
         "id": "cap.notifications",
         "label": "Paseo notifications",
-        "summary": "Sends a Paseo notification when a recent conversation's latest reply is waiting for an answer to lettered questions, with reminders after 30 minutes and optionally 2 hours; settings turn them off or add quiet hours.",
-        "details": "server.notifications.send with the conversation title, question count and first question, opening that agent (server/question-notifications.ts, shared/question-notifications.ts); scans about once a minute and after a turn ends. Announced-reply identities and reminder times are kept in <PASEO_HOME>/plugin-data/clear-chat/question-notifications.json (server/question-notification-state.ts)."
+        "summary": "Sends a Paseo notification when a recent conversation's latest reply is waiting for an answer to lettered questions, with reminders after 30 minutes and optionally 2 hours; settings turn them off or add quiet hours. An optional notification for new approval requests is off by default.",
+        "details": "server.notifications.send with the conversation title, question count and first question, opening that agent (server/question-notifications.ts, shared/question-notifications.ts); scans about once a minute and after a turn ends. Announced-reply identities and reminder times are kept in <PASEO_HOME>/plugin-data/clear-chat/question-notifications.json (server/question-notification-state.ts). Approval notifications: server/pending-approvals.ts, only when showApprovalNotifications is on."
       },
       {
         "id": "cap.ui",
         "label": "Answer card and screens",
-        "summary": "Adds an answer card with context lines, a receipt and a last-answer hint, sidebar waiting counts, a What I said screen with a weekly decision ledger, and a settings page; a send can be undone for five seconds.",
-        "details": "client/components/option-card.tsx, client/unanswered-badges.ts, client/answer-receipt.ts, client/components/my-messages-decision-week.tsx, client/settings-page.tsx. Copy as Markdown and Copy as CSV use the clipboard only."
+        "summary": "Adds an answer card with context lines, earlier decisions, partial send, several-answer questions, a receipt and a last-answer hint, an Answer queue screen, sidebar waiting counts, a What I said screen with a weekly decision ledger, and a settings page; a send can be undone for five seconds.",
+        "details": "client/components/option-card.tsx, client/unanswered-badges.ts, client/answer-receipt.ts, client/components/my-messages-decision-week.tsx, client/settings-page.tsx. Copy as Markdown and Copy as CSV use the clipboard only. client/components/answer-queue-screen.tsx, client/components/conversation-decisions.tsx."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tool",
+        "summary": "Gives interactive agents a read-only tool, clear_chat_project_decisions, that returns your recorded decisions for the agent's project (last 90 days by default); a setting turns it off.",
+        "details": "Attached in the agent.open.before hook for interactive opens only, without system prompt text (server/project-decisions-tool.ts). Matches decisions by the agent's working directory; the agent's provider receives the returned text."
       }
     ]
   }

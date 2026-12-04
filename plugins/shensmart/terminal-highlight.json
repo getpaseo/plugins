@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/shensmart/terminal-highlight.git",
-    "commit": "68a4ea218bb19bd694725c052cc03bb8168ac116",
-    "tag": "v0.0.2"
+    "commit": "e02138db8beda1b3b58df78934175d2fb5c4aa74",
+    "tag": "v0.0.3"
   },
   "repository": {
     "url": "https://github.com/shensmart/terminal-highlight",
-    "commit": "68a4ea218bb19bd694725c052cc03bb8168ac116"
+    "commit": "e02138db8beda1b3b58df78934175d2fb5c4aa74"
   },
   "categories": [
     "utils"
@@ -16,14 +16,14 @@
   "submittedAt": "2026-12-01T07:45:47Z",
   "submittedBy": "shensmart",
   "publishedAt": "2026-12-01T12:02:10Z",
-  "reviewedAt": "2026-12-01T12:02:10Z",
+  "reviewedAt": "2026-12-04T06:01:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3903",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4371",
     "notes": [],
     "passed": [
-      { "id": "integrity", "summary": "Reviewed tree is pinned to commit 68a4ea21, which tag v0.0.2 identifies." },
+      { "id": "integrity", "summary": "Reviewed tree is pinned to commit e02138db, which tag v0.0.3 identifies." },
       { "id": "dependencies", "summary": "No runtime npm dependencies; development packages are fixed by package-lock.json and the Python re2 package is pinned with hashes." },
       { "id": "obfuscation", "summary": "Plain TypeScript and Python source with no bundled, minified, or obfuscated code." },
       { "id": "network", "summary": "Makes no network requests." },

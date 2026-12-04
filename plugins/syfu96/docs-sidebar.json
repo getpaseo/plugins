@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "b0750215707053d344eabd1d4b9b0aecbea4db6d",
-    "tag": "v1.6.17"
+    "commit": "18ea2df628f66110cd553be41d3e719615ee3b20",
+    "tag": "v1.6.18"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "b0750215707053d344eabd1d4b9b0aecbea4db6d"
+    "commit": "18ea2df628f66110cd553be41d3e719615ee3b20"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-04T06:15:20Z",
+  "reviewedAt": "2026-12-04T07:07:49Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.17 resolves to the pinned commit b075021, which descends from the previous pin f0deecb (v1.6.16)."
+        "summary": "Annotated tag v1.6.18 resolves to the pinned commit 18ea2df, which descends from the previous pin b075021 (v1.6.17)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.17 fixes the quote chat disappearing after opening the child agent as a regular tab. The quote chat is now minimized and kept in the workspace state, then returns as a pill when the Docs panel is visible again. Runtime code only; dependencies are unchanged.",
-        "details": "Compared f0deecb..b075021: 3 files changed, 6 insertions, 4 deletions. client/web.ts changes openAgentTab to minimize the quote chat instead of discarding it before navigation; package.json and package-lock.json bump the version. server/ and shared/ are unchanged."
+        "summary": "Version 1.6.18 adds right-click path copying in the file tree, with localized Copy relative path and Copy absolute path actions, and a new 16:9 listing screenshot. It also includes the v1.6.17 fix that keeps the quote pill when the child agent is opened as a regular tab. Runtime code only; server code and dependencies are unchanged.",
+        "details": "Compared f0deecb..18ea2df: 10 files changed, 180 insertions, 13 deletions. client/web.ts fixes the quote pill (v1.6.17); client/file-tree.tsx and client/i18n.ts add the right-click context menu and localized labels; adds assets/screenshot-copy-path.png and updates paseo-plugin.json media; README/OVERVIEW and version files change. server/ and shared/ are unchanged."
       }
     ],
     "capabilities": [
@@ -68,7 +68,7 @@
         "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
     ],
-    "reviewedAt": "2026-12-04T06:15:20Z"
+    "reviewedAt": "2026-12-04T07:07:49Z"
   },
   "listing": {
     "media": [

@@ -1,0 +1,71 @@
+{
+  "id": "gkietle/grokbot-bridge",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/gkietle/grokbot-bridge.git",
+    "commit": "1d5bee1f082def9fdae2e34531f19709fc6167fa",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/gkietle/grokbot-bridge",
+    "commit": "1d5bee1f082def9fdae2e34531f19709fc6167fa"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T03:55:24Z",
+  "submittedBy": "gkietle",
+  "publishedAt": "2026-12-04T06:01:33Z",
+  "reviewedAt": "2026-12-04T06:01:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4375",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 1d5bee1 on gkietle/grokbot-bridge, tagged v0.2.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only or host-provided, and there are no install or build scripts."
+      },
+      {
+        "id": "credentials",
+        "summary": "The webhook key is stored in a file only the daemon's user can read, is never returned to apps or agents, and is sent only to the URL it was saved for."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Webhook messages",
+        "summary": "Sends an agent's message, with its agent id, title, role label and workspace id, to the webhook URL you configure.",
+        "details": "postWebhook in server/send.ts POSTs JSON over https with one auth header, an 8-second timeout, up to three tries and redirects refused. The Send test button posts a test message."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tool",
+        "summary": "Gives every non-background agent a grokbot_send tool and a short system-prompt paragraph once a webhook URL and key are saved.",
+        "details": "agent.open.before hook in index.server.ts; rate limited to 6 messages a minute per agent and 30 per daemon in server/bridge.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Key file",
+        "summary": "Stores the webhook key in grokbot-bridge/secret.json in the Paseo home on the daemon host.",
+        "details": "server/secret.ts writes through a temp file and rename, refuses links, and checks owner and 600/700 modes on Linux and macOS."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Settings screen",
+        "summary": "Adds a settings screen for the webhook URL, auth header, key, bot name and a copyable routine prompt.",
+        "details": "client.addSettingsScreen in index.client.tsx; host-scoped plugin settings in shared/settings.ts."
+      }
+    ]
+  }
+}

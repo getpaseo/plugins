@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "98b0f706676c73707534b1b1f17744d12e83084a",
-    "tag": "v0.9.0"
+    "commit": "1b99f0778c6386242ede3ca70b7240b4d2ab66bb",
+    "tag": "v0.10.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "98b0f706676c73707534b1b1f17744d12e83084a"
+    "commit": "1b99f0778c6386242ede3ca70b7240b4d2ab66bb"
   },
   "categories": [
     "extras"
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-registry-review",
-        "summary": "Computerise 0.9.0 adds explicit Bypass approvals and permission-control UX improvements. Automated suite: 290 passed; typecheck and rendered sample-data panel checks passed. Live macOS suite: 4 passed, 8 failed because the shell test process lacks Accessibility. Registry artifact review is pending."
+        "summary": "Computerise 0.10.0 adds accessibility-based background window discovery, observation, press, text replacement/insertion and advertised scrolling. Automated suite: 321 passed; typecheck passed. Reproducible native background test passed with actual value changes and unchanged foreground/pointer. Unsupported controls refuse without foreground fallback. Registry artifact review is pending."
       }
     ],
     "passed": [],

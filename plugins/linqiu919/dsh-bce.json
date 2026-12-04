@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/linqiu919/dsh-bce.git",
-    "commit": "d467a8a5a5901034913c45454462d801951e3a9f",
+    "commit": "e6022e83ce2ca1bc864b56c5ae3a73aac83d5e9b",
     "pluginPath": "paseo"
   },
   "repository": {
     "url": "https://github.com/linqiu919/dsh-bce",
-    "commit": "d467a8a5a5901034913c45454462d801951e3a9f"
+    "commit": "e6022e83ce2ca1bc864b56c5ae3a73aac83d5e9b"
   },
   "categories": [
     "utils"
@@ -16,5 +16,62 @@
   "submittedAt": "2026-11-25T13:48:41Z",
   "submittedBy": "linqiu919",
   "publishedAt": "2026-11-25T14:02:56Z",
-  "reviewedAt": "2026-11-25T16:02:09Z"
+  "reviewedAt": "2026-12-04T04:15:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4363",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit e6022e8 on linqiu919/dsh-bce main, under the paseo folder."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step; only development dependencies are declared."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin itself makes no network requests; bce-tool, the MCP server you configure, talks to your BCE server.",
+        "details": "No fetch, WebSocket or HTTP client in the plugin. The MCP client in server/mcp-client.ts speaks JSON-RPC over the child process's stdin and stdout."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Reads MCP configs",
+        "summary": "Reads your Claude Code, Codex and Magpie MCP configs to find the bce-tool entry, including its token, and passes the token only to bce-tool.",
+        "details": "server/launch.ts reads ~/.claude.json, $CODEX_HOME/config.toml (default ~/.codex) and magpie/library.json under $XDG_CONFIG_HOME, %APPDATA% or ~/.config. Secrets are masked in errors and the settings screen."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts bce-tool as a child process, and runs your login shell once to read its PATH.",
+        "details": "spawnProcess(command, args) without a shell in server/mcp-client.ts; execCommand($SHELL, [\"-ilc\", \"printf ... $PATH\"]) in server/launch.ts. The command comes from the plugin settings or the bce entry in your MCP config. If it is npx -y bce-tool, npm may download bce-tool on first use."
+      },
+      {
+        "id": "cap.network",
+        "label": "Sends prompts to BCE",
+        "summary": "When you click enhance, bce-tool receives your draft and the agent's folder path, indexes the project and sends both to the BCE server named in your configuration.",
+        "details": "search_context and enhance_prompt tool calls in server/service.ts, with a shared 90 second limit."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Composer button",
+        "summary": "Adds an enhance button to a running agent's composer and a settings screen.",
+        "details": "client.addComposerItem and client.addSettingsScreen in index.client.tsx."
+      }
+    ]
+  }
 }

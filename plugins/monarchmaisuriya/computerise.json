@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "0a9468f14c9fc6d707b1a9b72a703ffe84b2dea4",
-    "tag": "v0.8.1"
+    "commit": "98b0f706676c73707534b1b1f17744d12e83084a",
+    "tag": "v0.9.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "0a9468f14c9fc6d707b1a9b72a703ffe84b2dea4"
+    "commit": "98b0f706676c73707534b1b1f17744d12e83084a"
   },
   "categories": [
     "extras"
@@ -19,7 +19,7 @@
   "reviewedAt": "2026-12-04T12:38:45Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
+      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/98b0f706676c73707534b1b1f17744d12e83084a/assets/screenshot.png"
     ]
   },
   "review": {
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-registry-review",
-        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
+        "summary": "Computerise 0.9.0 adds explicit Bypass approvals and permission-control UX improvements. Automated suite: 290 passed; typecheck and rendered sample-data panel checks passed. Live macOS suite: 4 passed, 8 failed because the shell test process lacks Accessibility. Registry artifact review is pending."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "2b38711453e6258c8f9efd1c51820c526652ce7a",
-    "tag": "v1.6.15"
+    "commit": "f0deecb9dde8dc47972319018684db481e5be6f0",
+    "tag": "v1.6.16"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "2b38711453e6258c8f9efd1c51820c526652ce7a"
+    "commit": "f0deecb9dde8dc47972319018684db481e5be6f0"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-03T16:15:00Z",
+  "reviewedAt": "2026-12-04T03:09:07Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.15 resolves to the pinned commit 2b38711, which descends from the previous pin 133e9df (v1.6.14)."
+        "summary": "Annotated tag v1.6.16 resolves to the pinned commit f0deecb, which descends from the previous pin 2b38711 (v1.6.15)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.15 adds a 37-second demo video in English and Chinese, a README GIF that shows the native file-tab vs Docs-sidebar behavior, and a 16:9 overview image. It updates the marketplace media order and the README/overviews. Runtime code and dependencies are unchanged.",
-        "details": "Compared 133e9df..2b38711: 10 files changed, 13 insertions, 7 deletions. Adds assets/demo.mp4, assets/demo-zh.mp4, assets/demo-quote.gif and assets/overview.png; updates paseo-plugin.json (media order), README.md, OVERVIEW.md, OVERVIEW.zh-CN.md and version-only package files. client/ and server/ are unchanged."
+        "summary": "Version 1.6.16 adds a per-workspace Chinese/English UI switch. A toolbar toggle translates the docs panel, file tree, document drawer, in-document find, preview notices, quote bar, quote card, model picker, side chat, and the default question/title/answer language for new quote agents. It also adds a promo/ launch kit of marketing assets, which is excluded from the plugin package. Server code and dependencies are unchanged.",
+        "details": "Compared 2b38711..f0deecb: 21 files changed, 775 insertions, 125 deletions. Core language work adds client/i18n.ts and client/i18n-react.tsx and updates client/web.ts, docs-panel.tsx, doc-quote.ts, file-tree.tsx, doc-drawer.tsx, preview.tsx, markdown-math.ts and state.ts; README/OVERVIEW and version files also change. Adds promo/ with six marketing files (15s vertical video, 3:4 cover, Discord/Featured copy, Xiaohongshu copy, Bilibili script); promo/ is not part of package.json files. server/ and shared/ are unchanged."
       }
     ],
     "capabilities": [
@@ -67,7 +67,8 @@
         "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
         "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
-    ]
+    ],
+    "reviewedAt": "2026-12-04T03:09:07Z"
   },
   "listing": {
     "media": [

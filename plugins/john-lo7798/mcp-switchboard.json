@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/john-lo7798/paseo-mcp-switchboard.git",
-    "commit": "610124dcbb4ef9f10a924bf892083d4366b3db04",
-    "tag": "v0.5.0"
+    "commit": "436637fe97a34b131c5c67eff35dddbefa88e7f7",
+    "tag": "v0.8.2"
   },
   "repository": {
     "url": "https://github.com/john-lo7798/paseo-mcp-switchboard",
-    "commit": "610124dcbb4ef9f10a924bf892083d4366b3db04"
+    "commit": "436637fe97a34b131c5c67eff35dddbefa88e7f7"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:18:27Z",
   "submittedBy": "john-lo7798",
   "publishedAt": "2026-12-02T10:02:22Z",
-  "reviewedAt": "2026-12-04T04:30:00Z",
+  "reviewedAt": "2026-12-05T14:07:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4366",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4572",
     "platforms": [
       "desktop",
       "web",
@@ -31,23 +31,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 610124d, tag v0.5.0, which descends from the previously reviewed 0.4.0 commit."
+        "summary": "Both release tags resolve to the compared registry pins."
       },
       {
         "id": "dependencies",
-        "summary": "Three runtime dependencies (smol-toml, oauth4webapi, @resvg/resvg-wasm) install from the unchanged lockfile with install scripts disabled."
+        "summary": "Three unchanged runtime dependencies install from a lock with lifecycle scripts disabled."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
+        "id": "native",
+        "summary": "Native configuration reads expose only server names and source labels to the session dialog."
       },
       {
-        "id": "native-configs",
-        "summary": "Reads Claude Code, Codex and Antigravity config files only to warn about duplicate names, and never writes to them."
-      },
-      {
-        "id": "token-handling",
-        "summary": "OAuth and Composio credentials are sent only to the server you signed in to and reach agents through a local gateway with per-agent keys."
+        "id": "gateway",
+        "summary": "Local OAuth gateway passcodes are scoped to a server and an agent."
       }
     ],
     "capabilities": [
@@ -70,22 +66,26 @@
         "details": "OAuth discovery, registration and token requests go to the server's own HTTPS endpoints (server/oauth*.ts). Composio API calls go to backend.composio.dev and *.composio.dev session URLs (server/composio.ts). Icon requests send only the app slug without credentials (server/composio-icons.ts)."
       },
       {
-        "id": "cap.local-server",
-        "label": "Local gateway",
-        "summary": "Runs an HTTP gateway on 127.0.0.1 that forwards agents' MCP requests with your stored tokens attached.",
-        "details": "Requests need a per-agent HMAC bearer key and a matching Host header; only selected headers are forwarded (server/gateway.ts)."
-      },
-      {
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs a saved stdio server's command when you test it, after you confirm.",
         "details": "spawnProcess in server/probe.ts with a 60-second limit; the client asks for consent before stdio tests (client/probe-control.tsx)."
       },
       {
+        "id": "cap.local-server",
+        "label": "Local gateway",
+        "summary": "Forwards agent requests with stored OAuth credentials through a loopback gateway.",
+        "details": "server/gateway.ts checks the loopback Host and Origin and verifies HMAC credentials bound to the route and agent."
+      },
+      {
         "id": "cap.filesystem",
         "label": "Native config files",
-        "summary": "Reads three agent config files on the daemon host when you save, to warn about duplicate server names.",
-        "details": "Read-only reads of ~/.claude.json, ~/.codex/config.toml and ~/.gemini/config/mcp_config.json; only server names are compared (server/native-conflicts.ts)."
+        "summary": "Reads native CLI configuration to show server names in the session dialog and warn about duplicates when you save."
+      },
+      {
+        "id": "cap.session-profiles",
+        "label": "Session MCP profiles",
+        "summary": "Stores reusable server selections and saves the disabled server IDs for each new session."
       }
     ]
   }

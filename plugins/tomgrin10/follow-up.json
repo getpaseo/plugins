@@ -24,7 +24,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4060",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4581",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The paseo-follow-up 2.6.0 tarball matches the pinned SHA-512 integrity and npm's published integrity."
+        "summary": "The 2.6.0 and 2.6.1 npm tarballs match both pins and npm metadata."
       },
       {
         "id": "dependencies",
@@ -49,7 +49,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 2.6.0 adds a workspace view, a sidebar that looks like Paseo's list, cards that agents use to show screenshots, tables and reports, asking an agent from the panel, and support for the Progress plugin."
+        "summary": "Turn-end reminders wait for running turns and drop when a newer turn starts."
       }
     ],
     "capabilities": [
@@ -92,7 +92,7 @@
       {
         "id": "cap.runtime-install",
         "label": "Self-update",
-        "summary": "Checks npm for new Follow-up versions and asks Paseo to install them; this is automatic by default on a fresh install and can be turned off in Settings.",
+        "summary": "Offers self-updates for direct npm installs. Catalog installs follow the registry release.",
         "details": "server/update-registry.ts reads registry.npmjs.org; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs calls the daemon's plugin update and rolls back on failure. Existing installs default to notify."
       }
     ]

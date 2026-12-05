@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lthieu96/paseo-chat-polish.git",
-    "commit": "bef9585f39bcd5f3045d56151af56437849a7bb8",
-    "tag": "v0.20.0"
+    "commit": "68276ed75d31b761c8ee0feabbdedddec28c8026",
+    "tag": "v0.20.1"
   },
   "repository": {
     "url": "https://github.com/lthieu96/paseo-chat-polish",
-    "commit": "bef9585f39bcd5f3045d56151af56437849a7bb8"
+    "commit": "68276ed75d31b761c8ee0feabbdedddec28c8026"
   },
   "categories": [
     "themes",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-10-15T09:56:56Z",
   "submittedBy": "lthieu96",
   "publishedAt": "2026-10-15T10:09:22Z",
-  "reviewedAt": "2026-12-03T16:20:00Z",
+  "reviewedAt": "2026-12-05T12:00:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/chat.png",
@@ -34,16 +34,17 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4298",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4566",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit bef9585, which tag v0.20.0 identifies; it descends from the previous pin 4ad7bcc."
+        "summary": "The v0.20.1 tag matches the pinned Git commit."
       },
       {
         "id": "update-diff",
-        "summary": "Compared with v0.19.0: adds the Delta theme, restyles Paseo 0.19 queued messages, and hides a turn recap that lands after queued messages."
+        "summary": "Existing Mermaid diagrams switch to Pele using the render request from the app's diagram frame.",
+        "details": "Compared v0.20.0 with v0.20.1 in client/web/mermaid.ts and confirmed the production dependency tree is unchanged."
       },
       {
         "id": "dependencies",

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "71887be26ec88c1aa2e5990ccab8bdd591c3d8ca",
-    "tag": "v0.11.0"
+    "commit": "57c32c6cad600337d29c2e51310cbd8b20fa057d",
+    "tag": "v0.12.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "71887be26ec88c1aa2e5990ccab8bdd591c3d8ca"
+    "commit": "57c32c6cad600337d29c2e51310cbd8b20fa057d"
   },
   "categories": [
     "extras"
@@ -19,7 +19,7 @@
   "reviewedAt": "2026-12-04T12:38:45Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/71887be26ec88c1aa2e5990ccab8bdd591c3d8ca/assets/screenshot.png"
+      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/57c32c6cad600337d29c2e51310cbd8b20fa057d/assets/screenshot.png"
     ]
   },
   "review": {
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-registry-review",
-        "summary": "Computerise 0.11.0 adds scoped dependable window workflows: conditions/search/verification, capabilities/previews, widgets/menus, per-agent scope/pause, metadata history, large-field ranges, FIFO control and reviewed recipes. 363 automated tests, typecheck/package/rendered checks and expanded native AppKit fixture passed. Independent boundary findings fixed and rechecked. Registry artifact review pending."
+        "summary": "Computerise 0.12.0 permits operating Paseo only in Bypass, with explicit self-approval/permission-UI warnings. Ask/Automatic retain refusal; explicit app blocks, other built-ins, Stop and scopes remain enforced. 377 tests/typecheck/package/native fixture/render checks passed. No live Paseo permission UI operated. Registry artifact review pending."
       }
     ],
     "passed": [],

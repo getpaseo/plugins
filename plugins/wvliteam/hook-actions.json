@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wvliteam/paseo-hook-actions.git",
-    "commit": "8471ea1ddcac54f9208c1e23c89c7668272bdafc",
-    "tag": "v0.1.3"
+    "commit": "955b3804a653d846c4e22783b13ffaca1fcce46b",
+    "tag": "v0.1.4"
   },
   "repository": {
     "url": "https://github.com/wvliteam/paseo-hook-actions",
-    "commit": "8471ea1ddcac54f9208c1e23c89c7668272bdafc"
+    "commit": "955b3804a653d846c4e22783b13ffaca1fcce46b"
   },
   "categories": [
     "utils"
@@ -16,72 +16,64 @@
   "submittedAt": "2026-11-30T08:56:25Z",
   "submittedBy": "wvliteam",
   "publishedAt": "2026-11-30T10:03:24Z",
-  "reviewedAt": "2026-12-04T04:01:31Z",
+  "reviewedAt": "2026-12-05T08:03:56Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4356",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4451",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "downgrade",
+        "summary": "Downgrading requires removing unsupported settings and exporting compatible history with the daemon stopped."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 8471ea1 is the v0.1.3 tag and current main, and descends directly from the previous pin 87d4dbb."
+        "summary": "The v0.1.4 Git tag matches the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies, and the lockfile changes only the package version."
+        "summary": "The release declares no runtime dependencies or preparation commands."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "This update adds a user-triggered webhook test, history retention limits and settings editor improvements; it adds no new dependencies, commands or file locations."
+        "summary": "The runtime changes are readable TypeScript."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.agent-control",
+        "id": "cap.agents",
         "label": "Agent automation",
-        "summary": "Sends /compact and configured follow-up prompts to the original agent session when a matching rule triggers.",
-        "details": "server/controller.ts, server/recovery.ts and server/hook-runner.ts; only the Codex turn-limit rule is enabled by default. Each rule run adds or updates a status entry with fixed summary text in the agent timeline (server/paseo-session.ts); stopped or uncertain recoveries add a warning entry."
-      },
-      {
-        "id": "cap.permissions",
-        "label": "Automatic permission responses",
-        "summary": "Can answer tool permission requests automatically when you configure a rule for them.",
-        "details": "server/event-runtime.ts re-validates the live request, options, workspace and rule before responding; question, plan and mode requests are never answered."
+        "summary": "Applies configured hook rules to interactive sessions, including optional tool permission responses.",
+        "details": "server/event-runtime.ts checks the current request, session and rule before submitting the configured response."
       },
       {
         "id": "cap.network",
-        "label": "Webhook notifications",
-        "summary": "Sends notification requests to webhook URLs you configure, and a test request when you press the test button, without following redirects.",
-        "details": "fetch with redirect: \"manual\" in server/feedback.ts (deliverFeedback and testWebhookTarget, the targets.test-webhook RPC); headers can reference daemon environment variables by name."
+        "label": "Webhook delivery",
+        "summary": "Sends configured messages and headers to the webhook URL you choose.",
+        "details": "server/feedback.ts uses the same request builder for notification and test delivery and refuses redirects."
       },
       {
-        "id": "cap.session-config",
-        "label": "Session startup configuration",
-        "summary": "Can add system instructions, environment variables, built-in agent tools and MCP servers to new sessions in workspaces you select.",
-        "details": "Configured stdio MCP servers are started by the agent session; the plugin downloads nothing."
+        "id": "cap.credentials",
+        "label": "Daemon environment values",
+        "summary": "Resolves named daemon environment variables for configured webhook and MCP targets."
       },
       {
         "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs ps to check whether the process holding a stale lock is still alive.",
-        "details": "execFile(\"ps\", [\"-p\", pid, \"-o\", \"lstart=,comm=\"]) without a shell in server/store.ts; skipped on Windows."
+        "label": "Configured MCP commands",
+        "summary": "Lets Paseo launch user-configured stdio MCP servers for selected workspaces."
       },
       {
         "id": "cap.filesystem",
-        "label": "Plugin data files",
-        "summary": "Stores recovery journals, locks and recent execution history in its own plugin data folder, and prunes old history there.",
-        "details": "plugin-data/paseo-turn-limit-recovery/ with 0600 files and 0700 directories; request journals older than 30 days are pruned, and periodic maintenance keeps up to 100 unprotected history records per agent within 30 days (server/hook-runner.ts)."
+        "label": "Execution history",
+        "summary": "Stores workflow journals and replay-prevention records in the plugin data folder."
       }
     ]
   }

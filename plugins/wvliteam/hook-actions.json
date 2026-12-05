@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wvliteam/paseo-hook-actions.git",
-    "commit": "955b3804a653d846c4e22783b13ffaca1fcce46b",
-    "tag": "v0.1.4"
+    "commit": "cb67a8200f62f2db21e9e71f732097dc99894f87",
+    "tag": "v0.1.5"
   },
   "repository": {
     "url": "https://github.com/wvliteam/paseo-hook-actions",
-    "commit": "955b3804a653d846c4e22783b13ffaca1fcce46b"
+    "commit": "cb67a8200f62f2db21e9e71f732097dc99894f87"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-30T08:56:25Z",
   "submittedBy": "wvliteam",
   "publishedAt": "2026-11-30T10:03:24Z",
-  "reviewedAt": "2026-12-05T08:03:56Z",
+  "reviewedAt": "2026-12-05T12:05:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4451",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4564",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +36,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.1.4 Git tag matches the pinned commit."
+        "summary": "The v0.1.5 Git tag matches the pinned commit."
       },
       {
         "id": "dependencies",
@@ -45,6 +45,10 @@
       {
         "id": "obfuscation",
         "summary": "The runtime changes are readable TypeScript."
+      },
+      {
+        "id": "update-diff",
+        "summary": "A damaged reminder file no longer prevents the plugin from restoring other reminders."
       }
     ],
     "capabilities": [

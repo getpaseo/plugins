@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-goal",
-    "version": "0.1.10",
-    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.10.tgz",
-    "integrity": "sha512-a3XoCpq/0cod/dDTPjoOkkH8BXq17CAE7JKw9W7pz30WQ6eBo0Td8uFx0s4DRp0iDpyXziSpaapkpykNQuvtsw=="
+    "version": "0.1.11",
+    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.11.tgz",
+    "integrity": "sha512-nQzTP+V95f5ZCWJKw/P3hRLuTRdKKsI4Zv0ly/a5QYmiKxpAiHUuYMvlCpgkKVikkEId+sFg1UQaqz3jZARsXg=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-codex-goal"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-01T18:30:00Z",
+  "reviewedAt": "2026-12-05T14:30:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3974",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4583",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tarball matches the pinned npm SHA-512 integrity for codex-goal 0.1.10, published by the plugin author."
+        "summary": "The 0.1.10 and 0.1.11 npm tarballs match both pins and npm metadata."
       },
       {
         "id": "dependencies",
@@ -40,10 +40,6 @@
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.1.10 changes only Codex instruction text and tool descriptions; it adds no new access."
       }
     ],
     "capabilities": [
@@ -58,6 +54,17 @@
         "label": "Codex state files",
         "summary": "Reads Codex's config and goal databases on the daemon host to show the goal and its elapsed time.",
         "details": "server/store.ts reads config.toml and goals_1.sqlite or state_5.sqlite under CODEX_HOME (default ~/.codex) with node:sqlite."
+      },
+      {
+        "id": "cap.opencode",
+        "label": "OpenCode connection",
+        "summary": "Reads goals and sends goal actions to the OpenCode server configured for the host.",
+        "details": "server/opencode.ts uses the configured URL and optional Basic authentication and refuses redirects."
+      },
+      {
+        "id": "cap.goal-progress",
+        "label": "Goal progress",
+        "summary": "Stores Codex task and blocker notes in the selected agent\u2019s metadata."
       }
     ]
   }

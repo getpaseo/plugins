@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-todo.git",
-    "commit": "ac199211a5d9203cd3499cf14dd19a0aefe7a30d",
-    "tag": "v0.4.0"
+    "commit": "1246de8d34de606e730169a15ab09f386c4f86bc",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-todo",
-    "commit": "ac199211a5d9203cd3499cf14dd19a0aefe7a30d"
+    "commit": "1246de8d34de606e730169a15ab09f386c4f86bc"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,10 @@
   "submittedAt": "2026-11-16T12:56:20Z",
   "submittedBy": "versun",
   "publishedAt": "2026-11-16T13:01:30Z",
-  "reviewedAt": "2026-12-02T10:30:00Z",
+  "reviewedAt": "2026-12-05T06:08:53Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4073",
     "platforms": [
       "desktop",
       "web",
@@ -32,34 +31,25 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.4.0 resolves to the pinned commit ac19921, which descends from the previous pin 115accd (v0.3.3)."
+        "summary": "Tag v0.5.0 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no build step; the lockfile only moves development-only Paseo SDK packages to 0.18.2."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.4.0 adds due reminders written into tasks as !YYYY-MM-DD HH:mm tokens, with Paseo notifications when they come due."
+        "summary": "No runtime dependencies or preparation commands were added."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.filesystem",
-        "label": "TODO.md files",
-        "summary": "Reads and edits ~/TODO.md and a TODO.md in each Paseo project root, and keeps a small reminder state file under ~/.paseo.",
-        "details": "server/todo.ts writes through a temp file and rename; project paths come from paseo.projects.list(), not from client input. server/reminders.ts writes ~/.paseo/todo-plugin/reminders.json."
+        "id": "cap.files",
+        "label": "Local task files",
+        "summary": "Reads and updates the inbox and project TODO.md files when you edit tasks."
       },
       {
         "id": "cap.notifications",
-        "label": "Notifications",
-        "summary": "Sends a Paseo notification when a task's reminder comes due.",
-        "details": "server/reminders.ts scans the TODO.md files every 30 seconds after the first plugin request and calls server.notifications.send with the task title and project name."
+        "label": "Reminders",
+        "summary": "Sends scheduled task reminders through Paseo notifications."
       }
-    ]
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4521"
   }
 }

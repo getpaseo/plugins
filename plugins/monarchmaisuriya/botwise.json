@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "e8d739164db766c771501807bfe8b2a889c99189",
-    "tag": "v2.11.1"
+    "commit": "8dba5e7cd6cdc5eed48bdf26bb2028025613ebe8",
+    "tag": "v2.14.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "e8d739164db766c771501807bfe8b2a889c99189"
+    "commit": "8dba5e7cd6cdc5eed48bdf26bb2028025613ebe8"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-04T08:20:00Z",
+  "reviewedAt": "2026-12-05T10:07:04Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4395",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4556",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.11.1 resolves to the pinned commit e8d7391, which descends from the previous pin c2d2fa2 (2 commits ahead)."
+        "summary": "Both release tags resolve to the compared registry pins."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies, install scripts or build command; the lockfile change is only the version number."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "The release declares no production dependencies or installation commands."
       },
       {
         "id": "changes",
-        "summary": "Versions 2.11.0 and 2.11.1 change only the Bots sidebar section: the Last active filter is removed, and every chat that is not archived is listed."
+        "summary": "Scheduled runs and connector messages use stored handoff records to track uncertain outcomes."
       }
     ],
     "capabilities": [
@@ -77,6 +73,12 @@
         "label": "Sidebar and screens",
         "summary": "Adds Botwise screens, a Botwise attention entry and a Bots section of open bot chats to the sidebar.",
         "details": "index.client.tsx and client/; on web, client/rail-lift.ts moves the section above the workspace list, or into Morphise's [data-testid=\"morphise-bots-slot\"] when present, and client/tooltip.ts draws text-only hover cards."
+      },
+      {
+        "id": "cap.connector-inbox",
+        "label": "Local connector inbox",
+        "summary": "Keeps incoming Slack, GitHub and Jira messages in a local inbox to track delivery to bot chats.",
+        "details": "server/connectors/router.ts rechecks sender, account and bot scope before handoff. server/connectors/vault.ts stores inbox state with mode 0600 and clears resolved message bodies after 48 hours on a state update. Unresolved entries are retained pending review."
       }
     ]
   }

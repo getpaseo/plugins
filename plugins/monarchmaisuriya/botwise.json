@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "8dba5e7cd6cdc5eed48bdf26bb2028025613ebe8",
-    "tag": "v2.14.0"
+    "commit": "6e633a5bc9a5d56e42863b054f05f7358ad33eab",
+    "tag": "v2.16.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "8dba5e7cd6cdc5eed48bdf26bb2028025613ebe8"
+    "commit": "6e633a5bc9a5d56e42863b054f05f7358ad33eab"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-05T10:07:04Z",
+  "reviewedAt": "2026-12-05T14:01:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4556",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4580",
     "platforms": [
       "desktop",
       "web",
@@ -40,7 +40,7 @@
       },
       {
         "id": "changes",
-        "summary": "Scheduled runs and connector messages use stored handoff records to track uncertain outcomes."
+        "summary": "Scheduled prerequisites are checked again before dispatch, and selected folders must resolve inside the bot working folder."
       }
     ],
     "capabilities": [
@@ -79,6 +79,12 @@
         "label": "Local connector inbox",
         "summary": "Keeps incoming Slack, GitHub and Jira messages in a local inbox to track delivery to bot chats.",
         "details": "server/connectors/router.ts rechecks sender, account and bot scope before handoff. server/connectors/vault.ts stores inbox state with mode 0600 and clears resolved message bodies after 48 hours on a state update. Unresolved entries are retained pending review."
+      },
+      {
+        "id": "cap.automation-folders",
+        "label": "Automation folders",
+        "summary": "Starts scheduled agents in a subfolder you choose and can start a job after its scheduled prerequisites end.",
+        "details": "server/automation-folder.ts resolves real paths. server/week-workspace.ts checks ownership and directory before starting a weekly agent. The provider controls filesystem permissions."
       }
     ]
   }

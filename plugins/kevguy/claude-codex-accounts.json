@@ -17,5 +17,33 @@
   "submittedAt": "2026-11-22T08:01:13Z",
   "submittedBy": "kevguy",
   "publishedAt": "2026-11-22T18:04:28Z",
-  "reviewedAt": "2026-12-05T14:31:10Z"
+  "reviewedAt": "2026-12-05T14:31:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4585",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 1.0.2 and 1.0.3 npm tarballs match both pins and npm metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Preparation uses the shipped shrinkwrap and skips development packages and lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Provider sign-in",
+        "summary": "Signs in to Claude or Codex on the daemon host and passes sign-in codes to the selected provider CLI."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs provider CLI commands for login and account status."
+      }
+    ]
+  }
 }

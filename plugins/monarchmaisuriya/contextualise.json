@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/contextualise.git",
-    "commit": "edb04de85a57800a0a7d3a2c84ae2ee6b5ef3938",
-    "tag": "v0.39.1"
+    "commit": "09ec19234e601154d077cf2b5a3dad139785d072",
+    "tag": "v0.39.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/contextualise",
-    "commit": "edb04de85a57800a0a7d3a2c84ae2ee6b5ef3938"
+    "commit": "09ec19234e601154d077cf2b5a3dad139785d072"
   },
   "categories": [
     "extras",
@@ -17,5 +17,17 @@
   "submittedAt": "2026-10-27T19:31:16Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-27T19:31:16Z",
-  "reviewedAt": "2026-11-19T08:02:00Z"
+  "reviewedAt": "2026-12-04T12:38:45Z",
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-registry-review",
+        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
+  }
 }

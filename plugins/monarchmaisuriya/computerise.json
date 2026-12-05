@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0",
-    "tag": "v0.8.0"
+    "commit": "57c32c6cad600337d29c2e51310cbd8b20fa057d",
+    "tag": "v0.12.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0"
+    "commit": "57c32c6cad600337d29c2e51310cbd8b20fa057d"
   },
   "categories": [
     "extras"
@@ -16,10 +16,22 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-11-13T09:02:19Z",
+  "reviewedAt": "2026-12-04T12:38:45Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
+      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/57c32c6cad600337d29c2e51310cbd8b20fa057d/assets/screenshot.png"
     ]
+  },
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-registry-review",
+        "summary": "Computerise 0.12.0 permits operating Paseo only in Bypass, with explicit self-approval/permission-UI warnings. Ask/Automatic retain refusal; explicit app blocks, other built-ins, Stop and scopes remain enforced. 377 tests/typecheck/package/native fixture/render checks passed. No live Paseo permission UI operated. Registry artifact review pending."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
   }
 }

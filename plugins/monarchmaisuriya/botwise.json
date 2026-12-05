@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "e8d739164db766c771501807bfe8b2a889c99189",
-    "tag": "v2.11.1"
+    "commit": "1140289e1d03a164d074b1143d5e5699f0ee207c",
+    "tag": "v2.11.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "e8d739164db766c771501807bfe8b2a889c99189"
+    "commit": "1140289e1d03a164d074b1143d5e5699f0ee207c"
   },
   "categories": [
     "orchestration",
@@ -17,36 +17,17 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-04T08:20:00Z",
+  "reviewedAt": "2026-12-04T12:38:45Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4395",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
       {
-        "id": "integrity",
-        "summary": "Tag v2.11.1 resolves to the pinned commit e8d7391, which descends from the previous pin c2d2fa2 (2 commits ahead)."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies, install scripts or build command; the lockfile change is only the version number."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Versions 2.11.0 and 2.11.1 change only the Bots sidebar section: the Last active filter is removed, and every chat that is not archived is listed."
+        "id": "pending-registry-review",
+        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
       }
     ],
+    "passed": [],
     "capabilities": [
       {
         "id": "cap.network",

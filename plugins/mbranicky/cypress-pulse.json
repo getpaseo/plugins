@@ -18,5 +18,55 @@
   "submittedAt": "2026-10-16T13:58:05Z",
   "submittedBy": "mbranicky-doxee",
   "publishedAt": "2026-10-16T16:17:37Z",
-  "reviewedAt": "2026-12-04T14:04:00Z"
+  "reviewedAt": "2026-12-05T22:06:22Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4471",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.4.4 limits compatibility to Paseo 0.18.x and 0.19.x and updates documentation and version stamps."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm-shrinkwrap.json fixes the dependency tree, there are no install lifecycle scripts, and the only runtime dependency is typescript 5.9.3."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable, unbundled JavaScript and TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Cypress for agent-launched batch runs and queries local Cypress sessions, the paseo CLI and ps.",
+        "details": "spawn(node, [cypress cli, \"run\", ...]) in server/cli.mjs; Cypress tap via execFile in server/tap.mjs; paseo plugin ls in server/runtime.ts; ps -o lstart in server/store.mjs. No shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Keeps run history in its own state folder and reads spec files, screenshots and videos inside the workspace for previews.",
+        "details": "State directory and helper copies in server/environment.mjs and server/runtime.ts; workspace reads in server/test-source.mjs and server/handlers.ts."
+      },
+      {
+        "id": "cap.skills",
+        "label": "Agent skill",
+        "summary": "When you press Install skill, links its agent skill into ~/.agents/skills, ~/.claude/skills and ~/.codex/skills, skipping existing skills it does not own.",
+        "details": "symlink/unlink of owned links only in server/skill.mjs."
+      }
+    ]
+  }
 }

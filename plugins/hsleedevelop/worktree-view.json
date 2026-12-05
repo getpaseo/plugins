@@ -1,0 +1,53 @@
+{
+  "id": "hsleedevelop/worktree-view",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hsleedevelop/paseo-worktree-view.git",
+    "commit": "a5226210ef1e285cac06d0aa5644d5da08637de7"
+  },
+  "repository": {
+    "url": "https://github.com/hsleedevelop/paseo-worktree-view",
+    "commit": "a5226210ef1e285cac06d0aa5644d5da08637de7"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-05T12:07:48Z",
+  "submittedBy": "hsleedevelop",
+  "publishedAt": "2026-12-05T12:07:48Z",
+  "reviewedAt": "2026-12-05T12:07:48Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4541",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The reviewed Git commit matches the pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no preparation commands or installed runtime dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The artifact ships readable TypeScript source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local Git commands",
+        "summary": "Runs local Git commands to list worktrees, summarize changed files, and display diffs.",
+        "details": "server/worktrees.ts invokes Git with argument arrays and checks the requested worktree and path before reading a diff."
+      },
+      {
+        "id": "cap.workspace-data",
+        "label": "Workspace metadata",
+        "summary": "Reads registered projects and workspaces on the selected daemon to show which workspaces use the worktrees."
+      }
+    ]
+  }
+}

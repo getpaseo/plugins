@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-defer",
-    "version": "4.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.1.0.tgz",
-    "integrity": "sha512-9aOfSDPfhGTdHsk8Qs5sczpm9NoM8Z6Qc1FGryB/J+g1SjhP4WpsRFDcGCljJgzUj0mTNHoSvC1uzdN0rnhPug=="
+    "version": "4.1.1",
+    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.1.1.tgz",
+    "integrity": "sha512-+qfrtUv7VGccleQDyrJY8u6dRXzDf2trTuTasb3QY3xmaKhxuWBQv2ijfiXQIsBgSGP314xluO04CLbf4Xf6Jw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-defer",
-    "commit": "75dbb4645c93250bd6cee2faca33e14a52ac26ad"
+    "commit": "5e14aedfaeb663986aa4fbb5bc4a66d483cdd766"
   },
   "categories": [
     "utils"
@@ -17,55 +17,5 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-02T14:38:50Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4119",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The paseo-defer 4.1.0 tarball matches the pinned npm SHA-512 integrity hash."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No install or build step; package.json lists only development dependencies and no lifecycle scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or generated code."
-      },
-      {
-        "id": "network",
-        "summary": "Connects only to the Paseo daemon; the plugin makes no other network requests, runs no subprocesses and has no eval or dynamic code loading."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.agents",
-        "label": "Sends messages to agents",
-        "summary": "Sends your queued messages to their target agents when they are due and the agent is idle.",
-        "details": "server/engine.ts delivers through the authenticated plugin API remembered from handlers and hooks (server/daemon.ts withAuthenticatedDaemon), and reads provider usage for Session reset timing."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Daemon password fallback",
-        "summary": "Just after a restart, reads the daemon password to open a short-lived daemon connection; it is not logged or stored.",
-        "details": "server/daemon.ts resolvePassword reads PASEO_PASSWORD, then PASEO_PASSWORD_FILE, then ~/paseo-hub/secrets/daemon-password, only when Paseo has not yet supplied its authenticated connection."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local queue storage",
-        "summary": "Stores queued messages, settings and journals in its plugin data directory on the daemon host.",
-        "details": "server/store.ts and server/timeline.ts write under $PASEO_HOME/plugin-data/defer/."
-      },
-      {
-        "id": "cap.agent-tools",
-        "label": "Agent tools",
-        "summary": "Gives interactive Claude and Codex sessions tools to list and schedule their own deferred messages.",
-        "details": "server/native-tools.ts and server/agent-tools.ts; opt out with the agent label plugin-tools/enabled set to \"false\"."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-05T14:32:04Z"
 }

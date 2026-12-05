@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "57c32c6cad600337d29c2e51310cbd8b20fa057d",
-    "tag": "v0.12.0"
+    "commit": "d7da22177c053dbbdfca6dae020bb3ce9663170c",
+    "tag": "v0.13.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "57c32c6cad600337d29c2e51310cbd8b20fa057d"
+    "commit": "d7da22177c053dbbdfca6dae020bb3ce9663170c"
   },
   "categories": [
     "extras"
@@ -19,7 +19,7 @@
   "reviewedAt": "2026-12-04T12:38:45Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/57c32c6cad600337d29c2e51310cbd8b20fa057d/assets/screenshot.png"
+      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/d7da22177c053dbbdfca6dae020bb3ce9663170c/assets/screenshot.png"
     ]
   },
   "review": {
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-registry-review",
-        "summary": "Computerise 0.12.0 permits operating Paseo only in Bypass, with explicit self-approval/permission-UI warnings. Ask/Automatic retain refusal; explicit app blocks, other built-ins, Stop and scopes remain enforced. 377 tests/typecheck/package/native fixture/render checks passed. No live Paseo permission UI operated. Registry artifact review pending."
+        "summary": "Computerise 0.13.0 makes Bypass unrestricted across built-in/user app blocks, hidden-app masks and per-agent scope, including already-saved Bypass agents on upgrade. Stop/pause/cancellation/macOS grants/target integrity remain; secure accessibility values redacted. 388 tests/typecheck/package/native fixture/render checks passed; independent focused review closed blockers. Registry artifact review pending."
       }
     ],
     "passed": [],

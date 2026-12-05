@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "6e633a5bc9a5d56e42863b054f05f7358ad33eab",
-    "tag": "v2.16.0"
+    "commit": "cf2be1a7bf33c34ecb4351e4bb079b9a06e97ad1",
+    "tag": "v2.16.4"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "6e633a5bc9a5d56e42863b054f05f7358ad33eab"
+    "commit": "cf2be1a7bf33c34ecb4351e4bb079b9a06e97ad1"
   },
   "categories": [
     "orchestration",
@@ -17,75 +17,5 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-05T14:01:20Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4580",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both release tags resolve to the compared registry pins."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The release declares no production dependencies or installation commands."
-      },
-      {
-        "id": "changes",
-        "summary": "Scheduled prerequisites are checked again before dispatch, and selected folders must resolve inside the bot working folder."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.network",
-        "label": "Slack, GitHub and Jira",
-        "summary": "Connects to Slack, GitHub and Jira when you connect them in a bot's Connectors tab, and downloads a SKILL.md text file from GitHub only when you preview a Skill import.",
-        "details": "Slack Web API and Socket Mode, GitHub API polling, Jira Basic auth to *.atlassian.net (unchanged since v2.2.0). server/skills.ts previewSkill fetches raw.githubusercontent.com with redirects refused, a 15 s timeout and a 128 KB limit; the text is stored, never run."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Connector tokens",
-        "summary": "Stores connector tokens in the plugin data folder and reads your GitHub CLI token for GitHub access.",
-        "details": "Tokens saved with mode 0600; gh auth token run as an argument array and cached in memory; unchanged since v2.2.0."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local data",
-        "summary": "Keeps each bot's instructions, memory, Skills, proposals and delegation records in the plugin data folder, and reads Memorise's status file if present.",
-        "details": "server/store.ts and server/skills.ts (symlinks refused, deleted Skills moved to skill-trash); server/memorise-status.ts reads memorise/interop/v1/status.json (4 KB limit)."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agents and worktrees",
-        "summary": "Starts bot chats, worker agents in their own worktrees, hidden background automation runs and delegated child chats for another bot on this host, and archives a bot's chats when you choose Archive chat or delete the bot.",
-        "details": "server/delegations.ts creates child agents through paseo.agents.create, only from owner-started bot chats, with cycle checks, a depth limit of 8 and at most 20 open tasks; archiveChatRpc in server/rpc.ts refuses chats not bound to a bot. server/automation-runs.ts sends a background run's last reply to the bot's Home Chat and archives the run agent only after the send is accepted. server/bot-cleanup.ts archives a deleted bot's bound chats and bot-only plain-folder workspaces."
-      },
-      {
-        "id": "cap.ui",
-        "label": "Sidebar and screens",
-        "summary": "Adds Botwise screens, a Botwise attention entry and a Bots section of open bot chats to the sidebar.",
-        "details": "index.client.tsx and client/; on web, client/rail-lift.ts moves the section above the workspace list, or into Morphise's [data-testid=\"morphise-bots-slot\"] when present, and client/tooltip.ts draws text-only hover cards."
-      },
-      {
-        "id": "cap.connector-inbox",
-        "label": "Local connector inbox",
-        "summary": "Keeps incoming Slack, GitHub and Jira messages in a local inbox to track delivery to bot chats.",
-        "details": "server/connectors/router.ts rechecks sender, account and bot scope before handoff. server/connectors/vault.ts stores inbox state with mode 0600 and clears resolved message bodies after 48 hours on a state update. Unresolved entries are retained pending review."
-      },
-      {
-        "id": "cap.automation-folders",
-        "label": "Automation folders",
-        "summary": "Starts scheduled agents in a subfolder you choose and can start a job after its scheduled prerequisites end.",
-        "details": "server/automation-folder.ts resolves real paths. server/week-workspace.ts checks ownership and directory before starting a weekly agent. The provider controls filesystem permissions."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-05T14:01:20Z"
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "e8d739164db766c771501807bfe8b2a889c99189",
-    "tag": "v2.11.1"
+    "commit": "ebfe693bafd4521e029de45d6ea767ee3e8d77c7",
+    "tag": "v2.16.5"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "e8d739164db766c771501807bfe8b2a889c99189"
+    "commit": "ebfe693bafd4521e029de45d6ea767ee3e8d77c7"
   },
   "categories": [
     "orchestration",
@@ -17,34 +17,35 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-04T08:20:00Z",
+  "reviewedAt": "2026-12-05T20:01:57Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4395",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4600",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "overview",
+        "summary": "The shipped overview still describes earlier placements of the chat list. The chat list appears only in the Morphise sidebar view on web."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.11.1 resolves to the pinned commit e8d7391, which descends from the previous pin c2d2fa2 (2 commits ahead)."
+        "summary": "Both release tags resolve to the compared registry pins."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies, install scripts or build command; the lockfile change is only the version number."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "The release declares no production dependencies or installation commands."
       },
       {
         "id": "changes",
-        "summary": "Versions 2.11.0 and 2.11.1 change only the Bots sidebar section: the Last active filter is removed, and every chat that is not archived is listed."
+        "summary": "Outside Morphise, the Botwise entry uses the standard navigation row. Server code and dependencies are unchanged."
       }
     ],
     "capabilities": [
@@ -75,8 +76,20 @@
       {
         "id": "cap.ui",
         "label": "Sidebar and screens",
-        "summary": "Adds Botwise screens, a Botwise attention entry and a Bots section of open bot chats to the sidebar.",
-        "details": "index.client.tsx and client/; on web, client/rail-lift.ts moves the section above the workspace list, or into Morphise's [data-testid=\"morphise-bots-slot\"] when present, and client/tooltip.ts draws text-only hover cards."
+        "summary": "Opens the Bots screen from the sidebar and shows open bot chats in the Morphise sidebar view on web.",
+        "details": "client/attention-block.tsx uses SidebarRow outside the Morphise layout. client/sidebar-environment.ts reads layout markers and disconnects its DOM observer on cleanup. Chat list placement is unchanged."
+      },
+      {
+        "id": "cap.connector-inbox",
+        "label": "Local connector inbox",
+        "summary": "Keeps incoming Slack, GitHub and Jira messages in a local inbox to track delivery to bot chats.",
+        "details": "server/connectors/router.ts rechecks sender, account and bot scope before handoff. server/connectors/vault.ts stores inbox state with mode 0600 and clears resolved message bodies after 48 hours on a state update. Unresolved entries are retained pending review."
+      },
+      {
+        "id": "cap.automation-folders",
+        "label": "Automation folders",
+        "summary": "Starts scheduled agents in a subfolder you choose and can start a job after its scheduled prerequisites end.",
+        "details": "server/automation-folder.ts resolves real paths. server/week-workspace.ts checks ownership and directory before starting a weekly agent. The provider controls filesystem permissions."
       }
     ]
   }

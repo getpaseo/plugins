@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/babo-jeonguk/paseo-auto-compact-for-claude.git",
-    "commit": "5a2230d81b3ec38dfda9d2135e4a529cf1848df0",
-    "tag": "v1.2.2"
+    "commit": "f747c80c297fbaa2d2ed7645dfc863e68aa25536",
+    "tag": "v1.3.0"
   },
   "repository": {
     "url": "https://github.com/babo-jeonguk/paseo-auto-compact-for-claude",
-    "commit": "5a2230d81b3ec38dfda9d2135e4a529cf1848df0"
+    "commit": "f747c80c297fbaa2d2ed7645dfc863e68aa25536"
   },
   "categories": [
     "utils"
@@ -16,5 +16,40 @@
   "submittedAt": "2026-10-22T07:32:11Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-22T07:32:11Z",
-  "reviewedAt": "2026-11-16T18:01:50Z"
+  "reviewedAt": "2026-12-05T10:02:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4562",
+    "platforms": [
+      "desktop",
+      "web",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no installation commands or production npm dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-storage",
+        "label": "Local storage",
+        "summary": "Stores settings and compaction status on the daemon host.",
+        "details": "server/store.ts and server/observer.ts store settings, local observer code, state and receipts beneath the plugin data directory."
+      },
+      {
+        "id": "cap.agent-control",
+        "label": "Claude conversation controls",
+        "summary": "Loads a local Claude Mod and sends the compaction command to eligible conversations.",
+        "details": "server/observer.ts registers the shipped observer through the Claude provider environment. server/gateway.ts sends a fixed /compact through the Paseo agent API."
+      }
+    ]
+  }
 }

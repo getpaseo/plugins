@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Areb-AL/paseo-app-wallpaper.git",
-    "commit": "69a42e95f7f8c4906d53c37b314ce8e19926327d",
-    "tag": "v0.2.0"
+    "commit": "d7a8ff94f4ee6e9e78546f6f414c19c7271f719b",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/Areb-AL/paseo-app-wallpaper",
-    "commit": "69a42e95f7f8c4906d53c37b314ce8e19926327d"
+    "commit": "d7a8ff94f4ee6e9e78546f6f414c19c7271f719b"
   },
   "categories": [
     "themes"
@@ -16,5 +16,51 @@
   "submittedAt": "2026-11-06T20:39:12Z",
   "submittedBy": "Areb-AL",
   "publishedAt": "2026-11-06T21:01:05Z",
-  "reviewedAt": "2026-11-09T09:01:28Z"
+  "reviewedAt": "2026-12-04T12:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4427",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit d7a8ff9 is the commit of annotated tag v0.2.1 and the head of the source repository's default branch."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.2.1 changes only the client wallpaper code so a single copy of the plugin per window shows the wallpaper, plus the version number."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests and has no eval or dynamic code loading."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads the wallpaper image from a path you enter on the daemon host and stores images you upload in the plugin's data folder.",
+        "details": "server/background.ts reads Paseo's config.json to find the plugin folder and reads the chosen image or video file (image/video extension, up to 200 MB). server/upload.ts writes uploads to $PASEO_HOME/plugin-data/app-wallpaper/ and removes the previous upload or unfinished temporary files."
+      },
+      {
+        "id": "cap.interface",
+        "label": "Interface styling",
+        "summary": "Adds a style sheet and attributes to the Paseo desktop and web interface to show the wallpaper and its readability layers.",
+        "details": "client/web.ts measures the sidebar, right panel and composer and sets CSS variables and data attributes on the page; it relies on internal interface markers."
+      }
+    ]
+  }
 }

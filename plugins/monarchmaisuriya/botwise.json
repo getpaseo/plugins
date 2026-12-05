@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "6e633a5bc9a5d56e42863b054f05f7358ad33eab",
-    "tag": "v2.16.0"
+    "commit": "cf2be1a7bf33c34ecb4351e4bb079b9a06e97ad1",
+    "tag": "v2.16.4"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "6e633a5bc9a5d56e42863b054f05f7358ad33eab"
+    "commit": "cf2be1a7bf33c34ecb4351e4bb079b9a06e97ad1"
   },
   "categories": [
     "orchestration",
@@ -17,18 +17,23 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-05T14:01:20Z",
+  "reviewedAt": "2026-12-05T18:01:28Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4580",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4599",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "overview",
+        "summary": "The Bots chat list appears only on web when the Morphise sidebar view is active. The shipped overview still lists the earlier placements."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
@@ -40,7 +45,7 @@
       },
       {
         "id": "changes",
-        "summary": "Scheduled prerequisites are checked again before dispatch, and selected folders must resolve inside the bot working folder."
+        "summary": "The update changes where the chat list appears. Server code and dependencies are unchanged."
       }
     ],
     "capabilities": [
@@ -71,8 +76,8 @@
       {
         "id": "cap.ui",
         "label": "Sidebar and screens",
-        "summary": "Adds Botwise screens, a Botwise attention entry and a Bots section of open bot chats to the sidebar.",
-        "details": "index.client.tsx and client/; on web, client/rail-lift.ts moves the section above the workspace list, or into Morphise's [data-testid=\"morphise-bots-slot\"] when present, and client/tooltip.ts draws text-only hover cards."
+        "summary": "Adds Botwise screens and an attention entry, and shows open bot chats in the Morphise sidebar view on web.",
+        "details": "client/bot-chats.tsx hides the chat list by default and omits the native layout. client/rail-lift.ts reveals it only within the Morphise sidebar view."
       },
       {
         "id": "cap.connector-inbox",

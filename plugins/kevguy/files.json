@@ -17,5 +17,43 @@
   "submittedAt": "2026-11-21T14:08:52Z",
   "submittedBy": "kevguy",
   "publishedAt": "2026-11-21T14:08:52Z",
-  "reviewedAt": "2026-12-05T14:31:33Z"
+  "reviewedAt": "2026-12-05T14:31:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4586",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 0.1.6 and 0.1.7 npm tarballs match both pins and npm metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The runtime dependency tree remains fixed by the shipped npm shrinkwrap."
+      },
+      {
+        "id": "changes",
+        "summary": "A reopened file tab discards a saved draft that belongs to a different file."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace file editing",
+        "summary": "Reads and searches workspace files and writes text edits when you press Save."
+      },
+      {
+        "id": "cap.drafts",
+        "label": "Local tab drafts",
+        "summary": "Keeps drafts in client tab state so they can be restored when you reopen the same file."
+      },
+      {
+        "id": "cap.html-preview",
+        "label": "HTML preview",
+        "summary": "Renders HTML files and runs their scripts in a sandboxed web preview when you enable them.",
+        "details": "client/html-preview.tsx defaults to static rendering. shared/html-preview.ts blocks network subrequests; a script can navigate the preview frame."
+      }
+    ]
+  }
 }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/WGeorgezzzz/paseo-media-studio.git",
-    "commit": "163bb6d2ab25d83f04410ea0243ee46ab0e59c9a"
+    "commit": "88c921751ca70c74dafa1874105c1c2ca7e3729d"
   },
   "repository": {
     "url": "https://github.com/WGeorgezzzz/paseo-media-studio",
-    "commit": "163bb6d2ab25d83f04410ea0243ee46ab0e59c9a"
+    "commit": "88c921751ca70c74dafa1874105c1c2ca7e3729d"
   },
   "categories": [
     "workspaces"
@@ -15,28 +15,22 @@
   "submittedAt": "2026-12-04T10:02:30Z",
   "submittedBy": "WGeorgezzzz",
   "publishedAt": "2026-12-04T10:02:30Z",
-  "reviewedAt": "2026-12-04T10:02:30Z",
+  "reviewedAt": "2026-12-05T04:05:33Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4412",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4431",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "html-scripts",
-        "summary": "The HTML preview runs the previewed page's scripts by default, so a page you open can load or send data to the sites it references.",
-        "details": "HtmlFilePanel in client/doc-panels.tsx starts with allowScripts = true; WebHtmlFrame in client/web.ts renders srcDoc with sandbox \"allow-scripts allow-forms allow-popups\" (no allow-same-origin, so the page cannot reach Paseo's own storage). The Scripts toggle turns this off. OVERVIEW.md does not mention it."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 163bb6d on WGeorgezzzz/paseo-media-studio, the main branch at review time."
+        "summary": "The registry pins the exact Git tree reviewed for version 1.0.1."
       },
       {
         "id": "dependencies",
@@ -44,7 +38,7 @@
       },
       {
         "id": "network",
-        "summary": "The plugin makes no network requests of its own and contains no remote URLs."
+        "summary": "The plugin makes no external requests of its own, and HTML preview starts with scripts disabled."
       },
       {
         "id": "filesystem",
@@ -72,6 +66,12 @@
         "id": "cap.ui",
         "label": "File panels and gallery",
         "summary": "Adds preview panels for media, Office, table, HTML and 3D files, plus a Media Gallery panel, Command Center item and /media command."
+      },
+      {
+        "id": "cap.html-preview",
+        "label": "HTML preview",
+        "summary": "Displays local HTML in a sandbox and runs its scripts only when you turn on Scripts.",
+        "details": "client/doc-panels.tsx defaults allowScripts to false. client/web.ts uses a sandbox without allow-same-origin. The previewed page can reference external resources."
       }
     ]
   }

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/M1nu0x0/paseo-cache-plugin.git",
-    "commit": "b002d2d70b1309df5436af3bff26e51b302e7992"
+    "commit": "444c09615d8ce3eea62da5d88c911a1e4d10fbae",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/M1nu0x0/paseo-cache-plugin",
-    "commit": "b002d2d70b1309df5436af3bff26e51b302e7992"
+    "commit": "444c09615d8ce3eea62da5d88c911a1e4d10fbae"
   },
   "categories": [
     "utils"
@@ -15,54 +16,39 @@
   "submittedAt": "2026-12-04T05:48:59Z",
   "submittedBy": "M1nu0x0",
   "publishedAt": "2026-12-04T08:01:21Z",
-  "reviewedAt": "2026-12-04T08:01:21Z",
+  "reviewedAt": "2026-12-05T20:10:22Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4394",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4488",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "internal-records",
+        "summary": "The composer pill depends on internal Paseo and provider transcript formats."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit b002d2d on M1nu0x0/paseo-cache-plugin."
+        "summary": "The release tag resolves to the reviewed Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "Installs nothing: all package.json dependencies are development-only or provided by Paseo, and there are no install or build scripts."
-      },
-      {
-        "id": "network",
-        "summary": "Makes no network requests; the daemon sends only token counts and timestamps to the app."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+        "summary": "The release declares no runtime dependencies or preparation commands."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
-        "label": "Agent transcripts",
-        "summary": "Reads Claude and Codex session transcripts on the daemon host to count prompt cache tokens; it writes nothing.",
-        "details": "server/agents.ts finds <session>.jsonl under $CLAUDE_CONFIG_DIR/projects or $CODEX_HOME/sessions; server/usage.ts reads only the usage fields of each line."
-      },
-      {
-        "id": "cap.app-internals",
-        "label": "Paseo internals",
-        "summary": "Lists agents by reading Paseo's own agent records, which is not a public plugin API, so a Paseo update can stop the pills from showing.",
-        "details": "listAgents in server/agents.ts reads $PASEO_HOME/agents/**/*.json (default ~/.paseo/agents)."
-      },
-      {
-        "id": "cap.ui",
-        "label": "Composer pill",
-        "summary": "Adds a pill to each Claude and Codex agent's composer showing cache hit rate and TTL, refreshed every 15 seconds.",
-        "details": "client.addComposerPill in index.client.tsx, polling the cache.stats RPC."
+        "label": "Local agent transcripts",
+        "summary": "Reads local agent records and transcripts and returns token totals and timestamps to the Paseo client.",
+        "details": "server/agents.ts locates Claude, Codex and Antigravity transcripts. server/usage.ts extracts usage counters, and index.server.ts returns the counters without transcript text."
       }
     ]
   }

@@ -18,5 +18,33 @@
   "submittedAt": "2026-11-20T16:06:07Z",
   "submittedBy": "5h0ov",
   "publishedAt": "2026-11-20T16:06:07Z",
-  "reviewedAt": "2026-12-05T14:29:38Z"
+  "reviewedAt": "2026-12-05T14:29:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4582",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 0.2.0 and 0.3.0 npm tarballs match both pins and npm metadata."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The release ships readable TypeScript and has no install or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-instructions",
+        "label": "Agent instructions",
+        "summary": "Adds a short no-project note when a Quick Chat session opens if the setting is enabled."
+      },
+      {
+        "id": "cap.transcript",
+        "label": "Chat transfer",
+        "summary": "Sends the conversation as text to a new agent when you connect a Quick Chat to a project."
+      }
+    ]
+  }
 }

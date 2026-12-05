@@ -20,5 +20,40 @@
   "reviewedAt": "2026-12-05T14:32:53Z",
   "listing": {
     "name": "Vitals"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4589",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm tarballs match the registry metadata and pinned SHA-512 hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The package ships readable TypeScript without an installation or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Queries host process, memory and Docker statistics.",
+        "details": "server/collect.ts calls ps, memory_pressure, sysctl and docker through execFile."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Shares host metrics and process names with the calling agent and its model provider."
+      }
+    ]
   }
 }

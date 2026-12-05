@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-vitals",
-    "version": "1.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-vitals/-/paseo-vitals-1.1.0.tgz",
-    "integrity": "sha512-M/c/IZTH9zVb0f2x1zjAjr6ymzjtYdGvA9+UuRy4FmLKS/C7tD2/GMmTTezKgLf33hGZa4piAjuXBXP0MFaScA=="
+    "version": "1.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-vitals/-/paseo-vitals-1.2.0.tgz",
+    "integrity": "sha512-HTXCOfcsI4UgmnITXC0nY01eBrSBPZhT4nbXSn6MG7IzToKgjeImtsqwDWi4rFALa6wkFQbKcUo9CMHSO/Ucxw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-vitals",
-    "commit": "f5f9cfc9247d041eb368d8b87d847122cd8ed5a6"
+    "commit": "a3500d1fb95dc2b6a2c44a746e374a4dcf7d021c"
   },
   "categories": [
     "daemon-management"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-22",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-22",
-  "reviewedAt": "2026-11-23T16:11:49Z",
+  "reviewedAt": "2026-12-05T14:32:53Z",
   "listing": {
     "name": "Vitals"
   }

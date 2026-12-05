@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@kevlai22/paseo-files",
-    "version": "0.1.6",
-    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-files/-/paseo-files-0.1.6.tgz",
-    "integrity": "sha512-jbrW8pRdBUkRLALm4t9CZjpPhVrJEKB10+MhyirSZbHrfVVyweCGR/UvuHxs7c6gM299lMRwv+TBHx7/jUcVNA=="
+    "version": "0.1.7",
+    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-files/-/paseo-files-0.1.7.tgz",
+    "integrity": "sha512-k1Z+ZYrROZakzSW1VIcW0Z4jdCK7ouJQVT+TDmSQ4OX0ESwDFnpXsdbYfma6d4Grb9lAmfceW6zUhn4guNSWOA=="
   },
   "repository": {
     "url": "https://github.com/kevguy/paseo-files",
-    "commit": "36d0717c217535742bdc906eaa41093733964c0f"
+    "commit": "e12764ad6ce70de8452a5d9677574f19a10c0e42"
   },
   "categories": [
     "workspaces"
@@ -17,16 +17,16 @@
   "submittedAt": "2026-11-21T14:08:52Z",
   "submittedBy": "kevguy",
   "publishedAt": "2026-11-21T14:08:52Z",
-  "reviewedAt": "2026-12-04T23:58:16Z",
+  "reviewedAt": "2026-12-05T14:31:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4512",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4586",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm releases match their pinned SHA-512 hashes."
+        "summary": "The 0.1.6 and 0.1.7 npm tarballs match both pins and npm metadata."
       },
       {
         "id": "dependencies",
@@ -47,6 +47,12 @@
         "id": "cap.drafts",
         "label": "Local tab drafts",
         "summary": "Keeps drafts in client tab state so they can be restored when you reopen the same file."
+      },
+      {
+        "id": "cap.html-preview",
+        "label": "HTML preview",
+        "summary": "Renders HTML files and runs their scripts in a sandboxed web preview when you enable them.",
+        "details": "client/html-preview.tsx defaults to static rendering. shared/html-preview.ts blocks network subrequests; a script can navigate the preview frame."
       }
     ]
   }

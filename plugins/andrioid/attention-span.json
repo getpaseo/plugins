@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@andrioid/paseo-attention-span",
-    "version": "0.9.0",
-    "resolved": "https://registry.npmjs.org/@andrioid/paseo-attention-span/-/paseo-attention-span-0.9.0.tgz",
-    "integrity": "sha512-IpAOSOcNfmEAbEdLmZX8lqallirxAp6+Xng09j/iI0PVfholvMPnVOhN9HNIjXzWDvYrWJsnedfXKi2aDdzuLQ=="
+    "version": "0.10.0",
+    "resolved": "https://registry.npmjs.org/@andrioid/paseo-attention-span/-/paseo-attention-span-0.10.0.tgz",
+    "integrity": "sha512-G4jkCKk9+Kr9lF+lFFNSvkLH1dr35C3+Chris8ARQiKgKKLkWqP46zfGv6yy874OLPZI5CYZJb6azOe5eBFJJA=="
   },
   "repository": {
     "url": "https://github.com/andrioid/paseo-attention-span",
-    "commit": "93b5335a65f526f83d420322b7e4b02ac77ec0db"
+    "commit": "1d529add7b465e42385601a45cf6f42d30e86088"
   },
   "categories": [
     "git",
@@ -19,5 +19,5 @@
   "submittedAt": "2026-10-28T13:07:06Z",
   "submittedBy": "andrioidApacta",
   "publishedAt": "2026-10-28T13:31:42Z",
-  "reviewedAt": "2026-11-26T01:01:55Z"
+  "reviewedAt": "2026-12-04T14:02:13Z"
 }

@@ -20,5 +20,40 @@
   "reviewedAt": "2026-12-05T14:32:29Z",
   "listing": {
     "name": "Transfer"
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4588",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "bundle",
+        "summary": "The published SSH worker is minified. The package also ships readable worker source."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm tarballs match the registry metadata and pinned SHA-512 hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local and remote commands",
+        "summary": "Uses Git, Paseo and SSH to copy or move workspaces."
+      },
+      {
+        "id": "cap.transcripts",
+        "label": "Conversation files",
+        "summary": "Copies saved Claude and Codex session files to the chosen host."
+      }
+    ]
   }
 }

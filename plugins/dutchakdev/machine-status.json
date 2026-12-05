@@ -18,7 +18,7 @@
   "submittedAt": "2026-10-15T18:15:32Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-22T14:02:57Z",
-  "reviewedAt": "2026-12-04T14:26:04Z",
+  "reviewedAt": "2026-12-05T22:01:35Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/623eff7da45763537742bd7f7ea749213f85b05f/docs/banner.png",
@@ -28,16 +28,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4147",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4482",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.5.2 matches the pinned SHA-512 integrity and the version npm reports."
+        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
       },
       {
         "id": "changes",
-        "summary": "Compared with 0.5.1, only the version and a README note about Paseo 0.19 changed; no code changed."
+        "summary": "Version 0.6.0 adds local GPU readings to Machine Overview."
       },
       {
         "id": "dependencies",
@@ -60,6 +60,12 @@
         "label": "Container control",
         "summary": "Starts, stops and restarts Docker containers and the Docker app when you ask it to.",
         "details": "server/docker.ts."
+      },
+      {
+        "id": "cap.gpu",
+        "label": "GPU monitoring",
+        "summary": "Reads GPU statistics on the daemon host and shows them in Machine Overview.",
+        "details": "server/gpu.ts reads Linux sysfs and invokes nvidia-smi or ioreg with fixed arguments through execFile."
       }
     ]
   }

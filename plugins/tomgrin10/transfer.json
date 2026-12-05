@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transfer",
-    "version": "3.0.0",
-    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.0.0.tgz",
-    "integrity": "sha512-8Vil6LFoRCelheh/k3G62Kuhu7f1ym3VFKvg6Z4IndWmpLbTe+8xbkgd2mI4HqBrQSdEfd1MMr5Pp4x7SFrX1g=="
+    "version": "3.0.1",
+    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.0.1.tgz",
+    "integrity": "sha512-+s5ENBasXwG+xHbvx6hfX3jaOrJ8jwaeMk8eSlT21tlVUULo6CdtDpJMrQGe7JS5CFk3wie10ubU0jZR3GAQRw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transfer",
-    "commit": "707f8fc538e16ff2954ea8fc0c0e99780ad9f8bf"
+    "commit": "5106139c410f47a73b6de70a093b280a7fd50503"
   },
   "categories": [
     "orchestration"
@@ -17,8 +17,43 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-11-05T13:24:55Z",
+  "reviewedAt": "2026-12-05T14:32:29Z",
   "listing": {
     "name": "Transfer"
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4588",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "bundle",
+        "summary": "The published SSH worker is minified. The package also ships readable worker source."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm tarballs match the registry metadata and pinned SHA-512 hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local and remote commands",
+        "summary": "Uses Git, Paseo and SSH to copy or move workspaces."
+      },
+      {
+        "id": "cap.transcripts",
+        "label": "Conversation files",
+        "summary": "Copies saved Claude and Codex session files to the chosen host."
+      }
+    ]
   }
 }

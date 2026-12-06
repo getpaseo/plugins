@@ -1,0 +1,73 @@
+{
+  "id": "anglenaris/paseo-watch",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/AngleNaris/paseo-watch.git",
+    "commit": "f1c19b0c3444f2134b1664574afb6764bd95dd66",
+    "tag": "v0.1.5-store",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/AngleNaris/paseo-watch",
+    "commit": "f1c19b0c3444f2134b1664574afb6764bd95dd66"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-06T04:06:46Z",
+  "submittedBy": "AngleNaris",
+  "publishedAt": "2026-12-06T04:06:46Z",
+  "reviewedAt": "2026-12-06T04:06:46Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4534",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [
+      {
+        "id": "companion",
+        "summary": "The separately distributed Android companion was outside this artifact review."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The store tag matches the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime packages or preparation commands are declared."
+      },
+      {
+        "id": "permissions",
+        "summary": "The Bot can propose tool permission decisions for another agent, and a person decides them in the queue."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Reads attention events and supports replies and task dispatch across authorized Paseo hosts."
+      },
+      {
+        "id": "cap.files",
+        "label": "Media and local state",
+        "summary": "Opens supported files under the configured media rules and stores queue and Bot state on the daemon host."
+      },
+      {
+        "id": "cap.agent",
+        "label": "Bot context",
+        "summary": "When forwarding is enabled, sends attention events to the configured Bot provider."
+      }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/f1c19b0c3444f2134b1664574afb6764bd95dd66/plugin/assets/preview-queue.png"
+    ]
+  }
+}

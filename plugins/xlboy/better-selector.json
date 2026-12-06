@@ -1,0 +1,68 @@
+{
+  "id": "xlboy/better-selector",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/xlboy/paseo-better-selector.git",
+    "commit": "a614f3e00f175f0e49c0f0aa30243898c971f734"
+  },
+  "repository": {
+    "url": "https://github.com/xlboy/paseo-better-selector",
+    "commit": "a614f3e00f175f0e49c0f0aa30243898c971f734"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "submittedAt": "2026-12-04T08:21:30Z",
+  "submittedBy": "xlboy",
+  "publishedAt": "2026-12-04T10:02:32Z",
+  "reviewedAt": "2026-12-04T10:02:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4408",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit a614f3e on xlboy/paseo-better-selector."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only, and there are no install or build scripts."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests, and its server entry only registers the settings schema."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Writes text, Markdown, code or a PNG image to the clipboard when you press one of its toolbar buttons.",
+        "details": "client/web.ts uses navigator.clipboard.writeText/write, with a document copy-event fallback, only from toolbar button clicks. It never reads the clipboard."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Chat overlay",
+        "summary": "Adds hover and selection toolbars over assistant replies and a quote action that appends to the agent composer.",
+        "details": "installWeb in client/web.ts adds a fixed overlay and capture-phase listeners on web and desktop. Quote uses client.composers(...).setPrompt in index.client.tsx."
+      },
+      {
+        "id": "cap.app-internals",
+        "label": "Paseo internals",
+        "summary": "Finds reply blocks through Paseo's page structure, which is not a public plugin API, so a Paseo update can break it.",
+        "details": "client/web.ts matches data-testid and data attributes in the chat DOM; screenshots clone visible nodes with computed styles into an SVG foreignObject drawn on a canvas, dropping scripts, iframes and on* attributes."
+      }
+    ]
+  }
+}

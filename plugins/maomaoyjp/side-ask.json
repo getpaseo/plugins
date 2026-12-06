@@ -1,0 +1,78 @@
+{
+  "id": "maomaoyjp/side-ask",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maomaoYJP/paseo-side-ask.git",
+    "commit": "36470b8afea0c27cea60d09a43d7843005979aae"
+  },
+  "repository": {
+    "url": "https://github.com/maomaoYJP/paseo-side-ask",
+    "commit": "36470b8afea0c27cea60d09a43d7843005979aae"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T06:14:06Z",
+  "submittedBy": "maomaoYJP",
+  "publishedAt": "2026-12-04T08:01:32Z",
+  "reviewedAt": "2026-12-04T10:30:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4423",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 36470b8 on maomaoYJP/paseo-side-ask (v1.0.1, the main branch at review time)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only, and there are no install or build scripts."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests of its own; questions go to the Paseo agent provider you choose."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "localization",
+        "summary": "Interface text, default question and system prompt follow Paseo's language setting in English and Simplified Chinese."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Background agents",
+        "summary": "Starts a hidden background agent for each side conversation and sends it your question, the selected text and up to 24 recent turns of the source chat.",
+        "details": "startSideAskSession in client/agent.ts calls workspaces.ref(...).agents.create with background: true and labels {\"side-ask\": \"ephemeral\"}. With automatic model selection it reuses the source chat's provider, model and permission mode."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Agent records",
+        "summary": "Deletes the side conversation's agent record from the Paseo home directory when you close it, only if the record carries the plugin's label.",
+        "details": "purgeAgent in server/cleanup.ts accepts IDs matching ^[a-zA-Z0-9_-]+$, reads $PASEO_HOME/agents/*/<id>.json and unlinks it only when labels[\"side-ask\"] is \"ephemeral\"."
+      },
+      {
+        "id": "cap.app-internals",
+        "label": "Paseo internals",
+        "summary": "Finds selections and closes its tab through Paseo's page structure, which is not a public plugin API, so a Paseo update can break it.",
+        "details": "client/web.ts uses data-testid selectors such as agent-chat-scroll, markdown-preview-frame and file-source-editor, and adds a floating button in a shadow root on desktop and web."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Explorer panel",
+        "summary": "Adds a Side Ask Explorer panel, a Command Center item and a floating ask button over selected text."
+      }
+    ]
+  }
+}

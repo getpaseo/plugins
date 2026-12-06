@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "3cc741dd5eec21a30eadbd637bcb72f8787a14ec"
+    "commit": "db9db85091608611905ca66ade5a7f3599841575"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "3cc741dd5eec21a30eadbd637bcb72f8787a14ec"
+    "commit": "db9db85091608611905ca66ade5a7f3599841575"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-03T14:01:31Z",
+  "reviewedAt": "2026-12-05T04:09:45Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4269",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4442",
     "platforms": [
       "desktop",
       "web",
@@ -31,33 +31,33 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 3cc741dd on CasonMo/paseo-bot-chat, which descends from the previously reviewed 7876edfd."
+        "summary": "The registry pins the final Git revision requested for Bot Chat 0.8.4."
       },
       {
         "id": "dependencies",
-        "summary": "Installation runs npm ci --omit=dev --ignore-scripts against npm-shrinkwrap.json, which fixes two runtime dependencies and their tree from registry.npmjs.org with integrity hashes."
+        "summary": "The locked dependency tree is unchanged, and preparation installs it with lifecycle scripts disabled."
       },
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
       },
       {
-        "id": "other-plugins",
-        "summary": "The startup migration now moves only this plugin's own former paseo-bot-team data and never touches another plugin's folder."
+        "id": "changes",
+        "summary": "This update saves drafts per device and returns a room handoff result to the requesting bot."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Runs bot agents",
-        "summary": "Starts and manages Paseo agents for each bot, room topic and routine.",
-        "details": "index.server.ts and server/; room task tools in server/tools/tasks.ts."
+        "summary": "Starts and manages Paseo agents for each bot, room topic and routine, and archives a bot's or room's chats when you delete it.",
+        "details": "index.server.ts and server/; room task tools in server/tools/tasks.ts; chat archiving on delete in client/bots/bot-actions.ts and useRoomActions.ts. server/handoff-notifications.ts queues room handoff results for the requesting bot and checks bot and topic membership before delivery."
       },
       {
         "id": "cap.filesystem",
         "label": "Local data",
-        "summary": "Stores bot folders, memory, skills, uploads and the room task ledger in its own plugin data folder.",
-        "details": "~/.paseo/plugin-data/paseo-bot-chat and plugin-settings/paseo-bot-chat; group-tasks.json via server/group-tasks.ts."
+        "summary": "Stores bot folders, memory, skills, uploads, queued messages and the room task ledger in its own plugin data folder.",
+        "details": "~/.paseo/plugin-data/paseo-bot-chat and plugin-settings/paseo-bot-chat; group-tasks.json via server/group-tasks.ts; chat-queues.json via server/chat-queue.ts."
       },
       {
         "id": "cap.network",
@@ -76,6 +76,18 @@
         "label": "Local endpoints",
         "summary": "Runs a relay, an OAuth callback and routine webhooks on 127.0.0.1, protected by secrets.",
         "details": "Bearer or 48-hex secrets per endpoint in server/relay.ts and routine webhooks."
+      },
+      {
+        "id": "cap.daemon-credential",
+        "label": "Local daemon access",
+        "summary": "When you change a bot's model or thinking, it uses Paseo's local credential to update that bot's existing chats on this computer.",
+        "details": "server/agent-config.ts reads paseo.pid and local-credential from PASEO_HOME, connects to the local daemon with @getpaseo/client, lists agents labelled with the bot's id and calls applyAgentConfig on same-provider chats. The credential is not sent anywhere else."
+      },
+      {
+        "id": "cap.drafts",
+        "label": "Draft storage",
+        "summary": "Stores unsent private and room drafts on the current device.",
+        "details": "client/chat/composer/draft-store.ts writes device settings after a pause or on flush, with a browser storage mirror."
       }
     ]
   }

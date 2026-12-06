@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-cypress-pulse",
-    "version": "1.4.3",
-    "resolved": "https://registry.npmjs.org/paseo-cypress-pulse/-/paseo-cypress-pulse-1.4.3.tgz",
-    "integrity": "sha512-TRzbn8/cW5d0agN03GcoFz1XqbElwepv46UURpFc1AS5AuIy2ZtlRU/yqR8br/YJ0HB/1ADsgGg03KFXOSahVg=="
+    "version": "1.4.4",
+    "resolved": "https://registry.npmjs.org/paseo-cypress-pulse/-/paseo-cypress-pulse-1.4.4.tgz",
+    "integrity": "sha512-scBUFcJvw1cP6j3Y/Va3ozzyj0lkGJFhBCrzQEkdX438c3hi82YpzebaxEelKh6jB6Gg0q1Y0eC+AbFNeNXCSg=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/cypress-pulse",
-    "commit": "ac5b9e1d3d7126a50d27a8f595a90378c3ae301c"
+    "commit": "bfb1ac0b4a98f7102531da1a787f72c821494936"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-10-16T13:58:05Z",
   "submittedBy": "mbranicky-doxee",
   "publishedAt": "2026-10-16T16:17:37Z",
-  "reviewedAt": "2026-12-03T14:01:47Z",
+  "reviewedAt": "2026-12-05T22:06:22Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4274",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4471",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "npm tarball paseo-cypress-pulse 1.4.3 matches the pinned SHA-512 integrity and carries npm provenance."
+        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
       },
       {
         "id": "changes",
-        "summary": "Compared with the reviewed 1.4.2 tarball, 1.4.3 only widens the supported Paseo range to 0.19 and updates version strings and documentation."
+        "summary": "Version 1.4.4 limits compatibility to Paseo 0.18.x and 0.19.x and updates documentation and version stamps."
       },
       {
         "id": "dependencies",

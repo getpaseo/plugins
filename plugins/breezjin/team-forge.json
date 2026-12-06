@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/breezjin/paseo-team-forge.git",
-    "commit": "acd6ea6111bc8cc53134926f0b9c3ab1f1535da6",
-    "tag": "v0.1.5"
+    "commit": "30f5f8f7bed8789502eaae682f23ec01414e7366",
+    "tag": "v0.1.7"
   },
   "repository": {
     "url": "https://github.com/breezjin/paseo-team-forge",
-    "commit": "acd6ea6111bc8cc53134926f0b9c3ab1f1535da6"
+    "commit": "30f5f8f7bed8789502eaae682f23ec01414e7366"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T17:07:40Z",
   "submittedBy": "breezjin",
   "publishedAt": "2026-11-29T16:01:34Z",
-  "reviewedAt": "2026-12-02T04:20:00Z",
+  "reviewedAt": "2026-12-05T14:06:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4018",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4574",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.1.5 resolves to the pinned commit acd6ea6, which descends from the previous pin b3786a7 (v0.1.4)."
+        "summary": "Both release tags resolve to the compared registry pins."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.1.5 hides finished specialist sessions from attention badges after a configurable delay (default 5 minutes); session history is kept."
+        "summary": "The dashboard exposes opt-in cleanup and direct workspace handoff settings."
       }
     ],
     "capabilities": [
@@ -65,6 +65,12 @@
         "label": "Agent control",
         "summary": "Adds team instructions to new agents, runs background helper agents with your chosen provider, and can hand work off to a new agent when you enable handoff.",
         "details": "agent.open.before prompt injection, Team Builder and handoff summarizer in server/team-generator.ts and server/handoff.ts; handoff is off by default."
+      },
+      {
+        "id": "cap.subsession-cleanup",
+        "label": "Subsession archiving",
+        "summary": "Previews and archives stale child sessions across the daemon when you run cleanup or enable scheduled cleanup.",
+        "details": "server/subsession-cleanup.ts reads up to four pages, protects active sessions in the listing snapshot, and calls the daemon archive API for up to 50 eligible sessions."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matchy233/paseo-better-alerts.git",
-    "commit": "af9e386247dfd4a75ca5370e938fe61a3d766080",
-    "tag": "v0.3.0"
+    "commit": "b5e99dd3292c94babd153d8da2281b4db77f84c2",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-better-alerts",
-    "commit": "af9e386247dfd4a75ca5370e938fe61a3d766080"
+    "commit": "b5e99dd3292c94babd153d8da2281b4db77f84c2"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-30T16:37:34Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-11-30T18:02:40Z",
-  "reviewedAt": "2026-12-02T08:02:45Z",
+  "reviewedAt": "2026-12-06T08:05:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4053",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4625",
     "platforms": [
       "desktop",
       "web"
@@ -29,34 +29,34 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.2.1 resolves to the pinned commit 8e78e6f, which descends from the previous pin 7e380d4 (v0.2.0)."
+        "summary": "The submitted v0.3.1 Git tag resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no runtime dependencies and no install or build command; the lockfile changed only its version."
+        "summary": "The plugin has no production dependencies or manifest preparation command."
       },
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript, C# and PowerShell source with no bundled or obfuscated code.",
-        "details": "server/floating/helper-sources.generated.ts was compared with server/floating/helper/core.cs, view.cs and helper.ps1 and matches them exactly."
+        "details": "All four generated helper strings match their readable source files."
       },
       {
         "id": "changes",
-        "summary": "Version 0.2.1 adds a card font setting that follows Paseo's UI font, improves Chinese, Japanese and Korean text in Windows floating cards, updates the icon and screenshots, and reorganizes the code."
+        "summary": "On macOS, the client only asks a daemon to draw a floating card when its ID matches the local desktop daemon."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "On Windows, starts a local PowerShell helper that draws floating alert cards.",
-        "details": "server/floating/windows-driver.ts writes core.cs, view.cs and helper.ps1 to a temporary folder and runs powershell.exe with the execution policy bypassed for that process; the helper reads JSON card commands on stdin and deletes its files on exit. The font name is filtered by toWpfFontFamily in shared/font.ts before it is sent."
+        "summary": "Starts a local PowerShell helper on Windows or an osascript helper on macOS to draw floating cards.",
+        "details": "The drivers start fixed executables with bundled helper files. Card text travels as JSON on standard input."
       },
       {
         "id": "cap.filesystem",
         "label": "Local files",
         "summary": "Reads the custom sound files you choose in settings and sends them to the window that plays them.",
-        "details": "server/sound-file.ts reads absolute WAV or MP3 paths from the plugin settings, up to 1 MiB."
+        "details": "The sound loader checks the type and caps reads at 1 MiB. On macOS, the daemon ID check also reads the server-id file when the environment override is absent."
       },
       {
         "id": "cap.settings",

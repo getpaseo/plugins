@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/bearyjd/paseo-users.git",
-    "commit": "fd2442fb8c3f63bda2edc99de54b986d14308830",
-    "tag": "v0.2.2"
+    "commit": "640f6ec29919837df23849521b3d710c2d2b5674",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/bearyjd/paseo-users",
-    "commit": "fd2442fb8c3f63bda2edc99de54b986d14308830"
+    "commit": "640f6ec29919837df23849521b3d710c2d2b5674"
   },
   "categories": [
     "daemon-management"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-05T16:01:00Z",
   "submittedBy": "bearyjd",
   "publishedAt": "2026-12-05T16:01:00Z",
-  "reviewedAt": "2026-12-05T16:01:00Z",
+  "reviewedAt": "2026-12-06T20:03:57Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4659",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4696",
     "platforms": [],
     "notes": [
       {
@@ -36,6 +36,10 @@
       {
         "id": "obfuscation",
         "summary": "The installed entry point and its imports are readable TypeScript."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installed runtime dependencies or preparation commands were added."
       }
     ],
     "capabilities": [
@@ -44,6 +48,12 @@
         "label": "Daemon status",
         "summary": "Reports whether Paseo enforces separate user accounts.",
         "details": "index.server.ts registers users.status.get; server/status.ts returns a static capability report without reading files or sending network requests."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Reads people configuration",
+        "summary": "Shows configured names, isolation modes and ports to daemon managers.",
+        "details": "index.server.ts registers a read-only RPC. server/people/summary.ts reads the default configuration, validates it and returns only summary fields."
       }
     ]
   }

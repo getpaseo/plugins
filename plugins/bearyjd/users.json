@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/bearyjd/paseo-users.git",
-    "commit": "30d933fce3f90784cddd9691867527b8cb40eb81",
-    "tag": "v0.2.1"
+    "commit": "fd2442fb8c3f63bda2edc99de54b986d14308830",
+    "tag": "v0.2.2"
   },
   "repository": {
     "url": "https://github.com/bearyjd/paseo-users",
-    "commit": "30d933fce3f90784cddd9691867527b8cb40eb81"
+    "commit": "fd2442fb8c3f63bda2edc99de54b986d14308830"
   },
   "categories": [
     "daemon-management"
@@ -20,10 +20,13 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4591",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4659",
     "platforms": [],
     "notes": [
-      { "id": "platform-testing", "summary": "The author reports testing on Linux." }
+      {
+        "id": "platform-testing",
+        "summary": "The author reports testing on Linux."
+      }
     ],
     "passed": [
       {

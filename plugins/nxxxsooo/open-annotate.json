@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nxxxsooo/open-annotate.git",
-    "commit": "af58352cd5496c8e03fb3e87f5024265c57f5147",
+    "commit": "93bbd40bb4085924edc9ef7bc515aa1e14911eb9",
     "pluginPath": "paseo"
   },
   "repository": {
     "url": "https://github.com/nxxxsooo/open-annotate",
-    "commit": "af58352cd5496c8e03fb3e87f5024265c57f5147"
+    "commit": "93bbd40bb4085924edc9ef7bc515aa1e14911eb9"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-05T04:19:06Z",
   "submittedBy": "nxxxsooo",
   "publishedAt": "2026-12-05T06:07:19Z",
-  "reviewedAt": "2026-12-05T06:07:19Z",
+  "reviewedAt": "2026-12-05T14:04:24Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4527",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4579",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "notes": [
       {
         "id": "native-binary",
-        "summary": "The reviewer ships as a native executable with npm provenance. The binary was inspected without running it."
+        "summary": "The supported native binaries match the release workflow outputs. Review covered their source and callers without executing the binaries."
       }
     ],
     "passed": [
@@ -40,7 +40,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "Preparation installs one pinned npm package and disables lifecycle scripts."
+        "summary": "Preparation installs the locked npm tree with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -58,6 +58,12 @@
         "id": "cap.feedback",
         "label": "Agent feedback",
         "summary": "Sends notes to the selected agent when you choose to send them."
+      },
+      {
+        "id": "cap.diagram-preview",
+        "label": "Local browser preview",
+        "summary": "Opens a private local HTML copy when you request a Mermaid diagram preview.",
+        "details": "The B shortcut opens a local HTML file with network resources blocked. On macOS, the Chrome setup helper checks browser profiles for the companion extension. Preview files are pruned on later previews after seven days or when the directory reaches its file limit."
       }
     ]
   }

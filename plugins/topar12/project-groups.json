@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "98cfd0b99f7258ea453ef00c5532a1c09d8b6ff4",
-    "tag": "v1.6.0"
+    "commit": "526b76b7b7d6adabe62c070c98febd5913fa23e0",
+    "tag": "v1.7.0"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "98cfd0b99f7258ea453ef00c5532a1c09d8b6ff4"
+    "commit": "526b76b7b7d6adabe62c070c98febd5913fa23e0"
   },
   "categories": [
     "sidebar"
@@ -20,7 +20,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4045",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4657",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.6.0 resolves to the pinned commit 98cfd0b, which descends from the previous pin 84b3a1c (v1.5.1)."
+        "summary": "Tag v1.7.0 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
@@ -43,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.0 shows the branch, labels and Branch title in By relation rows and keeps relationship lines steady when the sidebar is hidden."
+        "summary": "The update shares one local daemon connection and checks the host before project removal."
       }
     ],
     "capabilities": [
@@ -51,7 +51,7 @@
         "id": "cap.local-daemon",
         "label": "Local Paseo daemon",
         "summary": "Connects to the Paseo daemon on the same host to read project icons and label colors, mark workspaces read or unread, and remove a project when you choose Remove.",
-        "details": "server/project-icon.ts loads the host daemon client from the running Paseo install and connects with the local daemon credential; server/remove-project.ts checks the project belongs to this daemon before removing it. No subprocesses and no outside network requests."
+        "details": "server/daemon.ts uses the host client and local credential. server/remove-project.ts requires a matching server ID and finds the project on that daemon before removal."
       },
       {
         "id": "cap.plugin-settings",

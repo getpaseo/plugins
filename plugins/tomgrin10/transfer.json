@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transfer",
-    "version": "3.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.1.0.tgz",
-    "integrity": "sha512-+FafQ88xpnDwzAjyD91IR4OI8QqGJtrn3rwgREdXtA2VSiBlx7ASmrXpVzjaGEAYi/ma6bdA9lpXIyWpYDuNMQ=="
+    "version": "3.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.0.tgz",
+    "integrity": "sha512-kozmYeLV2JmPdDYhcLDoOzfyVUGwVUn1uOe/GGizYwPUqniy7eJoVLPBzkF+twVV3CgmZ5XdlTFeubAFL3FC/w=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transfer",
-    "commit": "22ad20eadf3b42e13dc7f345720c24e8bd8d9ec0"
+    "commit": "30a6f11eb386cd1469b4cc704bcc3adac251756f"
   },
   "categories": [
     "orchestration"
@@ -24,7 +24,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4609",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4667",
     "passed": [
       {
         "id": "integrity",
@@ -45,7 +45,7 @@
       {
         "id": "cap.plugin-rpc",
         "label": "Follow-up data",
-        "summary": "Copies linked items or moves open tasks, linked items and followed pull requests between connected hosts."
+        "summary": "Copies or moves supported Follow-up data and reports stopped transfers to Follow-up on the originating host."
       },
       {
         "id": "cap.credentials",

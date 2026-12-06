@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "39f85303d9298514e2c334d13ce3851d0199fda2",
-    "tag": "v0.3.3"
+    "commit": "1a11156565b93950644ed8441c8955ba74e98001",
+    "tag": "v0.3.8"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "39f85303d9298514e2c334d13ce3851d0199fda2"
+    "commit": "1a11156565b93950644ed8441c8955ba74e98001"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,24 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-04T10:30:00Z",
+  "reviewedAt": "2026-12-06T18:09:00Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/paseo-bots-promo.png",
+      "https://cdn.jsdelivr.net/gh/zwmmm/plugins@284ad80b278247086a08bb7947feb12d06bf5413/assets/zwmmm/personal-assistants/paseo-bots-demo.mp4",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/sidebar-and-chat.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-delegation.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-advanced.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-profile.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-memory.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-skills.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-schedules.png"
+    ]
+  },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4404",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4459",
     "platforms": [
       "desktop",
       "web",
@@ -32,28 +45,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 39f8530 is tagged v0.3.3 in the author's repository and descends from the previous pin 7f17f4f (v0.3.2)."
+        "summary": "The v0.3.8 Git tag matches the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies are unchanged since v0.3.2; the lockfile changes only the package version and the build installs with scripts disabled."
+        "summary": "The npm lockfile pins production dependencies and the plugin installs them with scripts disabled."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "The runtime changes are readable TypeScript."
       },
       {
-        "id": "changes",
-        "summary": "Version 0.3.3 lets schedules use the provider's default permissions when the provider offers no permission modes, and manual runs confirm their start without waiting for the run to finish."
-      },
-      {
-        "id": "client-review",
-        "summary": "The client changes from v0.2.1 to v0.3.3 were read file by file; they are interface code that calls the plugin's own RPC and opens only Hub links returned by the host.",
-        "details": "17 client files changed from 14afbfd4 to 7f17f4fc and 2 from 7f17f4fc to 39f85303. No fetch, storage or code execution was added. Event task secrets are fetched from the host for the connection screen, shown masked, and copied only when you press Copy."
+        "id": "delegation",
+        "summary": "Delegation status and results are scoped to the originating agent session."
       },
       {
         "id": "overview",
-        "summary": "The author's overview now describes event tasks, the loopback webhook listener and webhook authentication."
+        "summary": "The overview explains private MCP execution, supported sessions and the minimum Paseo version."
       }
     ],
     "capabilities": [
@@ -104,20 +112,13 @@
         "label": "Memory extraction",
         "summary": "After replies, sends up to 2,000 characters each of user and assistant text to the first usable provider to extract memories, unless you turn it off.",
         "details": "server/memory-extractor.ts. Turns that import or create a Bot are skipped."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Private MCP servers",
+        "summary": "Eligible Codex Bot sessions can start configured local executables or connect to configured MCP endpoints.",
+        "details": "server/private-mcp.ts enforces absolute executable paths and HTTPS for non-loopback endpoints. Chat proposals require approval by default."
       }
-    ]
-  },
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/paseo-bots-promo.png",
-      "https://cdn.jsdelivr.net/gh/zwmmm/plugins@68be738f1ffda7cd7b8bf19b1d05c816dabffdaa/assets/zwmmm/personal-assistants/paseo-bots-demo.mp4",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/sidebar-and-chat.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-delegation.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-advanced.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-profile.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-memory.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-skills.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-schedules.png"
     ]
   }
 }

@@ -17,7 +17,7 @@
   "submittedAt": "2026-12-04T05:27:15Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-12-04T08:01:43Z",
-  "reviewedAt": "2026-12-04T08:01:43Z",
+  "reviewedAt": "2026-12-06T04:12:25.208Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -92,6 +92,12 @@
         "label": "Screen and sidebar",
         "summary": "Adds a Runner Pool screen, a sidebar row and a Command Center item."
       }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/SummerRiversound/awesome-claude-harness/a59d6ad1509bd3ca9e6715446e0e928313393f6a/plugins/runner-pool/paseo/assets/overview.png",
+      "https://raw.githubusercontent.com/SummerRiversound/awesome-claude-harness/a59d6ad1509bd3ca9e6715446e0e928313393f6a/plugins/runner-pool/paseo/assets/runs.png"
     ]
   }
 }

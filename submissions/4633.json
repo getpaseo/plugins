@@ -1,0 +1,15 @@
+{
+  "issue": 4633,
+  "title": "Pinboard",
+  "submittedBy": "andsens",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/andsens/pinboard",
+    "ref": "stable",
+    "pluginPath": "paseo"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ]
+}

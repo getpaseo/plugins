@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/weineel/paseo-gittree.git",
-    "commit": "70426a04dfc6c28499dcc37095c652f5848cfa80",
-    "tag": "v0.2.0"
+    "commit": "79c4ab96e2beae39b89d368db8a1ca682c199304",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/weineel/paseo-gittree",
-    "commit": "70426a04dfc6c28499dcc37095c652f5848cfa80"
+    "commit": "79c4ab96e2beae39b89d368db8a1ca682c199304"
   },
   "categories": [
     "git",
@@ -17,37 +17,32 @@
   "submittedAt": "2026-12-02T14:40:27Z",
   "submittedBy": "weineel",
   "publishedAt": "2026-12-02T16:02:54Z",
-  "reviewedAt": "2026-12-03T12:20:00Z",
+  "reviewedAt": "2026-12-05T22:04:29Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/70426a04dfc6c28499dcc37095c652f5848cfa80/assets/source-control.png",
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/70426a04dfc6c28499dcc37095c652f5848cfa80/assets/full-file-diff.png",
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/70426a04dfc6c28499dcc37095c652f5848cfa80/assets/history-graph.png",
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/70426a04dfc6c28499dcc37095c652f5848cfa80/assets/merge-conflict.png"
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/79c4ab96e2beae39b89d368db8a1ca682c199304/assets/source-control.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/79c4ab96e2beae39b89d368db8a1ca682c199304/assets/source-control-narrow.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/79c4ab96e2beae39b89d368db8a1ca682c199304/assets/full-file-diff.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/79c4ab96e2beae39b89d368db8a1ca682c199304/assets/history-graph.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4266",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4475",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 70426a0 is the commit named in the submission and annotated tag v0.2.0, with tree a61d1c0 as stated by the author."
+        "summary": "The pinned Git tree matches the submitted commit and the v0.3.0 tag."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; package.json has only development dependencies, locked with registry.npmjs.org integrity hashes."
+        "summary": "No installation or preparation commands run, and the bundled WebAssembly matches the locked npm release."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source; the only generated file is a minified highlight.js 11.12.0 bundle with its build entry and license included.",
-        "details": "client/vendor/highlight.js is built by scripts/build-highlighter.mjs from scripts/highlighter-entry.ts. It contains no network, eval or storage calls, and client/syntax-highlight.ts turns its output into text tokens without inserting HTML."
-      },
-      {
-        "id": "network",
-        "summary": "The plugin makes no direct network requests and has no eval or dynamic code loading; only Git commands you start contact remotes."
+        "id": "changes",
+        "summary": "Compared v0.2.0 with v0.3.0, including the image preview pipeline, history filters, and Git actions."
       }
     ],
     "capabilities": [
@@ -74,6 +69,12 @@
         "label": "Workspace files",
         "summary": "Reads repository metadata and files inside the workspace and its nearest containing repository, and writes working files only through the Git actions you choose.",
         "details": "server/discovery.ts scans the workspace directory without following directory symlinks. server/changes.ts writes partial-line edits through a temporary file in the repository. server/history.ts writes historical file versions to a temporary directory for comparison and removes it."
+      },
+      {
+        "id": "cap.image-preview",
+        "label": "Image previews",
+        "summary": "Decodes Git and working-tree images on the daemon and returns rendered frames to Paseo.",
+        "details": "server/images.ts calls the bundled ImageMagick WebAssembly codec. SVG previews are rasterized and delegates are disabled."
       }
     ]
   }

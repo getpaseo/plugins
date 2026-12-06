@@ -1,0 +1,57 @@
+{
+  "id": "jiagenli/safe-tabs",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jiagenli/paseo-safe-tabs.git",
+    "commit": "e736ee155f43fdfdd2756e0b6c9badeb78a68347"
+  },
+  "repository": {
+    "url": "https://github.com/jiagenli/paseo-safe-tabs",
+    "commit": "e736ee155f43fdfdd2756e0b6c9badeb78a68347"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-06T02:09:36Z",
+  "submittedBy": "jiagenli",
+  "publishedAt": "2026-12-06T02:09:36Z",
+  "reviewedAt": "2026-12-06T02:09:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4517",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the Git revision supplied in the review discussion."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin installs no runtime dependencies and has no preparation command."
+      },
+      {
+        "id": "listing",
+        "summary": "The shipped interface screenshots show the Sessions panel and Layers popover."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-metadata",
+        "label": "Agent tabs",
+        "summary": "Reads workspace sessions and writes agent metadata to hide or restore a tab.",
+        "details": "client/controller.ts records safeTabs.hidden and safeTabs.hiddenAt through the host connection."
+      },
+      {
+        "id": "cap.archive",
+        "label": "Archive controls",
+        "summary": "Archives sessions or workspaces when you use an explicit archive control."
+      }
+    ]
+  }
+}

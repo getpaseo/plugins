@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@jozuas/better-diff",
-    "version": "1.0.1",
-    "resolved": "https://registry.npmjs.org/@jozuas/better-diff/-/better-diff-1.0.1.tgz",
-    "integrity": "sha512-DrYvkJ4ibElNny1ojvD+EegDSIvngRJZK5T5KMoGiY94W5ci+toUvMPn08e6vNXy4K50k4uMSu64Ct2pLz3EiQ=="
+    "version": "2.0.0",
+    "resolved": "https://registry.npmjs.org/@jozuas/better-diff/-/better-diff-2.0.0.tgz",
+    "integrity": "sha512-Mu1afV6Q4Nv3dLTjXOzegbLr5ADUcp9IiMoB44F7DtcjLyQfkO5fuAdXcwjFgIVCPzFFiUnqBlO8T5+ucBKJWA=="
   },
   "repository": {
     "url": "https://github.com/jozuas/better-diff"
@@ -16,5 +16,5 @@
   "submittedAt": "2026-11-20T20:37:38Z",
   "submittedBy": "jozuas",
   "publishedAt": "2026-11-21T12:02:41Z",
-  "reviewedAt": "2026-11-21T12:02:41Z"
+  "reviewedAt": "2026-12-06T23:27:25Z"
 }

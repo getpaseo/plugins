@@ -1,0 +1,60 @@
+{
+  "id": "meluon1/token-limits",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/meluon1/paseo-token-limits.git",
+    "commit": "7a6be137acc63197613322f11a0bbb8c5807f078"
+  },
+  "repository": {
+    "url": "https://github.com/meluon1/paseo-token-limits",
+    "commit": "7a6be137acc63197613322f11a0bbb8c5807f078"
+  },
+  "categories": [
+    "workspaces",
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-06T12:06:43Z",
+  "submittedBy": "meluon1",
+  "publishedAt": "2026-12-06T12:06:43Z",
+  "reviewedAt": "2026-12-06T12:06:54Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4644",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the exact Git commit inspected from main."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The lockfile entries are development-only and the plugin declares no preparation commands."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin reads usage through Paseo and makes no direct outbound network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.usage",
+        "label": "Session and provider usage",
+        "summary": "Reads agent turn usage and provider quota reports from the connected Paseo daemon."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local usage history",
+        "summary": "Stores token totals and quota history under the plugin data directory and clears the requested scope when you reset it.",
+        "details": "server/ledger.ts and server/history.ts store ledger.json and history.json."
+      }
+    ]
+  }
+}

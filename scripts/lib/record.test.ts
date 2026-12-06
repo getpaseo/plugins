@@ -192,12 +192,39 @@ test("git pins round-trip and reject mutable or escaping artifacts", () => {
 });
 
 test("listing translations round-trip and reject invalid locales and fields", () => {
-  const translations = { "zh-CN": { name: "示例" }, fr: { description: "Description" } };
+  const translations = {
+    "zh-CN": { name: "示例", media: ["https://example.com/zh.png"] },
+    fr: { description: "Description", media: [] },
+  };
   const record = parseRecord({ ...valid, listing: { translations } }, known);
   assert.deepEqual(JSON.parse(serializeRecord(record)).listing.translations, translations);
-  for (const translations of [{ "zh-cn": {} }, { en: {} }, { "zh-CN": { name: " " } }, { fr: { title: "Typo" } }, []]) {
+  for (const translations of [
+    { "zh-cn": {} },
+    { en: {} },
+    { "zh-CN": { name: " " } },
+    { fr: { title: "Typo" } },
+    { "zh-CN": { media: "https://example.com/zh.png" } },
+    { "zh-CN": { media: ["http://example.com/zh.png"] } },
+    { "zh-CN": { media: ["assets/zh.png"] } },
+    { "zh-CN": { media: ["https://example.com/zh.svg"] } },
+    [],
+  ]) {
     assert.throws(() => parseRecord({ ...valid, listing: { translations } }, known), /listing\./);
   }
+  assert.throws(
+    () =>
+      parseRecord(
+        {
+          ...valid,
+          listing: {
+            media: [],
+            translations: { "zh-CN": { media: ["https://example.com/zh.png"] } },
+          },
+        },
+        known,
+      ),
+    /listing\./,
+  );
 });
 
 test("review scorecard and listing links/funding/requirements round-trip and reject malformed inputs", () => {

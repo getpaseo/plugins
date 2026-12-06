@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-artifact-viewer",
-    "version": "0.9.4",
-    "resolved": "https://registry.npmjs.org/paseo-artifact-viewer/-/paseo-artifact-viewer-0.9.4.tgz",
-    "integrity": "sha512-Yj8NIjfFZ7A0JrhvrPTEWHdExWv9/XEG+OfKBgD2MYWpx5oodJmXtw+cY4hP+4X0hpMFonCDQbKXWjcJeIPdHQ=="
+    "version": "0.9.5",
+    "resolved": "https://registry.npmjs.org/paseo-artifact-viewer/-/paseo-artifact-viewer-0.9.5.tgz",
+    "integrity": "sha512-TAThGmQcn4O+ZwaH/6uGKU2il8YtbDSfxkaOaFJiDcuFub8DUK+hbW5ZskMXkqiXNSlxK4oQTlfVh6JC0c+IDg=="
   },
   "repository": {
     "url": "https://github.com/shotgun1107/paseo-artifact-viewer"
@@ -17,5 +17,41 @@
   "submittedAt": "2026-11-26T03:13:11Z",
   "submittedBy": "shotgun1107",
   "publishedAt": "2026-11-26T06:02:05Z",
-  "reviewedAt": "2026-11-30T02:02:36Z"
+  "reviewedAt": "2026-12-05T14:03:55Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4577",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm archives match their SHA-512 pins."
+      },
+      {
+        "id": "changes",
+        "summary": "The new release extends declared Paseo compatibility through 0.19 and keeps the runtime files byte for byte."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package declares no production dependencies or preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.preview",
+        "label": "Artifact preview",
+        "summary": "Reads selected conversation and workspace artifacts and renders HTML and React previews."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local artifact history",
+        "summary": "Keeps imported artifacts and edits on the daemon host."
+      }
+    ]
+  }
 }

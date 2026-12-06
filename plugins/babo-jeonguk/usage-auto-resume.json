@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/babo-jeonguk/paseo-usage-auto-resume.git",
-    "commit": "17b19af8742b8b47892afdc80084c9f0db57b67e",
-    "tag": "v1.4.2"
+    "commit": "c0d44ccd6e3411d93f66f5492b41316d805eb69b",
+    "tag": "v1.4.3"
   },
   "repository": {
     "url": "https://github.com/babo-jeonguk/paseo-usage-auto-resume",
-    "commit": "17b19af8742b8b47892afdc80084c9f0db57b67e"
+    "commit": "c0d44ccd6e3411d93f66f5492b41316d805eb69b"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,43 @@
   "submittedAt": "2026-10-12T13:08:46Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-12T13:43:14Z",
-  "reviewedAt": "2026-11-28T02:01:51Z"
+  "reviewedAt": "2026-12-06T18:05:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4683",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v1.4.3 Git tag matches the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package declares only development dependencies and has no preparation commands."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Before resuming, the plugin checks for a newer prompt in the conversation timeline and rechecks the agent provider."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent continuation",
+        "summary": "Reads recent conversation activity and sends a continuation when the configured provider limit resets.",
+        "details": "server/resumer.ts reads the recent timeline and agent state before claiming a reservation."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Provider usage checks",
+        "summary": "Uses the provider sign-in on the daemon host to check usage where supported."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local reservation storage",
+        "summary": "Stores pending reservations and continuation settings on the daemon host."
+      }
+    ]
+  }
 }

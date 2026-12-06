@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/donglianyou/paseo-host-power.git",
-    "commit": "ddb7527f3b05d93130cd707cbddad66db3838d3b",
-    "tag": "v1.1.1"
+    "commit": "d85c04ab73fb01c1f5ed3d70b2165394403924b9",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/donglianyou/paseo-host-power",
-    "commit": "ddb7527f3b05d93130cd707cbddad66db3838d3b"
+    "commit": "d85c04ab73fb01c1f5ed3d70b2165394403924b9"
   },
   "categories": [
     "daemon-management",
@@ -18,5 +18,45 @@
   "submittedAt": "2026-11-29T17:29:32Z",
   "submittedBy": "donglianyou",
   "publishedAt": "2026-11-29T18:04:56Z",
-  "reviewedAt": "2026-12-01T06:03:23Z"
+  "reviewedAt": "2026-12-06T12:04:17Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4649",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both release tags match the compared Git commits."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The update adds no runtime dependencies or preparation commands."
+      },
+      {
+        "id": "execution",
+        "summary": "User actions start fixed Node scripts with separate arguments on paired hosts.",
+        "details": "shared/remote-lan.ts uses the Paseo terminal API with command and args."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.power",
+        "label": "Host power",
+        "summary": "Runs power actions on the selected paired host after confirmation."
+      },
+      {
+        "id": "cap.lan",
+        "label": "LAN relay",
+        "summary": "Reads network adapter details on selected hosts and sends wake packets or health probes through a paired host.",
+        "details": "Remote inspection reads interface name, IP, netmask, MAC and hostname. The relay sends UDP wake packets and opens TCP and HTTP health connections to configured peers."
+      }
+    ]
+  }
 }

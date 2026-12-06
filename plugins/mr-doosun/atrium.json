@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "47443b6784cf6411caa111931950472845f6e618",
-    "tag": "v0.14.0"
+    "commit": "54ccc734340d90ce9eea59e2761263d6f5094615",
+    "tag": "v0.15.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "47443b6784cf6411caa111931950472845f6e618"
+    "commit": "54ccc734340d90ce9eea59e2761263d6f5094615"
   },
   "categories": [
     "sidebar",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-05T06:05:28Z",
+  "reviewedAt": "2026-12-06T16:05:46Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.14.0 matches the reviewed commit."
+        "summary": "Tag v0.15.0 matches the reviewed commit."
       },
       {
         "id": "dependencies",
@@ -75,8 +75,13 @@
         "id": "cap.session-groups",
         "label": "Session groups",
         "summary": "Stores group names and session references with sidebar preferences on the daemon."
+      },
+      {
+        "id": "cap.row-preferences",
+        "label": "Sidebar preferences",
+        "summary": "Stores folded and manually opened row keys in browser or desktop local storage."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4661"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4677"
   }
 }

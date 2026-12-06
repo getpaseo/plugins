@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yiju-zhao/paseo-session-weaver.git",
-    "commit": "cbc5bbfeecb35e0131960d878c25dd8a9bc5ee45",
-    "tag": "v0.2.2",
+    "commit": "eced04d871abd8928937b1ab3117a8feaade5ef1",
+    "tag": "v0.2.6",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/yiju-zhao/paseo-session-weaver",
-    "commit": "cbc5bbfeecb35e0131960d878c25dd8a9bc5ee45"
+    "commit": "eced04d871abd8928937b1ab3117a8feaade5ef1"
   },
   "categories": [
     "orchestration",
@@ -19,26 +19,26 @@
   "submittedAt": "2026-12-02T23:02:26Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-12-03T00:03:31Z",
-  "reviewedAt": "2026-12-04T04:30:00Z",
+  "reviewedAt": "2026-12-06T18:09:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4350",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4507",
     "notes": [
       {
-        "id": "inspection-scope",
-        "summary": "Every server, shared and packaging file changed in v0.2.2 was read; client UI changes were searched for network, storage and execution calls, and the unchanged source was reviewed for earlier versions."
+        "id": "remote-http",
+        "summary": "Remote center traffic uses plain HTTP unless you protect it with an encrypted overlay or HTTPS endpoint."
       },
       {
         "id": "non-claude-isolation",
-        "summary": "Analysis workers and Ask Steward on non-Claude Paseo providers rely on that provider's own permission mode, so the overview's Steward safeguards fully apply only to Claude models.",
+        "summary": "Ask Steward uses provider-dependent permissions, with per-action confirmation available on Claude.",
         "details": "plugin/server/analysis-agent.ts: Codex workers use a read-only sandbox and the plugin denies every permission request except its own analysis tools; OpenCode workers deny all built-in tools; Antigravity workers start in full-access mode and custom providers in their unattended mode, limited only by instructions. plugin/server/steward.ts: the per-call confirmation hooks for send_agent_prompt and create_agent and the disabled shell and edit tools are set only for Claude. The default analysis and Steward models are Claude."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit cbc5bbf is the commit tagged v0.2.2, as requested in the submission, and descends from the reviewed v0.2.1."
+        "summary": "The v0.2.6 Git tag matches the pinned commit and plugin directory."
       },
       {
         "id": "dependencies",
@@ -55,6 +55,10 @@
       {
         "id": "execution",
         "summary": "No eval, remote code or shell commands built from external input."
+      },
+      {
+        "id": "remote-token",
+        "summary": "The saved remote token is reused only for the same normalized center URL."
       }
     ],
     "capabilities": [

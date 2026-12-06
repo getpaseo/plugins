@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-defer",
-    "version": "4.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.2.0.tgz",
-    "integrity": "sha512-sNSuK+JZ9e890ZySFI/dg/Iu/f1lv1NCOhqdR/lls1IkqI5nFNrQT8RY6PP7VpKc9PgtbTVGmbWI8adSIW+GFQ=="
+    "version": "4.2.1",
+    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.2.1.tgz",
+    "integrity": "sha512-BKEtgQNoHZze9eC1/Nmfk4HZ667qhwvx9JM3Nh0kyyKZ52h/ZCDjZOGI8yaTyw+0qZEghtk6NiSFxaao84w9Pg=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-defer",
-    "commit": "e4e3c2a7a20c97be9e3a8ee49836824b2c1a2528"
+    "commit": "d9555ffa24862b326384314653e2a6ab178efbc1"
   },
   "categories": [
     "utils"

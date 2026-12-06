@@ -1,0 +1,68 @@
+{
+  "id": "monarchmaisuriya/synchronise",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/monarchmaisuriya/synchronise-paseo-plugin.git",
+    "commit": "c5562f8e5cda8872c96392fcb143770e36ed8c9d",
+    "tag": "v0.1.0-beta.5"
+  },
+  "repository": {
+    "url": "https://github.com/monarchmaisuriya/synchronise-paseo-plugin",
+    "commit": "c5562f8e5cda8872c96392fcb143770e36ed8c9d"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-05T19:15:37Z",
+  "submittedBy": "monarchmaisuriya",
+  "publishedAt": "2026-12-06T04:04:56Z",
+  "reviewedAt": "2026-12-06T04:04:56Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4602",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [
+      {
+        "id": "beta-verification",
+        "summary": "Remote host and phone operation remain unverified in this static review."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The beta.5 tag matches the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requires no package installation or preparation commands."
+      },
+      {
+        "id": "scope",
+        "summary": "Synchronization checks project paths, rejects conflicts, and saves replaced files for recovery."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Project files",
+        "summary": "Reads and changes files in the paired project directories."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "SSH and Node",
+        "summary": "Runs a bundled synchronization worker on the configured SSH host.",
+        "details": "server/transport.ts uses SSH with strict host-key checking and sends project data over stdin."
+      },
+      {
+        "id": "cap.handoff",
+        "label": "Chat handoff",
+        "summary": "When requested, sends visible conversation text to a new agent using the selected destination provider."
+      }
+    ]
+  }
+}

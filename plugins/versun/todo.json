@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-todo.git",
-    "commit": "1246de8d34de606e730169a15ab09f386c4f86bc",
-    "tag": "v0.5.0"
+    "commit": "7cba1352e436905f69d0b440993c59928f3178df",
+    "tag": "v0.5.1"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-todo",
-    "commit": "1246de8d34de606e730169a15ab09f386c4f86bc"
+    "commit": "7cba1352e436905f69d0b440993c59928f3178df"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-16T12:56:20Z",
   "submittedBy": "versun",
   "publishedAt": "2026-11-16T13:01:30Z",
-  "reviewedAt": "2026-12-05T06:08:53Z",
+  "reviewedAt": "2026-12-06T04:02:06.637Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -31,11 +31,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.5.0 matches the reviewed Git commit."
+        "summary": "Tag v0.5.1 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or preparation commands were added."
+        "summary": "The plugin declares no installed runtime dependencies or preparation commands."
+      },
+      {
+        "id": "update",
+        "summary": "This update changes how the task popover is displayed.",
+        "details": "client/todo.tsx measures placement and client/web.ts hides the duplicate host overlay and restores its styles when the popover closes."
       }
     ],
     "capabilities": [
@@ -50,6 +55,6 @@
         "summary": "Sends scheduled task reminders through Paseo notifications."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4521"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4621"
   }
 }

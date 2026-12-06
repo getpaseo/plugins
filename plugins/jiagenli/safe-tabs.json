@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jiagenli/paseo-safe-tabs.git",
-    "commit": "e736ee155f43fdfdd2756e0b6c9badeb78a68347"
+    "commit": "f39adc0ed923171786b5ca5505cc5bc0509b9946",
+    "tag": "v1.0.3"
   },
   "repository": {
     "url": "https://github.com/jiagenli/paseo-safe-tabs",
-    "commit": "e736ee155f43fdfdd2756e0b6c9badeb78a68347"
+    "commit": "f39adc0ed923171786b5ca5505cc5bc0509b9946"
   },
   "categories": [
     "workspaces",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-06T02:09:36Z",
   "submittedBy": "jiagenli",
   "publishedAt": "2026-12-06T02:09:36Z",
-  "reviewedAt": "2026-12-06T02:09:36Z",
+  "reviewedAt": "2026-12-06T08:01:54Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4517",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4630",
     "platforms": [
       "desktop",
       "web"
@@ -29,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins the Git revision supplied in the review discussion."
+        "summary": "The pinned Git commit matches the submitted v1.0.3 tag."
       },
       {
         "id": "dependencies",

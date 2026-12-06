@@ -1,0 +1,103 @@
+{
+  "id": "summerriversound/runner-pool",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SummerRiversound/awesome-claude-harness.git",
+    "commit": "92bee92a69a3de37cf33acc125661060d13205e5",
+    "tag": "runner-pool-paseo-v0.11.1",
+    "pluginPath": "plugins/runner-pool/paseo"
+  },
+  "repository": {
+    "url": "https://github.com/SummerRiversound/awesome-claude-harness",
+    "commit": "92bee92a69a3de37cf33acc125661060d13205e5"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T05:27:15Z",
+  "submittedBy": "SummerRiversound",
+  "publishedAt": "2026-12-04T08:01:43Z",
+  "reviewedAt": "2026-12-06T04:12:25.208Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4387",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Git pin 92bee92a matches tag runner-pool-paseo-v0.11.1 and the reviewed tree."
+      },
+      {
+        "id": "install",
+        "summary": "No install step: the lockfile has only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Sends no data to any web service; it only opens ssh to hosts in the runner-pool node file."
+      },
+      {
+        "id": "destructive-actions",
+        "summary": "Stops, signals and Docker changes run only after the user confirms, and are re-checked first.",
+        "details": "server/processes.ts vet() re-reads the PID start time and command; server/runs.ts act() checks the lock file, uid and wrapper; server/docker.ts docker() allows only fixed verbs and hex ids, and never runs prune -a or touches volumes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs runner-pool, ps, lsof, ss, git, df and docker on the daemon host to read its state.",
+        "details": "execFile without a shell, except a fixed /bin/sh script for Docker in server/docker.ts."
+      },
+      {
+        "id": "cap.remote-hosts",
+        "label": "SSH to nodes",
+        "summary": "Opens ssh connections to the hosts listed in the runner-pool node file to read and control them.",
+        "details": "hostOf() in server/processes.ts rejects any host not in ~/.config/runner-pool/nodes (or RUNNER_POOL_NODES); connections use BatchMode and a ControlMaster socket in ~/.ssh."
+      },
+      {
+        "id": "cap.process-control",
+        "label": "Stops processes",
+        "summary": "Can send TERM or KILL to processes, runs and leftovers you choose, after confirmation.",
+        "details": "Paseo itself, system and other users' processes are protected (server/processes.ts guards)."
+      },
+      {
+        "id": "cap.docker",
+        "label": "Docker control",
+        "summary": "Can start, stop, restart and remove containers, show logs, and remove stopped containers or untagged images."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Reads local files",
+        "summary": "Reads runner-pool's run log, lock files and node file, and test configs in run folders."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent list",
+        "summary": "Lists Paseo agents to label which agent each process belongs to.",
+        "details": "Reads only PASEO_AGENT_ID from process environments."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Screen and sidebar",
+        "summary": "Adds a Runner Pool screen, a sidebar row and a Command Center item."
+      }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/SummerRiversound/awesome-claude-harness/a59d6ad1509bd3ca9e6715446e0e928313393f6a/plugins/runner-pool/paseo/assets/overview.png",
+      "https://raw.githubusercontent.com/SummerRiversound/awesome-claude-harness/a59d6ad1509bd3ca9e6715446e0e928313393f6a/plugins/runner-pool/paseo/assets/runs.png"
+    ]
+  }
+}

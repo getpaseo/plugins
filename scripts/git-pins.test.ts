@@ -248,9 +248,16 @@ test("build publishes the other plugins when one pinned source cannot be fetched
 
 test("localized Git build preserves v1 defaults and selects changes to reviewer translations", (t) => {
   const f = fixture(t, "plugins/example");
+  mkdirSync(join(f.plugin, "assets"), { recursive: true });
+  writeFileSync(join(f.plugin, "assets/en.png"), "en");
+  writeFileSync(join(f.plugin, "assets/zh.png"), "zh");
   writeFileSync(join(f.plugin, "paseo-plugin.json"), JSON.stringify({
     name: "Example", description: "English description",
-    translations: { "zh-CN": { name: "示例", description: "中文描述" } },
+    media: ["assets/en.png"],
+    translations: {
+      "zh-CN": { name: "示例", description: "中文描述", media: ["assets/zh.png"] },
+      ja: { media: ["assets/zh.png"] },
+    },
   }));
   writeFileSync(join(f.plugin, "OVERVIEW.zh-CN.md"), "作者概述");
   f.git("add", "."); f.git("commit", "-qm", "translations");
@@ -259,7 +266,7 @@ test("localized Git build preserves v1 defaults and selects changes to reviewer 
   f.git("add", "."); f.git("commit", "-qm", "unreviewed");
   assert.equal(f.add("--commit", reviewed).status, 0);
   const record = f.record();
-  record.listing = { translations: { "zh-CN": { name: "审阅名称" } } };
+  record.listing = { translations: { "zh-CN": { name: "审阅名称" }, ja: { media: [] } } };
   writeFileSync(f.recordPath, JSON.stringify(record));
   writeFileSync(f.recordPath.replace(/\.json$/, ".zh-CN.md"), "Registry Chinese fallback");
   writeFileSync(f.recordPath.replace(/\.json$/, ".fr.md"), "Présentation du réviseur");
@@ -267,10 +274,14 @@ test("localized Git build preserves v1 defaults and selects changes to reviewer 
   assert.equal(build.status, 0, build.stderr);
   const index = JSON.parse(readFileSync(join(f.registry, "dist/index.json"), "utf8"));
   const detail = JSON.parse(readFileSync(join(f.registry, "dist/plugins/acme/example.json"), "utf8"));
+  const base = `https://github.com/acme/fixture/raw/${reviewed}/plugins/example/`;
   assert.equal(index.schemaVersion, 1);
   assert.equal(detail.name, "Example"); assert.equal(detail.description, "English description");
   assert.equal(detail.readme, "A fixture plugin.");
-  assert.deepEqual(detail.translations, { "zh-CN": { name: "审阅名称", description: "中文描述" } });
+  assert.deepEqual(detail.media, [`${base}assets/en.png`]);
+  assert.deepEqual(detail.translations, {
+    "zh-CN": { name: "审阅名称", description: "中文描述", media: [`${base}assets/zh.png`] },
+  });
   assert.deepEqual(detail.overviewTranslations, { "zh-CN": "作者概述", fr: "Présentation du réviseur" });
   const { readme, overviewTranslations, health, review, history, ...summary } = detail;
   assert.ok(health);

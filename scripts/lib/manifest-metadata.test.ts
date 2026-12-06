@@ -229,9 +229,118 @@ for (const kind of ["npm", "git"] as const) {
     assert.deepEqual(await f.validate(), []);
   });
 
+  test(`${kind}: localized media resolves relative paths, merges overrides, clears with [], and requires default media`, async (t) => {
+    const f = fixture(
+      t,
+      kind,
+      {
+        name: "Example",
+        description: "English description",
+        media: ["assets/screen shot.PNG"],
+        translations: {
+          "zh-CN": {
+            name: "示例",
+            media: ["assets/demo.mp4", "assets/screen shot.PNG"],
+          },
+          ja: {
+            name: "例",
+            media: ["https://example.test/ja.png"],
+          },
+          fr: {
+            media: ["assets/screen shot.PNG"],
+          },
+        },
+      },
+      {
+        translations: {
+          "zh-CN": { name: "审阅名称" },
+          ja: { media: ["https://example.test/ja-override.webp"] },
+          fr: { media: [] },
+        },
+      },
+    );
+    const detail = await f.detail();
+    assert.deepEqual(detail.media, [`${f.base}assets/screen%20shot.PNG`]);
+    assert.deepEqual(detail.translations, {
+      "zh-CN": {
+        name: "审阅名称",
+        media: [`${f.base}assets/demo.mp4`, `${f.base}assets/screen%20shot.PNG`],
+      },
+      ja: {
+        name: "例",
+        media: ["https://example.test/ja-override.webp"],
+      },
+    });
+    assert.deepEqual(summarize(detail).translations, detail.translations);
+    assert.deepEqual(await f.validate(), []);
+
+    const clearedKeepName = fixture(
+      t,
+      kind,
+      {
+        media: ["assets/screen shot.PNG"],
+        translations: { "zh-CN": { name: "示例", media: ["assets/demo.mp4"] } },
+      },
+      {
+        translations: { "zh-CN": { media: [] } },
+      },
+    );
+    const clearedDetail = await clearedKeepName.detail();
+    assert.deepEqual(clearedDetail.translations, { "zh-CN": { name: "示例" } });
+    assert.deepEqual(await clearedKeepName.validate(), []);
+
+    const clearedBoth = fixture(
+      t,
+      kind,
+      {
+        media: ["missing.png"],
+        translations: { "zh-CN": { media: ["missing-zh.png"] } },
+      },
+      {
+        media: [],
+        translations: { "zh-CN": { media: [] } },
+      },
+    );
+    assert.deepEqual((await clearedBoth.detail()).media, []);
+    assert.equal((await clearedBoth.detail()).translations, undefined);
+    assert.deepEqual(await clearedBoth.validate(), []);
+  });
+
+  for (const [label, manifest, listing] of [
+    [
+      "manifest localized media without default media",
+      { translations: { "zh-CN": { media: ["assets/screen shot.PNG"] } } },
+      undefined,
+    ],
+    [
+      "manifest localized media with empty default media",
+      { media: [], translations: { "zh-CN": { media: ["assets/screen shot.PNG"] } } },
+      undefined,
+    ],
+    [
+      "listing localized media without default media",
+      {},
+      { translations: { "zh-CN": { media: ["https://example.test/zh.png"] } } },
+    ],
+    [
+      "manifest localized media when listing clears default media",
+      { media: ["assets/screen shot.PNG"], translations: { "zh-CN": { media: ["assets/demo.mp4"] } } },
+      { media: [] },
+    ],
+  ] as const) {
+    test(`${kind}: rejects ${label}`, async (t) => {
+      const f = fixture(t, kind, manifest, listing);
+      await assert.rejects(f.validate(), AuthorError);
+      await assert.rejects(f.detail(), AuthorError);
+    });
+  }
+
   for (const translations of [
     { "zh-cn": { name: "示例" } }, { en: { name: "Example" } }, { "not a tag": {} },
     { "zh-CN": { name: " " } }, { "zh-CN": { desc: "错别字" } }, { "zh-CN": [] }, [],
+    { "zh-CN": { media: "assets/zh.png" } },
+    { "zh-CN": { media: ["../outside.png"] } },
+    { "zh-CN": { media: ["https://example.test/zh.svg"] } },
   ]) {
     test(`${kind}: invalid listing translations ${JSON.stringify(translations)}`, async (t) => {
       const f = fixture(t, kind, { translations });

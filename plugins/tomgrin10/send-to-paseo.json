@@ -21,7 +21,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4270",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4665",
     "platforms": [
       "desktop",
       "web",
@@ -32,12 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The downloaded send-to-paseo 2.6.1 tarball matches the pinned SHA-512 integrity and npm's published value."
+        "summary": "The 2.7.0 npm tarball matches the registry SHA-512 pin and npm metadata."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no runtime dependencies, no install step and no npm lifecycle scripts; the new paseo-plugin-kit entry is a development dependency only.",
-        "details": "Vendored kit files (server/daemon-endpoint, server/settings-feed, client/settings-feed) are included as readable source."
+        "summary": "The package has no production dependencies or install commands."
       },
       {
         "id": "obfuscation",
@@ -45,8 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 2.6.1 can reach a daemon listening on a local socket or pipe, pushes display settings between clients instead of polling, reports queued delivery when steering a busy agent, and recognizes only Follow-up 2.x; it adds no new external network, credential or command access.",
-        "details": "server/daemon.ts resolves the endpoint from PASEO_DAEMON_URL or daemon.listen and borrows the ws package shipped with Paseo's client; server/follow-up-id.ts drops the old follow-through id."
+        "summary": "Failed sends appear in Follow-up when the local daemon acknowledges the alert."
       }
     ],
     "capabilities": [
@@ -70,6 +68,11 @@
         "id": "cap.credentials",
         "label": "Credentials",
         "summary": "Reads the daemon password, when one is set, to open its own daemon connection, and stores pairing tokens with owner-only permissions."
+      },
+      {
+        "id": "cap.plugin-rpc",
+        "label": "Follow-up alerts",
+        "summary": "Shares the latest failed send’s pull request label and error with Follow-up through the daemon."
       }
     ]
   }

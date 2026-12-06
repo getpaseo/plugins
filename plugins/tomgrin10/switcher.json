@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-switcher",
-    "version": "1.2.4",
-    "resolved": "https://registry.npmjs.org/paseo-switcher/-/paseo-switcher-1.2.4.tgz",
-    "integrity": "sha512-I+HH0WC2xb4R+3ilW6zb2Yr6Vt7zGPy47N1AoNqq9986q3omikE9ePMBsBUMfJP/0GVQsKQwdZfqfvHWIpkCUw=="
+    "version": "1.3.0",
+    "resolved": "https://registry.npmjs.org/paseo-switcher/-/paseo-switcher-1.3.0.tgz",
+    "integrity": "sha512-AlagrChUVkLbMGJkoAI0ZZO3Ne6n3KLQg+4AMJrKyvM4uQUXqdKV5d8Vze8mzO3qFyGkxi0WtTR8HwyR9iTyZQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-switcher",
-    "commit": "c2a9c461541dbddf0cc1a53aee5382584627db5f"
+    "commit": "a37c5ac2adb2d49fc6ab6a574c02b14e7f73253e"
   },
   "categories": [
     "workspaces",

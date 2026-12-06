@@ -17,16 +17,16 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-06T14:32:17Z",
+  "reviewedAt": "2026-12-06T18:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4675",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4684",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 4.1.1 and 4.2.0 tarballs match the npm registry metadata and pinned hashes."
+        "summary": "The 4.2.0 and 4.2.1 tarballs match the npm registry metadata and pinned hashes."
       },
       {
         "id": "dependencies",

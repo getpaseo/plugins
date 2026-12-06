@@ -315,9 +315,9 @@ Both translation fields are optional additions to schema v1:
 | `overviewTranslations` | Detail only | `Record<locale, string>` with Markdown bodies |
 
 Use canonical language tags such as `zh-CN`. English uses the default fields.
-A missing `name`, `description`, or `media` falls back individually to the default field.
+A missing `name`, `description`, or `media` falls back individually (through a matching base language tag, then to the default field); an explicit empty `media` array (`[]`) clears localized media back to default `media` without falling back to a base tag.
 Localized `media` entries use the same HTTPS URL, extension, and display order rules as default `media`.
-Registries emit localized `media` only when default `media` is non-empty, so default listings are never empty.
+Registries emit non-empty localized `media` only when default `media` is non-empty, so default listings are never empty.
 A missing overview falls back to the whole `readme` document. Existing listings
 keep their original default text and media.
 

@@ -246,8 +246,9 @@ Reviewers override individual fields through the registry record:
 ```
 
 This replaces the Chinese name and media while keeping the author's Chinese description.
-Setting `"media": []` in `listing.translations.<locale>` clears any localized media
-override so that locale falls back to default `media`.
+Setting `"media": []` in `translations.<locale>` or `listing.translations.<locale>` preserves
+an explicit empty override so that locale uses default `media` directly instead of falling
+back to a base language tag.
 `plugins/<owner>/<slug>.zh-CN.md` supplies the reviewer overview when the artifact
 has no overview for that language. Author content wins per language. Remove
 redundant reviewer translations when the author ships them; automatic bump cleanup

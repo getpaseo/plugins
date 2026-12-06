@@ -281,6 +281,7 @@ test("localized Git build preserves v1 defaults and selects changes to reviewer 
   assert.deepEqual(detail.media, [`${base}assets/en.png`]);
   assert.deepEqual(detail.translations, {
     "zh-CN": { name: "审阅名称", description: "中文描述", media: [`${base}assets/zh.png`] },
+    ja: { media: [] },
   });
   assert.deepEqual(detail.overviewTranslations, { "zh-CN": "作者概述", fr: "Présentation du réviseur" });
   const { readme, overviewTranslations, health, review, history, ...summary } = detail;

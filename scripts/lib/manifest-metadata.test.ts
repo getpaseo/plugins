@@ -270,6 +270,9 @@ for (const kind of ["npm", "git"] as const) {
         name: "例",
         media: ["https://example.test/ja-override.webp"],
       },
+      fr: {
+        media: [],
+      },
     });
     assert.deepEqual(summarize(detail).translations, detail.translations);
     assert.deepEqual(await f.validate(), []);
@@ -286,7 +289,7 @@ for (const kind of ["npm", "git"] as const) {
       },
     );
     const clearedDetail = await clearedKeepName.detail();
-    assert.deepEqual(clearedDetail.translations, { "zh-CN": { name: "示例" } });
+    assert.deepEqual(clearedDetail.translations, { "zh-CN": { name: "示例", media: [] } });
     assert.deepEqual(await clearedKeepName.validate(), []);
 
     const clearedBoth = fixture(
@@ -302,8 +305,59 @@ for (const kind of ["npm", "git"] as const) {
       },
     );
     assert.deepEqual((await clearedBoth.detail()).media, []);
-    assert.equal((await clearedBoth.detail()).translations, undefined);
+    assert.deepEqual((await clearedBoth.detail()).translations, { "zh-CN": { media: [] } });
     assert.deepEqual(await clearedBoth.validate(), []);
+  });
+
+  test(`${kind}: explicit empty localized media stays distinct from omitted media`, async (t) => {
+    const manifestOptOut = fixture(
+      t,
+      kind,
+      {
+        media: ["assets/screen shot.PNG"],
+        translations: {
+          zh: { media: ["assets/demo.mp4"] },
+          "zh-CN": { media: [] },
+          ko: { name: "한국어" },
+        },
+      },
+    );
+    const manifestDetail = await manifestOptOut.detail();
+    assert.deepEqual(manifestDetail.translations, {
+      zh: { media: [`${manifestOptOut.base}assets/demo.mp4`] },
+      "zh-CN": { media: [] },
+      ko: { name: "한국어" },
+    });
+    assert.equal("media" in manifestDetail.translations!.ko, false);
+    assert.deepEqual(summarize(manifestDetail).translations, manifestDetail.translations);
+    assert.deepEqual(await manifestOptOut.validate(), []);
+
+    const listingOptOut = fixture(
+      t,
+      kind,
+      {
+        media: ["assets/screen shot.PNG"],
+        translations: {
+          zh: { media: ["assets/demo.mp4"] },
+          "zh-CN": { name: "示例", media: ["assets/demo.mp4"] },
+          ja: { name: "例" },
+        },
+      },
+      {
+        translations: {
+          "zh-CN": { media: [] },
+        },
+      },
+    );
+    const listingDetail = await listingOptOut.detail();
+    assert.deepEqual(listingDetail.translations, {
+      zh: { media: [`${listingOptOut.base}assets/demo.mp4`] },
+      "zh-CN": { name: "示例", media: [] },
+      ja: { name: "例" },
+    });
+    assert.equal("media" in listingDetail.translations!.ja, false);
+    assert.deepEqual(summarize(listingDetail).translations, listingDetail.translations);
+    assert.deepEqual(await listingOptOut.validate(), []);
   });
 
   for (const [label, manifest, listing] of [

@@ -67,22 +67,24 @@ export function parseTranslations(
   );
 }
 
-/** Overrides replace only supplied fields, retaining the author's other fields and locales. */
+/**
+ * Overrides replace only supplied fields, retaining the author's other fields and locales.
+ * Explicit empty `media: []` entries are preserved so clients distinguish an opt-out back to
+ * default media from an omitted `media` field that can fall back to a base language tag.
+ */
 export function mergeTranslations(
   author: ListingTranslations = {},
   overrides: ListingTranslations = {}
 ): ListingTranslations {
   return Object.fromEntries(
     [...new Set([...Object.keys(author), ...Object.keys(overrides)])]
-      .map((tag) => {
-        const merged: ListingTranslationEntry = {
+      .map((tag) => [
+        tag,
+        {
           ...author[tag],
           ...overrides[tag],
-        };
-        // An explicit empty media array clears any localized override back to default media.
-        if (merged.media?.length === 0) delete merged.media;
-        return [tag, merged] as const;
-      })
+        },
+      ] as const)
       .filter(([, entry]) => Object.keys(entry).length > 0)
   );
 }

@@ -1,0 +1,56 @@
+{
+  "id": "jorben/paseo-branch-op",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jorben/paseo-branch-op.git",
+    "commit": "576993af572685a10ae925a46ae390d2f7b06f52",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/jorben/paseo-branch-op",
+    "commit": "576993af572685a10ae925a46ae390d2f7b06f52"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-05T20:06:17Z",
+  "submittedBy": "jorben",
+  "publishedAt": "2026-12-05T20:06:17Z",
+  "reviewedAt": "2026-12-05T20:06:18Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4494",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag resolves to the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The release declares no runtime dependencies or preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Git commands",
+        "summary": "Shows branch status and runs pull, fetch or switch in the selected project when you choose an action.",
+        "details": "server/git.ts resolves the project root through Paseo and passes argument arrays to Git. Switch targets must be listed refs and cannot begin with a dash."
+      },
+      {
+        "id": "cap.network",
+        "label": "Git remotes",
+        "summary": "Pull and Fetch contact the Git remotes configured in the project."
+      }
+    ]
+  }
+}

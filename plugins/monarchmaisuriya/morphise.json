@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "f6cd14726ed8c8042cbb657ae68f1525216f302c",
-    "tag": "v0.120.0"
+    "commit": "11af00585d606e99e0ed965937cd5c9c7a3b2c36",
+    "tag": "v0.133.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "f6cd14726ed8c8042cbb657ae68f1525216f302c"
+    "commit": "11af00585d606e99e0ed965937cd5c9c7a3b2c36"
   },
   "categories": [
     "sidebar",
@@ -17,36 +17,17 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-04T08:01:47Z",
+  "reviewedAt": "2026-12-04T12:38:45Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4401",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
       {
-        "id": "integrity",
-        "summary": "Tag v0.120.0 resolves to the pinned commit f6cd147, which descends from the previous pin 201119b."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The build still runs npm ci without lifecycle scripts; the lockfile changes only the plugin's own version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Versions 0.119.0 and 0.120.0 add page design guidance and let an agent publish a page it previewed by its preview id; the page is re-checked and stored in the plugin's own cache."
+        "id": "pending-registry-review",
+        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
       }
     ],
+    "passed": [],
     "capabilities": [
       {
         "id": "cap.ui",

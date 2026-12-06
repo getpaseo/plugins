@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0",
-    "tag": "v0.8.0"
+    "commit": "d7da22177c053dbbdfca6dae020bb3ce9663170c",
+    "tag": "v0.13.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0"
+    "commit": "d7da22177c053dbbdfca6dae020bb3ce9663170c"
   },
   "categories": [
     "extras"
@@ -16,10 +16,22 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-11-13T09:02:19Z",
+  "reviewedAt": "2026-12-04T12:38:45Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
+      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/d7da22177c053dbbdfca6dae020bb3ce9663170c/assets/screenshot.png"
     ]
+  },
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-registry-review",
+        "summary": "Computerise 0.13.0 makes Bypass unrestricted across built-in/user app blocks, hidden-app masks and per-agent scope, including already-saved Bypass agents on upgrade. Stop/pause/cancellation/macOS grants/target integrity remain; secure accessibility values redacted. 388 tests/typecheck/package/native fixture/render checks passed; independent focused review closed blockers. Registry artifact review pending."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
   }
 }

@@ -1,0 +1,58 @@
+{
+  "id": "run3134/artifacts",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/run3134/paseo-artifacts.git",
+    "commit": "ea64ff45d02d61269e6831e7ca7c58fc53e6b9b2",
+    "tag": "v0.1.3"
+  },
+  "repository": {
+    "url": "https://github.com/run3134/paseo-artifacts",
+    "commit": "ea64ff45d02d61269e6831e7ca7c58fc53e6b9b2"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-05T08:01:59Z",
+  "submittedBy": "run3134",
+  "publishedAt": "2026-12-06T02:08:59Z",
+  "reviewedAt": "2026-12-06T02:08:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4552",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag resolves to the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The committed lock pins the installed dependencies and npm lifecycle scripts are disabled."
+      },
+      {
+        "id": "confinement",
+        "summary": "Artifact and embedded image paths are checked against the selected folder after resolving links."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-files",
+        "label": "Artifact files",
+        "summary": "Reads and edits Markdown and HTML in the folder you choose and writes copies when you export."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tools",
+        "summary": "Tells agents the selected artifact folder and lets them open an artifact in the panel."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses macOS commands to reveal exports, open a page in the browser or put a file on the clipboard."
+      }
+    ]
+  }
+}

@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@kevlai22/paseo-screen",
-    "version": "0.5.1",
-    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-screen/-/paseo-screen-0.5.1.tgz",
-    "integrity": "sha512-aL8eVv11WsIq24EHva3IFUbuVgmw7fOIPLIjFG9bU0JDCcCPylmlQTzOzEChXP7/sy2duLLwa+w7DM+YSKFOKA=="
+    "version": "0.5.3",
+    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-screen/-/paseo-screen-0.5.3.tgz",
+    "integrity": "sha512-NC5vWflTzTQnlEv99fz9l0DAsb3mKQVRA/qMSYICjfKCtj1T18ZlFX42ixFwDOUtNub5cVJ3J3jNtffRHlcTGQ=="
   },
   "repository": {
-    "url": "https://github.com/kevguy/paseo-screen"
+    "url": "https://github.com/kevguy/paseo-screen",
+    "commit": "80efdc3eb5190390583652787d1aeffb90a9f5fe"
   },
   "categories": [
     "extras",
@@ -17,5 +18,29 @@
   "submittedAt": "2026-10-22T05:33:15Z",
   "submittedBy": "kevguy",
   "publishedAt": "2026-10-22T05:33:15Z",
-  "reviewedAt": "2026-11-16T04:05:10Z"
+  "reviewedAt": "2026-12-06T00:02:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4615",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball matches the pinned SHA-512 hash."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.screen",
+        "label": "Screen and input",
+        "summary": "Streams host display images and relays mouse, keyboard and text clipboard through paired Paseo clients."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Compiles the included screen helper on first use and runs it on the host.",
+        "details": "server/helper.ts uses local platform compilers and the embedded copy of the bundled source."
+      }
+    ]
+  }
 }

@@ -1,0 +1,63 @@
+{
+  "id": "seearms/issue-chats",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/seeARMS/paseo-issue-chats.git",
+    "commit": "f707c929b0546378e1754279ff04cffd5e302b75"
+  },
+  "repository": {
+    "url": "https://github.com/seeARMS/paseo-issue-chats",
+    "commit": "f707c929b0546378e1754279ff04cffd5e302b75"
+  },
+  "categories": [
+    "git",
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-06T16:03:11Z",
+  "submittedBy": "seeARMS",
+  "publishedAt": "2026-12-06T16:03:11Z",
+  "reviewedAt": "2026-12-06T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4680",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the exact Git tree inspected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin uses host libraries and declares no preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "GitHub and Git commands",
+        "summary": "Uses the daemon’s GitHub CLI login to read issue and pull request metadata.",
+        "details": "server/github.ts passes argument arrays to execCommand and reads the workspace origin with git."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local chat links",
+        "summary": "Stores repository and chat links on the daemon host."
+      },
+      {
+        "id": "cap.agent_tools",
+        "label": "Chat link tools",
+        "summary": "Gives foreground agents tools to manage their own links and look up saved links.",
+        "details": "Tool results include chat titles and user or agent notes and are visible to the active chat provider."
+      }
+    ]
+  }
+}

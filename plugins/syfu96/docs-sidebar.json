@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "51869542b4da6a4a8e8b781aaf4280624b9ff4a0",
-    "tag": "v1.6.20"
+    "commit": "4fad473e5c2c15ef551e440e6d8c723d8ef5d376",
+    "tag": "v1.6.21"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "51869542b4da6a4a8e8b781aaf4280624b9ff4a0"
+    "commit": "4fad473e5c2c15ef551e440e6d8c723d8ef5d376"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-06T01:50:57Z",
+  "reviewedAt": "2026-12-06T13:42:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4617",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4662",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.20 resolves to the pinned commit 5186954, which descends from the previous published pin 18ea2df (v1.6.18) through v1.6.19 (7ab7d58)."
+        "summary": "Annotated tag v1.6.21 resolves to the pinned commit 4fad473, which descends from the previous published pin 18ea2df (v1.6.18) through v1.6.19 (7ab7d58) and v1.6.20 (5186954)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.20 adds path copying from document tabs: right-click any tab for Copy relative path or Copy absolute path, or click the active tab again to copy its relative path directly. The tab strip is lifted above the toolbar so the menu is not covered. Runtime code only; server code and dependencies are unchanged.",
-        "details": "Compared 18ea2df..5186954: 11 files changed, 174 insertions, 58 deletions. client/docs-panel.tsx adds a web-only contextmenu handler on document tabs, a two-item path menu, copies the relative path when the active tab is clicked again, and raises the tab strip's z-index so the menu paints above the toolbar. client/i18n.ts adds the active-tab hint. The path menu and DOM types move into client/context-menu-item.tsx, client/dom-context.ts and client/path-utils.ts and are shared with the existing file-tree menu. README, OVERVIEW and version-only package changes. server/ and shared/ are unchanged; no network or file-writing changes."
+        "summary": "Version 1.6.21 shows local images referenced in quote-chat replies, including Paseo attachment files in the host temp folder; remote images are not loaded. Version 1.6.20 adds path copying from document tabs and the z-index fix that keeps the menu above the toolbar. Runtime code only; dependencies are unchanged.",
+        "details": "Compared 18ea2df..4fad473: 13 files changed, 414 insertions, 63 deletions. v1.6.21 adds client/quote-images.ts and image rendering in client/web.ts: Markdown image tokens in assistant replies are resolved through docs.read_bytes only for workspace files or Paseo attachment directories, cached as blob URLs, and shown inline; unresolved or remote images get a localized placeholder. client/docs-panel.tsx supplies the resolver, and client/i18n.ts adds the loading/failure labels. v1.6.20 adds the document-tab path menu in client/docs-panel.tsx, shared menu/DOM/path helpers, and the tab-strip z-index fix. README/OVERVIEW and version-only package changes. server/ and shared/ are unchanged from v1.6.18; no network or file-writing changes."
       }
     ],
     "capabilities": [
@@ -65,7 +65,13 @@
         "id": "cap.document-quote",
         "label": "Document quotes",
         "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
-        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
+        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables, math and local images, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
+      },
+      {
+        "id": "cap.quote-images",
+        "label": "Quote images",
+        "summary": "Shows local images referenced in a quote-chat reply, including Paseo attachments, as inline images.",
+        "details": "Desktop client only. client/quote-images.ts accepts an image path only when it is inside the current workspace or under a Paseo attachment directory (a path segment named paseo-attachments-*, paseo-attachments, or desktop-attachments). It rejects http(s), blob and non-raster extensions, and files over 12 MB; inline base64 raster data images are rendered directly without a file read. The bytes come from the existing docs.read_bytes RPC, which resolves symlinks and refuses paths outside the requested root; the client turns them into a blob URL and revokes it when the quote chat closes. Nothing is uploaded or written."
       }
     ]
   },

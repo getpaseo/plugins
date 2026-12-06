@@ -1,0 +1,68 @@
+{
+  "id": "booploops/better-images",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/booploops/paseo-better-images.git",
+    "commit": "f297b418e8361bb8ae36d9a2862e6911b040c173"
+  },
+  "repository": {
+    "url": "https://github.com/booploops/paseo-better-images",
+    "commit": "f297b418e8361bb8ae36d9a2862e6911b040c173"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-05T05:29:31Z",
+  "submittedBy": "booploops",
+  "publishedAt": "2026-12-05T06:03:23Z",
+  "reviewedAt": "2026-12-05T06:03:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The record pins the inspected Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The artifact uses host libraries and declares no install commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Daemon image files",
+        "summary": "Reads image files referenced in chat and returns them to the connected app.",
+        "details": "server/read-image.ts checks file size and image format before returning chunks."
+      },
+      {
+        "id": "cap.network",
+        "label": "Remote images",
+        "summary": "Loads remote images from the URL referenced in chat."
+      },
+      {
+        "id": "cap.sharing",
+        "label": "Save and share",
+        "summary": "Downloads or opens the device share sheet when you select Save."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4536"
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/booploops/paseo-better-images/f297b418e8361bb8ae36d9a2862e6911b040c173/assets/desktop-inline.png",
+      "https://raw.githubusercontent.com/booploops/paseo-better-images/f297b418e8361bb8ae36d9a2862e6911b040c173/assets/desktop-full.png",
+      "https://raw.githubusercontent.com/booploops/paseo-better-images/f297b418e8361bb8ae36d9a2862e6911b040c173/assets/mobile-full.png",
+      "https://raw.githubusercontent.com/booploops/paseo-better-images/f297b418e8361bb8ae36d9a2862e6911b040c173/assets/mobile-inline.png"
+    ]
+  }
+}

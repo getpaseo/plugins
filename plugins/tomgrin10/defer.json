@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-defer",
-    "version": "4.1.1",
-    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.1.1.tgz",
-    "integrity": "sha512-+qfrtUv7VGccleQDyrJY8u6dRXzDf2trTuTasb3QY3xmaKhxuWBQv2ijfiXQIsBgSGP314xluO04CLbf4Xf6Jw=="
+    "version": "4.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.2.0.tgz",
+    "integrity": "sha512-sNSuK+JZ9e890ZySFI/dg/Iu/f1lv1NCOhqdR/lls1IkqI5nFNrQT8RY6PP7VpKc9PgtbTVGmbWI8adSIW+GFQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-defer",
-    "commit": "5e14aedfaeb663986aa4fbb5bc4a66d483cdd766"
+    "commit": "e4e3c2a7a20c97be9e3a8ee49836824b2c1a2528"
   },
   "categories": [
     "utils"
@@ -17,16 +17,16 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-05T14:32:04Z",
+  "reviewedAt": "2026-12-06T14:32:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4587",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4675",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 4.1.0 and 4.1.1 npm tarballs match both pins and npm metadata."
+        "summary": "The 4.1.1 and 4.2.0 tarballs match the npm registry metadata and pinned hashes."
       },
       {
         "id": "dependencies",
@@ -65,6 +65,11 @@
         "label": "Agent tools",
         "summary": "Gives interactive Claude and Codex sessions tools to list and schedule their own deferred messages.",
         "details": "server/native-tools.ts and server/agent-tools.ts; opt out with the agent label plugin-tools/enabled set to \"false\"."
+      },
+      {
+        "id": "cap.follow-up",
+        "label": "Failed message previews",
+        "summary": "Passes a short preview of failed messages to Follow-up on the same daemon."
       }
     ]
   }

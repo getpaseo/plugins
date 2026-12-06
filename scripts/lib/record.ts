@@ -389,6 +389,13 @@ export function parseRecord(raw: unknown, knownCategories: Set<string>): PluginR
         try { listing.media = parseMedia(raw.media); }
         catch (error) { problems.push(`listing.${(error as Error).message}`); }
       }
+      if (listing.media?.length === 0 && listing.translations) {
+        for (const [locale, entry] of Object.entries(listing.translations)) {
+          if (entry.media && entry.media.length > 0) {
+            problems.push(`listing.translations.${locale}.media requires non-empty default listing.media`);
+          }
+        }
+      }
       if (raw.links !== undefined) {
         try { listing.links = parseActionLinks(raw.links, "listing.links"); }
         catch (error) { problems.push((error as Error).message); }

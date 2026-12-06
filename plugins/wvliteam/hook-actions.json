@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wvliteam/paseo-hook-actions.git",
-    "commit": "cb67a8200f62f2db21e9e71f732097dc99894f87",
-    "tag": "v0.1.5"
+    "commit": "cf39f5658fb1ddbc53b915db9143bec6057a0cff",
+    "tag": "v0.1.6"
   },
   "repository": {
     "url": "https://github.com/wvliteam/paseo-hook-actions",
-    "commit": "cb67a8200f62f2db21e9e71f732097dc99894f87"
+    "commit": "cf39f5658fb1ddbc53b915db9143bec6057a0cff"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-30T08:56:25Z",
   "submittedBy": "wvliteam",
   "publishedAt": "2026-11-30T10:03:24Z",
-  "reviewedAt": "2026-12-05T12:05:00Z",
+  "reviewedAt": "2026-12-06T18:04:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4564",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4686",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +36,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.1.5 Git tag matches the pinned commit."
+        "summary": "The v0.1.6 Git tag matches the pinned commit."
       },
       {
         "id": "dependencies",
@@ -48,7 +48,7 @@
       },
       {
         "id": "update-diff",
-        "summary": "A damaged reminder file no longer prevents the plugin from restoring other reminders."
+        "summary": "The settings editor checks for rule changes made elsewhere and keeps drafts when a save fails."
       }
     ],
     "capabilities": [

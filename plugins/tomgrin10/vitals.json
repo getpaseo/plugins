@@ -24,7 +24,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4589",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4664",
     "platforms": [
       "desktop",
       "web",
@@ -53,6 +53,11 @@
         "id": "cap.agent-tools",
         "label": "Agent tools",
         "summary": "Shares host metrics and process names with the calling agent and its model provider."
+      },
+      {
+        "id": "cap.plugin-rpc",
+        "label": "Follow-up alerts",
+        "summary": "Uses the configured Paseo daemon connection and its credentials to report critical RAM or disk pressure to Follow-up."
       }
     ]
   }

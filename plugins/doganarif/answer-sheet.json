@@ -1,0 +1,53 @@
+{
+  "id": "doganarif/answer-sheet",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/doganarif/paseo-answer-sheet.git",
+    "commit": "d65bb5c0f29a9089f37820620a243f785c8ec12c"
+  },
+  "repository": {
+    "url": "https://github.com/doganarif/paseo-answer-sheet",
+    "commit": "d65bb5c0f29a9089f37820620a243f785c8ec12c"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T10:57:55Z",
+  "submittedBy": "doganarif",
+  "publishedAt": "2026-12-05T04:11:25Z",
+  "reviewedAt": "2026-12-05T04:11:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4446",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the submitted Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no installed runtime dependencies or preparation commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Chat history",
+        "summary": "Reads up to 100 recent entries from the selected agent to find questions in its replies.",
+        "details": "client/panel.tsx uses the connected Paseo host’s agent timeline API. The parser reads assistant-message text."
+      },
+      {
+        "id": "cap.composer",
+        "label": "Draft editing",
+        "summary": "Saves unfinished answers in the panel and adds completed answers to the composer when you press Add to draft.",
+        "details": "client/panel.tsx uses tab.setState and composer.setPrompt. Sending remains a separate user action."
+      }
+    ]
+  }
+}

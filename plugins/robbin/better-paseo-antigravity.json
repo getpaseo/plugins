@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "246d399b97103c9dc4ddb672e994cf0a971ef765",
-    "tag": "v0.8.0"
+    "commit": "6d452447bf6c5189851a9ae5851f26baf31a3962",
+    "tag": "v0.9.0"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "246d399b97103c9dc4ddb672e994cf0a971ef765"
+    "commit": "6d452447bf6c5189851a9ae5851f26baf31a3962"
   },
   "categories": [
     "providers"
@@ -16,20 +16,20 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-03T06:20:00Z",
+  "reviewedAt": "2026-12-04T12:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4194",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4439",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 246d399b, which tag v0.8.0 identifies."
+        "summary": "Reviewed tree is pinned to commit 6d452447, which tag v0.9.0 identifies."
       },
       {
         "id": "update-diff",
-        "summary": "Changes since v0.7.2 add Windows support through a Job Object process-cleanup helper; macOS and Linux behavior is unchanged."
+        "summary": "Changes since v0.8.0 add an opt-in, default-off lazy proxy for Paseo's own MCP tools, API-key quota handling and clearer Windows helper errors."
       },
       {
         "id": "dependencies",
@@ -54,9 +54,15 @@
         "details": "server/windows-job.ts runs powershell.exe Add-Type once per source hash to build paseo-antigravity-job-<hash>.exe in the user's temp directory; the C# source only creates a KILL_ON_JOB_CLOSE Job Object and starts agy in it. Nothing is downloaded."
       },
       {
+        "id": "cap.network",
+        "label": "Local MCP proxy",
+        "summary": "When the lazy proxy setting is on, opens a loopback-only listener per session that forwards Antigravity's calls to Paseo's own MCP server.",
+        "details": "server/mcp-proxy.ts listens on 127.0.0.1 or ::1 with a random per-session bearer secret and forwards only to the session's injected loopback /mcp/agents server, holding that server's headers in memory. Other MCP servers are not proxied. Off by default (shared/settings.ts)."
+      },
+      {
         "id": "cap.settings",
         "label": "Plugin settings",
-        "summary": "Stores the usage-reporting toggle and stall-recovery options in host plugin settings.",
+        "summary": "Stores the usage-reporting toggle, stall-recovery options and MCP lazy proxy options in host plugin settings.",
         "details": "server/settings-store.ts and shared/settings.ts; client/settings-screen.tsx renders the settings screen."
       }
     ]

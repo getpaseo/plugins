@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-jira-sprint-workspace",
-    "version": "1.4.4",
-    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-1.4.4.tgz",
-    "integrity": "sha512-/BPNplCMfHuAO4U6Gr1lgmWNWgF9V5DKsOilpYSnIiQ48I2jCze+SkUYMWBXfZVaK3J4EzrapM9U8mdwfgUqmg=="
+    "version": "1.4.5",
+    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-1.4.5.tgz",
+    "integrity": "sha512-FQtcEzt+3Bs5tmiIbUKSSSxxEh1XA4Ln5nuyJNWbJo06BtiwMzee6FGxOk77GC0k+AcDAZXHXeK5gRGjM5STCw=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/jira-dashboard",
-    "commit": "d549aada177170c37d52275a9b4734667986832f"
+    "commit": "115577d4a0bdf54ff1a128efe46db222340f1551"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-06T21:43:59Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-11-06T22:01:47Z",
-  "reviewedAt": "2026-12-03T20:02:11Z",
+  "reviewedAt": "2026-12-05T22:05:57Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4329",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4472",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Published npm tarball paseo-jira-sprint-workspace 1.4.4 matches the pinned SHA-512 integrity hash."
+        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.4.5 updates the Paseo host client to 0.18.0, narrows supported Paseo versions, and refreshes the screenshots."
       },
       {
         "id": "dependencies",
         "summary": "Production dependencies install from the shipped npm-shrinkwrap.json with lifecycle scripts disabled; every changed entry resolves from registry.npmjs.org with matching integrity."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 1.4.4 widens Paseo support to 0.19.x and updates cross-spawn, ws and terser; no application code changed."
       }
     ],
     "capabilities": [

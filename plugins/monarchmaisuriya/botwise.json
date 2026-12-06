@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "1140289e1d03a164d074b1143d5e5699f0ee207c",
-    "tag": "v2.11.2"
+    "commit": "ebfe693bafd4521e029de45d6ea767ee3e8d77c7",
+    "tag": "v2.16.5"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "1140289e1d03a164d074b1143d5e5699f0ee207c"
+    "commit": "ebfe693bafd4521e029de45d6ea767ee3e8d77c7"
   },
   "categories": [
     "orchestration",
@@ -17,17 +17,37 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-04T12:38:45Z",
+  "reviewedAt": "2026-12-05T20:01:57Z",
   "review": {
-    "status": "unreviewed",
-    "score": 1,
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4600",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [
       {
-        "id": "pending-registry-review",
-        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
+        "id": "overview",
+        "summary": "The shipped overview still describes earlier placements of the chat list. The chat list appears only in the Morphise sidebar view on web."
       }
     ],
-    "passed": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both release tags resolve to the compared registry pins."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The release declares no production dependencies or installation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "Outside Morphise, the Botwise entry uses the standard navigation row. Server code and dependencies are unchanged."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.network",
@@ -56,8 +76,20 @@
       {
         "id": "cap.ui",
         "label": "Sidebar and screens",
-        "summary": "Adds Botwise screens, a Botwise attention entry and a Bots section of open bot chats to the sidebar.",
-        "details": "index.client.tsx and client/; on web, client/rail-lift.ts moves the section above the workspace list, or into Morphise's [data-testid=\"morphise-bots-slot\"] when present, and client/tooltip.ts draws text-only hover cards."
+        "summary": "Opens the Bots screen from the sidebar and shows open bot chats in the Morphise sidebar view on web.",
+        "details": "client/attention-block.tsx uses SidebarRow outside the Morphise layout. client/sidebar-environment.ts reads layout markers and disconnects its DOM observer on cleanup. Chat list placement is unchanged."
+      },
+      {
+        "id": "cap.connector-inbox",
+        "label": "Local connector inbox",
+        "summary": "Keeps incoming Slack, GitHub and Jira messages in a local inbox to track delivery to bot chats.",
+        "details": "server/connectors/router.ts rechecks sender, account and bot scope before handoff. server/connectors/vault.ts stores inbox state with mode 0600 and clears resolved message bodies after 48 hours on a state update. Unresolved entries are retained pending review."
+      },
+      {
+        "id": "cap.automation-folders",
+        "label": "Automation folders",
+        "summary": "Starts scheduled agents in a subfolder you choose and can start a job after its scheduled prerequisites end.",
+        "details": "server/automation-folder.ts resolves real paths. server/week-workspace.ts checks ownership and directory before starting a weekly agent. The provider controls filesystem permissions."
       }
     ]
   }

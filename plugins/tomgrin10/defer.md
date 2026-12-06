@@ -9,6 +9,7 @@ Workspaces with waiting or sending messages get a blue **Deferred** label until 
 Interactive Claude and Codex sessions receive tools to list their own active deferred messages and schedule requested follow-up messages for themselves. These tools become available on the next idle session open after installing or reloading; history-only opens receive none. Set the agent label `plugin-tools/enabled` to `"false"` to opt out. A scheduled message uses the same queue and delivery rules as the UI, and the agent's calls show as one-line rows in the chat.
 
 Data and access:
+- If Follow-up is installed, its **Needs you** section shows failed sends with up to 40 characters of the message, its scheduled time and the failure reason. Select **Dismiss** there to clear the failed item from Defer.
 
 - Message text, settings and queue/label/timeline journals are stored on the daemon host.
 - Delivery goes through your Paseo daemon, which passes the message to its target agent and selected provider. A **Deferral details** context attachment includes the trigger, queue time, scheduled time, usage reset when applicable, actual send time and elapsed/late duration.

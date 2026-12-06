@@ -6,6 +6,8 @@ Connected transfers use your existing authenticated Paseo connections, with host
 
 For connected transfers with compatible Follow-up and Transfer versions on both hosts, **Copy** brings linked items. **Move** also brings open tasks and followed pull requests. The preview shows what Follow-up data is available, and the result reports what was carried. Transfer uses each host’s authenticated Paseo daemon connection to talk to Follow-up.
 
+If a transfer stops, compatible Follow-up on the originating host shows the workspace, destination and failure reason in Needs you. Transfer shows its own notification if Follow-up does not acknowledge the alert.
+
 If a chat switched providers on Paseo 0.19 or later, the destination shows the current provider’s chat and separate archived chats for the earlier Claude and Codex parts.
 
 Occupied destinations, changed previews, unsafe paths, unsupported conversations, and submodules are refused. Transfers are limited to 128 MiB and 20,000 files. Transfer specific project folders; home and system directory workspaces are refused before scanning protected folders. Keep the app open and both hosts connected during a connected transfer. Closing the popup does not stop it; registered partial transfers are kept for recovery. The screenshot uses fixture workspace and host data.

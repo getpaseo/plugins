@@ -24,7 +24,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4609",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4667",
     "passed": [
       {
         "id": "integrity",
@@ -45,7 +45,7 @@
       {
         "id": "cap.plugin-rpc",
         "label": "Follow-up data",
-        "summary": "Copies linked items or moves open tasks, linked items and followed pull requests between connected hosts."
+        "summary": "Copies or moves supported Follow-up data and reports stopped transfers to Follow-up on the originating host."
       },
       {
         "id": "cap.credentials",

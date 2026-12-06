@@ -18,5 +18,29 @@
   "submittedAt": "2026-10-22T05:33:15Z",
   "submittedBy": "kevguy",
   "publishedAt": "2026-10-22T05:33:15Z",
-  "reviewedAt": "2026-12-05T23:19:44Z"
+  "reviewedAt": "2026-12-06T00:02:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4615",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball matches the pinned SHA-512 hash."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.screen",
+        "label": "Screen and input",
+        "summary": "Streams host display images and relays mouse, keyboard and text clipboard through paired Paseo clients."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Compiles the included screen helper on first use and runs it on the host.",
+        "details": "server/helper.ts uses local platform compilers and the embedded copy of the bundled source."
+      }
+    ]
+  }
 }

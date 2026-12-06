@@ -1,0 +1,67 @@
+{
+  "id": "benthecarman/sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/benthecarman/paseo-sidebar.git",
+    "commit": "62f65d5525a3b28d705132bf44c9aac63f7c5b71",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/benthecarman/paseo-sidebar",
+    "commit": "62f65d5525a3b28d705132bf44c9aac63f7c5b71"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces",
+    "git"
+  ],
+  "submittedAt": "2026-12-06T10:05:57Z",
+  "submittedBy": "benthecarman",
+  "publishedAt": "2026-12-06T10:05:57Z",
+  "reviewedAt": "2026-12-06T10:05:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4623",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag identifies the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no preparation command or production dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "GitHub API",
+        "summary": "Checks pull requests and issues using credentials scoped to their GitHub host."
+      },
+      {
+        "id": "cap.agent-provider",
+        "label": "Title generation",
+        "summary": "Sends recent conversation and workspace context to Claude or OpenCode when you request a title.",
+        "details": "server/title-generator.ts requests tool denial and starts the helper in a temporary directory."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses installed tools for Git metadata, GitHub authentication and icon resizing."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Workspace metadata",
+        "summary": "Stores shelf state and compact pull request summaries in Paseo workspace metadata."
+      }
+    ]
+  }
+}

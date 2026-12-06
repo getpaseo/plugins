@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-vitals",
-    "version": "1.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-vitals/-/paseo-vitals-1.2.0.tgz",
-    "integrity": "sha512-HTXCOfcsI4UgmnITXC0nY01eBrSBPZhT4nbXSn6MG7IzToKgjeImtsqwDWi4rFALa6wkFQbKcUo9CMHSO/Ucxw=="
+    "version": "1.3.0",
+    "resolved": "https://registry.npmjs.org/paseo-vitals/-/paseo-vitals-1.3.0.tgz",
+    "integrity": "sha512-RWNNklJAT8LS6eeG5s4pBSy+GWUp8dxLHV3gazEUGWNVQpnQYtyjMkIlZVIywez2TWkpSeD/+b9yYCz5jBTwdQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-vitals",
-    "commit": "a3500d1fb95dc2b6a2c44a746e374a4dcf7d021c"
+    "commit": "6d82cc97a3c16362be6f41af8fc58d5128524963"
   },
   "categories": [
     "daemon-management"
@@ -24,7 +24,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4589",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4664",
     "platforms": [
       "desktop",
       "web",
@@ -53,6 +53,11 @@
         "id": "cap.agent-tools",
         "label": "Agent tools",
         "summary": "Shares host metrics and process names with the calling agent and its model provider."
+      },
+      {
+        "id": "cap.plugin-rpc",
+        "label": "Follow-up alerts",
+        "summary": "Uses the configured Paseo daemon connection and its credentials to report critical RAM or disk pressure to Follow-up."
       }
     ]
   }

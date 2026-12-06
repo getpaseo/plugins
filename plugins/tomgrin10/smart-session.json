@@ -21,5 +21,42 @@
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/accb0d7d67c793fa05b71b49078bdcb07d766a3b/assets/tomgrin10/smart-session/icon.png"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4663",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball matches the pinned SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The npm package ships readable code with no production dependencies or manifest build command."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local session data",
+        "summary": "Reads Claude session and usage data and writes per-session checkpoints and hook settings."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Session actions",
+        "summary": "Uses the Paseo daemon to compact sessions and carry out configured Session Guard actions."
+      },
+      {
+        "id": "cap.network",
+        "label": "Provider usage",
+        "summary": "Uses the configured Claude credentials to check plan usage with Anthropic."
+      },
+      {
+        "id": "cap.plugin-rpc",
+        "label": "Follow-up alerts",
+        "summary": "Shares the IDs of sessions that need manual attention with Follow-up through the daemon."
+      }
+    ]
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "11a9042ea5ea22c88008a2a6fb04607787d43e8a",
-    "tag": "v0.13.0"
+    "commit": "47443b6784cf6411caa111931950472845f6e618",
+    "tag": "v0.14.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "11a9042ea5ea22c88008a2a6fb04607787d43e8a"
+    "commit": "47443b6784cf6411caa111931950472845f6e618"
   },
   "categories": [
     "sidebar",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.13.0 matches the reviewed commit."
+        "summary": "Tag v0.14.0 matches the reviewed commit."
       },
       {
         "id": "dependencies",
@@ -65,8 +65,18 @@
         "id": "cap.agents",
         "label": "Agent conversations",
         "summary": "Reads agent timelines and sends messages or permission decisions you choose in Panes."
+      },
+      {
+        "id": "cap.restore",
+        "label": "Archived sessions",
+        "summary": "Lists archived sessions on connected hosts and reloads a session when you choose Restore."
+      },
+      {
+        "id": "cap.session-groups",
+        "label": "Session groups",
+        "summary": "Stores group names and session references with sidebar preferences on the daemon."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4530"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4661"
   }
 }

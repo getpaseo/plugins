@@ -94,6 +94,7 @@ function createFixture(t: TestContext) {
 
   return {
     registry,
+    env,
     commit,
     existing,
     git: (...args: string[]) => runGit(registry, ...args),
@@ -189,4 +190,49 @@ test("--changed exits 0 with 0 records when only non-registry files change", (t)
   const result = f.validateChanged();
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /0 record\(s\) match their pinned artifacts, 0 skipped/);
+});
+
+test("--changed checks HTTP 200 and media content-type on localized override URLs", (t) => {
+  const f = createFixture(t);
+  const path = join(f.registry, "plugins/acme/existing.json");
+  const runInline = (listing: PluginRecord["listing"]) => {
+    writeFileSync(path, serializeRecord({ ...f.existing, listing }));
+    return spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { validateRegistry } from "./scripts/lib/validate-registry.ts";
+        const request = async (input) => {
+          const url = String(input);
+          if (url.endsWith("/ok.png")) return new Response(null, { status: 200, headers: { "content-type": "image/png" } });
+          if (url.endsWith("/ok.mp4")) return new Response(null, { status: 200, headers: { "content-type": "video/mp4" } });
+          if (url.endsWith("/html.png")) return new Response(null, { status: 200, headers: { "content-type": "text/html" } });
+          return new Response(null, { status: 404, headers: { "content-type": "image/png" } });
+        };
+        await validateRegistry({ online: true, changedOnly: true, request });`,
+      ],
+      { cwd: f.registry, env: f.env, encoding: "utf8" },
+    );
+  };
+
+  const ok = runInline({
+    media: ["https://example.test/ok.png"],
+    translations: { "zh-CN": { media: ["https://example.test/ok.mp4"] } },
+  });
+  assert.equal(ok.status, 0, ok.stderr);
+
+  const badStatus = runInline({
+    media: ["https://example.test/ok.png"],
+    translations: { "zh-CN": { media: ["https://example.test/missing.png"] } },
+  });
+  assert.notEqual(badStatus.status, 0);
+  assert.match(badStatus.stderr, /translations\.zh-CN\.media.*HTTP 404/);
+
+  const badType = runInline({
+    media: ["https://example.test/ok.png"],
+    translations: { "zh-CN": { media: ["https://example.test/html.png"] } },
+  });
+  assert.notEqual(badType.status, 0);
+  assert.match(badType.stderr, /translations\.zh-CN\.media.*text\/html/);
 });

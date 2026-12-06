@@ -17,22 +17,26 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-06T00:05:08Z",
+  "reviewedAt": "2026-12-06T06:04:07Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4612",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4624",
     "passed": [
       {
         "id": "integrity",
         "summary": "The npm tarball matches the pinned SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The shipped shrinkwrap pins the unchanged TOML dependency."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Codex goal data",
-        "summary": "Reads goal state from the host’s Codex database."
+        "summary": "Reads goal records from the host’s Codex database and the current Claude Code transcript."
       },
       {
         "id": "cap.network",
@@ -42,7 +46,7 @@
       {
         "id": "cap.agent-tools",
         "label": "Agent tools",
-        "summary": "Offers a Paseo MCP tool to read and manage the current Codex goal."
+        "summary": "Offers a Paseo MCP tool to manage the current session’s goal and stores unfinished objectives for provider handoff."
       }
     ]
   }

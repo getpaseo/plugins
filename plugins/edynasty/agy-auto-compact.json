@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/edynasty/paseo-agy-auto-compact.git",
-    "commit": "6504d13b816f59fe360061ae7b6e53e8360376ff",
-    "tag": "v0.1.0"
+    "commit": "4f966416a396fd40b58981adb20fa6452f06239d",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/edynasty/paseo-agy-auto-compact",
-    "commit": "6504d13b816f59fe360061ae7b6e53e8360376ff"
+    "commit": "4f966416a396fd40b58981adb20fa6452f06239d"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-03T15:37:42Z",
   "submittedBy": "edynasty",
   "publishedAt": "2026-12-03T18:01:16Z",
-  "reviewedAt": "2026-12-03T18:01:16Z",
+  "reviewedAt": "2026-12-05T14:09:41Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4305",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4511",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 6504d13b (tag v0.1.0) on edynasty/paseo-agy-auto-compact."
+        "summary": "Both release tags resolve to the compared registry pins."
       },
       {
         "id": "dependencies",
-        "summary": "Has no runtime dependencies, install scripts or build step; all packages are development-only and resolve from registry.npmjs.org."
+        "summary": "There are no runtime dependencies or manifest preparation commands."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript and JavaScript source with no bundled, minified or obfuscated code."
-      },
-      {
-        "id": "network",
-        "summary": "Makes no network requests of its own."
+        "id": "scope",
+        "summary": "The brake checks the owning session and skips AGY internal subagent transcripts."
       }
     ],
     "capabilities": [

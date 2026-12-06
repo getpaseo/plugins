@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bytheway.git",
-    "commit": "e6b82fceb40e64cd98faf951e2d45e345a21c089"
+    "commit": "48c6c83b11fd71219d9399f56b884357baf7d534"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bytheway",
-    "commit": "e6b82fceb40e64cd98faf951e2d45e345a21c089"
+    "commit": "48c6c83b11fd71219d9399f56b884357baf7d534"
   },
   "categories": [
     "sidebar",
@@ -31,6 +31,44 @@
       "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/e6b82fceb40e64cd98faf951e2d45e345a21c089/assets/screenshot.png",
       "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/e6b82fceb40e64cd98faf951e2d45e345a21c089/assets/screenshot-commands.png",
       "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/e6b82fceb40e64cd98faf951e2d45e345a21c089/assets/screenshot-settings.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4672",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The proposed Git pin matches the exact commit inspected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "There are no installed dependencies or preparation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "Side-chat replies fall back to the host’s streamed-text component if Markdown fails."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Side-chat context",
+        "summary": "Reads recent main-session messages and passes them to the side agent as context."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local thread data",
+        "summary": "Stores thread metadata, model preferences, and user-provided file attachments on the daemon host."
+      }
     ]
   }
 }

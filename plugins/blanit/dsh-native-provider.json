@@ -1,0 +1,68 @@
+{
+  "id": "blanit/dsh-native-provider",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/blanit/paseo-dsh-native-provider.git",
+    "commit": "def51d213547a5de085815703d4ddb3ef0db04ef",
+    "tag": "v0.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/blanit/paseo-dsh-native-provider",
+    "commit": "def51d213547a5de085815703d4ddb3ef0db04ef"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-04T15:53:35Z",
+  "submittedBy": "blanit",
+  "publishedAt": "2026-12-06T18:06:40Z",
+  "reviewedAt": "2026-12-06T18:06:40Z",
+  "listing": {
+    "name": "DeepSeek Harness Native",
+    "media": [
+      "https://raw.githubusercontent.com/blanit/paseo-dsh-native-provider/def51d213547a5de085815703d4ddb3ef0db04ef/assets/provider-picker.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4490",
+    "notes": [
+      {
+        "id": "companion-setup",
+        "summary": "The provider needs a manually built companion bridge in the DeepSeek Harness profile."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.1.2 Git tag matches the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin and bridge use npm lockfiles and suppress dependency install scripts."
+      },
+      {
+        "id": "sync",
+        "summary": "The profile sync screen requires a separate selection before copying settings.yaml."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local provider process",
+        "summary": "Starts a local DeepSeek Harness process for each active agent session."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Local profile credentials",
+        "summary": "Copies missing DeepSeek Harness credential and environment files into the bridge home for local use."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Configured MCP connections",
+        "summary": "Mounts configured MCP tools in the individual DeepSeek Harness session."
+      }
+    ]
+  }
+}

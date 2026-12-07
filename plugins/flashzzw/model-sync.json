@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/flashzzw/paseo-model-sync.git",
-    "commit": "097a246cbb582892e5d7ee3eae291eaaad8492b4"
+    "commit": "22b3054e3f673361b64ede44a03c8ce672b7d25d"
   },
   "repository": {
     "url": "https://github.com/flashzzw/paseo-model-sync",
-    "commit": "097a246cbb582892e5d7ee3eae291eaaad8492b4"
+    "commit": "22b3054e3f673361b64ede44a03c8ce672b7d25d"
   },
   "categories": [
     "providers",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-04T08:36:53Z",
   "submittedBy": "flashzzw",
   "publishedAt": "2026-12-04T10:02:29Z",
-  "reviewedAt": "2026-12-07T08:11:50Z",
+  "reviewedAt": "2026-12-07T16:06:10.627Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4770",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4823",
     "platforms": [
       "desktop",
       "web",
@@ -45,6 +45,10 @@
       {
         "id": "obfuscation",
         "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Dynamic refresh is off by default and override cleanup clears only model lists."
       }
     ],
     "capabilities": [
@@ -70,6 +74,12 @@
         "id": "cap.ui",
         "label": "Settings screen",
         "summary": "Adds a Model Sync settings screen with provider status, a preview of each catalog and sync controls."
+      },
+      {
+        "id": "cap.discovery",
+        "label": "Model discovery",
+        "summary": "Refreshes the selected provider catalog on demand or through opt-in background automation.",
+        "details": "Calls Paseo providers.refresh for the selected provider. Explicit override cleanup clears only models and additionalModels."
       }
     ]
   }

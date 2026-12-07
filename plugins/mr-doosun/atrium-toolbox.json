@@ -1,0 +1,60 @@
+{
+  "id": "mr-doosun/atrium-toolbox",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Mr-DooSun/atrium.git",
+    "commit": "8f6b8242aa0a18b95c72ff8f01c7265e276966ab",
+    "pluginPath": "plugins/atrium-toolbox",
+    "tag": "atrium-toolbox-v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/Mr-DooSun/atrium",
+    "commit": "8f6b8242aa0a18b95c72ff8f01c7265e276966ab"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-06T22:59:56Z",
+  "submittedBy": "Mr-DooSun",
+  "publishedAt": "2026-12-07T00:03:04Z",
+  "reviewedAt": "2026-12-07T00:03:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4707",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag resolves to the pinned commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no dependencies or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Provider commands",
+        "summary": "Runs the installed Claude Code, Codex and Antigravity commands for the selected profile.",
+        "details": "The toolbox sends each CLI argument separately and asks for confirmation before changes in its screens."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Provider settings",
+        "summary": "Reads provider configuration and session usage on the daemon host and updates Antigravity MCP settings when requested."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Additional account usage",
+        "summary": "Reads additional Claude Code sign-ins and uses them to query Anthropic for account limits.",
+        "details": "server/usage/rate-limits.ts reads a Keychain entry or local credentials file and sends the bearer token to api.anthropic.com with redirects disabled."
+      }
+    ]
+  }
+}

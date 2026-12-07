@@ -1,0 +1,67 @@
+{
+  "id": "aniket-508/monid",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Aniket-508/monid-paseo-plugin.git",
+    "commit": "5e653794034c9e2be8c1ca342cf8da7bf113e58d"
+  },
+  "repository": {
+    "url": "https://github.com/Aniket-508/monid-paseo-plugin",
+    "commit": "5e653794034c9e2be8c1ca342cf8da7bf113e58d"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-06T12:17:05Z",
+  "submittedBy": "Aniket-508",
+  "publishedAt": "2026-12-06T18:11:07Z",
+  "reviewedAt": "2026-12-06T18:11:07Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/Aniket-508/monid-paseo-plugin/5e653794034c9e2be8c1ca342cf8da7bf113e58d/assets/flow-board.png",
+      "https://raw.githubusercontent.com/Aniket-508/monid-paseo-plugin/5e653794034c9e2be8c1ca342cf8da7bf113e58d/assets/rich-results.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4655",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The record pins the exact Git tree supplied by the author."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no runtime dependencies or preparation commands."
+      },
+      {
+        "id": "planning",
+        "summary": "The Flow planner receives an empty model tool catalog and validates the proposed endpoints."
+      },
+      {
+        "id": "approval",
+        "summary": "Tool execution requires approval of the stored quote or Flow."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Monid and OMP commands",
+        "summary": "Calls the separately installed Monid and OMP CLIs with argument arrays."
+      },
+      {
+        "id": "cap.network",
+        "label": "Hosted tools and planning",
+        "summary": "Sends planning inputs to the chosen model provider and executes approved calls through Monid."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Stored plans and receipts",
+        "summary": "Keeps drafts, quoted inputs and receipts on the daemon host."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "18ea2df628f66110cd553be41d3e719615ee3b20",
-    "tag": "v1.6.18"
+    "commit": "51869542b4da6a4a8e8b781aaf4280624b9ff4a0",
+    "tag": "v1.6.20"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "18ea2df628f66110cd553be41d3e719615ee3b20"
+    "commit": "51869542b4da6a4a8e8b781aaf4280624b9ff4a0"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-04T08:20:00Z",
+  "reviewedAt": "2026-12-06T01:50:57Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4400",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4617",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.18 resolves to the pinned commit 18ea2df, which descends from the previous pin f0deecb (v1.6.16) through v1.6.17 (b075021)."
+        "summary": "Annotated tag v1.6.20 resolves to the pinned commit 5186954, which descends from the previous published pin 18ea2df (v1.6.18) through v1.6.19 (7ab7d58)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.18 adds right-click path copying in the file tree, with localized Copy relative path and Copy absolute path actions, and a new 16:9 listing screenshot. It also includes the v1.6.17 fix that keeps the quote pill when the child agent is opened as a regular tab. Runtime code only; server code and dependencies are unchanged.",
-        "details": "Compared f0deecb..18ea2df: 10 files changed, 180 insertions, 13 deletions. client/web.ts now minimizes the quote chat instead of discarding it when the child agent opens as a tab (v1.6.17). client/file-tree.tsx adds a web-only contextmenu handler on tree rows and a two-item menu that copies the relative or absolute path with the host copyText helper and shows a toast; client/i18n.ts adds the labels. Adds assets/screenshot-copy-path.png and its manifest media entry; README, OVERVIEW and version-only package changes. server/ and shared/ are unchanged; no network or file-writing changes."
+        "summary": "Version 1.6.20 adds path copying from document tabs: right-click any tab for Copy relative path or Copy absolute path, or click the active tab again to copy its relative path directly. The tab strip is lifted above the toolbar so the menu is not covered. Runtime code only; server code and dependencies are unchanged.",
+        "details": "Compared 18ea2df..5186954: 11 files changed, 174 insertions, 58 deletions. client/docs-panel.tsx adds a web-only contextmenu handler on document tabs, a two-item path menu, copies the relative path when the active tab is clicked again, and raises the tab strip's z-index so the menu paints above the toolbar. client/i18n.ts adds the active-tab hint. The path menu and DOM types move into client/context-menu-item.tsx, client/dom-context.ts and client/path-utils.ts and are shared with the existing file-tree menu. README, OVERVIEW and version-only package changes. server/ and shared/ are unchanged; no network or file-writing changes."
       }
     ],
     "capabilities": [

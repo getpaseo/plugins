@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-21T11:20:57Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-10-21T12:32:23Z",
-  "reviewedAt": "2026-11-17T11:03:34Z",
+  "reviewedAt": "2026-12-07T10:14:26Z",
   "listing": {
     "name": "ByTheWay",
     "description": "ByTheWay (btw) — use /btw to ask beside your main Paseo session, with provider-native model, thinking, mode and feature controls, live tool activity, subagent management and per-model settings memory.",
@@ -36,7 +36,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4672",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4758",
     "platforms": [
       "desktop",
       "web",
@@ -55,7 +55,7 @@
       },
       {
         "id": "changes",
-        "summary": "Side-chat replies fall back to the host’s streamed-text component if Markdown fails."
+        "summary": "The side chat can group consecutive tool calls from the same turn in an expandable row."
       }
     ],
     "capabilities": [

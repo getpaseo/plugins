@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-12-07T13:20:32Z",
+  "reviewedAt": "2026-12-07T14:02:38Z",
   "listing": {
     "name": "Account Switcher",
     "icon": "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/56583a986d6592fcc53d814b6382839ba8eb8c7e/docs/assets/icon.png",
@@ -25,6 +25,51 @@
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/b0f20f7f0a4aceab6d62c95c90b12ad026562532/docs/preview.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/1ad84192c6d4ffcbbd59a4c3e0d59025b0801c97/docs/assets/accounts.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/1ad84192c6d4ffcbbd59a4c3e0d59025b0801c97/docs/assets/account-dialog.png"
+    ],
+    "description": "Switch between Claude and Codex accounts and view their usage limits in Paseo."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4819",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.11.7 matches its pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "The update changes TypeScript types for the Accounts screen and keeps both screen registration paths."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One runtime dependency (@iarna/toml) pinned from the npm registry by the shipped shrinkwrap, with no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Account credentials",
+        "summary": "Keeps separate Claude and Codex sign-ins in their own profiles and reads them to check each account's limits.",
+        "details": "server/auth.ts and server/usage/; on macOS uses Keychain entries owned by Claude Code."
+      },
+      {
+        "id": "cap.network",
+        "label": "Usage limits",
+        "summary": "Requests each signed-in account's usage limits from Anthropic and OpenAI.",
+        "details": "api.anthropic.com and api.openai.com in server/usage/."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "CLI launcher",
+        "summary": "Replaces the Claude and Codex commands in Paseo's provider settings with its own launcher that starts the CLI on the chosen account.",
+        "details": "server/integration.ts patches provider commands; server/launcher-main.ts and login-process.ts start the CLIs without a shell. Disabling integration restores the original commands."
+      }
     ]
   }
 }

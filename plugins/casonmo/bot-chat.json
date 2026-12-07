@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "db9db85091608611905ca66ade5a7f3599841575"
+    "commit": "2ea754b83ed27738cdc84a99769a6ba2f7536e59"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "db9db85091608611905ca66ade5a7f3599841575"
+    "commit": "2ea754b83ed27738cdc84a99769a6ba2f7536e59"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-05T04:09:45Z",
+  "reviewedAt": "2026-12-07T04:01:37Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4442",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4741",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins the final Git revision requested for Bot Chat 0.8.4."
+        "summary": "The registry pins the requested Git revision for Bot Chat 0.8.5."
       },
       {
         "id": "dependencies",
@@ -43,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "This update saves drafts per device and returns a room handoff result to the requesting bot."
+        "summary": "This update guards native focus listeners and coalesces timeline refreshes and local draft writes."
       }
     ],
     "capabilities": [

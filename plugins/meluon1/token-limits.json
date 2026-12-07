@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/meluon1/paseo-token-limits.git",
-    "commit": "7a6be137acc63197613322f11a0bbb8c5807f078"
+    "commit": "a2ba1d84722bbe4a41d9dea805cf62dc1669a143"
   },
   "repository": {
     "url": "https://github.com/meluon1/paseo-token-limits",
-    "commit": "7a6be137acc63197613322f11a0bbb8c5807f078"
+    "commit": "a2ba1d84722bbe4a41d9dea805cf62dc1669a143"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-06T12:06:43Z",
   "submittedBy": "meluon1",
   "publishedAt": "2026-12-06T12:06:43Z",
-  "reviewedAt": "2026-12-06T12:06:54Z",
+  "reviewedAt": "2026-12-07T02:03:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4644",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4722",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins the exact Git commit inspected from main."
+        "summary": "The registry pins the exact submitted Git commit."
       },
       {
         "id": "dependencies",

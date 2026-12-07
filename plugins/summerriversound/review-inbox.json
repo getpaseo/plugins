@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/review-inbox.git",
-    "commit": "f397cbfe5e8a92700bd916cc9914ee23c6612ba8",
-    "tag": "paseo-v0.3.0",
+    "commit": "8c1893445012173a52954775ce47bfa63589d413",
+    "tag": "paseo-v0.5.4",
     "pluginPath": "paseo"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/review-inbox",
-    "commit": "f397cbfe5e8a92700bd916cc9914ee23c6612ba8"
+    "commit": "8c1893445012173a52954775ce47bfa63589d413"
   },
   "categories": [
     "git",
@@ -18,5 +18,54 @@
   "submittedAt": "2026-11-29T01:11:34Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-29T02:01:33Z",
-  "reviewedAt": "2026-11-30T08:05:25Z"
+  "reviewedAt": "2026-12-07T06:11:22Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4388",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "claude",
+        "summary": "Auto review requires a Claude Code version that supports restricted mode."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag identifies the reviewed Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest has no preparation command and the package lists only development dependencies."
+      },
+      {
+        "id": "reviewer",
+        "summary": "The reviewer requests restricted Claude mode and exposes read tools and a structured answer tool."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.github",
+        "label": "GitHub access",
+        "summary": "Reads review requests and can save pending reviews or post them when you enable that option.",
+        "details": "server/review.ts reads with your selected GitHub CLI account and checks the PR head again before posting."
+      },
+      {
+        "id": "cap.external-ai",
+        "label": "Claude review and summaries",
+        "summary": "Sends pull request context and any skills you select to Anthropic through Claude."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Temporary review files",
+        "summary": "Copies GitHub context and your selected skills into a local review folder and removes it when the run ends."
+      }
+    ]
+  }
 }

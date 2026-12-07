@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-jira-sprint-workspace",
-    "version": "1.4.5",
-    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-1.4.5.tgz",
-    "integrity": "sha512-FQtcEzt+3Bs5tmiIbUKSSSxxEh1XA4Ln5nuyJNWbJo06BtiwMzee6FGxOk77GC0k+AcDAZXHXeK5gRGjM5STCw=="
+    "version": "2.0.0",
+    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-2.0.0.tgz",
+    "integrity": "sha512-5FuIo/deXD5aKf2xgjrMoWHw2ThYpxXyNvkFCFE4/pT+rIMCx0lprGpAq8xFNNCwggTZ5SrjMHc2dwnO3QfaUQ=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/jira-dashboard",
-    "commit": "115577d4a0bdf54ff1a128efe46db222340f1551"
+    "commit": "e621ec1e62b27cc3195e0e2033101917c46796d0"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-06T21:43:59Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-11-06T22:01:47Z",
-  "reviewedAt": "2026-12-05T22:05:57Z",
+  "reviewedAt": "2026-12-07T00:05:57Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4472",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4710",
     "platforms": [
       "desktop",
       "web",
@@ -34,22 +34,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 1.4.5 updates the Paseo host client to 0.18.0, narrows supported Paseo versions, and refreshes the screenshots."
+        "summary": "Both npm tarballs match the registry metadata and their pinned SHA-512 hashes."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies install from the shipped npm-shrinkwrap.json with lifecycle scripts disabled; every changed entry resolves from registry.npmjs.org with matching integrity."
+        "summary": "The npm shrinkwrap pins production dependencies and the preparation command records the installed keyring module path."
+      },
+      {
+        "id": "changes",
+        "summary": "The updated dashboard previews Jira changes and records receipts for worklogs, field edits and other operations.",
+        "details": "index.server.ts checks connection revision, site and account before sending queued writes. server/operations.ts stores receipts and does not replay submitted jobs on restart."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "Jira and Atlassian",
-        "summary": "Reads and, when you allow changes, updates issues on your configured Jira Cloud site.",
+        "summary": "Reads the selected Jira Cloud account and sends the changes you submit, including worklogs and bulk edits.",
         "details": "Connects to the configured *.atlassian.net site, api.atlassian.com and mcp.atlassian.com; MCP and Teamwork Graph writes stay off until Allow Jira changes is enabled."
       },
       {

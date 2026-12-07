@@ -18,5 +18,49 @@
   "submittedAt": "2026-11-12T06:30:58Z",
   "submittedBy": "MinLeeV5",
   "publishedAt": "2026-11-12T06:30:58Z",
-  "reviewedAt": "2026-12-07T01:32:21Z"
+  "reviewedAt": "2026-12-07T01:32:21Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4720",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "client-compatibility",
+        "summary": "Some mobile drawer features depend on the interfaces exported by the installed Paseo client."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the exact reviewed Git pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no installed runtime dependencies or preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Reads and saves selected workspace text files through the local Paseo daemon."
+      },
+      {
+        "id": "cap.terminal",
+        "label": "Existing terminals",
+        "summary": "Reads terminal output and sends your input to the selected terminal."
+      },
+      {
+        "id": "cap.chat",
+        "label": "Agent conversations",
+        "summary": "Shows conversation history and sends your messages to the selected agent."
+      }
+    ]
+  }
 }

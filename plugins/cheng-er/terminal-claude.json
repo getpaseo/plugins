@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-terminal-claude",
-    "version": "0.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-terminal-claude/-/paseo-terminal-claude-0.1.0.tgz",
-    "integrity": "sha512-w2PltLsCkPlEJkorFnexDO0wBGOJY+aBbM+wI1nrpENDRQF46Zkm8uZx/plOv151jbkzISfl9ZfL+563fSa2Og=="
+    "version": "0.1.1",
+    "resolved": "https://registry.npmjs.org/paseo-terminal-claude/-/paseo-terminal-claude-0.1.1.tgz",
+    "integrity": "sha512-IwcQF0l+4lPSmahXPCVdfeM/aYmh+VN0x/p+br6L6Ad6aZzFxGXDw7BbgRXzOmmm+Gi0Q0ukRqhv38PhJpTCLw=="
   },
   "repository": {
     "url": "https://github.com/cheng-er/terminal-claude-provider/tree/HEAD/stage/terminal-chat"
@@ -90,11 +90,25 @@
     ]
   },
   "listing": {
+    "description": "Native 1x 5-hour quota in Paseo on Windows by running local interactive claude.exe instead of Agent SDK or claude -p (~2x burn), with tool approvals, live sessions, and no edits to ~/.claude/settings.json.",
     "media": [
+      "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/a19bd7fa9c6639467ff2c848803e5b87d4c5c69d/docs/images/benchmark-2026-12-07.png",
       "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/285ef97c44030a02595f4121e3fc258b26040a3b/docs/images/status-dark.png",
       "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/285ef97c44030a02595f4121e3fc258b26040a3b/docs/images/setup-light.png",
       "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/285ef97c44030a02595f4121e3fc258b26040a3b/docs/images/settings-light.png",
       "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/285ef97c44030a02595f4121e3fc258b26040a3b/docs/images/versions-dark.png"
-    ]
+    ],
+    "translations": {
+      "zh-CN": {
+        "description": "在 Windows 版 Paseo 中直驱本机交互式 claude.exe，享原生 1× 5 小时额度（避开 Agent SDK / -p 约 2 倍消耗），支持工具审批与会话接回，不修改 ~/.claude/settings.json。",
+        "media": [
+          "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/a19bd7fa9c6639467ff2c848803e5b87d4c5c69d/docs/images/benchmark-2026-12-07.zh-CN.png",
+          "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/285ef97c44030a02595f4121e3fc258b26040a3b/docs/images/status-dark.png",
+          "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/285ef97c44030a02595f4121e3fc258b26040a3b/docs/images/setup-light.png",
+          "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/285ef97c44030a02595f4121e3fc258b26040a3b/docs/images/settings-light.png",
+          "https://raw.githubusercontent.com/cheng-er/terminal-claude-provider/285ef97c44030a02595f4121e3fc258b26040a3b/docs/images/versions-dark.png"
+        ]
+      }
+    }
   }
 }

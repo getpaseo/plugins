@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Kel077/paseo-antigravity-console.git",
-    "commit": "57a39e0e239857347534fe22150cb00f568efd86",
-    "tag": "v0.4.0"
+    "commit": "41f0672c2ccccb0e23f5241c1f6ed1c45e2180da",
+    "tag": "v0.4.3"
   },
   "repository": {
     "url": "https://github.com/Kel077/paseo-antigravity-console",
-    "commit": "57a39e0e239857347534fe22150cb00f568efd86"
+    "commit": "41f0672c2ccccb0e23f5241c1f6ed1c45e2180da"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-22T03:02:13Z",
   "submittedBy": "Kel077",
   "publishedAt": "2026-11-22T04:01:24Z",
-  "reviewedAt": "2026-12-02T04:20:00Z",
+  "reviewedAt": "2026-12-07T06:03:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4021",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4747",
     "platforms": [
       "desktop",
       "web",
@@ -32,10 +32,6 @@
     "notes": [],
     "passed": [
       {
-        "id": "integrity",
-        "summary": "Tag v0.4.0 resolves to the pinned commit 57a39e0, which descends from the previous pin 3af7130 (v0.3.2)."
-      },
-      {
         "id": "dependencies",
         "summary": "No runtime dependencies or install scripts; the lockfile change is only the version number."
       },
@@ -44,8 +40,12 @@
         "summary": "Readable TypeScript source with no bundled or obfuscated code."
       },
       {
+        "id": "integrity",
+        "summary": "Tag v0.4.3 resolves to the recorded Git commit."
+      },
+      {
         "id": "changes",
-        "summary": "Version 0.4.0 changes account storage, sign-in cleanup, routing and the client views; it adds no network requests or new kinds of commands."
+        "summary": "The question card keeps completed answers read-only and pairs results from parallel tool calls."
       }
     ],
     "capabilities": [
@@ -56,22 +56,22 @@
         "details": "spawn of the agy binary without a shell in server/agy.ts and server/signin.ts, with a per-account HOME from server/paths.ts."
       },
       {
-        "id": "cap.credentials",
-        "label": "Account sign-ins",
-        "summary": "Keeps each added Google account's Antigravity sign-in in its own profile folder and deletes it when you remove the account.",
-        "details": "server/profile.ts limits deletion to known credential files under the profile's .gemini folder (isSafeDeletableCredentialPath); the keychain is not read."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Antigravity data",
-        "summary": "Reads Antigravity conversations, artifacts and logs under ~/.gemini/antigravity-cli and writes the global Orchestrator setting there when you choose one.",
-        "details": "server/stats.ts, server/artifacts.ts, server/subagents.ts; account index and caches are stored in Paseo's plugin data folder by server/store.ts."
-      },
-      {
         "id": "cap.ui",
         "label": "Screens and panels",
         "summary": "Adds an Accounts screen, sidebar quota popover, composer pills, Artifacts and Subagents panels, and timeline cards.",
         "details": "index.client.tsx and client/."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Account sign-ins",
+        "summary": "Reads the active Antigravity sign-in locally to identify the email and keeps added accounts in separate profiles.",
+        "details": "server/activeEmail.ts queries a single keyring entry or reads a bounded token file, returns only the email, and clears its buffers. server/profile.ts manages the separate profile sign-ins."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Antigravity data",
+        "summary": "Reads local conversation and account history and saves account attribution in the plugin data folder.",
+        "details": "server/stats.ts opens CLI and IDE databases read-only and replays WAL files in temporary copies. server/accountHistory.ts optionally reads Powertools history and writes the plugin's own account timeline."
       }
     ]
   }

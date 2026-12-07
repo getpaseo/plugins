@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "b5c27aa84c127a9a4fc37570df9e54f583598928",
-    "tag": "v0.11.0"
+    "commit": "dcaf5e67fd3c6d7fb280fcd5e01d399d6f82bfa0",
+    "tag": "v0.16.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "b5c27aa84c127a9a4fc37570df9e54f583598928"
+    "commit": "dcaf5e67fd3c6d7fb280fcd5e01d399d6f82bfa0"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,10 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-03T08:20:00Z",
+  "reviewedAt": "2026-12-06T20:07:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4215",
     "platforms": [
       "desktop",
       "web",
@@ -34,52 +33,54 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.11.0 resolves to the pinned commit b5c27aa, which descends from the previous pin 744c3d2."
+        "summary": "Tag v0.16.0 matches the reviewed commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; the lockfile changes only the package version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "This release requires no installed dependencies or preparation commands."
       },
       {
         "id": "changes",
-        "summary": "Version 0.11.0 adds split views, saved pane layouts and in-pane answers to agent questions and permission requests, which are sent only when you press a button."
+        "summary": "This release removes account usage and toolbox features from the Atrium entry points."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs the claude, codex and agy CLIs to list and, after you confirm, change MCP servers and plugins, read-only git for branch badges, and the Paseo CLI when you confirm a delete.",
-        "details": "Separate processes without a shell, as listed in OVERVIEW.md; macOS also reads extra Claude logins with /usr/bin/security. Deletes call paseo --home <daemon home> delete or project delete in server/delete.ts."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Account data",
-        "summary": "Reads Claude and Codex account files on the daemon host to show usage limits for extra accounts.",
-        "details": "Reads .claude.json, .credentials.json and auth.json; sends each extra Claude account's OAuth token only to api.anthropic.com/api/oauth/usage."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agents and chats",
-        "summary": "Reads agents, timelines, workspaces and open permission requests across your Paseo hosts, sends pane messages to agents you choose, and sends your answers to their questions and permission requests.",
-        "details": "Paseo daemon API; the chat.send RPC checks the target host, agent and workspace; client/panes/permission-card.tsx calls respondToPermission only from the Allow, Deny or Submit buttons."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local files",
-        "summary": "Stores sidebar order and pane layouts in the Paseo home, keeps General chats in ~/.paseo-chat and edits Antigravity MCP config only when you add or remove a server.",
-        "details": "~/.paseo/atrium/project-order.json, ~/.paseo/atrium/pane-layout/<host-hash>.json (0600, written atomically in server/core/pane-layout.ts), ~/.paseo-chat, ~/.gemini/config/mcp_config.json or <project>/.agents/mcp_config.json."
+        "id": "cap.subagents",
+        "label": "Subagent activity",
+        "summary": "Reads recent agent timelines and live events to show subagent names, status and task summaries."
       },
       {
         "id": "cap.destructive",
-        "label": "Deletes sessions and projects",
-        "summary": "Permanently deletes a session and its sub-sessions, or removes a project from Paseo, after you confirm; files on disk stay.",
-        "details": "server/delete.ts re-checks idle status, the session tree and git status --porcelain before each paseo delete or project delete, and only runs on the daemon's own host."
+        "label": "Deletes sessions and archives empty workspaces",
+        "summary": "After you confirm a session delete, Atrium deletes the session and archives workspaces it leaves empty when its checks pass."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git for badges and worktree checks and Paseo for confirmed deletes."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent conversations",
+        "summary": "Reads agent timelines and sends messages or permission decisions you choose in Panes."
+      },
+      {
+        "id": "cap.restore",
+        "label": "Archived sessions",
+        "summary": "Lists archived sessions on connected hosts and reloads a session when you choose Restore."
+      },
+      {
+        "id": "cap.session-groups",
+        "label": "Session groups",
+        "summary": "Stores group names and session references with sidebar preferences on the daemon."
+      },
+      {
+        "id": "cap.row-preferences",
+        "label": "Sidebar preferences",
+        "summary": "Stores folded and manually opened row keys in browser or desktop local storage."
       }
-    ]
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4690"
   }
 }

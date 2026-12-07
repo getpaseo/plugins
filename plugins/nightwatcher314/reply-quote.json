@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-reply-quote.git",
-    "commit": "28219b2e62e65aa77cb48cb705c4a981e7e21f0e",
-    "tag": "v1.0.0"
+    "commit": "e83f9c724fae8ac7549b8d85e02d0a8e66f00c2f",
+    "tag": "v1.3.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-reply-quote",
-    "commit": "28219b2e62e65aa77cb48cb705c4a981e7e21f0e"
+    "commit": "e83f9c724fae8ac7549b8d85e02d0a8e66f00c2f"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:30:04Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-12-02T10:02:26Z",
-  "reviewedAt": "2026-12-02T10:15:00Z",
+  "reviewedAt": "2026-12-06T22:01:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4066",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4705",
     "platforms": [
       "desktop",
       "web",
@@ -31,45 +31,33 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 28219b2, which tag v1.0.0 identifies."
+        "summary": "The install pin matches the verified v1.3.0 Git tag."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build step; every import is the Paseo SDK, React, React Native or zod provided by the host."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
-      },
-      {
-        "id": "network",
-        "summary": "Makes no network requests of its own and runs no commands."
+        "summary": "This release adds no installed dependencies or preparation commands."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.ui",
-        "label": "Chat selection bar",
-        "summary": "On desktop and web, shows a Quote and Copy bar over text you select in chat messages.",
-        "details": "Plain DOM listeners and a fixed-position toolbar in client/web.ts, gated on Platform.OS === \"web\"; bar keys Q and 1-9 act only while the bar shows and no editable element has focus. Writes into the visible composer with execCommand(\"insertText\") and falls back to the SDK composer API."
+        "id": "cap.timeline",
+        "label": "Agent timelines",
+        "summary": "Reads the selected agent’s replies from the connected host when the quote sheet opens."
       },
       {
-        "id": "cap.agents",
-        "label": "Agent timelines",
-        "summary": "On iOS and Android, reads the agent's recent replies so you can pick paragraphs or sentences to quote.",
-        "details": "client/quote-sheet.tsx calls paseo.agents.ref(id).timeline.refetch with projected whole turns; index.client.tsx subscribes to the agent list to add one composer pill per agent."
+        "id": "cap.composer",
+        "label": "Composer and clipboard",
+        "summary": "Inserts selected text into the draft or copies it when requested."
+      },
+      {
+        "id": "cap.agent-list",
+        "label": "Agent list",
+        "summary": "Watches the host agent list to place quote controls in the right workspace."
       },
       {
         "id": "cap.settings",
         "label": "Host settings",
-        "summary": "Saves your follow-up phrases in the plugin's settings on the host.",
-        "details": "index.server.ts only registers the host-scoped \"quote\" settings document (shared/settings.ts); no other server code."
-      },
-      {
-        "id": "cap.clipboard",
-        "label": "Clipboard",
-        "summary": "Copies the selected text to the clipboard when you press Copy or when no composer is available.",
-        "details": "Uses the SDK copyText (index.client.tsx, client/web.ts)."
+        "summary": "Saves follow-up phrases, quote controls and shortcut preferences on the host."
       }
     ]
   }

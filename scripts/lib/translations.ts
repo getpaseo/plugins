@@ -1,9 +1,13 @@
+import { parseMedia } from "./media.ts";
 import { AuthorError } from "./problems.ts";
 
-export type ListingTranslations = Record<
-  string,
-  { name?: string; description?: string }
->;
+export interface ListingTranslationEntry {
+  name?: string;
+  description?: string;
+  media?: string[];
+}
+
+export type ListingTranslations = Record<string, ListingTranslationEntry>;
 
 /** English lives in the existing default fields, never in the translations map. */
 export function requireTranslationLocale(tag: string): string {
@@ -19,7 +23,10 @@ export function requireTranslationLocale(tag: string): string {
   );
 }
 
-export function parseTranslations(raw: unknown): ListingTranslations {
+export function parseTranslations(
+  raw: unknown,
+  parseMediaValue?: (value: unknown, fieldPath: string) => string[]
+): ListingTranslations {
   if (!raw || typeof raw !== "object" || Array.isArray(raw))
     throw new AuthorError(
       "translations must be an object keyed by canonical language tags."
@@ -29,10 +36,24 @@ export function parseTranslations(raw: unknown): ListingTranslations {
       requireTranslationLocale(tag);
       if (!fields || typeof fields !== "object" || Array.isArray(fields))
         throw new AuthorError(
-          `translations.${tag} must be an object with optional name and description.`
+          `translations.${tag} must be an object with optional name, description, and media.`
         );
-      const result: { name?: string; description?: string } = {};
+      const result: ListingTranslationEntry = {};
       for (const [field, value] of Object.entries(fields)) {
+        if (field === "media") {
+          if (parseMediaValue) {
+            result.media = parseMediaValue(value, `translations.${tag}.media`);
+          } else {
+            try {
+              result.media = [...parseMedia(value)];
+            } catch (error) {
+              throw new AuthorError(
+                `translations.${tag}.${(error as Error).message}`
+              );
+            }
+          }
+          continue;
+        }
         if (field !== "name" && field !== "description")
           throw new AuthorError(`Unknown field translations.${tag}.${field}.`);
         if (typeof value !== "string" || !value.trim())
@@ -46,15 +67,25 @@ export function parseTranslations(raw: unknown): ListingTranslations {
   );
 }
 
-/** Overrides replace only supplied fields, retaining the author's other fields and locales. */
+/**
+ * Overrides replace only supplied fields, retaining the author's other fields and locales.
+ * Explicit empty `media: []` entries are preserved so clients distinguish an opt-out back to
+ * default media from an omitted `media` field that can fall back to a base language tag.
+ */
 export function mergeTranslations(
   author: ListingTranslations = {},
   overrides: ListingTranslations = {}
 ): ListingTranslations {
   return Object.fromEntries(
-    [...new Set([...Object.keys(author), ...Object.keys(overrides)])].map(
-      (tag) => [tag, { ...author[tag], ...overrides[tag] }]
-    )
+    [...new Set([...Object.keys(author), ...Object.keys(overrides)])]
+      .map((tag) => [
+        tag,
+        {
+          ...author[tag],
+          ...overrides[tag],
+        },
+      ] as const)
+      .filter(([, entry]) => Object.keys(entry).length > 0)
   );
 }
 

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise.git",
-    "commit": "201119bf49b9a1fb3600d44f661ba6aad4684abc",
-    "tag": "v0.118.0"
+    "commit": "f6cd14726ed8c8042cbb657ae68f1525216f302c",
+    "tag": "v0.120.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise",
-    "commit": "201119bf49b9a1fb3600d44f661ba6aad4684abc"
+    "commit": "f6cd14726ed8c8042cbb657ae68f1525216f302c"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-03T20:01:02Z",
+  "reviewedAt": "2026-12-04T08:01:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4322",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4401",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.118.0 resolves to the pinned commit 201119b, which descends from the previous pin 77cb1ab."
+        "summary": "Tag v0.120.0 resolves to the pinned commit f6cd147, which descends from the previous pin 201119b."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 0.117.0 to 0.118.0 change client display and page styling: Quick Chats status pills, spacing and chart drawing in inline HTML pages, and a frame that shrinks when you close a section; the server only renames the local HTML pages server it reports."
+        "summary": "Versions 0.119.0 and 0.120.0 add page design guidance and let an agent publish a page it previewed by its preview id; the page is re-checked and stored in the plugin's own cache."
       }
     ],
     "capabilities": [
@@ -82,7 +82,7 @@
         "id": "cap.filesystem",
         "label": "Local data",
         "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders.",
-        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise (including provider-checks.json)."
+        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise (including provider-checks.json, page previews kept 24 hours, and pages published from a preview)."
       }
     ]
   }

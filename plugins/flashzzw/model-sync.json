@@ -1,0 +1,76 @@
+{
+  "id": "flashzzw/model-sync",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/flashzzw/paseo-model-sync.git",
+    "commit": "60a9db3c83a463f6252c973301d78d4b4b3249b8"
+  },
+  "repository": {
+    "url": "https://github.com/flashzzw/paseo-model-sync",
+    "commit": "60a9db3c83a463f6252c973301d78d4b4b3249b8"
+  },
+  "categories": [
+    "providers",
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-04T08:36:53Z",
+  "submittedBy": "flashzzw",
+  "publishedAt": "2026-12-04T10:02:29Z",
+  "reviewedAt": "2026-12-04T10:02:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4416",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 60a9db3 on flashzzw/paseo-model-sync, the commit named in the submission."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs three runtime packages from npm with a lockfile, without running install scripts.",
+        "details": "Build runs npm ci --omit=dev --ignore-scripts. package-lock.json resolves @getpaseo/client 0.17.3, smol-toml 1.9.1 and ws 8.23.1 and their dependencies from registry.npmjs.org with SHA-512 integrity."
+      },
+      {
+        "id": "network",
+        "summary": "Sends nothing to external services; it only talks to the local Paseo daemon."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.providers",
+        "label": "Provider settings",
+        "summary": "Replaces the model list of the Claude Code, Codex and Antigravity providers in Paseo's configuration when you apply a sync or turn on auto-sync.",
+        "details": "executeSync in server/engine.ts calls paseo.config.patch with providers.<id>.models set to the source list and additionalModels set to []. Settings start in preview-only mode with auto-sync off."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Tool settings",
+        "summary": "Reads model settings from Claude Code, Codex and Antigravity configuration files on the daemon host and never changes them.",
+        "details": "Reads ~/.claude/settings.json (or CLAUDE_CONFIG_DIR), ~/.codex/config.toml, models_cache.json or a configured model catalog (or CODEX_HOME), and ~/.gemini/antigravity-cli/magpie-settings.json, or a per-provider override path you set. Only model fields are parsed; error messages omit file contents."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Local daemon access",
+        "summary": "For background auto-sync, connects to the local Paseo daemon with its local credential and refuses non-local addresses.",
+        "details": "withLocalPaseo in server/connection.ts reads paseo.pid and local-credential from the Paseo home, accepts only localhost, loopback, Unix socket or Windows named-pipe listeners, and checks the daemon's server ID before use."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Settings screen",
+        "summary": "Adds a Model Sync settings screen with provider status, a preview of each catalog and sync controls."
+      }
+    ]
+  }
+}

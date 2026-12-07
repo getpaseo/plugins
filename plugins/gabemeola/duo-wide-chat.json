@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/gabemeola/paseo-duo-wide-chat.git",
-    "commit": "23306f49ef7f8926819586582343929cbf20476d",
-    "tag": "v1.0.0"
+    "commit": "e31b1df53eee6840ffc684bc027ea1e6c14f1c1b",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/gabemeola/paseo-duo-wide-chat",
-    "commit": "23306f49ef7f8926819586582343929cbf20476d"
+    "commit": "e31b1df53eee6840ffc684bc027ea1e6c14f1c1b"
   },
   "categories": [
     "utils"
@@ -16,19 +16,24 @@
   "submittedAt": "2026-12-04T02:46:02Z",
   "submittedBy": "gabemeola",
   "publishedAt": "2026-12-04T04:01:34Z",
-  "reviewedAt": "2026-12-04T04:01:34Z",
+  "reviewedAt": "2026-12-05T18:03:12Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4358",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4596",
     "platforms": [
       "ios"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "layout-compatibility",
+        "summary": "The layout change depends on Paseo and React Native internals. The status screen reports when the plugin stops."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 23306f4, tagged v1.0.0 on gabemeola/paseo-duo-wide-chat."
+        "summary": "Both release tags resolve to the compared registry pins."
       },
       {
         "id": "dependencies",
@@ -49,7 +54,7 @@
         "id": "cap.ui",
         "label": "App layout",
         "summary": "On the iPhone Duo cover screen, changes Paseo's internal window layout so chats use the full width, and adds a Status page in plugin settings.",
-        "details": "client/engine.ts finds Paseo's window geometry state through React internals and publishes a copy without the vertical bar on workspace screens; it restores the original on any mismatch. index.client.tsx adds an invisible sidebar header item and a settings screen."
+        "details": "client/engine.ts updates the geometry state for compact iOS workspace routes and retries if the layout change has not rendered. It attempts to restore the prior geometry before stopping."
       }
     ]
   }

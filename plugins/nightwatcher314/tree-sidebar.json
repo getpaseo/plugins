@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "15f74e7d8e02034841425bb5b8e951dfdc1902a7",
-    "tag": "v0.12.0"
+    "commit": "3c21f778e3a3b00f0e452dc9ddfa62536b1850e6",
+    "tag": "v0.14.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "15f74e7d8e02034841425bb5b8e951dfdc1902a7"
+    "commit": "3c21f778e3a3b00f0e452dc9ddfa62536b1850e6"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,10 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
-  "reviewedAt": "2026-12-02T22:01:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4137",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4698",
     "platforms": [
       "desktop",
       "web",
@@ -34,46 +33,43 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 15f74e7 is tag v0.12.0 and descends from the previous pin 2d55fe4 (v0.11.1)."
+        "summary": "The pinned commit matches the v0.14.0 Git tag."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; the lockfile changes only the version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "The package has no runtime dependencies or preparation commands."
       },
       {
         "id": "changes",
-        "summary": "Version 0.12.0 adds a row layout setting and a hover card on web, with no server changes."
+        "summary": "The update adds session folding and reorganizes sidebar settings without changing the server."
       }
     ],
     "capabilities": [
       {
         "id": "cap.ui",
         "label": "Sidebar view",
-        "summary": "Replaces the sidebar with an agent tree and can archive, rename and mark sessions read when you ask.",
-        "details": "client/nested-sidebar.tsx, client/tree/*; Inactive-group archive opens the existing batch archive dialog. On web, client/hover-card.tsx adds a non-interactive, aria-hidden copy of the card to the page while it is open and removes it on close."
+        "summary": "Replaces the sidebar with an agent tree and can archive, rename, clean up worktrees and mark sessions read when you ask.",
+        "details": "client/nested-sidebar.tsx, client/tree/*, client/background-work-panel.tsx; archive and Clean up worktree open a confirmation dialog first. Stop in the background-work tab uses the plugin SDK's backgroundWork.stop."
       },
       {
         "id": "cap.daemon",
         "label": "Local daemon connection",
-        "summary": "Opens one connection to the Paseo daemon it runs in to clear unread marks for the sessions you choose.",
-        "details": "server/core/local-daemon.ts loads Paseo's own daemon client from the host installation and its local credential; server/agent.ts only calls clearAgentAttention, and only when the requested host ID matches this daemon."
+        "summary": "Opens one connection to the Paseo daemon it runs in for unread marks, renames, project removal, sub-agent lists and heartbeat details.",
+        "details": "server/core/local-daemon.ts loads Paseo's own daemon client from the host installation and its local credential; server/agent.ts and server/project.ts call clearAgentAttention, updateAgent, removeProject, listProviderSubagents, fetchAgent and scheduleInspect only when the requested host ID matches this daemon."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs the Paseo CLI to rename agents or remove a project after confirmation, and read-only git commands for worktree badges.",
-        "details": "server/agent.ts, server/core/exec.ts; git rev-parse, worktree list, symbolic-ref, for-each-ref."
+        "summary": "Runs read-only git commands for worktree badges.",
+        "details": "server/core/worktree.ts, server/core/exec.ts; git rev-parse, worktree list, symbolic-ref, for-each-ref without a shell. The Paseo CLI is no longer run."
       },
       {
         "id": "cap.filesystem",
-        "label": "Paseo config",
-        "summary": "Reads Paseo's config.json and server-id from the Paseo home directory.",
-        "details": "Used to detect the Custom Title plugin and the host ID."
+        "label": "Local files",
+        "summary": "Reads Paseo's config and server ID, and Claude Code background task output when you open that task's tab.",
+        "details": "server/core/background-work-log.ts reads .output files only inside claude-<uid> temp folders, with ID patterns, realpath containment and an owner check; reads are capped slices."
       }
     ]
-  }
+  },
+  "reviewedAt": "2026-12-06T20:03:20Z"
 }

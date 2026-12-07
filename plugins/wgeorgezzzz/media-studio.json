@@ -1,0 +1,78 @@
+{
+  "id": "wgeorgezzzz/media-studio",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/WGeorgezzzz/paseo-media-studio.git",
+    "commit": "88c921751ca70c74dafa1874105c1c2ca7e3729d"
+  },
+  "repository": {
+    "url": "https://github.com/WGeorgezzzz/paseo-media-studio",
+    "commit": "88c921751ca70c74dafa1874105c1c2ca7e3729d"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-04T10:02:30Z",
+  "submittedBy": "WGeorgezzzz",
+  "publishedAt": "2026-12-04T10:02:30Z",
+  "reviewedAt": "2026-12-05T04:05:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4431",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the exact Git tree reviewed for version 1.0.1."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs nothing: all package.json dependencies are development-only, and there are no install or build scripts."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no external requests of its own, and HTML preview starts with scripts disabled."
+      },
+      {
+        "id": "filesystem",
+        "summary": "Reads only files inside the workspace after resolving real paths, and never writes or deletes files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Reads workspace files to list the media gallery, make image thumbnails and parse Word, Excel and PowerPoint files.",
+        "details": "server/media.ts checks every path with resolveSafePath (realpath under the workspace root) and caps the gallery scan at 600 folders, 1,200 files and 1.2 seconds; server/office.ts unzips with node:zlib."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Opens the host's file manager at a workspace folder when you press Open Folder.",
+        "details": "handleRevealInFolder in server/media.ts spawns explorer.exe, open or xdg-open with shell: false on a verified workspace path; on a headless Linux host it returns the path for the client to copy instead."
+      },
+      {
+        "id": "cap.ui",
+        "label": "File panels and gallery",
+        "summary": "Adds preview panels for media, Office, table, HTML and 3D files, plus a Media Gallery panel, Command Center item and /media command."
+      },
+      {
+        "id": "cap.html-preview",
+        "label": "HTML preview",
+        "summary": "Displays local HTML in a sandbox and runs its scripts only when you turn on Scripts.",
+        "details": "client/doc-panels.tsx defaults allowScripts to false. client/web.ts uses a sandbox without allow-same-origin. The previewed page can reference external resources."
+      }
+    ]
+  }
+}

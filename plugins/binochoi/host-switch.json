@@ -1,0 +1,47 @@
+{
+  "id": "binochoi/host-switch",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/binochoi/paseo-host-switch.git",
+    "commit": "989730c6febeff1dbc0e2f02ab52596e3160b26d"
+  },
+  "repository": {
+    "url": "https://github.com/binochoi/paseo-host-switch",
+    "commit": "989730c6febeff1dbc0e2f02ab52596e3160b26d"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T02:02:21Z",
+  "submittedBy": "binochoi",
+  "publishedAt": "2026-12-07T02:02:21Z",
+  "reviewedAt": "2026-12-07T02:02:21Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4724",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the submitted commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no installed runtime dependencies or preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.host-picker",
+        "label": "Host selection",
+        "summary": "Selects the next connected host when you press the shortcut on the New workspace screen."
+      }
+    ]
+  }
+}

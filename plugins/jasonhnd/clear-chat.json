@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "901780172c2c52472043f7400ff38e4a36d4063f",
-    "tag": "v0.19.3.1"
+    "commit": "b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea",
+    "tag": "v0.19.3.2"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "901780172c2c52472043f7400ff38e4a36d4063f"
+    "commit": "b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-07T02:10:11Z",
+  "reviewedAt": "2026-12-07T04:05:15Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-card.png",
@@ -58,7 +58,14 @@
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-pinned.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-approval-kind.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-decided-filter.png",
-      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-approval-hint.png"
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-approval-hint.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-send-preview.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-turn-reply.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-not-options.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-question-note.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-queued-note.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-clear-question.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-titles-only.png"
     ],
     "translations": {
       "zh-CN": {
@@ -74,7 +81,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4713",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4733",
     "platforms": [
       "desktop",
       "web",
@@ -89,12 +96,16 @@
     ],
     "passed": [
       {
-        "id": "integrity",
-        "summary": "The release tag matches the exact Git commit requested in the submission."
-      },
-      {
         "id": "dependencies",
         "summary": "The preparation script uses the committed npm lock and suppresses dependency lifecycle scripts."
+      },
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the Git commit requested in the submission."
+      },
+      {
+        "id": "changes",
+        "summary": "The answer card previews the outgoing answers and includes your optional notes in the selected send."
       }
     ],
     "capabilities": [
@@ -137,7 +148,8 @@
       {
         "id": "cap.queue",
         "label": "Answer queue",
-        "summary": "Queues your selected answers behind a running turn when the host supports it."
+        "summary": "Sends your selected answers and optional notes to the current agent or queues them behind its running turn.",
+        "details": "client/option-session.ts snapshots the answer text and notes at send time. Draft notes use the existing shared host settings."
       }
     ]
   }

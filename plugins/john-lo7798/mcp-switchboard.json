@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/john-lo7798/paseo-mcp-switchboard.git",
-    "commit": "436637fe97a34b131c5c67eff35dddbefa88e7f7",
-    "tag": "v0.8.2"
+    "commit": "6c52395838832141348b69d76dbe0571480ca0ff",
+    "tag": "v0.10.2"
   },
   "repository": {
     "url": "https://github.com/john-lo7798/paseo-mcp-switchboard",
-    "commit": "436637fe97a34b131c5c67eff35dddbefa88e7f7"
+    "commit": "6c52395838832141348b69d76dbe0571480ca0ff"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:18:27Z",
   "submittedBy": "john-lo7798",
   "publishedAt": "2026-12-02T10:02:22Z",
-  "reviewedAt": "2026-12-05T14:07:55Z",
+  "reviewedAt": "2026-12-07T14:04:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4572",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4816",
     "platforms": [
       "desktop",
       "web",
@@ -44,6 +44,10 @@
       {
         "id": "gateway",
         "summary": "Local OAuth gateway passcodes are scoped to a server and an agent."
+      },
+      {
+        "id": "provider-defaults",
+        "summary": "A provider default applies only when you have enabled injection for that provider and left the draft selection unset."
       }
     ],
     "capabilities": [
@@ -85,7 +89,7 @@
       {
         "id": "cap.session-profiles",
         "label": "Session MCP profiles",
-        "summary": "Stores reusable server selections and saves the disabled server IDs for each new session."
+        "summary": "Applies a selected provider’s default profile to new agents and saves their disabled server IDs."
       }
     ]
   }

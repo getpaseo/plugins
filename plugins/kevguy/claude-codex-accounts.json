@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@kevlai22/paseo-claude-codex-accounts",
-    "version": "1.0.2",
-    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-claude-codex-accounts/-/paseo-claude-codex-accounts-1.0.2.tgz",
-    "integrity": "sha512-1jZVCZcwj0EtuNYMmMB3ZK3kF1Ot8uVZEgl9u3CyOOY0TO1fPclU35uhkkU4zxRnDik6R7Olj9eQwF2SY2+Smw=="
+    "version": "1.0.3",
+    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-claude-codex-accounts/-/paseo-claude-codex-accounts-1.0.3.tgz",
+    "integrity": "sha512-K8XWvTzmT/0lMCCbVuK5Me0KZQTDl6tTByB09ZHzBv3Cev2GrNrs6N+wCOH1XBaGUo8CFtBPqaRI/sxU15dI2Q=="
   },
   "repository": {
     "url": "https://github.com/kevguy/paseo-claude-codex-accounts",
-    "commit": "b7ec57354518395276ad23527249814005e2cc4e"
+    "commit": "61d258d55bfcdf8a2b2235b9d015c92349892368"
   },
   "categories": [
     "providers"
@@ -17,5 +17,33 @@
   "submittedAt": "2026-11-22T08:01:13Z",
   "submittedBy": "kevguy",
   "publishedAt": "2026-11-22T18:04:28Z",
-  "reviewedAt": "2026-11-22T18:04:28Z"
+  "reviewedAt": "2026-12-05T14:31:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4585",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 1.0.2 and 1.0.3 npm tarballs match both pins and npm metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Preparation uses the shipped shrinkwrap and skips development packages and lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Provider sign-in",
+        "summary": "Signs in to Claude or Codex on the daemon host and passes sign-in codes to the selected provider CLI."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs provider CLI commands for login and account status."
+      }
+    ]
+  }
 }

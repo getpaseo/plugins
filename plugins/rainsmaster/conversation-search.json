@@ -1,0 +1,47 @@
+{
+  "id": "rainsmaster/conversation-search",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/rainsmaster/paseo-conversation-search.git",
+    "commit": "8af0370d98267d2bedc7d97a3cafc1fba27e6681"
+  },
+  "repository": {
+    "url": "https://github.com/rainsmaster/paseo-conversation-search",
+    "commit": "8af0370d98267d2bedc7d97a3cafc1fba27e6681"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T12:01:02Z",
+  "submittedBy": "rainsmaster",
+  "publishedAt": "2026-12-07T12:01:02Z",
+  "reviewedAt": "2026-12-07T12:01:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4811",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the Git tree at the requested commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no preparation command or installed runtime dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Conversation history",
+        "summary": "Reads Claude Code, Codex and Kimi conversation files on the host."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Session import",
+        "summary": "Runs the Paseo CLI when you import a terminal conversation."
+      }
+    ]
+  }
+}

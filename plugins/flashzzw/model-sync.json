@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/flashzzw/paseo-model-sync.git",
-    "commit": "60a9db3c83a463f6252c973301d78d4b4b3249b8"
+    "commit": "22b3054e3f673361b64ede44a03c8ce672b7d25d"
   },
   "repository": {
     "url": "https://github.com/flashzzw/paseo-model-sync",
-    "commit": "60a9db3c83a463f6252c973301d78d4b4b3249b8"
+    "commit": "22b3054e3f673361b64ede44a03c8ce672b7d25d"
   },
   "categories": [
     "providers",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-04T08:36:53Z",
   "submittedBy": "flashzzw",
   "publishedAt": "2026-12-04T10:02:29Z",
-  "reviewedAt": "2026-12-04T10:02:29Z",
+  "reviewedAt": "2026-12-07T16:06:10.627Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4416",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4823",
     "platforms": [
       "desktop",
       "web",
@@ -31,12 +31,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 60a9db3 on flashzzw/paseo-model-sync, the commit named in the submission."
+        "summary": "The pinned Git revision matches the submitted commit."
       },
       {
         "id": "dependencies",
-        "summary": "Installs three runtime packages from npm with a lockfile, without running install scripts.",
-        "details": "Build runs npm ci --omit=dev --ignore-scripts. package-lock.json resolves @getpaseo/client 0.17.3, smol-toml 1.9.1 and ws 8.23.1 and their dependencies from registry.npmjs.org with SHA-512 integrity."
+        "summary": "Preparation installs from the committed lockfile with lifecycle scripts disabled.",
+        "details": "The new yaml 2.9.1 tarball from the configured mirror matches the lockfile SHA-512 and the official npm tarball."
       },
       {
         "id": "network",
@@ -45,20 +45,24 @@
       {
         "id": "obfuscation",
         "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Dynamic refresh is off by default and override cleanup clears only model lists."
       }
     ],
     "capabilities": [
       {
         "id": "cap.providers",
         "label": "Provider settings",
-        "summary": "Replaces the model list of the Claude Code, Codex and Antigravity providers in Paseo's configuration when you apply a sync or turn on auto-sync.",
-        "details": "executeSync in server/engine.ts calls paseo.config.patch with providers.<id>.models set to the source list and additionalModels set to []. Settings start in preview-only mode with auto-sync off."
+        "summary": "Replaces selected Paseo provider model catalogs when you apply a sync or enable automatic application.",
+        "details": "server/coordinator.ts patches only the selected provider model list and clears its additionalModels overlay. Preview never writes."
       },
       {
         "id": "cap.filesystem",
         "label": "Tool settings",
-        "summary": "Reads model settings from Claude Code, Codex and Antigravity configuration files on the daemon host and never changes them.",
-        "details": "Reads ~/.claude/settings.json (or CLAUDE_CONFIG_DIR), ~/.codex/config.toml, models_cache.json or a configured model catalog (or CODEX_HOME), and ~/.gemini/antigravity-cli/magpie-settings.json, or a per-provider override path you set. Only model fields are parsed; error messages omit file contents."
+        "summary": "Reads model settings from supported local tools or from a source path you choose.",
+        "details": "Adapters in server/sources parse local Claude Code, Codex, OpenCode, Pi, Oh My Pi, Antigravity and Paseo JSON catalogs."
       },
       {
         "id": "cap.credentials",
@@ -70,6 +74,12 @@
         "id": "cap.ui",
         "label": "Settings screen",
         "summary": "Adds a Model Sync settings screen with provider status, a preview of each catalog and sync controls."
+      },
+      {
+        "id": "cap.discovery",
+        "label": "Model discovery",
+        "summary": "Refreshes the selected provider catalog on demand or through opt-in background automation.",
+        "details": "Calls Paseo providers.refresh for the selected provider. Explicit override cleanup clears only models and additionalModels."
       }
     ]
   }

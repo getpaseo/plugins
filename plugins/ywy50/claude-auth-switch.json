@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ywy50/paseo-claude-auth-switch.git",
-    "commit": "00ba67da84b318d795406fd4e9b2466d89df0617",
-    "tag": "v1.1.1"
+    "commit": "6491b5e98944d55d671143eb96c51b59e208b5f6",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/ywy50/paseo-claude-auth-switch",
-    "commit": "00ba67da84b318d795406fd4e9b2466d89df0617"
+    "commit": "6491b5e98944d55d671143eb96c51b59e208b5f6"
   },
   "categories": [
     "providers",
@@ -17,5 +17,49 @@
   "submittedAt": "2026-11-14T07:08:04Z",
   "submittedBy": "ywy50",
   "publishedAt": "2026-11-14T07:08:04Z",
-  "reviewedAt": "2026-11-14T08:01:35Z"
+  "reviewedAt": "2026-12-05T08:02:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4448",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v1.2.0 Git tag matches the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The release adds no runtime dependencies or preparation commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The runtime changes are readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Claude credentials",
+        "summary": "Reads the key file selected for each Claude session on the daemon host.",
+        "details": "index.server.ts supplies the key as ANTHROPIC_API_KEY to Claude Code. The session picker receives key names and IDs."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Session selections",
+        "summary": "Stores each session’s selected login or key ID in the plugin data folder."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Session reload",
+        "summary": "Reloads the selected idle Claude session when you switch authentication."
+      }
+    ]
+  }
 }

@@ -1,0 +1,56 @@
+{
+  "id": "mb-dev/paseo-ahp",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mb-dev/paseo-ahp.git",
+    "commit": "e29b9b5cc4b753c08e8eb451f20bc9cc7efc0eaa"
+  },
+  "repository": {
+    "url": "https://github.com/mb-dev/paseo-ahp",
+    "commit": "e29b9b5cc4b753c08e8eb451f20bc9cc7efc0eaa"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-06T20:05:21Z",
+  "submittedBy": "mb-dev",
+  "publishedAt": "2026-12-06T20:05:21Z",
+  "reviewedAt": "2026-12-07T06:06:05Z",
+  "listing": {
+    "description": "Connect Paseo to an Agent Host Protocol server to resume sessions, send text and images, and answer tool confirmations."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4743",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the submitted commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The preparation command installs one locked runtime dependency with npm lifecycle scripts disabled."
+      },
+      {
+        "id": "permissions",
+        "summary": "Tool confirmations are sent only in response to a Paseo permission action for a pending request."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Agent Host Protocol connection",
+        "summary": "Sends prompts, attached images, and working directory paths to the configured AHP server and displays its session history.",
+        "details": "server/endpoint.ts reads PASEO_AHP_URL or ahp.json. server/connection.ts sends session actions over that WebSocket and omits the endpoint query token from saved handles."
+      }
+    ]
+  }
+}

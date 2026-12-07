@@ -1,0 +1,66 @@
+{
+  "id": "muzhi1991/forge-desk",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/muzhi1991/paseo-forge-desk.git",
+    "commit": "d52ccd56907de592048ec94aad3d5b3f003fbc92"
+  },
+  "repository": {
+    "url": "https://github.com/muzhi1991/paseo-forge-desk",
+    "commit": "d52ccd56907de592048ec94aad3d5b3f003fbc92"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-07T08:04:11Z",
+  "submittedBy": "muzhi1991",
+  "publishedAt": "2026-12-07T08:04:11Z",
+  "reviewedAt": "2026-12-07T08:04:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4781",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the submitted revision."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin loads readable source and vendored libraries without an installation or build command."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Git hosting",
+        "summary": "Uses the configured forge to read and update repositories with your account permissions."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Uses a saved token, an environment variable, or the GitHub CLI credential store.",
+        "details": "server/config.ts writes settings with mode 0600. A token entered in settings is stored in plain text."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Attachments",
+        "summary": "Uploads the device image or workspace file you select to the forge.",
+        "details": "server/attachment.ts checks canonical workspace containment before reading a workspace file."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git for remote discovery and optional merged-branch cleanup, and can call the GitHub CLI for authenticated requests."
+      }
+    ]
+  }
+}

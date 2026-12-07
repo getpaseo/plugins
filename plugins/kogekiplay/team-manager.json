@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "93cabf028dc2cf1c6cacff6c19d64e6cdf8f1e91",
-    "tag": "v0.4.2"
+    "commit": "79517af75b5f339bbc3a7d79680c3cb1665b88de",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "93cabf028dc2cf1c6cacff6c19d64e6cdf8f1e91"
+    "commit": "79517af75b5f339bbc3a7d79680c3cb1665b88de"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-03T04:20:00Z",
+  "reviewedAt": "2026-12-05T12:08:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4172",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4543",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 93cabf0 exists on the author's repository and tag v0.4.2 points at it."
+        "summary": "The v0.5.0 Git tag matches the pinned commit."
       },
       {
         "id": "dependencies",
@@ -51,6 +51,10 @@
       {
         "id": "execution",
         "summary": "No subprocesses, eval or remote code."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Adds role concurrency settings, defers agent configuration changes while agents are busy, and shows direct child agents in other worktrees."
       }
     ],
     "capabilities": [
@@ -70,7 +74,12 @@
         "id": "cap.settings",
         "label": "Plugin settings",
         "summary": "Stores team presets and roles in Paseo plugin settings.",
-        "details": "shared/settings.ts defines the v5 settings schema, migrates earlier versions in place and repairs duplicate member IDs; writes are refused while settings are invalid."
+        "details": "shared/settings.ts migrates older presets to schema v6 with one slot per role and repairs duplicate role IDs."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Team worktree visibility",
+        "summary": "Reads direct child agent status and workspace paths to show team activity across worktrees."
       }
     ]
   }

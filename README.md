@@ -53,7 +53,7 @@ owner, even when the npm publisher has a different name. `artifact` is the insta
 pin; `repository` is the browseable source and optional proven source commit.
 
 Humans edit categories and optional `listing` overrides (`name`, `description`,
-HTTPS PNG `icon`, HTTPS `media`). The bot writes artifact pins and dates:
+HTTPS PNG `icon`, HTTPS `media`, and `translations`). The bot writes artifact pins and dates:
 
 | Field | Meaning |
 | --- | --- |
@@ -193,25 +193,33 @@ what the plugin does, following [the review policy](REVIEW.md#content).
 
 ## Listing translations
 
-Add translated names and descriptions to `paseo-plugin.json`:
+Add translated names, descriptions, and media to `paseo-plugin.json`:
 
 ```json
 {
   "id": "example",
   "name": "Example",
   "description": "Keep notes alongside your workspace.",
+  "media": ["assets/screenshot.png"],
   "translations": {
-    "zh-CN": { "name": "示例", "description": "在工作区旁记录笔记。" }
+    "zh-CN": {
+      "name": "示例",
+      "description": "在工作区旁记录笔记。",
+      "media": ["assets/screenshot.zh-CN.png"]
+    }
   }
 }
 ```
 
-Each locale accepts optional, nonempty `name` and `description` strings. Missing
-fields fall back individually to the default fields. Use canonical language tags
-such as `zh-CN`, `fr`, or `pt-BR`; `zh-cn`, invalid tags, `en`, and unknown fields
-are rejected. English belongs in the default fields. For npm, keep the package
-`description` aligned with the manifest description, since the registry uses the
-package description for npm and the manifest description for Git.
+Each locale accepts optional, nonempty `name` and `description` strings, and an
+optional `media` array. Missing fields fall back individually to the default fields.
+Localized `media` entries follow the same relative path, HTTPS URL, and format rules
+as default `media`, and require non-empty default `media` so English listings never
+appear empty. Use canonical language tags such as `zh-CN`, `fr`, or `pt-BR`;
+`zh-cn`, invalid tags, `en`, and unknown fields are rejected. English belongs in the
+default fields. For npm, keep the package `description` aligned with the manifest
+description, since the registry uses the package description for npm and the
+manifest description for Git.
 
 Ship `OVERVIEW.zh-CN.md` beside `OVERVIEW.md` and the manifest. For npm, include
 these files at the package root in the package's `files` list. For Git monorepos,
@@ -227,20 +235,29 @@ Reviewers override individual fields through the registry record:
 ```json
 {
   "listing": {
-    "translations": { "zh-CN": { "name": "审阅名称" } }
+    "translations": {
+      "zh-CN": {
+        "name": "审阅名称",
+        "media": ["https://example.com/zh-CN.png"]
+      }
+    }
   }
 }
 ```
 
-This replaces the Chinese name and keeps the author's Chinese description.
+This replaces the Chinese name and media while keeping the author's Chinese description.
+Setting `"media": []` in `translations.<locale>` or `listing.translations.<locale>` preserves
+an explicit empty override so that locale uses default `media` directly instead of falling
+back to a base language tag.
 `plugins/<owner>/<slug>.zh-CN.md` supplies the reviewer overview when the artifact
 has no overview for that language. Author content wins per language. Remove
 redundant reviewer translations when the author ships them; automatic bump cleanup
 currently removes only the English fallback.
 
-Translations are optional. Newly listed plugins require English defaults under
+Translations are optional. Newly listed plugins require English defaults (including
+English default screenshots for visual plugins) under
 [the review policy](REVIEW.md#translated-listings). Reviewers check the language;
-existing non-English listings keep their default text.
+existing non-English listings keep their default text and screenshots.
 See [the published fields and JSON examples](PROTOCOL.md#listing-translations)
 for the client contract.
 

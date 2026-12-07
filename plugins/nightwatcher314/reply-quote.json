@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:30:04Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-12-02T10:02:26Z",
-  "reviewedAt": "2026-12-06T22:01:32Z",
+  "reviewedAt": "2026-12-07T08:07:39Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4705",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4775",
     "platforms": [
       "desktop",
       "web",
@@ -31,18 +31,22 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The install pin matches the verified v1.3.0 Git tag."
+        "summary": "The install pin matches the verified v1.4.4 Git tag."
       },
       {
         "id": "dependencies",
         "summary": "This release adds no installed dependencies or preparation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "The quote sheet groups more timeline prompts into turns and keeps each agent’s selection in its own sheet."
       }
     ],
     "capabilities": [
       {
         "id": "cap.timeline",
         "label": "Agent timelines",
-        "summary": "Reads the selected agent’s replies from the connected host when the quote sheet opens."
+        "summary": "Reads the selected agent’s replies and prompt events from the connected host when the quote sheet opens."
       },
       {
         "id": "cap.composer",

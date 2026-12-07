@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-watch.git",
-    "commit": "1981ef8f7542ab1d01b1c6b0039a4bf9055d551c",
-    "tag": "v0.1.9-store",
+    "commit": "ab88a61e6ec09e2f64da17aa974f87d76ebad873",
+    "tag": "v0.1.10-store",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-watch",
-    "commit": "1981ef8f7542ab1d01b1c6b0039a4bf9055d551c"
+    "commit": "ab88a61e6ec09e2f64da17aa974f87d76ebad873"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-06T04:06:46Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-12-06T04:06:46Z",
-  "reviewedAt": "2026-12-07T10:01:30Z",
+  "reviewedAt": "2026-12-07T12:06:02Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4797",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4803",
     "platforms": [
       "desktop",
       "web"
@@ -48,7 +48,7 @@
       },
       {
         "id": "changes",
-        "summary": "The update queues Bot notices and checks dispatch model selections against host settings."
+        "summary": "A successful manual Bot handoff records delivery and closes eligible completed events."
       }
     ],
     "capabilities": [

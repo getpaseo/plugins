@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "526b76b7b7d6adabe62c070c98febd5913fa23e0",
-    "tag": "v1.7.0"
+    "commit": "848c853efecf010ac171328ae96a975547c282eb",
+    "tag": "v1.7.1"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "526b76b7b7d6adabe62c070c98febd5913fa23e0"
+    "commit": "848c853efecf010ac171328ae96a975547c282eb"
   },
   "categories": [
     "sidebar"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-02T08:02:14Z",
+  "reviewedAt": "2026-12-07T06:01:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4657",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4751",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.7.0 matches the reviewed Git commit."
+        "summary": "Tag v1.7.1 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
@@ -43,15 +43,15 @@
       },
       {
         "id": "changes",
-        "summary": "The update shares one local daemon connection and checks the host before project removal."
+        "summary": "Project rename sends the chosen name to the local daemon after checking the project host."
       }
     ],
     "capabilities": [
       {
         "id": "cap.local-daemon",
         "label": "Local Paseo daemon",
-        "summary": "Connects to the Paseo daemon on the same host to read project icons and label colors, mark workspaces read or unread, and remove a project when you choose Remove.",
-        "details": "server/daemon.ts uses the host client and local credential. server/remove-project.ts requires a matching server ID and finds the project on that daemon before removal."
+        "summary": "Uses the local Paseo daemon to read project icons and label colors, mark workspaces read or unread, and rename or remove projects on request.",
+        "details": "server/daemon.ts uses the local host client. server/remove-project.ts checks the server ID before rename or removal."
       },
       {
         "id": "cap.plugin-settings",

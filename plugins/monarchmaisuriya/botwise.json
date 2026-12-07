@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "ebfe693bafd4521e029de45d6ea767ee3e8d77c7",
-    "tag": "v2.16.5"
+    "commit": "c7dfe6381a7d32663b77f10a193d8a6830678f87",
+    "tag": "v2.16.6"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "ebfe693bafd4521e029de45d6ea767ee3e8d77c7"
+    "commit": "c7dfe6381a7d32663b77f10a193d8a6830678f87"
   },
   "categories": [
     "orchestration",
@@ -17,23 +17,18 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-05T20:01:57Z",
+  "reviewedAt": "2026-12-07T10:08:38Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4600",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4785",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "overview",
-        "summary": "The shipped overview still describes earlier placements of the chat list. The chat list appears only in the Morphise sidebar view on web."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
@@ -45,7 +40,7 @@
       },
       {
         "id": "changes",
-        "summary": "Outside Morphise, the Botwise entry uses the standard navigation row. Server code and dependencies are unchanged."
+        "summary": "The chat list follows live updates for agents bound to Botwise and anchors action menus to their rows."
       }
     ],
     "capabilities": [

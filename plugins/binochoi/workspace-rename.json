@@ -1,0 +1,56 @@
+{
+  "id": "binochoi/workspace-rename",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/binochoi/paseo-workspace-rename.git",
+    "commit": "af3d751d52250ffc0ac8304dd1fb1212a9a19492"
+  },
+  "repository": {
+    "url": "https://github.com/binochoi/paseo-workspace-rename",
+    "commit": "af3d751d52250ffc0ac8304dd1fb1212a9a19492"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T04:02:27Z",
+  "submittedBy": "binochoi",
+  "publishedAt": "2026-12-07T04:02:27Z",
+  "reviewedAt": "2026-12-07T04:02:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4739",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the submitted Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin requires no preparation or installed dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client entry and implementation are readable source."
+      },
+      {
+        "id": "behavior",
+        "summary": "The shortcut opens a rename dialog for the workspace on the current host."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace",
+        "label": "Workspace access",
+        "summary": "Saves the title you enter to the open workspace on its Paseo host.",
+        "details": "client/web.ts filters the route by host ID and client/rename.tsx calls workspaces.ref(id).setTitle on save."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "c7dfe6381a7d32663b77f10a193d8a6830678f87",
-    "tag": "v2.16.6"
+    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f",
+    "tag": "v2.17.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "c7dfe6381a7d32663b77f10a193d8a6830678f87"
+    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-07T10:08:38Z",
+  "reviewedAt": "2026-12-07T20:00:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4785",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4846",
     "platforms": [
       "desktop",
       "web",
@@ -40,7 +40,7 @@
       },
       {
         "id": "changes",
-        "summary": "The chat list follows live updates for agents bound to Botwise and anchors action menus to their rows."
+        "summary": "Workflow definitions freeze selected bot settings, script arguments and run inputs at admission."
       }
     ],
     "capabilities": [
@@ -85,6 +85,18 @@
         "label": "Automation folders",
         "summary": "Starts scheduled agents in a subfolder you choose and can start a job after its scheduled prerequisites end.",
         "details": "server/automation-folder.ts resolves real paths. server/week-workspace.ts checks ownership and directory before starting a weekly agent. The provider controls filesystem permissions."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Workflow scripts",
+        "summary": "Runs owner-authorized scripts as the host user on macOS and Linux, including on schedules the owner enables.",
+        "details": "The editor clears authorization when the executable or arguments change. The runtime launches a resolved absolute path without a shell and sends workflow inputs and predecessor reports as bounded JSON on stdin."
+      },
+      {
+        "id": "cap.workflow-agents",
+        "label": "Workflow agents",
+        "summary": "Sends frozen bot instructions and workflow reports to the selected agent provider.",
+        "details": "Agent attempts use the configured worktree or Claude plan mode. Run and attempt records are stored in the plugin data folder."
       }
     ]
   }

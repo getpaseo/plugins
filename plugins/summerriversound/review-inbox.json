@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/review-inbox.git",
-    "commit": "8c1893445012173a52954775ce47bfa63589d413",
-    "tag": "paseo-v0.5.4",
+    "commit": "ed72fd17cb0789a6f8fd8e7e1f44199869129939",
+    "tag": "paseo-v0.5.6",
     "pluginPath": "paseo"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/review-inbox",
-    "commit": "8c1893445012173a52954775ce47bfa63589d413"
+    "commit": "ed72fd17cb0789a6f8fd8e7e1f44199869129939"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T01:11:34Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-29T02:01:33Z",
-  "reviewedAt": "2026-12-07T06:11:22Z",
+  "reviewedAt": "2026-12-07T08:10:21Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4388",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4772",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,8 @@
     "notes": [
       {
         "id": "claude",
-        "summary": "Auto review requires a Claude Code version that supports restricted mode."
+        "summary": "Auto review relies on Claude Code honoring its tool and working-directory permission settings.",
+        "details": "The review inspected the launch and permission handling statically."
       }
     ],
     "passed": [
@@ -46,7 +47,8 @@
       },
       {
         "id": "reviewer",
-        "summary": "The reviewer requests restricted Claude mode and exposes read tools and a structured answer tool."
+        "summary": "The reviewer limits the Claude tool list to file reads and provides a structured answer tool.",
+        "details": "paseo/server/agent.ts selects default permission mode, passes an empty setting source list and blocks file tools outside working directories."
       }
     ],
     "capabilities": [

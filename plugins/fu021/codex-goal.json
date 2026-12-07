@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-goal",
-    "version": "0.1.10",
-    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.10.tgz",
-    "integrity": "sha512-a3XoCpq/0cod/dDTPjoOkkH8BXq17CAE7JKw9W7pz30WQ6eBo0Td8uFx0s4DRp0iDpyXziSpaapkpykNQuvtsw=="
+    "version": "0.1.13",
+    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.13.tgz",
+    "integrity": "sha512-4pTBw5Wbzlh4pXN+g+76KX+Wt8JsHO5dg/4Ge8NB/4GTJQl0Ncd9B13td99/m9EvcoEjPbOdQ8TqK6G89H7WZg=="
   },
   "repository": {
-    "url": "https://github.com/Fu021/paseo-codex-goal"
+    "url": "https://github.com/Fu021/paseo-codex-goal",
+    "commit": "16f506cd8cbcee4a3b4ec15336c1b744874ff132"
   },
   "categories": [
     "utils"
@@ -16,48 +17,36 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-01T18:30:00Z",
+  "reviewedAt": "2026-12-06T06:04:07Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3974",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4624",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tarball matches the pinned npm SHA-512 integrity for codex-goal 0.1.10, published by the plugin author."
+        "summary": "The npm tarball matches the pinned SHA-512 hash."
       },
       {
         "id": "dependencies",
-        "summary": "One runtime dependency, @iarna/toml 2.2.5, fixed by the shipped npm-shrinkwrap.json; no install scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.1.10 changes only Codex instruction text and tool descriptions; it adds no new access."
+        "summary": "The shipped shrinkwrap pins the unchanged TOML dependency."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.agents",
-        "label": "Codex goals",
-        "summary": "Adds a Paseo tool that lets Codex read and change its active goal, and shows goal time in a panel.",
-        "details": "index.server.ts registers codex_goal_manage and adds goal instructions to Codex sessions; client/goal.tsx."
+        "id": "cap.filesystem",
+        "label": "Codex goal data",
+        "summary": "Reads goal records from the host’s Codex database and the current Claude Code transcript."
       },
       {
-        "id": "cap.filesystem",
-        "label": "Codex state files",
-        "summary": "Reads Codex's config and goal databases on the daemon host to show the goal and its elapsed time.",
-        "details": "server/store.ts reads config.toml and goals_1.sqlite or state_5.sqlite under CODEX_HOME (default ~/.codex) with node:sqlite."
+        "id": "cap.network",
+        "label": "OpenCode server",
+        "summary": "Reads and applies goal changes through the explicitly configured OpenCode server."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Offers a Paseo MCP tool to manage the current session’s goal and stores unfinished objectives for provider handoff."
       }
     ]
   }

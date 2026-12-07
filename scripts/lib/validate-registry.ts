@@ -2,7 +2,7 @@ import { readRegistry } from "./registry.ts";
 import { validateArtifact } from "./validate-artifact.ts";
 import { createNpmClient, type NpmClient } from "./npm.ts";
 import { readOverview } from "./overview.ts";
-import { recordDateProblems } from "./record.ts";
+import { recordDateProblems, type PluginRecord } from "./record.ts";
 import { checkMediaUrls } from "./media.ts";
 import { git } from "./shell.ts";
 
@@ -21,9 +21,10 @@ export async function validateRegistry(options: {
   overviewPendingFor?: string;
   base?: string;
   client?: NpmClient;
+  request?: typeof fetch;
 } = {}): Promise<void> {
   const { online = false, changedOnly = false, overviewPendingFor,
-    base = "origin/main", client = createNpmClient() } = options;
+    base = "origin/main", client = createNpmClient(), request } = options;
   const { records, problems } = readRegistry(changedOnly || !online);
   console.log(`${records.length} record(s) are well-formed`);
   if (!online) return;
@@ -39,13 +40,16 @@ export async function validateRegistry(options: {
     if (dateProblems.length) throw new RegistryValidationError(dateProblems);
   }
 
-  const mediaProblems = await checkMediaUrls(selected.flatMap((record) => record.listing?.media ?? []));
+  const mediaProblems = await checkMediaUrls(
+    selected.flatMap((record) => listingMediaEntries(record).map(({ url }) => url)),
+    request,
+  );
   const malformed = problems.length;
   for (const record of selected) {
-    const mediaErrors = (record.listing?.media ?? []).filter((url) => mediaProblems.has(url));
+    const mediaErrors = listingMediaEntries(record).filter(({ url }) => mediaProblems.has(url));
     if (mediaErrors.length) {
-      for (const url of mediaErrors) {
-        problems.push({ id: record.id, error: new Error(`media ${url}: ${mediaProblems.get(url)}`) });
+      for (const { field, url } of mediaErrors) {
+        problems.push({ id: record.id, error: new Error(`${field} ${url}: ${mediaProblems.get(url)}`) });
       }
       continue;
     }
@@ -90,4 +94,13 @@ function listedRecord(commit: string, id: string): Record<string, unknown> | und
   const path = `plugins/${id}.json`;
   if (!git(["ls-tree", "--name-only", commit, "--", path])) return undefined;
   return JSON.parse(git(["show", `${commit}:${path}`]));
+}
+
+function listingMediaEntries(record: PluginRecord): Array<{ field: string; url: string }> {
+  return [
+    ...(record.listing?.media ?? []).map((url) => ({ field: "media", url })),
+    ...Object.entries(record.listing?.translations ?? {}).flatMap(([locale, entry]) =>
+      (entry.media ?? []).map((url) => ({ field: `translations.${locale}.media`, url })),
+    ),
+  ];
 }

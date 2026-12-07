@@ -2,13 +2,13 @@
   "id": "siberiacancode/pets",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/siberiacancode/paseo-pets.git",
-    "commit": "075fa2e077f46006c3aa2e50bf0797d5924cf469",
-    "tag": "plugin-v0.6.0"
+    "remote": "https://github.com/siberiacancode/siberia-pets.git",
+    "commit": "42486243b9c6e654196cbd0423ac950fbda38205",
+    "tag": "paseo-v0.7.0"
   },
   "repository": {
-    "url": "https://github.com/siberiacancode/paseo-pets",
-    "commit": "075fa2e077f46006c3aa2e50bf0797d5924cf469"
+    "url": "https://github.com/siberiacancode/siberia-pets",
+    "commit": "42486243b9c6e654196cbd0423ac950fbda38205"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-03T06:11:07Z",
   "submittedBy": "debabin",
   "publishedAt": "2026-12-03T10:02:33Z",
-  "reviewedAt": "2026-12-03T18:30:00Z",
+  "reviewedAt": "2026-12-05T12:06:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4308",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4547",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag plugin-v0.6.0 resolves to the pinned release commit 075fa2e, which follows the previously reviewed 4e8234e; the bundle matches its BUILD-INFO.json SHA-256."
+        "summary": "The paseo-v0.7.0 tag matches the pinned Git commit and the bundle matches the release checksum."
       },
       {
         "id": "dependencies",
@@ -48,7 +48,7 @@
       },
       {
         "id": "update-scope",
-        "summary": "Changes since 0.5.3 add a scene, a scene height setting, floor layers and crisper sprites; the update adds no network, file or command access."
+        "summary": "The update adds an anime catalog filter, new sprites and changes to the sidebar controls."
       }
     ],
     "capabilities": [

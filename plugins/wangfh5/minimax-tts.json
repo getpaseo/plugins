@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wangfh5/paseo-minimax-tts.git",
-    "commit": "e0797dcff6b7c6818ef5865e759b81605cd65751"
+    "commit": "c8eaccfff551a3f1cf5ef76d551889491e942311"
   },
   "repository": {
     "url": "https://github.com/wangfh5/paseo-minimax-tts",
-    "commit": "e0797dcff6b7c6818ef5865e759b81605cd65751"
+    "commit": "c8eaccfff551a3f1cf5ef76d551889491e942311"
   },
   "categories": [
     "extras"
@@ -15,5 +15,39 @@
   "submittedAt": "2026-11-03T08:42:02Z",
   "submittedBy": "wangfh5",
   "publishedAt": "2026-11-03T09:01:38Z",
-  "reviewedAt": "2026-11-25T16:02:16Z"
+  "reviewedAt": "2026-12-06T10:10:03Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4640",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the submitted commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no preparation command or production dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "MiniMax API",
+        "summary": "Sends final agent reply text to MiniMax when you play it or enable automatic synthesis."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local settings and cache",
+        "summary": "Stores your API key and generated audio on the daemon host."
+      }
+    ]
+  }
 }

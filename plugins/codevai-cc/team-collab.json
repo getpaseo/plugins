@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "70d63d853d2c4dda5d589c83194a77edca58555b",
-    "tag": "v0.6.0"
+    "commit": "a87252b7371755e5e9290b9fe8d9d5280b772d17",
+    "tag": "v0.6.1"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "70d63d853d2c4dda5d589c83194a77edca58555b"
+    "commit": "a87252b7371755e5e9290b9fe8d9d5280b772d17"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-04T06:20:00Z",
+  "reviewedAt": "2026-12-05T04:02:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4384",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4425",
     "platforms": [
       "desktop",
       "web",
@@ -35,11 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.6.0 resolves to the pinned commit 70d63d8, which descends from the previous pin 323ceb2 (v0.5.0)."
+        "summary": "The v0.6.1 tag resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies are installed; the lockfile is unchanged and only the package version changed in package.json."
+        "summary": "This release adds no runtime dependencies or preparation commands."
       },
       {
         "id": "obfuscation",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.6.0 estimates the cost of turns that report tokens without a cost from the models.dev price catalog, adds a model pricing lookup, a backfill action and price overrides, and adds a compact sidebar row menu."
+        "summary": "Handoff summaries include committed branch changes, and automatic naming supports providers that return plain JSON."
       }
     ],
     "capabilities": [
@@ -61,7 +61,7 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs git, related CLI commands and the Paseo CLI on the daemon host to configure worktrees, move workspaces between hosts and rename agents.",
-        "details": "execFile without a shell in server/git-configurator.ts, server/cross-host-git.ts, server/host-discovery.ts and server/triage-monitor.ts; paseo agent update in server/naming-manager.ts."
+        "details": "execFile without a shell in server/git-configurator.ts, server/cross-host-git.ts, server/host-discovery.ts and server/triage-monitor.ts; paseo agent update in server/naming-manager.ts. Handoff summaries use git rev-parse, merge-base and diff to read committed file names."
       },
       {
         "id": "cap.network",
@@ -85,7 +85,7 @@
         "id": "cap.naming",
         "label": "Automatic naming",
         "summary": "When naming is turned on in settings (off by default), sends the task prompt, project, branch and owner to a background agent on your configured model and renames the workspace or agent from its answer; titles the user typed are kept, but a title that only repeats the prompt is renamed.",
-        "details": "server/naming-manager.ts: paseo.agents.create with background, autoArchive and an outputSchema (15 s timeout, at most 3 at once); titles are applied through the plugin SDK, or by execFile(\"paseo\", [\"agent\", \"update\", id, \"--name=...\"]) without a shell as a fallback. Manual rename commands and the batch rename bar run it on request."
+        "details": "server/naming-manager.ts launches a background naming agent and retries with JSON text for providers that reject structured output. It archives the naming agent and its transient workspace when applicable. Manual rename commands and the batch rename bar run on request."
       }
     ]
   }

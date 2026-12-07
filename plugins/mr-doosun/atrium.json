@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "11a9042ea5ea22c88008a2a6fb04607787d43e8a",
-    "tag": "v0.13.0"
+    "commit": "dcaf5e67fd3c6d7fb280fcd5e01d399d6f82bfa0",
+    "tag": "v0.16.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "11a9042ea5ea22c88008a2a6fb04607787d43e8a"
+    "commit": "dcaf5e67fd3c6d7fb280fcd5e01d399d6f82bfa0"
   },
   "categories": [
     "sidebar",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-05T06:05:28Z",
+  "reviewedAt": "2026-12-06T20:07:31Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -33,11 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.13.0 matches the reviewed commit."
+        "summary": "Tag v0.16.0 matches the reviewed commit."
       },
       {
         "id": "dependencies",
         "summary": "This release requires no installed dependencies or preparation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "This release removes account usage and toolbox features from the Atrium entry points."
       }
     ],
     "capabilities": [
@@ -54,19 +58,29 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs provider CLIs for the toolbox, Git for badges and worktree checks, and Paseo for confirmed deletes."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Account data",
-        "summary": "Reads credentials for additional accounts and sends Claude OAuth tokens to Anthropic’s usage endpoint."
+        "summary": "Runs Git for badges and worktree checks and Paseo for confirmed deletes."
       },
       {
         "id": "cap.agents",
         "label": "Agent conversations",
         "summary": "Reads agent timelines and sends messages or permission decisions you choose in Panes."
+      },
+      {
+        "id": "cap.restore",
+        "label": "Archived sessions",
+        "summary": "Lists archived sessions on connected hosts and reloads a session when you choose Restore."
+      },
+      {
+        "id": "cap.session-groups",
+        "label": "Session groups",
+        "summary": "Stores group names and session references with sidebar preferences on the daemon."
+      },
+      {
+        "id": "cap.row-preferences",
+        "label": "Sidebar preferences",
+        "summary": "Stores folded and manually opened row keys in browser or desktop local storage."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4530"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4690"
   }
 }

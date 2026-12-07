@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-omni-reader",
-    "version": "0.1.11",
-    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.11.tgz",
-    "integrity": "sha512-5n20NUiRcPTWo5WpOO8/DNTkOZk42JQdrwwp1VL6d2mGzJ3oUoZ0RCRgMlSqnlUUYmEYcjhI8hrjYKQ3K7lK+A=="
+    "version": "0.1.13",
+    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.13.tgz",
+    "integrity": "sha512-MYdoT3exN4E1PkNGwP18xW0Ne3TGCilkDhO0FTHfF6+8w4WYHqhe2chmU2qC8VKKvOyZQ/HazkRJ60psSTiZrQ=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-omni-reader",
-    "commit": "b6c40c4432d1ce0446db26fb72e0ded01c727d06"
+    "commit": "5d605f67e33e9a94fdd30b30a953d2ba24b70511"
   },
   "categories": [
     "workspaces",
@@ -18,27 +18,22 @@
   "submittedAt": "2026-11-27T11:03:13Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-27T12:04:40Z",
-  "reviewedAt": "2026-12-05T10:05:35Z",
+  "reviewedAt": "2026-12-06T15:18:00Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4557",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4678",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "wasm",
-        "summary": "Reviewed the rebuilt renderers through their release provenance and JavaScript interfaces; the compiled instructions were not individually audited."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball matches the pinned SHA-512 and the release CI archive."
+        "summary": "The npm tarball matches the pinned SHA-512 and the npm registry metadata."
       },
       {
         "id": "dependencies",
@@ -49,8 +44,12 @@
         "summary": "The preparation script checks bundled files and records the local installation path."
       },
       {
-        "id": "changes",
-        "summary": "Codex visualization references open local HTML through Paseo’s viewer when selected."
+        "id": "renderer-continuity",
+        "summary": "Both compiled renderers match the previous approved release byte for byte."
+      },
+      {
+        "id": "citations",
+        "summary": "Codex file citations become escaped links that open through the existing file viewer."
       }
     ],
     "capabilities": [

@@ -170,6 +170,12 @@ the corresponding image or video content type. SVG is not accepted. The first im
 the card thumbnail. Apply registry `listing` overrides after manifest metadata.
 These listing-format requirements do not impose a network policy on the plugin's runtime.
 
+Localized screenshots use `translations.<locale>.media` in `paseo-plugin.json` or
+`listing.translations.<locale>.media` in the registry record. They follow the same URL,
+extension, and content-type rules as default `media`. Setting
+`listing.translations.<locale>.media` to `[]` clears a manifest override back to default
+`media`. The validator rejects non-empty localized `media` when default `media` is empty.
+
 When no suitable image is available for a visual plugin, explain exactly what the author
 must supply, where it belongs and in what format, linking to the
 [publishing guide's media instructions](https://paseo.sh/docs/plugins/publishing#icons-and-screenshots).
@@ -212,14 +218,26 @@ for its format. An imperfect supplied overview is editorial work, not an automat
 
 ### Translated listings
 
-Newly listed plugins need English default names, descriptions and overviews.
-Check this during review; the validator does not detect language. Existing
-listings keep their default text, including non-English text. Translations are
+Newly listed plugins need English default names, descriptions, and overviews.
+Newly listed visual plugins also need English default screenshots in `media`.
+Check text and screenshot language during review. The validator does not detect
+language in prose or images. Existing published listings keep their current default
+text and screenshots, including non-English text and screenshots. Translations are
 optional.
+
+If a submission includes both English and localized images (such as `zh-CN`) in
+`media`, keep the English images in `listing.media` and move the localized images
+into `listing.translations["zh-CN"].media`. If a submission has only localized
+screenshots (such as Chinese screenshots), preserve them for
+`translations.<locale>.media` and ask the author for at least one English default
+screenshot. For Chinese submissions, link
+[the Chinese publishing guide's media instructions](https://paseo.sh/zh-CN/docs/plugins/publishing#icons-and-screenshots)
+(`publishing.zh-CN.md`).
 
 Review each supplied translation and its linked assets under the same content
 requirements as English. Read `translations` and `OVERVIEW.<locale>.md` from the
-reviewed artifact. Use `listing.translations` to correct individual fields and
+reviewed artifact. Use `listing.translations` to correct individual fields (including
+`media`, or `[]` to clear localized media back to default `media`) and
 `plugins/<owner>/<slug>.<locale>.md` to fill an overview missing from that language.
 Author overviews take precedence per language. See
 [authoring and override examples](README.md#listing-translations).

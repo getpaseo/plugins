@@ -1,0 +1,50 @@
+{
+  "id": "chang-hai/lowrefusal-usage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Chang-Hai/lowrefusal-integrations.git",
+    "commit": "67a6d9eda0b57e4d16cac1ffae415a9197d0a78c",
+    "pluginPath": "paseo"
+  },
+  "repository": {
+    "url": "https://github.com/Chang-Hai/lowrefusal-integrations",
+    "commit": "67a6d9eda0b57e4d16cac1ffae415a9197d0a78c"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-06T20:01:24Z",
+  "submittedBy": "Chang-Hai",
+  "publishedAt": "2026-12-06T20:01:24Z",
+  "reviewedAt": "2026-12-06T20:01:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4700",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the submitted commit and plugin directory."
+      },
+      {
+        "id": "installation",
+        "summary": "The plugin uses host libraries and declares no install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "LowRefusal account lookup",
+        "summary": "Sends the daemon’s LowRefusal API key to LowRefusal to read balances and limits.",
+        "details": "index.server.ts:22–37 sends LOWREFUSAL_API_KEY to https://lowrefusal.com/v1/me with redirects disabled."
+      }
+    ]
+  }
+}

@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jjayjackie/SessionManager.git",
-    "commit": "f15f93aa67f1a9d99dbc783f47d397a3c938365a",
-    "tag": "v0.5.1"
+    "commit": "c15d68d1f12eadda2a60ee3cf6ee97cc4ad5007b"
   },
   "repository": {
     "url": "https://github.com/jjayjackie/SessionManager",
-    "commit": "f15f93aa67f1a9d99dbc783f47d397a3c938365a"
+    "commit": "c15d68d1f12eadda2a60ee3cf6ee97cc4ad5007b"
   },
   "categories": [
     "utils"
@@ -16,49 +15,27 @@
   "submittedAt": "2026-11-16T16:01:27Z",
   "submittedBy": "jjayjackie",
   "publishedAt": "2026-11-18T08:04:32Z",
-  "reviewedAt": "2026-12-02T22:04:08Z",
+  "reviewedAt": "2026-12-06T00:10:34Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4144",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [
-      {
-        "id": "review-scope",
-        "summary": "The v0.5.1 update adds about 20,000 lines of server and client code; the reviewer read the agent control, daemon connection and file-writing paths and checked the rest by targeted search, not line by line."
-      }
-    ],
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4604",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit f15f93a is the author's v0.5.1 release tag and descends from the previously reviewed v0.4.4."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The plugin has no install or build step and no runtime dependencies."
-      },
-      {
-        "id": "network",
-        "summary": "No requests to external services were found; the only connection is to the host's own Paseo daemon."
+        "summary": "The Git pin matches the exact reviewed source commit."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
-        "label": "Agent session files",
-        "summary": "Reads Claude Code, Codex and Antigravity session, usage and settings files on each host, and moves session files to a recoverable trash or toggles skills, MCP servers and plugins when you ask.",
-        "details": "Scanned roots are listed in the overview. Plugin data is stored under $PASEO_HOME/plugin-data/session-manager/."
+        "label": "Session data",
+        "summary": "Reads local provider sessions and usage, and writes session trash and extension configuration on the host."
       },
       {
-        "id": "cap.agent-control",
-        "label": "Paseo agent control",
-        "summary": "Lists Paseo agents on the host and can stop, archive, unarchive, mark read or permanently delete archived agents from the Agent tab.",
-        "details": "server/paseo-agents.ts uses the plugin agents API, then the host's own DaemonClient with the local daemon credential read through @getpaseo/server's control module, and falls back to the paseo CLI (agent stop/delete) through execCommand with validated agent IDs."
+        "id": "cap.session-management",
+        "label": "Archived agents",
+        "summary": "Uses Paseo’s daemon to delete selected archived agents and optionally moves their linked provider sessions to recoverable trash."
       }
     ]
   }

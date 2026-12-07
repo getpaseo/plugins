@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-account-switcher",
-    "version": "0.11.6",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.11.6.tgz",
-    "integrity": "sha512-h3itUxNHh0yb9fiXLcaR5HggqfBkF4S8ATMYPSmaaDbUko2gmgYWQHyTjBQu8vEyvpJ5UKIFKM+9Y6iLxWQPoQ=="
+    "version": "0.11.7",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.11.7.tgz",
+    "integrity": "sha512-KtBqa8RczZfDFUicVAxIbHNKSx2lunt6i5i1PEMF+tsTmkeOdHxiVHCu0PGM6+veFsztWJ1uJqH8TGi/rC8nvg=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-account-switcher",
-    "commit": "291e2f95d5f4c8b2d6387b098b40a998001ad10e"
+    "commit": "5298e93ec09a9522c70a9a68443de0b9f5454806"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-12-02T22:01:45Z",
+  "reviewedAt": "2026-12-07T14:02:38Z",
   "listing": {
     "name": "Account Switcher",
     "icon": "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/56583a986d6592fcc53d814b6382839ba8eb8c7e/docs/assets/icon.png",
@@ -25,21 +25,22 @@
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/b0f20f7f0a4aceab6d62c95c90b12ad026562532/docs/preview.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/1ad84192c6d4ffcbbd59a4c3e0d59025b0801c97/docs/assets/accounts.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/1ad84192c6d4ffcbbd59a4c3e0d59025b0801c97/docs/assets/account-dialog.png"
-    ]
+    ],
+    "description": "Switch between Claude and Codex accounts and view their usage limits in Paseo."
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4147",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4819",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.11.6 matches the pinned SHA-512 integrity and the version npm reports."
+        "summary": "The npm tarball for 0.11.7 matches its pinned SHA-512 integrity."
       },
       {
         "id": "changes",
-        "summary": "Compared with 0.11.2, the changes fix account bindings after a chat changes provider, re-enabling integration, and Claude usage rate limits; no new network destinations or commands."
+        "summary": "The update changes TypeScript types for the Accounts screen and keeps both screen registration paths."
       },
       {
         "id": "dependencies",

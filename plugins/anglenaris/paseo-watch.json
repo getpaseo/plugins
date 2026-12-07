@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-watch.git",
-    "commit": "4a9f0b47ce23dfc70a379c2bc99a71af7ea4553d",
-    "tag": "v0.1.8-store",
+    "commit": "1981ef8f7542ab1d01b1c6b0039a4bf9055d551c",
+    "tag": "v0.1.9-store",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-watch",
-    "commit": "4a9f0b47ce23dfc70a379c2bc99a71af7ea4553d"
+    "commit": "1981ef8f7542ab1d01b1c6b0039a4bf9055d551c"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-06T04:06:46Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-12-06T04:06:46Z",
-  "reviewedAt": "2026-12-07T06:02:34Z",
+  "reviewedAt": "2026-12-07T10:01:30Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4750",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4797",
     "platforms": [
       "desktop",
       "web"
@@ -48,7 +48,7 @@
       },
       {
         "id": "changes",
-        "summary": "The update adjusts the watch queue layout around the desktop sidebar and window controls."
+        "summary": "The update queues Bot notices and checks dispatch model selections against host settings."
       }
     ],
     "capabilities": [

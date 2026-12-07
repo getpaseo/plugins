@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/plan-flow.git",
-    "commit": "0287aa1ad45ae5bb4c65dd2dcece5996589943ed",
+    "commit": "f6df0c6a3c39167f911b85b08dc796dd319b02e3",
     "pluginPath": "paseo",
-    "tag": "paseo-v0.1.1"
+    "tag": "paseo-v0.1.2"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/plan-flow",
-    "commit": "0287aa1ad45ae5bb4c65dd2dcece5996589943ed"
+    "commit": "f6df0c6a3c39167f911b85b08dc796dd319b02e3"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-28T08:35:44Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-28T08:36:07Z",
-  "reviewedAt": "2026-12-04T08:01:57Z",
+  "reviewedAt": "2026-12-07T06:08:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4390",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4754",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 0287aa1 in the paseo directory, which annotated tag paseo-v0.1.1 on SummerRiversound/plan-flow identifies; it descends from the previously reviewed paseo-v0.1.0 commit 4748659."
+        "summary": "Tag paseo-v0.1.2 identifies the reviewed Git commit under paseo."
       },
       {
         "id": "dependencies",
@@ -46,6 +46,10 @@
       {
         "id": "obfuscation",
         "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "This release adds Korean listing text without changing runtime behavior."
       }
     ],
     "capabilities": [

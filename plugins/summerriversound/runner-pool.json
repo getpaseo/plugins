@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/awesome-claude-harness.git",
-    "commit": "92bee92a69a3de37cf33acc125661060d13205e5",
-    "tag": "runner-pool-paseo-v0.11.1",
+    "commit": "2b568d953bb5e11a05c3805e1152d49f9cae5c33",
+    "tag": "runner-pool-paseo-v0.11.2",
     "pluginPath": "plugins/runner-pool/paseo"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/awesome-claude-harness",
-    "commit": "92bee92a69a3de37cf33acc125661060d13205e5"
+    "commit": "2b568d953bb5e11a05c3805e1152d49f9cae5c33"
   },
   "categories": [
     "utils"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-04T05:27:15Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-12-04T08:01:43Z",
-  "reviewedAt": "2026-12-06T04:12:25.208Z",
+  "reviewedAt": "2026-12-07T06:07:39Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4387",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4755",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Git pin 92bee92a matches tag runner-pool-paseo-v0.11.1 and the reviewed tree."
+        "summary": "The store tag matches the reviewed Git commit and plugin directory."
       },
       {
         "id": "install",
@@ -50,6 +50,10 @@
         "id": "destructive-actions",
         "summary": "Stops, signals and Docker changes run only after the user confirms, and are re-checked first.",
         "details": "server/processes.ts vet() re-reads the PID start time and command; server/runs.ts act() checks the lock file, uid and wrapper; server/docker.ts docker() allows only fixed verbs and hex ids, and never runs prune -a or touches volumes."
+      },
+      {
+        "id": "changes",
+        "summary": "This release adds listing images and a Korean overview without changing runtime behavior."
       }
     ],
     "capabilities": [
@@ -92,12 +96,6 @@
         "label": "Screen and sidebar",
         "summary": "Adds a Runner Pool screen, a sidebar row and a Command Center item."
       }
-    ]
-  },
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/SummerRiversound/awesome-claude-harness/a59d6ad1509bd3ca9e6715446e0e928313393f6a/plugins/runner-pool/paseo/assets/overview.png",
-      "https://raw.githubusercontent.com/SummerRiversound/awesome-claude-harness/a59d6ad1509bd3ca9e6715446e0e928313393f6a/plugins/runner-pool/paseo/assets/runs.png"
     ]
   }
 }

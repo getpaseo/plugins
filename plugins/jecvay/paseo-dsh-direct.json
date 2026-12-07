@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-dsh-direct",
-    "version": "0.2.27",
-    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.2.27.tgz",
-    "integrity": "sha512-Xjm5A4orn/e0zb7rLieCHxIfifx0mIPVTwyLGv0fObFWrAMh0zOSiBbBzKQzvd6oDPB3TCu1IqiDHD8myhCsEw=="
+    "version": "0.2.29",
+    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.2.29.tgz",
+    "integrity": "sha512-MVi0vZCenmw+kgHsafXCTiruZDZcKdNPRpcTBX61RmWpe591D48GDcTFM+VtNF8v4AlKpl+4NSXkpMQlEc0wSg=="
   },
   "repository": {
     "url": "https://github.com/Jecvay/paseo-dsh-direct",
-    "commit": "0edb5ddf9fb2458a2d7dd8c30fc9de1a96550441"
+    "commit": "678dde08a7dee5d1646fed31594a75fc4ece4240"
   },
   "categories": [
     "providers"
@@ -17,5 +17,5 @@
   "submittedAt": "2026-11-27T16:10:11Z",
   "submittedBy": "Jecvay",
   "publishedAt": "2026-11-27T20:02:04Z",
-  "reviewedAt": "2026-12-01T07:46:53Z"
+  "reviewedAt": "2026-12-07T17:14:26Z"
 }

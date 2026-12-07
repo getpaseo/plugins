@@ -1,0 +1,59 @@
+{
+  "id": "summerriversound/streams",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SummerRiversound/paseo-streams.git",
+    "commit": "90d14edeb16730b21cf980a54d289b7ad0a98993",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/SummerRiversound/paseo-streams",
+    "commit": "90d14edeb16730b21cf980a54d289b7ad0a98993"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-07T10:10:58Z",
+  "submittedBy": "SummerRiversound",
+  "publishedAt": "2026-12-07T10:10:58Z",
+  "reviewedAt": "2026-12-07T10:10:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4766",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The artifact has no runtime dependency installation or preparation command."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent coordination",
+        "summary": "Creates a Claude coordinator in auto mode and adds stream instructions and memory to labelled agents."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Stream files",
+        "summary": "Keeps stream instructions and notes on the daemon host and links folders you select as context."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Sends Paseo notifications with replies, failures or permission requests for agents in a stream."
+      }
+    ]
+  }
+}

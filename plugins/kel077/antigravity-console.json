@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Kel077/paseo-antigravity-console.git",
-    "commit": "65db544c7b0ef02a7bbd1fd389dd77fc902a7b12",
-    "tag": "v0.4.2"
+    "commit": "41f0672c2ccccb0e23f5241c1f6ed1c45e2180da",
+    "tag": "v0.4.3"
   },
   "repository": {
     "url": "https://github.com/Kel077/paseo-antigravity-console",
-    "commit": "65db544c7b0ef02a7bbd1fd389dd77fc902a7b12"
+    "commit": "41f0672c2ccccb0e23f5241c1f6ed1c45e2180da"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-22T03:02:13Z",
   "submittedBy": "Kel077",
   "publishedAt": "2026-11-22T04:01:24Z",
-  "reviewedAt": "2026-12-07T04:04:27Z",
+  "reviewedAt": "2026-12-07T06:03:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4735",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4747",
     "platforms": [
       "desktop",
       "web",
@@ -41,11 +41,11 @@
       },
       {
         "id": "integrity",
-        "summary": "Tag v0.4.2 resolves to the recorded Git commit."
+        "summary": "Tag v0.4.3 resolves to the recorded Git commit."
       },
       {
         "id": "changes",
-        "summary": "Usage combines CLI and IDE history and groups requests by account email."
+        "summary": "The question card keeps completed answers read-only and pairs results from parallel tool calls."
       }
     ],
     "capabilities": [

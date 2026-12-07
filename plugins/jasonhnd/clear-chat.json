@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "9d8acb1db5b6734db623ca362332c381b0f91e2b",
-    "tag": "v0.19.1.2"
+    "commit": "901780172c2c52472043f7400ff38e4a36d4063f",
+    "tag": "v0.19.3.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "9d8acb1db5b6734db623ca362332c381b0f91e2b"
+    "commit": "901780172c2c52472043f7400ff38e4a36d4063f"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-04T06:20:00Z",
+  "reviewedAt": "2026-12-07T02:10:11Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-card.png",
@@ -34,7 +34,31 @@
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-07-send-answered.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-09-approvals.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-10-subagent.png",
-      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-11-decided-here.png"
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9d8acb1db5b6734db623ca362332c381b0f91e2b/docs/images/f-11-decided-here.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/f-15-dock.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/f-16-stepper.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/f-17-approval-act.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/f-18-reuse.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r78-card-markdown.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r78-first-card-intro.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r78-answer-queue.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r78-my-messages-fold.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r78-text-size.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r910-queue-while-running.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r910-options-past-h.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r910-status-groups.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r910-decision-outcome.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r910-day-handoff.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r910-newer-question.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r910-narrow-send.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r910-phrase-insert.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-code-block.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-followup.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-answered-card.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-pinned.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-approval-kind.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-decided-filter.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/901780172c2c52472043f7400ff38e4a36d4063f/docs/images/readme/r1112-approval-hint.png"
     ],
     "translations": {
       "zh-CN": {
@@ -48,32 +72,29 @@
     }
   },
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4392",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4713",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "compatibility",
+        "summary": "Queueing and inline approval controls depend on the connected Paseo host and provider."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.19.1.2 resolves to the pinned commit 9d8acb1, which descends from the previous pin 7c04cb9."
+        "summary": "The release tag matches the exact Git commit requested in the submission."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; the install script is unchanged and the lockfile only moves the development-only Paseo packages to 0.19.1."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "remote-code",
-        "summary": "The Answer queue, approval and sub-agent rows, decision lines, turn outcomes and the project decisions tool add no network requests, subprocesses, eval or remote code."
+        "summary": "The preparation script uses the committed npm lock and suppresses dependency lifecycle scripts."
       }
     ],
     "capabilities": [
@@ -93,7 +114,7 @@
         "id": "cap.notifications",
         "label": "Paseo notifications",
         "summary": "Sends a Paseo notification when a recent conversation's latest reply is waiting for an answer to lettered questions, with reminders after 30 minutes and optionally 2 hours; settings turn them off or add quiet hours. An optional notification for new approval requests is off by default.",
-        "details": "server.notifications.send with the conversation title, question count and first question, opening that agent (server/question-notifications.ts, shared/question-notifications.ts); scans about once a minute and after a turn ends. Announced-reply identities and reminder times are kept in <PASEO_HOME>/plugin-data/clear-chat/question-notifications.json (server/question-notification-state.ts). Approval notifications: server/pending-approvals.ts, only when showApprovalNotifications is on."
+        "details": "Question notifications carry the conversation title, the first question, and up to three options, and open the Answer queue. Approval notifications omit request text and are off by default."
       },
       {
         "id": "cap.ui",
@@ -106,6 +127,17 @@
         "label": "Agent tool",
         "summary": "Gives interactive agents a read-only tool, clear_chat_project_decisions, that returns your recorded decisions for the agent's project (last 90 days by default); a setting turns it off.",
         "details": "Attached in the agent.open.before hook for interactive opens only, without system prompt text (server/project-decisions-tool.ts). Matches decisions by the agent's working directory; the agent's provider receives the returned text."
+      },
+      {
+        "id": "cap.permission",
+        "label": "Tool approval responses",
+        "summary": "Sends your one-shot approval or denial through Paseo after checking the live request.",
+        "details": "The client compares the current request and action with the displayed action, then sends one response without retrying."
+      },
+      {
+        "id": "cap.queue",
+        "label": "Answer queue",
+        "summary": "Queues your selected answers behind a running turn when the host supports it."
       }
     ]
   }

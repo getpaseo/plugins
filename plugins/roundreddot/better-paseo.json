@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/RoundRedDot/better-paseo.git",
-    "commit": "f0b9e27467cde184cc67ecfa31747f6250eaf6d3"
+    "commit": "e98d089023e317dd5ead918c02d6fee210eb44eb"
   },
   "repository": {
     "url": "https://github.com/RoundRedDot/better-paseo",
-    "commit": "f0b9e27467cde184cc67ecfa31747f6250eaf6d3"
+    "commit": "e98d089023e317dd5ead918c02d6fee210eb44eb"
   },
   "categories": [
     "utils"
@@ -15,7 +15,7 @@
   "submittedAt": "2026-10-19T08:37:12Z",
   "submittedBy": "RRD-dev",
   "publishedAt": "2026-10-19T08:39:57Z",
-  "reviewedAt": "2026-12-03T04:10:26Z",
+  "reviewedAt": "2026-12-07T11:45:39Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@632b2cc8d520e2bd77ef9b5694eb68e5316bb297/promo-v18/promo-v18-cover-en.png",
@@ -30,7 +30,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4201",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4809",
     "platforms": [
       "desktop",
       "web",
@@ -54,6 +54,10 @@
       {
         "id": "changes",
         "summary": "Version 1.8.1 adds linked-file previews and workspace restore in Tasks, more translation and copy actions, and new Antigravity, Codex and Oh My Pi cards, with no new network destinations."
+      },
+      {
+        "id": "locked-install",
+        "summary": "Preparation installs locked production packages with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -85,7 +89,7 @@
         "id": "cap.filesystem",
         "label": "Files on the daemon host",
         "summary": "Reads files you preview or open and agent session files for token counts, and stores its state under plugin-data/better-paseo.",
-        "details": "Image previews up to 3 MB and text up to 1 MB; network shares and device paths are refused."
+        "details": "Automatic image previews and file-size checks use workspace-contained paths. Explicit file actions can look in nearby directories and registered projects."
       },
       {
         "id": "cap.agents",

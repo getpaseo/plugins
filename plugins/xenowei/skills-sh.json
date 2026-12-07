@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xenowei/paseo-skills-sh.git",
-    "commit": "5c89e0aeb59f0f80acd81d15527dc834caac57ff",
-    "tag": "v0.1.1"
+    "commit": "4e0043d1f4b2be2b127105cc281f2ac067b9891f"
   },
   "repository": {
     "url": "https://github.com/xenowei/paseo-skills-sh",
-    "commit": "5c89e0aeb59f0f80acd81d15527dc834caac57ff"
+    "commit": "4e0043d1f4b2be2b127105cc281f2ac067b9891f"
   },
   "categories": [
     "sidebar",
@@ -17,11 +16,11 @@
   "submittedAt": "2026-12-04T04:06:11Z",
   "submittedBy": "xenowei",
   "publishedAt": "2026-12-04T06:02:01Z",
-  "reviewedAt": "2026-12-05T04:10:26Z",
+  "reviewedAt": "2026-12-07T06:12:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4444",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4461",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.1.1 tag resolves to the pinned Git commit."
+        "summary": "The registry pins the exact follow-up Git commit requested by the author."
       },
       {
         "id": "dependencies",
@@ -46,21 +45,21 @@
       },
       {
         "id": "changes",
-        "summary": "This update explains why a skill is missing and lists available skills from the repository when possible."
+        "summary": "A GitHub URL download fetches the exact commit and folder shown in the preview."
       }
     ],
     "capabilities": [
       {
         "id": "cap.ui",
         "label": "Sidebar screen",
-        "summary": "Adds a Skills.sh sidebar item, a screen with Discover, Installed and Settings tabs, and a settings screen.",
+        "summary": "Adds Skill Lib to the sidebar with Discover, Add by URL, Installed and Settings tabs.",
         "details": "index.client.tsx registers the screen, sidebar item and settings screen from client/."
       },
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Searches the public skills.sh catalog and reads skill files from GitHub; no credentials or conversation data are sent.",
-        "details": "server/skills-sh.ts calls https://skills.sh/api/search and /api/skills/<trending|all-time>/0; server/git-skills.ts fetches SKILL.md from raw.githubusercontent.com."
+        "summary": "Searches skills.sh and SkillsMP and reads skill files from GitHub.",
+        "details": "server/skillsmp.ts attaches the optional SkillsMP API key to the SkillsMP search request."
       },
       {
         "id": "cap.subprocesses",

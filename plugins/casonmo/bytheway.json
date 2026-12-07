@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bytheway.git",
-    "commit": "48c6c83b11fd71219d9399f56b884357baf7d534"
+    "commit": "99d2a2bca851f551e50285fb4349607f77803cec"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bytheway",
-    "commit": "48c6c83b11fd71219d9399f56b884357baf7d534"
+    "commit": "99d2a2bca851f551e50285fb4349607f77803cec"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-21T11:20:57Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-10-21T12:32:23Z",
-  "reviewedAt": "2026-11-17T11:03:34Z",
+  "reviewedAt": "2026-12-07T10:14:26Z",
   "listing": {
     "name": "ByTheWay",
     "description": "ByTheWay (btw) — use /btw to ask beside your main Paseo session, with provider-native model, thinking, mode and feature controls, live tool activity, subagent management and per-model settings memory.",
@@ -28,15 +28,15 @@
       }
     },
     "media": [
-      "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/e6b82fceb40e64cd98faf951e2d45e345a21c089/assets/screenshot.png",
-      "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/e6b82fceb40e64cd98faf951e2d45e345a21c089/assets/screenshot-commands.png",
-      "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/e6b82fceb40e64cd98faf951e2d45e345a21c089/assets/screenshot-settings.png"
+      "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/99d2a2bca851f551e50285fb4349607f77803cec/assets/screenshot.png",
+      "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/99d2a2bca851f551e50285fb4349607f77803cec/assets/screenshot-commands.png",
+      "https://raw.githubusercontent.com/CasonMo/paseo-bytheway/99d2a2bca851f551e50285fb4349607f77803cec/assets/screenshot-settings.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4672",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4758",
     "platforms": [
       "desktop",
       "web",
@@ -55,7 +55,7 @@
       },
       {
         "id": "changes",
-        "summary": "Side-chat replies fall back to the host’s streamed-text component if Markdown fails."
+        "summary": "The side chat can group consecutive tool calls from the same turn in an expandable row."
       }
     ],
     "capabilities": [

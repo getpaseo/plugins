@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-jira-sprint-workspace",
-    "version": "2.0.0",
-    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-2.0.0.tgz",
-    "integrity": "sha512-5FuIo/deXD5aKf2xgjrMoWHw2ThYpxXyNvkFCFE4/pT+rIMCx0lprGpAq8xFNNCwggTZ5SrjMHc2dwnO3QfaUQ=="
+    "version": "2.0.1",
+    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-2.0.1.tgz",
+    "integrity": "sha512-vMXuNt0kkTaZAAdtPQGhob765f5CbxjpwlUkvEI6aIiw0UBWaPyjCYHesOhuXf/1euhFgKa4imYBUdXBdWHEcQ=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/jira-dashboard",
-    "commit": "e621ec1e62b27cc3195e0e2033101917c46796d0"
+    "commit": "67411a1d40ac6ac8af1a1b5c9e26da059f20833c"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-06T21:43:59Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-11-06T22:01:47Z",
-  "reviewedAt": "2026-12-07T00:05:57Z",
+  "reviewedAt": "2026-12-07T17:15:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4710",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4842",
     "platforms": [
       "desktop",
       "web",
@@ -42,8 +42,8 @@
       },
       {
         "id": "changes",
-        "summary": "The updated dashboard previews Jira changes and records receipts for worklogs, field edits and other operations.",
-        "details": "index.server.ts checks connection revision, site and account before sending queued writes. server/operations.ts stores receipts and does not replay submitted jobs on restart."
+        "summary": "The update reads additional issue fields and clears finished log entries while keeping their receipts.",
+        "details": "The Windows receipt lookup runs a fixed Paseo command and verifies the returned daemon ID."
       }
     ],
     "capabilities": [
@@ -63,7 +63,7 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs git, the paseo CLI and an optional Teamwork Graph CLI on the daemon host.",
-        "details": "execFile without a shell in server/issue-branches.ts (git), server/local-host.ts (paseo daemon status) and server/twg-client.ts (Teamwork Graph CLI)."
+        "details": "Runs git and the optional Teamwork Graph CLI with separate arguments; Windows receipt lookup uses cmd.exe with a fixed Paseo command."
       },
       {
         "id": "cap.workspaces",

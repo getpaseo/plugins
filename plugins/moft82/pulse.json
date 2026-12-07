@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/moft82/pulse.git",
-    "commit": "9e2eeab52345e6fa17e272279ab8529ca29d4e2e"
+    "commit": "a88ef32f6f2d68ec7d886fe91b603220afa33266"
   },
   "repository": {
     "url": "https://github.com/moft82/pulse",
-    "commit": "9e2eeab52345e6fa17e272279ab8529ca29d4e2e"
+    "commit": "a88ef32f6f2d68ec7d886fe91b603220afa33266"
   },
   "categories": [
     "providers",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-12-03T04:17:14Z",
   "submittedBy": "moft82",
   "publishedAt": "2026-12-03T06:02:42Z",
-  "reviewedAt": "2026-12-03T10:10:00Z",
+  "reviewedAt": "2026-12-07T14:08:31Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-overview.png",
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4203",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4779",
     "platforms": [
       "desktop",
       "web",
@@ -39,7 +39,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 9e2eeab is the head of main on the submitted repository, owned by the submitting account; it adds only listing screenshots to the reviewed commit e7b7bae, which descends from tag v0.1.0."
+        "summary": "Reviewed the exact Git tree pinned by the listing and verified the submitter owns the repository."
       },
       {
         "id": "dependencies",
@@ -51,7 +51,7 @@
       },
       {
         "id": "credentials",
-        "summary": "Sign-in tokens are read only to call the matching provider's own usage endpoints and are never returned to the app, logged or exported."
+        "summary": "Pulse rejects redirects on its gateway requests and uses saved gateway keys only for their bound origins."
       }
     ],
     "capabilities": [
@@ -90,6 +90,12 @@
         "label": "Imports paseo-accounts",
         "summary": "On start, imports account labels, defaults and folder rules from an existing paseo-accounts install without changing it.",
         "details": "server/legacy-import.ts reads $PASEO_HOME/paseo-accounts(-pro)/state.json and reuses existing account homes in place."
+      },
+      {
+        "id": "cap.cli-updates",
+        "label": "CLI Doctor",
+        "summary": "Checks installed CLI versions and runs supported official updates or Homebrew Cask installs after confirmation.",
+        "details": "server/cli-manager.ts rejects npm install and update methods. The overview documents the manual npm options and the supported commands."
       }
     ]
   }

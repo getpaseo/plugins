@@ -1,0 +1,15 @@
+{
+  "issue": 4748,
+  "title": "Update Stargaze to v0.1.8-store",
+  "submittedBy": "AngleNaris",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/AngleNaris/paseo-watch",
+    "ref": "v0.1.8-store",
+    "pluginPath": "plugin"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ]
+}

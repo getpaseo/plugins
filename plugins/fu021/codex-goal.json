@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-06T06:04:07Z",
+  "reviewedAt": "2026-12-07T08:03:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4624",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4782",
     "passed": [
       {
         "id": "integrity",
@@ -30,13 +30,17 @@
       {
         "id": "dependencies",
         "summary": "The shipped shrinkwrap pins the unchanged TOML dependency."
+      },
+      {
+        "id": "changes",
+        "summary": "Provider handoff checks the destination session before writing its goal."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Codex goal data",
-        "summary": "Reads goal records from the host’s Codex database and the current Claude Code transcript."
+        "summary": "Reads the local Codex goal database, current Claude Code transcript, and Antigravity conversation timeline."
       },
       {
         "id": "cap.network",
@@ -47,6 +51,12 @@
         "id": "cap.agent-tools",
         "label": "Agent tools",
         "summary": "Offers a Paseo MCP tool to manage the current session’s goal and stores unfinished objectives for provider handoff."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Codex app server",
+        "summary": "Starts the configured Codex executable to transfer a paused or blocked goal into an empty Codex session.",
+        "details": "server/codex-handoff.ts starts the app server with configured provider arguments and environment and passes goal text as JSON over stdin."
       }
     ]
   }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bytheway.git",
-    "commit": "e4e37c323567e43e79013ac02cee32198b4e67d5"
+    "commit": "e1d86dfa81840289c97c28d31db43f32717ed96e"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bytheway",
-    "commit": "e4e37c323567e43e79013ac02cee32198b4e67d5"
+    "commit": "e1d86dfa81840289c97c28d31db43f32717ed96e"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-21T11:20:57Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-10-21T12:32:23Z",
-  "reviewedAt": "2026-12-07T12:03:20Z",
+  "reviewedAt": "2026-12-07T14:05:39Z",
   "listing": {
     "name": "ByTheWay",
     "description": "ByTheWay (btw) — use /btw to ask beside your main Paseo session, with provider-native model, thinking, mode and feature controls, live tool activity, subagent management and per-model settings memory.",
@@ -36,7 +36,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4808",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4814",
     "platforms": [
       "desktop",
       "web",
@@ -55,7 +55,7 @@
       },
       {
         "id": "changes",
-        "summary": "The side chat can group consecutive tool calls from the same turn in an expandable row."
+        "summary": "The side chat adds an expandable summary of work before the final reply in completed turns."
       }
     ],
     "capabilities": [

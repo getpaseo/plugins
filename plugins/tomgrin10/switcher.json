@@ -18,5 +18,42 @@
   "submittedAt": "2026-11-03T16:01:16Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-11-03T16:31:19Z",
-  "reviewedAt": "2026-11-19T23:38:56Z"
+  "reviewedAt": "2026-12-07T14:10:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4666",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball matches the pinned SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package declares no preparation commands or installed runtime dependencies."
+      },
+      {
+        "id": "shortcuts",
+        "summary": "On clients with Paseo’s shortcut API, the plugin registers Back and Forward without installing its switcher."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.browser-storage",
+        "label": "Local thumbnail storage",
+        "summary": "The optional Thumbnails layout saves conversation previews to the app’s local browser storage.",
+        "details": "client/switcher.ts renders the SVG as an image. client/previews.ts uses IndexedDB and trims older entries."
+      },
+      {
+        "id": "cap.workspace-metadata",
+        "label": "Workspace status",
+        "summary": "Displays the optional Follow-up status label alongside workspace names."
+      }
+    ]
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea",
-    "tag": "v0.19.3.2"
+    "commit": "9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8",
+    "tag": "v0.19.3.4"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea"
+    "commit": "9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-07T04:05:15Z",
+  "reviewedAt": "2026-12-07T10:03:22Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-card.png",
@@ -65,7 +65,11 @@
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-question-note.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-queued-note.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-clear-question.png",
-      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-titles-only.png"
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/b2f2c40f5da8ea1d6d4ee03b0ad1007eaaf92fea/docs/images/readme/r1314-titles-only.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8/docs/images/readme/r16-project-decision.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8/docs/images/readme/r16-rephrase.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8/docs/images/readme/r16-pick-limit.png",
+      "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8/docs/images/readme/r15-send-stuck.png"
     ],
     "translations": {
       "zh-CN": {
@@ -81,7 +85,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4733",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4795",
     "platforms": [
       "desktop",
       "web",
@@ -105,7 +109,7 @@
       },
       {
         "id": "changes",
-        "summary": "The answer card previews the outgoing answers and includes your optional notes in the selected send."
+        "summary": "The answer card shows related decisions from the same project and offers recovery when a send is unconfirmed."
       }
     ],
     "capabilities": [

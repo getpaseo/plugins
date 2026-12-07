@@ -36,7 +36,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4814",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4841",
     "platforms": [
       "desktop",
       "web",
@@ -55,7 +55,8 @@
       },
       {
         "id": "changes",
-        "summary": "The side chat adds an expandable summary of work before the final reply in completed turns."
+        "summary": "Responsive controls and an on-demand copy action change the side chat interface.",
+        "details": "The assistant footer copies text only when pressed. Server behavior and the dependency tree are unchanged."
       }
     ],
     "capabilities": [

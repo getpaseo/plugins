@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/finly/paseo-sidebar-plus.git",
-    "commit": "4879aa2f656b23f28d24bf692dd47a6f14240724",
-    "tag": "v0.4.1"
+    "commit": "3dcfa7f735e7a63ddac196218eac98a73a166067",
+    "tag": "v0.5.1"
   },
   "repository": {
     "url": "https://github.com/finly/paseo-sidebar-plus",
-    "commit": "4879aa2f656b23f28d24bf692dd47a6f14240724"
+    "commit": "3dcfa7f735e7a63ddac196218eac98a73a166067"
   },
   "categories": [
     "sidebar"
@@ -16,18 +16,33 @@
   "submittedAt": "2026-11-26T08:35:53Z",
   "submittedBy": "finly",
   "publishedAt": "2026-11-26T10:04:20Z",
-  "reviewedAt": "2026-12-01T12:02:50Z",
+  "reviewedAt": "2026-12-06T20:10:42Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3937",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4671",
     "notes": [],
     "passed": [
-      { "id": "integrity", "summary": "Reviewed tree is pinned to commit 4879aa2f, which tag v0.4.1 identifies." },
-      { "id": "update-diff", "summary": "Changes since v0.4.0 are retaken screenshots and demo video, a corrected install command in the README, and the version bump; no code changes." },
-      { "id": "dependencies", "summary": "No runtime dependencies; all packages are development-only and fixed by package-lock.json." },
-      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code." },
-      { "id": "execution", "summary": "Runs no subprocesses and evaluates no generated or remote code." }
+      {
+        "id": "integrity",
+        "summary": "The pinned commit matches the v0.5.1 tag."
+      },
+      {
+        "id": "update-diff",
+        "summary": "The update adds project icons, running agent rows and a workspace agent list."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies; all packages are development-only and fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs no subprocesses and evaluates no generated or remote code."
+      }
     ],
     "capabilities": [
       {
@@ -47,6 +62,12 @@
         "label": "Opens links",
         "summary": "Opens a pull request link in your browser when you press it.",
         "details": "client/pull-request-fields.tsx calls openExternalUrl(url) on press."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Project icons",
+        "summary": "Reads project icon files and returns bytes that match the icon recorded by Paseo.",
+        "details": "server/project-icon.ts takes the root and hash from Paseo’s project list. Automatically detected file paths must resolve inside that project before bytes are read."
       }
     ]
   }

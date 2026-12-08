@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-jira-sprint-workspace",
-    "version": "1.4.4",
-    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-1.4.4.tgz",
-    "integrity": "sha512-/BPNplCMfHuAO4U6Gr1lgmWNWgF9V5DKsOilpYSnIiQ48I2jCze+SkUYMWBXfZVaK3J4EzrapM9U8mdwfgUqmg=="
+    "version": "2.0.1",
+    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-2.0.1.tgz",
+    "integrity": "sha512-vMXuNt0kkTaZAAdtPQGhob765f5CbxjpwlUkvEI6aIiw0UBWaPyjCYHesOhuXf/1euhFgKa4imYBUdXBdWHEcQ=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/jira-dashboard",
-    "commit": "d549aada177170c37d52275a9b4734667986832f"
+    "commit": "67411a1d40ac6ac8af1a1b5c9e26da059f20833c"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-06T21:43:59Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-11-06T22:01:47Z",
-  "reviewedAt": "2026-12-03T20:02:11Z",
+  "reviewedAt": "2026-12-07T17:15:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4329",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4842",
     "platforms": [
       "desktop",
       "web",
@@ -34,22 +34,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Published npm tarball paseo-jira-sprint-workspace 1.4.4 matches the pinned SHA-512 integrity hash."
+        "summary": "Both npm tarballs match the registry metadata and their pinned SHA-512 hashes."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies install from the shipped npm-shrinkwrap.json with lifecycle scripts disabled; every changed entry resolves from registry.npmjs.org with matching integrity."
+        "summary": "The npm shrinkwrap pins production dependencies and the preparation command records the installed keyring module path."
       },
       {
         "id": "changes",
-        "summary": "Version 1.4.4 widens Paseo support to 0.19.x and updates cross-spawn, ws and terser; no application code changed."
+        "summary": "The update reads additional issue fields and clears finished log entries while keeping their receipts.",
+        "details": "The Windows receipt lookup runs a fixed Paseo command and verifies the returned daemon ID."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "Jira and Atlassian",
-        "summary": "Reads and, when you allow changes, updates issues on your configured Jira Cloud site.",
+        "summary": "Reads the selected Jira Cloud account and sends the changes you submit, including worklogs and bulk edits.",
         "details": "Connects to the configured *.atlassian.net site, api.atlassian.com and mcp.atlassian.com; MCP and Teamwork Graph writes stay off until Allow Jira changes is enabled."
       },
       {
@@ -62,7 +63,7 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs git, the paseo CLI and an optional Teamwork Graph CLI on the daemon host.",
-        "details": "execFile without a shell in server/issue-branches.ts (git), server/local-host.ts (paseo daemon status) and server/twg-client.ts (Teamwork Graph CLI)."
+        "details": "Runs git and the optional Teamwork Graph CLI with separate arguments; Windows receipt lookup uses cmd.exe with a fixed Paseo command."
       },
       {
         "id": "cap.workspaces",

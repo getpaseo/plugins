@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jjayjackie/GitFlux.git",
-    "commit": "ed91b305156491711f3d163b781abfea3170f91b",
-    "tag": "v0.5.0"
+    "commit": "f5d874a7132bbd03c84a6e682a9d8aa015518811",
+    "tag": "v0.6.2"
   },
   "repository": {
     "url": "https://github.com/jjayjackie/GitFlux",
-    "commit": "ed91b305156491711f3d163b781abfea3170f91b"
+    "commit": "f5d874a7132bbd03c84a6e682a9d8aa015518811"
   },
   "categories": [
     "git"
@@ -16,5 +16,48 @@
   "submittedAt": "2026-11-17T19:36:32Z",
   "submittedBy": "jjayjackie",
   "publishedAt": "2026-11-17T20:02:53Z",
-  "reviewedAt": "2026-11-30T18:28:00Z"
+  "reviewedAt": "2026-12-07T04:10:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4702",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.6.2 matches the requested Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The three production packages use fixed npm versions and integrity hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "The release explains what repository data each AI action sends and what the offline secret scan reads."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs system Git commands against the active workspace and uses gh or glab to look up CI status."
+      },
+      {
+        "id": "cap.network",
+        "label": "GitHub and GitLab",
+        "summary": "Sends repository identifiers and commit hashes to GitHub or GitLab with the host CLI’s existing authentication."
+      },
+      {
+        "id": "cap.ai",
+        "label": "AI repository actions",
+        "summary": "Sends selected diffs, changed-file names and commit context to your configured model when you invoke an AI action.",
+        "details": "server/aiCollector.ts limits and redacts selected data before server/ai.ts starts a background agent. The separate server/secretScan.ts check scans locally."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace changes",
+        "summary": "Uses Git to stage, restore and resolve selected workspace changes and clear stashes after confirmation.",
+        "details": "server/stash.ts checks the force-delete setting and verifies the reviewed stash list under the ref lock."
+      }
+    ]
+  }
 }

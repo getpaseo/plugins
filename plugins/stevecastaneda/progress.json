@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-progress",
-    "version": "1.20.1",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.20.1.tgz",
-    "integrity": "sha512-ANmAZ1J1ksULdvffUWuTCCypNWiVfbCF2+Hby9hQirivTGja87ww9oaOP1U8cEGQAnZqNIqJKmv6XdOMmVEYFg=="
+    "version": "1.20.3",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.20.3.tgz",
+    "integrity": "sha512-VHnJJrY1DhNg1KxuUltoZYbLN2n6+92t7MWBd5F+rdrQ9FXN359FQv1PXVcSU6k+Owo1Ty4k2Olhn5LslwumYQ=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/progress"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-03T22:20:00Z",
+  "reviewedAt": "2026-12-07T00:01:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4332",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4711",
     "platforms": [
       "desktop",
       "web",
@@ -31,19 +31,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for paseo-progress 1.20.1 matches the pinned SHA-512 and npm's published integrity."
+        "summary": "Both npm tarballs match the registry metadata and their pinned SHA-512 hashes."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and nothing to install; package.json lists only development dependencies, and the prepack bundle in dist/ is the paseo-progress command."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; the one bundled file is the command-line tool built from the shipped server/cli.ts."
+        "summary": "The update adds no runtime dependencies or install commands."
       },
       {
         "id": "changes",
-        "summary": "Version 1.20.1 adds a Spanish translation, fixes a fade on short stuck items and returns focus to the message box when the pill popover closes."
+        "summary": "The Progress pill tracks panel visibility on desktop and web, and the skill updater preserves existing links to outside skill folders.",
+        "details": "client/panel-visibility.ts tracks visible panels in the client. server/skill.ts checks the target before replacing a skill link."
       }
     ],
     "capabilities": [

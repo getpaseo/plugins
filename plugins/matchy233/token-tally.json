@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matchy233/paseo-token-tally.git",
-    "commit": "6fd526d9149a2dd6906c8b40c6cc5a646b3f7d57",
-    "tag": "v0.2.0"
+    "commit": "82cd98deeb7401eadef88903d134f3ce5bc7c8e7",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "6fd526d9149a2dd6906c8b40c6cc5a646b3f7d57"
+    "commit": "82cd98deeb7401eadef88903d134f3ce5bc7c8e7"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-03T04:20:00Z",
+  "reviewedAt": "2026-12-08T02:01:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4182",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4862",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 6fd526d, which tag v0.2.0 identifies."
+        "summary": "Reviewed tree is pinned to commit 82cd98d, which tag v0.2.1 identifies."
       },
       {
         "id": "dependencies",

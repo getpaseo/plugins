@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "9628caf34b7264e25cf075932c63e034baa9d14e"
+    "commit": "9a1efdf704ce9e7e0ee9bc72dc91b08952cfc1e5"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "9628caf34b7264e25cf075932c63e034baa9d14e"
+    "commit": "9a1efdf704ce9e7e0ee9bc72dc91b08952cfc1e5"
   },
   "categories": [
     "sidebar",
@@ -16,34 +16,39 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-04T10:02:50Z",
+  "reviewedAt": "2026-12-07T10:06:55Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4418",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4789",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "room-cleanup",
+        "summary": "Cleanup still runs if saving its retry queue fails, so a failed operation may need manual cleanup."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 9628caf3 on CasonMo/paseo-bot-chat, which descends from the previously reviewed 4869cfc5."
+        "summary": "The registry pins the submitted Git revision for Bot Chat 0.8.7."
       },
       {
         "id": "dependencies",
-        "summary": "Installation runs npm ci --omit=dev --ignore-scripts against npm-shrinkwrap.json; 0.8.3 changes only the package version in it, so the two runtime dependencies and their tree are unchanged."
+        "summary": "The locked dependency tree is unchanged, and preparation installs it with lifecycle scripts disabled."
       },
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
       },
       {
-        "id": "other-plugins",
-        "summary": "The startup migration now moves only this plugin's own former paseo-bot-team data and never touches another plugin's folder."
+        "id": "changes",
+        "summary": "Accepted room proposals retry unfinished cleanup when Bot Chat becomes visible again."
       }
     ],
     "capabilities": [
@@ -51,7 +56,7 @@
         "id": "cap.agents",
         "label": "Runs bot agents",
         "summary": "Starts and manages Paseo agents for each bot, room topic and routine, and archives a bot's or room's chats when you delete it.",
-        "details": "index.server.ts and server/; room task tools in server/tools/tasks.ts; chat archiving on delete in client/bots/bot-actions.ts and useRoomActions.ts."
+        "details": "index.server.ts and server/; room task tools in server/tools/tasks.ts; chat archiving on delete in client/bots/bot-actions.ts and useRoomActions.ts. server/handoff-notifications.ts queues room handoff results for the requesting bot and checks bot and topic membership before delivery. The accepted room deletion path in client/chat/stream/ProposalCard.tsx clears that room’s tasks and attempts to archive its member agents."
       },
       {
         "id": "cap.filesystem",
@@ -82,6 +87,12 @@
         "label": "Local daemon access",
         "summary": "When you change a bot's model or thinking, it uses Paseo's local credential to update that bot's existing chats on this computer.",
         "details": "server/agent-config.ts reads paseo.pid and local-credential from PASEO_HOME, connects to the local daemon with @getpaseo/client, lists agents labelled with the bot's id and calls applyAgentConfig on same-provider chats. The credential is not sent anywhere else."
+      },
+      {
+        "id": "cap.drafts",
+        "label": "Draft storage",
+        "summary": "Stores unsent private and room drafts on the current device.",
+        "details": "client/chat/composer/draft-store.ts writes device settings after a pause or on flush, with a browser storage mirror."
       }
     ]
   }

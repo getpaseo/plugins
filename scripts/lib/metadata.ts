@@ -65,22 +65,34 @@ function readMetadata(
   } catch {
     throw new AuthorError("paseo-plugin.json must be a JSON object. Fix the manifest and publish a new release.");
   }
-  const translations = mergeTranslations(manifest.translations === undefined ? {} : parseTranslations(manifest.translations), record.listing?.translations);
+  const parseManifestMedia = (value: unknown, field: string): string[] => {
+    if (!Array.isArray(value)) invalid(field, "an array of image or video paths or HTTPS URLs");
+    for (const [index, entry] of (value as unknown[]).entries()) {
+      if (
+        typeof entry !== "string" ||
+        !(entry.startsWith("https://")
+          ? mediaKind(entry)
+          : isRelativePath(entry) && mediaKind(`${base}${encodePath(entry)}`))
+      ) {
+        invalid(
+          `${field}[${index}]`,
+          "an HTTPS image/video URL or a relative path inside the package (png, jpg, jpeg, webp, gif, mp4, webm)",
+        );
+      }
+    }
+    return [...(value as string[])];
+  };
+  const mergedTranslations = mergeTranslations(
+    manifest.translations === undefined ? {} : parseTranslations(manifest.translations, parseManifestMedia),
+    record.listing?.translations,
+  );
   const name = manifest.name;
   if (name !== undefined && (typeof name !== "string" || !name.trim())) invalid("name", "a non-empty string");
   const icon = manifest.icon;
   if (icon !== undefined && (typeof icon !== "string" || !isRelativePath(icon) || !/\.png$/i.test(icon))) {
     invalid("icon", "a relative PNG path inside the package, such as assets/icon.png");
   }
-  const media = manifest.media;
-  if (media !== undefined) {
-    if (!Array.isArray(media)) invalid("media", "an array of image or video paths or HTTPS URLs");
-    for (const [index, value] of (media as unknown[]).entries()) {
-      if (typeof value !== "string" || !(value.startsWith("https://") ? mediaKind(value) : isRelativePath(value) && mediaKind(`${base}${encodePath(value)}`))) {
-        invalid(`media[${index}]`, "an HTTPS image/video URL or a relative path inside the package (png, jpg, jpeg, webp, gif, mp4, webm)");
-      }
-    }
-  }
+  const media = manifest.media === undefined ? undefined : parseManifestMedia(manifest.media, "media");
 
   let manifestLinks: PluginActionLink[] | undefined;
   if (manifest.links !== undefined) {
@@ -103,7 +115,22 @@ function readMetadata(
     return `${base}${encodePath(value)}`;
   };
   const selectedIcon = record.listing?.icon ?? (icon as string | undefined);
-  const selectedMedia = record.listing?.media ?? (media as string[] | undefined) ?? [];
+  const selectedMedia = record.listing?.media ?? media ?? [];
+  const translations: ListingTranslations = Object.fromEntries(
+    Object.entries(mergedTranslations).map(([locale, entry]) => [
+      locale,
+      entry.media !== undefined ? { ...entry, media: entry.media.map(assetUrl) } : entry,
+    ]),
+  );
+  if (selectedMedia.length === 0) {
+    for (const [locale, entry] of Object.entries(translations)) {
+      if (entry.media && entry.media.length > 0) {
+        throw new AuthorError(
+          `translations.${locale}.media requires non-empty default media so default listings are never empty.`,
+        );
+      }
+    }
+  }
 
   const packageFunding =
     doc?.funding !== undefined

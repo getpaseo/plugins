@@ -17,18 +17,18 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-06T00:07:17Z",
+  "reviewedAt": "2026-12-08T20:07:17Z",
   "listing": {
     "name": "Transfer"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4667",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4938",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball matches the pinned SHA-512 hash."
+        "summary": "The 3.2.1 tarball matches the npm registry metadata and the pinned hash."
       }
     ],
     "capabilities": [

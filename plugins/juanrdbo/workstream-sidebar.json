@@ -1,0 +1,71 @@
+{
+  "id": "juanrdbo/workstream-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JuanRdBO/paseo-workstream-sidebar.git",
+    "commit": "cf4700429f5828db2299e9e820268c6f623c7029",
+    "tag": "v1.0.3"
+  },
+  "repository": {
+    "url": "https://github.com/JuanRdBO/paseo-workstream-sidebar",
+    "commit": "cf4700429f5828db2299e9e820268c6f623c7029"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-08T08:10:52Z",
+  "submittedBy": "JuanRdBO",
+  "publishedAt": "2026-12-08T08:10:52Z",
+  "reviewedAt": "2026-12-08T08:10:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4902",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit is the one tagged v1.0.3 and contains the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies and no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the source is readable TypeScript."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Project icon files",
+        "summary": "Reads Paseo's project list and searches each registered project folder for an icon file, without writing to it.",
+        "details": "server/icon.ts resolveProjectIcon and automaticIcon; symlinks are skipped and the file must resolve inside the project root."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "SVG conversion",
+        "summary": "Runs rsvg-convert or resvg, if installed, to turn an SVG project icon into a PNG for mobile.",
+        "details": "server/icon.ts rasterizeSvg uses execFile without a shell, a 3-second timeout and a temporary copy that is deleted afterwards."
+      },
+      {
+        "id": "cap.workspace-changes",
+        "label": "Workspace metadata",
+        "summary": "Stores group and dismissal info in workspace metadata and can rename or archive workspaces when you choose.",
+        "details": "Actions start from the sidebar context menu."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "1a11156565b93950644ed8441c8955ba74e98001",
-    "tag": "v0.3.8"
+    "commit": "4f9a3a41055fd899aaef1f2e0f6ffa1168e05c1a",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "1a11156565b93950644ed8441c8955ba74e98001"
+    "commit": "4f9a3a41055fd899aaef1f2e0f6ffa1168e05c1a"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-06T18:09:00Z",
+  "reviewedAt": "2026-12-08T14:20:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/paseo-bots-promo.png",
@@ -34,7 +34,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4459",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4971",
     "platforms": [
       "desktop",
       "web",
@@ -45,79 +45,39 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.3.8 Git tag matches the pinned commit."
+        "summary": "The v0.4.0 Git tag resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "The npm lockfile pins production dependencies and the plugin installs them with scripts disabled."
+        "summary": "The npm lockfile pins every dependency to registry.npmjs.org with integrity hashes, and the install runs with scripts disabled and dev dependencies omitted."
       },
       {
         "id": "obfuscation",
         "summary": "The runtime changes are readable TypeScript."
       },
       {
-        "id": "delegation",
-        "summary": "Delegation status and results are scoped to the originating agent session."
-      },
-      {
-        "id": "overview",
-        "summary": "The overview explains private MCP execution, supported sessions and the minimum Paseo version."
+        "id": "mail-review",
+        "summary": "Sending mail needs a review confirmation unless the user grants an exemption."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.agents",
-        "label": "Bot agents and delegation",
-        "summary": "Starts bot chats, scheduled and event-triggered agents, and delegated subagent sessions with each bot's saved provider, model and permission mode.",
-        "details": "index.server.ts, server/delegations.ts and server/event-worker.ts create agents through the Paseo API. A scheduled or event run that asks for a permission is cancelled and reported to the bot's chat. For a provider that offers no permission modes, a schedule runs with that provider's default permissions."
-      },
-      {
-        "id": "cap.local-server",
-        "label": "Event webhook listener",
-        "summary": "When you create a webhook or GitHub event task, listens on the host's loopback address for signed event deliveries that start the task's saved instructions.",
-        "details": "server/event-receiver.ts binds 127.0.0.1 only. Generic webhooks need the task's Bearer token; GitHub deliveries need a valid X-Hub-Signature-256 for the task's secret. A run receives the saved instructions, plus the event type and GitHub URL of the opened item for GitHub tasks; other payload text is not passed. Creating or editing an event task from chat requires confirmation."
-      },
-      {
-        "id": "cap.hosts",
-        "label": "Connected hosts",
-        "summary": "Lists and manages bots on your other connected Paseo hosts that have the plugin installed.",
-        "details": "server/hosts.ts calls the plugin's own RPC on a remote host through the local daemon's host relay; server/host-cache.ts caches the remote bot list."
-      },
-      {
         "id": "cap.network",
-        "label": "Market imports",
-        "summary": "When you ask a Bot to import a template, downloads its public listing and Skill files from openbot.run or download.octop.cloud and shows a new Bot for you to confirm.",
-        "details": "server/bot-import.ts accepts only those two hosts, uses HTTPS GET without credentials, refuses redirects and limits download and archive sizes. Downloaded files are saved, not run."
-      },
-      {
-        "id": "cap.hub",
-        "label": "Hub trigger bindings",
-        "summary": "When the host enables Hub execution, lets you bind a Bot to a Hub trigger after confirmation and reads trigger lists and run results from the connected Hub.",
-        "details": "server/hub-triggers.ts sends the API key from hub-read.json in the plugin data folder only to the Hub origin reported by the local daemon, with redirects refused."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs git to import Skills from public GitHub repositories when you ask, and the paseo CLI to manage schedules.",
-        "details": "server/skills.ts and server/schedules.ts use execCommand from @getpaseo/plugin/server with argument arrays; git runs with redirects and credential helpers turned off and an empty global configuration."
+        "label": "Mailbox connections",
+        "summary": "When you connect a mailbox, talks to your IMAP and SMTP servers, or to Microsoft sign-in and Microsoft Graph for Outlook and Microsoft 365, and honours the host's proxy settings.",
+        "details": "server/mail-imap.ts, server/mail-send.ts, server/mail-graph.ts and server/mail-http.ts. Microsoft sign-in uses the device code flow against login.microsoftonline.com."
       },
       {
         "id": "cap.filesystem",
-        "label": "Bot data",
-        "summary": "Stores bot profiles, memory, Skills, schedules, event tasks and their secrets, approval receipts and bot mention files in its plugin data folder on the host.",
-        "details": "<PASEO_HOME>/plugin-data/personal-assistants, written with owner-only permissions."
+        "label": "Mailbox credentials",
+        "summary": "Keeps mailbox passwords or tokens, synced mail state and send reviews in the plugin data folder on the host.",
+        "details": "server/mail-connections.ts stores secrets through server/json-file.ts, which writes with owner-only 0600 permissions."
       },
       {
-        "id": "cap.providers",
-        "label": "Memory extraction",
-        "summary": "After replies, sends up to 2,000 characters each of user and assistant text to the first usable provider to extract memories, unless you turn it off.",
-        "details": "server/memory-extractor.ts. Turns that import or create a Bot are skipped."
-      },
-      {
-        "id": "cap.mcp",
-        "label": "Private MCP servers",
-        "summary": "Eligible Codex Bot sessions can start configured local executables or connect to configured MCP endpoints.",
-        "details": "server/private-mcp.ts enforces absolute executable paths and HTTPS for non-loopback endpoints. Chat proposals require approval by default."
+        "id": "cap.mail",
+        "label": "Mailbox access for bots",
+        "summary": "Lets Bots you authorise search, read, draft and send mail from your connected mailboxes and start event tasks on incoming mail.",
+        "details": "Per-bot, per-folder grants in server/mail-connections.ts; sends in server/mail-send.ts wait for your confirmation unless an exemption is granted."
       }
     ]
   }

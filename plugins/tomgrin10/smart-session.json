@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.9.0",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.9.0.tgz",
-    "integrity": "sha512-Aa1PuoEBZiWDvPGNzsQPZ9WJfxvZjkrAKWuEU2qRRcJ22GpboQpf8t0IDZriRtDX9FKPEezwc+0mtIbIfTTbZw=="
+    "version": "3.9.1",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.9.1.tgz",
+    "integrity": "sha512-kDIyJlgIsorbF0brw1gww6D3I8HzVDLQIunPA7BQLtwHtmvp32MJasc0nVNdd/FAWb/VW4JxLuRWUQNp0WB42A=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "1a71de736b71147e78881ab751c4b97587045474"
+    "commit": "bcd8a265eabd015a28a8b8bed7ccc94350c2f455"
   },
   "categories": [
     "utils"

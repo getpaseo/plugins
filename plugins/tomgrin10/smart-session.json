@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.9.0",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.9.0.tgz",
-    "integrity": "sha512-Aa1PuoEBZiWDvPGNzsQPZ9WJfxvZjkrAKWuEU2qRRcJ22GpboQpf8t0IDZriRtDX9FKPEezwc+0mtIbIfTTbZw=="
+    "version": "3.9.2",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.9.2.tgz",
+    "integrity": "sha512-g/Y6dadYRvcUMCn6KFUM+9PZ1u58U80EcXDjbmA36aRmu6IS0ePsJJ/U9kCEXRJlLERk1qaqecLmNxWJtrXzaQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "1a71de736b71147e78881ab751c4b97587045474"
+    "commit": "59ea1bcbd3efd19b6fa1c4b9b4274f47ba5a075a"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-11-27T01:04:22Z",
+  "reviewedAt": "2026-12-08T20:07:22Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/accb0d7d67c793fa05b71b49078bdcb07d766a3b/assets/tomgrin10/smart-session/icon.png"
@@ -25,11 +25,11 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4663",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4939",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball matches the pinned SHA-512 hash."
+        "summary": "The 3.9.2 tarball matches the npm registry metadata and the pinned hash."
       },
       {
         "id": "dependencies",

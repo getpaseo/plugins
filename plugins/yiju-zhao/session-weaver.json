@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yiju-zhao/paseo-session-weaver.git",
-    "commit": "8586bd8ed795ddc3ff29c44794076fd912b44a11",
-    "tag": "v0.2.7",
+    "commit": "8ba6462d9fb1aaf851420a2176715fc7db31ea73",
+    "tag": "v0.2.8",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/yiju-zhao/paseo-session-weaver",
-    "commit": "8586bd8ed795ddc3ff29c44794076fd912b44a11"
+    "commit": "8ba6462d9fb1aaf851420a2176715fc7db31ea73"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-02T23:02:26Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-12-03T00:03:31Z",
-  "reviewedAt": "2026-12-07T18:08:32Z",
+  "reviewedAt": "2026-12-08T02:06:07Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4838",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4856",
     "notes": [
       {
         "id": "remote-http",
@@ -38,7 +38,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.2.7 Git tag matches the pinned commit and plugin directory."
+        "summary": "The v0.2.8 Git tag matches the pinned commit and plugin directory."
       },
       {
         "id": "dependencies",
@@ -46,7 +46,7 @@
       },
       {
         "id": "build",
-        "summary": "The build commands are unchanged and only bundle the reviewed repository source with esbuild."
+        "summary": "The unchanged build bundles the checked-out source and reads its Git revision."
       },
       {
         "id": "obfuscation",
@@ -62,7 +62,7 @@
       },
       {
         "id": "changes",
-        "summary": "The release notes and issue-report link use shipped text and basic release information."
+        "summary": "Session Map scheduling and model probe changes use existing data and provider paths."
       }
     ],
     "capabilities": [

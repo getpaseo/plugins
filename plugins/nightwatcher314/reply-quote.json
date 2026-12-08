@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-reply-quote.git",
-    "commit": "7f54552e8769e3fe3c7bdea76238cc742cdc71d5",
-    "tag": "v1.4.4"
+    "commit": "bb02338073eccfd1694df1e610efba0d1228015f",
+    "tag": "v1.4.6"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-reply-quote",
-    "commit": "7f54552e8769e3fe3c7bdea76238cc742cdc71d5"
+    "commit": "bb02338073eccfd1694df1e610efba0d1228015f"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:30:04Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-12-02T10:02:26Z",
-  "reviewedAt": "2026-12-07T08:07:39Z",
+  "reviewedAt": "2026-12-08T20:10:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4775",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4882",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The install pin matches the verified v1.4.4 Git tag."
+        "summary": "The install pin matches the verified v1.4.6 Git tag."
       },
       {
         "id": "dependencies",
@@ -39,7 +39,7 @@
       },
       {
         "id": "changes",
-        "summary": "The quote sheet groups more timeline prompts into turns and keeps each agent’s selection in its own sheet."
+        "summary": "The quote sheet drops nested scroll views on compact screens, and the agent subscriptions now include background workspaces."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/datawise.git",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49",
-    "tag": "v0.7.0"
+    "commit": "6f4d42380609f9dbbae3a8d679b5a603a335e0b1",
+    "tag": "v0.8.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/datawise",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49"
+    "commit": "6f4d42380609f9dbbae3a8d679b5a603a335e0b1"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,17 @@
   "submittedAt": "2026-11-06T09:01:59Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-06T09:01:59Z",
-  "reviewedAt": "2026-11-14T18:02:08Z"
+  "reviewedAt": "2026-12-04T12:38:45Z",
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-registry-review",
+        "summary": "Source release published and automated verification completed. Registry artifact review is pending."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
+  }
 }

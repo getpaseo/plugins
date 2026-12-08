@@ -22,86 +22,85 @@
   "reviewedAt": "2026-12-07T08:13:00Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/chat.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/theme.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/light-themes.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/window.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/rich-text.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/messages.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/image-stacks.png"
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/34dabcfe87f26f61cd221f1cf675a736d2717223/images/theme.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/34dabcfe87f26f61cd221f1cf675a736d2717223/images/window.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/34dabcfe87f26f61cd221f1cf675a736d2717223/images/chat.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/34dabcfe87f26f61cd221f1cf675a736d2717223/images/light-themes.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/34dabcfe87f26f61cd221f1cf675a736d2717223/images/image-stacks.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/34dabcfe87f26f61cd221f1cf675a736d2717223/images/messages.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/34dabcfe87f26f61cd221f1cf675a736d2717223/images/rich-text.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4768",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The v0.20.2 tag matches the pinned Git commit."
-      },
-      {
-        "id": "update-diff",
-        "summary": "This update scopes timeline step grouping to each agent and saves only the settings fields a user changed.",
-        "details": "Compared client/steps.ts, client/prefs.ts, selection-copy.ts and shared/diff.ts against v0.20.1. The server and dependency tree are unchanged."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Dependencies are fixed by package-lock.json, all from registry.npmjs.org, and installed with lifecycle scripts disabled."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
-      },
-      {
-        "id": "remote-code",
-        "summary": "The optional headless browser download is started by the user and checked against a pinned SHA-256 hash."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.ui",
-        "label": "Restyles the app",
-        "summary": "Changes how the chat, composer, sidebar and window look by editing Paseo's page on desktop and web.",
-        "details": "Timeline transformers and renderers plus DOM restyling in client/web/*; a theme registered from client/theme-registry.ts."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Reads agent timelines",
-        "summary": "Reads agent timelines, agents and provider models to build step rows, recaps and agent or model mentions.",
-        "details": "paseo.agents.list, paseo.providers.snapshot and timeline.refetch in server/composer.ts, server/turn.ts and client/steps.ts."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Reads and stores files",
-        "summary": "Reads image and HTML files referenced in replies or passed by agents from the host, and keeps settings, a prompt stash and caches in its plugin cache folder.",
-        "details": "server/image.ts reads referenced images up to 12 MiB, not limited to the workspace; server/html.ts reads an absolute .html path an agent passes to html_render or html_preview (up to 200,000 characters); server/composer.ts writes <PASEO_HOME>/plugin-cache/paseo-chat-polish/stash.json and stash-images/."
-      },
-      {
-        "id": "cap.network",
-        "label": "Downloads assets",
-        "summary": "Downloads icon packages from npm and, only when you press Download, Chrome for Testing's headless shell from Google storage.",
-        "details": "server/icons.ts fetches two pinned registry.npmjs.org tarballs; server/headless-shell.ts fetches storage.googleapis.com/chrome-for-testing-public and checks a pinned SHA-256."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs the paseo CLI to check for and apply its own updates, and runs the headless shell to check HTML pages when installed.",
-        "details": "server/update.ts spawns `paseo plugin ... --json` with an argument array; server/page-check.ts spawns chrome-headless-shell with a temporary profile that it removes afterwards."
-      },
-      {
-        "id": "cap.mcp",
-        "label": "Agent tools",
-        "summary": "When HTML pages are turned on, new agents get html_render and html_preview tools served from a local token-protected server.",
-        "details": "server/html.ts listens on 127.0.0.1 and adds an MCP server and system prompt section to new agents."
-      }
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4961",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.21.0 tag resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci runs from a lockfile where every package resolves to registry.npmjs.org with an integrity hash, with scripts disabled and dev dependencies omitted."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All code is readable TypeScript."
+      },
+      {
+        "id": "runtime-install",
+        "summary": "The optional headless browser downloads only when you press Download and is checked against a pinned SHA-256; the overview explains it."
+      },
+      {
+        "id": "overview",
+        "summary": "The author OVERVIEW.md covers data access, the local server and the optional download."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.dom",
+        "label": "Restyles the Paseo app",
+        "summary": "On desktop and web, changes how chat, composer, sidebars and window chrome look by adding attributes and styles to Paseo elements.",
+        "details": "client/web/* use Paseo app DOM internals, as the overview says."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Image and page reads",
+        "summary": "Reads png, jpg, gif or webp files that agent replies point to anywhere on the host (up to 12 MB) to show them in chat, and stores a prompt stash and page cache in the plugin folder.",
+        "details": "server/image.ts accepts only image extensions and a size cap; server/html.ts saves pages under their SHA-256."
+      },
+      {
+        "id": "cap.local-server",
+        "label": "Local page and tool server",
+        "summary": "When HTML pages are turned on, serves agent-written pages and a token-protected tool endpoint on 127.0.0.1.",
+        "details": "server/html.ts binds 127.0.0.1; the tool needs a bearer token and pages open in a sandboxed frame."
+      },
+      {
+        "id": "cap.runtime-install",
+        "label": "Optional headless browser",
+        "summary": "When you press Download in the dashboard, downloads Chrome for Testing headless shell from Google storage and uses it to check agent pages for errors.",
+        "details": "server/headless-shell.ts verifies a pinned SHA-256 before unpacking; server/page-check.ts launches it with a temporary profile over a debugging pipe (--no-sandbox only when running as root)."
+      },
+      {
+        "id": "cap.network",
+        "label": "Icon set downloads",
+        "summary": "Downloads icon packages from npm when you choose an icon set, verified against a pinned hash.",
+        "details": "server/icons.ts checks sha512 integrity before using the tarball."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Plugin update check",
+        "summary": "Runs the paseo CLI to check for and apply Chat Polish updates.",
+        "details": "server/update.ts uses spawn with fixed arguments."
+      }
     ]
   }
 }

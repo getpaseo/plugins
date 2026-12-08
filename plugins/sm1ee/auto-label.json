@@ -18,11 +18,41 @@
   "submittedAt": "2026-10-19T14:01:35.000Z",
   "submittedBy": "sm1ee",
   "publishedAt": "2026-10-19T14:32:02Z",
-  "reviewedAt": "2026-10-19T14:32:02Z",
+  "reviewedAt": "2026-12-08T20:03:46Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/sm1ee/paseo-auto-label/c7641a1f3a83496a5bcb435d0197829b69355c96/docs/assets/auto-label-sidebar.png",
       "https://raw.githubusercontent.com/sm1ee/paseo-auto-label/ec61549cbb2339f57e9b0fa1bb76ef8c6371c857/docs/assets/auto-label-settings.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4980",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no installation commands and its lockfile pins dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-labels",
+        "label": "Workspace labels",
+        "summary": "Reads agents and workspaces from the local Paseo daemon and sets workspace labels.",
+        "details": "server/host.ts connects to the local daemon from its lock file, lists agents and workspaces, and calls setWorkspaceLabel; server/service.ts re-lists every five minutes."
+      }
     ]
   }
 }

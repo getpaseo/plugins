@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-goal",
-    "version": "0.1.16",
-    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.16.tgz",
-    "integrity": "sha512-G1v10wM4r/FVqpmRMTHE2Le40j2htsgpiwzVOlJ900SmYZYAPqgQNhV7Zia7Rl1wghAsaszJv46vi+Vl6ULU7Q=="
+    "version": "0.1.17",
+    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.17.tgz",
+    "integrity": "sha512-sBYprKw4ylX3klZiMb6fSzseeV7YIEU8hFPKtCfMeCmrlqBVX3RcnnkjZ8JgC5NgD47PXZTkgCAkK5LSeQSdvA=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-codex-goal",
-    "commit": "bf260153f6e9e0bcd04e150893be99d20e2a7a32"
+    "commit": "ab58194d431c55b5e3abc56080e7fc8bbbf93dff"
   },
   "categories": [
     "utils"

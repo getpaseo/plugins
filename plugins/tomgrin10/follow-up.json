@@ -20,11 +20,11 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-02T10:05:13Z",
+  "reviewedAt": "2026-12-08T02:11:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4581",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4845",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.6.0 and 2.6.1 npm tarballs match both pins and npm metadata."
+        "summary": "The 2.6.1 and 2.7.1 tarballs match the registry pins and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -44,12 +44,12 @@
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript and JavaScript with no minified or obfuscated code.",
-        "details": "server/mcp-source.ts, hook-source.ts and update-watchdog-source.ts were checked line by line against server/mcp.mjs, agent-hook.mjs and update-watchdog.mjs with the shared modules inlined, and match."
+        "summary": "Ships readable TypeScript, JavaScript and generated modules."
       },
       {
-        "id": "changes",
-        "summary": "Turn-end reminders wait for running turns and drop when a newer turn starts."
+        "id": "user-control",
+        "summary": "An agent request to install Send to Paseo waits for user approval in Needs you.",
+        "details": "The agent confirms a plan to file an approval request. The approval handler accepts the developer actor and then calls the setup handler."
       }
     ],
     "capabilities": [
@@ -94,6 +94,12 @@
         "label": "Self-update",
         "summary": "Offers self-updates for direct npm installs. Catalog installs follow the registry release.",
         "details": "server/update-registry.ts reads registry.npmjs.org; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs calls the daemon's plugin update and rolls back on failure. Existing installs default to notify."
+      },
+      {
+        "id": "cap.companion-install",
+        "label": "Optional companion install",
+        "summary": "Installs and starts Send to Paseo from npm when you click Install or approve an agent request.",
+        "details": "The daemon resolves the companion package at install time. Pairing with Chrome remains a separate user action."
       }
     ]
   }

@@ -17,14 +17,14 @@
   "submittedAt": "2026-09-22",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-22",
-  "reviewedAt": "2026-12-05T14:32:53Z",
+  "reviewedAt": "2026-12-08T20:07:12Z",
   "listing": {
     "name": "Vitals"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4664",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4937",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm tarballs match the registry metadata and pinned SHA-512 hashes."
+        "summary": "The 1.3.1 tarball matches the npm registry metadata and the pinned hash."
       },
       {
         "id": "obfuscation",

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "6d452447bf6c5189851a9ae5851f26baf31a3962",
-    "tag": "v0.9.0"
+    "commit": "0aee7feb0e6610f90e789b3e3759c3e7b9020430",
+    "tag": "v0.10.0"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "6d452447bf6c5189851a9ae5851f26baf31a3962"
+    "commit": "0aee7feb0e6610f90e789b3e3759c3e7b9020430"
   },
   "categories": [
     "providers"
@@ -16,20 +16,20 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-04T12:15:00Z",
+  "reviewedAt": "2026-12-07T14:03:51Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4439",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4818",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 6d452447, which tag v0.9.0 identifies."
+        "summary": "Tag v0.10.0 resolves to the exact reviewed Git pin."
       },
       {
         "id": "update-diff",
-        "summary": "Changes since v0.8.0 add an opt-in, default-off lazy proxy for Paseo's own MCP tools, API-key quota handling and clearer Windows helper errors."
+        "summary": "The optional second provider uses the configured wrapper and the existing stall recovery safeguards."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs the Antigravity CLI (agy) on the daemon host for agent sessions, status checks, and plan-quota usage.",
+        "summary": "Runs the Antigravity CLI or the wrapper you configure for sessions and usage checks.",
         "details": "server/transport.ts spawns the configured agy acp command without a shell; server/usage.ts runs agy -p /usage --output-format json through spawnProcess."
       },
       {

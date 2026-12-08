@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/EviterLesRoses2/better-paseo-math.git",
-    "commit": "f8de7b5273af43217f3188f3f52e88c45f66706e",
-    "tag": "v1.2.0"
+    "commit": "fd5cddc4783e33f8891e2552a538b1e259d83d12",
+    "tag": "v1.2.1"
   },
   "repository": {
     "url": "https://github.com/EviterLesRoses2/better-paseo-math",
-    "commit": "f8de7b5273af43217f3188f3f52e88c45f66706e"
+    "commit": "fd5cddc4783e33f8891e2552a538b1e259d83d12"
   },
   "categories": [
     "utils"
@@ -16,5 +16,37 @@
   "submittedAt": "2026-11-25T14:15:41Z",
   "submittedBy": "EviterLesRoses2",
   "publishedAt": "2026-11-25T16:02:54Z",
-  "reviewedAt": "2026-11-29T14:06:16Z"
+  "reviewedAt": "2026-12-07T10:13:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4760",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the submitted Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Preparation inputs are unchanged and npm installs from the committed lock with lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "The client preserves emphasis and strikethrough around CJK text and inline math."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.conversation",
+        "label": "Conversation editing",
+        "summary": "Reads conversation content to render the timeline and can edit, rewind or fork a conversation when you choose."
+      },
+      {
+        "id": "cap.build",
+        "label": "Local preparation",
+        "summary": "Bundles the client and prepares local math and syntax highlighting assets during installation."
+      }
+    ]
+  }
 }

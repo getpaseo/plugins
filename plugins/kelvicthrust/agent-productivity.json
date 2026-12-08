@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@kelvicthrust/paseo-agent-productivity-hq",
-    "version": "1.6.1",
-    "resolved": "https://registry.npmjs.org/@kelvicthrust/paseo-agent-productivity-hq/-/paseo-agent-productivity-hq-1.6.1.tgz",
-    "integrity": "sha512-4G4iuqT/bdpYl5RZCfN/Q72tLuHVBBln2K11GIV7Y3URXG0PAiQngGYtZ8JEPBa7bXkkehwBX3pPWiZhisZZrA=="
+    "version": "1.7.0",
+    "resolved": "https://registry.npmjs.org/@kelvicthrust/paseo-agent-productivity-hq/-/paseo-agent-productivity-hq-1.7.0.tgz",
+    "integrity": "sha512-56n0GFneN7F+xxLuQDWwWqQjCCep3R781QYcXEwPh+FHWU9Onz3mCOYrxvBOJp5ui5HqD/pCSksXNo5EErpcGw=="
   },
   "repository": {
     "url": "https://github.com/kelvicthrust/agent-productivity-hq",
-    "commit": "300aff4fc16207a867983fabeb2189ba3021075f"
+    "commit": "bf568d4c6973f6b9d5eda05c559fc5b9a949e951"
   },
   "categories": [
     "sidebar"
@@ -17,36 +17,33 @@
   "submittedAt": "2026-11-20T08:44:57Z",
   "submittedBy": "kelvicthrust",
   "publishedAt": "2026-11-20T10:06:47Z",
-  "reviewedAt": "2026-12-05T14:30:46Z",
+  "reviewedAt": "2026-12-07T00:05:26Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4584",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4709",
     "platforms": [
       "desktop"
     ],
     "notes": [
       {
         "id": "bundle-scope",
-        "summary": "The prebuilt dashboard client bundle was checked by comparing network destinations and execution calls, not read line by line."
+        "summary": "The prebuilt dashboard client was checked for changes in network destinations and execution calls."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 1.4.0 and 1.6.1 npm tarballs match both pins and npm metadata."
+        "summary": "Both npm tarballs match the registry metadata and their pinned SHA-512 hashes."
       },
       {
         "id": "dependencies",
-        "summary": "Bundled dependencies and the shrinkwrap lockfile are unchanged from 1.3.0, and the package has no install scripts."
-      },
-      {
-        "id": "network",
-        "summary": "The changed dashboard bundle adds no literal network destinations."
+        "summary": "Bundled dependencies and lock entries are unchanged and the package declares no install scripts."
       },
       {
         "id": "changes",
-        "summary": "The updated server reads Antigravity activity and token counts for the dashboard."
+        "summary": "The workspace sidebar can now show pending PDLC owner requests for Antigravity sessions.",
+        "details": "server/pdlc-handoff.ts reads owner-only workspace databases with SQLite in read-only mode and binds the session ID as a query parameter."
       }
     ],
     "capabilities": [

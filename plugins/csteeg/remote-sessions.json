@@ -1,0 +1,70 @@
+{
+  "id": "csteeg/remote-sessions",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/csteeg/paseo-remote-sessions.git",
+    "commit": "05fd0bb0da477cc0c9490cdaac2dd6e09f81056f",
+    "tag": "v0.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/csteeg/paseo-remote-sessions",
+    "commit": "05fd0bb0da477cc0c9490cdaac2dd6e09f81056f"
+  },
+  "categories": [
+    "providers",
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-05T12:45:48Z",
+  "submittedBy": "csteeg",
+  "publishedAt": "2026-12-07T20:07:27Z",
+  "reviewedAt": "2026-12-07T20:07:27Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/csteeg/paseo-remote-sessions/05fd0bb0da477cc0c9490cdaac2dd6e09f81056f/assets/listing-02-settings.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4570",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag resolves to the exact reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requires no preparation or production dependencies."
+      },
+      {
+        "id": "local-control",
+        "summary": "The private local control endpoint authenticates each wrapper before accepting messages."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Provider commands",
+        "summary": "Wraps local Claude and Codex processes when enabled and uses the installed CLIs for remote control and pairing."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local session import",
+        "summary": "Reads recent local transcripts and running Codex session metadata when importing sessions."
+      },
+      {
+        "id": "cap.network",
+        "label": "Provider remote control",
+        "summary": "The official CLIs synchronize enabled remote sessions with Anthropic or OpenAI."
+      }
+    ]
+  }
+}

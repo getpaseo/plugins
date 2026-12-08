@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JerryLiu369/paseo-office-reader.git",
-    "commit": "05df55c0140794b5454a5a6ddab4b453647ee9a0",
-    "tag": "v0.1.1"
+    "commit": "8089d2e8a9e159812eb4e34c35ba41f9940ba0ac",
+    "tag": "v0.1.12"
   },
   "repository": {
     "url": "https://github.com/JerryLiu369/paseo-office-reader",
-    "commit": "05df55c0140794b5454a5a6ddab4b453647ee9a0"
+    "commit": "8089d2e8a9e159812eb4e34c35ba41f9940ba0ac"
   },
   "categories": [
     "workspaces",
@@ -17,20 +17,25 @@
   "submittedAt": "2026-12-04T03:54:13Z",
   "submittedBy": "JerryLiu369",
   "publishedAt": "2026-12-04T06:01:45Z",
-  "reviewedAt": "2026-12-04T06:01:45Z",
+  "reviewedAt": "2026-12-07T02:09:34Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4373",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4463",
     "platforms": [
       "desktop",
       "web"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "native-tools",
+        "summary": "The review inspected the plugin source and command arguments. It did not run the external Office and PDF tools."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 05df55c on JerryLiu369/paseo-office-reader, tagged v0.1.1."
+        "summary": "The v0.1.12 tag matches the exact reviewed Git pin."
       },
       {
         "id": "dependencies",
@@ -43,6 +48,10 @@
       {
         "id": "obfuscation",
         "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "archive-limits",
+        "summary": "Preview bounds ZIP expansion and workbook grids, and disables macros before opening documents through Windows Office automation."
       }
     ],
     "capabilities": [

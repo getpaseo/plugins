@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-reply-quote.git",
-    "commit": "c2adefa83d0cbf95426c491d9b8f95b3fd2d61f9",
-    "tag": "v1.1.0"
+    "commit": "7f54552e8769e3fe3c7bdea76238cc742cdc71d5",
+    "tag": "v1.4.4"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-reply-quote",
-    "commit": "c2adefa83d0cbf95426c491d9b8f95b3fd2d61f9"
+    "commit": "7f54552e8769e3fe3c7bdea76238cc742cdc71d5"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:30:04Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-12-02T10:02:26Z",
-  "reviewedAt": "2026-12-05T06:02:21Z",
+  "reviewedAt": "2026-12-07T08:07:39Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4537",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4775",
     "platforms": [
       "desktop",
       "web",
@@ -31,23 +31,37 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The install pin matches the verified v1.1.0 Git tag."
+        "summary": "The install pin matches the verified v1.4.4 Git tag."
       },
       {
         "id": "dependencies",
         "summary": "This release adds no installed dependencies or preparation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "The quote sheet groups more timeline prompts into turns and keeps each agent’s selection in its own sheet."
       }
     ],
     "capabilities": [
       {
         "id": "cap.timeline",
         "label": "Agent timelines",
-        "summary": "Reads the selected agent’s replies from the connected host when the quote sheet opens."
+        "summary": "Reads the selected agent’s replies and prompt events from the connected host when the quote sheet opens."
       },
       {
         "id": "cap.composer",
         "label": "Composer and clipboard",
         "summary": "Inserts selected text into the draft or copies it when requested."
+      },
+      {
+        "id": "cap.agent-list",
+        "label": "Agent list",
+        "summary": "Watches the host agent list to place quote controls in the right workspace."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Host settings",
+        "summary": "Saves follow-up phrases, quote controls and shortcut preferences on the host."
       }
     ]
   }

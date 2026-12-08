@@ -1,14 +1,15 @@
 {
   "id": "liuzq1103/iphone-token-widget",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/liuzq1103/paseo-iphone-token-widget.git",
-    "commit": "af054c9210b4bd9fc8996ecef6414e1e36b8a315",
-    "tag": "v1.2.0"
+    "kind": "npm",
+    "package": "paseo-iphone-token-widget",
+    "version": "1.4.1",
+    "resolved": "https://registry.npmjs.org/paseo-iphone-token-widget/-/paseo-iphone-token-widget-1.4.1.tgz",
+    "integrity": "sha512-F02ci62A0qv4/JB0py3l4Ivm7Nstvzsc7QXkRPAIAxvqgXCJ/9YpZLAB1uI8MqfM9V1lkmSkO6Fp6+3gk7+LtQ=="
   },
   "repository": {
     "url": "https://github.com/liuzq1103/paseo-iphone-token-widget",
-    "commit": "af054c9210b4bd9fc8996ecef6414e1e36b8a315"
+    "commit": "b5f79f8ad9e6a74679db31b9972b02c24542c744"
   },
   "categories": [
     "sidebar",
@@ -18,11 +19,11 @@
   "submittedAt": "2026-12-06T12:10:23Z",
   "submittedBy": "liuzq1103",
   "publishedAt": "2026-12-06T12:10:23Z",
-  "reviewedAt": "2026-12-06T12:10:23Z",
+  "reviewedAt": "2026-12-06T16:02:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4619",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4682",
     "platforms": [
       "desktop",
       "web",
@@ -38,7 +39,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The release tag matches the exact Git tree inspected."
+        "summary": "The published npm archive matches the pinned SHA-512 hash."
       },
       {
         "id": "dependencies",

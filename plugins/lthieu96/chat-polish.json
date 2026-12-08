@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lthieu96/paseo-chat-polish.git",
-    "commit": "68276ed75d31b761c8ee0feabbdedddec28c8026",
-    "tag": "v0.20.1"
+    "commit": "94cbccf4f3eca7c2df65cd4b98ece37702f2a076",
+    "tag": "v0.20.2"
   },
   "repository": {
     "url": "https://github.com/lthieu96/paseo-chat-polish",
-    "commit": "68276ed75d31b761c8ee0feabbdedddec28c8026"
+    "commit": "94cbccf4f3eca7c2df65cd4b98ece37702f2a076"
   },
   "categories": [
     "themes",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-10-15T09:56:56Z",
   "submittedBy": "lthieu96",
   "publishedAt": "2026-10-15T10:09:22Z",
-  "reviewedAt": "2026-12-05T12:00:00Z",
+  "reviewedAt": "2026-12-07T08:13:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/chat.png",
@@ -34,17 +34,17 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4566",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4768",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.20.1 tag matches the pinned Git commit."
+        "summary": "The v0.20.2 tag matches the pinned Git commit."
       },
       {
         "id": "update-diff",
-        "summary": "Existing Mermaid diagrams switch to Pele using the render request from the app's diagram frame.",
-        "details": "Compared v0.20.0 with v0.20.1 in client/web/mermaid.ts and confirmed the production dependency tree is unchanged."
+        "summary": "This update scopes timeline step grouping to each agent and saves only the settings fields a user changed.",
+        "details": "Compared client/steps.ts, client/prefs.ts, selection-copy.ts and shared/diff.ts against v0.20.1. The server and dependency tree are unchanged."
       },
       {
         "id": "dependencies",

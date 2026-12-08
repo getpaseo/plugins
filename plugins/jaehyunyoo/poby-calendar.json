@@ -1,0 +1,59 @@
+{
+  "id": "jaehyunyoo/poby-calendar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JaehyunYoo/poby-calendar.git",
+    "commit": "c57adf28ed3a4bae351c38d9fc3f6d8bb7223e70"
+  },
+  "repository": {
+    "url": "https://github.com/JaehyunYoo/poby-calendar",
+    "commit": "c57adf28ed3a4bae351c38d9fc3f6d8bb7223e70"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T10:09:31Z",
+  "submittedBy": "JaehyunYoo",
+  "publishedAt": "2026-12-07T10:09:31Z",
+  "reviewedAt": "2026-12-07T10:09:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4799",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the reviewed main commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The macOS build compiles the shipped Swift source with system tools and installs no dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.calendar",
+        "label": "Calendar access",
+        "summary": "Reads events from macOS Calendar after permission is granted and from iCal feeds you configure."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "macOS helper",
+        "summary": "Builds and launches a local EventKit helper on the daemon host."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Calendar reminders",
+        "summary": "Sends event details to Paseo notifications when reminders are enabled."
+      }
+    ]
+  }
+}

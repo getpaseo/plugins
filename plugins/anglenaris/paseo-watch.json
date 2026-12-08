@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-watch.git",
-    "commit": "476c7cb5d6be4474bf02662a73c09646ba3d18a8",
-    "tag": "v0.1.6-store",
+    "commit": "bb137e66cd6287cda56a905f8bc3da654efd8b33",
+    "tag": "v0.1.11-store",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-watch",
-    "commit": "476c7cb5d6be4474bf02662a73c09646ba3d18a8"
+    "commit": "bb137e66cd6287cda56a905f8bc3da654efd8b33"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-06T04:06:46Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-12-06T04:06:46Z",
-  "reviewedAt": "2026-12-06T12:02:32Z",
+  "reviewedAt": "2026-12-07T16:05:21.450Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4651",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4825",
     "platforms": [
       "desktop",
       "web"
@@ -35,10 +35,6 @@
     ],
     "passed": [
       {
-        "id": "integrity",
-        "summary": "The store tag matches the reviewed Git commit."
-      },
-      {
         "id": "dependencies",
         "summary": "No runtime packages or preparation commands are declared."
       },
@@ -47,9 +43,12 @@
         "summary": "The Bot can propose tool permission decisions for another agent, and a person decides them in the queue."
       },
       {
+        "id": "integrity",
+        "summary": "The store tag matches the reviewed Git commit and plugin directory."
+      },
+      {
         "id": "changes",
-        "summary": "The update keeps Bot permission decisions as proposals and forwards stall notices to the configured Bot.",
-        "details": "plugin/server/actions.ts and plugin/server/bot.ts"
+        "summary": "Updates sidebar hiding for the Bot workspace and restores rows when they no longer match."
       }
     ],
     "capabilities": [
@@ -59,21 +58,28 @@
         "summary": "Reads attention events and supports replies and task dispatch across authorized Paseo hosts."
       },
       {
-        "id": "cap.files",
-        "label": "Media and local state",
-        "summary": "Opens supported files under the configured media rules and stores queue and Bot state on the daemon host."
-      },
-      {
         "id": "cap.agent",
         "label": "Bot context",
         "summary": "When forwarding is enabled, sends attention events to the configured Bot provider."
+      },
+      {
+        "id": "cap.files",
+        "label": "Media and local state",
+        "summary": "Reads supported files under configured media rules and offers downloads from the media card.",
+        "details": "plugin/server/media.ts checks allowed paths and attachment identity. Forwarded media requires a user load action."
+      },
+      {
+        "id": "cap.daemon-credential",
+        "label": "Local daemon access",
+        "summary": "Authenticates to the local daemon before opening a media route to a connected host.",
+        "details": "plugin/server/peer-rpc.ts sends the local credential to loopback only. The peer handshake omits it."
       }
     ]
   },
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/476c7cb5d6be4474bf02662a73c09646ba3d18a8/plugin/assets/preview-queue.png",
-      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/476c7cb5d6be4474bf02662a73c09646ba3d18a8/plugin/assets/preview-patrol.png"
+      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-queue.png",
+      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-patrol.png"
     ]
   }
 }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JoeHutchinson/paseo-a2ui.git",
-    "commit": "ec49e3dbc2af240fa33d787e2dbd844f447737b2"
+    "commit": "82f3a2be3f3323ab701bb192ea002c7c64cbdda0"
   },
   "repository": {
     "url": "https://github.com/JoeHutchinson/paseo-a2ui",
-    "commit": "ec49e3dbc2af240fa33d787e2dbd844f447737b2"
+    "commit": "82f3a2be3f3323ab701bb192ea002c7c64cbdda0"
   },
   "categories": [
     "extras",
@@ -16,5 +16,43 @@
   "submittedAt": "2026-11-25T12:01:14Z",
   "submittedBy": "JoeHutchinson",
   "publishedAt": "2026-11-25T12:01:14Z",
-  "reviewedAt": "2026-11-25T12:01:14Z"
+  "reviewedAt": "2026-12-07T20:00:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4848",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The exact Git commit was fetched and compared with the previous catalog pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The release has no install command or production dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The table renderer and its data handling are readable source code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-messages",
+        "label": "Agent messages",
+        "summary": "Renders agent-provided interfaces and sends selected form values when the user presses an action button."
+      },
+      {
+        "id": "cap.network",
+        "label": "External images and links",
+        "summary": "Loads agent-provided HTTPS images and opens external links on user action."
+      }
+    ]
+  }
 }

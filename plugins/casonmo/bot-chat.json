@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "db9db85091608611905ca66ade5a7f3599841575"
+    "commit": "9a1efdf704ce9e7e0ee9bc72dc91b08952cfc1e5"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "db9db85091608611905ca66ade5a7f3599841575"
+    "commit": "9a1efdf704ce9e7e0ee9bc72dc91b08952cfc1e5"
   },
   "categories": [
     "sidebar",
@@ -16,22 +16,27 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-05T04:09:45Z",
+  "reviewedAt": "2026-12-07T10:06:55Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4442",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4789",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "room-cleanup",
+        "summary": "Cleanup still runs if saving its retry queue fails, so a failed operation may need manual cleanup."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins the final Git revision requested for Bot Chat 0.8.4."
+        "summary": "The registry pins the submitted Git revision for Bot Chat 0.8.7."
       },
       {
         "id": "dependencies",
@@ -43,7 +48,7 @@
       },
       {
         "id": "changes",
-        "summary": "This update saves drafts per device and returns a room handoff result to the requesting bot."
+        "summary": "Accepted room proposals retry unfinished cleanup when Bot Chat becomes visible again."
       }
     ],
     "capabilities": [
@@ -51,7 +56,7 @@
         "id": "cap.agents",
         "label": "Runs bot agents",
         "summary": "Starts and manages Paseo agents for each bot, room topic and routine, and archives a bot's or room's chats when you delete it.",
-        "details": "index.server.ts and server/; room task tools in server/tools/tasks.ts; chat archiving on delete in client/bots/bot-actions.ts and useRoomActions.ts. server/handoff-notifications.ts queues room handoff results for the requesting bot and checks bot and topic membership before delivery."
+        "details": "index.server.ts and server/; room task tools in server/tools/tasks.ts; chat archiving on delete in client/bots/bot-actions.ts and useRoomActions.ts. server/handoff-notifications.ts queues room handoff results for the requesting bot and checks bot and topic membership before delivery. The accepted room deletion path in client/chat/stream/ProposalCard.tsx clears that room’s tasks and attempts to archive its member agents."
       },
       {
         "id": "cap.filesystem",

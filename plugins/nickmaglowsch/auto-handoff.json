@@ -1,0 +1,65 @@
+{
+  "id": "nickmaglowsch/auto-handoff",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/nickmaglowsch/paseo-auto-handoff.git",
+    "commit": "db22e4d09eda2769cc327e7b00ce47d6f27b5c85"
+  },
+  "repository": {
+    "url": "https://github.com/nickmaglowsch/paseo-auto-handoff",
+    "commit": "db22e4d09eda2769cc327e7b00ce47d6f27b5c85"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T18:19:31Z",
+  "submittedBy": "nickmaglowsch",
+  "publishedAt": "2026-12-08T02:09:35Z",
+  "reviewedAt": "2026-12-08T02:09:35Z",
+  "listing": {
+    "description": "Give long Paseo agent sessions a fresh context and a briefing when they reach a token limit you choose."
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4502",
+    "notes": [
+      {
+        "id": "handoff-timing",
+        "summary": "A message sent just before Claude clears its context can stay in the visible timeline while falling outside the saved briefing."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the exact Git tree reviewed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The artifact declares no build command or production dependencies."
+      },
+      {
+        "id": "filesystem",
+        "summary": "The handoff keeps existing ignore rules and checks the real note path before reading it."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace briefing",
+        "summary": "Stores a briefing for the successor in the agent workspace."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent handoff",
+        "summary": "Clears the context of a compatible Claude session or starts a successor in the same workspace."
+      },
+      {
+        "id": "cap.network",
+        "label": "Configured agent providers",
+        "summary": "Sends recent timeline entries to the configured note writer when you select a different model for that role."
+      }
+    ]
+  }
+}

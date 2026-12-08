@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/csteeg/paseo-remote-sessions.git",
-    "commit": "05fd0bb0da477cc0c9490cdaac2dd6e09f81056f",
-    "tag": "v0.1.2"
+    "commit": "73f09ec99a1df27b91c36bbe6f97a908da1f79bc",
+    "tag": "v0.1.3"
   },
   "repository": {
     "url": "https://github.com/csteeg/paseo-remote-sessions",
-    "commit": "05fd0bb0da477cc0c9490cdaac2dd6e09f81056f"
+    "commit": "73f09ec99a1df27b91c36bbe6f97a908da1f79bc"
   },
   "categories": [
     "providers",
@@ -18,16 +18,16 @@
   "submittedAt": "2026-12-05T12:45:48Z",
   "submittedBy": "csteeg",
   "publishedAt": "2026-12-07T20:07:27Z",
-  "reviewedAt": "2026-12-07T20:07:27Z",
+  "reviewedAt": "2026-12-08T08:30:00Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/csteeg/paseo-remote-sessions/05fd0bb0da477cc0c9490cdaac2dd6e09f81056f/assets/listing-02-settings.png"
+      "https://raw.githubusercontent.com/csteeg/paseo-remote-sessions/73f09ec99a1df27b91c36bbe6f97a908da1f79bc/assets/listing-02-settings.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4570",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4914",
     "platforms": [
       "desktop",
       "web",

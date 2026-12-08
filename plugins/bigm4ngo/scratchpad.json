@@ -1,0 +1,67 @@
+{
+  "id": "bigm4ngo/scratchpad",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/bigm4ngo/paseo-scratchpad.git",
+    "commit": "50dd047ae5fd2d3f7926aef3b4315968f9687c1c"
+  },
+  "repository": {
+    "url": "https://github.com/bigm4ngo/paseo-scratchpad",
+    "commit": "50dd047ae5fd2d3f7926aef3b4315968f9687c1c"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-08T08:05:30Z",
+  "submittedBy": "bigm4ngo",
+  "publishedAt": "2026-12-08T08:05:30Z",
+  "reviewedAt": "2026-12-08T08:05:30Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4910",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest, entry files and assets the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies and no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Paseo CLI",
+        "summary": "Runs the local paseo CLI to permanently delete expired sessions.",
+        "details": "server/cli.ts calls execCommand(resolved, [..., \"agent\", \"delete\", id, \"--json\"]) without a shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local plugin data",
+        "summary": "Stores session records under the Paseo home directory and deletes only its own isolated session folders.",
+        "details": "server/store.ts writes plugin-data/paseo-scratchpad/state.json; server/sessions.ts safeRemoveOwnedDir checks the path with isSafeOwnedDir before rm."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent lifecycle",
+        "summary": "Creates, archives and deletes agents it tracks, based on timers the user sets.",
+        "details": "server/sessions.ts sweep archives idle sessions and deletes archived ones after the retention period."
+      }
+    ]
+  }
+}

@@ -20,11 +20,11 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-08T02:11:29Z",
+  "reviewedAt": "2026-12-08T14:12:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4845",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4964",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.6.1 and 2.7.1 tarballs match the registry pins and npm SHA-512 metadata."
+        "summary": "The 2.7.1 and 2.7.2 tarballs match the registry pins and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -62,8 +62,8 @@
       {
         "id": "cap.credentials",
         "label": "Credentials",
-        "summary": "Uses your GitHub CLI, Graphite CLI and gcloud sign-ins and the Paseo daemon password, only for those services and the local daemon.",
-        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts)."
+        "summary": "Uses your GitHub CLI, Graphite CLI and gcloud sign-ins and the Paseo daemon password or local credential, only for those services and the local daemon.",
+        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts). The local credential is read from <PASEO_HOME>/local-credential only while paseo.pid shows that daemon listening at the address the plugin dials (server/daemon-url.mjs)."
       },
       {
         "id": "cap.subprocesses",

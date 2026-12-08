@@ -1,0 +1,71 @@
+{
+  "id": "wangfh5/homebot",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wangfh5/paseo-homebot.git",
+    "commit": "cf8cd5e82273961f1bb7ff12bf03b20b3633b9b4"
+  },
+  "repository": {
+    "url": "https://github.com/wangfh5/paseo-homebot",
+    "commit": "cf8cd5e82273961f1bb7ff12bf03b20b3633b9b4"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-08T14:07:08Z",
+  "submittedBy": "wangfh5",
+  "publishedAt": "2026-12-08T14:07:08Z",
+  "reviewedAt": "2026-12-08T14:07:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4967",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit exists on the source repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step and no runtime dependencies; the plugin uses only host-provided libraries."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All code is readable TypeScript."
+      },
+      {
+        "id": "overview",
+        "summary": "The author OVERVIEW.md and its zh-CN translation are present."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Bot folders",
+        "summary": "Creates and edits bot folders you choose, writing soul, memory, skills and settings template files and a local Claude settings file.",
+        "details": "server/home.ts only creates missing files, never overwrites existing ones, and can undo a failed create."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Bot chat setup",
+        "summary": "Adds the bot rules and memory index to chats opened in a bot folder, and pre-approves starting worker agents for bot chats.",
+        "details": "server/hooks.ts adds prompt text on chat open; .claude/settings.json allows mcp__paseo__create_agent and list_profiles."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Memory tidy-up",
+        "summary": "Can run a nightly or weekly memory tidy-up for a bot when you turn it on.",
+        "details": "server/tidy-schedule.ts and server/tidy.ts use Paseo schedules and agents."
+      }
+    ]
+  }
+}

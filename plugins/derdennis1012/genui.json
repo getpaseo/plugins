@@ -1,0 +1,63 @@
+{
+  "id": "derdennis1012/genui",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/derdennis1012/paseo-genui.git",
+    "commit": "1dd98f382e68b0ec806fe4e97dd573b363a32024"
+  },
+  "repository": {
+    "url": "https://github.com/derdennis1012/paseo-genui",
+    "commit": "1dd98f382e68b0ec806fe4e97dd573b363a32024"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-08T14:04:35Z",
+  "submittedBy": "derdennis1012",
+  "publishedAt": "2026-12-08T14:04:35Z",
+  "reviewedAt": "2026-12-08T14:04:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4970",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v1.0.0 tag resolves to the pinned commit, which is also the current main."
+      },
+      {
+        "id": "dependencies",
+        "summary": "There is no install step and no runtime dependencies; the packaged plugin uses only host-provided libraries."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All code is readable TypeScript."
+      },
+      {
+        "id": "overview",
+        "summary": "The author's OVERVIEW.md explains the tool, settings and the network behaviour."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Image and link previews",
+        "summary": "The daemon fetches images, page preview images and OpenStreetMap tiles for URLs an agent puts in a view, from public web addresses only.",
+        "details": "server/fetch.ts and server/ssrf.ts: GET only, no cookies or credentials, private and reserved addresses refused at connect time and after redirects, 3 MB and 8 second limits, PNG/JPEG/GIF/WebP only."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "show_ui tool",
+        "summary": "Gives agents a show_ui tool that writes a native view into the chat timeline.",
+        "details": "server/tool.ts appends a view row to the calling agent's timeline. View buttons can open a link, send a prompt to the same agent, or copy text."
+      }
+    ]
+  }
+}

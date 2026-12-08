@@ -1,0 +1,68 @@
+{
+  "id": "simonzhangiter/bot-teams",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SimonZhangITer/paseo-bot-teams.git",
+    "commit": "f61d684262e5f4e0423132b36fa71082342dc653"
+  },
+  "repository": {
+    "url": "https://github.com/SimonZhangITer/paseo-bot-teams",
+    "commit": "f61d684262e5f4e0423132b36fa71082342dc653"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-08T01:54:56Z",
+  "submittedBy": "SimonZhangITer",
+  "publishedAt": "2026-12-08T02:03:27Z",
+  "reviewedAt": "2026-12-08T02:03:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4861",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The record pins the exact Git tree reviewed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The artifact declares no build command or production dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The runtime ships readable TypeScript and JavaScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Bot and task data",
+        "summary": "Reads bot settings, bot memory, and task data to populate the team sidebar."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Local companion bridges",
+        "summary": "Uses local companion-plugin credentials to access bot tools and update linked tasks."
+      },
+      {
+        "id": "cap.network",
+        "label": "Configured agent providers",
+        "summary": "Sends prompts, bot instructions, and bot memory excerpts through Paseo to the configured agent provider."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git for requested worktree operations and can call the Paseo CLI to synchronize agent labels."
+      }
+    ]
+  }
+}

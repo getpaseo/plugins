@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:30:04Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-12-02T10:02:26Z",
-  "reviewedAt": "2026-12-07T08:07:39Z",
+  "reviewedAt": "2026-12-08T20:10:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4775",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4882",
     "platforms": [
       "desktop",
       "web",
@@ -31,37 +31,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The install pin matches the verified v1.4.4 Git tag."
+        "summary": "The release tag v1.4.6 matches the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "This release adds no installed dependencies or preparation commands."
-      },
-      {
-        "id": "changes",
-        "summary": "The quote sheet groups more timeline prompts into turns and keeps each agent’s selection in its own sheet."
+        "summary": "The plugin declares no installation commands or runtime dependencies."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.timeline",
-        "label": "Agent timelines",
-        "summary": "Reads the selected agent’s replies and prompt events from the connected host when the quote sheet opens."
-      },
-      {
         "id": "cap.composer",
-        "label": "Composer and clipboard",
-        "summary": "Inserts selected text into the draft or copies it when requested."
-      },
-      {
-        "id": "cap.agent-list",
-        "label": "Agent list",
-        "summary": "Watches the host agent list to place quote controls in the right workspace."
-      },
-      {
-        "id": "cap.settings",
-        "label": "Host settings",
-        "summary": "Saves follow-up phrases, quote controls and shortcut preferences on the host."
+        "label": "Composer text",
+        "summary": "Inserts quoted reply text into the composer when you choose Quote.",
+        "details": "client/quote-sheet.tsx and client/insert.ts read the selected assistant reply and write it into the composer; index.client.tsx subscribes to agents, including background workspaces, to place the button."
       }
     ]
   }

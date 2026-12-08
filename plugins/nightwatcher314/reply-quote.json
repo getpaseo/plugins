@@ -31,19 +31,37 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The release tag v1.4.6 matches the pinned Git commit."
+        "summary": "The install pin matches the verified v1.4.6 Git tag."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin declares no installation commands or runtime dependencies."
+        "summary": "This release adds no installed dependencies or preparation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "The quote sheet drops nested scroll views on compact screens, and the agent subscriptions now include background workspaces."
       }
     ],
     "capabilities": [
       {
+        "id": "cap.timeline",
+        "label": "Agent timelines",
+        "summary": "Reads the selected agent’s replies and prompt events from the connected host when the quote sheet opens."
+      },
+      {
         "id": "cap.composer",
-        "label": "Composer text",
-        "summary": "Inserts quoted reply text into the composer when you choose Quote.",
-        "details": "client/quote-sheet.tsx and client/insert.ts read the selected assistant reply and write it into the composer; index.client.tsx subscribes to agents, including background workspaces, to place the button."
+        "label": "Composer and clipboard",
+        "summary": "Inserts selected text into the draft or copies it when requested."
+      },
+      {
+        "id": "cap.agent-list",
+        "label": "Agent list",
+        "summary": "Watches the host agent list to place quote controls in the right workspace."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Host settings",
+        "summary": "Saves follow-up phrases, quote controls and shortcut preferences on the host."
       }
     ]
   }

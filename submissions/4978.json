@@ -1,0 +1,16 @@
+{
+  "issue": 4978,
+  "title": "Update Paseo Side Chat to 7b1842f (answers in the user's language)",
+  "submittedBy": "djbclark",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/Moyf/paseo-sidechat",
+    "ref": "7b1842ff6ad18c1995680c37e0d5c74a9b58c9ad"
+  },
+  "categories": [
+    "daemon-management",
+    "orchestration",
+    "sidebar",
+    "utils"
+  ]
+}

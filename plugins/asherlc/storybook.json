@@ -1,0 +1,20 @@
+{
+  "id": "asherlc/storybook",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Asherlc/paseo-plugins.git",
+    "commit": "11bbde1c5b80369a7e80bd52276d469f685e9f1d",
+    "pluginPath": "plugins/storybook"
+  },
+  "repository": {
+    "url": "https://github.com/Asherlc/paseo-plugins",
+    "commit": "11bbde1c5b80369a7e80bd52276d469f685e9f1d"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-01T20:09:01Z",
+  "submittedBy": "Asherlc",
+  "publishedAt": "2026-12-01T22:03:23Z",
+  "reviewedAt": "2026-12-01T22:03:23Z"
+}

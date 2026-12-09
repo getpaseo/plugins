@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-goal",
-    "version": "0.1.17",
-    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.17.tgz",
-    "integrity": "sha512-sBYprKw4ylX3klZiMb6fSzseeV7YIEU8hFPKtCfMeCmrlqBVX3RcnnkjZ8JgC5NgD47PXZTkgCAkK5LSeQSdvA=="
+    "version": "0.1.18",
+    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.18.tgz",
+    "integrity": "sha512-Q0VPuevFUht5d18B2kyn8rK4OdWdHnsFSW7E6NXHN2WL0icYR/yNH2/RS5C1A5szieNBFQyAJZqNk7wZ9GYlgA=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-codex-goal",
-    "commit": "ab58194d431c55b5e3abc56080e7fc8bbbf93dff"
+    "commit": "a4f9ab75b34dd6c3ed241fc287241720977453e0"
   },
   "categories": [
     "utils"
@@ -17,48 +17,5 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-08T14:35:00Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4958",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The 0.1.16 and 0.1.17 tarballs match the pinned SHA-512 hashes and npm metadata."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The shipped shrinkwrap is unchanged apart from the version, and there is no install-time script."
-      },
-      {
-        "id": "changes",
-        "summary": "The update adds a current-task progress note to the goal tool and panel, and revises the overviews and screenshots.",
-        "details": "Compared index.server.ts, package.json, paseo-plugin.json, npm-shrinkwrap.json and the docs. The new code stores the note in agent metadata after checking the goal ID and session; it adds no network, subprocess or file access."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.filesystem",
-        "label": "Codex goal data",
-        "summary": "Reads the local Codex goal database, current Claude Code transcript, and Antigravity conversation timeline."
-      },
-      {
-        "id": "cap.network",
-        "label": "OpenCode server",
-        "summary": "Reads and applies goal changes through the explicitly configured OpenCode server."
-      },
-      {
-        "id": "cap.agent-tools",
-        "label": "Agent tools",
-        "summary": "Offers a Paseo MCP tool to manage the current session’s goal and stores unfinished objectives for provider handoff."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Codex app server",
-        "summary": "Starts the configured Codex executable to transfer a paused or blocked goal into an empty Codex session.",
-        "details": "server/codex-handoff.ts starts the app server with configured provider arguments and environment and passes goal text as JSON over stdin."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-09T02:45:47Z"
 }

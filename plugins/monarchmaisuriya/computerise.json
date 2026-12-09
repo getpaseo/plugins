@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "55614f3c06e844e519e78bf761c8881e23d3a480",
-    "tag": "v0.13.1"
+    "commit": "b386412feb5bda2af8058bcfb1ba4e0fb53246ed",
+    "tag": "v0.13.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "55614f3c06e844e519e78bf761c8881e23d3a480"
+    "commit": "b386412feb5bda2af8058bcfb1ba4e0fb53246ed"
   },
   "categories": [
     "extras"
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-release-review",
-        "summary": "Patch release 0.13.1 awaits independent registry review; prior approval does not cover this pin."
+        "summary": "Release 0.13.2 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
       }
     ],
     "passed": [],

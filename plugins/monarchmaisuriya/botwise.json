@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "1682aa4b427f7ab0c75c2847dbef01a82ee5d3f6",
-    "tag": "v2.17.2"
+    "commit": "b4539fbad37a2a9a75c0d719dfcb3cfadc0d22c2",
+    "tag": "v2.17.3"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "1682aa4b427f7ab0c75c2847dbef01a82ee5d3f6"
+    "commit": "b4539fbad37a2a9a75c0d719dfcb3cfadc0d22c2"
   },
   "categories": [
     "orchestration",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-release-review",
-        "summary": "Patch release 2.17.2 awaits independent registry review; prior approval does not cover this pin."
+        "summary": "Release 2.17.3 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
       }
     ],
     "passed": [],

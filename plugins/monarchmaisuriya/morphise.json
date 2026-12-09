@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "c314cf3569cb06982afe213443772864b819ef9d",
-    "tag": "v0.134.2"
+    "commit": "388f63b51610437a3cb4e67ae0c5dd92b3f96d08",
+    "tag": "v0.134.3"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "c314cf3569cb06982afe213443772864b819ef9d"
+    "commit": "388f63b51610437a3cb4e67ae0c5dd92b3f96d08"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-release-review",
-        "summary": "Patch release 0.134.2 awaits independent registry review; prior approval does not cover this pin."
+        "summary": "Release 0.134.3 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
       }
     ],
     "passed": [],

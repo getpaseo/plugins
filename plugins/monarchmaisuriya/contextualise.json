@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
-    "commit": "d93948e48237763716c9a94eb564ed4b04faef59",
-    "tag": "v0.39.3"
+    "commit": "7f0d4ef2ac570876f7851cfcebbd8655ad571325",
+    "tag": "v0.39.4"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
-    "commit": "d93948e48237763716c9a94eb564ed4b04faef59"
+    "commit": "7f0d4ef2ac570876f7851cfcebbd8655ad571325"
   },
   "categories": [
     "extras",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-release-review",
-        "summary": "Patch release 0.39.3 awaits independent registry review; prior approval does not cover this pin."
+        "summary": "Release 0.39.4 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
       }
     ],
     "passed": [],

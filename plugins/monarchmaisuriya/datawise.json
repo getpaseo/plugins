@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/datawise-paseo-plugin.git",
-    "commit": "8bbcea49b5216ca88f4c943f9ad12f156661b761",
-    "tag": "v0.8.1"
+    "commit": "e99085d1c67abac703519b0d584faae60720498a",
+    "tag": "v0.8.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/datawise-paseo-plugin",
-    "commit": "8bbcea49b5216ca88f4c943f9ad12f156661b761"
+    "commit": "e99085d1c67abac703519b0d584faae60720498a"
   },
   "categories": [
     "workspaces",
@@ -25,7 +25,7 @@
     "notes": [
       {
         "id": "pending-release-review",
-        "summary": "Patch release 0.8.1 awaits independent registry review; prior approval does not cover this pin."
+        "summary": "Release 0.8.2 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "3a8f29b1a70dbe2850709ed3022bfc06af80270f",
-    "tag": "v0.17.2"
+    "commit": "8e2d7010ad8a7440c320fae8015070d1e6372557",
+    "tag": "v0.17.3"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "3a8f29b1a70dbe2850709ed3022bfc06af80270f"
+    "commit": "8e2d7010ad8a7440c320fae8015070d1e6372557"
   },
   "categories": [
     "extras"
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-release-review",
-        "summary": "Patch release 0.17.2 awaits independent registry review; prior approval does not cover this pin."
+        "summary": "Release 0.17.3 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
       }
     ],
     "passed": [],

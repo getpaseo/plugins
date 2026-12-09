@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-fanframe.git",
-    "commit": "7c24c9164eba63238e7b15ce655691ffe7d5d693"
+    "commit": "1c50a62ccd72f0a2e0b223265cf87a74c040d6cf",
+    "tag": "v0.3.6"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-fanframe",
-    "commit": "7c24c9164eba63238e7b15ce655691ffe7d5d693"
+    "commit": "1c50a62ccd72f0a2e0b223265cf87a74c040d6cf"
   },
   "categories": [
     "themes",
@@ -17,5 +18,51 @@
   "submittedAt": "2026-11-25T02:25:51Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-11-25T02:25:51Z",
-  "reviewedAt": "2026-11-25T02:25:51Z"
+  "reviewedAt": "2026-12-09T08:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5071",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.3.6 resolves to the pinned commit 1c50a62, a descendant of the previous pin 7c24c91."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step; package.json lists only devDependencies and the lockfile resolves only from registry.npmjs.org.",
+        "details": "The new build script only runs a node test that compiles a scratch copy with esbuild; the plugin manifest declares no build."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds a Status-by-Project sidebar view, ordered media and charts, general file transfer, and an opt-in action to open Markdown file links in the system default app; no new network destinations.",
+        "details": "server/open-file.ts spawns xdg-open/open/explorer.exe with an argument array (no shell) only after realpath containment in the workspace or user-configured directories; executable and script extensions are revealed in the file manager instead of launched. server/cross-file.ts stores uploads under $PASEO_HOME with 0600 permissions."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Opens a clicked file or folder with the operating system's default app.",
+        "details": "server/open-file.ts launchDetached() runs xdg-open, open or explorer.exe with the resolved path as a single argument."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads files inside the workspace to show media and stores transferred files under the Paseo home directory.",
+        "details": "server/cross-file.ts, server/cross-image.ts and index.server.ts read and write under PASEO_HOME or the workspace."
+      }
+    ]
+  }
 }

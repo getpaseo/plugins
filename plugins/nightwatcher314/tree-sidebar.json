@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "4afc82406ff01e8cee037678367710f6c1870c2c",
-    "tag": "v0.16.0"
+    "commit": "6fbb474339563d4ce9718f15c1f4afb221320436",
+    "tag": "v0.17.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "4afc82406ff01e8cee037678367710f6c1870c2c"
+    "commit": "6fbb474339563d4ce9718f15c1f4afb221320436"
   },
   "categories": [
     "sidebar",
@@ -22,7 +22,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5056",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5094",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 4afc824 matches the v0.16.0 Git tag and descends from the previous pin."
+        "summary": "Tag v0.17.0 resolves to the reviewed commit 6fbb474, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
@@ -72,5 +72,5 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-09T09:50:00Z"
+  "reviewedAt": "2026-12-09T14:15:54Z"
 }

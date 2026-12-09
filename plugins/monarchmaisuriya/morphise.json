@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "d0830455b6ca30d56b677dfcc2b53d2495b888b6",
-    "tag": "v0.137.1"
+    "commit": "5cf5539db10f5524b9c81cfdd00ccc213441fddb",
+    "tag": "v0.138.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "d0830455b6ca30d56b677dfcc2b53d2495b888b6"
+    "commit": "5cf5539db10f5524b9c81cfdd00ccc213441fddb"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Patch release 0.137.1 awaits independent registry review. Keeps completed answers' published HTML and output images visible while follow-up prompts run, with source-turn ownership and target-aware historical lookup that retains rewind/replacement invalidation. Successful HTML publications use lasting source storage, and surviving legacy cached HTML is preserved before cleanup; unpublished previews remain temporary. Deleted or unavailable external image sources cannot be restored. Existing MCP manager capability disclosures remain applicable."
+        "summary": "Feature release 0.138.0 awaits independent registry review. MCP Inventory is now the default view, grouping known native user/project provider configuration declarations and Morphise-managed assignments by provider. Discovery uses bounded read-only configuration reads and returns declaration metadata without raw credential values. Configured state is not live connection, authentication or tool availability; partial and unsupported coverage remain explicit. Discovery does not execute commands, expand credential references or probe endpoints. Managed MCP editing and launch behavior remain separate."
       }
     ],
     "passed": [],
@@ -68,8 +68,8 @@
       {
         "id": "cap.filesystem",
         "label": "Local data",
-        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders.",
-        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise (including provider-checks.json, page previews kept 24 hours, and pages published from a preview)."
+        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders. MCP Inventory also reads known native provider user/project configuration sources on the selected host, with bounded read-only inspection that returns names, transport, source/scope and configured state rather than raw configuration or credential values; live connection state is unknown.",
+        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise (including provider-checks.json, page previews kept 24 hours, and pages published from a preview). server/mcp-manager/inventory.ts establishes selected-host provider/workspace context; native-inventory.ts reads known configuration sources with byte, source, object-complexity and time limits, without commands, credential-reference expansion or endpoint probes. Server parser dependencies are pinned directly to smol-toml 1.9.1 and json5 2.2.3 in package.json."
       }
     ]
   }

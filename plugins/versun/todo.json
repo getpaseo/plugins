@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-todo.git",
-    "commit": "7cba1352e436905f69d0b440993c59928f3178df",
-    "tag": "v0.5.1"
+    "commit": "c8b3c7f12be1e97a9c9e31487e5f4b95353c643c",
+    "tag": "v0.6.0"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-todo",
-    "commit": "7cba1352e436905f69d0b440993c59928f3178df"
+    "commit": "c8b3c7f12be1e97a9c9e31487e5f4b95353c643c"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-16T12:56:20Z",
   "submittedBy": "versun",
   "publishedAt": "2026-11-16T13:01:30Z",
-  "reviewedAt": "2026-12-06T04:02:06.637Z",
+  "reviewedAt": "2026-12-09T03:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.5.1 matches the reviewed Git commit."
+        "summary": "Tag v0.6.0 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
@@ -39,8 +39,8 @@
       },
       {
         "id": "update",
-        "summary": "This update changes how the task popover is displayed.",
-        "details": "client/todo.tsx measures placement and client/web.ts hides the duplicate host overlay and restores its styles when the popover closes."
+        "summary": "This update moves the composer pill to Paseo 0.20's declarative pill API and removes the web overlay-hiding workaround.",
+        "details": "client/web.ts no longer hides or restyles host overlay nodes; the paper card delete is now a direct two-step action. No new file, network or process access."
       }
     ],
     "capabilities": [
@@ -55,6 +55,6 @@
         "summary": "Sends scheduled task reminders through Paseo notifications."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4621"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5014"
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "4f9a3a41055fd899aaef1f2e0f6ffa1168e05c1a",
-    "tag": "v0.4.0"
+    "commit": "cc558a14a7cde4bc05d3a2ca390a5fc04ded3095",
+    "tag": "v0.4.4"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "4f9a3a41055fd899aaef1f2e0f6ffa1168e05c1a"
+    "commit": "cc558a14a7cde4bc05d3a2ca390a5fc04ded3095"
   },
   "categories": [
     "sidebar",
@@ -29,56 +29,6 @@
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-memory.png",
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-skills.png",
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-schedules.png"
-    ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4971",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The v0.4.0 Git tag resolves to the pinned commit."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The npm lockfile pins every dependency to registry.npmjs.org with integrity hashes, and the install runs with scripts disabled and dev dependencies omitted."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The runtime changes are readable TypeScript."
-      },
-      {
-        "id": "mail-review",
-        "summary": "Sending mail needs a review confirmation unless the user grants an exemption."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.network",
-        "label": "Mailbox connections",
-        "summary": "When you connect a mailbox, talks to your IMAP and SMTP servers, or to Microsoft sign-in and Microsoft Graph for Outlook and Microsoft 365, and honours the host's proxy settings.",
-        "details": "server/mail-imap.ts, server/mail-send.ts, server/mail-graph.ts and server/mail-http.ts. Microsoft sign-in uses the device code flow against login.microsoftonline.com."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Mailbox credentials",
-        "summary": "Keeps mailbox passwords or tokens, synced mail state and send reviews in the plugin data folder on the host.",
-        "details": "server/mail-connections.ts stores secrets through server/json-file.ts, which writes with owner-only 0600 permissions."
-      },
-      {
-        "id": "cap.mail",
-        "label": "Mailbox access for bots",
-        "summary": "Lets Bots you authorise search, read, draft and send mail from your connected mailboxes and start event tasks on incoming mail.",
-        "details": "Per-bot, per-folder grants in server/mail-connections.ts; sends in server/mail-send.ts wait for your confirmation unless an exemption is granted."
-      }
     ]
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "5cf5539db10f5524b9c81cfdd00ccc213441fddb",
-    "tag": "v0.138.0"
+    "commit": "f81ed757b615e0fd8f2608bce857e583ade8594a",
+    "tag": "v0.139.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "5cf5539db10f5524b9c81cfdd00ccc213441fddb"
+    "commit": "f81ed757b615e0fd8f2608bce857e583ade8594a"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.138.0 awaits independent registry review. MCP Inventory is now the default view, grouping known native user/project provider configuration declarations and Morphise-managed assignments by provider. Discovery uses bounded read-only configuration reads and returns declaration metadata without raw credential values. Configured state is not live connection, authentication or tool availability; partial and unsupported coverage remain explicit. Discovery does not execute commands, expand credential references or probe endpoints. Managed MCP editing and launch behavior remain separate."
+        "summary": "Feature release 0.139.0 awaits independent registry review. The MCP servers screen lists and edits connected providers' own known MCP configuration files for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Copilot CLI, Antigravity and Muse Code. User-requested changes affect MCP server entries and on/off lists, with backups before overwriting existing files and revision checks that refuse stale writes. Secret environment/header values stay on the daemon. Configuration management does not execute commands or contact servers; configured state is not live connection status."
       }
     ],
     "passed": [],
@@ -32,8 +32,8 @@
       {
         "id": "cap.mcp",
         "label": "Managed MCP servers",
-        "summary": "Stores host-local Model Context Protocol (MCP) definitions and private environment/header values. At interactive, non-background agent opens, supplies enabled definitions to explicitly assigned providers: stdio commands can launch local processes with saved environment values, while HTTP/SSE connections use configured destinations and headers. Private values are not returned to the app; they are supplied to the selected provider's MCP configuration.",
-        "details": "server/mcp-manager/register.ts registers agent.open.before and injects command/args/env or url/headers; server/mcp-manager/store.ts stores servers.json under $PASEO_HOME/plugin-data/morphise/mcp and returns only env/header key names to the app; shared/mcp-manager.ts defines the write-only secret patch and transport contracts. No native CLI configuration edits, connection probes or OAuth gateway."
+        "summary": "Manages Model Context Protocol (MCP) server entries in known native provider configuration files; private environment/header values stay on the daemon and only their key names return to the app. Earlier Morphise-managed definitions continue reaching explicitly assigned providers at interactive, non-background agent opens until moved into provider files. Those legacy stdio definitions can launch local processes through the provider; native configuration editing itself runs no commands or connection probes.",
+        "details": "server/mcp-manager/register.ts registers native configuration read/save/delete/toggle and legacy migration handlers, retaining agent.open.before for earlier stored definitions. native-config.ts edits native MCP entries and on/off lists; store.ts retains earlier definitions under $PASEO_HOME/plugin-data/morphise/mcp. Secret values are retained server-side when the app submits keep-value markers. No OAuth gateway."
       },
       {
         "id": "cap.ui",
@@ -68,8 +68,8 @@
       {
         "id": "cap.filesystem",
         "label": "Local data",
-        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders. MCP Inventory also reads known native provider user/project configuration sources on the selected host, with bounded read-only inspection that returns names, transport, source/scope and configured state rather than raw configuration or credential values; live connection state is unknown.",
-        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise (including provider-checks.json, page previews kept 24 hours, and pages published from a preview). server/mcp-manager/inventory.ts establishes selected-host provider/workspace context; native-inventory.ts reads known configuration sources with byte, source, object-complexity and time limits, without commands, credential-reference expansion or endpoint probes. Server parser dependencies are pinned directly to smol-toml 1.9.1 and json5 2.2.3 in package.json."
+        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders. Reads and writes known provider MCP configuration files in the selected host's user home and registered project folders, changing only user-edited MCP server entries and on/off lists. Backs up existing files before writing and refuses stale writes when file revisions change. Secret environment/header values stay on the daemon. Configuration management runs no commands or server probes; configured state does not establish live connections.",
+        "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise retain plugin data and caches. server/mcp-manager/sources.ts identifies known native configuration files; native-config.ts scopes entry/list edits; documents.ts performs bounded reads, revision checks, backups under $PASEO_HOME/plugin-data/morphise/mcp-backups and atomic file replacement. Direct parser dependencies in package.json are jsonc-parser 3.3.1 and @decimalturn/toml-patch 3.3.5; json5 and smol-toml were removed."
       }
     ]
   }

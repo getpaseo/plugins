@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "3463dc40ff75287bdad44d2f37fde669e99e3d5d",
-    "tag": "v0.144.0"
+    "commit": "ad5f8bee2a744a9d84700eae05b944bfc381e26f",
+    "tag": "v0.145.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "3463dc40ff75287bdad44d2f37fde669e99e3d5d"
+    "commit": "ad5f8bee2a744a9d84700eae05b944bfc381e26f"
   },
   "categories": [
     "sidebar",
@@ -44,8 +44,8 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs commands you start with /run or a Run button in the chat's folder, opens files you choose in an installed editor, and calls the paseo, gh, git and provider command-line tools. MCP status reads run claude mcp list from an empty temporary folder, opencode mcp list from the user's home folder, and codex app-server over stdio from an empty temporary folder to call mcpServerStatus/list. These provider tools connect to configured MCP servers as part of their own health checks; Codex now reports connection status rather than only sign-in metadata. Only one status per server name is returned; missing CLIs yield no status.",
-        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/ (gh), server/auto-fix/github.ts (read-only gh), server/branches.ts (git), server/editor-targets.ts (execFile of code, zed or open; executable files are revealed instead of opened), server/provider-updates.ts (claude, codex and opencode --version), server/project-icons.ts, server/polish/update.ts. server/mcp-manager/status.ts executes Claude/OpenCode list commands with a 45-second timeout and 1 MiB output limit; its Codex app-server stdio exchange initializes and requests mcpServerStatus/list with a 45-second timeout and 4 MiB buffer limit. Results are reduced to named statuses; temporary folders are removed, and missing commands, timeouts or unexpected output yield no status."
+        "summary": "Runs commands you start with /run or a Run button in the chat's folder, opens files you choose in an installed editor, and calls the paseo, gh, git and provider command-line tools. MCP status reads run claude mcp list from an empty temporary folder, opencode mcp list from the user's home folder, and codex app-server over stdio from an empty temporary folder to call mcpServerStatus/list. These provider tools connect to configured MCP servers as part of their own health checks; Codex now reports connection status rather than only sign-in metadata. Only one status per server name is returned; missing CLIs yield no status. User-requested Sign in / Reconnect runs claude mcp login <name> --no-browser, codex mcp login <name> --no-browser, or opencode mcp auth <name> under script on the daemon host to provide a terminal; login commands run for up to five minutes while awaiting the browser callback. Providers store resulting credentials themselves; Morphise does not read or store them.",
+        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/ (gh), server/auto-fix/github.ts (read-only gh), server/branches.ts (git), server/editor-targets.ts (execFile of code, zed or open; executable files are revealed instead of opened), server/provider-updates.ts (claude, codex and opencode --version), server/project-icons.ts, server/polish/update.ts. server/mcp-manager/status.ts executes Claude/OpenCode list commands with a 45-second timeout and 1 MiB output limit; its Codex app-server stdio exchange initializes and requests mcpServerStatus/list with a 45-second timeout and 4 MiB buffer limit. Results are reduced to named statuses; temporary folders are removed, and missing commands, timeouts or unexpected output yield no status. server/mcp-manager/sign-in.ts launches provider login commands under script from the user's home folder, accepts only HTTPS authorization URLs with a redirect_uri hostname of localhost, 127.0.0.1 or ::1, and returns that URL to the client without returning command output."
       },
       {
         "id": "cap.git",
@@ -62,8 +62,8 @@
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Connects to Jira Cloud with credentials you enter, loads GitHub and Jira attachment images and avatars, checks npm for the latest Claude Code, Codex and OpenCode versions when you ask or turn on daily checks, and downloads hash-checked icon sets and a headless Chrome only for options you turn on.",
-        "details": "server/connections/jira.ts, server/connections/attachments.ts, server/github-avatars.ts, server/provider-updates.ts (GET registry.npmjs.org/<package>/latest, no credentials, daily checks off by default), server/polish/media/icons.ts (SHA-512 checked), server/polish/pages/headless-shell.ts (SHA-256 checked)."
+        "summary": "Connects to Jira Cloud with credentials you enter, loads GitHub and Jira attachment images and avatars, checks npm for the latest Claude Code, Codex and OpenCode versions when you ask or turn on daily checks, and downloads hash-checked icon sets and a headless Chrome only for options you turn on. For user-requested remote MCP Sign in / Reconnect, passes a provider-produced HTTPS authorization URL with a loopback redirect_uri to the client to open in its browser. The provider login process receives the callback and stores credentials; Morphise does not read or store those credentials.",
+        "details": "server/connections/jira.ts, server/connections/attachments.ts, server/github-avatars.ts, server/provider-updates.ts (GET registry.npmjs.org/<package>/latest, no credentials, daily checks off by default), server/polish/media/icons.ts (SHA-512 checked), server/polish/pages/headless-shell.ts (SHA-256 checked). server/mcp-manager/sign-in.ts filters provider output for an HTTPS authorization URL whose redirect_uri points to localhost, 127.0.0.1 or ::1, with a 20-second URL wait and five-minute login limit."
       },
       {
         "id": "cap.filesystem",

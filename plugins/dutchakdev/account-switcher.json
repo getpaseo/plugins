@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-account-switcher",
-    "version": "0.11.7",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.11.7.tgz",
-    "integrity": "sha512-KtBqa8RczZfDFUicVAxIbHNKSx2lunt6i5i1PEMF+tsTmkeOdHxiVHCu0PGM6+veFsztWJ1uJqH8TGi/rC8nvg=="
+    "version": "0.12.0",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.12.0.tgz",
+    "integrity": "sha512-QGxvqE4B4j2FHJxOObv6c1P9kRpXjkpL2Xn9eoqxKwBvxQcuNYG2Y9cKmLwKuECi+7HSrj7MDA86dnUXO1Ry5A=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-account-switcher",
-    "commit": "5298e93ec09a9522c70a9a68443de0b9f5454806"
+    "commit": "42dab6103ad19ed5b18077c73822677e9e1e84b5"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-12-07T14:02:38Z",
+  "reviewedAt": "2026-12-09T02:15:00Z",
   "listing": {
     "name": "Account Switcher",
     "icon": "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/56583a986d6592fcc53d814b6382839ba8eb8c7e/docs/assets/icon.png",
@@ -31,12 +31,12 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4819",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5008",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.11.7 matches its pinned SHA-512 integrity."
+        "summary": "The npm tarball for 0.12.0 matches its pinned SHA-512 integrity."
       },
       {
         "id": "changes",
@@ -69,6 +69,12 @@
         "label": "CLI launcher",
         "summary": "Replaces the Claude and Codex commands in Paseo's provider settings with its own launcher that starts the CLI on the chosen account.",
         "details": "server/integration.ts patches provider commands; server/launcher-main.ts and login-process.ts start the CLIs without a shell. Disabling integration restores the original commands."
+      },
+      {
+        "id": "cap.api-keys",
+        "label": "API keys",
+        "summary": "Optionally stores an Anthropic or OpenAI API key you add and uses it only as a paid fallback you turn on.",
+        "details": "server/api-keys.ts writes Claude keys to <plugin data>/keys/<account id> with mode 0600 and pipes Codex keys to `codex login --with-api-key` on stdin. server/launcher-main.ts passes a Claude key to the CLI as ANTHROPIC_API_KEY at launch. Keys are checked with GET https://api.anthropic.com/v1/models or https://api.openai.com/v1/models with redirects refused."
       }
     ]
   }

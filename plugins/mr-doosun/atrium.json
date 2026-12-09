@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "ea4e2d2da9c37038f48432c128ee1d229238be0d",
-    "tag": "v0.18.0"
+    "commit": "285196b56b99bf9678c95ff196f16daf0bde192b",
+    "tag": "v0.20.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "ea4e2d2da9c37038f48432c128ee1d229238be0d"
+    "commit": "285196b56b99bf9678c95ff196f16daf0bde192b"
   },
   "categories": [
     "sidebar",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-09T08:45:00Z",
+  "reviewedAt": "2026-12-09T14:07:28Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.18.0 resolves to the reviewed commit ea4e2d2, a descendant of the previous pin."
+        "summary": "Tag v0.20.0 resolves to the reviewed commit 285196b, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
@@ -88,6 +88,6 @@
         "details": "server/team/operations.ts and sessions.ts call the Paseo SDK; sessions.ts runs the paseo CLI (inspect, stop) by argv with no shell; cleanup.ts runs read-only git commands and fails closed on unknown state."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5067"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5109"
   }
 }

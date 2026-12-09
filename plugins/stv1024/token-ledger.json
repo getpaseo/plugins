@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-ledger",
-    "version": "0.11.0",
-    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.11.0.tgz",
-    "integrity": "sha512-z0VBz2kuiR7pacdbVjXHJRGfHFvXy0L/B2FEv89aJN4Fdihl7I9Gt1IasapRJVs2u4VaVlChdDLEsYQFH3sbuA=="
+    "version": "0.11.1",
+    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.11.1.tgz",
+    "integrity": "sha512-XMYe6EpLceDRtMmQQHW0XnkgFBbOIeKtm4o8KUNupls2WBDMWuocjeQxfKrPn4DS7DYn4sr6ujRotbaW+iVChw=="
   },
   "repository": {
     "url": "https://github.com/stv1024/token-ledger",
-    "commit": "656cb5aa49a7dde5fa9e700d6456d69e8fb1f675"
+    "commit": "e898cc4f7158e97e8ea7449c3530c8c7d388df68"
   },
   "categories": [
     "sidebar"
@@ -17,49 +17,5 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stv1024",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-02T20:22:00Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4118",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball for 0.11.0 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "changes",
-        "summary": "Every change from 0.10.0 was read: pushed live updates replace client polling, and a new setting hides summaries for turns without usage."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.network",
-        "label": "OpenRouter price list",
-        "summary": "Downloads the public OpenRouter model price list in the background unless turned off in settings.",
-        "details": "server/pricing.ts fetches https://openrouter.ai/api/v1/models without credentials or usage data and caches it for 24 hours."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local usage ledger",
-        "summary": "Stores turn usage records, price overrides and the price cache in its own data directory.",
-        "details": "Writes under $PASEO_HOME/plugins/token-ledger in server/store.ts, server/journal.ts and server/pricing.ts."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Timeline summaries",
-        "summary": "Adds a usage summary to the agent timeline after each finished turn, which can be turned off.",
-        "details": "server/timeline.ts; the new 'Summaries without usage' setting skips turns that report no usage."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-09T19:08:14Z"
 }

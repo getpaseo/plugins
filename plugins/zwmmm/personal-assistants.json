@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "4f9a3a41055fd899aaef1f2e0f6ffa1168e05c1a",
-    "tag": "v0.4.0"
+    "commit": "cc558a14a7cde4bc05d3a2ca390a5fc04ded3095",
+    "tag": "v0.4.4"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "4f9a3a41055fd899aaef1f2e0f6ffa1168e05c1a"
+    "commit": "cc558a14a7cde4bc05d3a2ca390a5fc04ded3095"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-08T14:20:00Z",
+  "reviewedAt": "2026-12-09T14:05:50Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/paseo-bots-promo.png",
@@ -34,7 +34,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4971",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5111",
     "platforms": [
       "desktop",
       "web",
@@ -45,7 +45,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.4.0 Git tag resolves to the pinned commit."
+        "summary": "The v0.4.4 Git tag resolves to the pinned commit."
       },
       {
         "id": "dependencies",

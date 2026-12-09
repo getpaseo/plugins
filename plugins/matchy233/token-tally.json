@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matchy233/paseo-token-tally.git",
-    "commit": "6440304afcc0d43ba240c416d64c80eba58f4d19",
-    "tag": "v0.2.2"
+    "commit": "c364ba46d6ddd4a31e7f0255d6d9c33777ec766f",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "6440304afcc0d43ba240c416d64c80eba58f4d19"
+    "commit": "c364ba46d6ddd4a31e7f0255d6d9c33777ec766f"
   },
   "categories": [
     "sidebar",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 6440304, which tag v0.2.2 identifies."
+        "summary": "Reviewed tree is pinned to commit c364ba4, which tag v0.3.0 identifies."
       },
       {
         "id": "dependencies",

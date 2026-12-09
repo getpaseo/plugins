@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
-    "commit": "7f0d4ef2ac570876f7851cfcebbd8655ad571325",
-    "tag": "v0.39.4"
+    "commit": "248c7a7c70a0a4289ebe16fbc7012f451d9c975f",
+    "tag": "v0.40.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
-    "commit": "7f0d4ef2ac570876f7851cfcebbd8655ad571325"
+    "commit": "248c7a7c70a0a4289ebe16fbc7012f451d9c975f"
   },
   "categories": [
     "extras",
@@ -23,8 +23,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "pending-release-review",
-        "summary": "Release 0.39.4 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.40.0 awaits independent registry review. Explain prepared context provenance, freshness, scope and omissions. Copy a metadata-only receipt without document text, omission names or grants. Unknown receiving workspace remains unknown; preview does not establish model delivery."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "b4539fbad37a2a9a75c0d719dfcb3cfadc0d22c2",
-    "tag": "v2.17.3"
+    "commit": "92e96186fd70e876a2bae9fb4648fc3134a7cfcd",
+    "tag": "v2.18.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "b4539fbad37a2a9a75c0d719dfcb3cfadc0d22c2"
+    "commit": "92e96186fd70e876a2bae9fb4648fc3134a7cfcd"
   },
   "categories": [
     "orchestration",
@@ -23,8 +23,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "pending-release-review",
-        "summary": "Release 2.17.3 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
+        "id": "pending-feature-review",
+        "summary": "Feature release 2.18.0 awaits independent registry review. Add guided recovery for unknown and failed-but-termination-unconfirmed attempts. Show exact identities and recorded evidence; explicit reconciliation reuses existing revision-bound run-wide cancellation confirmation. Inspection never archives or retries work."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/datawise-paseo-plugin.git",
-    "commit": "e99085d1c67abac703519b0d584faae60720498a",
-    "tag": "v0.8.2"
+    "commit": "3cea0653a463dd665a67d5afd2867ba4963a52ec",
+    "tag": "v0.9.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/datawise-paseo-plugin",
-    "commit": "e99085d1c67abac703519b0d584faae60720498a"
+    "commit": "3cea0653a463dd665a67d5afd2867ba4963a52ec"
   },
   "categories": [
     "workspaces",
@@ -24,8 +24,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "pending-release-review",
-        "summary": "Release 0.8.2 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.9.0 awaits independent registry review. Retain bounded metadata-only import receipts. Persist uncertainty before admitting database work; distinguish confirmed completion, rollback, partial progress and unknown outcomes. Receipt-storage failure does not rewrite database confirmation. Unknown records are protected; capacity exhaustion refuses new imports before database admission."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "8e2d7010ad8a7440c320fae8015070d1e6372557",
-    "tag": "v0.17.3"
+    "commit": "acb986d5652a60d05fa96ec5b0e331818ee7ea35",
+    "tag": "v0.18.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "8e2d7010ad8a7440c320fae8015070d1e6372557"
+    "commit": "acb986d5652a60d05fa96ec5b0e331818ee7ea35"
   },
   "categories": [
     "extras"
@@ -27,8 +27,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "pending-release-review",
-        "summary": "Release 0.17.3 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.18.0 awaits independent registry review. Add explicit Useful, Not useful and Clear feedback keyed by immutable fact identity and actual scope. Retain bounded private votes without changing text, ranking or models. Feedback corruption leaves facts usable with explicit unavailable votes. Cleanup drains accepted feedback and interop work."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "b386412feb5bda2af8058bcfb1ba4e0fb53246ed",
-    "tag": "v0.13.2"
+    "commit": "b513f250a4a4863db87e1cad5ef80ce8e5b44fee",
+    "tag": "v0.14.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "b386412feb5bda2af8058bcfb1ba4e0fb53246ed"
+    "commit": "b513f250a4a4863db87e1cad5ef80ce8e5b44fee"
   },
   "categories": [
     "extras"
@@ -27,8 +27,8 @@
     "score": 1,
     "notes": [
       {
-        "id": "pending-release-review",
-        "summary": "Release 0.13.2 requires Paseo 0.20.2 and awaits independent registry review; prior approval does not cover this pin."
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.14.0 awaits independent registry review. Review exact chat-level coverage before workspace mode changes. Server-owned conditional apply rejects stale reviewed modes and membership before admission. Safer changes and Global Stop remain immediate; uncertain persistence is explicit. Membership pagination is not a transactional daemon snapshot."
       }
     ],
     "passed": [],

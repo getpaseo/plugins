@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "2ef3ce606f1f653ec6c626b347a65d5edeabc70f",
-    "tag": "v0.135.0"
+    "commit": "60330c215775c7828b9440c7852ea95738ede740",
+    "tag": "v0.136.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "2ef3ce606f1f653ec6c626b347a65d5edeabc70f"
+    "commit": "60330c215775c7828b9440c7852ea95738ede740"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.135.0 awaits independent registry review. Expose nine existing layout/task navigation operations as host-rebindable actions. Linked Command Center rows preserve existing routes without duplicate rows, default keys or global listeners."
+        "summary": "Feature release 0.136.0 awaits independent registry review. Published HTML and output-image thumbnails appear alongside completed final answers, while preview screenshots stay in activity. Per-chat ownership and mounted-answer claims keep media associated with its chat; incomplete histories retain original media. Streaming replies remain native, and completed replies retain Paseo's source-based reply footer."
       }
     ],
     "passed": [],

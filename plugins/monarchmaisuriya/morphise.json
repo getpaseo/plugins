@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "bc345dd7ce6b44f5735c3e7878256c309c551ef6",
-    "tag": "v0.140.0"
+    "commit": "b94df3d5c6e412b4d8266edb93e497ce520b83af",
+    "tag": "v0.141.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "bc345dd7ce6b44f5735c3e7878256c309c551ef6"
+    "commit": "b94df3d5c6e412b4d8266edb93e497ce520b83af"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.139.0 awaits independent registry review. The MCP servers screen lists and edits connected providers' own known MCP configuration files for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Copilot CLI, Antigravity and Muse Code. User-requested changes affect MCP server entries and on/off lists, with backups before overwriting existing files and revision checks that refuse stale writes. Secret environment/header values stay on the daemon. Configuration management does not execute commands or contact servers; configured state is not live connection status."
+        "summary": "Feature release 0.141.0 awaits independent registry review. The MCP servers screen lists and edits connected providers' own known user-level (global) MCP configuration files for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Copilot CLI, Antigravity and Muse Code. Project files are not read or written, and this feature does not list workspaces or projects. User-requested changes affect MCP server entries and on/off lists, with backups before overwriting existing files and revision checks that refuse stale writes. Secret environment/header values stay on the daemon. Configuration management does not execute commands or contact servers; configured state is not live connection status."
       }
     ],
     "passed": [],
@@ -68,7 +68,7 @@
       {
         "id": "cap.filesystem",
         "label": "Local data",
-        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders. Reads and writes known provider MCP configuration files in the selected host's user home and registered project folders, changing only user-edited MCP server entries and on/off lists. Backs up existing files before writing and refuses stale writes when file revisions change. Secret environment/header values stay on the daemon. Configuration management runs no commands or server probes; configured state does not establish live connections.",
+        "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders. Reads and writes only known provider user-level (global) MCP configuration files on the selected host, changing only user-edited MCP server entries and on/off lists. This feature does not read or write project files or list workspaces/projects. Backs up existing files before writing and refuses stale writes when file revisions change. Secret environment/header values stay on the daemon. Configuration management runs no commands or server probes; configured state does not establish live connections.",
         "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise retain plugin data and caches. server/mcp-manager/sources.ts identifies known native configuration files; native-config.ts scopes entry/list edits; documents.ts performs bounded reads, revision checks, backups under $PASEO_HOME/plugin-data/morphise/mcp-backups and atomic file replacement. Direct parser dependencies in package.json are jsonc-parser 3.3.1 and @decimalturn/toml-patch 3.3.5; json5 and smol-toml were removed."
       }
     ]

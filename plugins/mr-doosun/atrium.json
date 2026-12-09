@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "dcaf5e67fd3c6d7fb280fcd5e01d399d6f82bfa0",
-    "tag": "v0.16.0"
+    "commit": "285196b56b99bf9678c95ff196f16daf0bde192b",
+    "tag": "v0.20.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "dcaf5e67fd3c6d7fb280fcd5e01d399d6f82bfa0"
+    "commit": "285196b56b99bf9678c95ff196f16daf0bde192b"
   },
   "categories": [
     "sidebar",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-06T20:07:31Z",
+  "reviewedAt": "2026-12-09T14:07:28Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.16.0 matches the reviewed commit."
+        "summary": "Tag v0.20.0 resolves to the reviewed commit 285196b, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
@@ -41,7 +41,8 @@
       },
       {
         "id": "changes",
-        "summary": "This release removes account usage and toolbox features from the Atrium entry points."
+        "summary": "Adds AI agent teams (plan, approve, delegate across worktrees), project groups and a project-add button.",
+        "details": "server/team/* drives Paseo's agent and workspace APIs; cleanup.ts archives only team-owned sessions and worktrees after ownership, clean-state and merged checks. Lockfile change is the version string only."
       }
     ],
     "capabilities": [
@@ -58,7 +59,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs Git for badges and worktree checks and Paseo for confirmed deletes."
+        "summary": "Runs Git for badges and worktree checks and the Paseo CLI for confirmed deletes and stopping team agents."
       },
       {
         "id": "cap.agents",
@@ -79,8 +80,14 @@
         "id": "cap.row-preferences",
         "label": "Sidebar preferences",
         "summary": "Stores folded and manually opened row keys in browser or desktop local storage."
+      },
+      {
+        "id": "cap.teams",
+        "label": "Agent teams",
+        "summary": "After you approve a team, creates agent sessions and Git worktrees for its roles and archives them when the team closes.",
+        "details": "server/team/operations.ts and sessions.ts call the Paseo SDK; sessions.ts runs the paseo CLI (inspect, stop) by argv with no shell; cleanup.ts runs read-only git commands and fails closed on unknown state."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4690"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5109"
   }
 }

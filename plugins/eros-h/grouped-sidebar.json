@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Eros-H/Grouped-Sidebar.git",
-    "commit": "12fcf619055b17d3286d1770976550da6d4f5732"
+    "commit": "ad02844454e06d5ae7ebcd726e19dd7c160c1f6d"
   },
   "repository": {
     "url": "https://github.com/Eros-H/Grouped-Sidebar",
-    "commit": "12fcf619055b17d3286d1770976550da6d4f5732"
+    "commit": "ad02844454e06d5ae7ebcd726e19dd7c160c1f6d"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-28T08:40:13Z",
   "submittedBy": "Eros-H",
   "publishedAt": "2026-11-28T12:07:50Z",
-  "reviewedAt": "2026-12-02T08:01:00Z",
+  "reviewedAt": "2026-12-09T09:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4042",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5060",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 12fcf61 is on the repository's main branch and descends from the previous pin 8e83a7a."
+        "summary": "The pinned commit ad02844 is on the repository's main branch and descends from the previous pin 12fcf61."
       },
       {
         "id": "dependencies",
@@ -43,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.9.2 shows the pull request badge's external-link icon only while that button is hovered; it adds no network requests, commands or file access."
+        "summary": "Version 0.9.3 stops the group and project filters from listing projects that were deleted; it adds no network requests, commands or file access."
       }
     ],
     "capabilities": [

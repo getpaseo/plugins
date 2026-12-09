@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "3c21f778e3a3b00f0e452dc9ddfa62536b1850e6",
-    "tag": "v0.14.0"
+    "commit": "6fbb474339563d4ce9718f15c1f4afb221320436",
+    "tag": "v0.17.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "3c21f778e3a3b00f0e452dc9ddfa62536b1850e6"
+    "commit": "6fbb474339563d4ce9718f15c1f4afb221320436"
   },
   "categories": [
     "sidebar",
@@ -22,7 +22,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4698",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5094",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit matches the v0.14.0 Git tag."
+        "summary": "Tag v0.17.0 resolves to the reviewed commit 6fbb474, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
@@ -41,7 +41,8 @@
       },
       {
         "id": "changes",
-        "summary": "The update adds session folding and reorganizes sidebar settings without changing the server."
+        "summary": "The update adds keyboard row navigation, provider icons, a pinned section and sidebar performance work in the client; the server code is unchanged.",
+        "details": "Three new pure helper modules under shared/ add no I/O. The only dependency change is the dev-only @getpaseo/plugin bump to 0.20.2 in package.json and the lockfile."
       }
     ],
     "capabilities": [
@@ -71,5 +72,5 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-06T20:03:20Z"
+  "reviewedAt": "2026-12-09T14:15:54Z"
 }

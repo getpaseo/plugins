@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "cb3ab9e555ab46df0c77f9fe6f14bf9d9265ed22",
-    "tag": "v0.143.0"
+    "commit": "3463dc40ff75287bdad44d2f37fde669e99e3d5d",
+    "tag": "v0.144.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "cb3ab9e555ab46df0c77f9fe6f14bf9d9265ed22"
+    "commit": "3463dc40ff75287bdad44d2f37fde669e99e3d5d"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.143.0 awaits independent registry review. The MCP servers screen lists and edits connected providers' own known user-level (global) MCP configuration files for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Copilot CLI, Antigravity and Muse Code. Project files are not read or written, and this feature does not list workspaces or projects. User-requested changes affect MCP server entries and on/off lists, with backups before overwriting existing files and revision checks that refuse stale writes. Secret environment/header values stay on the daemon. Separate status reads run Claude and Codex MCP list commands on the daemon host; Claude performs its own connection checks, while Codex reports disabled/sign-in state without a connection test."
+        "summary": "Feature release 0.144.0 awaits independent registry review. The MCP servers screen lists and edits connected providers' own known user-level (global) MCP configuration files for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Copilot CLI, Antigravity and Muse Code. Project files are not read or written, and this feature does not list workspaces or projects. User-requested changes affect MCP server entries and on/off lists, with backups before overwriting existing files and revision checks that refuse stale writes. Secret environment/header values stay on the daemon. Separate status reads run claude mcp list, opencode mcp list and codex app-server on the daemon host; these provider tools connect to configured MCP servers for their own health checks, and output is reduced to one status per server name."
       }
     ],
     "passed": [],
@@ -44,8 +44,8 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs commands you start with /run or a Run button in the chat's folder, opens files you choose in an installed editor, and calls the paseo, gh, git and provider command-line tools. MCP status reads also run claude mcp list and codex mcp list --json on the daemon host from an empty temporary folder. Claude's own health check can contact configured MCP servers; Codex reports disabled/sign-in state rather than testing connections. Only a status value per server name is returned; missing CLIs yield no status.",
-        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/ (gh), server/auto-fix/github.ts (read-only gh), server/branches.ts (git), server/editor-targets.ts (execFile of code, zed or open; executable files are revealed instead of opened), server/provider-updates.ts (claude, codex and opencode --version), server/project-icons.ts, server/polish/update.ts. server/mcp-manager/status.ts executes provider MCP list commands with a 45-second timeout and 1 MiB output limit, reduces output to named statuses, removes its temporary folder and returns no status on missing commands, timeout or invalid output."
+        "summary": "Runs commands you start with /run or a Run button in the chat's folder, opens files you choose in an installed editor, and calls the paseo, gh, git and provider command-line tools. MCP status reads run claude mcp list from an empty temporary folder, opencode mcp list from the user's home folder, and codex app-server over stdio from an empty temporary folder to call mcpServerStatus/list. These provider tools connect to configured MCP servers as part of their own health checks; Codex now reports connection status rather than only sign-in metadata. Only one status per server name is returned; missing CLIs yield no status.",
+        "details": "server/run/proc.ts, server/agent-actions.ts, server/connections/ (gh), server/auto-fix/github.ts (read-only gh), server/branches.ts (git), server/editor-targets.ts (execFile of code, zed or open; executable files are revealed instead of opened), server/provider-updates.ts (claude, codex and opencode --version), server/project-icons.ts, server/polish/update.ts. server/mcp-manager/status.ts executes Claude/OpenCode list commands with a 45-second timeout and 1 MiB output limit; its Codex app-server stdio exchange initializes and requests mcpServerStatus/list with a 45-second timeout and 4 MiB buffer limit. Results are reduced to named statuses; temporary folders are removed, and missing commands, timeouts or unexpected output yield no status."
       },
       {
         "id": "cap.git",

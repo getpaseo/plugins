@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/RoundRedDot/better-paseo.git",
-    "commit": "e98d089023e317dd5ead918c02d6fee210eb44eb"
+    "commit": "0070aa49fbcf764d898db87e4b8bf22c9900f50a"
   },
   "repository": {
     "url": "https://github.com/RoundRedDot/better-paseo",
-    "commit": "e98d089023e317dd5ead918c02d6fee210eb44eb"
+    "commit": "0070aa49fbcf764d898db87e4b8bf22c9900f50a"
   },
   "categories": [
     "utils"
@@ -15,7 +15,7 @@
   "submittedAt": "2026-10-19T08:37:12Z",
   "submittedBy": "RRD-dev",
   "publishedAt": "2026-10-19T08:39:57Z",
-  "reviewedAt": "2026-12-07T11:45:39Z",
+  "reviewedAt": "2026-12-09T21:15:00Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@632b2cc8d520e2bd77ef9b5694eb68e5316bb297/promo-v18/promo-v18-cover-en.png",
@@ -30,7 +30,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4809",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5083",
     "platforms": [
       "desktop",
       "web",
@@ -41,7 +41,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag 1.8.1 resolves to the pinned commit f0b9e27, which descends from the previous pin e1c0c35 (tag 1.8.0)."
+        "summary": "Tag 1.8.3 resolves to the pinned commit 0070aa4, which descends from the previous pin e98d089 (tag 1.8.2)."
       },
       {
         "id": "dependencies",
@@ -53,7 +53,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.8.1 adds linked-file previews and workspace restore in Tasks, more translation and copy actions, and new Antigravity, Codex and Oh My Pi cards, with no new network destinations."
+        "summary": "Version 1.8.3 keeps the original model and thinking level on replies, renders LaTeX and collapsible details, shows Paseo-generated image attachments and reads session metadata for them, with no new network destinations or dependencies."
       },
       {
         "id": "locked-install",
@@ -96,6 +96,12 @@
         "label": "Helper agents",
         "summary": "Generates task titles with a short-lived helper agent when you ask or turn on automatic titles.",
         "details": "The helper runs in a background workspace in the plugin data folder and is deleted afterward."
+      },
+      {
+        "id": "cap.session-files",
+        "label": "Reads agent session files",
+        "summary": "Reads Claude Code, Codex, Oh My Pi and Pi session files on the daemon host to show which model and thinking level a past reply used.",
+        "details": "server/session-turn-models.ts reads only the session file matching the displayed agent and returns the matching metadata to the connected client; also allows previewing Paseo's own paseo-attachments images in index.server.ts."
       }
     ]
   }

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-unit-test-pulse",
-    "version": "1.1.4",
-    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.1.4.tgz",
-    "integrity": "sha512-KipI1j16yqihu/D/v84sUZ9BEMoXllYW8sDohShU4xJITunccbeICNHLiAi1glU6wUjwCv/0/kR8gWEmro54pQ=="
+    "version": "1.1.5",
+    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.1.5.tgz",
+    "integrity": "sha512-BcQyf6hFzkAQberIOYzTiLac20GlHpx++qaPTxJqii/s44jk7lB1GYk/F3M+eR7jUHuRBU9wNOkbIRU4+GwT0A=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/unit-test-pulse",
-    "commit": "1893af4b82843da2b990795112277b05ee1b3638"
+    "commit": "546c979ebaf5d42732029ab70dc61b423a60ff99"
   },
   "categories": [
     "sidebar",
@@ -18,54 +18,5 @@
   "submittedAt": "2026-10-20T09:33:21Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-10-20T09:40:04Z",
-  "reviewedAt": "2026-12-05T22:05:17Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4473",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 1.1.4 limits compatibility to Paseo 0.18.x and 0.19.x without changing the shipped runtime code."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Runtime dependencies (typescript, ws) are fixed by the shipped npm-shrinkwrap.json and resolve from the npm registry without install scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected; the package ships readable TypeScript and JavaScript source."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs the project's installed test runners and the Paseo CLI on the daemon host when tests are launched.",
-        "details": "spawn/fork in server/*-runner.mjs and server/cli.mjs without a shell; execFile(paseo, [\"plugin\",\"ls\",...]) in server/runtime.ts to locate the installed plugin."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Files on the daemon host",
-        "summary": "Copies its helper to a local directory, stores test results and logs locally, and can link its agent skill into agent skill folders.",
-        "details": "Helper in ~/.local/share/unit-test-pulse (or UNIT_TEST_PULSE_HELPER_DIR); results in ~/.local/state/unit-test-pulse; Install skill links into ~/.agents, ~/.claude and ~/.codex skills folders (server/skill.mjs)."
-      },
-      {
-        "id": "cap.ui",
-        "label": "Interface",
-        "summary": "Adds a workspace test panel, a composer pill and a settings screen."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-09T02:47:45Z"
 }

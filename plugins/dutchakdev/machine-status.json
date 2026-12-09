@@ -20,6 +20,7 @@
   "publishedAt": "2026-10-22T14:02:57Z",
   "reviewedAt": "2026-12-09T18:30:47Z",
   "listing": {
+    "name": "Machine Activity",
     "description": "CPU, memory, GPU, ports, and Docker monitoring for macOS and Linux hosts in Paseo.",
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/89d9f3ac56c359aedf8b76108bb4e537e2363b01/assets/machine-overview.png",

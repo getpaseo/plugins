@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-08T20:11:51Z",
+  "reviewedAt": "2026-12-09T10:05:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4880",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5054",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit c364ba4, which tag v0.3.0 identifies."
+        "summary": "Reviewed tree is pinned to commit c364ba4, which tag v0.3.0 identifies and which descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -47,6 +47,11 @@
       {
         "id": "user-control",
         "summary": "Spending a Claude or Codex reset credit always asks for confirmation first."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.3.0 finds Claude logins from provider settings and the zerosub plugin's state file and shows their limits; tokens still go only to api.anthropic.com.",
+        "details": "server/claudeHomes.ts reads CLAUDE_CONFIG_DIR from Paseo provider config and zerosub/state.json under the Paseo home; server/resetCredits/claude.ts and claudeLimits.ts send each login's accessToken only to the fixed API_BASE https://api.anthropic.com. The only package change is the version string."
       }
     ],
     "capabilities": [
@@ -54,13 +59,13 @@
         "id": "cap.filesystem",
         "label": "Local session files",
         "summary": "Reads coding-agent session files on the daemon host to count tokens.",
-        "details": "Read-only scans of ~/.claude, ~/.claude.*, $CLAUDE_CONFIG_DIR, ~/.codex, $CODEX_HOME, Pi, Grok, Muse, OpenCode and Antigravity stores (server/usage/*.ts), plus workspace .git/config and ~/.ssh/config to group worktrees by project, and Antigravity trajectory metadata for the session workspace folder. Writes only a scan cache and a pricing cache under $PASEO_HOME/plugin-data/token-tally."
+        "details": "Read-only scans of ~/.claude, ~/.claude.*, $CLAUDE_CONFIG_DIR, ~/.codex, $CODEX_HOME, Pi, Grok, Muse, OpenCode and Antigravity stores (server/usage/*.ts), plus workspace .git/config and ~/.ssh/config to group worktrees by project, and Antigravity trajectory metadata for the session workspace folder. Writes only a scan cache and a pricing cache under $PASEO_HOME/plugin-data/token-tally. v0.3.0 also reads Paseo provider settings and zerosub's state.json to find extra Claude config directories, and reads .credentials.json in each; the old ~/.claude.* scan is removed."
       },
       {
         "id": "cap.credentials",
         "label": "Agent sign-in tokens",
         "summary": "Uses your local Claude and Cursor sign-ins to read account usage and reset credits.",
-        "details": "Cursor: token from CURSOR_ACCESS_TOKEN/CURSOR_TOKEN, Cursor's state.vscdb or ~/.config/cursor/auth.json, sent only to https://api2.cursor.sh/aiserver.v1.DashboardService with redirects disabled (server/usage/cursor.ts). Claude: accessToken from <config dir>/.credentials.json (not on macOS), sent only to https://api.anthropic.com with a claude-cli user agent (server/resetCredits/claude.ts)."
+        "details": "Cursor: token from CURSOR_ACCESS_TOKEN/CURSOR_TOKEN, Cursor's state.vscdb or ~/.config/cursor/auth.json, sent only to https://api2.cursor.sh/aiserver.v1.DashboardService with redirects disabled (server/usage/cursor.ts). Claude: accessToken from <config dir>/.credentials.json (not on macOS), sent only to https://api.anthropic.com with a claude-cli user agent (server/resetCredits/claude.ts). v0.3.0 reads Claude tokens from every discovered Claude home (not on macOS default home) and uses them only for the same Anthropic usage endpoint."
       },
       {
         "id": "cap.network",

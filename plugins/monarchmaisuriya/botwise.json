@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f",
-    "tag": "v2.17.0"
+    "commit": "1682aa4b427f7ab0c75c2847dbef01a82ee5d3f6",
+    "tag": "v2.17.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f"
+    "commit": "1682aa4b427f7ab0c75c2847dbef01a82ee5d3f6"
   },
   "categories": [
     "orchestration",
@@ -19,30 +19,15 @@
   "publishedAt": "2026-11-29T06:01:51Z",
   "reviewedAt": "2026-12-07T20:00:11Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4846",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
       {
-        "id": "integrity",
-        "summary": "Both release tags resolve to the compared registry pins."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The release declares no production dependencies or installation commands."
-      },
-      {
-        "id": "changes",
-        "summary": "Workflow definitions freeze selected bot settings, script arguments and run inputs at admission."
+        "id": "pending-release-review",
+        "summary": "Patch release 2.17.2 awaits independent registry review; prior approval does not cover this pin."
       }
     ],
+    "passed": [],
     "capabilities": [
       {
         "id": "cap.network",

@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/datawise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/datawise.git",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49",
-    "tag": "v0.7.0"
+    "remote": "https://github.com/monarchmaisuriya/datawise-paseo-plugin.git",
+    "commit": "8bbcea49b5216ca88f4c943f9ad12f156661b761",
+    "tag": "v0.8.1"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/datawise",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49"
+    "url": "https://github.com/monarchmaisuriya/datawise-paseo-plugin",
+    "commit": "8bbcea49b5216ca88f4c943f9ad12f156661b761"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,17 @@
   "submittedAt": "2026-11-06T09:01:59Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-06T09:01:59Z",
-  "reviewedAt": "2026-11-14T18:02:08Z"
+  "reviewedAt": "2026-11-14T18:02:08Z",
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-release-review",
+        "summary": "Patch release 0.8.1 awaits independent registry review; prior approval does not cover this pin."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
+  }
 }

@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/computerise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0",
-    "tag": "v0.8.0"
+    "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
+    "commit": "55614f3c06e844e519e78bf761c8881e23d3a480",
+    "tag": "v0.13.1"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0"
+    "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
+    "commit": "55614f3c06e844e519e78bf761c8881e23d3a480"
   },
   "categories": [
     "extras"
@@ -21,5 +21,17 @@
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
     ]
+  },
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-release-review",
+        "summary": "Patch release 0.13.1 awaits independent registry review; prior approval does not cover this pin."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
   }
 }

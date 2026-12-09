@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/contextualise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/contextualise.git",
-    "commit": "edb04de85a57800a0a7d3a2c84ae2ee6b5ef3938",
-    "tag": "v0.39.1"
+    "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
+    "commit": "d93948e48237763716c9a94eb564ed4b04faef59",
+    "tag": "v0.39.3"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/contextualise",
-    "commit": "edb04de85a57800a0a7d3a2c84ae2ee6b5ef3938"
+    "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
+    "commit": "d93948e48237763716c9a94eb564ed4b04faef59"
   },
   "categories": [
     "extras",
@@ -17,5 +17,17 @@
   "submittedAt": "2026-10-27T19:31:16Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-27T19:31:16Z",
-  "reviewedAt": "2026-11-19T08:02:00Z"
+  "reviewedAt": "2026-11-19T08:02:00Z",
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-release-review",
+        "summary": "Patch release 0.39.3 awaits independent registry review; prior approval does not cover this pin."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
+  }
 }

@@ -1,0 +1,52 @@
+{
+  "id": "wadwings/antigravity-swarm",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wadwings/paseo-antigravity-swarm.git",
+    "commit": "f13d73a90509aac88b8108a6836d309b55c1d65f"
+  },
+  "repository": {
+    "url": "https://github.com/wadwings/paseo-antigravity-swarm",
+    "commit": "f13d73a90509aac88b8108a6836d309b55c1d65f"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-09T14:12:47Z",
+  "submittedBy": "wadwings",
+  "publishedAt": "2026-12-09T14:12:47Z",
+  "reviewedAt": "2026-12-09T14:12:48Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5100",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git commit exists and the record pins it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The lockfile resolves only to registry.npmjs.org and the packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Antigravity swarm files",
+        "summary": "Reads Antigravity swarm, board and transcript files and brain screenshots under your Gemini data folder, read-only.",
+        "details": "server/agy-resolve.ts and server/swarm-engine.ts use read-only fs calls; readBrainImage rejects paths outside the brain directory, unsupported extensions and files over 5 MB."
+      }
+    ]
+  }
+}

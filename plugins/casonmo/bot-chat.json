@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "9a1efdf704ce9e7e0ee9bc72dc91b08952cfc1e5"
+    "commit": "555cbba1395d489f52c01ae67fefe6435ea4d9fc"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "9a1efdf704ce9e7e0ee9bc72dc91b08952cfc1e5"
+    "commit": "555cbba1395d489f52c01ae67fefe6435ea4d9fc"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-07T10:06:55Z",
+  "reviewedAt": "2026-12-09T09:35:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4789",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5058",
     "platforms": [
       "desktop",
       "web",
@@ -31,12 +31,16 @@
       {
         "id": "room-cleanup",
         "summary": "Cleanup still runs if saving its retry queue fails, so a failed operation may need manual cleanup."
+      },
+      {
+        "id": "inspection-scope",
+        "summary": "The review read the changed server code and the existing subprocess, relay and import paths; the client interface code, about 2,000 changed lines, was not read line by line."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins the submitted Git revision for Bot Chat 0.8.7."
+        "summary": "The registry pins commit 555cbba, the head of the author's main branch (Bot Chat 0.8.11), which descends from the previous pin 9a1efdf."
       },
       {
         "id": "dependencies",
@@ -48,7 +52,8 @@
       },
       {
         "id": "changes",
-        "summary": "Accepted room proposals retry unfinished cleanup when Bot Chat becomes visible again."
+        "summary": "Adds imported Paseo agent context with a read-only tool that reads the timelines of agents you imported, a memory journal update, new bot avatars and a web file picker.",
+        "details": "server/agent-contexts.ts stores imported sources under the plugin data directory; server/tools/agent-context.ts read_paseo_agent only reads agents listed there. The shrinkwrap changes only the version string; no new dependencies or commands."
       }
     ],
     "capabilities": [

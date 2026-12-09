@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-tab-namer",
-    "version": "0.3.0",
-    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.3.0.tgz",
-    "integrity": "sha512-VkkIsoULKW3ZTtkUyJqcxhOaJKQWg8F1dVbYA+924x3odsWxsouECoAqjsf0W3mDOiog9cUFG0GTJTq3sET6JA=="
+    "version": "0.3.1",
+    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.3.1.tgz",
+    "integrity": "sha512-sP9L1vjLd3m1OfUF9/ONKeVePMC8XtT6ppE5FWY9WdLFW+kphL1NANjdT0WWp6o9tzI3k5wMlgetRfAHhAmv9w=="
   },
   "repository": {
     "url": "https://github.com/stv1024/paseo-tab-namer",
-    "commit": "e6f52bb66c2c965734fbcda84c38e6e3ec51521e"
+    "commit": "52567d95ac44df8897f088c1d7409871d6bb1ba1"
   },
   "categories": [
     "workspaces"
@@ -17,5 +17,5 @@
   "submittedAt": "2026-10-28T13:00:59Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:00:59Z",
-  "reviewedAt": "2026-11-18T14:16:15Z"
+  "reviewedAt": "2026-12-09T19:07:50Z"
 }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/paseo-alias.git",
-    "commit": "684dc2d7838c663a0dcedaebdbd01ac3f693ed9d"
+    "commit": "cb3b4377677da9c0609cd0b0489074b9c5136091"
   },
   "repository": {
     "url": "https://github.com/maci0/paseo-alias",
-    "commit": "684dc2d7838c663a0dcedaebdbd01ac3f693ed9d"
+    "commit": "cb3b4377677da9c0609cd0b0489074b9c5136091"
   },
   "categories": [
     "utils",
@@ -16,5 +16,43 @@
   "submittedAt": "2026-11-24T04:02:41Z",
   "submittedBy": "maci0",
   "publishedAt": "2026-11-24T04:02:41Z",
-  "reviewedAt": "2026-11-24T04:02:41Z"
+  "reviewedAt": "2026-12-09T02:45:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5024",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.1.2 resolves to the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies, install scripts or build commands; devDependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "The update moves slash-command registration into a function so each alias keeps its own name on Hermes; no new access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent messages",
+        "summary": "Sends the expansion of an alias you define to the agent you ran it in.",
+        "details": "client/commands.ts registers slash commands from your stored aliases and calls paseo.agents.ref(agent.id).send(expansion.text) on submit. No network or subprocess use."
+      }
+    ]
+  }
 }

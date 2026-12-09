@@ -1,0 +1,75 @@
+{
+  "id": "weineel/channels",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/weineel/paseo-channels.git",
+    "commit": "ab4d4ac0cc5223d69f9919f6899701960aa1d2f2"
+  },
+  "repository": {
+    "url": "https://github.com/weineel/paseo-channels",
+    "commit": "ab4d4ac0cc5223d69f9919f6899701960aa1d2f2"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-09T08:06:39Z",
+  "submittedBy": "weineel",
+  "publishedAt": "2026-12-09T08:50:00Z",
+  "reviewedAt": "2026-12-09T08:50:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5065",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit ab4d4ac is the commit named in the submission."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs with npm ci --omit=dev --ignore-scripts against npm-shrinkwrap.json; all 83 runtime packages resolve from registry.npmjs.org with integrity hashes.",
+        "details": "protobufjs declares an install script; --ignore-scripts prevents it from running."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no bundled or obfuscated code."
+      },
+      {
+        "id": "authorization",
+        "summary": "Messages reach agents only from the paired owner or allowed group members, and agent tool approvals stay in Paseo."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Messaging services",
+        "summary": "Connects to Feishu, DingTalk, Discord and Telegram with the bot credentials you enter.",
+        "details": "server/channels/*.ts: api.telegram.org, discord.com/api and discord.js, api.dingtalk.com and oapi.dingtalk.com, and the Lark SDK for Feishu."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Local Paseo daemon",
+        "summary": "Connects to the local Paseo daemon to find agents and workspaces and to send authorized messages.",
+        "details": "server/paseo.ts reads paseo.pid and local-credential under PASEO_HOME and connects to the listen address from paseo.pid."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git to list branches of a chosen project.",
+        "details": "server/paseo.ts projectBranches() calls execFile('git', ['for-each-ref', ...]) with no shell."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Stored bot credentials",
+        "summary": "Stores bot tokens, routes and queued messages in a local SQLite database under the Paseo home.",
+        "details": "server/store.ts. Credentials are not encrypted by the plugin, as the overview discloses."
+      }
+    ]
+  }
+}

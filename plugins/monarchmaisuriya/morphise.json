@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "13bb12e7eecd95cc0780b611ccdc835e3a7056fb",
-    "tag": "v0.149.4"
+    "commit": "e6a714315074b8e890a92b8bda89b5899d679509",
+    "tag": "v0.149.5"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "13bb12e7eecd95cc0780b611ccdc835e3a7056fb"
+    "commit": "e6a714315074b8e890a92b8bda89b5899d679509"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.149.4 awaits independent registry review. The plan (one foldable box listing every task, hiding Paseo's duplicate tasks pill on desktop and web, and showing when each task ran from the times Paseo stored the plan updates) and the chat's open follow-up task show at the end of each chat through Paseo 0.20.3's chat footer (older apps keep the card in the chat); the task line waits for the turn to finish. With Mute inactive rows on, reminders keep full colour. An off-by-default switch sends a finished run's output (from a command the user started) to the chat's agent, as the Send button does; it runs no new commands. MCP rows and permission summaries read the server and tool Paseo reports. Auto-archive re-reads only due workspaces. No new network, process or credential access."
+        "summary": "Feature release 0.149.5 awaits independent registry review. The plan (one foldable box listing every task, hiding Paseo's duplicate tasks pill on desktop and web, and showing when each task ran from the times Paseo stored the plan updates) and the chat's open follow-up task show at the end of each chat through Paseo 0.20.3's chat footer (older apps keep the card in the chat); the task line waits for the turn to finish. With Mute inactive rows on, reminders keep full colour. An off-by-default switch sends a finished run's output (from a command the user started) to the chat's agent, as the Send button does; it runs no new commands. MCP rows and permission summaries read the server and tool Paseo reports. Auto-archive re-reads only due workspaces. No new network, process or credential access."
       }
     ],
     "passed": [],

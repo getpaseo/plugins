@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-progress",
-    "version": "1.20.3",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.20.3.tgz",
-    "integrity": "sha512-VHnJJrY1DhNg1KxuUltoZYbLN2n6+92t7MWBd5F+rdrQ9FXN359FQv1PXVcSU6k+Owo1Ty4k2Olhn5LslwumYQ=="
+    "version": "1.22.2",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.2.tgz",
+    "integrity": "sha512-WwstcF2OR5JEOc+gJ5sDomZNF+Qxoeb+IapfSys6uKG7nucGaWv6gzQVE5OCjs1OoDGXitRHsLYa0HKxKKgpvw=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/progress"
@@ -16,58 +16,5 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-07T00:01:52Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4711",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both npm tarballs match the registry metadata and their pinned SHA-512 hashes."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The update adds no runtime dependencies or install commands."
-      },
-      {
-        "id": "changes",
-        "summary": "The Progress pill tracks panel visibility on desktop and web, and the skill updater preserves existing links to outside skill folders.",
-        "details": "client/panel-visibility.ts tracks visible panels in the client. server/skill.ts checks the target before replacing a skill link."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.ui",
-        "label": "Workspace panel and pill",
-        "summary": "Adds a Progress panel in Explorer, a pill above the message box and a settings screen.",
-        "details": "client/panel.tsx, client/pills.tsx, client/pill-popover.tsx, client/settings.tsx."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agent tools and messages",
-        "summary": "Gives agents Progress tools and sends your answers to the agent that asked a question.",
-        "details": "server/tool.ts and server/answers.ts."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Files on the daemon host",
-        "summary": "Stores progress data under ~/.local/state/paseo-progress and, when you press the setup buttons, writes the paseo-progress command and copies its skill into agent skill folders.",
-        "details": "server/system.ts refuses names with .. and folders that are links; server/launcher.ts writes ~/.local/bin/paseo-progress; server/skill.ts writes ~/.agents, ~/.claude and ~/.gemini/config skills folders."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs git to find and remember the repo folder, the paseo CLI to locate the plugin, and the system opener for files you open.",
-        "details": "execFile without a shell in server/system.ts (runProgram); a cmd.exe line only for Windows .cmd programs; callers are server/store.ts, server/skill.ts and server/open.ts."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-10T21:05:38Z"
 }

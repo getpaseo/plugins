@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "2718c8fd4ee00dede1ac4bb1e6e53320896ba34f",
-    "tag": "v0.19.4"
+    "commit": "0ed7e9a61bcb5468a63cf7666f8ddb869d8cb993",
+    "tag": "v0.19.5"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "2718c8fd4ee00dede1ac4bb1e6e53320896ba34f"
+    "commit": "0ed7e9a61bcb5468a63cf7666f8ddb869d8cb993"
   },
   "categories": [
     "extras"
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.19.4 awaits independent registry review. Hooks use addHook; permission auto-approval reads the MCP server and tool Paseo reports and keeps name parsing for 0.20.2. audit.jsonl and inbox-rejected are now bounded; unload waits for running captures. No new network, process or credential access."
+        "summary": "Feature release 0.19.5 awaits independent registry review. Hooks use addHook; permission auto-approval reads the MCP server and tool Paseo reports and keeps name parsing for 0.20.2. audit.jsonl and inbox-rejected are now bounded; unload waits for running captures. No new network, process or credential access."
       }
     ],
     "passed": [],

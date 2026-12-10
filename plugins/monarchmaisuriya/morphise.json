@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "a579019ba0f598fd0e227f6414cc2d170a825a8b",
-    "tag": "v0.148.3"
+    "commit": "06ce4f7039116d47a9206bc16635b781ee73047d",
+    "tag": "v0.148.4"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "a579019ba0f598fd0e227f6414cc2d170a825a8b"
+    "commit": "06ce4f7039116d47a9206bc16635b781ee73047d"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.148.3 awaits independent registry review. The plan (one foldable box listing every task, hiding Paseo's duplicate tasks pill on desktop and web) and the chat's open follow-up task show at the end of each chat through Paseo 0.20.3's chat footer (older apps keep the card in the chat); the task line waits for the turn to finish. With Mute inactive rows on, reminders keep full colour. An off-by-default switch sends a finished run's output (from a command the user started) to the chat's agent, as the Send button does; it runs no new commands. MCP rows and permission summaries read the server and tool Paseo reports. Auto-archive re-reads only due workspaces. No new network, process or credential access."
+        "summary": "Feature release 0.148.4 awaits independent registry review. The plan (one foldable box listing every task, hiding Paseo's duplicate tasks pill on desktop and web) and the chat's open follow-up task show at the end of each chat through Paseo 0.20.3's chat footer (older apps keep the card in the chat); the task line waits for the turn to finish. With Mute inactive rows on, reminders keep full colour. An off-by-default switch sends a finished run's output (from a command the user started) to the chat's agent, as the Send button does; it runs no new commands. MCP rows and permission summaries read the server and tool Paseo reports. Auto-archive re-reads only due workspaces. No new network, process or credential access."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "0aee7feb0e6610f90e789b3e3759c3e7b9020430",
-    "tag": "v0.10.0"
+    "commit": "8c66f6269ab518cdf86c999ad4a631d54d942401",
+    "tag": "v0.11.0"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "0aee7feb0e6610f90e789b3e3759c3e7b9020430"
+    "commit": "8c66f6269ab518cdf86c999ad4a631d54d942401"
   },
   "categories": [
     "providers"
@@ -16,24 +16,24 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-07T14:03:51Z",
+  "reviewedAt": "2026-12-10T14:02:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4818",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5207",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.10.0 resolves to the exact reviewed Git pin."
+        "summary": "Tag v0.11.0 resolves to the exact reviewed Git pin."
       },
       {
         "id": "update-diff",
-        "summary": "The optional second provider uses the configured wrapper and the existing stall recovery safeguards."
+        "summary": "Changes are provider metadata, filtering of relayed subagent tool rows, MCP tool display and executor-error classification, with no new network, process or credential code."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; all packages are development-only and fixed by pnpm-lock.yaml, which is unchanged in this release."
+        "summary": "No runtime dependencies; package.json and pnpm-lock.yaml dependency entries are unchanged."
       },
       {
         "id": "obfuscation",

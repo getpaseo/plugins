@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@jozuas/better-diff",
-    "version": "2.0.0",
-    "resolved": "https://registry.npmjs.org/@jozuas/better-diff/-/better-diff-2.0.0.tgz",
-    "integrity": "sha512-Mu1afV6Q4Nv3dLTjXOzegbLr5ADUcp9IiMoB44F7DtcjLyQfkO5fuAdXcwjFgIVCPzFFiUnqBlO8T5+ucBKJWA=="
+    "version": "2.0.1",
+    "resolved": "https://registry.npmjs.org/@jozuas/better-diff/-/better-diff-2.0.1.tgz",
+    "integrity": "sha512-KfX4avxT4EikNXXMy9GKlv3tLUgK7EYJmwjXYx7bHFfw+/15ToB6MqtXv5SvrkHtpuDqWjcWAG97ljX1N77/Hw=="
   },
   "repository": {
     "url": "https://github.com/jozuas/better-diff"
@@ -16,47 +16,5 @@
   "submittedAt": "2026-11-20T20:37:38Z",
   "submittedBy": "jozuas",
   "publishedAt": "2026-11-21T12:02:41Z",
-  "reviewedAt": "2026-12-07T00:03:24Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4708",
-    "platforms": [
-      "desktop",
-      "web"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both npm tarballs match the registry metadata and their pinned SHA-512 hashes."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The published shrinkwrap pins the syntax-highlighting dependency and its production tree to npm tarballs."
-      },
-      {
-        "id": "changes",
-        "summary": "The new branch and commit views read local Git history for comparison."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Local Git commands",
-        "summary": "Runs Git on the workspace host to read history and stage, unstage or discard changes at your request.",
-        "details": "server/git.ts passes arguments directly to Git. The new comparison RPCs take hexadecimal commit identifiers."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Workspace files",
-        "summary": "Reads worktree files for diffs and writes ignore rules when you add them."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agent feedback",
-        "summary": "Sends your review comments and nearby diff lines to the agent you choose, and through it to its provider."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-10T21:03:33Z"
 }

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/my-paseo.git",
-    "commit": "4982789b0e39c3cd77a4137f0210570b181bdb59"
+    "commit": "42c8b95344e9870c52e851442a50f5afb69bc7c0",
+    "tag": "v0.1.4"
   },
   "repository": {
     "url": "https://github.com/zwmmm/my-paseo",
-    "commit": "4982789b0e39c3cd77a4137f0210570b181bdb59"
+    "commit": "42c8b95344e9870c52e851442a50f5afb69bc7c0"
   },
   "categories": [
     "extras",
@@ -17,8 +18,57 @@
   "submittedAt": "2026-11-29T12:03:29Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-29T12:11:59Z",
-  "reviewedAt": "2026-11-29T14:03:33Z",
-  "listing": {
-    "description": "Quote selected chat text into the composer and auto-generate workspace titles, in Simplified Chinese by default."
+  "reviewedAt": "2026-12-10T14:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5217",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.1.4 Git tag resolves to the pinned commit 42c8b95, which is also the head of the default branch."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All dependencies are development-only and the lockfile change is the version bump, so installation fetches nothing at runtime."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no minified or generated code."
+      },
+      {
+        "id": "execution",
+        "summary": "No eval, subprocesses, remote code or network requests in the plugin source."
+      },
+      {
+        "id": "changes",
+        "summary": "The release adds feature switches, terminal padding, a compact sidebar layout and a right-sidebar width adjustment, all implemented with CSS and DOM observers."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.dom-styling",
+        "label": "Changes desktop layout",
+        "summary": "On the desktop app, injects CSS to compact sidebar items and pad the terminal, and resizes the window when the right sidebar opens.",
+        "details": "client/compact-sidebar.ts, client/desktop-settings.ts and client/explorer-overlay.ts add style elements and call window.resizeTo, only when window.paseoDesktop exists and the matching switch is on."
+      },
+      {
+        "id": "cap.chat-text",
+        "label": "Reads chat text",
+        "summary": "Reads selected chat text to attach it as a quote and reads the first user message to generate a workspace title.",
+        "details": "client/web.ts and server/namer.ts; title generation sends the first message and instructions to the chosen agent provider."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Runs title agents",
+        "summary": "Uses an agent on your configured provider to name new workspaces.",
+        "details": "index.server.ts listens to agent.created and calls nameWorkspace in server/namer.ts."
+      }
+    ]
   }
 }

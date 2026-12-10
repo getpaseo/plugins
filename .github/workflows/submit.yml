@@ -15,7 +15,7 @@ on:
         type: string
 
 concurrency:
-  group: submission-${{ github.event.issue.number || inputs.issue_number || 'recovery' }}
+  group: submission
   cancel-in-progress: false
 
 jobs:

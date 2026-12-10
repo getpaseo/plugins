@@ -45,6 +45,7 @@ export async function validateRegistry(options: {
     request,
   );
   const malformed = problems.length;
+  const manifestMedia: Array<{ record: PluginRecord; entries: Array<{ field: string; url: string }> }> = [];
   for (const record of selected) {
     const mediaErrors = listingMediaEntries(record).filter(({ url }) => mediaProblems.has(url));
     if (mediaErrors.length) {
@@ -54,12 +55,31 @@ export async function validateRegistry(options: {
       continue;
     }
     try {
+      let externalEntries: Array<{ field: string; url: string }> = [];
       for (const message of await validateArtifact(client, record, {
         registryOverview: readOverview(record.id),
         overviewRequired: record.id !== overviewPendingFor,
+        onExternalMedia: (entries) => {
+          externalEntries = entries;
+        },
       })) problems.push({ id: record.id, error: new Error(message) });
+      if (externalEntries.length > 0) {
+        manifestMedia.push({ record, entries: externalEntries });
+      }
     } catch (error) {
       problems.push({ id: record.id, error: error as Error });
+    }
+  }
+  if (manifestMedia.length > 0) {
+    const manifestMediaProblems = await checkMediaUrls(
+      manifestMedia.flatMap(({ entries }) => entries.map(({ url }) => url)),
+      request,
+    );
+    for (const { record, entries } of manifestMedia) {
+      for (const { field, url } of entries) {
+        const problem = manifestMediaProblems.get(url);
+        if (problem) problems.push({ id: record.id, error: new Error(`${field} ${url}: ${problem}`) });
+      }
     }
   }
   if (problems.length > 0) {

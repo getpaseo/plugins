@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JuanRdBO/paseo-workstream-sidebar.git",
-    "commit": "cf4700429f5828db2299e9e820268c6f623c7029",
-    "tag": "v1.0.3"
+    "commit": "aa283501c9554f237850f5b068e299e04997c966",
+    "tag": "v1.0.8"
   },
   "repository": {
     "url": "https://github.com/JuanRdBO/paseo-workstream-sidebar",
-    "commit": "cf4700429f5828db2299e9e820268c6f623c7029"
+    "commit": "aa283501c9554f237850f5b068e299e04997c966"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-08T08:10:52Z",
   "submittedBy": "JuanRdBO",
   "publishedAt": "2026-12-08T08:10:52Z",
-  "reviewedAt": "2026-12-08T08:10:52Z",
+  "reviewedAt": "2026-12-09T21:40:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4902",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5079",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit is the one tagged v1.0.3 and contains the manifest and entry files."
+        "summary": "The pinned commit is the one tagged v1.0.8 and contains the manifest and entry files."
       },
       {
         "id": "dependencies",
@@ -56,9 +56,9 @@
       },
       {
         "id": "cap.subprocesses",
-        "label": "SVG conversion",
-        "summary": "Runs rsvg-convert or resvg, if installed, to turn an SVG project icon into a PNG for mobile.",
-        "details": "server/icon.ts rasterizeSvg uses execFile without a shell, a 3-second timeout and a temporary copy that is deleted afterwards."
+        "label": "Local commands",
+        "summary": "Runs rsvg-convert or resvg to turn SVG project icons into PNGs, and read-only git commands to check a workspace before you archive it.",
+        "details": "server/icon.ts rasterizeSvg uses execFile without a shell, a 3-second timeout and a temporary copy that is deleted afterwards. server/git.ts runs git status, rev-parse and rev-list with execFile (no shell, 3-second timeout, core.fsmonitor=false, --no-optional-locks) in the folder Paseo lists for the workspace ID; base branch names are validated."
       },
       {
         "id": "cap.workspace-changes",

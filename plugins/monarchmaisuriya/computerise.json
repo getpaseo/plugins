@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/computerise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0",
-    "tag": "v0.8.0"
+    "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
+    "commit": "b543e5f63d4885ba92ed650a32f60ac0c15cfaa8",
+    "tag": "v0.15.0"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0"
+    "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
+    "commit": "b543e5f63d4885ba92ed650a32f60ac0c15cfaa8"
   },
   "categories": [
     "extras"
@@ -21,5 +21,17 @@
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
     ]
+  },
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.15.0 awaits independent registry review. list_windows also names running apps with no window on the current desktop and counts apps the block list hides, without naming them. Auto-approval matches the MCP server and tool Paseo reports, so it covers only this plugin's own tools. Approval notifications come from the daemon and open the chat; the browser Notification path is removed. No new network or credential access."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
   }
 }

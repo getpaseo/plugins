@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/contextualise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/contextualise.git",
-    "commit": "edb04de85a57800a0a7d3a2c84ae2ee6b5ef3938",
-    "tag": "v0.39.1"
+    "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
+    "commit": "5ce903f1750cd1c4b9df059ba73b649196d797ce",
+    "tag": "v0.41.0"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/contextualise",
-    "commit": "edb04de85a57800a0a7d3a2c84ae2ee6b5ef3938"
+    "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
+    "commit": "5ce903f1750cd1c4b9df059ba73b649196d797ce"
   },
   "categories": [
     "extras",
@@ -17,5 +17,17 @@
   "submittedAt": "2026-10-27T19:31:16Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-27T19:31:16Z",
-  "reviewedAt": "2026-11-19T08:02:00Z"
+  "reviewedAt": "2026-11-19T08:02:00Z",
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.41.0 awaits independent registry review. Hooks use addHook; tool identity reads the MCP server and tool Paseo reports. Workspaces are looked up by id instead of listing every one. The context a chat received is stored on the agent's metadata and shown in a chat footer. No new network, process or credential access."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f",
-    "tag": "v2.17.0"
+    "commit": "5526d1cf6ecf2ad9c53f4af1ca70c0c482fefd3d",
+    "tag": "v2.19.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f"
+    "commit": "5526d1cf6ecf2ad9c53f4af1ca70c0c482fefd3d"
   },
   "categories": [
     "orchestration",
@@ -19,30 +19,15 @@
   "publishedAt": "2026-11-29T06:01:51Z",
   "reviewedAt": "2026-12-07T20:00:11Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4846",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
       {
-        "id": "integrity",
-        "summary": "Both release tags resolve to the compared registry pins."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The release declares no production dependencies or installation commands."
-      },
-      {
-        "id": "changes",
-        "summary": "Workflow definitions freeze selected bot settings, script arguments and run inputs at admission."
+        "id": "pending-feature-review",
+        "summary": "Feature release 2.19.0 awaits independent registry review. Background look-arounds and read-only workflow steps may call Paseo 0.20.3's read-only inspect_workspace and the other current Paseo read tools; list_projects is removed. Tool identity reads the MCP server and tool Paseo reports. A permission answer Paseo does not confirm ends the run as failed. A chat footer shows the bound bot's status. No new network or credential access."
       }
     ],
+    "passed": [],
     "capabilities": [
       {
         "id": "cap.network",

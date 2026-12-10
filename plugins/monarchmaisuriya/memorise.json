@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "9ee354f2399aed8f092989e77b1463323a1be7c8",
-    "tag": "v0.17.0"
+    "commit": "472e60e33f023447201a7ee6e868b78195d46476",
+    "tag": "v0.19.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "9ee354f2399aed8f092989e77b1463323a1be7c8"
+    "commit": "472e60e33f023447201a7ee6e868b78195d46476"
   },
   "categories": [
     "extras"
@@ -23,34 +23,15 @@
     ]
   },
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4234",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
       {
-        "id": "integrity",
-        "summary": "Tag v0.17.0 resolves to the pinned commit 9ee354f, which descends from the previous pin c4613d4 (v0.15.1)."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The build runs npm ci --omit=dev --ignore-scripts; the lockfile changes only the package's own version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Versions 0.16.0 and 0.17.0 add repeat-safe approval, input references on suggestions, broader session capture and local related-word search, with no new network access."
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.19.0 awaits independent registry review. Hooks use addHook; permission auto-approval reads the MCP server and tool Paseo reports and keeps name parsing for 0.20.2. audit.jsonl and inbox-rejected are now bounded; unload waits for running captures. A chat footer shows the memory suggestions that chat made which still wait for review. No new network, process or credential access."
       }
     ],
+    "passed": [],
     "capabilities": [
       {
         "id": "cap.agent-prompts",

@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/datawise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/datawise.git",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49",
-    "tag": "v0.7.0"
+    "remote": "https://github.com/monarchmaisuriya/datawise-paseo-plugin.git",
+    "commit": "199a4e372f70f66615f955356892e423e7d09715",
+    "tag": "v0.10.0"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/datawise",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49"
+    "url": "https://github.com/monarchmaisuriya/datawise-paseo-plugin",
+    "commit": "199a4e372f70f66615f955356892e423e7d09715"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,17 @@
   "submittedAt": "2026-11-06T09:01:59Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-06T09:01:59Z",
-  "reviewedAt": "2026-11-14T18:02:08Z"
+  "reviewedAt": "2026-11-14T18:02:08Z",
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.10.0 awaits independent registry review. SSH tunnels and sessions close when a connect fails; the SSH host key is saved before a connection is used; driver errors are logged with secrets removed; at most 8 jobs run per connection. A chat footer shows the Datawise requests waiting for that chat. No new network, process or credential access."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
+  }
 }

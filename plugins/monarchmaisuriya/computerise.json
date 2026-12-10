@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/computerise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0",
-    "tag": "v0.8.0"
+    "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
+    "commit": "ae9412dcd4dd7d58cb24e0d1bb65bb032f278ce1",
+    "tag": "v0.16.0"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0"
+    "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
+    "commit": "ae9412dcd4dd7d58cb24e0d1bb65bb032f278ce1"
   },
   "categories": [
     "extras"
@@ -16,10 +16,74 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-11-13T09:02:19Z",
+  "reviewedAt": "2026-12-10T08:11:24Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5187",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.16.0 resolves to the pinned commit ae9412d, which descends from the previous pin and is on the repository's main branch."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The install runs npm ci with scripts disabled and dev dependencies omitted; the lockfile resolves only to registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript and fixed JXA source; no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no external network requests; its only listener is a loopback MCP endpoint protected by a bearer token."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds a Bypass mode, background window tools, scopes and recipes, and a reviewed workspace-mode change; all are opt-in, disclosed in the overview, and keep Stop, pause and the single-agent lease.",
+        "details": "Fixed osascript programs in server/engine-scripts.ts and server/background-scripts.ts take model input only as JSON arguments; Bypass is chosen per agent (server/policy.ts)."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.desktop-control",
+        "label": "Desktop control",
+        "summary": "Lets agents see and control this Mac's main display with screenshots, accessibility reads, clicks, typing and key presses, asking first unless you set the agent to Automatic or Bypass.",
+        "details": "Fixed JXA programs run through osascript (server/script-host.ts, server/engine.ts); Bypass ignores app blocks and saved scopes."
+      },
+      {
+        "id": "cap.screen-data",
+        "label": "Screen content",
+        "summary": "Screenshots and accessibility snapshots go to the agent's model provider; password-field values are redacted.",
+        "details": "Captures are written to a private temporary file and deleted once read."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs macOS osascript, screencapture, sips and open with fixed arguments to read and control the desktop.",
+        "details": "server/script-host.ts spawns osascript with plugin-owned program text and a JSON argument; server/engine.ts runs screencapture, sips and open with fixed argument lists. Model text is never placed in a script or shell."
+      },
+      {
+        "id": "cap.local-server",
+        "label": "Local MCP server",
+        "summary": "Serves the computer tools to agents from a loopback HTTP endpoint with a bearer token.",
+        "details": "server/mcp.ts binds 127.0.0.1 and checks the token on every request."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data",
+        "summary": "Stores agent modes, scopes, recipes and an activity log in the plugin's data folder.",
+        "details": "The log records time, agent, tool, target app and outcome; typed text is never logged."
+      }
     ]
   }
 }

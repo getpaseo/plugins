@@ -1,0 +1,77 @@
+{
+  "id": "go9fork/droid-multi",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/go9fork/paseo-droid-multi.git",
+    "commit": "57343c807d3b766100cd675d3fd2beb5d8322309",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/go9fork/paseo-droid-multi",
+    "commit": "57343c807d3b766100cd675d3fd2beb5d8322309"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-10T16:15:04Z",
+  "submittedBy": "go9sky",
+  "publishedAt": "2026-12-10T20:16:00Z",
+  "reviewedAt": "2026-12-10T20:16:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5237",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The annotated v1.0.0 tag resolves to the pinned commit, which is the head of the multi branch."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installation uses npm ci --ignore-scripts with a lockfile whose 427 packages all resolve to registry.npmjs.org with sha512 integrity; the build only bundles the Factory SDK with esbuild."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; the SDK bundle is generated at install time and not committed."
+      },
+      {
+        "id": "network",
+        "summary": "The only requests go to api.factory.ai with the account's own API key: the quota endpoint and the profile email lookup; redirects are refused."
+      },
+      {
+        "id": "execution",
+        "summary": "Subprocesses use execFile with fixed or user-configured argument lists, never a shell string."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Factory API keys",
+        "summary": "Reads each account's Factory API key from the macOS Keychain, an environment variable, a file, a command you configure, or config.json.",
+        "details": "server/secrets.ts resolves keychain: (/usr/bin/security find-generic-password), env:, file: and cmd: references from your own configuration; keys are sent only to api.factory.ai and to the Droid daemon."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Droid daemons",
+        "summary": "Starts one Droid CLI daemon per API key and stops only the daemons it recorded itself.",
+        "details": "server/provider.ts uses the SDK startDaemon(); server/daemon.ts records PIDs in a 0600 file and lists processes with ps."
+      },
+      {
+        "id": "cap.network",
+        "label": "Factory API",
+        "summary": "Fetches account quota and the email of the account a key belongs to from api.factory.ai.",
+        "details": "server/usage.ts calls /api/billing/limits and server/account-profile.ts calls /api/internal/prem/me with a Bearer token, skipped for custom backends and air-gapped mode."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Paseo config",
+        "summary": "Reads and writes Droid account providers in Paseo's config.json from the settings page.",
+        "details": "server/accounts.ts and server/account-admin.ts read the providers section of config.json under the Paseo home."
+      }
+    ]
+  }
+}

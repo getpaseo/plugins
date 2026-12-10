@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Kel077/paseo-antigravity-console.git",
-    "commit": "59a094ffd930e61564bcd0d0d83014fbbce21433",
-    "tag": "v0.6.1"
+    "commit": "9392fd31978ebb6c89bcbbb6b56e572cda981779",
+    "tag": "v0.6.2"
   },
   "repository": {
     "url": "https://github.com/Kel077/paseo-antigravity-console",
-    "commit": "59a094ffd930e61564bcd0d0d83014fbbce21433"
+    "commit": "9392fd31978ebb6c89bcbbb6b56e572cda981779"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-22T03:02:13Z",
   "submittedBy": "Kel077",
   "publishedAt": "2026-11-22T04:01:24Z",
-  "reviewedAt": "2026-12-09T02:30:00Z",
+  "reviewedAt": "2026-12-10T08:16:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5015",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5163",
     "platforms": [
       "desktop",
       "web",
@@ -41,11 +41,11 @@
       },
       {
         "id": "integrity",
-        "summary": "Tag v0.6.1 resolves to the recorded Git commit."
+        "summary": "Tag v0.6.2 resolves to the pinned commit 9392fd3, which descends from the previous pin."
       },
       {
         "id": "changes",
-        "summary": "The update adds console themes, weekly quota estimates and Paseo 0.20 popover layout, with no new network, subprocess or credential access."
+        "summary": "Adds an option to hide the System sign-in card with a check for active agents, a duplicate-email notice, and moves Orchestrator planner and executor settings to the terminal agy CLI only; it adds no new network, subprocess or credential access."
       }
     ],
     "capabilities": [

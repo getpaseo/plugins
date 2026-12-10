@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "6f9c84b42d8b69d76ac298cf4da0b1a4d57880c5",
-    "tag": "v0.146.0"
+    "commit": "1acc475b3b6c5c00672bbd9b6506cfea5bdc1ae1",
+    "tag": "v0.146.3"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "6f9c84b42d8b69d76ac298cf4da0b1a4d57880c5"
+    "commit": "1acc475b3b6c5c00672bbd9b6506cfea5bdc1ae1"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.146.0 awaits independent registry review. The steps card and the chat's open follow-up task show at the end of each chat through Paseo 0.20.3's chat footer (older apps keep the card in the chat). MCP rows and permission summaries read the server and tool Paseo reports. Auto-archive re-reads only due workspaces. No new network, process or credential access."
+        "summary": "Feature release 0.146.3 awaits independent registry review. The steps card and the chat's open follow-up task show at the end of each chat through Paseo 0.20.3's chat footer (older apps keep the card in the chat); the task line waits for the turn to finish. With Mute inactive rows on, reminders keep full colour. MCP rows and permission summaries read the server and tool Paseo reports. Auto-archive re-reads only due workspaces. No new network, process or credential access."
       }
     ],
     "passed": [],

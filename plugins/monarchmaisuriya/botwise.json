@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "5526d1cf6ecf2ad9c53f4af1ca70c0c482fefd3d",
-    "tag": "v2.19.0"
+    "commit": "9b80b0ce0b6a095110d6a5ecbc5d591ebd620f01",
+    "tag": "v2.19.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "5526d1cf6ecf2ad9c53f4af1ca70c0c482fefd3d"
+    "commit": "9b80b0ce0b6a095110d6a5ecbc5d591ebd620f01"
   },
   "categories": [
     "orchestration",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 2.19.0 awaits independent registry review. Background look-arounds and read-only workflow steps may call Paseo 0.20.3's read-only inspect_workspace and the other current Paseo read tools; list_projects is removed. Tool identity reads the MCP server and tool Paseo reports. A permission answer Paseo does not confirm ends the run as failed. A chat footer shows the bound bot's status. No new network or credential access."
+        "summary": "Feature release 2.19.2 awaits independent registry review. Background look-arounds and read-only workflow steps may call Paseo 0.20.3's read-only inspect_workspace and the other current Paseo read tools; list_projects is removed. Tool identity reads the MCP server and tool Paseo reports. A permission answer Paseo does not confirm ends the run as failed. After a turn finishes, a chat footer shows the bound bot's status. No new network or credential access."
       }
     ],
     "passed": [],

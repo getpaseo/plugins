@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "b543e5f63d4885ba92ed650a32f60ac0c15cfaa8",
-    "tag": "v0.15.0"
+    "commit": "ae9412dcd4dd7d58cb24e0d1bb65bb032f278ce1",
+    "tag": "v0.16.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "b543e5f63d4885ba92ed650a32f60ac0c15cfaa8"
+    "commit": "ae9412dcd4dd7d58cb24e0d1bb65bb032f278ce1"
   },
   "categories": [
     "extras"
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.15.0 awaits independent registry review. list_windows also names running apps with no window on the current desktop and counts apps the block list hides, without naming them. Auto-approval matches the MCP server and tool Paseo reports, so it covers only this plugin's own tools. Approval notifications come from the daemon and open the chat; the browser Notification path is removed. No new network or credential access."
+        "summary": "Feature release 0.16.0 awaits independent registry review. list_windows also names running apps with no window on the current desktop and counts apps the block list hides, without naming them. Auto-approval matches the MCP server and tool Paseo reports, so it covers only this plugin's own tools. Approval notifications come from the daemon and open the chat; the browser Notification path is removed. Version 0.16.0 also adds shifted US ANSI symbols, F13-F20, Help and keypad keys, and checks keyboard process identity before each character. No new network or credential access."
       }
     ],
     "passed": [],

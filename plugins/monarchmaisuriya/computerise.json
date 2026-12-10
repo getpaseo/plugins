@@ -16,7 +16,7 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-10T08:11:24Z",
+  "reviewedAt": "2026-12-10T20:12:41Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
@@ -25,7 +25,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5187",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5240",
     "platforms": [
       "desktop"
     ],
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.16.0 resolves to the pinned commit ae9412d, which descends from the previous pin and is on the repository's main branch."
+        "summary": "Tag v0.17.1 resolves to the pinned commit 2d5d950, which descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -49,8 +49,8 @@
       },
       {
         "id": "changes",
-        "summary": "Adds a Bypass mode, background window tools, scopes and recipes, and a reviewed workspace-mode change; all are opt-in, disclosed in the overview, and keep Stop, pause and the single-agent lease.",
-        "details": "Fixed osascript programs in server/engine-scripts.ts and server/background-scripts.ts take model input only as JSON arguments; Bypass is chosen per agent (server/policy.ts)."
+        "summary": "Adds optional on-device text recognition on screenshots and zooms, native-style approval cards and foreground-approval guidance for Ask mode; mode, seat and tool policy are unchanged.",
+        "details": "server/engine-scripts.ts adds a fixed JXA program that runs Apple Vision on a private temporary image (0600, removed after use); results are validated and bounded. server/plugin.ts appends guidance text to existing-session system prompts."
       }
     ],
     "capabilities": [

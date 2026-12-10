@@ -20,6 +20,27 @@ export interface PluginFundingLink {
 
 export interface PluginRequirementsSummary {
   paseo?: string;
+  app?: string;
+}
+
+export type UnknownFieldHandler = (fieldPath: string) => void;
+
+const ACTION_LINK_KEYS = new Set(["label", "url", "icon"]);
+const FUNDING_LINK_KEYS = new Set(["url", "platform", "label"]);
+const REQUIREMENT_KEYS = new Set(["paseo", "app"]);
+
+function checkAllowedKeys(
+  obj: Record<string, unknown>,
+  allowed: ReadonlySet<string>,
+  prefix: string,
+  onUnknownField?: UnknownFieldHandler,
+): void {
+  for (const key of Object.keys(obj)) {
+    if (allowed.has(key)) continue;
+    const fieldPath = `${prefix}.${key}`;
+    if (onUnknownField) onUnknownField(fieldPath);
+    else throw new Error(`unknown field "${fieldPath}"`);
+  }
 }
 
 export type PluginReviewStatus = "passed" | "passed_with_notes" | "unreviewed";
@@ -107,18 +128,18 @@ export function parseHttpsUrl(value: unknown): string | undefined {
   }
 }
 
-export function parseActionLinks(raw: unknown, prefix: string): PluginActionLink[] {
+export function parseActionLinks(
+  raw: unknown,
+  prefix: string,
+  onUnknownField?: UnknownFieldHandler,
+): PluginActionLink[] {
   if (!Array.isArray(raw)) throw new Error(`${prefix} must be an array`);
   return raw.map((entry, index) => {
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
       throw new Error(`${prefix}[${index}] must be an object`);
     }
     const obj = entry as Record<string, unknown>;
-    for (const key of Object.keys(obj)) {
-      if (key !== "label" && key !== "url" && key !== "icon") {
-        throw new Error(`unknown field "${prefix}[${index}].${key}"`);
-      }
-    }
+    checkAllowedKeys(obj, ACTION_LINK_KEYS, `${prefix}[${index}]`, onUnknownField);
     if (typeof obj.label !== "string" || !obj.label.trim()) {
       throw new Error(`${prefix}[${index}].label must be a non-empty string`);
     }
@@ -135,18 +156,18 @@ export function parseActionLinks(raw: unknown, prefix: string): PluginActionLink
   });
 }
 
-export function parseFundingLinks(raw: unknown, prefix: string): PluginFundingLink[] {
+export function parseFundingLinks(
+  raw: unknown,
+  prefix: string,
+  onUnknownField?: UnknownFieldHandler,
+): PluginFundingLink[] {
   if (!Array.isArray(raw)) throw new Error(`${prefix} must be an array`);
   return raw.map((entry, index) => {
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
       throw new Error(`${prefix}[${index}] must be an object`);
     }
     const obj = entry as Record<string, unknown>;
-    for (const key of Object.keys(obj)) {
-      if (key !== "url" && key !== "platform" && key !== "label") {
-        throw new Error(`unknown field "${prefix}[${index}].${key}"`);
-      }
-    }
+    checkAllowedKeys(obj, FUNDING_LINK_KEYS, `${prefix}[${index}]`, onUnknownField);
     const url = parseHttpsUrl(obj.url);
     if (!url) throw new Error(`${prefix}[${index}].url must be an https URL`);
     if (obj.platform !== undefined && (typeof obj.platform !== "string" || !obj.platform.trim())) {
@@ -163,18 +184,25 @@ export function parseFundingLinks(raw: unknown, prefix: string): PluginFundingLi
   });
 }
 
-export function parseRequirements(raw: unknown, prefix: string): PluginRequirementsSummary {
+export function parseRequirements(
+  raw: unknown,
+  prefix: string,
+  onUnknownField?: UnknownFieldHandler,
+): PluginRequirementsSummary {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     throw new Error(`${prefix} must be an object`);
   }
   const obj = raw as Record<string, unknown>;
-  for (const key of Object.keys(obj)) {
-    if (key !== "paseo") throw new Error(`unknown field "${prefix}.${key}"`);
+  checkAllowedKeys(obj, REQUIREMENT_KEYS, prefix, onUnknownField);
+  const summary: PluginRequirementsSummary = {};
+  for (const key of ["paseo", "app"] as const) {
+    if (obj[key] === undefined) continue;
+    if (typeof obj[key] !== "string" || !obj[key].trim()) {
+      throw new Error(`${prefix}.${key} must be a non-empty string`);
+    }
+    summary[key] = obj[key].trim();
   }
-  if (obj.paseo !== undefined && (typeof obj.paseo !== "string" || !obj.paseo.trim())) {
-    throw new Error(`${prefix}.paseo must be a non-empty string`);
-  }
-  return typeof obj.paseo === "string" ? { paseo: obj.paseo.trim() } : {};
+  return summary;
 }
 
 function parseReviewItems(raw: unknown, field: string): PluginReviewItem[] {

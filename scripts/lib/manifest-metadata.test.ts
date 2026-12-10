@@ -97,9 +97,13 @@ function fixture(
   };
   const base = kind === "npm" ? "https://cdn.jsdelivr.net/npm/@acme/example@1.0.0/"
     : `https://github.com/acme/manifest/raw/${commit}/${pluginPath}/`;
-  const detail = (githubFunding?: PluginRecord["listing"] extends infer L ? L extends { funding?: infer F } ? F : never : never) =>
-    resolvePlugin(client, record, "Imported overview", {}, githubFunding);
-  const validate = () => validateArtifact(client, record, { registryOverview: "Imported overview" });
+  const detail = (
+    githubFunding?: PluginRecord["listing"] extends infer L ? L extends { funding?: infer F } ? F : never : never,
+    onWarning?: (warning: string) => void,
+  ) =>
+    resolvePlugin(client, record, "Imported overview", {}, githubFunding, { onWarning });
+  const validate = (onWarning?: (warning: string) => void) =>
+    validateArtifact(client, record, { registryOverview: "Imported overview", onWarning });
   return { record, client, detail, validate, base };
 }
 
@@ -391,7 +395,7 @@ for (const kind of ["npm", "git"] as const) {
 
   for (const translations of [
     { "zh-cn": { name: "示例" } }, { en: { name: "Example" } }, { "not a tag": {} },
-    { "zh-CN": { name: " " } }, { "zh-CN": { desc: "错别字" } }, { "zh-CN": [] }, [],
+    { "zh-CN": { name: " " } }, { "zh-CN": [] }, [],
     { "zh-CN": { media: "assets/zh.png" } },
     { "zh-CN": { media: ["../outside.png"] } },
     { "zh-CN": { media: ["https://example.test/zh.svg"] } },
@@ -509,3 +513,98 @@ test("git: malformed package.json falls through cleanly to GitHub fundingLinks",
   assert.deepEqual((await f.detail(githubFallback)).funding, githubFallback);
   assert.deepEqual(await f.validate(), []);
 });
+
+for (const kind of ["npm", "git"] as const) {
+  test(`${kind}: manifest requirements.app is accepted, validated, and preserved in published metadata`, async (t) => {
+    const f = fixture(t, kind, {
+      id: "example",
+      requirements: { paseo: " >=0.18.0 ", app: " >=0.19.2 " },
+    });
+    const detail = await f.detail();
+    assert.deepEqual(detail.requirements, { paseo: ">=0.18.0", app: ">=0.19.2" });
+    assert.deepEqual(summarize(detail).requirements, { paseo: ">=0.18.0", app: ">=0.19.2" });
+    assert.deepEqual(await f.validate(), []);
+
+    const appOnly = fixture(t, kind, {
+      id: "example",
+      requirements: { app: ">=0.19.2" },
+    });
+    assert.deepEqual((await appOnly.detail()).requirements, { app: ">=0.19.2" });
+    assert.deepEqual(await appOnly.validate(), []);
+
+    const overridden = fixture(
+      t,
+      kind,
+      { id: "example", requirements: { paseo: ">=0.18.0", app: ">=0.19.2" } },
+      { requirements: { app: ">=0.20.0" } },
+    );
+    assert.deepEqual((await overridden.detail()).requirements, { paseo: ">=0.18.0", app: ">=0.20.0" });
+
+    for (const badApp of ["", "   ", 42]) {
+      const invalid = fixture(t, kind, {
+        id: "example",
+        requirements: { paseo: ">=0.18.0", app: badApp },
+      });
+      await assert.rejects(
+        invalid.validate(),
+        (error: Error) => error instanceof AuthorError && /requirements\.app must be a non-empty string/.test(error.message),
+      );
+      await assert.rejects(
+        invalid.detail(),
+        (error: Error) => error instanceof AuthorError && /requirements\.app must be a non-empty string/.test(error.message),
+      );
+    }
+  });
+
+  test(`${kind}: external manifest ignores unknown future keys in requirements, links, funding, and translations with warnings`, async (t) => {
+    const f = fixture(t, kind, {
+      id: "example",
+      name: "Example",
+      description: "English description",
+      requirements: { paseo: ">=0.18.0", app: ">=0.19.2", futureRuntime: ">=1.0.0" },
+      links: [{ label: "Docs", url: "https://example.com/docs", icon: "book", badge: "new" }],
+      funding: [{ url: "https://ko-fi.com/alice", platform: "kofi", tier: "gold" }],
+      translations: {
+        "zh-CN": { name: "示例", subtitle: "未来字段" },
+        fr: { futureOnly: "ignored" },
+      },
+    });
+
+    const detailWarnings: string[] = [];
+    const detail = await f.detail(undefined, (message) => detailWarnings.push(message));
+    assert.deepEqual(detail.requirements, { paseo: ">=0.18.0", app: ">=0.19.2" });
+    assert.deepEqual(detail.links, [{ label: "Docs", url: "https://example.com/docs", icon: "book" }]);
+    assert.deepEqual(detail.funding, [{ url: "https://ko-fi.com/alice", platform: "kofi" }]);
+    assert.deepEqual(detail.translations, { "zh-CN": { name: "示例" } });
+
+    const validateWarnings: string[] = [];
+    assert.deepEqual(await f.validate((message) => validateWarnings.push(message)), []);
+
+    for (const warnings of [detailWarnings, validateWarnings]) {
+      assert.equal(warnings.length, 5);
+      for (const expectedField of [
+        "requirements.futureRuntime",
+        "links[0].badge",
+        "funding[0].tier",
+        "translations.zh-CN.subtitle",
+        "translations.fr.futureOnly",
+      ]) {
+        assert.ok(
+          warnings.some((warning) => warning.includes("acme/example") && warning.includes(expectedField)),
+          `expected warning for ${expectedField}, got: ${JSON.stringify(warnings)}`,
+        );
+      }
+    }
+
+    const unknownOnlyRequirements = fixture(t, kind, {
+      id: "example",
+      requirements: { futureRuntime: ">=1.0.0" },
+      translations: { fr: { futureOnly: "ignored" } },
+    });
+    const unknownOnlyWarnings: string[] = [];
+    const unknownOnlyDetail = await unknownOnlyRequirements.detail(undefined, (w) => unknownOnlyWarnings.push(w));
+    assert.equal(unknownOnlyDetail.requirements, undefined);
+    assert.equal(unknownOnlyDetail.translations, undefined);
+    assert.equal(unknownOnlyWarnings.length, 2);
+  });
+}

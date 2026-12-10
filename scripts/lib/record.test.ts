@@ -247,12 +247,45 @@ test("review scorecard and listing links/funding/requirements round-trip and rej
   const listing = {
     links: [{ label: "Docs", url: "https://example.com/docs", icon: "book" }],
     funding: [{ platform: "github", url: "https://github.com/sponsors/omercnet" }],
-    requirements: { paseo: ">=0.8.0" },
+    requirements: { paseo: ">=0.8.0", app: ">=0.19.2" },
   };
   const record = parseRecord({ ...valid, review, listing }, known);
   const serialized = JSON.parse(serializeRecord(record));
   assert.deepEqual(serialized.review, review);
   assert.deepEqual(serialized.listing, listing);
+
+  assert.throws(
+    () => parseRecord({ ...valid, listing: { requirements: { app: " " } } }, known),
+    /listing\.requirements\.app must be a non-empty string/,
+  );
+  assert.throws(
+    () => parseRecord({ ...valid, listing: { requirements: { pasoe: ">=0.8.0" } } }, known),
+    /unknown field "listing\.requirements\.pasoe"/,
+  );
+  assert.throws(
+    () => parseRecord({ ...valid, listing: { links: [{ label: "Docs", url: "https://example.com/docs", extra: 1 }] } }, known),
+    /unknown field "listing\.links\[0\]\.extra"/,
+  );
+  assert.throws(
+    () => parseRecord({ ...valid, listing: { funding: [{ url: "https://example.com", extra: 1 }] } }, known),
+    /unknown field "listing\.funding\[0\]\.extra"/,
+  );
+  assert.throws(
+    () => parseRecord({ ...valid, listing: { futureListingField: true } }, known),
+    /unknown field "listing\.futureListingField"/,
+  );
+  assert.throws(
+    () => parseRecord({ ...valid, repository: { ...valid.repository, futureRepoField: true } }, known),
+    /unknown field "repository\.futureRepoField"/,
+  );
+  assert.throws(
+    () => parseRecord({ ...valid, review: { ...review, futureReviewField: true } }, known),
+    /unknown field "review\.futureReviewField"/,
+  );
+  assert.throws(
+    () => parseRecord({ ...valid, review: { ...review, notes: [{ id: "n", summary: "s", extra: 1 }] } }, known),
+    /unknown field "review\.notes\[0\]\.extra"/,
+  );
 
   assert.throws(
     () => parseRecord({ ...valid, review: { ...review, status: "safe" } }, known),

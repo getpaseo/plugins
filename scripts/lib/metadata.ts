@@ -30,6 +30,10 @@ export interface PluginMetadata {
   requirements?: PluginRequirementsSummary;
 }
 
+export interface ResolveMetadataOptions {
+  onWarning?: (warning: string) => void;
+}
+
 /** Read metadata at the artifact pin and apply the registry's per-field overrides.
  * npm listings describe themselves with the package description instead of the manifest's.
  * Categories do not determine a plugin's type or its content requirements.
@@ -39,13 +43,14 @@ export function resolveMetadata(
   record: PluginRecord,
   packageDoc?: Pick<VersionDoc, "description" | "homepage" | "funding" | "engines"> | string,
   githubFunding?: readonly PluginFundingLink[],
+  options?: ResolveMetadataOptions,
 ): PluginMetadata {
   const artifact = record.artifact;
   const base = artifact.kind === "git"
     ? `${artifact.remote.replace(/\.git$/, "")}/raw/${artifact.commit}/${artifact.pluginPath ? `${encodePath(artifact.pluginPath)}/` : ""}`
     : `https://cdn.jsdelivr.net/npm/${artifact.package}@${artifact.version}/`;
   const doc = typeof packageDoc === "string" ? { description: packageDoc } : packageDoc;
-  return readMetadata(files, record, base, doc, githubFunding);
+  return readMetadata(files, record, base, doc, githubFunding, options);
 }
 
 function readMetadata(
@@ -54,6 +59,7 @@ function readMetadata(
   base: string,
   doc?: Pick<VersionDoc, "description" | "homepage" | "funding" | "engines">,
   githubFunding?: readonly PluginFundingLink[],
+  options?: ResolveMetadataOptions,
 ): PluginMetadata {
   const text = files.manifest;
   if (text === null) throw new AuthorError("The package does not contain paseo-plugin.json. Include the manifest and publish a new release.");
@@ -82,8 +88,16 @@ function readMetadata(
     }
     return [...(value as string[])];
   };
+  const warn = options?.onWarning ?? ((message: string) => {
+    console.warn(`${process.env.GITHUB_ACTIONS ? "::warning::" : ""}${message}`);
+  });
+  const onUnknownField = (fieldPath: string) => {
+    warn(`${record.id}: paseo-plugin.json ignores unknown field "${fieldPath}"`);
+  };
   const mergedTranslations = mergeTranslations(
-    manifest.translations === undefined ? {} : parseTranslations(manifest.translations, parseManifestMedia),
+    manifest.translations === undefined
+      ? {}
+      : parseTranslations(manifest.translations, parseManifestMedia, onUnknownField),
     record.listing?.translations,
   );
   const name = manifest.name;
@@ -96,17 +110,17 @@ function readMetadata(
 
   let manifestLinks: PluginActionLink[] | undefined;
   if (manifest.links !== undefined) {
-    try { manifestLinks = parseActionLinks(manifest.links, "links"); }
+    try { manifestLinks = parseActionLinks(manifest.links, "links", onUnknownField); }
     catch (error) { throw new AuthorError(`paseo-plugin.json: ${(error as Error).message}`); }
   }
   let manifestFunding: PluginFundingLink[] | undefined;
   if (manifest.funding !== undefined) {
-    try { manifestFunding = parseFundingLinks(manifest.funding, "funding"); }
+    try { manifestFunding = parseFundingLinks(manifest.funding, "funding", onUnknownField); }
     catch (error) { throw new AuthorError(`paseo-plugin.json: ${(error as Error).message}`); }
   }
   let manifestRequirements: PluginRequirementsSummary | undefined;
   if (manifest.requirements !== undefined) {
-    try { manifestRequirements = parseRequirements(manifest.requirements, "requirements"); }
+    try { manifestRequirements = parseRequirements(manifest.requirements, "requirements", onUnknownField); }
     catch (error) { throw new AuthorError(`paseo-plugin.json: ${(error as Error).message}`); }
   }
 
@@ -154,7 +168,16 @@ function readMetadata(
     manifestRequirements?.paseo ??
     readEnginePaseo(manifest.engines) ??
     readEnginePaseo(doc?.engines);
-  const requirements = paseoRange ? { paseo: paseoRange } : undefined;
+  const appRange =
+    record.listing?.requirements?.app ??
+    manifestRequirements?.app;
+  const requirements =
+    paseoRange || appRange
+      ? {
+          ...(paseoRange ? { paseo: paseoRange } : {}),
+          ...(appRange ? { app: appRange } : {}),
+        }
+      : undefined;
 
   return {
     ...(Object.keys(translations).length ? { translations } : {}),

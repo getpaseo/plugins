@@ -25,7 +25,8 @@ export function requireTranslationLocale(tag: string): string {
 
 export function parseTranslations(
   raw: unknown,
-  parseMediaValue?: (value: unknown, fieldPath: string) => string[]
+  parseMediaValue?: (value: unknown, fieldPath: string) => string[],
+  onUnknownField?: (fieldPath: string) => void,
 ): ListingTranslations {
   if (!raw || typeof raw !== "object" || Array.isArray(raw))
     throw new AuthorError(
@@ -54,8 +55,14 @@ export function parseTranslations(
           }
           continue;
         }
-        if (field !== "name" && field !== "description")
-          throw new AuthorError(`Unknown field translations.${tag}.${field}.`);
+        if (field !== "name" && field !== "description") {
+          const fieldPath = `translations.${tag}.${field}`;
+          if (onUnknownField) {
+            onUnknownField(fieldPath);
+            continue;
+          }
+          throw new AuthorError(`Unknown field ${fieldPath}.`);
+        }
         if (typeof value !== "string" || !value.trim())
           throw new AuthorError(
             `translations.${tag}.${field} must be a non-empty string.`

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JuanRdBO/paseo-workstream-sidebar.git",
-    "commit": "aa283501c9554f237850f5b068e299e04997c966",
-    "tag": "v1.0.8"
+    "commit": "1325491befc03dea3dae078c217f211665178dd6",
+    "tag": "v1.0.9"
   },
   "repository": {
     "url": "https://github.com/JuanRdBO/paseo-workstream-sidebar",
-    "commit": "aa283501c9554f237850f5b068e299e04997c966"
+    "commit": "1325491befc03dea3dae078c217f211665178dd6"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-08T08:10:52Z",
   "submittedBy": "JuanRdBO",
   "publishedAt": "2026-12-08T08:10:52Z",
-  "reviewedAt": "2026-12-09T21:40:00Z",
+  "reviewedAt": "2026-12-10T02:03:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5079",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5154",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit is the one tagged v1.0.8 and contains the manifest and entry files."
+        "summary": "The pinned commit is the one tagged v1.0.9 and contains the manifest and entry files."
       },
       {
         "id": "dependencies",
@@ -57,14 +57,20 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs rsvg-convert or resvg to turn SVG project icons into PNGs, and read-only git commands to check a workspace before you archive it.",
-        "details": "server/icon.ts rasterizeSvg uses execFile without a shell, a 3-second timeout and a temporary copy that is deleted afterwards. server/git.ts runs git status, rev-parse and rev-list with execFile (no shell, 3-second timeout, core.fsmonitor=false, --no-optional-locks) in the folder Paseo lists for the workspace ID; base branch names are validated."
+        "summary": "Runs read-only git commands before archiving, and rsvg-convert or resvg if installed to turn an SVG project icon into a PNG for mobile.",
+        "details": "server/git.ts runs git status, rev-parse and rev-list through execFile without a shell, with a 3-second timeout, in a workspace folder looked up by ID from Paseo's workspaces.json; server/icon.ts rasterizeSvg runs the SVG converters the same way."
       },
       {
         "id": "cap.workspace-changes",
         "label": "Workspace metadata",
         "summary": "Stores group and dismissal info in workspace metadata and can rename or archive workspaces when you choose.",
         "details": "Actions start from the sidebar context menu."
+      },
+      {
+        "id": "cap.local-storage",
+        "label": "Local sidebar cache",
+        "summary": "Keeps a local copy of the last sidebar shown on each device for faster startup.",
+        "details": "client/cache.ts writes device-scoped plugin settings and a localStorage mirror without icons; nothing leaves the device."
       }
     ]
   }

@@ -24,9 +24,15 @@ export async function readAuthorOverview(client: NpmClient, record: PluginRecord
   return files.overview;
 }
 
+function hasOverviewContent(markdown: string): boolean {
+  return markdown.replace(/<!--[\s\S]*?-->/g, "").trim().length > 0;
+}
+
 /** Author content takes precedence over the registry fallback. */
 export function requireOverview(author: string | null, registry: string | null, id: string): string {
   const overview = author ?? registry;
-  if (overview === null) throw new AuthorError(`${id}: an overview is required before publication. The reviewer can write plugins/${id}.md when the artifact has no OVERVIEW.md.`);
+  if (overview === null || !hasOverviewContent(overview)) {
+    throw new AuthorError(`${id}: an overview is required before publication. The reviewer can write plugins/${id}.md when the artifact has no OVERVIEW.md.`);
+  }
   return overview;
 }

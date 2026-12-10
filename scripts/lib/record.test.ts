@@ -258,6 +258,22 @@ test("review scorecard and listing links/funding/requirements round-trip and rej
     () => parseRecord({ ...valid, listing: { requirements: { app: " " } } }, known),
     /listing\.requirements\.app must be a non-empty string/,
   );
+  for (const badRange of ["latest", ">=abc", "workspace:*", "||", ">=0.18.0 ||", "1.2.3.4", ">>1.0.0", "01.0.0"]) {
+    assert.throws(
+      () => parseRecord({ ...valid, listing: { requirements: { paseo: badRange } } }, known),
+      /listing\.requirements\.paseo.*semver/i,
+      `expected semver rejection for ${JSON.stringify(badRange)}`,
+    );
+    assert.throws(
+      () => parseRecord({ ...valid, listing: { requirements: { app: badRange } } }, known),
+      /listing\.requirements\.app.*semver/i,
+      `expected semver rejection for ${JSON.stringify(badRange)}`,
+    );
+  }
+  for (const goodRange of ["*", "0.14.0", ">=0.18.0", ">= 0.18.0", "^0.13.2 || ^0.14.0", ">=0.11.0 <0.14.0-0", "1.2.x", "~1.2", "1.0.0 - 2.0.0"]) {
+    const parsed = parseRecord({ ...valid, listing: { requirements: { paseo: goodRange, app: goodRange } } }, known);
+    assert.deepEqual(parsed.listing?.requirements, { paseo: goodRange, app: goodRange });
+  }
   assert.throws(
     () => parseRecord({ ...valid, listing: { requirements: { pasoe: ">=0.8.0" } } }, known),
     /unknown field "listing\.requirements\.pasoe"/,

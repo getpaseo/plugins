@@ -16,7 +16,10 @@ export async function validateArtifact(
   const registry = context.registryOverview ?? null;
   // Intake can leave the overview for the reviewer; publication always requires it.
   if (context.overviewRequired !== false) requireOverview(author, registry, record.id);
-  resolveMetadata(files, record, undefined, undefined, { onWarning: context.onWarning });
+  resolveMetadata(files, record, undefined, undefined, {
+    onWarning: context.onWarning,
+    onExternalMedia: context.onExternalMedia,
+  });
   if (record.artifact.kind === "git") return problems;
   const artifact = record.artifact;
   if (record.repository?.commit) {

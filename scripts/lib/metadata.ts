@@ -32,6 +32,22 @@ export interface PluginMetadata {
 
 export interface ResolveMetadataOptions {
   onWarning?: (warning: string) => void;
+  onExternalMedia?: (entries: Array<{ field: string; url: string }>) => void;
+}
+
+const MANIFEST_ID_PATTERN = /^[a-z][a-z0-9-]*$/;
+
+function isValidBuildCommands(value: unknown): value is string[][] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every(
+      (command) =>
+        Array.isArray(command) &&
+        command.length > 0 &&
+        command.every((arg) => typeof arg === "string" && arg.trim().length > 0),
+    )
+  );
 }
 
 /** Read metadata at the artifact pin and apply the registry's per-field overrides.
@@ -94,10 +110,34 @@ function readMetadata(
   const onUnknownField = (fieldPath: string) => {
     warn(`${record.id}: paseo-plugin.json ignores unknown field "${fieldPath}"`);
   };
+  if (typeof manifest.id !== "string" || !MANIFEST_ID_PATTERN.test(manifest.id)) {
+    invalid("id", "a lowercase identifier matching /^[a-z][a-z0-9-]*$/");
+  }
+  if (manifest.build !== undefined && !isValidBuildCommands(manifest.build)) {
+    invalid("build", "a non-empty array of non-empty command argument arrays");
+  }
+  const descriptionOverride = record.listing?.description;
+  if (descriptionOverride === undefined) {
+    if (record.artifact.kind === "git") {
+      if (typeof manifest.description !== "string" || !manifest.description.trim()) {
+        invalid("description", "a non-empty string");
+      }
+    } else if (
+      manifest.description !== undefined &&
+      (typeof manifest.description !== "string" || !manifest.description.trim())
+    ) {
+      invalid("description", "a non-empty string");
+    }
+  }
+  const parseTranslationMedia = (value: unknown, field: string): string[] => {
+    const locale = field.slice("translations.".length, -".media".length);
+    if (record.listing?.translations?.[locale]?.media !== undefined) return [];
+    return parseManifestMedia(value, field);
+  };
   const mergedTranslations = mergeTranslations(
     manifest.translations === undefined
       ? {}
-      : parseTranslations(manifest.translations, parseManifestMedia, onUnknownField),
+      : parseTranslations(manifest.translations, parseTranslationMedia, onUnknownField),
     record.listing?.translations,
   );
   const name = manifest.name;
@@ -106,7 +146,10 @@ function readMetadata(
   if (icon !== undefined && (typeof icon !== "string" || !isRelativePath(icon) || !/\.png$/i.test(icon))) {
     invalid("icon", "a relative PNG path inside the package, such as assets/icon.png");
   }
-  const media = manifest.media === undefined ? undefined : parseManifestMedia(manifest.media, "media");
+  const media =
+    record.listing?.media !== undefined || manifest.media === undefined
+      ? undefined
+      : parseManifestMedia(manifest.media, "media");
 
   let manifestLinks: PluginActionLink[] | undefined;
   if (manifest.links !== undefined) {
@@ -130,6 +173,23 @@ function readMetadata(
   };
   const selectedIcon = record.listing?.icon ?? (icon as string | undefined);
   const selectedMedia = record.listing?.media ?? media ?? [];
+  if (options?.onExternalMedia) {
+    const externalEntries: Array<{ field: string; url: string }> = [];
+    if (record.listing?.media === undefined && media) {
+      for (const entry of media) {
+        if (entry.startsWith("https://")) externalEntries.push({ field: "media", url: entry });
+      }
+    }
+    for (const [locale, entry] of Object.entries(mergedTranslations)) {
+      if (record.listing?.translations?.[locale]?.media !== undefined || !entry.media) continue;
+      for (const url of entry.media) {
+        if (url.startsWith("https://")) {
+          externalEntries.push({ field: `translations.${locale}.media`, url });
+        }
+      }
+    }
+    if (externalEntries.length > 0) options.onExternalMedia(externalEntries);
+  }
   const translations: ListingTranslations = Object.fromEntries(
     Object.entries(mergedTranslations).map(([locale, entry]) => [
       locale,
@@ -182,9 +242,9 @@ function readMetadata(
   return {
     ...(Object.keys(translations).length ? { translations } : {}),
     name: record.listing?.name ?? (name as string | undefined) ?? humanizeId(record.id),
-    description: record.listing?.description
+    description: descriptionOverride
       ?? (doc?.description !== undefined ? doc.description.trim() : undefined)
-      ?? (typeof manifest.description === "string" ? manifest.description : ""),
+      ?? (typeof manifest.description === "string" ? manifest.description.trim() : ""),
     ...(selectedIcon !== undefined ? { icon: assetUrl(selectedIcon) } : {}),
     media: selectedMedia.map(assetUrl),
     ...(selectedLinks.length > 0 ? { links: selectedLinks } : {}),

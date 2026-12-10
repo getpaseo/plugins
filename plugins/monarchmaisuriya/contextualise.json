@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
-    "commit": "0a6b98ccaa25416eb50022af94cba65ee7bca007",
-    "tag": "v0.41.2"
+    "commit": "21006b926705b175b52df7091017cda328e3cc82",
+    "tag": "v0.41.3"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
-    "commit": "0a6b98ccaa25416eb50022af94cba65ee7bca007"
+    "commit": "21006b926705b175b52df7091017cda328e3cc82"
   },
   "categories": [
     "extras",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.41.2 awaits independent registry review. Hooks use addHook; tool identity reads the MCP server and tool Paseo reports. Workspaces are looked up by id instead of listing every one. The context a chat received is stored on the agent's metadata and shown, after a turn finishes, in a dismissible chat footer. No new network, process or credential access."
+        "summary": "Feature release 0.41.3 awaits independent registry review. Hooks use addHook; tool identity reads the MCP server and tool Paseo reports. Workspaces are looked up by id instead of listing every one. The context a chat received is stored on the agent's metadata and shown, after a turn finishes and only when the chat is missing part of its context, in a dismissible chat footer. No new network, process or credential access."
       }
     ],
     "passed": [],

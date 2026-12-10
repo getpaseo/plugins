@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/akaready/paseo-user-todos.git",
-    "commit": "699506368e45720df7c9de7cf78761f00916da22"
+    "commit": "51901cfefcf7da959a208dee45238e6e77c95bd3"
   },
   "repository": {
     "url": "https://github.com/akaready/paseo-user-todos",
-    "commit": "699506368e45720df7c9de7cf78761f00916da22"
+    "commit": "51901cfefcf7da959a208dee45238e6e77c95bd3"
   },
   "categories": [
     "utils"
@@ -15,5 +15,49 @@
   "submittedAt": "2026-11-27T21:25:54Z",
   "submittedBy": "akaready",
   "publishedAt": "2026-11-27T21:25:54Z",
-  "reviewedAt": "2026-11-29T17:47:33Z"
+  "reviewedAt": "2026-12-10T03:14:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5164",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit 51901cf is the head of the repository's main branch and descends from the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no production dependencies and no install or build command."
+      },
+      {
+        "id": "network",
+        "summary": "The source makes no network requests and starts no subprocesses."
+      },
+      {
+        "id": "changes",
+        "summary": "The update shows each project's icon in the pickers, keeps text selection from starting a card drag, and updates the version; the icon read is local and read-only."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores todos on the daemon host and reads Paseo's workspace labels and project icons from its data folder without writing to them.",
+        "details": "server/store.ts writes todos with an atomic rename under PASEO_HOME; server/paseo-labels.ts and server/project-icons.ts only read Paseo's labels file, projects.json and icon files, and icons are returned as image data URIs for PNG, JPEG, WebP and GIF."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tools and messages",
+        "summary": "Adds todo tools and a short standing instruction to agents, and sends your status changes and thread messages to the agent's chat.",
+        "details": "server/tools.ts registers propose, withdraw, list and reply; server/service.ts delivers messages to the agent that owns the todo and skips archived chats."
+      }
+    ]
+  }
 }

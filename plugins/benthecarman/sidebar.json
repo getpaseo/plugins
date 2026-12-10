@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-06T10:05:57Z",
   "submittedBy": "benthecarman",
   "publishedAt": "2026-12-06T10:05:57Z",
-  "reviewedAt": "2026-12-06T10:05:57Z",
+  "reviewedAt": "2026-12-10T08:13:02Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4623",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5165",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The release tag identifies the reviewed Git commit."
+        "summary": "The v0.1.2 Git tag resolves to the pinned commit e361570, which descends from the previous pin."
       },
       {
         "id": "dependencies",
         "summary": "The plugin declares no preparation command or production dependencies."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds opt-in auto-archive rules for settled Paseo-owned worktrees, manual PR links and faster GitHub and title helpers; the rules are off by default and skip dirty, running or shared checkouts."
       }
     ],
     "capabilities": [
@@ -61,6 +65,12 @@
         "id": "cap.settings",
         "label": "Workspace metadata",
         "summary": "Stores shelf state and compact pull request summaries in Paseo workspace metadata."
+      },
+      {
+        "id": "cap.auto-archive",
+        "label": "Auto-archive worktrees",
+        "summary": "If you turn on an auto-archive rule, archives settled Paseo-owned worktrees that are clean and idle.",
+        "details": "server/auto-archive.ts checks git status (including ignored files), live terminals, running scripts, PR merge ancestry and runs a single-branch git fetch with prompts disabled; archiving goes through the Paseo workspace API (server/workspace-monitor.ts) and never deletes files itself. All rules are off by default."
       }
     ]
   }

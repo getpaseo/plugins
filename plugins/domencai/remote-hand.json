@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/DomenCai/paseo-remote-hand.git",
-    "commit": "8294dc19a1a58199b5bb4817eb714938b0195e0a",
-    "tag": "v0.2.1"
+    "commit": "aaa257b5ee114c59dfd081d829b8137226db72d0",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/DomenCai/paseo-remote-hand",
-    "commit": "8294dc19a1a58199b5bb4817eb714938b0195e0a"
+    "commit": "aaa257b5ee114c59dfd081d829b8137226db72d0"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T14:03:16Z",
   "submittedBy": "DomenCai",
   "publishedAt": "2026-11-25T14:03:16Z",
-  "reviewedAt": "2026-12-03T06:20:00Z",
+  "reviewedAt": "2026-12-10T08:06:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4198",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5175",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 8294dc1 is the commit tagged v0.2.1 and descends from the previously reviewed v0.2.0."
+        "summary": "Pinned commit aaa257b is tagged v0.3.0 and descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -46,6 +46,10 @@
       {
         "id": "network",
         "summary": "Connects only to the configured relay with end-to-end encryption, and downloads the optional EasyTier binary only after the user opts in, checking pinned SHA-256 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds opt-in mirror sessions for Git worktrees, image viewing and a Paseo CLI tool for the remote agent; restricted brains cannot run shell commands, Paseo run/send or reach unauthorized paths."
       }
     ],
     "capabilities": [
@@ -72,6 +76,18 @@
         "label": "Optional binary download",
         "summary": "Downloads the EasyTier networking binary for direct connections only after the user turns that on.",
         "details": "server/direct/easytier-binary.ts verifies the archive against SHA-256 values pinned in server/direct/easytier-release.ts."
+      },
+      {
+        "id": "cap.mirror",
+        "label": "Mirror sessions",
+        "summary": "When you choose a mirror session, syncs the worktree's text files to the brain and writes the agent's edits back to this computer.",
+        "details": "server/mirror/sync/source.ts scans with Git ignore rules, does not follow symlinks outside the root and skips binaries; files not ignored by Git (including .env) are synced. Turn off Allow mirror to stop it."
+      },
+      {
+        "id": "cap.hand-tools",
+        "label": "Image viewing and Paseo CLI",
+        "summary": "Lets the remote agent view images and, at the full level, run Paseo CLI commands on this computer.",
+        "details": "hand_view runs sips or ImageMagick with fixed arguments (server/hand-tools/view.ts); hand_paseo passes an allow-listed argv to the paseo CLI without a shell (server/hand-tools/paseo.ts) and in restricted mode allows only provider ls and provider models."
       }
     ]
   }

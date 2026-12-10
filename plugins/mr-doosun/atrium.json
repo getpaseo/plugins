@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "285196b56b99bf9678c95ff196f16daf0bde192b",
-    "tag": "v0.20.0"
+    "commit": "2dd8c637d776647301830fd66e5c8878bd9e43fe",
+    "tag": "v0.21.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "285196b56b99bf9678c95ff196f16daf0bde192b"
+    "commit": "2dd8c637d776647301830fd66e5c8878bd9e43fe"
   },
   "categories": [
     "sidebar",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-09T14:07:28Z",
+  "reviewedAt": "2026-12-10T08:05:34Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.20.0 resolves to the reviewed commit 285196b, a descendant of the previous pin."
+        "summary": "Pinned commit 2dd8c63 is tagged v0.21.0 and descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -41,8 +41,7 @@
       },
       {
         "id": "changes",
-        "summary": "Adds AI agent teams (plan, approve, delegate across worktrees), project groups and a project-add button.",
-        "details": "server/team/* drives Paseo's agent and workspace APIs; cleanup.ts archives only team-owned sessions and worktrees after ownership, clean-state and merged checks. Lockfile change is the version string only."
+        "summary": "Adds a project team directory and lifecycle management: an Agent Teams list across projects, planner archiving, and an explicit post-closure worktree cleanup that checks ownership with read-only Git commands and archives through the Paseo SDK without forced removal."
       }
     ],
     "capabilities": [
@@ -84,10 +83,10 @@
       {
         "id": "cap.teams",
         "label": "Agent teams",
-        "summary": "After you approve a team, creates agent sessions and Git worktrees for its roles and archives them when the team closes.",
+        "summary": "After you approve a team, creates agent sessions and Git worktrees for its roles, archives sessions when the team closes, and can clean up its own clean, merged worktrees when you ask.",
         "details": "server/team/operations.ts and sessions.ts call the Paseo SDK; sessions.ts runs the paseo CLI (inspect, stop) by argv with no shell; cleanup.ts runs read-only git commands and fails closed on unknown state."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5109"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5184"
   }
 }

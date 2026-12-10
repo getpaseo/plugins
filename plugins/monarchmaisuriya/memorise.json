@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "c1dd97a51fed97a564f9460de035672c7a4fda79",
-    "tag": "v0.19.3"
+    "commit": "2718c8fd4ee00dede1ac4bb1e6e53320896ba34f",
+    "tag": "v0.19.4"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "c1dd97a51fed97a564f9460de035672c7a4fda79"
+    "commit": "2718c8fd4ee00dede1ac4bb1e6e53320896ba34f"
   },
   "categories": [
     "extras"
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.19.3 awaits independent registry review. Hooks use addHook; permission auto-approval reads the MCP server and tool Paseo reports and keeps name parsing for 0.20.2. audit.jsonl and inbox-rejected are now bounded; unload waits for running captures. After a turn finishes, a dismissible chat footer shows the memory suggestions that chat made which still wait for review; a dismissal is saved under the agent metadata key memorise.footerDismissedAt. No new network, process or credential access."
+        "summary": "Feature release 0.19.4 awaits independent registry review. Hooks use addHook; permission auto-approval reads the MCP server and tool Paseo reports and keeps name parsing for 0.20.2. audit.jsonl and inbox-rejected are now bounded; unload waits for running captures. No new network, process or credential access."
       }
     ],
     "passed": [],

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "6fbb474339563d4ce9718f15c1f4afb221320436",
-    "tag": "v0.17.0"
+    "commit": "dc81335b8f5a14443f7cf9f76dfc9815355e4b09",
+    "tag": "v0.17.1"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "6fbb474339563d4ce9718f15c1f4afb221320436"
+    "commit": "dc81335b8f5a14443f7cf9f76dfc9815355e4b09"
   },
   "categories": [
     "sidebar",
@@ -22,7 +22,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5094",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5147",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.17.0 resolves to the reviewed commit 6fbb474, a descendant of the previous pin."
+        "summary": "Tag v0.17.1 resolves to the reviewed commit dc81335, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
@@ -41,8 +41,8 @@
       },
       {
         "id": "changes",
-        "summary": "The update adds keyboard row navigation, provider icons, a pinned section and sidebar performance work in the client; the server code is unchanged.",
-        "details": "Three new pure helper modules under shared/ add no I/O. The only dependency change is the dev-only @getpaseo/plugin bump to 0.20.2 in package.json and the lockfile."
+        "summary": "The update adds Windows reliability fixes for Git calls and state-file saves; no new access.",
+        "details": "server/core/exec.ts passes windowsHide and clears the timeout when the child exits; server/core/worktree.ts raises the Git timeout to 20s on Windows; new server/core/replace-state-file.ts retries rename on EPERM/EACCES/EBUSY on Windows. Package metadata changes are a version bump only."
       }
     ],
     "capabilities": [
@@ -72,5 +72,5 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-09T14:15:54Z"
+  "reviewedAt": "2026-12-10T02:12:00Z"
 }

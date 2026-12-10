@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { githubOwner } from "./repository.ts";
 import { parseMedia } from "./media.ts";
 import { isRecordDate, isRecordTimestamp, RECORD_DATE_FORMAT, recordTime } from "./dates.ts";
+import { isValidSemverRange } from "./semver.ts";
 
 export interface PluginActionLink {
   label: string;
@@ -200,7 +201,11 @@ export function parseRequirements(
     if (typeof obj[key] !== "string" || !obj[key].trim()) {
       throw new Error(`${prefix}.${key} must be a non-empty string`);
     }
-    summary[key] = obj[key].trim();
+    const range = obj[key].trim();
+    if (!isValidSemverRange(range)) {
+      throw new Error(`${prefix}.${key} must be a valid npm semver range (such as ">=0.8.0")`);
+    }
+    summary[key] = range;
   }
   return summary;
 }
@@ -345,7 +350,7 @@ export function parseRecord(raw: unknown, knownCategories: Set<string>): PluginR
       problems.push(`${key} must be ${RECORD_DATE_FORMAT}`);
   }
 
-  let repository: PluginRecord["repository"];
+  let repository: PluginRecord["repository"] | undefined;
   if (value.repository === undefined) problems.push("repository is required");
   if (value.repository !== undefined) {
     const repo = value.repository as Record<string, unknown>;

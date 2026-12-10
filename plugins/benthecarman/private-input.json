@@ -1,0 +1,63 @@
+{
+  "id": "benthecarman/private-input",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/benthecarman/paseo-private-input.git",
+    "commit": "3fb774eb3ec89c42e2b9310f5720aaadda40046a"
+  },
+  "repository": {
+    "url": "https://github.com/benthecarman/paseo-private-input",
+    "commit": "3fb774eb3ec89c42e2b9310f5720aaadda40046a"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-10T02:02:31Z",
+  "submittedBy": "benthecarman",
+  "publishedAt": "2026-12-10T02:02:31Z",
+  "reviewedAt": "2026-12-10T02:02:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5156",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest, entry files and assets; it was inspected as a Git tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies and no install or build commands; package.json lists development dependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the source is readable TypeScript."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Secret files",
+        "summary": "Writes the values you enter to owner-only files under the Paseo home directory and deletes them after 24 hours.",
+        "details": "server/secret-store.ts writes 0600 files in a 0700 directory with O_EXCL|O_NOFOLLOW and sweeps expired files hourly; the agent receives only the file path."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tool and prompt",
+        "summary": "Adds a request_secret tool and system prompt text to interactive agents so they ask for secrets through a private card.",
+        "details": "index.server.ts agent.open.before hook appends PRIVATE_INPUT_SYSTEM_PROMPT and the tool."
+      }
+    ]
+  }
+}

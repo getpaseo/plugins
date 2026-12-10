@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8",
-    "tag": "v0.19.3.4"
+    "commit": "aecfe302923ca6a6c7d898bd011f887e14dda472",
+    "tag": "v0.20.3.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8"
+    "commit": "aecfe302923ca6a6c7d898bd011f887e14dda472"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-07T10:03:22Z",
+  "reviewedAt": "2026-12-10T02:02:48Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-card.png",
@@ -85,7 +85,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4795",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5162",
     "platforms": [
       "desktop",
       "web",
@@ -109,7 +109,7 @@
       },
       {
         "id": "changes",
-        "summary": "The answer card shows related decisions from the same project and offers recovery when a send is unconfirmed."
+        "summary": "Between v0.19.3.4 and v0.20.3.1 the plugin adds queue and decision-ledger features and an answer-card fix; it adds no network access, subprocesses or new install steps."
       }
     ],
     "capabilities": [

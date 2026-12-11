@@ -1,0 +1,54 @@
+{
+  "id": "jaehyunyoo/poby-split-session",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JaehyunYoo/poby-split-session.git",
+    "commit": "a1ed86406ed34917640da93875a90c70aaed3835"
+  },
+  "repository": {
+    "url": "https://github.com/JaehyunYoo/poby-split-session",
+    "commit": "a1ed86406ed34917640da93875a90c70aaed3835"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-11T02:01:50Z",
+  "submittedBy": "JaehyunYoo",
+  "publishedAt": "2026-12-11T02:01:50Z",
+  "reviewedAt": "2026-12-11T02:01:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5289",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned Git commit exists and the inspected tree matches it."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation detected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies; the lockfile resolves only from the npm registry and no install scripts are declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.host-data",
+        "label": "Workspace and agent data",
+        "summary": "Reads workspaces and agents on the connected host to list sessions in the split pane.",
+        "details": "Uses Paseo client APIs in client/session-picker.tsx and client/split-session-panel.tsx; stores four preferences via registerSettings in shared/settings.ts."
+      }
+    ]
+  }
+}

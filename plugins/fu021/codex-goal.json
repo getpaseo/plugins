@@ -17,15 +17,15 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-08T14:35:00Z",
+  "reviewedAt": "2026-12-11T20:03:58Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4958",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5334",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 0.1.16 and 0.1.17 tarballs match the pinned SHA-512 hashes and npm metadata."
+        "summary": "The 0.1.17 and 0.1.19 tarballs match the pinned SHA-512 hashes and npm metadata."
       },
       {
         "id": "dependencies",
@@ -33,8 +33,8 @@
       },
       {
         "id": "changes",
-        "summary": "The update adds a current-task progress note to the goal tool and panel, and revises the overviews and screenshots.",
-        "details": "Compared index.server.ts, package.json, paseo-plugin.json, npm-shrinkwrap.json and the docs. The new code stores the note in agent metadata after checking the goal ID and session; it adds no network, subprocess or file access."
+        "summary": "The update simplifies the Goal panel and refreshes the screenshots.",
+        "details": "Compared the 0.1.17 and 0.1.19 tarballs: only client/goal.tsx, package.json, npm-shrinkwrap.json and the screenshots changed. The panel change adds no network, subprocess or file access."
       }
     ],
     "capabilities": [

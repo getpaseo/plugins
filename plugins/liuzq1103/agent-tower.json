@@ -1,0 +1,24 @@
+{
+  "id": "liuzq1103/agent-tower",
+  "artifact": {
+    "kind": "npm",
+    "package": "@liuzq1103/agent-tower",
+    "version": "0.0.1",
+    "resolved": "https://registry.npmjs.org/@liuzq1103/agent-tower/-/agent-tower-0.0.1.tgz",
+    "integrity": "sha512-TLWz6wuLX1nQOMoIK5mXh3xMPTJLofo8qQNUFc1wSlAKPGfneqI1Rszlya6bn5X8NtZ9xbks/Kj2m1m1Jp15nw=="
+  },
+  "repository": {
+    "url": "https://github.com/liuzq1103/agent-tower"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-11T14:08:17Z",
+  "submittedBy": "liuzq1103",
+  "publishedAt": "2026-12-11T14:08:17Z",
+  "reviewedAt": "2026-12-11T14:08:17Z",
+  "listing": {
+    "description": "A read-only dashboard that shows your subscription quotas and active agents by project, with the model routes each agent uses."
+  }
+}

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-dracula",
-    "version": "2.0.5",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-dracula/-/paseo-dracula-2.0.5.tgz",
-    "integrity": "sha512-6AnHjT/56J3A+oPjEwd0JaCZVmxDBJvT4d7aRqjQ1zMjpUqnTL1QTmUsMDFGgeQjuR5pb13YfBMEAz0nWShtYA=="
+    "version": "2.1.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-dracula/-/paseo-dracula-2.1.0.tgz",
+    "integrity": "sha512-m0rA6h9CE+1TwEWmU3rPuJo3m2a51uL6K27iGBkn1DtuRsP5t7DhLr9YmfBzN118wloAOF9B/mOgUXHhnPfR3A=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-dracula",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "62afa24e8195389811dcd39d1af34fed83d7dc4d"
   },
   "categories": [
     "themes"
@@ -17,42 +17,11 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-02T20:02:15Z",
+  "reviewedAt": "2026-12-11T22:10:37Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/paseo-dracula/screenshot.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/paseo-dracula/screenshot-alucard.png"
     ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4109",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball for 2.0.5 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript theme definitions with no minified or obfuscated code."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build scripts."
-      },
-      {
-        "id": "execution",
-        "summary": "Client-only themes with no daemon code, network access, subprocesses or file access."
-      }
-    ],
-    "capabilities": []
   }
 }

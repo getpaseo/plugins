@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust.git",
-    "commit": "1a7f834d5c99e505b86f93f0da419631000a40e9"
+    "commit": "cb1e9c15cd413358c6180a5554cc89eba1a9b4e2"
   },
   "repository": {
     "url": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust",
-    "commit": "1a7f834d5c99e505b86f93f0da419631000a40e9"
+    "commit": "cb1e9c15cd413358c6180a5554cc89eba1a9b4e2"
   },
   "categories": [
     "extras"
@@ -15,41 +15,5 @@
   "submittedAt": "2026-12-09T14:08:43Z",
   "submittedBy": "kueronya",
   "publishedAt": "2026-12-09T14:08:43Z",
-  "reviewedAt": "2026-12-10T20:09:35Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5245",
-    "platforms": [
-      "desktop",
-      "web"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The Git commit exists on the remote and the record pins it."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The lockfile is unchanged and the packages are development-only; no install scripts run for users."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The plugin ships readable TypeScript."
-      },
-      {
-        "id": "changes",
-        "summary": "The update hides the decoration while the voice bar is open and resets the snowcap after voice sends, using DOM and animation code only."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.dom",
-        "label": "Composer styling",
-        "summary": "Adds a stylesheet and decorative elements around the inline composer in the web and desktop apps.",
-        "details": "client/web.ts creates a style element and snow layers and observes the page and workspace layout to find the composer. It reads the host ID and workspace layout through the Paseo client API. It makes no network requests and no filesystem calls."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-10T20:09:35Z"
 }

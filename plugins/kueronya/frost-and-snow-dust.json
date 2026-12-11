@@ -15,5 +15,41 @@
   "submittedAt": "2026-12-09T14:08:43Z",
   "submittedBy": "kueronya",
   "publishedAt": "2026-12-09T14:08:43Z",
-  "reviewedAt": "2026-12-10T20:09:35Z"
+  "reviewedAt": "2026-12-10T20:09:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5276",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit cb1e9c1 exists on the remote."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The lockfile is unchanged and the packages are development-only; no install scripts run for users."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript."
+      },
+      {
+        "id": "changes",
+        "summary": "The New workspace composer now shows a light snow dusting and releases it on submit; DOM and animation code only."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.dom",
+        "label": "Composer styling",
+        "summary": "Adds a stylesheet and decorative elements around the inline composer in the web and desktop apps.",
+        "details": "client/web.ts creates a style element and snow layers and observes the page and workspace layout to find the composer. It reads the host ID and workspace layout through the Paseo client API. It makes no network requests and no filesystem calls."
+      }
+    ]
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "446e0760b83c3fd21b57ecdd72193fd6d99d42af",
-    "tag": "v0.150.1"
+    "commit": "c54d3539287e8b34838db5e168981857f3aba077",
+    "tag": "v0.150.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "446e0760b83c3fd21b57ecdd72193fd6d99d42af"
+    "commit": "c54d3539287e8b34838db5e168981857f3aba077"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.150.1 awaits independent registry review. Restores Classic grouping, sorting and filters in Status. Status grouping has neutral rounded Awaiting, Ongoing and Completed headers without state icons or tint, with independent per-section grouping/sorting/filter popovers and device preferences, local Clear and Reset. Empty sections keep recovery controls. Shared row rendering preserves project actions, pin exemptions and recent protection. Existing row indicator icons, colors, animations, navigation and section movement remain. Save feedback belongs to its initiating edit, preventing stale error feedback after newer reset. Adds no dependency, network, process or credential access. Existing chat footer, reminders and opt-in run-output behavior remain."
+        "summary": "Feature release 0.150.2 awaits independent registry review. The Status design now always shows the Awaiting, Ongoing and Completed sections (no summary bar), with normal grouping such as projects applied inside each section. Restores Classic grouping, sorting and filters in Status. Status grouping has neutral rounded Awaiting, Ongoing and Completed headers without state icons or tint, with independent per-section grouping/sorting/filter popovers and device preferences, local Clear and Reset. Empty sections keep recovery controls. Shared row rendering preserves project actions, pin exemptions and recent protection. Existing row indicator icons, colors, animations, navigation and section movement remain. Save feedback belongs to its initiating edit, preventing stale error feedback after newer reset. Adds no dependency, network, process or credential access. Existing chat footer, reminders and opt-in run-output behavior remain."
       }
     ],
     "passed": [],

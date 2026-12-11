@@ -17,17 +17,36 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-04T08:01:47Z",
+  "reviewedAt": "2026-12-11T08:07:07Z",
   "review": {
-    "status": "unreviewed",
-    "score": 1,
+    "status": "passed_with_notes",
+    "score": 3,
     "notes": [
       {
-        "id": "pending-feature-review",
-        "summary": "Feature release 0.150.2 awaits independent registry review. The Status design now always shows the Awaiting, Ongoing and Completed sections (no summary bar), with normal grouping such as projects applied inside each section. Restores Classic grouping, sorting and filters in Status. Status grouping has neutral rounded Awaiting, Ongoing and Completed headers without state icons or tint, with independent per-section grouping/sorting/filter popovers and device preferences, local Clear and Reset. Empty sections keep recovery controls. Shared row rendering preserves project actions, pin exemptions and recent protection. Existing row indicator icons, colors, animations, navigation and section movement remain. Save feedback belongs to its initiating edit, preventing stale error feedback after newer reset. Adds no dependency, network, process or credential access. Existing chat footer, reminders and opt-in run-output behavior remain."
+        "id": "site-icons-redirect",
+        "summary": "Link icons fetch each linked site's favicon from the daemon, and a redirect is only checked after the request lands.",
+        "details": "server/site-icons.ts refuses private and local hosts up front but uses redirect: follow and checks the landing host afterwards, so a public page that redirects to a private address can cause one blind GET (the response is discarded). Linked hosts come from chat text. Not disclosed in OVERVIEW.md, which says no network access was added."
       }
     ],
-    "passed": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.150.2 resolves to the pinned commit c54d353, inspected against the previous pin f6cd147."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Builds with npm ci --omit=dev --ignore-scripts; the lockfile resolves only to the npm registry and adds jsonc-parser and @decimalturn/toml-patch."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds the Status sidebar, an MCP servers manager, link icons and workspace browser features.",
+        "details": "MCP edits are limited to known user-level provider config files with backups, revision checks and atomic rename (server/mcp-manager/documents.ts); sign-in runs only the provider's own login command and returns only an https URL with a loopback redirect_uri (sign-in.ts)."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.mcp",
@@ -70,7 +89,20 @@
         "label": "Local data",
         "summary": "Stores tasks, chats, connection settings, logs and caches under Paseo's plugin data and cache folders. Reads and writes only known provider user-level (global) MCP configuration files on the selected host, changing only user-edited MCP server entries and on/off lists. Claude on/off updates projects[*].disabledMcpServers inside ~/.claude.json, not separate project files. This feature does not read or write project files or list workspaces/projects. Backs up existing files before writing and refuses stale writes when file revisions change. Secret environment/header values stay on the daemon. Native file editing itself runs no commands or probes; separate provider CLI status checks are disclosed under Local commands.",
         "details": "$PASEO_HOME/plugin-data/morphise and $PASEO_HOME/plugin-cache/morphise retain plugin data and caches. server/mcp-manager/sources.ts identifies known native configuration files; native-config.ts scopes entry/list edits; documents.ts performs bounded reads, revision checks, backups under $PASEO_HOME/plugin-data/morphise/mcp-backups and atomic file replacement. Direct parser dependencies in package.json are jsonc-parser 3.3.1 and @decimalturn/toml-patch 3.3.5; json5 and smol-toml were removed."
+      },
+      {
+        "id": "cap.site-icons",
+        "label": "Link icons",
+        "summary": "Fetches the favicon of sites linked in chats from the daemon and caches it for a week.",
+        "details": "server/site-icons.ts contacts only public hosts, limits body sizes and refuses unsafe SVGs."
       }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5307",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

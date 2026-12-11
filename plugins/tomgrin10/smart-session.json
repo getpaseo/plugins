@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-09T20:30:00Z",
+  "reviewedAt": "2026-12-11T20:02:40Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/accb0d7d67c793fa05b71b49078bdcb07d766a3b/assets/tomgrin10/smart-session/icon.png"
@@ -25,11 +25,11 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5092",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5349",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.9.3 tarball matches the npm registry metadata and the pinned hash."
+        "summary": "The 3.9.5 tarball matches the npm registry metadata and the pinned hash."
       },
       {
         "id": "dependencies",

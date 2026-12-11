@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/DomenCai/paseo-remote-hand.git",
-    "commit": "aaa257b5ee114c59dfd081d829b8137226db72d0",
-    "tag": "v0.3.0"
+    "commit": "5285779de72cf133a3a5d9cb1d6f1a9457fba8cb",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/DomenCai/paseo-remote-hand",
-    "commit": "aaa257b5ee114c59dfd081d829b8137226db72d0"
+    "commit": "5285779de72cf133a3a5d9cb1d6f1a9457fba8cb"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T14:03:16Z",
   "submittedBy": "DomenCai",
   "publishedAt": "2026-11-25T14:03:16Z",
-  "reviewedAt": "2026-12-10T08:06:56Z",
+  "reviewedAt": "2026-12-11T08:01:25Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5175",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5306",
     "platforms": [
       "desktop",
       "web",
@@ -32,12 +32,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit aaa257b is tagged v0.3.0 and descends from the previous pin."
+        "summary": "Pinned commit 5285779 is tagged v0.4.0 and was inspected at that exact tree."
       },
       {
         "id": "dependencies",
         "summary": "Installs production dependencies with npm ci from a lockfile that resolves only to the npm registry with integrity hashes, and skips install scripts.",
-        "details": "Build is npm ci --omit=dev --ignore-scripts; package.json and package-lock.json are unchanged since v0.2.0."
+        "details": "Build is npm ci --omit=dev --ignore-scripts; v0.4.0 adds smol-toml, undici and yaml."
       },
       {
         "id": "obfuscation",
@@ -49,7 +49,8 @@
       },
       {
         "id": "changes",
-        "summary": "Adds opt-in mirror sessions for Git worktrees, image viewing and a Paseo CLI tool for the remote agent; restricted brains cannot run shell commands, Paseo run/send or reach unauthorized paths."
+        "summary": "Adds personal skills, MCP tool proxying at full access, and agent archive and permission commands in the Paseo tool.",
+        "details": "MCP endpoints come from servers the user configures on the hand; redirects are refused and resolved addresses are checked (server/mcp-client.ts). Skills are read through realpath-checked reads (server/hand-tools/skills.ts)."
       }
     ],
     "capabilities": [
@@ -88,6 +89,12 @@
         "label": "Image viewing and Paseo CLI",
         "summary": "Lets the remote agent view images and, at the full level, run Paseo CLI commands on this computer.",
         "details": "hand_view runs sips or ImageMagick with fixed arguments (server/hand-tools/view.ts); hand_paseo passes an allow-listed argv to the paseo CLI without a shell (server/hand-tools/paseo.ts) and in restricted mode allows only provider ls and provider models."
+      },
+      {
+        "id": "cap.mcp-proxy",
+        "label": "MCP tool proxy",
+        "summary": "At full access, lets the remote agent call tools on MCP servers the user configured on this computer, using credentials kept here.",
+        "details": "server/mcp-client.ts connects over Streamable HTTP, takes auth from environment variables or a user-configured helper command, and refuses redirects and blocked addresses."
       }
     ]
   }

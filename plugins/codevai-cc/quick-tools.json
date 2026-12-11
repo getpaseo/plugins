@@ -21,12 +21,12 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4368",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5282",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit exists on the source repository and tag v0.3.1 resolves to it."
+        "summary": "The v0.3.2 tag resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",

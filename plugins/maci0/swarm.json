@@ -1,0 +1,61 @@
+{
+  "id": "maci0/swarm",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-swarm.git",
+    "commit": "e79f073ef28e2f60f20300fced95ba60a5326834",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/maci0/paseo-swarm",
+    "commit": "e79f073ef28e2f60f20300fced95ba60a5326834"
+  },
+  "categories": [
+    "orchestration",
+    "extras"
+  ],
+  "submittedAt": "2026-12-11T08:02:47Z",
+  "submittedBy": "maci0",
+  "publishedAt": "2026-12-11T08:02:47Z",
+  "reviewedAt": "2026-12-11T08:02:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5304",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit e79f073 is the commit tagged v0.1.0 and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript; server/art.ts is generated base64 sprite data."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Swarm files",
+        "summary": "Reads Antigravity swarm files under ~/.gemini and writes a read cursor, send logs and exported GIFs.",
+        "details": "Reads are read-only; writes go to $XDG_STATE_HOME/paseo-swarm and ~/Downloads (index.server.ts, server/seen.ts)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs agy -r only when the user sends a message to an Antigravity CLI coordinator from the board.",
+        "details": "server/agysend.ts uses spawn without a shell, with fixed arguments and the message on stdin."
+      }
+    ]
+  }
+}

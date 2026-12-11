@@ -18,5 +18,55 @@
   "submittedAt": "2026-12-10T19:33:50Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-12-10T20:04:21Z",
-  "reviewedAt": "2026-12-11T18:57:24Z"
+  "reviewedAt": "2026-12-11T18:57:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5350",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Published tarball matches the pinned npm SHA-512 integrity hash and version 1.1.2."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package ships TypeScript source with development-only dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no minified or generated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Subprocesses use execFile with fixed arguments; no eval, remote code or network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Deletes files you confirm",
+        "summary": "Scans the machine for orphaned worktrees, caches and large files, and removes only items you confirm; large files go to the Trash.",
+        "details": "server/clean.ts checks paths against the Paseo directories or home, re-reads Git state and active workspace and agent references before removing a worktree or folder, runs git worktree remove without --force unless confirmed destructive, and never falls back to rm after a refusal. server/trash.ts moves large files to the platform Trash."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git, du and package-manager cache lookups on the daemon host.",
+        "details": "server/fs.ts run() calls execFile with fixed arguments and no shell. server/caches.ts probes npm, pnpm, yarn, pip, uv and go for cache paths. On Windows server/trash.ts passes the path to PowerShell through an environment variable."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Paseo workspaces",
+        "summary": "Lists active workspaces and agents through the Paseo SDK and archives broken workspaces you confirm.",
+        "details": "server/clean.ts archiveWorkspace calls workspaces.ref(id).archive()."
+      }
+    ]
+  }
 }

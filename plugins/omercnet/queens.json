@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-queens",
-    "version": "5.0.2",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-queens/-/paseo-queens-5.0.2.tgz",
-    "integrity": "sha512-D3WRc5gTvrFCLpuNkrsSsjkhGhLcAIDm8SrLG4e5HDgp8ILUrNN64+6/vimpMQq8GW7RC907vRIlX+KwOO4lQQ=="
+    "version": "6.0.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-queens/-/paseo-queens-6.0.0.tgz",
+    "integrity": "sha512-BR1db3heYbRD1h63sqndwP2fi55iTHJuIcgOPwhohF42mAcxh+MQueeWJGiqL3IrDMk5K5F6BQM2L/j3oDQv4g=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/queens",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "62afa24e8195389811dcd39d1af34fed83d7dc4d"
   },
   "categories": [
     "extras",
@@ -18,55 +18,12 @@
   "submittedAt": "2026-09-20",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-20",
-  "reviewedAt": "2026-12-02T20:02:18Z",
+  "reviewedAt": "2026-12-11T22:13:05Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/queens/docs/images/queens-wide.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/queens/docs/images/queens-compact.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/queens/docs/images/queens-composer.png"
-    ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4114",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball for 5.0.2 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "changes",
-        "summary": "5.0.2 only widens the supported Paseo range to 0.13.0 and later; no code changed from 5.0.1."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build step."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.network",
-        "label": "Puzzle downloads",
-        "summary": "Downloads puzzle data from a revision-pinned GitHub Gist when you open a puzzle size and difficulty.",
-        "details": "server/puzzle-catalog.ts fetches gist.githubusercontent.com URLs listed in server/curated-manifest.ts and checks each against a SHA-256 digest."
-      },
-      {
-        "id": "cap.settings",
-        "label": "Saved game",
-        "summary": "Saves game progress, hints and completions in host-scoped plugin settings."
-      }
     ]
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/DomenCai/paseo-remote-hand.git",
-    "commit": "5285779de72cf133a3a5d9cb1d6f1a9457fba8cb",
-    "tag": "v0.4.0"
+    "commit": "9cb45142dda47949cfcf58d08bdf73c7c21cf5b2",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/DomenCai/paseo-remote-hand",
-    "commit": "5285779de72cf133a3a5d9cb1d6f1a9457fba8cb"
+    "commit": "9cb45142dda47949cfcf58d08bdf73c7c21cf5b2"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T14:03:16Z",
   "submittedBy": "DomenCai",
   "publishedAt": "2026-11-25T14:03:16Z",
-  "reviewedAt": "2026-12-11T08:01:25Z",
+  "reviewedAt": "2026-12-11T14:04:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5306",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5325",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 5285779 is tagged v0.4.0 and was inspected at that exact tree."
+        "summary": "Pinned commit 9cb4514 is tagged v0.4.1 and was inspected at that exact tree."
       },
       {
         "id": "dependencies",
@@ -49,8 +49,8 @@
       },
       {
         "id": "changes",
-        "summary": "Adds personal skills, MCP tool proxying at full access, and agent archive and permission commands in the Paseo tool.",
-        "details": "MCP endpoints come from servers the user configures on the hand; redirects are refused and resolved addresses are checked (server/mcp-client.ts). Skills are read through realpath-checked reads (server/hand-tools/skills.ts)."
+        "summary": "v0.4.1 groups mirror conversations into shared projects, retries a mirror manifest read once over the relay, and adds MCP and Skills scan status to settings.",
+        "details": "Reviewed diff v0.4.0..v0.4.1: server/brain/mirror-project.ts (addProject/renameProject on the local daemon client), server/direct/selected-port.ts, server/hand-capabilities.ts. No dependency, manifest or lockfile changes."
       }
     ],
     "capabilities": [

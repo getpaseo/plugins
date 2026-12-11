@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-beads",
-    "version": "3.1.5",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-beads/-/paseo-beads-3.1.5.tgz",
-    "integrity": "sha512-RlGyjWxP3CSn7eq4XqjH667UGA/URqFcH6xUZsYLIAuejPb0F1FADjvjS1idjikW5q7sa84qG/iEfFPd8Vt68A=="
+    "version": "4.0.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-beads/-/paseo-beads-4.0.0.tgz",
+    "integrity": "sha512-RfFlK7FduDxr3NSpoa43+TLaFTGAXo0ESjisb10jnPtWzjJcoeXxqettt4WdoNrYMJcGP3GN92Z4+w180yN2Qw=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-beads",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "62afa24e8195389811dcd39d1af34fed83d7dc4d"
   },
   "categories": [
     "workspaces"
@@ -17,52 +17,11 @@
   "submittedAt": "2026-09-11",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-11",
-  "reviewedAt": "2026-12-02T18:04:34Z",
+  "reviewedAt": "2026-12-11T22:08:59Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-beads/docs/images/paseo-beads-wide.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-beads/docs/images/paseo-beads-compact.png"
-    ]
-  },
-  "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4106",
-    "notes": [
-      {
-        "id": "inspection-scope",
-        "summary": "Every change in this release was read in full; unchanged code was checked with targeted searches, not line by line."
-      }
-    ],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball for 3.1.5 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "install",
-        "summary": "No install or lifecycle scripts and no build step."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies; Paseo libraries are host-provided."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs bd with fixed arguments and no shell, with a timeout and output limit."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Beads CLI",
-        "summary": "Runs the bd command in read-only mode in each workspace directory on the daemon host.",
-        "details": "server/beads.ts calls execFile(\"bd\", [\"--readonly\", \"-C\", directory, ...]) with a 10 second timeout and an 8 MiB output cap."
-      }
     ]
   }
 }

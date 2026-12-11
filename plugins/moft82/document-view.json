@@ -1,0 +1,65 @@
+{
+  "id": "moft82/document-view",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/moft82/paseo-document-view.git",
+    "commit": "9531916f8ce8dd39cc7c7af54dddd9ba4e5f3ddf"
+  },
+  "repository": {
+    "url": "https://github.com/moft82/paseo-document-view",
+    "commit": "9531916f8ce8dd39cc7c7af54dddd9ba4e5f3ddf"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-11T02:05:35Z",
+  "submittedBy": "moft82",
+  "publishedAt": "2026-12-11T02:05:35Z",
+  "reviewedAt": "2026-12-11T02:05:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5284",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 9531916 is the commit tagged v0.1.0."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable source; no obfuscation detected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "package-lock.json fixes the dependency tree with integrity hashes; build runs npm ci with --ignore-scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.download",
+        "label": "Runtime download",
+        "summary": "The build step downloads the pinned office2pdf release from GitHub and verifies its SHA-256 before installing it.",
+        "details": "scripts/install-office2pdf.mjs; checksums are hard-coded per platform; documented in OVERVIEW.md."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the office2pdf converter on a temporary copy of the document being previewed.",
+        "details": "server/renderer.mjs officeToPdf uses execFile without a shell, 30s timeout."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files",
+        "summary": "Reads documents you open and stores reading positions under the Paseo home.",
+        "details": "server/positions.ts, mode 0600."
+      }
+    ]
+  }
+}

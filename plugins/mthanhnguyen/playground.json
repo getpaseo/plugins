@@ -1,0 +1,60 @@
+{
+  "id": "mthanhnguyen/playground",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mthanhnguyen/paseo-playground.git",
+    "commit": "5214aa07774489d47859cec89c43cdf43b54755c",
+    "tag": "v0.4.0"
+  },
+  "repository": {
+    "url": "https://github.com/mthanhnguyen/paseo-playground",
+    "commit": "5214aa07774489d47859cec89c43cdf43b54755c"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-11T08:18:07Z",
+  "submittedBy": "mthanhnguyen",
+  "publishedAt": "2026-12-11T08:18:07Z",
+  "reviewedAt": "2026-12-11T08:18:07Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5291",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.4.0 resolves to the pinned commit 5214aa0 and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Conversation overlay",
+        "summary": "Draws two pixel mascots and a whip effect over the agent conversation pane and plays short sound effects.",
+        "details": "client/playground.tsx, client/sound.ts (Web Audio), client/web.ts (canvas)."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Device storage",
+        "summary": "Saves mascot looks and positions in the app's local storage on this device.",
+        "details": "client/wardrobe.ts and client/playground.tsx use localStorage; no server code and no network requests."
+      }
+    ]
+  }
+}

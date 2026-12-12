@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "1e626f9e13caf13435b8238aebe7f18c216a3718",
-    "tag": "v0.156.0"
+    "commit": "80a04d6fb99e782c5671c27fd4da6257b5471e3e",
+    "tag": "v0.157.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "1e626f9e13caf13435b8238aebe7f18c216a3718"
+    "commit": "80a04d6fb99e782c5671c27fd4da6257b5471e3e"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.156.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. The sidebar icon rail, upper navigation layouts and Back/Forward buttons follow Paseo 0.21.1's sidebar row structure; Paseo 0.21's Waiting status lists under Ongoing; the HTML-page tool keeps preapproved non-MCP provider tools. No new network, process, dependency or credential access."
+        "summary": "Feature release 0.157.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. The sidebar icon rail, upper navigation layouts and Back/Forward buttons follow Paseo 0.21.1's sidebar row structure; the app rail's footer and its Search item follow Paseo's Settings > Sidebar lists, and Search opens the Command Center by pressing Paseo's own button; Paseo 0.21's Waiting status lists under Ongoing; the HTML-page tool keeps preapproved non-MCP provider tools. No new network, process, dependency or credential access."
       },
       {
         "id": "site-icons-redirect",

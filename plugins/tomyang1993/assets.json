@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-11T08:09:04Z",
   "submittedBy": "TomYang1993",
   "publishedAt": "2026-12-11T08:09:04Z",
-  "reviewedAt": "2026-12-11T08:09:04Z",
+  "reviewedAt": "2026-12-12T20:08:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5300",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5471",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit a37102e is the main HEAD at review time and was inspected at that exact tree."
+        "summary": "The v1.0.1 Git tag matches the pinned commit, which was inspected at that exact tree."
       },
       {
         "id": "dependencies",
@@ -40,6 +40,10 @@
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "update-diff",
+        "summary": "v1.0.0 to v1.0.1 only makes the header button seed from every page of the workspace list with retries; no new network, process or file behavior."
       }
     ],
     "capabilities": [

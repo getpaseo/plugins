@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "2d5d95006562b231f47abe78dae85c68672aa1b6",
-    "tag": "v0.17.1"
+    "commit": "98c887d487304dd331ee41ef7f281110b97127fd",
+    "tag": "v0.18.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "2d5d95006562b231f47abe78dae85c68672aa1b6"
+    "commit": "98c887d487304dd331ee41ef7f281110b97127fd"
   },
   "categories": [
     "extras"
@@ -23,36 +23,15 @@
     ]
   },
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5240",
-    "platforms": [
-      "desktop"
-    ],
-    "notes": [],
-    "passed": [
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
       {
-        "id": "integrity",
-        "summary": "Tag v0.17.1 resolves to the pinned commit 2d5d950, which descends from the previous pin."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The install runs npm ci with scripts disabled and dev dependencies omitted; the lockfile resolves only to registry.npmjs.org."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript and fixed JXA source; no bundled, minified or generated code."
-      },
-      {
-        "id": "network",
-        "summary": "The plugin makes no external network requests; its only listener is a loopback MCP endpoint protected by a bearer token."
-      },
-      {
-        "id": "changes",
-        "summary": "Adds optional on-device text recognition on screenshots and zooms, native-style approval cards and foreground-approval guidance for Ask mode; mode, seat and tool policy are unchanged.",
-        "details": "server/engine-scripts.ts adds a fixed JXA program that runs Apple Vision on a private temporary image (0600, removed after use); results are validated and bounded. server/plugin.ts appends guidance text to existing-session system prompts."
+        "id": "pending-feature-review",
+        "summary": "Feature release 0.18.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. Includes the display-aware capture, window lifecycle and layout shortcut work merged after 0.17.1. Stripping inherited Computerise approvals keeps preapproved non-MCP provider tools. No new network destination, dependency or credential access."
       }
     ],
+    "passed": [],
     "capabilities": [
       {
         "id": "cap.desktop-control",

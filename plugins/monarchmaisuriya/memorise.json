@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "9ee354f2399aed8f092989e77b1463323a1be7c8",
-    "tag": "v0.17.0"
+    "commit": "44f6a25d8fdcdd907f98d95a913164de0e732a29",
+    "tag": "v0.20.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "9ee354f2399aed8f092989e77b1463323a1be7c8"
+    "commit": "44f6a25d8fdcdd907f98d95a913164de0e732a29"
   },
   "categories": [
     "extras"
@@ -23,34 +23,15 @@
     ]
   },
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4234",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
       {
-        "id": "integrity",
-        "summary": "Tag v0.17.0 resolves to the pinned commit 9ee354f, which descends from the previous pin c4613d4 (v0.15.1)."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The build runs npm ci --omit=dev --ignore-scripts; the lockfile changes only the package's own version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Versions 0.16.0 and 0.17.0 add repeat-safe approval, input references on suggestions, broader session capture and local related-word search, with no new network access."
+        "id": "pending-feature-review",
+        "summary": "Release 0.20.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1; no behavior change from 0.19.5. No new network, process or credential access."
       }
     ],
+    "passed": [],
     "capabilities": [
       {
         "id": "cap.agent-prompts",

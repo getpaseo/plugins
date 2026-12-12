@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/datawise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/datawise.git",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49",
-    "tag": "v0.7.0"
+    "remote": "https://github.com/monarchmaisuriya/datawise-paseo-plugin.git",
+    "commit": "d0a9fce938132876d79968724c286c86281bfaa0",
+    "tag": "v0.12.0"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/datawise",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49"
+    "url": "https://github.com/monarchmaisuriya/datawise-paseo-plugin",
+    "commit": "d0a9fce938132876d79968724c286c86281bfaa0"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,17 @@
   "submittedAt": "2026-11-06T09:01:59Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-06T09:01:59Z",
-  "reviewedAt": "2026-11-14T18:02:08Z"
+  "reviewedAt": "2026-11-14T18:02:08Z",
+  "review": {
+    "status": "unreviewed",
+    "score": 1,
+    "notes": [
+      {
+        "id": "pending-feature-review",
+        "summary": "Release 0.12.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1; no behavior change from 0.11.0. No new network, process or credential access."
+      }
+    ],
+    "passed": [],
+    "capabilities": []
+  }
 }

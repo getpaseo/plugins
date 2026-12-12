@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-annotate",
-    "version": "0.3.0",
-    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.3.0.tgz",
-    "integrity": "sha512-29QTRF+Sg2U1mkpJhQsgKM13wrSDREkNTAEnaLwEEAlGocoIfDoGyCXLCRu3n0LxJDqG+D6x8uz8T6N2B0jv0A=="
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.4.0.tgz",
+    "integrity": "sha512-3G/6gcS6U9FVvTjdXSnhSUk4nJomqlflKjtgruYj72+XikaZQGmbw9+3n7OxnU/T09himvA7XpwXwll+cqIpwA=="
   },
   "repository": {
     "url": "https://github.com/iicdii/paseo-annotate",
-    "commit": "8aba545cf2269503f460b715eb0a1a8069f3be42"
+    "commit": "9c5c2aef29bd88a95319dc7fec4ec22379b02de6"
   },
   "categories": [
     "utils"
@@ -17,59 +17,5 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-08T09:10:00Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4898",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Published npm tarball paseo-annotate 0.3.0 matches the pinned SHA-512 integrity hash."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No install step; package.json has only development dependencies, and the code imports only Paseo host modules and zod."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or generated code."
-      },
-      {
-        "id": "network",
-        "summary": "The plugin makes no network requests, runs no subprocesses and has no eval or dynamic code loading."
-      },
-      {
-        "id": "update-diff",
-        "summary": "Compared 0.2.0 with 0.3.0: annotations now also keep nearby text and the section heading so repeated quotes can be told apart; no new network, process or dynamic-code behavior."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.agents",
-        "label": "Chat history",
-        "summary": "Reads recent replies from your latest chats on the daemon to search them from the attachment menu.",
-        "details": "server/search.ts lists up to four recent agents and reads up to 200 timeline entries each through paseo.agents timeline refetch; only assistant message text is used."
-      },
-      {
-        "id": "cap.ui",
-        "label": "Chat page integration",
-        "summary": "Adds a selection toolbar, highlights and clickable number badges to the chat page by reading the app's own markup on desktop and web.",
-        "details": "client/dom/*.ts uses Paseo DOM selectors in client/dom/host.ts and renders static shadow-DOM elements; no user text is written as HTML. Clicking a badge edits that annotation's comment and re-adds its composer chips in order (client/runtime.ts, client/edit-plan.ts)."
-      },
-      {
-        "id": "cap.storage",
-        "label": "Local storage",
-        "summary": "Keeps each annotation's passage, comment and position in the app's local storage for up to seven days to restore highlights.",
-        "details": "client/store.ts stores entries under the key paseo-annotate:v1 and drops entries older than seven days."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-10T21:02:54Z"
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "9d2ad8fda7d57466d9b9bfe11bc3be8b0fe08e5f",
-    "tag": "v0.157.1"
+    "commit": "a23f6f0e61dad3fd644b55a6bb462315bba19869",
+    "tag": "v0.158.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "9d2ad8fda7d57466d9b9bfe11bc3be8b0fe08e5f"
+    "commit": "a23f6f0e61dad3fd644b55a6bb462315bba19869"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.157.1 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. The sidebar icon rail, upper navigation layouts and Back/Forward buttons follow Paseo 0.21.1's sidebar row structure; the app rail's footer and its Search item follow Paseo's Settings > Sidebar lists, and Search opens the Command Center by pressing Paseo's own button; Paseo 0.21's Waiting status lists under Ongoing; the HTML-page tool keeps preapproved non-MCP provider tools. No new network, process, dependency or credential access."
+        "summary": "Feature release 0.158.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. The sidebar icon rail, upper navigation layouts and Back/Forward buttons follow Paseo 0.21.1's sidebar row structure; the app rail's footer and its Search item follow Paseo's Settings > Sidebar lists, and Morphise lists Paseo's fixed footer buttons there so the rail can hide and order them, and Search opens the Command Center by pressing Paseo's own button; Paseo 0.21's Waiting status lists under Ongoing; the HTML-page tool keeps preapproved non-MCP provider tools. No new network, process, dependency or credential access."
       },
       {
         "id": "site-icons-redirect",

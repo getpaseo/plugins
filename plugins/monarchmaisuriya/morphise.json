@@ -17,22 +17,33 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-11T08:07:07Z",
+  "reviewedAt": "2026-12-12T14:30:00Z",
   "review": {
-    "status": "unreviewed",
-    "score": 1,
-    "notes": [
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
       {
-        "id": "pending-feature-review",
-        "summary": "Feature release 0.164.7 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. Since the last review: the sidebar icon rail, upper navigation and Back/Forward follow Paseo 0.21.1's sidebar rows; the app rail's header and footer follow Paseo's Settings > Sidebar lists (Search, Schedules and the fixed footer buttons are listed there); Paseo 0.21's Waiting status lists under Ongoing; agent tools, saved MCP servers and prompt text reach a chat only when its provider's capabilities allow; a muted line names tools a provider's tool policy blocks; a sidebar-view switch; Paseo project icons; Paseo font sizes; a main-checkout marker; the status bar is on by default with done-today and tokens-today counts (tokens counted from the same local chat logs the Activity index already reads). No new network destination, process, dependency or credential access."
+        "id": "integrity",
+        "summary": "Tag v0.164.7 resolves to the pinned commit 45bb670, which exists on the author repository."
       },
       {
-        "id": "site-icons-redirect",
-        "summary": "Link icons fetch each linked site's favicon from the daemon, and a redirect is only checked after the request lands.",
-        "details": "server/site-icons.ts refuses private and local hosts up front but uses redirect: follow and checks the landing host afterwards, so a public page that redirects to a private address can cause one blind GET (the response is discarded). Linked hosts come from chat text. Not disclosed in OVERVIEW.md, which says no network access was added."
+        "id": "dependencies",
+        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds independent projects (user-triggered git clone, worktrees and the paseo project command), a Ports status item that lists and can stop agent-started listening processes, done-today and tokens-today counts, and capability-aware tool delivery. Link icon fetching now checks every redirect hop before requesting it, which clears the earlier site-icons-redirect note.",
+        "details": "server/independent-projects.ts runs git with execFile and no shell on user-supplied URLs or paths, with timeouts and -- separators, and only deletes folders under its own data directory. server/listening-ports.ts runs fixed lsof and ps commands. server/site-icons.ts uses redirect: manual and refuses non-public hosts at each hop. The last step to v0.164.7 only adds a CSS rule and the version number."
       }
     ],
-    "passed": [],
     "capabilities": [
       {
         "id": "cap.mcp",
@@ -81,6 +92,18 @@
         "label": "Link icons",
         "summary": "Fetches the favicon of sites linked in chats from the daemon and caches it for a week.",
         "details": "server/site-icons.ts contacts only public hosts, limits body sizes and refuses unsafe SVGs."
+      },
+      {
+        "id": "cap.independent-projects",
+        "label": "Independent projects",
+        "summary": "Clones Git repositories you add by URL and creates linked worktrees for multi-repository tasks.",
+        "details": "server/independent-projects.ts runs git clone --bare and git worktree commands, and the paseo project command, only when the user creates a project or task."
+      },
+      {
+        "id": "cap.ports",
+        "label": "Listening ports",
+        "summary": "Lists TCP ports that agents started and stops the owning process when you ask.",
+        "details": "server/listening-ports.ts runs lsof and ps with fixed arguments."
       }
     ]
   }

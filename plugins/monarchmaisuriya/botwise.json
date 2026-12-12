@@ -17,17 +17,33 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-07T20:00:11Z",
+  "reviewedAt": "2026-12-12T14:30:00Z",
   "review": {
-    "status": "unreviewed",
-    "score": 1,
-    "notes": [
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
       {
-        "id": "pending-feature-review",
-        "summary": "Feature release 2.21.0 awaits independent registry review. Requires Paseo 0.21.1. Waiting chats and items draw as busy instead of needing attention; Botwise tools and instructions follow the provider's capabilities and tool policy; a settings line names blocked tools; focus-suppressed notifications are not logged as sent; subscription cleanup; Paseo project icons and font sizes. No new network, process or credential access."
+        "id": "integrity",
+        "summary": "Tag v2.21.0 resolves to the pinned commit 5301825, which exists on the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+      },
+      {
+        "id": "changes",
+        "summary": "Moves the plugin to SDK 0.21.1: tools, MCP entries and prompt text follow the provider capabilities, waiting chats draw as busy, project icons and font sizes. Adds no network, subprocess or credential access.",
+        "details": "Compared v2.17.0 and v2.21.0 (79 files, mostly tests); production dependencies are unchanged and the lockfile resolves only to registry.npmjs.org."
       }
     ],
-    "passed": [],
     "capabilities": [
       {
         "id": "cap.network",

@@ -16,22 +16,35 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-10T20:12:41Z",
+  "reviewedAt": "2026-12-12T14:30:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
     ]
   },
   "review": {
-    "status": "unreviewed",
-    "score": 1,
-    "notes": [
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
       {
-        "id": "pending-feature-review",
-        "summary": "Feature release 0.19.0 awaits independent registry review. Requires Paseo 0.21.1. Since 0.18.0: open-time approval guidance is left out when the provider's capabilities or tool policy rule it out; a settings line names blocked computer tools; Paseo font sizes; a README note on required plugins. Includes the display-aware capture, window lifecycle and layout shortcut work from 0.18.0. No new network destination, dependency or credential access."
+        "id": "integrity",
+        "summary": "Tag v0.19.0 resolves to the pinned commit 6858f35, which exists on the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds display-aware capture, a window lifecycle action (restore, minimize or focus), shortcut resolution against the current keyboard layout, and capability-aware tool and prompt delivery.",
+        "details": "server/engine-scripts.ts and server/background-scripts.ts add fixed JXA programs only; the window lifecycle action refuses to run when the selected window changed or the user is active in that app. Build still uses npm ci --omit=dev --ignore-scripts with a registry-only lockfile."
       }
     ],
-    "passed": [],
     "capabilities": [
       {
         "id": "cap.desktop-control",

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "77d12147c2ec32080df865bc95ffee5c44639557",
-    "tag": "v0.4.5"
+    "commit": "8c272ae07ba2d1fd5ae40334363116d6cbb8055c",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "77d12147c2ec32080df865bc95ffee5c44639557"
+    "commit": "8c272ae07ba2d1fd5ae40334363116d6cbb8055c"
   },
   "categories": [
     "sidebar",
@@ -17,24 +17,44 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-10T08:10:00Z",
+  "reviewedAt": "2026-12-12T20:30:00Z",
   "listing": {
+    "description": "Delegate work from any Paseo chat to personal AI assistants with memory, private Skills, connected apps and scheduled tasks.",
     "media": [
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/paseo-bots-promo.png",
-      "https://cdn.jsdelivr.net/gh/zwmmm/plugins@284ad80b278247086a08bb7947feb12d06bf5413/assets/zwmmm/personal-assistants/paseo-bots-demo.mp4",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/sidebar-and-chat.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-delegation.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-advanced.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-profile.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-memory.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-skills.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-schedules.png"
-    ]
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/02-crew.png",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-bots-plugin@b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/paseo-bots.mp4",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/01-friday.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/03-sidebar.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/04-review.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/05-copy.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/06-report.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/07-return.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/08-together.png",
+      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/09-install.png"
+    ],
+    "translations": {
+      "zh-CN": {
+        "name": "Paseo Bots 个人助手",
+        "description": "在 Paseo 对话中把任务交给个人助手，让它记住偏好、复用专属技能、连接应用并定时执行任务。",
+        "media": [
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/02-crew.png",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-bots-plugin@b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/paseo-bots.mp4",
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/01-friday.png",
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/03-sidebar.png",
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/04-review.png",
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/05-copy.png",
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/06-report.png",
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/07-return.png",
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/08-together.png",
+          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/09-install.png"
+        ]
+      }
+    }
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5176",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5461",
     "platforms": [
       "desktop",
       "web",
@@ -45,7 +65,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.4.5 Git tag resolves to the pinned commit 77d1214, which descends from the previous pin."
+        "summary": "The v0.5.0 Git tag resolves to the pinned commit 8c272ae, which descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -61,8 +81,12 @@
       },
       {
         "id": "private-mcp",
-        "summary": "Private MCP servers you configure are reached through a loopback gateway protected by a per-route HMAC token, and stdio launch environments reach the server process over a one-time local socket instead of command-line arguments or the agent.",
-        "details": "server/private-mcp-http.ts checks Host, Origin and a timing-safe bearer match before forwarding to the configured URL with manual redirects; server/private-mcp-stdio.ts hands the command, arguments and environment to a launcher over a unix socket or named pipe, one 32-byte token per server; server/private-mcp-command.ts resolves the command from the host PATH without a shell."
+        "summary": "Private MCP servers you configure are reached through a loopback gateway protected by a per-route HMAC token."
+      },
+      {
+        "id": "connected-apps",
+        "summary": "New app connections (Notion, Feishu Docs, Obsidian, Apple apps) are user-initiated, read-oriented and limited to fixed endpoints, with OAuth using PKCE, a random state and a loopback callback.",
+        "details": "server/connect-oauth.ts, server/connect-mcp.ts, server/connect-lark.ts, server/connect-obsidian.ts, server/connect-apple.ts."
       }
     ],
     "capabilities": [
@@ -89,6 +113,12 @@
         "label": "Private MCP servers",
         "summary": "Lets Bots call MCP servers you add, sending the HTTP headers and environment variables you store for them, and running a stdio server command you enter.",
         "details": "Secrets are stored on the host; HTTP servers are reached through a loopback gateway (server/private-mcp-http.ts) and stdio servers are launched by node through a socket handoff (server/private-mcp-stdio.ts)."
+      },
+      {
+        "id": "cap.connected-apps",
+        "label": "Connected apps",
+        "summary": "Lets Bots you authorise read from Notion over OAuth, Feishu Docs through your lark-cli, Obsidian through its local REST plugin, and Apple apps on macOS; Obsidian edits wait for your review.",
+        "details": "Endpoints are fixed in shared/connect.ts (https://mcp.notion.com/mcp, 127.0.0.1:27123); OAuth tokens are stored on the host by server/connect.ts. Apple apps run the bundled mcp-icloud package in local mode as a stdio subprocess (server/connect-apple.ts); Feishu runs the installed lark-cli with a filtered environment (server/connect-lark.ts)."
       }
     ]
   }

@@ -252,6 +252,7 @@ test("localized Git build preserves v1 defaults and selects changes to reviewer 
   writeFileSync(join(f.plugin, "assets/en.png"), "en");
   writeFileSync(join(f.plugin, "assets/zh.png"), "zh");
   writeFileSync(join(f.plugin, "paseo-plugin.json"), JSON.stringify({
+    id: "example",
     name: "Example", description: "English description",
     media: ["assets/en.png"],
     translations: {

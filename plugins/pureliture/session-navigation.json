@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/pureliture/session-navigation.git",
-    "commit": "e2b08355a480b38a507739ce878259a8fc2479f5",
+    "commit": "c1e6e42de6b1f2c46a7d189260ba40b75bd9fb42",
     "pluginPath": "paseo-plugin"
   },
   "repository": {
     "url": "https://github.com/pureliture/session-navigation",
-    "commit": "e2b08355a480b38a507739ce878259a8fc2479f5"
+    "commit": "c1e6e42de6b1f2c46a7d189260ba40b75bd9fb42"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T09:25:01Z",
   "submittedBy": "pureliture",
   "publishedAt": "2026-11-28T12:07:00Z",
-  "reviewedAt": "2026-12-09T14:11:22Z",
+  "reviewedAt": "2026-12-12T08:08:19Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5102",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5418",
     "platforms": [
       "desktop",
       "web"

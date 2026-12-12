@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Kel077/paseo-antigravity-console.git",
-    "commit": "59a094ffd930e61564bcd0d0d83014fbbce21433",
-    "tag": "v0.6.1"
+    "commit": "ee31463c7a4cf92bafac2029eeff0b3b39d6beaa",
+    "tag": "v0.7.1"
   },
   "repository": {
     "url": "https://github.com/Kel077/paseo-antigravity-console",
-    "commit": "59a094ffd930e61564bcd0d0d83014fbbce21433"
+    "commit": "ee31463c7a4cf92bafac2029eeff0b3b39d6beaa"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-22T03:02:13Z",
   "submittedBy": "Kel077",
   "publishedAt": "2026-11-22T04:01:24Z",
-  "reviewedAt": "2026-12-09T02:30:00Z",
+  "reviewedAt": "2026-12-11T08:04:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5015",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5302",
     "platforms": [
       "desktop",
       "web",
@@ -31,6 +31,10 @@
     ],
     "notes": [],
     "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.7.1 resolves to the pinned commit ee31463, which was inspected and compared with the previous pin 9392fd3."
+      },
       {
         "id": "dependencies",
         "summary": "No runtime dependencies or install scripts; the lockfile change is only the version number."
@@ -41,11 +45,12 @@
       },
       {
         "id": "integrity",
-        "summary": "Tag v0.6.1 resolves to the recorded Git commit."
+        "summary": "Tag v0.6.2 resolves to the pinned commit 9392fd3, which descends from the previous pin."
       },
       {
         "id": "changes",
-        "summary": "The update adds console themes, weekly quota estimates and Paseo 0.20 popover layout, with no new network, subprocess or credential access."
+        "summary": "Adds composer toolbar items, a read-only telemetry RPC, richer usage analytics, and a PATH shim so background agy checks cannot open a browser sign-in; it adds no new network access or runtime dependency.",
+        "details": "The shim writes two fixed 17-byte scripts (exit 1) named open and xdg-open into a 0700 plugin data directory, used only for plugin-owned background agy probes (server/agy.ts)."
       }
     ],
     "capabilities": [
@@ -72,6 +77,12 @@
         "label": "Antigravity data",
         "summary": "Reads local conversation and account history and saves account attribution in the plugin data folder.",
         "details": "server/stats.ts opens CLI and IDE databases read-only and replays WAL files in temporary copies. server/accountHistory.ts optionally reads Powertools history and writes the plugin's own account timeline."
+      },
+      {
+        "id": "cap.metadata",
+        "label": "Agent metadata",
+        "summary": "Stamps an account id on Antigravity agents through the Paseo SDK so the composer toolbar can show their account.",
+        "details": "server/hooks.ts calls setMetadata for antigravity-accounts.agentId."
       }
     ]
   }

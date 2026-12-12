@@ -1,0 +1,52 @@
+{
+  "id": "yanickxia/auto-continue",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/yanickxia/paseo-auto-continue.git",
+    "commit": "825840bfc792afbcf9ebf7a66ea68ea26439e334",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/yanickxia/paseo-auto-continue",
+    "commit": "825840bfc792afbcf9ebf7a66ea68ea26439e334"
+  },
+  "categories": [
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-10T14:02:03Z",
+  "submittedBy": "yanickxia",
+  "publishedAt": "2026-12-10T14:02:03Z",
+  "reviewedAt": "2026-12-10T14:02:03Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5203",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The annotated v0.1.0 tag resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step, the plugin ships its TypeScript source directly."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source, no minified or generated code."
+      },
+      {
+        "id": "execution",
+        "summary": "No eval, subprocesses, remote code or network calls."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Sends agent messages",
+        "summary": "Sends the prompt 继续 to an agent after a turn that contains RetriableError, up to three times per sequence.",
+        "details": "index.server.ts reads the finished turn from the agent timeline and calls send(\"继续\", { activeTurnBehavior: \"queue\" }); server/auto-continue.ts waits 2, 4 and 8 seconds and cancels pending sends when another turn starts, the agent closes or is archived, or the plugin is disabled."
+      }
+    ]
+  }
+}

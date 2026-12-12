@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "79517af75b5f339bbc3a7d79680c3cb1665b88de",
-    "tag": "v0.5.0"
+    "commit": "c280f65f3051c6c674a49a8f4ff13b3e8f9b7a3d",
+    "tag": "v0.5.4"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "79517af75b5f339bbc3a7d79680c3cb1665b88de"
+    "commit": "c280f65f3051c6c674a49a8f4ff13b3e8f9b7a3d"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-05T12:08:00Z",
+  "reviewedAt": "2026-12-10T20:14:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4543",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5239",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.5.0 Git tag matches the pinned commit."
+        "summary": "Pinned commit c280f65 is tagged v0.5.4 and descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -53,8 +53,8 @@
         "summary": "No subprocesses, eval or remote code."
       },
       {
-        "id": "update-scope",
-        "summary": "Adds role concurrency settings, defers agent configuration changes while agents are busy, and shows direct child agents in other worktrees."
+        "id": "changes",
+        "summary": "The update reads quoted label keys written by lazy-MCP hosts, falls back to the title prefix for subagent roles, and stops failed roster cards from showing duplicate output; it adds no new network, subprocess or credential access."
       }
     ],
     "capabilities": [

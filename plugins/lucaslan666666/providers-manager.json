@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/LucasLan666666/paseo-providers-manager.git",
-    "commit": "486edec685ece20d22b97b960deb0b80a3df5a86",
-    "tag": "v0.2.0"
+    "commit": "4021621a75e213683c1200138197c38b3c4834d3",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/LucasLan666666/paseo-providers-manager",
-    "commit": "486edec685ece20d22b97b960deb0b80a3df5a86"
+    "commit": "4021621a75e213683c1200138197c38b3c4834d3"
   },
   "categories": [
     "providers"
@@ -16,5 +16,64 @@
   "submittedAt": "2026-11-26T04:36:13Z",
   "submittedBy": "LucasLan666666",
   "publishedAt": "2026-11-26T08:03:42Z",
-  "reviewedAt": "2026-11-30T08:12:31Z"
+  "reviewedAt": "2026-12-10T14:02:07Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5221",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.2.1 tag resolves to the pinned commit 4021621 on the declared remote."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has development-only dependencies, a lockfile, and no install or build step."
+      },
+      {
+        "id": "changes",
+        "summary": "Since v0.2.0 the only code change moves the agent icon SVGs to shared/agentIcons.ts and adds iconSvg to the generated provider entries."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no minified or generated code beyond the bundled icon SVGs."
+      },
+      {
+        "id": "execution",
+        "summary": "No eval or remote code, and the one subprocess is a fixed codex command without a shell."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Gateway and catalog requests",
+        "summary": "Sends model-list and optional test requests to the gateways you configure, and reads the public models.dev catalog without credentials.",
+        "details": "server/catalog.ts and server/probe.ts attach a connection key only to requests for that connection URL; models.dev is fetched from https://models.dev/api.json."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Stores gateway keys",
+        "summary": "Saves gateway API keys in plain text in the plugin data directory and in generated provider configuration so agents can use them.",
+        "details": "server/storage.ts writes files with mode 0600 under $PASEO_HOME/plugin-data/paseo-providers-manager/; the overview documents this."
+      },
+      {
+        "id": "cap.daemon-config",
+        "label": "Paseo provider settings",
+        "summary": "Writes, renames and removes the Paseo providers it manages and updates agent profiles that use them.",
+        "details": "server/registry.ts patches provider entries with the pm- prefix; the overview describes provider IDs and profile moves."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs codex debug models --bundled in a temporary CODEX_HOME to read Codex built-in model limits.",
+        "details": "server/codex-catalog.ts uses execFile(\"codex\", ...) without a shell, with a 30 second timeout."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Generated files",
+        "summary": "Writes and later deletes generated configuration directories for the agents it manages.",
+        "details": "server/adapter-*.ts, server/fx.ts and server/registry.ts write mode 0600 files in the plugin data directory and remove stale directories there."
+      }
+    ]
+  }
 }

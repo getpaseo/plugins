@@ -3,29 +3,30 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/RoryDotGG/paseo-auto-fix.git",
-    "commit": "ad71f823b58ec1dc72511d9a0e7a4adf5d414c9a"
+    "commit": "93a9d52eab2416f784f4c9c0fb49ad2e94e4316a"
   },
   "repository": {
     "url": "https://github.com/RoryDotGG/paseo-auto-fix",
-    "commit": "ad71f823b58ec1dc72511d9a0e7a4adf5d414c9a"
+    "commit": "93a9d52eab2416f784f4c9c0fb49ad2e94e4316a"
   },
   "categories": [
     "git",
-    "orchestration"
+    "orchestration",
+    "utils"
   ],
   "submittedAt": "2026-12-02T15:26:12Z",
   "submittedBy": "RoryDotGG",
   "publishedAt": "2026-12-02T16:02:42Z",
-  "reviewedAt": "2026-12-02T16:02:42Z",
+  "reviewedAt": "2026-12-10T02:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4127",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5158",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit ad71f82 is the head of main, resolved during review because the submission named no ref."
+        "summary": "Pinned commit 93a9d52 (tag v0.2.1) was inspected and compared with the previously reviewed pin ad71f82."
       },
       {
         "id": "dependencies",

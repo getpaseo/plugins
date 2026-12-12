@@ -1,0 +1,77 @@
+{
+  "id": "juanrdbo/auto-tab-title",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JuanRdBO/paseo-auto-tab-title.git",
+    "commit": "015c890b1b79628c6dc33db1c708a8b46cdb2fa0",
+    "tag": "v1.0.3"
+  },
+  "repository": {
+    "url": "https://github.com/JuanRdBO/paseo-auto-tab-title",
+    "commit": "015c890b1b79628c6dc33db1c708a8b46cdb2fa0"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-09T08:13:05Z",
+  "submittedBy": "JuanRdBO",
+  "publishedAt": "2026-12-09T20:10:09Z",
+  "reviewedAt": "2026-12-11T02:30:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5275",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v1.0.3 tag resolves to the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json lists only development dependencies and package-lock.json is present."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled or minified code."
+      },
+      {
+        "id": "credentials",
+        "summary": "The saved key is sent only to the configured endpoint; the DeepSeek environment and provider-file fallbacks apply only when that endpoint is a DeepSeek host."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Requests to a title model",
+        "summary": "Sends the first prompt (up to 1,200 characters) of a new tab to the configured OpenAI-compatible endpoint, DeepSeek by default, to get a short name.",
+        "details": "server/title.ts requestTitle posts to <baseUrl>/chat/completions with a Bearer key; settings only accept https, or http for localhost and 127.0.0.1."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI to rename agents.",
+        "details": "server/title.ts renameAgentViaCli runs `paseo agent update --name=<title> -- <agentId>` with execFile (no shell), an 8 second timeout and a validated agent ID."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "DeepSeek key fallbacks",
+        "summary": "With no key in settings and a DeepSeek endpoint, reads DEEPSEEK_API_KEY or ~/.paseo/providers/deepseek.env.json.",
+        "details": "server/title.ts resolveApiKey; the key stays in server memory."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Renames tabs and workspaces",
+        "summary": "Renames new top-level agent tabs, and optionally workspaces still showing the first-prompt prefix.",
+        "details": "index.server.ts uses agent hooks and workspace setTitle."
+      }
+    ]
+  }
+}

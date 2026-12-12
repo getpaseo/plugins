@@ -249,3 +249,19 @@ test("bot replies after closure do not reopen a stale submission", (t) => {
   assert.equal(f.run().status, 0);
   assert.ok(!f.calls().some(a => a[0] === "pr" && a[1] === "create"));
 });
+
+test("recovery reports author errors without exiting non-zero", (t) => {
+  const f = fixture(t, "github:acme/example");
+  writeFileSync(f.issueFile, JSON.stringify({ ...f.issue, body: "### Source\n_No response_" }));
+  const result = f.run("retry-submissions");
+  assert.equal(result.status, 0, result.stderr);
+  const comment = f.calls().find((a) => a[1] === "comment")?.at(-1);
+  assert.match(comment, /source/i);
+});
+
+test("recovery still exits non-zero on unexpected system or API errors", (t) => {
+  const f = fixture(t, "github:acme/example");
+  f.git(f.registry, "remote", "set-url", "origin", "/nonexistent-intake-test-remote");
+  const result = f.run("retry-submissions");
+  assert.notEqual(result.status, 0);
+});

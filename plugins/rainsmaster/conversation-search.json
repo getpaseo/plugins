@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/rainsmaster/paseo-conversation-search.git",
-    "commit": "8af0370d98267d2bedc7d97a3cafc1fba27e6681"
+    "commit": "ac8d395cd11fee02acf70e759dc00c80d0b3ea8c"
   },
   "repository": {
     "url": "https://github.com/rainsmaster/paseo-conversation-search",
-    "commit": "8af0370d98267d2bedc7d97a3cafc1fba27e6681"
+    "commit": "ac8d395cd11fee02acf70e759dc00c80d0b3ea8c"
   },
   "categories": [
     "utils"
@@ -15,33 +15,56 @@
   "submittedAt": "2026-12-07T12:01:02Z",
   "submittedBy": "rainsmaster",
   "publishedAt": "2026-12-07T12:01:02Z",
-  "reviewedAt": "2026-12-07T12:01:02Z",
+  "reviewedAt": "2026-12-11T14:07:53Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4811",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5315",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the Git tree at the requested commit."
+        "summary": "Pinned commit ac8d395 is the main HEAD of the source repository and was inspected at that exact tree."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin declares no preparation command or installed runtime dependencies."
+        "summary": "No runtime dependencies and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds agent search tools, an attachment source, a workspace panel and folder, OR and tool-output search options.",
+        "details": "Reviewed diff of server/tools.ts, server/records.ts, server/search.ts, shared/rpc.ts and index.server.ts. Conversation records are found by lookup in the host's known session map, not by a caller-supplied path."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Conversation history",
-        "summary": "Reads Claude Code, Codex and Kimi conversation files on the host."
+        "summary": "Reads Claude Code, Codex and Kimi conversation files on the host, read-only.",
+        "details": "server/records.ts and server/search.ts; prompts and replies are cached in memory, and tool output is read per search and not kept."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Gives every agent tools to search and read past conversations on the host, prompts and replies only.",
+        "details": "server/tools.ts adds search_past_conversations and read_past_conversation through the agent.open.before hook; results go to that agent's model provider and can come from any project. Documented under Data access in the overview."
       },
       {
         "id": "cap.subprocesses",
         "label": "Session import",
-        "summary": "Runs the Paseo CLI when you import a terminal conversation."
+        "summary": "Runs the Paseo CLI when you press Import on a terminal conversation.",
+        "details": "server/search.ts importRecord."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

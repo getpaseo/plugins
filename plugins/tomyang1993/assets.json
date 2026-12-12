@@ -1,0 +1,66 @@
+{
+  "id": "tomyang1993/assets",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/TomYang1993/paseo-assets.git",
+    "commit": "a37102e1ca9ecf4d0baed100e862f722923a0239"
+  },
+  "repository": {
+    "url": "https://github.com/TomYang1993/paseo-assets",
+    "commit": "a37102e1ca9ecf4d0baed100e862f722923a0239"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-11T08:09:04Z",
+  "submittedBy": "TomYang1993",
+  "publishedAt": "2026-12-11T08:09:04Z",
+  "reviewedAt": "2026-12-11T08:09:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5300",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit a37102e is the main HEAD at review time and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Asset library",
+        "summary": "Copies files an agent saves into a library under the plugin data folder and lets you open or reveal them.",
+        "details": "save_asset in index.server.ts reads the path the agent gives and server/store.ts writes versions under $PASEO_HOME/plugin-data/assets; the client never sends a path."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs sips or ffmpeg to make thumbnails and your system opener when you open or reveal an asset.",
+        "details": "server/previews.ts uses execFile without a shell with a timeout; index.server.ts spawns open, xdg-open or explorer with a stored path."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Gives agents save_asset and list_assets and adds usage instructions to their system prompt.",
+        "details": "index.server.ts, agent.open.before hook for non-background agents."
+      }
+    ]
+  }
+}

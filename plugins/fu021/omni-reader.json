@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-omni-reader",
-    "version": "0.1.13",
-    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.13.tgz",
-    "integrity": "sha512-MYdoT3exN4E1PkNGwP18xW0Ne3TGCilkDhO0FTHfF6+8w4WYHqhe2chmU2qC8VKKvOyZQ/HazkRJ60psSTiZrQ=="
+    "version": "0.1.14",
+    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.14.tgz",
+    "integrity": "sha512-R3cZoy4BG2SlJYYZGoSiirKyh1rJS1VWnK0hxz5M+fIYm7MzjHaF2fXCBjl1ohzB9z0xlcY4xKre6pyZhFLeDQ=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-omni-reader",
-    "commit": "5d605f67e33e9a94fdd30b30a953d2ba24b70511"
+    "commit": "b43eaf82c986fc6367d2552f517bdd449a0c27e4"
   },
   "categories": [
     "workspaces",

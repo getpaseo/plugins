@@ -1,0 +1,62 @@
+{
+  "id": "lotusflowr/material-files",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-material-files",
+    "version": "0.1.2",
+    "resolved": "https://registry.npmjs.org/paseo-material-files/-/paseo-material-files-0.1.2.tgz",
+    "integrity": "sha512-smXfVBgSeiMGrVFGHs97++c+F0oXFpaig/XJbpw92GU+XGM+YcTe18zJVpJ+LCX3FSwXYjOe5DWNCODSWQ6esA=="
+  },
+  "repository": {
+    "url": "https://github.com/lotusflowr/paseo-material-files",
+    "commit": "712d05c2180b16257f675717df8374d9914798d7"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-12T08:13:35Z",
+  "submittedBy": "lotusflowr",
+  "publishedAt": "2026-12-12T08:13:35Z",
+  "reviewedAt": "2026-12-12T08:13:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5169",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for paseo-material-files 0.1.2 matches the pinned SHA-512 and npm's published integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or lifecycle scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; icons are generated into server/icons.generated.ts from the shipped icon set."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Workspace files",
+        "summary": "Reads the workspace tree and, when you use the context menu, creates, renames, duplicates and permanently deletes files inside the workspace.",
+        "details": "server/actions.ts and server/create.ts; every path goes through resolveReal in server/workspace.ts, which rejects absolute paths, .. segments and symlinks that leave the workspace."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git (for example git mv on rename) and opens the system file manager for Reveal.",
+        "details": "spawn with shell false in server/exec.ts; revealCommand in server/actions.ts uses explorer, open or xdg-open."
+      }
+    ]
+  }
+}

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-iphone-token-widget",
-    "version": "1.4.1",
-    "resolved": "https://registry.npmjs.org/paseo-iphone-token-widget/-/paseo-iphone-token-widget-1.4.1.tgz",
-    "integrity": "sha512-F02ci62A0qv4/JB0py3l4Ivm7Nstvzsc7QXkRPAIAxvqgXCJ/9YpZLAB1uI8MqfM9V1lkmSkO6Fp6+3gk7+LtQ=="
+    "version": "1.5.1",
+    "resolved": "https://registry.npmjs.org/paseo-iphone-token-widget/-/paseo-iphone-token-widget-1.5.1.tgz",
+    "integrity": "sha512-Cv4Y03yEVNcI8sZhUCgdtDOj1jeBy285PuEKGVSYcQk8bS1Z2J8Ku3RJERr9GL3s/UBvKPDOzaBmq7RPLdTTgQ=="
   },
   "repository": {
     "url": "https://github.com/liuzq1103/paseo-iphone-token-widget",
-    "commit": "b5f79f8ad9e6a74679db31b9972b02c24542c744"
+    "commit": "ac977ffcbeffb57687309002e56705f7559ffd56"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-06T12:10:23Z",
   "submittedBy": "liuzq1103",
   "publishedAt": "2026-12-06T12:10:23Z",
-  "reviewedAt": "2026-12-06T16:02:00Z",
+  "reviewedAt": "2026-12-11T22:06:46Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4682",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5365",
     "platforms": [
       "desktop",
       "web",
@@ -39,7 +39,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The published npm archive matches the pinned SHA-512 hash."
+        "summary": "Artifact matches pinned SHA-512 integrity; old and new releases compared."
       },
       {
         "id": "dependencies",

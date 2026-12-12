@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@ziptie-soft/paseo-plugin-local-decider",
-    "version": "3.3.1",
-    "resolved": "https://registry.npmjs.org/@ziptie-soft/paseo-plugin-local-decider/-/paseo-plugin-local-decider-3.3.1.tgz",
-    "integrity": "sha512-bWzYgBIEUkzDS8bHRvZe33UlxwWjHtE2WFSiefSEXrLVV0CZyApqJ3dqqq67oK7y9iSr2bcQBGeBCHjWvUYYnA=="
+    "version": "3.6.1",
+    "resolved": "https://registry.npmjs.org/@ziptie-soft/paseo-plugin-local-decider/-/paseo-plugin-local-decider-3.6.1.tgz",
+    "integrity": "sha512-b+8bw6YqW4BebDw/SIrk5A1BtvmS6VBj17qBFQJMV6uYi//gi7/5Y66dSzyGlJteZfrDGiOuNeDiKCh5mRLyag=="
   },
   "repository": {
     "url": "https://github.com/ziptie-soft/local-decider/tree/HEAD/packages/paseo-plugin",
-    "commit": "e100f5aa4d5a299f3a5f01b091237e4ab5a518a8"
+    "commit": "12b230bd045550f636863927639034daad6d7aa8"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T23:02:56Z",
   "submittedBy": "SkeLLLa",
   "publishedAt": "2026-11-16T04:06:51Z",
-  "reviewedAt": "2026-12-03T22:01:52Z",
+  "reviewedAt": "2026-12-11T22:14:58Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4333",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5383",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash and carries npm provenance from GitHub Actions."
+        "summary": "Artifact matches pinned SHA-512 integrity; old and new releases compared."
       },
       {
         "id": "changes",
@@ -54,7 +54,7 @@
         "id": "cap.network",
         "label": "Local gateway",
         "summary": "Sends agent chat, tool requests and project paths to the local-decider gateway, by default on this machine.",
-        "details": "Default http://127.0.0.1:8765 over the owner-only Unix socket. Remote gateways must use https; tokens go only to the configured origin or loopback."
+        "details": "Default http://127.0.0.1:8765 over the owner-only Unix socket. Remote gateways must use https; tokens go only to the configured origin or loopback. New in 3.6: an agent tool that sends a text and options to the gateway's /v1/classify endpoint."
       },
       {
         "id": "cap.permissions",
@@ -77,13 +77,7 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Starts the installed gateway in the background and runs its user service commands when you press Start, Stop or Restart.",
-        "details": "server/launcher/launch.ts runs `node <cli> gateway ensure --json`; server/service.ts runs fixed systemctl --user or launchctl commands without a shell. Turn off auto-start with LOCAL_DECIDER_AUTOSTART=0."
-      },
-      {
-        "id": "cap.runtime-install",
-        "label": "Optional gateway install",
-        "summary": "Only with LOCAL_DECIDER_AUTOINSTALL=1, installs the pinned gateway version from npm into its own data folder.",
-        "details": "npm install --ignore-scripts --omit=dev --omit=optional of @ziptie-soft/local-decider@3.5.0 (version from package.json localDecider.gateway) from registry.npmjs.org, refusing releases younger than 72 hours."
+        "details": "server/launcher/launch.ts runs `node <cli> gateway ensure --json`; server/service.ts runs fixed systemctl --user or launchctl commands without a shell. The plugin no longer installs the gateway and strips LOCAL_DECIDER_AUTOINSTALL from the environment it passes on (server/launch-env.ts)."
       },
       {
         "id": "cap.ui",

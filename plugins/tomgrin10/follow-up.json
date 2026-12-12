@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.7.4",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.7.4.tgz",
-    "integrity": "sha512-n/pzXHYW37tStg+GrhqFhw7Vx0TH4ewVhFpjZ38k+9LRtysOH5/ulojBYXM+oRzjyTfoE3B/2jaHXytnGVZZ5w=="
+    "version": "2.7.5",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.7.5.tgz",
+    "integrity": "sha512-/kZd5690QBPwNbKfDz4QYnSCzKSahLQof3HQFchiIeuJOgSTSaRT7D0ky8Ng1icsy7jzWFe8Mhe4vBsoEhOYSw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "43f08ec68bc56a0c6aac57facc593e47eb29554b"
+    "commit": "9e096ad22d8ceae4969d8077ee461551684b3e39"
   },
   "categories": [
     "workspaces",

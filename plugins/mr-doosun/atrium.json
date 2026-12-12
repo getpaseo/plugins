@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "4c9a429b82919cb3313fd54ddd336dd95036a233",
-    "tag": "v0.22.0"
+    "commit": "7489ed165c90c2be586a044ff7ed6dea35ae34ce",
+    "tag": "v0.27.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "4c9a429b82919cb3313fd54ddd336dd95036a233"
+    "commit": "7489ed165c90c2be586a044ff7ed6dea35ae34ce"
   },
   "categories": [
     "sidebar",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-10T14:02:06Z",
+  "reviewedAt": "2026-12-12T14:40:00Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 4c9a429 is tagged v0.22.0 and descends from the previous pin."
+        "summary": "Tag v0.27.0 resolves to the pinned commit 7489ed1, which descends from the previous pin v0.22.0."
       },
       {
         "id": "dependencies",
@@ -41,7 +41,8 @@
       },
       {
         "id": "changes",
-        "summary": "Sidebar archive of a team, its lead or a team-owned workspace now closes the team after confirmation, and deletes and project removal refuse team-owned sessions; the new code reads local team records and uses the existing Paseo SDK and CLI paths."
+        "summary": "Adds a provider catalog and quota view for team planning, more cautious team archive and cleanup checks, a background-run stop control and a refreshed description; it adds no network access, new dependencies or credential reads.",
+        "details": "Compared v0.22.0 and v0.27.0 (about 70 non-test source files). New server code in server/team/provider-usage.ts runs the public paseo usage ls --json command to read the daemon quota cache; server/team/archive.ts and cleanup.ts add refusals before archiving descendants or removing team worktrees. package.json and the lockfile change only the version."
       }
     ],
     "capabilities": [
@@ -87,6 +88,6 @@
         "details": "server/team/operations.ts and sessions.ts call the Paseo SDK; sessions.ts runs the paseo CLI (inspect, stop) by argv with no shell; cleanup.ts runs read-only git commands and fails closed on unknown state."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5219"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5452"
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "6d20945af4f2e0b8e6bd8be40a5c3fcd9ed8aab3",
+    "commit": "9dd5a50613dd98b2a0ec963c7a96874936750035",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "6d20945af4f2e0b8e6bd8be40a5c3fcd9ed8aab3"
+    "commit": "9dd5a50613dd98b2a0ec963c7a96874936750035"
   },
   "categories": [
     "workspaces",
@@ -17,31 +17,27 @@
   "submittedAt": "2026-12-12T08:14:45Z",
   "submittedBy": "semisemil",
   "publishedAt": "2026-12-12T08:14:45Z",
-  "reviewedAt": "2026-12-12T08:14:45Z",
+  "reviewedAt": "2026-12-12T14:40:00Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5135",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5444",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "postinstall",
-        "summary": "The dependency @openuidev/lang-core 1.3.0 has a postinstall script that sends install telemetry, but the manifest builds with --ignore-scripts so it does not run."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to commit 6d20945 of the author repository main branch, plugin path plugin; the commit exists."
+        "summary": "Pinned to commit 9dd5a50 of the author repository, plugin path plugin; the commit exists and only package.json and package-lock.json differ from the previously reviewed commit."
       },
       {
         "id": "dependencies",
-        "summary": "Build runs npm ci --omit=dev --ignore-scripts against a lockfile with 323 npm-registry URLs and integrity hashes; runtime dependencies are @openuidev/lang-core, pele and zod."
+        "summary": "The previous npm dependency with an install-time telemetry script is replaced by a source-mapped fork pinned by commit and SHA-512 in the lockfile; the build still uses npm ci --omit=dev --ignore-scripts.",
+        "details": "The fork tarball has no postinstall script and no network, subprocess or environment access in dist; compared with @openuidev/lang-core 1.3.0, the removed code is postinstall.cjs and the system-prompt generation recording."
       },
       {
         "id": "obfuscation",

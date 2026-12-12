@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f",
-    "tag": "v2.17.0"
+    "commit": "5301825601aa90a9a29199f89f1946f726a09ac7",
+    "tag": "v2.21.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f"
+    "commit": "5301825601aa90a9a29199f89f1946f726a09ac7"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-07T20:00:11Z",
+  "reviewedAt": "2026-12-12T14:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4846",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both release tags resolve to the compared registry pins."
+        "summary": "Tag v2.21.0 resolves to the pinned commit 5301825, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "The release declares no production dependencies or installation commands."
+        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
       },
       {
         "id": "changes",
-        "summary": "Workflow definitions freeze selected bot settings, script arguments and run inputs at admission."
+        "summary": "Moves the plugin to SDK 0.21.1: tools, MCP entries and prompt text follow the provider capabilities, waiting chats draw as busy, project icons and font sizes. Adds no network, subprocess or credential access.",
+        "details": "Compared v2.17.0 and v2.21.0 (79 files, mostly tests); production dependencies are unchanged and the lockfile resolves only to registry.npmjs.org."
       }
     ],
     "capabilities": [

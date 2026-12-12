@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "9ee354f2399aed8f092989e77b1463323a1be7c8",
-    "tag": "v0.17.0"
+    "commit": "5855fc4dafb964fb0bdb49c162771c04cf9e8ec2",
+    "tag": "v0.21.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "9ee354f2399aed8f092989e77b1463323a1be7c8"
+    "commit": "5855fc4dafb964fb0bdb49c162771c04cf9e8ec2"
   },
   "categories": [
     "extras"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-10-25T06:26:05Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T06:31:07Z",
-  "reviewedAt": "2026-12-03T10:20:00Z",
+  "reviewedAt": "2026-12-12T14:30:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/memorise-paseo-plugin/9ee354f2399aed8f092989e77b1463323a1be7c8/assets/screenshot.png"
@@ -25,7 +25,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4234",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
     "platforms": [
       "desktop",
       "web",
@@ -36,19 +36,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.17.0 resolves to the pinned commit 9ee354f, which descends from the previous pin c4613d4 (v0.15.1)."
+        "summary": "Tag v0.21.0 resolves to the pinned commit 5855fc4, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "The build runs npm ci --omit=dev --ignore-scripts; the lockfile changes only the package's own version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
       },
       {
         "id": "changes",
-        "summary": "Versions 0.16.0 and 0.17.0 add repeat-safe approval, input references on suggestions, broader session capture and local related-word search, with no new network access."
+        "summary": "Adds save notifications, a local feedback log, capability-aware MCP and prompt delivery, and a settings line naming blocked tools.",
+        "details": "server/feedback.ts and server/save-notices.ts write only to the plugin data folder with mode 0600; no new network, dependency or credential access. Lockfile resolves only to registry.npmjs.org."
       }
     ],
     "capabilities": [

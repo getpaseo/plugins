@@ -1,0 +1,14 @@
+{
+  "issue": 4974,
+  "title": "Update Claude Auth Switch to v1.4.0",
+  "submittedBy": "ywy50",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/ywy50/paseo-claude-auth-switch",
+    "ref": "v1.4.0"
+  },
+  "categories": [
+    "providers",
+    "utils"
+  ]
+}

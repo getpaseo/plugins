@@ -19,5 +19,44 @@
   "submittedAt": "2026-10-28T13:07:06Z",
   "submittedBy": "andrioidApacta",
   "publishedAt": "2026-10-28T13:31:42Z",
-  "reviewedAt": "2026-12-11T22:06:05Z"
+  "reviewedAt": "2026-12-11T22:06:05Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5362",
+    "notes": [
+      {
+        "id": "inspection",
+        "summary": "The review inspected the plugin and its CLI arguments. The services and external CLIs were not exercised."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned SHA-512 integrity; old and new releases compared."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no production dependencies or installation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Connected services",
+        "summary": "Uses the daemon host CLI sign-ins to read and update GitHub, GitLab, Bitbucket and Jira items.",
+        "details": "server/{github,gitlab,bitbucket,jira} call gh, glab, bkt and twg using argument arrays."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Starts Paseo sessions with issue and pull request context for the selected agent."
+      },
+      {
+        "id": "cap.update",
+        "label": "Plugin updates",
+        "summary": "Checks for updates through Paseo and applies the offered version after you choose Update."
+      }
+    ]
+  }
 }

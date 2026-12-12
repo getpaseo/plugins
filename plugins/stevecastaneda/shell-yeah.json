@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-shell-yeah",
-    "version": "1.5.0",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-shell-yeah/-/paseo-shell-yeah-1.5.0.tgz",
-    "integrity": "sha512-5fqNSbQmt90AOzpH81NNo4BHx25iZQ7bvO7w8LuVE6a46suo1QvZEXghihhSzeKXEyFHF+Hr8jlzRmss+BNlJw=="
+    "version": "1.5.1",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-shell-yeah/-/paseo-shell-yeah-1.5.1.tgz",
+    "integrity": "sha512-p3nEdNrGEAsQsfH1ssJwA8tjbJhTs4kJLatF13WuTT8Dj+WHtC5efNAglpYurnMrz860DOzjtBNLTSVBsAvErQ=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/shell-yeah"
@@ -16,5 +16,45 @@
   "submittedAt": "2026-10-19T13:18:48Z",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-10-19T13:33:47Z",
-  "reviewedAt": "2026-11-26T01:05:38Z"
+  "reviewedAt": "2026-12-10T21:06:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity; 1.5.0 and 1.5.1 compared."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no dependencies and no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Runs your shell commands",
+        "summary": "Runs the command you type or press Run on, as you, in the agent's folder, and streams the output into the chat.",
+        "details": "server/proc.ts spawns /bin/sh -c (or a pty) only for a command the user submits; agent-proposed commands wait for the Run button."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Output logs",
+        "summary": "Writes command output logs to a private folder (mode 0600) under the plugin's log root.",
+        "details": "server/logs.ts, server/system.ts."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5267",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ]
+  }
 }

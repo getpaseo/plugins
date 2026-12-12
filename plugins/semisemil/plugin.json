@@ -1,0 +1,21 @@
+{
+  "id": "semisemil/plugin",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/semisemil/interactive-ui.git",
+    "commit": "6d20945af4f2e0b8e6bd8be40a5c3fcd9ed8aab3",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/semisemil/interactive-ui",
+    "commit": "6d20945af4f2e0b8e6bd8be40a5c3fcd9ed8aab3"
+  },
+  "categories": [
+    "workspaces",
+    "extras"
+  ],
+  "submittedAt": "2026-12-12T08:14:26Z",
+  "submittedBy": "semisemil",
+  "publishedAt": "2026-12-12T08:14:26Z",
+  "reviewedAt": "2026-12-12T08:14:26Z"
+}

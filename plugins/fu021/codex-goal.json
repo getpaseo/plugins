@@ -17,24 +17,24 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-11T20:03:58Z",
+  "reviewedAt": "2026-12-12T14:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5334",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5429",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 0.1.17 and 0.1.19 tarballs match the pinned SHA-512 hashes and npm metadata."
+        "summary": "The 0.1.19 and 0.1.20 tarballs match the pinned SHA-512 hashes and npm metadata, and 0.1.20 has npm provenance for the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "The shipped shrinkwrap is unchanged apart from the version, and there is no install-time script."
+        "summary": "The shipped shrinkwrap differs only in the version, and there is no install-time script."
       },
       {
         "id": "changes",
-        "summary": "The update simplifies the Goal panel and refreshes the screenshots.",
-        "details": "Compared the 0.1.17 and 0.1.19 tarballs: only client/goal.tsx, package.json, npm-shrinkwrap.json and the screenshots changed. The panel change adds no network, subprocess or file access."
+        "summary": "The update adjusts Goal panel spacing, the handoff editor height and the handoff button label.",
+        "details": "Compared the 0.1.19 and 0.1.20 tarballs: only client/goal.tsx, package.json and npm-shrinkwrap.json changed. The panel changes are styling only and add no network, subprocess or file access."
       }
     ],
     "capabilities": [

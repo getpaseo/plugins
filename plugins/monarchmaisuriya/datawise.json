@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/datawise-paseo-plugin.git",
-    "commit": "d0a9fce938132876d79968724c286c86281bfaa0",
-    "tag": "v0.12.0"
+    "commit": "778fa9c39af375a22b8b19908dfddb56cf419d75",
+    "tag": "v0.13.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/datawise-paseo-plugin",
-    "commit": "d0a9fce938132876d79968724c286c86281bfaa0"
+    "commit": "778fa9c39af375a22b8b19908dfddb56cf419d75"
   },
   "categories": [
     "workspaces",
@@ -25,7 +25,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Release 0.12.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1; no behavior change from 0.11.0. No new network, process or credential access."
+        "summary": "Feature release 0.13.0 awaits independent registry review. Requires Paseo 0.21.1. A Paseo notification when an agent leaves a request waiting for approval (key per request, opens the agent); database tools follow the provider's capabilities and tool policy; a settings line names blocked tools; subscription cleanup; Paseo font sizes; a README note on required plugins. No new network, process or credential access."
       }
     ],
     "passed": [],

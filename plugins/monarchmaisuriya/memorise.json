@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "44f6a25d8fdcdd907f98d95a913164de0e732a29",
-    "tag": "v0.20.0"
+    "commit": "5855fc4dafb964fb0bdb49c162771c04cf9e8ec2",
+    "tag": "v0.21.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "44f6a25d8fdcdd907f98d95a913164de0e732a29"
+    "commit": "5855fc4dafb964fb0bdb49c162771c04cf9e8ec2"
   },
   "categories": [
     "extras"
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Release 0.20.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1; no behavior change from 0.19.5. No new network, process or credential access."
+        "summary": "Feature release 0.21.0 awaits independent registry review. Requires Paseo 0.21.1. Memory tools a provider's tool policy blocks are no longer offered to its agents; a settings line names them; a Paseo notification when an agent saves a memory (key per memory, opens the agent); Paseo font sizes. No new network, process or credential access."
       }
     ],
     "passed": [],

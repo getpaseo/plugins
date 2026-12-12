@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "98c887d487304dd331ee41ef7f281110b97127fd",
-    "tag": "v0.18.0"
+    "commit": "6858f3577ecc26d887047c0c2619067590fb8885",
+    "tag": "v0.19.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "98c887d487304dd331ee41ef7f281110b97127fd"
+    "commit": "6858f3577ecc26d887047c0c2619067590fb8885"
   },
   "categories": [
     "extras"
@@ -28,7 +28,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.18.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. Includes the display-aware capture, window lifecycle and layout shortcut work merged after 0.17.1. Stripping inherited Computerise approvals keeps preapproved non-MCP provider tools. No new network destination, dependency or credential access."
+        "summary": "Feature release 0.19.0 awaits independent registry review. Requires Paseo 0.21.1. Since 0.18.0: open-time approval guidance is left out when the provider's capabilities or tool policy rule it out; a settings line names blocked computer tools; Paseo font sizes; a README note on required plugins. Includes the display-aware capture, window lifecycle and layout shortcut work from 0.18.0. No new network destination, dependency or credential access."
       }
     ],
     "passed": [],

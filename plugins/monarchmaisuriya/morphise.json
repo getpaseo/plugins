@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "f381e4685ed8d8618948c7c3f7f69647ef5f328b",
-    "tag": "v0.159.0"
+    "commit": "771b9e7fc47ea012462933d03bddf96fb1d3041f",
+    "tag": "v0.160.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "f381e4685ed8d8618948c7c3f7f69647ef5f328b"
+    "commit": "771b9e7fc47ea012462933d03bddf96fb1d3041f"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.159.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. The sidebar icon rail, upper navigation layouts and Back/Forward buttons follow Paseo 0.21.1's sidebar row structure; the app rail's footer and its Search item follow Paseo's Settings > Sidebar lists, and Morphise lists Paseo's fixed footer buttons there so the rail can hide and order them, with Schedules as a rail header item, and Search opens the Command Center by pressing Paseo's own button; Paseo 0.21's Waiting status lists under Ongoing; the HTML-page tool keeps preapproved non-MCP provider tools. No new network, process, dependency or credential access."
+        "summary": "Feature release 0.160.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. Since the last review: the sidebar icon rail, upper navigation and Back/Forward follow Paseo 0.21.1's sidebar rows; the app rail's header and footer follow Paseo's Settings > Sidebar lists (Search, Schedules and the fixed footer buttons are listed there); Paseo 0.21's Waiting status lists under Ongoing; agent tools, saved MCP servers and prompt text reach a chat only when its provider's capabilities allow; a muted line names tools a provider's tool policy blocks; a sidebar-view switch; Paseo project icons; Paseo font sizes; a main-checkout marker; the status bar is on by default with done-today and tokens-today counts (tokens counted from the same local chat logs the Activity index already reads). No new network destination, process, dependency or credential access."
       },
       {
         "id": "site-icons-redirect",

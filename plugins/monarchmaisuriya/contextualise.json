@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
-    "commit": "e0eff029dd7c9b4e979dd883c6f3a0995ba71b74",
-    "tag": "v0.42.0"
+    "commit": "06ef7688dc91e70a2938e23caf834c5fa1b76043",
+    "tag": "v0.43.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
-    "commit": "e0eff029dd7c9b4e979dd883c6f3a0995ba71b74"
+    "commit": "06ef7688dc91e70a2938e23caf834c5fa1b76043"
   },
   "categories": [
     "extras",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Release 0.42.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1; no behavior change from 0.41.4. No new network, process or credential access."
+        "summary": "Feature release 0.43.0 awaits independent registry review. Requires Paseo 0.21.1. Chat-history and attach tools are added only when the provider's capabilities and tool policy allow; a settings line names blocked tools; Paseo project icons; Paseo font sizes. No new network, process or credential access."
       }
     ],
     "passed": [],

@@ -22,5 +22,45 @@
       "https://raw.githubusercontent.com/stevecastaneda/paseo-plugins/6997762ece758cb0abe90d34e1671de1f237039a/workspace-links/images/popover.png",
       "https://raw.githubusercontent.com/stevecastaneda/paseo-plugins/6997762ece758cb0abe90d34e1671de1f237039a/workspace-links/images/explorer.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity; 1.1.2 and 1.1.3 compared."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no dependencies and no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Link status checks",
+        "summary": "Sends a HEAD request from the daemon host to each URL listed in the workspace's workspace-links.json to show a running dot.",
+        "details": "server/status.ts probe(); only URLs read from the workspace file are checked, nothing from the response is used, certificates are not verified."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Links file and settings",
+        "summary": "Reads workspace-links.json in the workspace and stores a shortcut setting under the Paseo home folder.",
+        "details": "server/links.ts, server/shortcut.storage.ts."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5269",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ]
   }
 }

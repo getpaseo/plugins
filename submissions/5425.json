@@ -1,0 +1,15 @@
+{
+  "issue": 5425,
+  "title": "Wanda Shared Brain",
+  "submittedBy": "robbin",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/robbin/wanda",
+    "ref": "v1.3.0",
+    "pluginPath": "plugins/paseo-wanda-brain"
+  },
+  "categories": [
+    "providers",
+    "extras"
+  ]
+}

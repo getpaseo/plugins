@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { readAuthorOverview } from "./overview.ts";
+import { readAuthorOverview, requireOverview } from "./overview.ts";
+import { AuthorError } from "./problems.ts";
 import { serializeRecord } from "./record.ts";
 import { resolvePlugin } from "./listing.ts";
 import type { NpmClient, VersionDoc } from "./npm.ts";
@@ -23,7 +24,7 @@ for (const kind of ["npm", "git"] as const) {
     try {
       run("git", ["init", "-q", directory]);
       mkdirSync(plugin, { recursive: true });
-      writeFileSync(join(plugin, "paseo-plugin.json"), '{"id":"example"}');
+      writeFileSync(join(plugin, "paseo-plugin.json"), '{"id":"example","description":"Example plugin"}');
       writeFileSync(join(plugin, "OVERVIEW.md"), "Author overview");
       writeFileSync(join(plugin, "README.md"), "Wrong README");
       writeFileSync(join(plugin, "readme.md"), "Wrong lowercase README");
@@ -54,7 +55,7 @@ for (const kind of ["npm", "git"] as const) {
         async file(_name, version, path) {
           assert.ok(overviews.has(version));
           // Published README/OVERVIEW content is deliberately different from the repository.
-          return path === "paseo-plugin.json" ? '{"id":"example"}'
+          return path === "paseo-plugin.json" ? '{"id":"example","description":"Example plugin"}'
             : path === "paseo-listing.json" ? '{"readme":"README.md"}'
             : overviews.get(version)!;
         },
@@ -156,3 +157,21 @@ for (const kind of ["npm", "git"] as const) {
     }
   });
 }
+
+test("requireOverview rejects empty, whitespace-only, and HTML comment-only overviews", () => {
+  for (const empty of ["", "   \n\t ", "<!-- TODO: write overview -->", "<!-- a -->\n<!-- b\nc -->\n"]) {
+    assert.throws(
+      () => requireOverview(empty, null, "acme/example"),
+      (error: Error) => error instanceof AuthorError && /overview is required/.test(error.message),
+    );
+    assert.throws(
+      () => requireOverview(empty, "Valid fallback", "acme/example"),
+      (error: Error) => error instanceof AuthorError && /overview is required/.test(error.message),
+    );
+    assert.throws(
+      () => requireOverview(null, empty, "acme/example"),
+      (error: Error) => error instanceof AuthorError && /overview is required/.test(error.message),
+    );
+  }
+  assert.equal(requireOverview("<!-- comment -->\nReal overview content.", null, "acme/example"), "<!-- comment -->\nReal overview content.");
+});

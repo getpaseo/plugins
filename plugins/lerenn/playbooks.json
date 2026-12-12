@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lerenn/paseo-playbooks.git",
-    "commit": "acc15811e7759eb5213048342c0b0c2416730d72",
-    "tag": "v0.212.0"
+    "commit": "310ad7f56d4d939b7c0c718b59daa727420e6cc2",
+    "tag": "v0.218.11"
   },
   "repository": {
     "url": "https://github.com/lerenn/paseo-playbooks",
-    "commit": "acc15811e7759eb5213048342c0b0c2416730d72"
+    "commit": "310ad7f56d4d939b7c0c718b59daa727420e6cc2"
   },
   "categories": [
     "orchestration",
@@ -18,20 +18,20 @@
   "submittedAt": "2026-11-02T17:05:43Z",
   "submittedBy": "lerenn",
   "publishedAt": "2026-11-02T17:32:32Z",
-  "reviewedAt": "2026-12-04T00:40:00Z",
+  "reviewedAt": "2026-12-10T14:02:41Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4339",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5205",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit acc1581 is the exact commit of tag v0.212.0 named in the submission."
+        "summary": "Pinned commit 310ad7f is the exact commit of tag v0.218.11 named in the submission."
       },
       {
         "id": "dependencies",
-        "summary": "The only production dependency, yaml, installs from the committed lockfile with an npm integrity hash; the lockfile is unchanged since v0.185.2 apart from the version."
+        "summary": "The only production dependency, yaml, installs from the committed lockfile with npm integrity hashes; the manifest and lockfile are unchanged from v0.212.0 apart from the version, and the build is npm ci --omit=dev with no lifecycle scripts."
       },
       {
         "id": "obfuscation",
@@ -39,48 +39,48 @@
       },
       {
         "id": "changes",
-        "summary": "All runtime changes from v0.185.2 were compared; they add panel views, run recovery, limit switches, image previews and a read-only Sidekick lookup, with no new dependencies."
+        "summary": "The v0.212.0 to v0.218.11 diff was compared: it renames Sidekick to Project Playbooks Manager and adds launch recovery, execution choices, an archive retry queue and caller-attached MCP launches, with no new dependencies or network destinations."
       },
       {
         "id": "network",
-        "summary": "Remote images in Sidekick or gate text load only when you choose to show them."
+        "summary": "The changed source adds no new network requests."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Agent orchestration",
-        "summary": "Starts, messages and archives manager, step and Sidekick agents to run your playbooks.",
-        "details": "server/runtime.ts drives runs through the Paseo agents API; agents may run in any mode the playbook sets, including bypassPermissions."
+        "summary": "Starts, messages and archives manager and step agents to run your playbooks, and can launch a manager attached to the calling agent.",
+        "details": "server/runtime.ts and server/project_manager.ts drive runs through the Paseo agents API; agents may run in any mode the playbook sets, including bypassPermissions."
       },
       {
         "id": "cap.agent-tools",
         "label": "Agent tools",
         "summary": "Gives agents tools to report step results, open gates and list, cancel or restart runs.",
-        "details": "server/tools.ts; the new get_sidekick tool only lists agents, on this host or on a connected host given its serverId."
+        "details": "server/tools.ts; the project manager tools list agents on this host or on a connected host given its serverId."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs git in workspace folders and runs the script steps and admission scripts your playbooks name.",
-        "details": "server/git.ts uses execFile without a shell; script steps start with spawn in the run's worktree (server/runtime.ts, server/workspace-exec.ts). On Windows, server/script-launch.ts picks Git Bash, PowerShell or cmd by extension."
+        "summary": "Runs git in workspace folders, runs the script steps and admission scripts your playbooks name, and opens a short workspace terminal at startup to check the checkout.",
+        "details": "server/git.ts uses execFile without a shell; script steps start with spawn in the run's worktree (server/runtime.ts, server/workspace-exec.ts). The startup terminal in server/runtime.ts runs a fixed sh -c command that compares git rev-parse HEAD with the expected SHA, then is killed."
       },
       {
         "id": "cap.filesystem",
         "label": "Files",
-        "summary": "Reads playbooks from your projects, keeps run state in its plugin data folder, and shows images up to 5 MB from the temp folder and your workspaces.",
-        "details": "server/rich-image.ts resolves symlinks, keeps reads inside the temp folder, ~/.paseo/worktrees and listed workspace folders, and checks image bytes before returning a data URL."
+        "summary": "Reads playbooks from your projects, keeps run state, launch jobs and kickoff receipts in its plugin data folder, reads local execution catalogs, and shows images up to 5 MB from the temp folder and your workspaces.",
+        "details": "server/rich-image.ts keeps reads inside the temp folder, ~/.paseo/worktrees and listed workspace folders; server/workspace-executions.ts only reads JSON catalogs in PASEO_HOME/plugin-data/workspace-executions; launch and archive-queue files are written under plugin data, launch files with mode 0600."
       },
       {
         "id": "cap.workspaces",
         "label": "Workspaces",
         "summary": "Creates worktree workspaces for runs and archives them after a run ends when no unrelated agent or uncommitted change is left.",
-        "details": "server/runtime.ts archiveWorkspaceWithRun; canceled runs also keep a workspace that has unpushed commits."
+        "details": "server/runtime.ts archiveWorkspaceWithRun and server/workspace-archive-queue.ts resubmit archive calls that time out; canceled runs also keep a workspace that has unpushed commits."
       },
       {
         "id": "cap.ui",
         "label": "Interface",
-        "summary": "Adds a Playbooks screen, sidebar entries, workspace badges and a Sidekick panel."
+        "summary": "Adds a Playbooks screen, sidebar entries, workspace badges and a Project Playbooks Manager panel."
       }
     ]
   }

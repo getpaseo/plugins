@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "cc558a14a7cde4bc05d3a2ca390a5fc04ded3095",
-    "tag": "v0.4.4"
+    "commit": "77d12147c2ec32080df865bc95ffee5c44639557",
+    "tag": "v0.4.5"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "cc558a14a7cde4bc05d3a2ca390a5fc04ded3095"
+    "commit": "77d12147c2ec32080df865bc95ffee5c44639557"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-09T14:05:50Z",
+  "reviewedAt": "2026-12-10T08:10:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/paseo-bots-promo.png",
@@ -34,7 +34,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5111",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5176",
     "platforms": [
       "desktop",
       "web",
@@ -45,7 +45,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.4.4 Git tag resolves to the pinned commit."
+        "summary": "The v0.4.5 Git tag resolves to the pinned commit 77d1214, which descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -58,6 +58,11 @@
       {
         "id": "mail-review",
         "summary": "Sending mail needs a review confirmation unless the user grants an exemption."
+      },
+      {
+        "id": "private-mcp",
+        "summary": "Private MCP servers you configure are reached through a loopback gateway protected by a per-route HMAC token, and stdio launch environments reach the server process over a one-time local socket instead of command-line arguments or the agent.",
+        "details": "server/private-mcp-http.ts checks Host, Origin and a timing-safe bearer match before forwarding to the configured URL with manual redirects; server/private-mcp-stdio.ts hands the command, arguments and environment to a launcher over a unix socket or named pipe, one 32-byte token per server; server/private-mcp-command.ts resolves the command from the host PATH without a shell."
       }
     ],
     "capabilities": [
@@ -78,6 +83,12 @@
         "label": "Mailbox access for bots",
         "summary": "Lets Bots you authorise search, read, draft and send mail from your connected mailboxes and start event tasks on incoming mail.",
         "details": "Per-bot, per-folder grants in server/mail-connections.ts; sends in server/mail-send.ts wait for your confirmation unless an exemption is granted."
+      },
+      {
+        "id": "cap.private-mcp",
+        "label": "Private MCP servers",
+        "summary": "Lets Bots call MCP servers you add, sending the HTTP headers and environment variables you store for them, and running a stdio server command you enter.",
+        "details": "Secrets are stored on the host; HTTP servers are reached through a loopback gateway (server/private-mcp-http.ts) and stdio servers are launched by node through a socket handoff (server/private-mcp-stdio.ts)."
       }
     ]
   }

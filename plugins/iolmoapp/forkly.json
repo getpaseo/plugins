@@ -1,0 +1,74 @@
+{
+  "id": "iolmoapp/forkly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/forkly.git",
+    "commit": "a3755c0b812f905d3a7e7ce3dc111bc9504fe22e"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/forkly",
+    "commit": "a3755c0b812f905d3a7e7ce3dc111bc9504fe22e"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-10T12:36:31Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-10T14:02:06Z",
+  "reviewedAt": "2026-12-10T14:02:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5215",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit a3755c0 is the current main of iolmoapp/forkly and matches the reviewed tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The only production dependency is @getpaseo/client, pinned in a lockfile whose entries all resolve to registry.npmjs.org with integrity hashes, and installation runs with --ignore-scripts."
+      },
+      {
+        "id": "network",
+        "summary": "No external network requests, only a connection to the local daemon."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no minified or generated code."
+      },
+      {
+        "id": "execution",
+        "summary": "No eval, child processes or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.session-files",
+        "label": "Reads and copies provider session files",
+        "summary": "Copies and truncates the saved session files of the Claude Code, Codex, Pi and Antigravity chat you fork, writing the copy next to the original.",
+        "details": "server/forkers.ts reads ~/.claude/projects, ~/.codex/sessions (and CODEX_HOME and Paseo account homes), ~/.pi/agent/sessions and ~/.gemini/antigravity-cli/conversations, and writes a new file with a random UUID (mode 0600); the session id comes from the agent's persistence data."
+      },
+      {
+        "id": "cap.daemon-credential",
+        "label": "Local daemon connection",
+        "summary": "Connects to the local Paseo daemon with its local credential to import the forked session and copy the model, mode and thinking settings.",
+        "details": "server/local-daemon.ts reads config.json and local-credential from $PASEO_HOME (default ~/.paseo) and calls importAgent, setAgentModel, setAgentMode, setAgentThinkingOption, setAgentOptions and updateAgent on the loopback or local-socket endpoint."
+      },
+      {
+        "id": "cap.ui-override",
+        "label": "Replaces the built-in fork button",
+        "summary": "Takes over the click on Paseo's fork icon, using a document-level capture handler on desktop and web and a wrapper around react/jsx-runtime on iOS and Android.",
+        "details": "client/web.ts registers capture-phase listeners on document and removes them on cleanup; client/native.ts patches jsx and jsxs and restores them on cleanup. Option/Alt-click or long-press opens the original menu."
+      }
+    ]
+  }
+}

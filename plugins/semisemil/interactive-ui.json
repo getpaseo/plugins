@@ -1,0 +1,62 @@
+{
+  "id": "semisemil/interactive-ui",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/semisemil/interactive-ui.git",
+    "commit": "9dd5a50613dd98b2a0ec963c7a96874936750035",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/semisemil/interactive-ui",
+    "commit": "9dd5a50613dd98b2a0ec963c7a96874936750035"
+  },
+  "categories": [
+    "workspaces",
+    "extras"
+  ],
+  "submittedAt": "2026-12-12T08:14:45Z",
+  "submittedBy": "semisemil",
+  "publishedAt": "2026-12-12T08:14:45Z",
+  "reviewedAt": "2026-12-12T14:40:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5444",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 9dd5a50 of the author repository, plugin path plugin; the commit exists and only package.json and package-lock.json differ from the previously reviewed commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The previous npm dependency with an install-time telemetry script is replaced by a source-mapped fork pinned by commit and SHA-512 in the lockfile; the build still uses npm ci --omit=dev --ignore-scripts.",
+        "details": "The fork tarball has no postinstall script and no network, subprocess or environment access in dist; compared with @openuidev/lang-core 1.3.0, the removed code is postinstall.cjs and the system-prompt generation recording."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Pane data",
+        "summary": "Stores its work panes and form drafts as JSON files in its own folder under the Paseo home.",
+        "details": "server/repository.ts and server/projection.ts write atomically to PASEO_HOME/interactive-ui-data."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tools",
+        "summary": "Gives agents render and read tools, and delivers form answers to the agent.",
+        "details": "server/session.ts and index.server.ts use Paseo agent and timeline APIs only."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "maci0/swarm",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-swarm.git",
+    "commit": "09e9e77ebeae07bc09e8478297f6aafd871873bd",
+    "tag": "v0.2.2"
+  },
+  "repository": {
+    "url": "https://github.com/maci0/paseo-swarm",
+    "commit": "09e9e77ebeae07bc09e8478297f6aafd871873bd"
+  },
+  "categories": [
+    "orchestration",
+    "extras"
+  ],
+  "submittedAt": "2026-12-11T08:02:47Z",
+  "submittedBy": "maci0",
+  "publishedAt": "2026-12-11T08:02:47Z",
+  "reviewedAt": "2026-12-11T14:07:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5318",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 09e9e77 is the commit tagged v0.2.2 and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript; server/art.ts is generated base64 sprite data."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.2.2 replaces polling with daemon subscriptions and fs.watch, adds a sidebar popover and new screenshots.",
+        "details": "Reviewed diff v0.1.0..v0.2.2: server/agy-watch.ts watches only ~/.gemini swarm folders read-only; server/paseo-watch.ts uses the Paseo agent-list and timeline subscriptions. No new capabilities."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Swarm files",
+        "summary": "Reads Antigravity swarm files under ~/.gemini and writes a read cursor, send logs and exported GIFs.",
+        "details": "Reads are read-only; writes go to $XDG_STATE_HOME/paseo-swarm and ~/Downloads (index.server.ts, server/seen.ts)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs agy -r only when the user sends a message to an Antigravity CLI coordinator from the board.",
+        "details": "server/agysend.ts uses spawn without a shell, with fixed arguments and the message on stdin."
+      }
+    ]
+  }
+}

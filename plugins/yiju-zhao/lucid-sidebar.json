@@ -16,5 +16,39 @@
   "submittedAt": "2026-11-24T00:02:33Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-11-24T00:02:33Z",
-  "reviewedAt": "2026-12-10T21:08:50Z"
+  "reviewedAt": "2026-12-10T21:08:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity; 0.4.0 and 0.4.1 compared."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no dependencies and no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local daemon lookup",
+        "summary": "Asks the Paseo daemon on this machine which host is this device.",
+        "details": "client/local-host.ts fetches http://127.0.0.1:6767/api/status with a 3 s timeout and reads only serverId."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5270",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ]
+  }
 }

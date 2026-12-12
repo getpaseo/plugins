@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/my-paseo.git",
-    "commit": "42c8b95344e9870c52e851442a50f5afb69bc7c0",
-    "tag": "v0.1.4"
+    "commit": "ae55061b1283a4aefd2805e50307ee9f60931eba",
+    "tag": "v0.1.5"
   },
   "repository": {
     "url": "https://github.com/zwmmm/my-paseo",
-    "commit": "42c8b95344e9870c52e851442a50f5afb69bc7c0"
+    "commit": "ae55061b1283a4aefd2805e50307ee9f60931eba"
   },
   "categories": [
     "extras",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T12:03:29Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-29T12:11:59Z",
-  "reviewedAt": "2026-12-10T14:20:00Z",
+  "reviewedAt": "2026-12-12T20:50:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5217",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5456",
     "platforms": [
       "desktop",
       "web"
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.1.4 Git tag resolves to the pinned commit 42c8b95, which is also the head of the default branch."
+        "summary": "The v0.1.5 Git tag resolves to the pinned commit ae55061."
       },
       {
         "id": "dependencies",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "The release adds feature switches, terminal padding, a compact sidebar layout and a right-sidebar width adjustment, all implemented with CSS and DOM observers."
+        "summary": "v0.1.4 to v0.1.5 only changes the compact sidebar CSS/DOM layout and when the desktop host lookup runs; no new network, subprocess or storage behavior."
       }
     ],
     "capabilities": [

@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@liuzq1103/agent-tower",
-    "version": "0.0.1",
-    "resolved": "https://registry.npmjs.org/@liuzq1103/agent-tower/-/agent-tower-0.0.1.tgz",
-    "integrity": "sha512-TLWz6wuLX1nQOMoIK5mXh3xMPTJLofo8qQNUFc1wSlAKPGfneqI1Rszlya6bn5X8NtZ9xbks/Kj2m1m1Jp15nw=="
+    "version": "0.0.2",
+    "resolved": "https://registry.npmjs.org/@liuzq1103/agent-tower/-/agent-tower-0.0.2.tgz",
+    "integrity": "sha512-N2Hf78U/dfmh+NHhLLE0Lorf4Cyvl37NL/NH+qjbOQhzzcfNMgLuwcBXpmv6lU3RB+i5ug4dXE0W66JaXoKfCA=="
   },
   "repository": {
     "url": "https://github.com/liuzq1103/agent-tower"
@@ -17,8 +17,49 @@
   "submittedAt": "2026-12-11T14:08:17Z",
   "submittedBy": "liuzq1103",
   "publishedAt": "2026-12-11T14:08:17Z",
-  "reviewedAt": "2026-12-11T14:08:17Z",
-  "listing": {
-    "description": "A read-only dashboard that shows your subscription quotas and active agents by project, with the model routes each agent uses."
+  "reviewedAt": "2026-12-12T08:01:40Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5313",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for @liuzq1103/agent-tower 0.0.2 matches the pinned SHA-512 and npm's published integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or lifecycle scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.0.2 fixes stopped-session handling, subscription card editing and quota merging, removes the unused team and archive code, and adds a screenshot."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local and quota-feed requests",
+        "summary": "Reads the Magpie gateway on 127.0.0.1 when enabled and an optional user-configured quota feed URL.",
+        "details": "server/tower-usage.ts getQuotaJson uses GET without credentials or redirects; Magpie is off by default."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Reads agent data",
+        "summary": "Reads projects, agents, permission requests and short timeline excerpts from the Paseo host to draw the dashboard.",
+        "details": "client/ProjectActivity.tsx and client/AgentDashboard.tsx call timeline.refetch for reply previews; nothing is written."
+      }
+    ]
   }
 }

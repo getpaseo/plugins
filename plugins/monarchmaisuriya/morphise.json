@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "771b9e7fc47ea012462933d03bddf96fb1d3041f",
-    "tag": "v0.160.0"
+    "commit": "3f0b14b29a0d4418d290045a8145325d7e75e362",
+    "tag": "v0.160.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "771b9e7fc47ea012462933d03bddf96fb1d3041f"
+    "commit": "3f0b14b29a0d4418d290045a8145325d7e75e362"
   },
   "categories": [
     "sidebar",
@@ -24,7 +24,7 @@
     "notes": [
       {
         "id": "pending-feature-review",
-        "summary": "Feature release 0.160.0 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. Since the last review: the sidebar icon rail, upper navigation and Back/Forward follow Paseo 0.21.1's sidebar rows; the app rail's header and footer follow Paseo's Settings > Sidebar lists (Search, Schedules and the fixed footer buttons are listed there); Paseo 0.21's Waiting status lists under Ongoing; agent tools, saved MCP servers and prompt text reach a chat only when its provider's capabilities allow; a muted line names tools a provider's tool policy blocks; a sidebar-view switch; Paseo project icons; Paseo font sizes; a main-checkout marker; the status bar is on by default with done-today and tokens-today counts (tokens counted from the same local chat logs the Activity index already reads). No new network destination, process, dependency or credential access."
+        "summary": "Feature release 0.160.1 awaits independent registry review. Requires Paseo 0.21.1 and builds against @getpaseo/plugin 0.21.1. Since the last review: the sidebar icon rail, upper navigation and Back/Forward follow Paseo 0.21.1's sidebar rows; the app rail's header and footer follow Paseo's Settings > Sidebar lists (Search, Schedules and the fixed footer buttons are listed there); Paseo 0.21's Waiting status lists under Ongoing; agent tools, saved MCP servers and prompt text reach a chat only when its provider's capabilities allow; a muted line names tools a provider's tool policy blocks; a sidebar-view switch; Paseo project icons; Paseo font sizes; a main-checkout marker; the status bar is on by default with done-today and tokens-today counts (tokens counted from the same local chat logs the Activity index already reads). No new network destination, process, dependency or credential access."
       },
       {
         "id": "site-icons-redirect",

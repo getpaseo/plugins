@@ -1,0 +1,62 @@
+{
+  "id": "xiaodadaxiao/git-panel",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/xiaodadaxiao/paseo-git-panel.git",
+    "commit": "06f116f0b589ec9cc5c49e63240d13a79eb7f8a3"
+  },
+  "repository": {
+    "url": "https://github.com/xiaodadaxiao/paseo-git-panel",
+    "commit": "06f116f0b589ec9cc5c49e63240d13a79eb7f8a3"
+  },
+  "categories": [
+    "git"
+  ],
+  "submittedAt": "2026-12-12T08:03:07Z",
+  "submittedBy": "xiaodadaxiao",
+  "publishedAt": "2026-12-12T08:03:07Z",
+  "reviewedAt": "2026-12-12T08:03:07Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5235",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 06f116f (tag v0.1.2) of the author's repository; the commit exists and the tag matches it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Build runs npm ci --omit=dev --ignore-scripts against a lockfile whose 395 resolved URLs all point at registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git, the system trash tool and the VS Code CLI on the daemon host in response to panel actions.",
+        "details": "execFile/spawn without a shell in server/git/exec.ts, server/git/status.ts, server/git/actions.ts (trash, gio trash, trash-put) and server/editor/vscode.ts (code --goto)."
+      },
+      {
+        "id": "cap.files",
+        "label": "Workspace files",
+        "summary": "Reads workspace repositories and can stage, commit, discard and move untracked files to the trash when the user asks.",
+        "details": "Untracked-file discard re-checks the content signature before trashing (server/git/actions.ts)."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Sends review notes to agents",
+        "summary": "Inline review comments, with file path and code snippet, are sent to the agent the user picks.",
+        "details": "No other network calls in server/, shared/ or client/; git fetch/pull/push use the user's own remotes."
+      }
+    ]
+  }
+}

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JuanRdBO/paseo-auto-tab-title.git",
-    "commit": "95ce00a29da7ed73ea454e0e589eba4c0d957214"
+    "commit": "015c890b1b79628c6dc33db1c708a8b46cdb2fa0",
+    "tag": "v1.0.3"
   },
   "repository": {
     "url": "https://github.com/JuanRdBO/paseo-auto-tab-title",
-    "commit": "95ce00a29da7ed73ea454e0e589eba4c0d957214"
+    "commit": "015c890b1b79628c6dc33db1c708a8b46cdb2fa0"
   },
   "categories": [
     "workspaces",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-09T08:13:05Z",
   "submittedBy": "JuanRdBO",
   "publishedAt": "2026-12-09T20:10:09Z",
-  "reviewedAt": "2026-12-09T20:10:09Z",
+  "reviewedAt": "2026-12-11T02:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5080",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5275",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.0.2 resolves to the pinned commit 95ce00a."
+        "summary": "The v1.0.3 tag resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",

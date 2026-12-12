@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "c54d3539287e8b34838db5e168981857f3aba077",
-    "tag": "v0.150.2"
+    "commit": "45bb670f7a9afeae6c628cb312edd742e2d2d5d7",
+    "tag": "v0.164.7"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "c54d3539287e8b34838db5e168981857f3aba077"
+    "commit": "45bb670f7a9afeae6c628cb312edd742e2d2d5d7"
   },
   "categories": [
     "sidebar",
@@ -17,34 +17,31 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-11T08:07:07Z",
+  "reviewedAt": "2026-12-12T14:30:00Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "notes": [
-      {
-        "id": "site-icons-redirect",
-        "summary": "Link icons fetch each linked site's favicon from the daemon, and a redirect is only checked after the request lands.",
-        "details": "server/site-icons.ts refuses private and local hosts up front but uses redirect: follow and checks the landing host afterwards, so a public page that redirects to a private address can cause one blind GET (the response is discarded). Linked hosts come from chat text. Not disclosed in OVERVIEW.md, which says no network access was added."
-      }
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.150.2 resolves to the pinned commit c54d353, inspected against the previous pin f6cd147."
+        "summary": "Tag v0.164.7 resolves to the pinned commit 45bb670, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "Builds with npm ci --omit=dev --ignore-scripts; the lockfile resolves only to the npm registry and adds jsonc-parser and @decimalturn/toml-patch."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
       },
       {
         "id": "changes",
-        "summary": "Adds the Status sidebar, an MCP servers manager, link icons and workspace browser features.",
-        "details": "MCP edits are limited to known user-level provider config files with backups, revision checks and atomic rename (server/mcp-manager/documents.ts); sign-in runs only the provider's own login command and returns only an https URL with a loopback redirect_uri (sign-in.ts)."
+        "summary": "Adds independent projects (user-triggered git clone, worktrees and the paseo project command), a Ports status item that lists and can stop agent-started listening processes, done-today and tokens-today counts, and capability-aware tool delivery. Link icon fetching now checks every redirect hop before requesting it, which clears the earlier site-icons-redirect note.",
+        "details": "server/independent-projects.ts runs git with execFile and no shell on user-supplied URLs or paths, with timeouts and -- separators, and only deletes folders under its own data directory. server/listening-ports.ts runs fixed lsof and ps commands. server/site-icons.ts uses redirect: manual and refuses non-public hosts at each hop. The last step to v0.164.7 only adds a CSS rule and the version number."
       }
     ],
     "capabilities": [
@@ -95,14 +92,19 @@
         "label": "Link icons",
         "summary": "Fetches the favicon of sites linked in chats from the daemon and caches it for a week.",
         "details": "server/site-icons.ts contacts only public hosts, limits body sizes and refuses unsafe SVGs."
+      },
+      {
+        "id": "cap.independent-projects",
+        "label": "Independent projects",
+        "summary": "Clones Git repositories you add by URL and creates linked worktrees for multi-repository tasks.",
+        "details": "server/independent-projects.ts runs git clone --bare and git worktree commands, and the paseo project command, only when the user creates a project or task."
+      },
+      {
+        "id": "cap.ports",
+        "label": "Listening ports",
+        "summary": "Lists TCP ports that agents started and stops the owning process when you ask.",
+        "details": "server/listening-ports.ts runs lsof and ps with fixed arguments."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5307",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
     ]
   }
 }

@@ -1,0 +1,67 @@
+{
+  "id": "je00/projectgarden",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-projectgarden",
+    "version": "0.1.1",
+    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.1.1.tgz",
+    "integrity": "sha512-82zS/hMHwUGOxQgi3P71ybMpqDWqp2srYK+Aau78A/Rz4phCBAjoOgstSTMfEZbGbg5rKbBin8s9utforq9ErA=="
+  },
+  "repository": {
+    "url": "https://github.com/je00/paseo-projectgarden/tree/HEAD/tools/paseo-plugin"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-11T02:03:30Z",
+  "submittedBy": "je00",
+  "publishedAt": "2026-12-11T02:03:30Z",
+  "reviewedAt": "2026-12-11T02:03:30Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5287",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Published tarball matches the pinned npm SHA-512 integrity hash."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript and Python source; no obfuscation detected."
+      },
+      {
+        "id": "install",
+        "summary": "No install-time scripts; prepack/postpack only run when publishing."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the bundled pg tool, git and project-configured check, merge and deploy commands on the daemon host.",
+        "details": "server/pg.ts uses spawn/execFile without a shell; bundled/pgtool runs shell commands only from the project own configuration (land.py, deploy.py, checks.py)."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files outside the workspace",
+        "summary": "After a confirmation dialog, installs ~/.local/bin/pg, skill links and optional git hooks.",
+        "details": "server/toolchain.ts and server/pg-launcher.ts; data lives under plugin-data/projectgarden and ~/.cache/projectgarden."
+      },
+      {
+        "id": "cap.git-remote",
+        "label": "Git remotes",
+        "summary": "Periodically runs git fetch against each registered project remote."
+      }
+    ]
+  }
+}

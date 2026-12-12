@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bytheway.git",
-    "commit": "06b55be474116f112c1b5e7b4e8dfd6ca1431cc9"
+    "commit": "cbde3b7515a02934e51da783d9d95b6cdb5dc849"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bytheway",
-    "commit": "06b55be474116f112c1b5e7b4e8dfd6ca1431cc9"
+    "commit": "cbde3b7515a02934e51da783d9d95b6cdb5dc849"
   },
   "categories": [
     "sidebar",
@@ -17,14 +17,14 @@
   "submittedAt": "2026-10-21T11:20:57Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-10-21T12:32:23Z",
-  "reviewedAt": "2026-12-10T08:08:40Z",
+  "reviewedAt": "2026-12-11T20:10:13Z",
   "listing": {
     "name": "ByTheWay",
-    "description": "ByTheWay (btw) — use /btw to ask beside your main Paseo session, with provider-native model, thinking, mode and feature controls, live tool activity, subagent management, per-model settings memory, queued sends, and finish/permission notifications.",
+    "description": "ByTheWay (btw) — use /btw to ask beside your main Paseo session, with provider-native model, thinking, mode and feature controls, image/file attachments with image echo and full-screen preview, live tool activity, subagent management, per-model settings memory, queued sends, and finish/permission notifications.",
     "translations": {
       "zh-CN": {
         "name": "ByTheWay 侧聊",
-        "description": "ByTheWay（btw）旁路侧聊：用 /btw 在主 Paseo 会话旁提问，动态控制模型、思考、Mode 和 provider Features，实时显示工具活动，管理 Subagent，按模型记住配置，并支持运行中排队发送与完成/权限通知。"
+        "description": "ByTheWay（btw）旁路侧聊：用 /btw 在主 Paseo 会话旁提问，动态控制模型、思考、Mode 和 provider Features，支持图片/文件附件、图片回显与全屏预览，实时显示工具活动，管理 Subagent，按模型记住配置，并支持运行中排队发送与完成/权限通知。"
       }
     },
     "media": [
@@ -36,7 +36,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5182",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5201",
     "platforms": [
       "desktop",
       "web",
@@ -47,15 +47,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The record pins the exact reviewed Git commit 06b55be, the head of main."
+        "summary": "The record pins the exact reviewed Git commit cbde3b7 (v0.13.3), which exists on the remote."
       },
       {
         "id": "dependencies",
-        "summary": "No installation or build commands; the lockfile change only moves development dependencies (Paseo SDK 0.20.2) on registry.npmjs.org."
+        "summary": "No installation or build commands and no production dependencies; package-lock.json is present for development dependencies."
       },
       {
         "id": "changes",
-        "summary": "Adds a Conversation mode setting that can show the side chat in Paseo's own conversation and composer; it adds no new network, subprocess or credential access."
+        "summary": "Compared 06b55be..cbde3b7: adds image echo with full-screen preview, attachments, queue management and thread pinning; no new network, subprocess or credential access.",
+        "details": "New file writes are confined to the plugin data directory (server/uploads.ts sanitizes names, removes only per-thread folders and sweeps stale ones after 14 days; server/json-store.ts writes a temp file then renames). No fetch, child_process, eval or environment reads were added."
       }
     ],
     "capabilities": [

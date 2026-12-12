@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-machine-status",
-    "version": "0.6.0",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-status/-/paseo-plugin-machine-status-0.6.0.tgz",
-    "integrity": "sha512-BZ6jVwQS0TVQh8Cmy3RG+uFFJIgtNGCWBbJVBU9F36ZsTNU4Gf3R7mmjZr6curWaBoikVA08pVEa9EtJU5zuOQ=="
+    "version": "0.7.1",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-status/-/paseo-plugin-machine-status-0.7.1.tgz",
+    "integrity": "sha512-oc9VrsnX4U7v4yLI7QkNgXstEC+Qb5YvY8WzAeDcq6pZ2PnFxbnM4vZhVSojvTsg1WqFo4VCsdGbu1RL0xVa2w=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-machine-status",
-    "commit": "6d52cdd8c4196f76fb29574d5ab463b9a130a4f3"
+    "commit": "66a08ce2612e20ca027e25dba0090fcbc94d7305"
   },
   "categories": [
     "daemon-management",
@@ -18,55 +18,11 @@
   "submittedAt": "2026-10-15T18:15:32Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-22T14:02:57Z",
-  "reviewedAt": "2026-12-05T22:01:35Z",
+  "reviewedAt": "2026-12-10T21:01:34Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/623eff7da45763537742bd7f7ea749213f85b05f/docs/banner.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/623eff7da45763537742bd7f7ea749213f85b05f/docs/preview.png"
-    ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4482",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.6.0 adds local GPU readings to Machine Overview."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "System commands",
-        "summary": "Runs system tools such as ps, df and docker to show machine stats, open ports and containers.",
-        "details": "server/exec.ts uses execFile without a shell; called from metrics.ts, processes.ts and docker.ts."
-      },
-      {
-        "id": "cap.processes",
-        "label": "Container control",
-        "summary": "Starts, stops and restarts Docker containers and the Docker app when you ask it to.",
-        "details": "server/docker.ts."
-      },
-      {
-        "id": "cap.gpu",
-        "label": "GPU monitoring",
-        "summary": "Reads GPU statistics on the daemon host and shows them in Machine Overview.",
-        "details": "server/gpu.ts reads Linux sysfs and invokes nvidia-smi or ioreg with fixed arguments through execFile."
-      }
     ]
   }
 }

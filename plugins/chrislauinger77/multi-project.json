@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "a66029640e15a0f45d2feb4b4a08a4c88e283839",
-    "tag": "v0.1.8"
+    "commit": "1c3a094c8942d326df4c3c12db7fa5355d7737b1",
+    "tag": "v0.1.9"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "a66029640e15a0f45d2feb4b4a08a4c88e283839"
+    "commit": "1c3a094c8942d326df4c3c12db7fa5355d7737b1"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,50 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-11-26T22:01:03Z"
+  "reviewedAt": "2026-12-11T14:05:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5323",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 1c3a094 exists and tag v0.1.9 resolves to it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step; the version bump only changes development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.1.9 sorts project lists by displayed name and refreshes the screenshot and overview.",
+        "details": "Reviewed diff v0.1.8..v0.1.9: shared/projects.ts, server/discovery.ts, server/projects.ts, client pickers."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Creates a coordinator agent and one child agent per selected project.",
+        "details": "Uses the Paseo SDK to open workspaces and start agents in the projects you pick."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspaces",
+        "summary": "Prepares Local or Worktree workspaces for the selected projects.",
+        "details": "Worktrees are created only for Git projects when you choose Worktree."
+      }
+    ]
+  }
 }

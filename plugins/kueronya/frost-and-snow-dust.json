@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust.git",
-    "commit": "1a7f834d5c99e505b86f93f0da419631000a40e9"
+    "commit": "cb1e9c15cd413358c6180a5554cc89eba1a9b4e2"
   },
   "repository": {
     "url": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust",
-    "commit": "1a7f834d5c99e505b86f93f0da419631000a40e9"
+    "commit": "cb1e9c15cd413358c6180a5554cc89eba1a9b4e2"
   },
   "categories": [
     "extras"
@@ -19,7 +19,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5245",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5276",
     "platforms": [
       "desktop",
       "web"
@@ -28,7 +28,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git commit exists on the remote and the record pins it."
+        "summary": "The pinned commit cb1e9c1 exists on the remote."
       },
       {
         "id": "dependencies",
@@ -40,7 +40,7 @@
       },
       {
         "id": "changes",
-        "summary": "The update hides the decoration while the voice bar is open and resets the snowcap after voice sends, using DOM and animation code only."
+        "summary": "The New workspace composer now shows a light snow dusting and releases it on submit; DOM and animation code only."
       }
     ],
     "capabilities": [

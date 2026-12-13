@@ -31,16 +31,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5008",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5485",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.12.0 matches its pinned SHA-512 integrity."
+        "summary": "The npm tarball for 0.13.0 matches its pinned SHA-512 integrity."
       },
       {
         "id": "changes",
-        "summary": "The update changes TypeScript types for the Accounts screen and keeps both screen registration paths."
+        "summary": "The update adds sign-in recovery with identity checks, a shared profile-path helper, and carries the Claude entrypoint label into launched CLIs, with no new network or execution paths."
       },
       {
         "id": "dependencies",

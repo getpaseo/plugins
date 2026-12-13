@@ -1,0 +1,56 @@
+{
+  "id": "wlecki/composer-highlight",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/paseo-composer-highlight.git",
+    "commit": "9a2e76f57d6fe3f95f0faf3fc2d58cf0835bf963"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/paseo-composer-highlight",
+    "commit": "9a2e76f57d6fe3f95f0faf3fc2d58cf0835bf963"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-13T20:01:11Z",
+  "submittedBy": "wlecki",
+  "publishedAt": "2026-12-13T20:01:11Z",
+  "reviewedAt": "2026-12-13T20:01:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5554",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit exists on the source repository and tag v1.0.0 resolves to it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports only Paseo host modules."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests, eval, subprocesses or dynamic code loading."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.composer",
+        "label": "Reads the message box",
+        "summary": "Reads the text of the message box to style inline code and code blocks, without changing or sending it.",
+        "details": "client/web.ts listens for input, selectionchange and animationstart on textarea[data-composer-input] (an undocumented Paseo marker), reads input.value, and registers CSS highlights through CSS.highlights plus an injected style element. Drafts over 50,000 characters or 3,000 ranges are left plain. Nothing is stored or transmitted."
+      }
+    ]
+  }
+}

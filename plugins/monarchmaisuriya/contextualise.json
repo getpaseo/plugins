@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/contextualise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/contextualise.git",
-    "commit": "edb04de85a57800a0a7d3a2c84ae2ee6b5ef3938",
-    "tag": "v0.39.1"
+    "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
+    "commit": "a986b566e87e00ccec587689fdcc1c792400a476",
+    "tag": "v0.44.1"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/contextualise",
-    "commit": "edb04de85a57800a0a7d3a2c84ae2ee6b5ef3938"
+    "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
+    "commit": "a986b566e87e00ccec587689fdcc1c792400a476"
   },
   "categories": [
     "extras",
@@ -17,5 +17,46 @@
   "submittedAt": "2026-10-27T19:31:16Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-27T19:31:16Z",
-  "reviewedAt": "2026-11-19T08:02:00Z"
+  "reviewedAt": "2026-12-13T14:01:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5541",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.44.1 resolves to the pinned commit a986b56 on the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies remain; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+      },
+      {
+        "id": "changes",
+        "summary": "Removes tags, Jira/Sentry/Slack/Notion fetching and the local knowledge MCP server; adds no network destinations or new capabilities.",
+        "details": "Compared v0.43.0 and v0.44.1. Removed the knowledge server, indexer, tree-sitter grammars, vendor fetching and the two runtime dependencies. New server files (attached-files.ts, background-runs.ts, directory.ts, git.ts, grants.ts) only read and write plugin-data files and run git with fsmonitor and optional locks disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands in attached workspaces to show branch and change status.",
+        "details": "server/git.ts calls execFile(\"git\", ...) without a shell, with a 1.5 s timeout and core.fsmonitor disabled."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Stores attached workspace links, a grant secret and optional chat summaries under the plugin-data folder.",
+        "details": "Files are written with mode 0600 under plugin-data/contextualise."
+      }
+    ]
+  }
 }

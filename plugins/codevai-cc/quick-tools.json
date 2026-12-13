@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-quick-tools.git",
-    "commit": "7671197ff324073096870a15b41d2ca801a27f9f",
-    "tag": "v0.3.2"
+    "commit": "904843cf9a07fbedda8200f7874fd2acfbc214bd",
+    "tag": "v0.3.3"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-quick-tools",
-    "commit": "7671197ff324073096870a15b41d2ca801a27f9f"
+    "commit": "904843cf9a07fbedda8200f7874fd2acfbc214bd"
   },
   "categories": [
     "utils",
@@ -17,16 +17,16 @@
   "submittedAt": "2026-12-01T07:47:57Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T10:03:48Z",
-  "reviewedAt": "2026-12-04T06:30:00Z",
+  "reviewedAt": "2026-12-13T02:01:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5282",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5484",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.3.2 tag resolves to the pinned Git commit."
+        "summary": "The v0.3.3 tag resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",
@@ -42,7 +42,7 @@
       },
       {
         "id": "diff",
-        "summary": "Changes since v0.2.0 add an Agents panel that reviews, messages and dispatches other Paseo agents on user action."
+        "summary": "Changes since v0.3.2 harden quick prompt saving: error handling in the manager UI, shortcut name validation, and a re-sync after a failed save. No server, manifest or dependency changes."
       }
     ],
     "capabilities": [
@@ -76,6 +76,12 @@
         "summary": "Reads other agents' recent conversation, sends them messages, and creates agents or new worktree workspaces when you press the panel's send or dispatch buttons.",
         "details": "server/agents-service.ts uses paseo.agents.list, agents.ref(id).timeline.refetch for snapshots, agents.ref(id).send, workspaces.create (branch-off worktree) and workspaces.ref(id).agents.create with a host agent profile or the provider, model and mode chosen in the panel. client/agents-panel.tsx calls these only from Send Now, handoff and dispatch buttons."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

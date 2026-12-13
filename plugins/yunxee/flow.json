@@ -1,0 +1,79 @@
+{
+  "id": "yunxee/flow",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-flow",
+    "version": "1.7.0",
+    "resolved": "https://registry.npmjs.org/paseo-flow/-/paseo-flow-1.7.0.tgz",
+    "integrity": "sha512-nxIMQBQdmQSJv1ggo9nI+Xld6DduaL7yedIx0eBzHCds6kAOAdaHXIeqt3JOjqwplfZP8Q31qPPSh+3yCfTsew=="
+  },
+  "repository": {
+    "url": "https://github.com/YunXEE/paseo-flow"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T08:01:12Z",
+  "submittedBy": "YunXEE",
+  "publishedAt": "2026-12-13T08:01:12Z",
+  "reviewedAt": "2026-12-13T08:01:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5500",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One bundled dependency (js-base64 3.7.8) fixed by npm-shrinkwrap.json with integrity, and no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source is shipped and no obfuscation was detected."
+      },
+      {
+        "id": "network",
+        "summary": "No outbound network requests from plugin code, only a loopback webhook listener."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git and the GitHub CLI on the host, plus delivery check commands the flow author configures.",
+        "details": "execFile without a shell in server/git.ts, server/flow-github.ts, server/flow-pr.ts and server/flow-deliveries.ts (command checks, 30s timeout, submitted result passed on stdin only)."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local webhook listener",
+        "summary": "Listens on 127.0.0.1 for webhook decisions and verifies an HMAC-SHA256 signature per source.",
+        "details": "createServer in server/flow-webhook.ts with host and origin checks in server/external-webhook.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files and worktrees",
+        "summary": "Stores state in the flow-workbench folder of the Paseo home and creates, archives and removes Git worktrees and branches for runs.",
+        "details": "server/flow-store.ts, server/flow-artifacts.ts, server/flow-runtime.ts (rmSync of its own evidence directory)."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Multiple hosts",
+        "summary": "Copies run state, chat and decisions to the other connected hosts over Paseo host connections.",
+        "details": "server/flow-replica.ts and server/flow-relay.ts."
+      }
+    ]
+  }
+}

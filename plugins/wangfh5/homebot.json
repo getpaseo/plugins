@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wangfh5/paseo-homebot.git",
-    "commit": "cf8cd5e82273961f1bb7ff12bf03b20b3633b9b4"
+    "commit": "b73e9618c4bf1b3ac10984e09337fdc7d4e1acd5",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/wangfh5/paseo-homebot",
-    "commit": "cf8cd5e82273961f1bb7ff12bf03b20b3633b9b4"
+    "commit": "b73e9618c4bf1b3ac10984e09337fdc7d4e1acd5"
   },
   "categories": [
     "orchestration",

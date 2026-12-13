@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maya8237/paseo-workflows.git",
-    "commit": "e24de6129d60b0037278ee3cd804fc99125a34bd",
-    "tag": "0.0.3"
+    "commit": "9172b5756c19558b23ca5bec23b31ab5c6899352",
+    "tag": "0.0.5"
   },
   "repository": {
     "url": "https://github.com/maya8237/paseo-workflows",
-    "commit": "e24de6129d60b0037278ee3cd804fc99125a34bd"
+    "commit": "9172b5756c19558b23ca5bec23b31ab5c6899352"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-13T08:01:12Z",
   "submittedBy": "maya8237",
   "publishedAt": "2026-12-13T08:01:12Z",
-  "reviewedAt": "2026-12-13T08:01:12Z",
+  "reviewedAt": "2026-12-13T14:03:01Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5503",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5527",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit e24de61 matches tag 0.0.3 on the source repository, and the tree has no submodules."
+        "summary": "The pinned commit 9172b57 matches tag 0.0.5 on the source repository, and the tree has no submodules."
       },
       {
         "id": "dependencies",
-        "summary": "The build runs npm ci --omit=dev --ignore-scripts against a lockfile whose 349 entries all resolve from registry.npmjs.org with integrity hashes, and the three runtime dependencies are smol-toml, yaml and zod."
+        "summary": "The build runs npm ci --omit=dev --ignore-scripts against a lockfile whose entries all resolve from registry.npmjs.org with integrity hashes; the lockfile's resolved sources are unchanged from 0.0.3."
       },
       {
         "id": "obfuscation",
@@ -46,6 +46,11 @@
       {
         "id": "network",
         "summary": "Network requests go only to the GitHub or GitLab API for the configured Git remote, and the forge token is sent only to that host."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds a Default with Fetch template, provider and model defaults, reruns and graph-editing fixes; no new network destinations, credentials or processes.",
+        "details": "Compared 0.0.3 and 0.0.5. Server changes: server/agents.ts (provider and model selection), server/fetched-reference.ts (parses the fetcher's JSON reply), server/runs.ts (rerun input, agent workspace no longer created in the background), agent-tools.ts (new template entry)."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/memorise-paseo-plugin.git",
-    "commit": "5855fc4dafb964fb0bdb49c162771c04cf9e8ec2",
-    "tag": "v0.21.0"
+    "commit": "b8589f8be625e4bf9c68054bd32b2d9a5529f3ed",
+    "tag": "v0.21.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/memorise-paseo-plugin",
-    "commit": "5855fc4dafb964fb0bdb49c162771c04cf9e8ec2"
+    "commit": "b8589f8be625e4bf9c68054bd32b2d9a5529f3ed"
   },
   "categories": [
     "extras"
@@ -36,7 +36,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.21.0 resolves to the pinned commit 5855fc4, which exists on the author repository."
+        "summary": "Tag v0.21.1 resolves to the pinned commit b8589f8, which descends from the previous pin 5855fc4 (v0.21.0)."
       },
       {
         "id": "dependencies",

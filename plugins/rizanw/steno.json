@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "steno-paseo",
-    "version": "0.1.6",
-    "resolved": "https://registry.npmjs.org/steno-paseo/-/steno-paseo-0.1.6.tgz",
-    "integrity": "sha512-4q4pyMn7fExnKQOEizp6L0/d0gIuGdpbv7m1pk7eghIEGxKBhhBf1WxCdMd5vHjc2wDY3+NX8UpMTWsi1cAcrg=="
+    "version": "0.2.1",
+    "resolved": "https://registry.npmjs.org/steno-paseo/-/steno-paseo-0.2.1.tgz",
+    "integrity": "sha512-AiCjqqFldTaQWv3WeiW7czH1F4a688s1VL/7uc+n3JmyQHh1b7p65xjVu5V1eGeBCKSigGNRJVu7F49StB/dZA=="
   },
   "repository": {
     "url": "https://github.com/rizanw/steno-spec/tree/HEAD/packages/paseo",
-    "commit": "2c6e23ef8fb6ab8d3f560513f3b1f4659b119c9c"
+    "commit": "64a643f31c1098da61adba830c4695632bff475a"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,5 @@
   "submittedAt": "2026-11-22T11:30:14Z",
   "submittedBy": "rizanw",
   "publishedAt": "2026-11-22T18:06:06Z",
-  "reviewedAt": "2026-11-23T16:11:02Z"
+  "reviewedAt": "2026-12-13T20:07:10Z"
 }

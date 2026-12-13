@@ -1,0 +1,83 @@
+{
+  "id": "maci0/subscriptions",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-subscriptions.git",
+    "commit": "6d935134f8eb39f263e1c2cf2caf10c605c3ca9f"
+  },
+  "repository": {
+    "url": "https://github.com/maci0/paseo-subscriptions",
+    "commit": "6d935134f8eb39f263e1c2cf2caf10c605c3ca9f"
+  },
+  "categories": [
+    "providers",
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T20:01:38Z",
+  "submittedBy": "maci0",
+  "publishedAt": "2026-12-13T20:01:38Z",
+  "reviewedAt": "2026-12-13T20:01:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5433",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 6d93513 is the commit tagged v2.17.0 and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies, install scripts or build commands; bun.lock covers devDependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript with no bundled or obfuscated code."
+      },
+      {
+        "id": "listing",
+        "summary": "The plugin ships its own OVERVIEW.md, icon and three English screenshots."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Provider requests",
+        "summary": "Reads usage and redeems banked resets at provider endpoints using the account you select, and sends Azure and API-key requests only to the endpoint you configure.",
+        "details": "server/providers/claude.ts sends the account access token to api.anthropic.com for usage and reset calls; server/providers/azure.ts allows only an https endpoint you enter; server/runtime/proxy.ts routes requests through a proxy you set. No other hosts and no telemetry."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Sign-ins",
+        "summary": "Reads and copies CLI sign-ins and creates per-account sign-in folders so accounts can be switched.",
+        "details": "server/providers/claude.ts reads, copies and deletes macOS Keychain entries and .credentials.json through /usr/bin/security, server/providers/pi.ts and grok.ts read auth.json, bedrock.ts reads ~/.aws/config. Tokens are not logged or stored in the plugin registry (docs/privacy.md)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Claude, Codex, Grok, Cursor, Antigravity and aws CLIs and the paseo CLI on the daemon host.",
+        "details": "spawn and execFile without a shell in server/runtime/run-command.ts, server/providers/*.ts and server/routing/reopen.ts, with fixed arguments; /bin/ps lists home processes in server/runtime/home-processes.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Account storage",
+        "summary": "Writes account folders, backups, a state file and terminal launcher scripts under the Paseo home, and may copy session history between accounts.",
+        "details": "server/storage/*.ts and server/providers/*.ts. Deletion is limited to homes the plugin recorded for removal (docs/privacy.md)."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Cross-account continuation",
+        "summary": "When you switch or fail over, it can send a conversation and tool results to another account or provider.",
+        "details": "server/routing/continuations.ts and handoff.ts. Cross-provider fallback and paid API fallback are optional and off by default."
+      }
+    ]
+  }
+}

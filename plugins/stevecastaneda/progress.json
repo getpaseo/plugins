@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-progress",
-    "version": "1.22.2",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.2.tgz",
-    "integrity": "sha512-WwstcF2OR5JEOc+gJ5sDomZNF+Qxoeb+IapfSys6uKG7nucGaWv6gzQVE5OCjs1OoDGXitRHsLYa0HKxKKgpvw=="
+    "version": "1.22.3",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.3.tgz",
+    "integrity": "sha512-PDKqEpaNt1LIYxeA2NmsyzyU+FpMn3MS+pN09y+4wug+jWONOFVKz3wZBNYK6uJNWN3nGGd1LYnniRPmnAsgDA=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/progress"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-10T21:05:38Z",
+  "reviewedAt": "2026-12-12T20:54:25Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5265",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5477",
     "platforms": [
       "desktop",
       "web",
@@ -31,16 +31,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches pinned SHA-512 integrity; old and new releases compared."
+        "summary": "Artifact matches pinned SHA-512 integrity and the npm registry; old and new releases compared."
       },
       {
         "id": "dependencies",
-        "summary": "The update adds no runtime dependencies or install commands."
+        "summary": "The update adds no dependencies or install commands."
       },
       {
         "id": "changes",
-        "summary": "The Progress pill tracks panel visibility on desktop and web, and the skill updater preserves existing links to outside skill folders.",
-        "details": "client/panel-visibility.ts tracks visible panels in the client. server/skill.ts checks the target before replacing a skill link."
+        "summary": "The only code change skips the Progress instructions note for ZCode chats.",
+        "details": "server/tool.ts getsNote() returns false when request.provider is zcode. README and version also changed; manifest, client and bundled CLI are identical."
       }
     ],
     "capabilities": [

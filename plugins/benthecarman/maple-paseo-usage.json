@@ -1,0 +1,59 @@
+{
+  "id": "benthecarman/maple-paseo-usage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/benthecarman/maple-paseo-usage.git",
+    "commit": "4896a1f78c21f83aa127a93fa2ddeeb487dc70d9"
+  },
+  "repository": {
+    "url": "https://github.com/benthecarman/maple-paseo-usage",
+    "commit": "4896a1f78c21f83aa127a93fa2ddeeb487dc70d9"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-12T08:08:43Z",
+  "submittedBy": "benthecarman",
+  "publishedAt": "2026-12-12T08:08:43Z",
+  "reviewedAt": "2026-12-12T08:08:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5371",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 4896a1f of the author repository; the commit exists."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies, no install or build step; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source: one server file with no bundled code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs `maple-agent usage --json` on the daemon host to read your Maple plan usage.",
+        "details": "execCommand with an argument array and shell false in server/maple-usage.ts; the subprocess gets a small environment allowlist plus MAPLE_* variables."
+      },
+      {
+        "id": "cap.files",
+        "label": "Maple data folder",
+        "summary": "Looks for the local Maple data store and reads only the user id from a legacy auth.json.",
+        "details": "findMapleStore and readAuthUserId in server/maple-usage.ts; credentials are never copied into Paseo reports."
+      }
+    ]
+  }
+}

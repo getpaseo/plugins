@@ -1,0 +1,64 @@
+{
+  "id": "mattkranzler5/compose-preview",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mattkranzler5/paseo-compose-preview.git",
+    "commit": "86ec214f9ad7b91cb5a3b0c423539f5566d24f92"
+  },
+  "repository": {
+    "url": "https://github.com/mattkranzler5/paseo-compose-preview",
+    "commit": "86ec214f9ad7b91cb5a3b0c423539f5566d24f92"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-12T08:04:14Z",
+  "submittedBy": "mattkranzler5",
+  "publishedAt": "2026-12-12T08:04:14Z",
+  "reviewedAt": "2026-12-12T08:04:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5280",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 86ec214 (tag v0.9.2) of the author repository; the commit and tag exist."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies, no install or build step; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Android CLI, and through it Gradle builds of the open project, on the daemon host.",
+        "details": "spawnProcess from @getpaseo/plugin/server in server/cli.ts, with an argument array (preview list/render) and no shell."
+      },
+      {
+        "id": "cap.downloads",
+        "label": "Renderer download",
+        "summary": "The Android CLI downloads its own preview renderer (about 280 MB) on first render.",
+        "details": "Performed by the external CLI, not by plugin code; described in the overview."
+      },
+      {
+        "id": "cap.files",
+        "label": "Temporary files",
+        "summary": "Writes rendered images to a temp directory and removes it afterwards.",
+        "details": "mkdtemp in server/previews.ts and rm(outDir) after each render."
+      }
+    ]
+  }
+}

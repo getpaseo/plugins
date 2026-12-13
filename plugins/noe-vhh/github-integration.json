@@ -1,0 +1,77 @@
+{
+  "id": "noe-vhh/github-integration",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/noe-vhh/paseo-github-integration.git",
+    "commit": "3da5554ab18826a4e6c0913fd4fd0d01bdc9134c",
+    "tag": "v1.2.1"
+  },
+  "repository": {
+    "url": "https://github.com/noe-vhh/paseo-github-integration",
+    "commit": "3da5554ab18826a4e6c0913fd4fd0d01bdc9134c"
+  },
+  "categories": [
+    "git",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T14:02:35Z",
+  "submittedBy": "noe-vhh",
+  "publishedAt": "2026-12-13T14:02:35Z",
+  "reviewedAt": "2026-12-13T14:02:35Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/noe-vhh/paseo-github-integration/3da5554ab18826a4e6c0913fd4fd0d01bdc9134c/images/board.png",
+      "https://raw.githubusercontent.com/noe-vhh/paseo-github-integration/3da5554ab18826a4e6c0913fd4fd0d01bdc9134c/images/detail-panel.png"
+    ],
+    "description": "Adds a GitHub screen listing the pull requests, issues, discussions and Projects boards you are involved in, with review actions and hand-off to agents."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5540",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v1.2.1 resolves to the pinned commit 3da5554 on the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No build or install step; the only dependency is the host-provided @getpaseo/plugin."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source, no obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the gh CLI for every GitHub query and action, and git to read remotes of your projects.",
+        "details": "server/github/gh.ts and server/launch/project-index.ts call execFile without a shell."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network",
+        "summary": "Loads comment images from GitHub hosts through the daemon, sending your gh token only to github.com/user-attachments and raw.githubusercontent.com.",
+        "details": "server/images/images.ts follows redirects one hop at a time and attaches the token only where carriesGitHubToken allows."
+      },
+      {
+        "id": "cap.github-writes",
+        "label": "GitHub actions",
+        "summary": "Approves, merges and edits labels on GitHub only when you press the matching button.",
+        "details": "Calls go through gh api graphql from server/items/."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Caches board data under the XDG state folder (mode 0600) and stores settings under the Paseo home folder.",
+        "details": "server/cache/cache.ts, server/settings/settings.ts."
+      }
+    ]
+  }
+}

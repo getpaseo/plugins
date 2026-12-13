@@ -1,0 +1,58 @@
+{
+  "id": "mattkranzler5/logcat",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mattkranzler5/paseo-logcat.git",
+    "commit": "19d48c44e4fbd7515f55032412ed9d28624b2ad3"
+  },
+  "repository": {
+    "url": "https://github.com/mattkranzler5/paseo-logcat",
+    "commit": "19d48c44e4fbd7515f55032412ed9d28624b2ad3"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-12T08:04:39Z",
+  "submittedBy": "mattkranzler5",
+  "publishedAt": "2026-12-12T08:04:39Z",
+  "reviewedAt": "2026-12-12T08:04:39Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5278",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 19d48c4 of the author repository main branch; the commit exists."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies, no install or build step; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs adb (start-server, devices, logcat) on the daemon host.",
+        "details": "spawnProcess and execCommand with argument arrays and no shell in server/adb.ts and server/logcat.ts; adb starts with ADB_MDNS=0 unless the daemon sets it."
+      },
+      {
+        "id": "cap.env",
+        "label": "Reads SDK paths",
+        "summary": "Reads ANDROID_HOME and ANDROID_SDK_ROOT to find adb.",
+        "details": "server/adb.ts; the values are only used to locate the adb executable."
+      }
+    ]
+  }
+}

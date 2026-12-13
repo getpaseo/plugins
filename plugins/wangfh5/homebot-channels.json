@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wangfh5/paseo-homebot-channels.git",
-    "commit": "962e923a0db1add01c6a5d04e31ce78fd0f8f52e"
+    "commit": "c395ec0ace4c819af93d166e275e783b845c0a60",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/wangfh5/paseo-homebot-channels",
-    "commit": "962e923a0db1add01c6a5d04e31ce78fd0f8f52e"
+    "commit": "c395ec0ace4c819af93d166e275e783b845c0a60"
   },
   "categories": [
     "orchestration"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-08T14:06:28Z",
   "submittedBy": "wangfh5",
   "publishedAt": "2026-12-08T14:06:28Z",
-  "reviewedAt": "2026-12-08T14:06:28Z",
+  "reviewedAt": "2026-12-13T02:01:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4968",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5486",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit exists on the source repository."
+        "summary": "The pinned commit exists on the source repository and the v0.3.0 tag points at it."
       },
       {
         "id": "dependencies",

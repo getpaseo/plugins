@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "8c66f6269ab518cdf86c999ad4a631d54d942401",
-    "tag": "v0.11.0"
+    "commit": "831d3943e58baa392112c3d70cb5d4d39f988d26",
+    "tag": "v0.13.0"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "8c66f6269ab518cdf86c999ad4a631d54d942401"
+    "commit": "831d3943e58baa392112c3d70cb5d4d39f988d26"
   },
   "categories": [
     "providers"
@@ -16,24 +16,25 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-10T14:02:29Z",
+  "reviewedAt": "2026-12-12T14:45:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5207",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5439",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.11.0 resolves to the exact reviewed Git pin."
+        "summary": "Tag v0.13.0 (annotated) resolves to the pinned commit 831d394, which descends from the previous pin v0.11.0."
       },
       {
         "id": "update-diff",
-        "summary": "Changes are provider metadata, filtering of relayed subagent tool rows, MCP tool display and executor-error classification, with no new network, process or credential code."
+        "summary": "Registers a provider for each custom Antigravity profile found in the Paseo config, scopes usage checks to the owning provider, and skips the system-prompt append when a session already has a native session id.",
+        "details": "Compared v0.11.0 and v0.13.0 (17 files, mostly docs and tests). The only new access is server/provider-config.ts reading config.json under PASEO_HOME and keeping only provider ids that start with better-paseo-antigravity-."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; package.json and pnpm-lock.yaml dependency entries are unchanged."
+        "summary": "No runtime dependencies; package.json changes only the version."
       },
       {
         "id": "obfuscation",
@@ -64,6 +65,12 @@
         "label": "Plugin settings",
         "summary": "Stores the usage-reporting toggle, stall-recovery options and MCP lazy proxy options in host plugin settings.",
         "details": "server/settings-store.ts and shared/settings.ts; client/settings-screen.tsx renders the settings screen."
+      },
+      {
+        "id": "cap.config-read",
+        "label": "Paseo provider config",
+        "summary": "Reads the Paseo config file to find your custom Antigravity provider profiles.",
+        "details": "server/provider-config.ts reads config.json under PASEO_HOME once at startup and keeps only the ids of enabled agents.providers entries named better-paseo-antigravity-*; nothing else from the file is used or sent."
       }
     ]
   }

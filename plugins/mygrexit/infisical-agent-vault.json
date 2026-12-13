@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-infisical-agent-vault",
-    "version": "1.1.1",
-    "resolved": "https://registry.npmjs.org/paseo-infisical-agent-vault/-/paseo-infisical-agent-vault-1.1.1.tgz",
-    "integrity": "sha512-UqMkcUPF3HBid3bz5r3m1tiVeoMOWyXf8Ap9a3vMw1ThgNK/U4G6lqD1nrt1DV2VHCHqCzvADEQJfFosToL4MQ=="
+    "version": "1.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-infisical-agent-vault/-/paseo-infisical-agent-vault-1.4.0.tgz",
+    "integrity": "sha512-A8ONT6zXqMuRpXeaxzFkf34i+m1+EXnE31rTtnBP49pjUfMlR2dZwS9miLXR+077IJTVUZJrEXULC2Yq/sLiPg=="
   },
   "repository": {
     "url": "https://github.com/mygrexit/paseo-infisical-agent-vault",
-    "commit": "fcb518d8abe2bb0a081e92cd07a0481abddd033e"
+    "commit": "55fe6ef0cfa7a4685657b7caab4593b2960124e7"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-03T10:48:18Z",
   "submittedBy": "mygrexit",
   "publishedAt": "2026-12-03T12:02:25Z",
-  "reviewedAt": "2026-12-04T10:30:00Z",
+  "reviewedAt": "2026-12-13T02:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4419",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5475",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tarball paseo-infisical-agent-vault@1.1.1 matches the pinned npm SHA-512 integrity hash and carries npm provenance from tag v1.1.1 of mygrexit/paseo-infisical-agent-vault."
+        "summary": "Tarball paseo-infisical-agent-vault@1.4.0 matches the pinned npm SHA-512 integrity hash and carries npm provenance, with gitHead 55fe6ef matching the recorded repository commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies to install; it imports only host-provided modules and Node built-ins, and there are no build or install scripts."
+        "summary": "No runtime dependencies to install; it imports only host-provided modules and Node built-ins, and there are no install or build scripts that run on install."
       },
       {
         "id": "obfuscation",
@@ -45,36 +45,48 @@
       },
       {
         "id": "credentials",
-        "summary": "The client ID, secret and access token are sent only to the configured Infisical address and are now also removed from error messages."
+        "summary": "The Infisical client ID, secret and tokens still go only to the configured Infisical address, and the new Claude account check sends only a placeholder bearer value."
       },
       {
         "id": "changes",
-        "summary": "Version 1.1.1 reworks session handling with a host lock and per-project queues, revokes this host's leftover sessions, and keeps its own record of untrusted workspaces; network destinations and data access are unchanged."
+        "summary": "Version 1.4.0 adds Claude account selection and usage display, and an optional box overview, and the new network and subprocess use is limited to addresses and programs the operator configures."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Logs in to your Infisical instance to list services and create and revoke Agent Vault sessions, and reads the proxy's CA certificate.",
-        "details": "server/infisical.ts (universal-auth login, /api/v1/agent-vault/services and sessions); server/proxy-ca.ts fetches <proxy>/_agent-vault/ca. Both addresses come from plugin settings; redirects are refused."
+        "summary": "Logs in to your Infisical instance to list services and create and revoke Agent Vault sessions, reads the proxy's CA certificate, and checks Claude account limits through your gateway.",
+        "details": "server/infisical.ts, server/proxy-ca.ts, and server/claude-probe.ts, which POSTs a one-token request to the gateway address from settings with a placeholder bearer value, follows no redirect and reads only status and anthropic-/x-agent-vault- headers. Addresses come from plugin settings."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
         "summary": "Stores the Infisical machine identity's client ID and secret as owner-only files, or reads files you name.",
-        "details": "server/credential-store.ts writes 0600 files under ~/.paseo/plugin-data/agent-vault/credentials; server/credentials.ts reads configured paths (supports ~ and $CREDENTIALS_DIRECTORY). server/untrusted-store.ts keeps a list of untrusted workspace IDs in ~/.paseo/plugin-data/agent-vault/untrusted.json."
+        "details": "server/credential-store.ts writes 0600 files under the plugin data directory; server/credentials.ts reads configured paths. Claude account data (names, labels, token creation dates, usage history) is kept in a 0600 file by server/claude-store.ts and holds no token."
       },
       {
         "id": "cap.environment",
         "label": "Launch environment",
-        "summary": "Adds an Agent Vault proxy address with a session token to agents, terminals and setup commands in trusted workspaces.",
-        "details": "agent.open.before, terminal.create.before and command.run.before hooks in server/plugin.ts; variables built in server/env.ts (AGENT_VAULT_PROXY, Git proxy config, and optionally HTTP(S)_PROXY and CA variables)."
+        "summary": "Adds an Agent Vault proxy address with a session token to agents, terminals and setup commands in trusted workspaces, and sets CLAUDE_GATEWAY_ACCOUNT on agents.",
+        "details": "agent.open.before, terminal.create.before and command.run.before hooks in server/plugin.ts; account variable from server/claude-accounts.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs an optional box listing program named by AGENT_VAULT_BOX_COMMAND in the daemon's environment.",
+        "details": "server/box-source.ts spawns the absolute path with fixed arguments ls --json, no shell, cwd /, a reduced environment (PATH, LANG, XDG_RUNTIME_DIR, DBUS_SESSION_BUS_ADDRESS), a 5 s limit and 1 MiB output cap. Nothing runs when the variable is unset, and settings cannot name the program."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "With automatic switching on, reopens an agent that stopped at its Claude limit and sends it the message Continue.",
+        "details": "server/claude-accounts.ts calls paseo.agents.ref(id).reload() and send(\"Continue.\") when another account has room; off by default."
       },
       {
         "id": "cap.ui",
         "label": "Settings and panel",
-        "summary": "Adds a settings screen, a workspace panel and a workspace row badge.",
+        "summary": "Adds a settings screen, a workspace panel, a workspace row badge, and Claude accounts and box overview screens.",
         "details": "index.client.tsx and client/."
       }
     ]

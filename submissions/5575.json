@@ -1,0 +1,15 @@
+{
+  "issue": 5575,
+  "title": "Auto Archive",
+  "submittedBy": "sleeyax",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/sleeyax/paseo-plugins",
+    "ref": "auto-archive-v0.3.0",
+    "pluginPath": "plugins/auto-archive"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ]
+}

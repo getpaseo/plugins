@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-12T14:30:00Z",
+  "reviewedAt": "2026-12-13T20:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5558",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.21.0 resolves to the pinned commit 5301825, which exists on the author repository."
+        "summary": "Tag v2.22.0 resolves to the pinned commit 7cee0b0, which exists on the author repository."
       },
       {
         "id": "dependencies",
@@ -40,8 +40,8 @@
       },
       {
         "id": "changes",
-        "summary": "Moves the plugin to SDK 0.21.1: tools, MCP entries and prompt text follow the provider capabilities, waiting chats draw as busy, project icons and font sizes. Adds no network, subprocess or credential access.",
-        "details": "Compared v2.17.0 and v2.21.0 (79 files, mostly tests); production dependencies are unchanged and the lockfile resolves only to registry.npmjs.org."
+        "summary": "Redraws status marks as small spinners in the sidebar and bot screens. Adds no network, subprocess or credential access.",
+        "details": "Compared v2.21.0 and v2.22.0 (12 files): client drawing code in status-indicator.tsx, status-model.ts, avatar.tsx and home-tab.tsx, tests and docs. package.json and the lockfile change only the version; dependencies are unchanged."
       }
     ],
     "capabilities": [

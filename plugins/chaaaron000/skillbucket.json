@@ -1,0 +1,68 @@
+{
+  "id": "chaaaron000/skillbucket",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/chaaaron000/paseo-skillbucket.git",
+    "commit": "ef8d730792ed5960fde9889d7d013f6206e751c9"
+  },
+  "repository": {
+    "url": "https://github.com/chaaaron000/paseo-skillbucket",
+    "commit": "ef8d730792ed5960fde9889d7d013f6206e751c9"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-12T20:07:41Z",
+  "submittedBy": "chaaaron000",
+  "publishedAt": "2026-12-12T20:07:41Z",
+  "reviewedAt": "2026-12-13T08:01:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5493",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit ef8d730 is the main HEAD at review time and was inspected at that exact tree; the diff from the previous pin adds only a screenshot, README lines, one overview link and a translations.ko.media entry."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Root and downloader lockfiles list only registry.npmjs.org sources with integrity hashes; installs disable lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Skill folders",
+        "summary": "Reads and writes agent skill folders, links or copies them into global and project locations, and keeps a bucket in ~/.skillbucket.",
+        "details": "server/links.ts, server/service.ts; adopting a skill moves originals to .local/adopted-backup and replaces them with links."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git for backups and project identification, gh for private backup repos, and npm to prepare a skills downloader.",
+        "details": "server/sync.ts, server/github.ts, server/importer.ts use execFile/spawn with fixed arguments; npm ci runs with --ignore-scripts."
+      },
+      {
+        "id": "cap.network",
+        "label": "Remote downloads",
+        "summary": "After confirmation, installs the skills CLI 1.9.0 from a lockfile and downloads skills; source discovery sends skill names to skills.sh and GitHub.",
+        "details": "server/importer.ts, server/discover.ts."
+      }
+    ]
+  }
+}

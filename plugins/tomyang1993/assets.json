@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/TomYang1993/paseo-assets.git",
-    "commit": "a37102e1ca9ecf4d0baed100e862f722923a0239"
+    "commit": "92b289b5298a5f8d78a17d34cc9d4fef5d8ab680"
   },
   "repository": {
     "url": "https://github.com/TomYang1993/paseo-assets",
-    "commit": "a37102e1ca9ecf4d0baed100e862f722923a0239"
+    "commit": "92b289b5298a5f8d78a17d34cc9d4fef5d8ab680"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-11T08:09:04Z",
   "submittedBy": "TomYang1993",
   "publishedAt": "2026-12-11T08:09:04Z",
-  "reviewedAt": "2026-12-11T08:09:04Z",
+  "reviewedAt": "2026-12-12T20:08:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5300",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5471",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit a37102e is the main HEAD at review time and was inspected at that exact tree."
+        "summary": "The v1.0.1 Git tag matches the pinned commit, which was inspected at that exact tree."
       },
       {
         "id": "dependencies",
@@ -40,6 +40,10 @@
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "update-diff",
+        "summary": "v1.0.0 to v1.0.1 only makes the header button seed from every page of the workspace list with retries; no new network, process or file behavior."
       }
     ],
     "capabilities": [

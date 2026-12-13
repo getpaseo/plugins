@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wangfh5/paseo-homebot.git",
-    "commit": "cf8cd5e82273961f1bb7ff12bf03b20b3633b9b4"
+    "commit": "b73e9618c4bf1b3ac10984e09337fdc7d4e1acd5",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/wangfh5/paseo-homebot",
-    "commit": "cf8cd5e82273961f1bb7ff12bf03b20b3633b9b4"
+    "commit": "b73e9618c4bf1b3ac10984e09337fdc7d4e1acd5"
   },
   "categories": [
     "orchestration",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-08T14:07:08Z",
   "submittedBy": "wangfh5",
   "publishedAt": "2026-12-08T14:07:08Z",
-  "reviewedAt": "2026-12-08T14:07:08Z",
+  "reviewedAt": "2026-12-13T02:01:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4967",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5486",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit exists on the source repository."
+        "summary": "The pinned commit exists on the source repository and the v0.3.0 tag points at it."
       },
       {
         "id": "dependencies",
-        "summary": "No install step and no runtime dependencies; the plugin uses only host-provided libraries."
+        "summary": "No install step and no runtime dependencies; the lockfile lists only development packages and the plugin uses host-provided libraries."
       },
       {
         "id": "obfuscation",
@@ -44,7 +45,7 @@
       },
       {
         "id": "overview",
-        "summary": "The author OVERVIEW.md and its zh-CN translation are present."
+        "summary": "The author OVERVIEW.md and its zh-CN translation are present and describe the new structure review and cleanup prompt."
       }
     ],
     "capabilities": [
@@ -63,8 +64,14 @@
       {
         "id": "cap.schedules",
         "label": "Memory tidy-up",
-        "summary": "Can run a nightly or weekly memory tidy-up for a bot when you turn it on.",
-        "details": "server/tidy-schedule.ts and server/tidy.ts use Paseo schedules and agents."
+        "summary": "Can run a nightly or weekly memory tidy-up and a weekly structure review for a bot when you turn them on.",
+        "details": "server/tidy-schedule.ts, server/tidy.ts and server/dream.ts use Paseo schedules and agents on a staging copy of memory/, with path, symlink, size and concurrent-edit checks before changes are applied and snapshots in .homebot/changes/."
+      },
+      {
+        "id": "cap.agents.cleanup",
+        "label": "Leftover subagent cleanup",
+        "summary": "When you archive a bot chat that left active subagents in other workspaces, asks whether to keep them or restore the chat and ask the bot to clean up.",
+        "details": "server/orphans.ts tags agents created by bot chats with homebotParent metadata, and only sends the cleanup request to the archived chat after you choose Restore; it never archives agents itself."
       }
     ]
   }

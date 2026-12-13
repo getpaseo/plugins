@@ -36,7 +36,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5201",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5555",
     "platforms": [
       "desktop",
       "web",
@@ -47,7 +47,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The record pins the exact reviewed Git commit cbde3b7 (v0.13.3), which exists on the remote."
+        "summary": "The record pins the exact reviewed Git commit e0b24f0 (v0.13.4), which exists on the remote."
       },
       {
         "id": "dependencies",
@@ -55,8 +55,8 @@
       },
       {
         "id": "changes",
-        "summary": "Compared 06b55be..cbde3b7: adds image echo with full-screen preview, attachments, queue management and thread pinning; no new network, subprocess or credential access.",
-        "details": "New file writes are confined to the plugin data directory (server/uploads.ts sanitizes names, removes only per-thread folders and sweeps stale ones after 14 days; server/json-store.ts writes a temp file then renames). No fetch, child_process, eval or environment reads were added."
+        "summary": "Compared cbde3b7..e0b24f0: keeps the side-chat composer above the Android on-screen keyboard; no new network, subprocess, filesystem or credential access.",
+        "details": "Code changes are limited to client/use-keyboard-inset.ts (adds Android keyboardDidShow/keyboardDidHide listeners) and a pure helper client/keyboard-inset.ts with its test. The rest is version bumps in package.json, package-lock.json and shared/meta.ts, plus overview text."
       }
     ],
     "capabilities": [

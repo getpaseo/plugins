@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-12T14:30:00Z",
+  "reviewedAt": "2026-12-13T08:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5501",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.164.7 resolves to the pinned commit 45bb670, which exists on the author repository."
+        "summary": "Tag v0.170.1 resolves to the pinned commit 0243ca3, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+        "summary": "The lockfile and install commands are unchanged from v0.164.7 apart from the version number."
       },
       {
         "id": "changes",
-        "summary": "Adds independent projects (user-triggered git clone, worktrees and the paseo project command), a Ports status item that lists and can stop agent-started listening processes, done-today and tokens-today counts, and capability-aware tool delivery. Link icon fetching now checks every redirect hop before requesting it, which clears the earlier site-icons-redirect note.",
-        "details": "server/independent-projects.ts runs git with execFile and no shell on user-supplied URLs or paths, with timeouts and -- separators, and only deletes folders under its own data directory. server/listening-ports.ts runs fixed lsof and ps commands. server/site-icons.ts uses redirect: manual and refuses non-public hosts at each hop. The last step to v0.164.7 only adds a CSS rule and the version number."
+        "summary": "Adds status dots, source tiles, provider icons and a reworked status bar, plus one new daemon read of a chat's first user message for source detection.",
+        "details": "server/stats/messages.ts firstUserMessage reads at most 1 MiB from the start of the chat's own Claude Code or Codex log found by the existing Session stats lookup; server/stats/register.ts returns the first 2,000 characters over the morphise.chat.first-message RPC and caches it in memory only. No new network request, subprocess, credential or dependency was added in the runtime code; the only new execFile calls are in browser tests that are skipped unless test environment variables are set."
       }
     ],
     "capabilities": [

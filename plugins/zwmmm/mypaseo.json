@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/my-paseo.git",
-    "commit": "ae55061b1283a4aefd2805e50307ee9f60931eba",
-    "tag": "v0.1.5"
+    "commit": "33aa1ba41b3b57d4894946410c9b62ddae017ca7",
+    "tag": "v0.1.7"
   },
   "repository": {
     "url": "https://github.com/zwmmm/my-paseo",
-    "commit": "ae55061b1283a4aefd2805e50307ee9f60931eba"
+    "commit": "33aa1ba41b3b57d4894946410c9b62ddae017ca7"
   },
   "categories": [
     "extras",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T12:03:29Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-29T12:11:59Z",
-  "reviewedAt": "2026-12-12T20:50:00Z",
+  "reviewedAt": "2026-12-13T08:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5456",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5505",
     "platforms": [
       "desktop",
       "web"
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.1.5 Git tag resolves to the pinned commit ae55061."
+        "summary": "The v0.1.7 Git tag resolves to the pinned commit 33aa1ba, which descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "v0.1.4 to v0.1.5 only changes the compact sidebar CSS/DOM layout and when the desktop host lookup runs; no new network, subprocess or storage behavior."
+        "summary": "v0.1.5 to v0.1.7 changes only the README, listing media in paseo-plugin.json, promo images and video, and version numbers; no source file changed."
       }
     ],
     "capabilities": [

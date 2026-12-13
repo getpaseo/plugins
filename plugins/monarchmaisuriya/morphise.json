@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "45bb670f7a9afeae6c628cb312edd742e2d2d5d7",
-    "tag": "v0.164.7"
+    "commit": "716a0a94cda7bddce32d6e98d979ca7315474047",
+    "tag": "v0.170.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "45bb670f7a9afeae6c628cb312edd742e2d2d5d7"
+    "commit": "716a0a94cda7bddce32d6e98d979ca7315474047"
   },
   "categories": [
     "sidebar",
@@ -104,6 +104,12 @@
         "label": "Listening ports",
         "summary": "Lists TCP ports that agents started and stops the owning process when you ask.",
         "details": "server/listening-ports.ts runs lsof and ps with fixed arguments."
+      },
+      {
+        "id": "cap.chat-source",
+        "label": "Chat sources",
+        "summary": "Labels sidebar rows with where a chat came from (Slack, Jira, Notion, pull request review, branch, plain chat or Botwise bot run).",
+        "details": "shared/chat-source.ts reads the chat title first; when it names no source, server/stats/messages.ts reads the first user message (first 2,000 characters) from the chat's own Claude Code or Codex log, the same log Session stats already reads, keeps it in memory only and never sends or stores it."
       }
     ]
   }

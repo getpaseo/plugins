@@ -37,3 +37,27 @@ test("conflicting commits are an author error instead of silently choosing one",
   assert.throws(() => parse("https://github.com/acme/review#1234567 commit abcdef0"), /different revisions/);
   assert.throws(() => parse("https://github.com/acme/review commit 1234567\ncommit abcdef0"), /conflicting commits/);
 });
+
+test("unwraps Markdown and angle-bracket links in Source", () => {
+  assert.deepEqual(
+    parse("[Hogwatcher](https://github.com/acme/paseo-review)").source,
+    { kind: "git", source: "https://github.com/acme/paseo-review" },
+  );
+  assert.deepEqual(
+    parse("[Hogwatcher Plugin](https://github.com/acme/monorepo/tree/v1.0.0/plugins/review)").source,
+    { kind: "git", source: "https://github.com/acme/monorepo", pluginPath: "plugins/review", ref: "v1.0.0" },
+  );
+  assert.deepEqual(
+    parse("[Hogwatcher](https://github.com/acme/paseo-review) (ref: v1.2.0)").source,
+    { kind: "git", source: "https://github.com/acme/paseo-review", ref: "v1.2.0" },
+  );
+  assert.deepEqual(
+    parse("[Hogwatcher](https://www.npmjs.com/package/@acme/paseo-review)").source,
+    { kind: "npm", package: "@acme/paseo-review" },
+  );
+  assert.deepEqual(
+    parse("<https://github.com/acme/paseo-review>").source,
+    { kind: "git", source: "https://github.com/acme/paseo-review" },
+  );
+  assert.throws(() => parse("[Hogwatcher](https://example.com/not-github)"), /Source field is invalid/);
+});

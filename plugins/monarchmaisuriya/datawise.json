@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/datawise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/datawise.git",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49",
-    "tag": "v0.7.0"
+    "remote": "https://github.com/monarchmaisuriya/datawise-paseo-plugin.git",
+    "commit": "778fa9c39af375a22b8b19908dfddb56cf419d75",
+    "tag": "v0.13.0"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/datawise",
-    "commit": "a15b7ada47f9cfb18283c553698c0c17a4273e49"
+    "url": "https://github.com/monarchmaisuriya/datawise-paseo-plugin",
+    "commit": "778fa9c39af375a22b8b19908dfddb56cf419d75"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,45 @@
   "submittedAt": "2026-11-06T09:01:59Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-06T09:01:59Z",
-  "reviewedAt": "2026-11-14T18:02:08Z"
+  "reviewedAt": "2026-12-12T14:30:00Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "baseline",
+        "summary": "This listing had no earlier scorecard. The update from v0.7.0 to v0.13.0 was reviewed in full; the rest of the plugin was not audited again."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.13.0 resolves to the pinned commit 778fa9c, which exists on the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+      },
+      {
+        "id": "changes",
+        "summary": "Moves the plugin to SDK 0.21.1, logs driver connection errors at the adapter, closes tunnels that fail before the connection is used, saves the first SSH host key before use, and records import receipts.",
+        "details": "Compared v0.7.0 and v0.13.0 (59 files, mostly tests). server/pool.ts closes the SSH tunnel on failure and pins the host key before the adapter is used; server/import-receipts.ts writes a receipt file in the plugin data folder with restricted permissions. zod is pinned to 4.4.3 and the lockfile resolves only to registry.npmjs.org. The artifact moved from the datawise repository to datawise-paseo-plugin, and the old commit is its ancestor."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Database connections",
+        "summary": "Connects to the databases you configure, optionally through an SSH tunnel.",
+        "details": "server/pool.ts and server/adapters/* open connections and tunnels only for stored connections you create."
+      }
+    ]
+  }
 }

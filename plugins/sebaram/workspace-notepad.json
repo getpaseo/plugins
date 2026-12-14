@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sebaram/workspace-notepad.git",
-    "commit": "471c885c0ff754141d7f20946e6b1aceca7080fa"
+    "commit": "cfcaca50256728b4394bdaa17c3f04e91c81250d"
   },
   "repository": {
     "url": "https://github.com/sebaram/workspace-notepad",
-    "commit": "471c885c0ff754141d7f20946e6b1aceca7080fa"
+    "commit": "cfcaca50256728b4394bdaa17c3f04e91c81250d"
   },
   "categories": [
     "workspaces",
@@ -16,5 +16,39 @@
   "submittedAt": "2026-11-28T13:05:20Z",
   "submittedBy": "sebaram",
   "publishedAt": "2026-11-28T14:03:05Z",
-  "reviewedAt": "2026-11-28T14:03:05Z"
+  "reviewedAt": "2026-12-11T14:02:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5329",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit cfcaca50 exists on main of the source repository."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step and no runtime dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-metadata",
+        "label": "Workspace metadata",
+        "summary": "Stores your note in the metadata of workspaces that share a git remote, on every connected host.",
+        "details": "client/use-project-note.ts lists workspaces per online host and writes a note with workspaces.ref(id).setMetadata under paseo-notepad.note; can be turned off in settings."
+      }
+    ]
+  }
 }

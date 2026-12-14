@@ -25,5 +25,49 @@
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-wide-events.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-compact-overview.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5376",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 3.0.0 matches the pinned SHA-512 integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 2.1.6, only client UI files, docs and the Paseo version range changed. The server and shared code are byte-identical."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Gas City supervisor API",
+        "summary": "The daemon calls the configured Gas City supervisor HTTP API, which is on the local machine unless you allow a remote endpoint.",
+        "details": "server/gas-city-client.ts uses fetch with manual redirect handling; unchanged from 2.1.6."
+      },
+      {
+        "id": "cap.agent-control",
+        "label": "Gas City actions",
+        "summary": "Can dispatch work, control sessions and answer permission and input requests in Gas City after you turn on mutations and confirm each action.",
+        "details": "Mutations are off by default and each one needs confirmation in the interface."
+      }
+    ]
   }
 }

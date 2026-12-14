@@ -22,5 +22,42 @@
       "https://raw.githubusercontent.com/alhassanaraouf/paseo-commandcode-provider/e0e5861b6df8c8647308d3e2d1b89ca52165c453/images/composer.png",
       "https://raw.githubusercontent.com/alhassanaraouf/paseo-commandcode-provider/e0e5861b6df8c8647308d3e2d1b89ca52165c453/images/modes.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5256",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "0.3.0 adds a Command Code usage source and honors the host-resolved launch command; compared against 0.2.1."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Command Code CLI over ACP and its management commands.",
+        "details": "execFile and the ACP launch in server/provider.ts."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Account usage",
+        "summary": "Reads your Command Code API key and sends it only to api.commandcode.ai to show limits and credits.",
+        "details": "server/usage.ts reads ~/.commandcode/auth.json or COMMAND_CODE_API_KEY; fetch uses redirect:error and fixed Command Code origins."
+      }
+    ]
   }
 }

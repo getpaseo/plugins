@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lekai63/paseo-plugin-superagent.git",
-    "commit": "479d2f13e212802321034fcfb4a44721e2303487"
+    "commit": "3ed201f55314f65078c4348641a85fdf953f6432",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/lekai63/paseo-plugin-superagent",
-    "commit": "479d2f13e212802321034fcfb4a44721e2303487"
+    "commit": "3ed201f55314f65078c4348641a85fdf953f6432"
   },
   "categories": [
     "orchestration",
@@ -16,5 +17,69 @@
   "submittedAt": "2026-11-20T11:39:31Z",
   "submittedBy": "lekai63",
   "publishedAt": "2026-11-22T04:02:53Z",
-  "reviewedAt": "2026-11-22T04:02:53Z"
+  "reviewedAt": "2026-12-14T18:08:45Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5333",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      "Dependencies were inspected through the lockfile only, not read."
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 3ed201f is the tag v0.3.0 on the declared remote."
+      },
+      {
+        "id": "install",
+        "summary": "Install runs npm ci --omit=dev --ignore-scripts, every lockfile entry resolves to registry.npmjs.org with integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "mcp-endpoint",
+        "summary": "The local dispatch server binds 127.0.0.1 on a random port behind a random 48-character path."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Network",
+        "summary": "Calls the inference API you configure and the IM services you enable (Feishu, DingTalk, WeCom, WeChat, QQ).",
+        "details": "server/inference.ts uses fetch with the configured base URL (http only on loopback, redirects refused) and a Bearer key from plugin settings. IM clients are in server/feishu.ts, dingtalk.ts, wecom.ts, weixin-api.ts and qq.ts."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent tools",
+        "summary": "Adds a local Superagent dispatch MCP server to Worker sessions and to agents on the providers you select.",
+        "details": "server/agent-mcp.ts injects an http MCP server pointing at the loopback endpoint started in server/mcp-server.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git to check working directories and 7z to list archive attachments.",
+        "details": "execFile with fixed arguments and no shell in server/workdir.ts and server/archive.ts."
+      },
+      {
+        "id": "cap.files",
+        "label": "Files",
+        "summary": "Previews files and folders you open from chat, saves IM attachments, and keeps its state under the Paseo home folder.",
+        "details": "server/file-preview.ts reads absolute paths up to a size limit on request, server/im-attachments.ts writes attachments with mode 0600, server/store.ts and weixin-store.ts keep state in the plugin data folder."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Stored credentials",
+        "summary": "Keeps the inference API key and IM bot credentials in plugin settings.",
+        "details": "Keys are sent only to the matching configured service."
+      }
+    ]
+  }
 }

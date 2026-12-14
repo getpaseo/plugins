@@ -1,0 +1,60 @@
+{
+  "id": "yatsukirenka/auto-profile",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/YatsukiRenka/auto-profile.git",
+    "commit": "a29efb622f312e69f40e133ce0bf516c800640ce"
+  },
+  "repository": {
+    "url": "https://github.com/YatsukiRenka/auto-profile",
+    "commit": "a29efb622f312e69f40e133ce0bf516c800640ce"
+  },
+  "categories": [
+    "utils",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-14T16:07:24Z",
+  "submittedBy": "YatsukiRenka",
+  "publishedAt": "2026-12-14T16:07:24Z",
+  "reviewedAt": "2026-12-14T16:07:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5191",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit a29efb622f312e69f40e133ce0bf516c800640ce, which exists in the source repository, and the manifest and entry files are at the repository root."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs; the lockfile only covers development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local state file",
+        "summary": "Writes the last selected profile ID to a small state file in the Paseo home directory.",
+        "details": "server/state-store.ts writes <PASEO_HOME>/plugin-data/auto-profile/state.json through a temp file and rename; index.server.ts reads PASEO_HOME or falls back to ~/.paseo."
+      },
+      {
+        "id": "cap.agent-config",
+        "label": "Agent creation hook",
+        "summary": "Changes provider, model, mode and system prompt of new chats started from the composer to match the chosen profile.",
+        "details": "server/create-hook.ts handles agent.create.before only for requests marked as UI drafts and reads host agent profiles via paseo.config.get()."
+      }
+    ]
+  }
+}

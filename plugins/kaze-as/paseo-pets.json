@@ -1,0 +1,78 @@
+{
+  "id": "kaze-as/paseo-pets",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kaze-as/paseo-pets.git",
+    "commit": "380868b394ffa90b0e2f4c42a969e31be2114a74",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/kaze-as/paseo-pets",
+    "commit": "380868b394ffa90b0e2f4c42a969e31be2114a74"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-13T08:01:41Z",
+  "submittedBy": "kaze-as",
+  "publishedAt": "2026-12-13T08:01:41Z",
+  "reviewedAt": "2026-12-13T08:01:41Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5507",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [
+      {
+        "id": "companion-app",
+        "summary": "The desktop pet program (pets.exe, Go source in the repository pet/ folder) is not installed by Paseo and was not part of this review."
+      },
+      {
+        "id": "labels",
+        "summary": "The sidebar and command labels are in Traditional Chinese."
+      }
+    ],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 380868b3 of the plugin folder, which has the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies and no install or build step, and the lockfile only covers development packages from the npm registry."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Source is plain TypeScript with no obfuscation or bundled code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local network",
+        "summary": "Posts agent state and provider usage to the desktop pet at 127.0.0.1:47321.",
+        "details": "index.server.ts sends JSON to PETS_URL (default http://127.0.0.1:47321/state) with a 2 second timeout. It sends agent IDs, states and provider usage, not titles, prompts or output."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts pets.exe on the daemon host when the user selects Launch pet.",
+        "details": "server/launch.ts spawns the executable from PETS_EXE, or from a pet/pets.exe next to an installed plugin path, detached and without a shell."
+      },
+      {
+        "id": "cap.files",
+        "label": "Configuration read",
+        "summary": "Reads the plugin paths from the Paseo config.json to find pets.exe.",
+        "details": "server/launch.ts reads config.json under PASEO_HOME and uses only the plugin path values."
+      },
+      {
+        "id": "cap.agent-events",
+        "label": "Agent events",
+        "summary": "Observes agent turn, permission, create, close and archive events and reads provider usage.",
+        "details": "index.server.ts registers hooks and calls paseo.providers.listUsage at most every 5 minutes."
+      }
+    ]
+  }
+}

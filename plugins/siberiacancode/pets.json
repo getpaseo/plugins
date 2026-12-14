@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/siberiacancode/siberia-pets.git",
-    "commit": "42486243b9c6e654196cbd0423ac950fbda38205",
-    "tag": "paseo-v0.7.0"
+    "commit": "2b9146fd6fff70ef573083b9a2b9753ff4738ca4",
+    "tag": "paseo-v0.8.0"
   },
   "repository": {
     "url": "https://github.com/siberiacancode/siberia-pets",
-    "commit": "42486243b9c6e654196cbd0423ac950fbda38205"
+    "commit": "2b9146fd6fff70ef573083b9a2b9753ff4738ca4"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-03T06:11:07Z",
   "submittedBy": "debabin",
   "publishedAt": "2026-12-03T10:02:33Z",
-  "reviewedAt": "2026-12-05T12:06:00Z",
+  "reviewedAt": "2026-12-10T20:06:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4547",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5244",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The paseo-v0.7.0 tag matches the pinned Git commit and the bundle matches the release checksum."
+        "summary": "The paseo-v0.8.0 tag matches the pinned Git commit and the bundle matches the release checksum."
       },
       {
         "id": "dependencies",
@@ -48,7 +48,7 @@
       },
       {
         "id": "update-scope",
-        "summary": "The update adds an anime catalog filter, new sprites and changes to the sidebar controls."
+        "summary": "The update adds an anime catalog and spawn pool, new sprites and the throw and pet-on-click settings; the bundle makes no network requests and uses the same Paseo APIs as before."
       }
     ],
     "capabilities": [

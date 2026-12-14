@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "fe1340a2b8e1a6a090c17ac6d65ff1f48d9df46b",
-    "tag": "v0.5.3"
+    "commit": "94937295421d39c24bb8eea5629aecd93b374796",
+    "tag": "v0.5.2"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "fe1340a2b8e1a6a090c17ac6d65ff1f48d9df46b"
+    "commit": "94937295421d39c24bb8eea5629aecd93b374796"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-10T08:04:16Z",
+  "reviewedAt": "2026-12-14T10:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5186",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4990",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit fe1340a is tagged v0.5.3 and descends from the previous pin."
+        "summary": "Tag v0.5.2 resolves to the pinned commit, and the previous and new commits were compared directly."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no runtime dependencies and needs no install or build step."
+        "summary": "The lockfile and package.json change only the version, and the plugin has no runtime dependencies, install scripts or build step."
       },
       {
         "id": "obfuscation",
@@ -53,8 +53,9 @@
         "summary": "No subprocesses, eval or remote code."
       },
       {
-        "id": "changes",
-        "summary": "The update adds a default DevOps role, stricter per-role concurrency wording in the commander prompt, a searchable model picker and roster-card fixes; it adds no new network, subprocess or credential access."
+        "id": "update-scope",
+        "summary": "Adds a searchable, scrollable model picker in the member editor, and a built-in devops role with a settings migration and updated concurrency guidance.",
+        "details": "Compared v0.5.1 with v0.5.2 (client/member-editor-modal.tsx, client/team-state.ts, locales, docs, tests); the v0.5.0 to v0.5.2 range also adds the devops role in shared/settings.ts and prompt text in server/tools.ts and shared/prompt-builder.ts."
       }
     ],
     "capabilities": [
@@ -62,19 +63,19 @@
         "id": "cap.agents",
         "label": "Agent configuration",
         "summary": "Adds team instructions and roster tools to top-level agents and fills in model, thinking level and provider options for role subagents.",
-        "details": "index.server.ts registers agent create/open hooks; server/hooks.ts fills unset model, thinkingOptionId, modeId and providerOptions from the role's exact (provider, model) pool slot, applying a session mode only when the user configured one; a child subagent can inherit its parent commander's team setting through a 500 ms read-only parent lookup; server/tools.ts exposes team_get_roster and team_update_member_model, and the team.clear_session_overrides RPC clears session overrides stored in the commander's agent metadata."
+        "details": "index.server.ts registers agent create/open hooks; server/hooks.ts fills unset model, thinkingOptionId, modeId and providerOptions from the role's pool slot; server/tools.ts exposes team_get_roster and team_update_member_model."
       },
       {
         "id": "cap.providers",
         "label": "Provider catalog",
         "summary": "Reads the host's ready providers and models to pick a model for each role.",
-        "details": "server/provider-catalog-cache.ts and server/rpc.ts query the Paseo host catalog; shared/catalog-defaults.ts selects models and allows the high-cost codex/auto/gpt-6.2-astra only for the advisor default pool."
+        "details": "server/provider-catalog-cache.ts and server/rpc.ts query the Paseo host catalog; the member editor lists catalog models in a searchable modal."
       },
       {
         "id": "cap.settings",
         "label": "Plugin settings",
         "summary": "Stores team presets and roles in Paseo plugin settings.",
-        "details": "shared/settings.ts migrates older presets to schema v6 with one slot per role and repairs duplicate role IDs."
+        "details": "shared/settings.ts migrates saved presets to schema v7 and adds the devops member to the default-fullstack preset."
       },
       {
         "id": "cap.workspaces",

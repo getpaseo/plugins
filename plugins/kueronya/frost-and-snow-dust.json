@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust.git",
-    "commit": "93ae4396713734986aa066146b0fc0585192eeed"
+    "commit": "cb1e9c15cd413358c6180a5554cc89eba1a9b4e2"
   },
   "repository": {
     "url": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust",
-    "commit": "93ae4396713734986aa066146b0fc0585192eeed"
+    "commit": "cb1e9c15cd413358c6180a5554cc89eba1a9b4e2"
   },
   "categories": [
     "extras"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-09T14:08:43Z",
   "submittedBy": "kueronya",
   "publishedAt": "2026-12-09T14:08:43Z",
-  "reviewedAt": "2026-12-10T02:10:00Z",
+  "reviewedAt": "2026-12-10T20:09:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5145",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5276",
     "platforms": [
       "desktop",
       "web"
@@ -28,7 +28,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git commit exists on the remote and the record pins it."
+        "summary": "The pinned commit cb1e9c1 exists on the remote."
       },
       {
         "id": "dependencies",
@@ -37,6 +37,10 @@
       {
         "id": "obfuscation",
         "summary": "The plugin ships readable TypeScript."
+      },
+      {
+        "id": "changes",
+        "summary": "The New workspace composer now shows a light snow dusting and releases it on submit; DOM and animation code only."
       }
     ],
     "capabilities": [

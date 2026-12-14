@@ -1,0 +1,84 @@
+{
+  "id": "upupc/paseo-a2a",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/upupc/paseo-a2a.git",
+    "commit": "287ad687ecf9b0b791b3c3d835cc07ffd24ac591"
+  },
+  "repository": {
+    "url": "https://github.com/upupc/paseo-a2a",
+    "commit": "287ad687ecf9b0b791b3c3d835cc07ffd24ac591"
+  },
+  "categories": [
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-05T07:20:13Z",
+  "submittedBy": "upupc",
+  "publishedAt": "2026-12-14T08:10:52Z",
+  "reviewedAt": "2026-12-14T08:10:52Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/upupc/paseo-a2a/287ad687ecf9b0b791b3c3d835cc07ffd24ac591/assets/settings.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4545",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 287ad687 of upupc/paseo-a2a, and the preparation command installs from a lockfile."
+      },
+      {
+        "id": "lockfile",
+        "summary": "All 402 lockfile entries resolve to registry.npmjs.org and carry integrity values."
+      },
+      {
+        "id": "listener-defaults",
+        "summary": "The listener starts disabled, binds to loopback, and needs a TLS certificate for remote access."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network-server",
+        "label": "Network listener",
+        "summary": "Serves an authenticated A2A HTTP endpoint on the daemon host when the user enables it.",
+        "details": "server/http.ts binds 127.0.0.1 by default and 0.0.0.0 only with an uploaded or generated TLS PEM. Requests need a per-device bearer token stored as a SHA-256 digest."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo CLI to import legacy sessions and OpenSSL to generate a self-signed certificate.",
+        "details": "server/executor.ts and server/tls.ts call execFile without a shell using fixed argument lists, and the TLS host name is validated first."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Creates and drives Paseo agents for authenticated A2A clients using the permission mode chosen in settings.",
+        "details": "Codex defaults to Default Permissions, and Full Access must be selected explicitly."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Daemon password",
+        "summary": "Reads the daemon password file to connect to the local Paseo daemon.",
+        "details": "index.server.ts reads PASEO_A2A_PASSWORD_FILE or ~/.config/paseo/daemon-password and passes it only to the local Paseo client and CLI."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin state",
+        "summary": "Stores settings, device-token digests and sessions in a SQLite file under the Paseo home directory.",
+        "details": "server/store.ts uses $PASEO_HOME/paseo-a2a/state.db or PASEO_A2A_DB."
+      }
+    ]
+  }
+}

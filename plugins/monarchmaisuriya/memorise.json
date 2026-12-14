@@ -16,7 +16,7 @@
   "submittedAt": "2026-10-25T06:26:05Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T06:31:07Z",
-  "reviewedAt": "2026-12-12T14:30:00Z",
+  "reviewedAt": "2026-12-14T22:07:04Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/memorise-paseo-plugin/9ee354f2399aed8f092989e77b1463323a1be7c8/assets/screenshot.png"
@@ -25,7 +25,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5513",
     "platforms": [
       "desktop",
       "web",
@@ -36,16 +36,17 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.21.1 resolves to the pinned commit b8589f8, which descends from the previous pin 5855fc4 (v0.21.0)."
+        "summary": "Tag v0.21.1 resolves to the pinned commit b8589f8, which exists on the author repository and descends from the previous pin 5855fc4 (v0.21.0)."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+        "summary": "Dependencies and install commands are unchanged from v0.21.0, and the lockfile differs only in the package's own version.",
+        "details": "package.json changes only the version field and package-lock.json only the two version lines."
       },
       {
         "id": "changes",
-        "summary": "Adds save notifications, a local feedback log, capability-aware MCP and prompt delivery, and a settings line naming blocked tools.",
-        "details": "server/feedback.ts and server/save-notices.ts write only to the plugin data folder with mode 0600; no new network, dependency or credential access. Lockfile resolves only to registry.npmjs.org."
+        "summary": "Fixes the memory_write tool schema so its file-pattern regex compiles under strict regex rules, with the same accepted patterns.",
+        "details": "shared/memory.ts escapes / { } [ inside the pathGlobSchema character class. server/mcp.test.ts adds a test that compiles every tool-schema pattern. No other runtime file changed."
       }
     ],
     "capabilities": [

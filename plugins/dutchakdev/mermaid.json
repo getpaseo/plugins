@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-mermaid",
-    "version": "0.5.3",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-mermaid/-/paseo-plugin-mermaid-0.5.3.tgz",
-    "integrity": "sha512-WCsDTBBm4J6t8JY1FnRIhr8hIAc7tpUGuIfRZTd6ePTS+NjA2WZ/3zJ+8wWJQ3G5JgC6fajuFNHDxo0JiUX/cw=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-mermaid/-/paseo-plugin-mermaid-0.6.0.tgz",
+    "integrity": "sha512-ajCQpoInALLGPxgjleaBv7SS+/yPpZzTWkGoAaTzjC1t0/jE87dnI/3taCphyx0i6+3PjZVx3/EDp0wy+ZDxlw=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-mermaid",
-    "commit": "27bfb0726b310f58453cc8a2a46c4fbd267671ab"
+    "commit": "a0cb1323e9d59550835cb7f00a34d3898a372b35"
   },
   "categories": [
     "utils"
@@ -17,35 +17,10 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-12-02T22:01:45Z",
+  "reviewedAt": "2026-12-14T00:14:09Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-mermaid/b5390f229cf289249873ec345fe4e31ecc593f33/docs/preview.png"
     ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4147",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball for 0.5.3 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "changes",
-        "summary": "Compared with 0.5.2, only the version and README changed; no code changed."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      }
-    ],
-    "capabilities": []
   }
 }

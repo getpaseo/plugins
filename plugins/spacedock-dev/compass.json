@@ -1,0 +1,68 @@
+{
+  "id": "spacedock-dev/compass",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/spacedock-dev/paseo-plugins.git",
+    "commit": "99691070f56aa16e19ca6dbc6641a587ac218c55",
+    "tag": "compass-v0.1.0",
+    "pluginPath": "compass"
+  },
+  "repository": {
+    "url": "https://github.com/spacedock-dev/paseo-plugins",
+    "commit": "99691070f56aa16e19ca6dbc6641a587ac218c55"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-14T02:01:36Z",
+  "submittedBy": "gcko",
+  "publishedAt": "2026-12-14T02:01:36Z",
+  "reviewedAt": "2026-12-14T02:01:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5589",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to Git commit 99691070f56aa16e19ca6dbc6641a587ac218c55, which the tag compass-v0.1.0 resolves to."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source, no bundled or obfuscated code."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step, and the lockfile resolves only to the npm registry with integrity hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local network",
+        "summary": "Talks only to the Compass board on 127.0.0.1 and refuses redirects.",
+        "details": "server/request.ts rejects any URL that is not http://127.0.0.1 and destroys redirect and protocol-upgrade responses."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Lists file names and ages in the Compass home folder to find the running board.",
+        "details": "server/board.ts opens the directory from PASEO_COMPASS_HOME, COMPASS_HOME or ~/.compass and only lstat-checks files named compass-<port>.json."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Reads each agent workspace, provider and session ID, and offers a correction the user edits and sends.",
+        "details": "server/session.ts uses paseo.agents refresh and list. Checks send session content to a model only when the user presses Check progress."
+      }
+    ]
+  }
+}

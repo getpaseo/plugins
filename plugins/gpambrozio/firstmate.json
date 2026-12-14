@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@gpambrozio/paseo-firstmate",
-    "version": "0.5.0",
-    "resolved": "https://registry.npmjs.org/@gpambrozio/paseo-firstmate/-/paseo-firstmate-0.5.0.tgz",
-    "integrity": "sha512-oHy8yORugGXNfGPZb/HLZ6HG/qHZ3n5FSSm9ThANZ+oQtsepxc/9sHTV79anPlv9Zt4ttPKicWaDcznUUvIItA=="
+    "version": "0.5.1",
+    "resolved": "https://registry.npmjs.org/@gpambrozio/paseo-firstmate/-/paseo-firstmate-0.5.1.tgz",
+    "integrity": "sha512-WxR1ngqwZreax4TkjLxnRjX5/FCPsxgWGkdijy/cxGB8aG+6mnORn+HPsvF6BGuE6UjNinDntx/AzZtmmuaBPQ=="
   },
   "repository": {
     "url": "https://github.com/gpambrozio/paseo-plugins/tree/HEAD/firstmate",
-    "commit": "edf41b2648c56480e85bad9137cd5b1903c9021f"
+    "commit": "e16415a99e283f8b589b5c997dfe15c67a3d26da"
   },
   "categories": [
     "orchestration"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-25",
   "submittedBy": "gpambrozio",
   "publishedAt": "2026-09-25",
-  "reviewedAt": "2026-11-20T23:10:53Z",
+  "reviewedAt": "2026-12-14T22:56:54Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/gpambrozio/paseo-plugins/c262395428eb591ee41a14aa3867cdee64632a55/firstmate/docs/demo.webp",

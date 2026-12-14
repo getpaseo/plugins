@@ -1,0 +1,67 @@
+{
+  "id": "yanickxia/context-titles",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/yanickxia/paseo-context-titles.git",
+    "commit": "558a3640a83e817ea62e8d571828fdfe24e0fb1e",
+    "tag": "v0.2.5"
+  },
+  "repository": {
+    "url": "https://github.com/yanickxia/paseo-context-titles",
+    "commit": "558a3640a83e817ea62e8d571828fdfe24e0fb1e"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-11T08:14:37Z",
+  "submittedBy": "yanickxia",
+  "publishedAt": "2026-12-11T08:14:37Z",
+  "reviewedAt": "2026-12-11T08:14:37Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5294",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.2.5 resolves to the pinned commit 558a364 and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Paseo CLI",
+        "summary": "Runs the Paseo CLI to rename tabs and to delete its temporary naming agent.",
+        "details": "server/model.ts and server/state.ts call execFile with fixed arguments and no shell; the title is passed as a --name= argument."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Naming agent",
+        "summary": "Starts a background agent on the provider and model you choose and sends it the current title plus excerpts of user and assistant messages from the chat or workspace tabs.",
+        "details": "server/model.ts; the context excludes tool output, reasoning and raw attachments (server/source.ts)."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin state",
+        "summary": "Saves title and timing state under the Paseo home folder.",
+        "details": "server/state.ts writes a mode 0600 state file with an atomic rename."
+      }
+    ]
+  }
+}

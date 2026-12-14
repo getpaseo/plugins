@@ -23,5 +23,33 @@
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-beads/docs/images/paseo-beads-wide.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-beads/docs/images/paseo-beads-compact.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5370",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "4.0.0 changes client-side bead views (active bead, send bead); server code and dependencies are unchanged."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Beads CLI",
+        "summary": "Runs the bd command in read-only mode in each workspace directory on the daemon host.",
+        "details": "server/beads.ts calls execFile(\"bd\", [\"--readonly\", \"-C\", directory, ...]) with a 10 second timeout and an 8 MiB output cap."
+      }
+    ]
   }
 }

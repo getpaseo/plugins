@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Eros-H/PR-Reviewers.git",
-    "commit": "f55e73f440ac2974d742637029f556f50875548b",
-    "tag": "v0.2.1"
+    "commit": "9a0cae6d5a010b049463a284e490cce16a795802"
   },
   "repository": {
     "url": "https://github.com/Eros-H/PR-Reviewers",
-    "commit": "f55e73f440ac2974d742637029f556f50875548b"
+    "commit": "9a0cae6d5a010b049463a284e490cce16a795802"
   },
   "categories": [
     "git",
@@ -17,5 +16,43 @@
   "submittedAt": "2026-11-26T18:27:27Z",
   "submittedBy": "Eros-H",
   "publishedAt": "2026-11-26T20:01:48Z",
-  "reviewedAt": "2026-11-28T10:03:00Z"
+  "reviewedAt": "2026-12-05T20:13:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4484",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The updated record pins the exact submitted Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The update changes development dependencies and declares no production dependencies or preparation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "The release widens Paseo compatibility through 0.19.x without changing runtime code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Git and GitHub CLI",
+        "summary": "Reads workspace Git metadata and uses your authenticated GitHub CLI on the daemon host."
+      },
+      {
+        "id": "cap.network",
+        "label": "GitHub reviews",
+        "summary": "Reads GitHub review status and requests reviews from selected users and teams when you submit."
+      }
+    ]
+  }
 }

@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-omni-reader",
-    "version": "0.1.10",
-    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.10.tgz",
-    "integrity": "sha512-wxk7NLt2wHHt9TJLrYqVl4Z6hxM08Fl0AaJEhXXfl1cLDMrN0XG59B/v21wBw/WqTcjIx4P/iDALygaDUgQRTw=="
+    "version": "0.1.14",
+    "resolved": "https://registry.npmjs.org/paseo-omni-reader/-/paseo-omni-reader-0.1.14.tgz",
+    "integrity": "sha512-R3cZoy4BG2SlJYYZGoSiirKyh1rJS1VWnK0hxz5M+fIYm7MzjHaF2fXCBjl1ohzB9z0xlcY4xKre6pyZhFLeDQ=="
   },
   "repository": {
-    "url": "https://github.com/Fu021/paseo-omni-reader"
+    "url": "https://github.com/Fu021/paseo-omni-reader",
+    "commit": "b43eaf82c986fc6367d2552f517bdd449a0c27e4"
   },
   "categories": [
     "workspaces",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-11-27T11:03:13Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-27T12:04:40Z",
-  "reviewedAt": "2026-12-03T14:20:00Z",
+  "reviewedAt": "2026-12-12T20:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4267",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5466",
     "platforms": [
       "desktop",
       "web",
@@ -32,25 +33,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The downloaded paseo-omni-reader 0.1.10 tarball matches the pinned SHA-512 integrity and npm's published value."
+        "summary": "The npm tarball matches the pinned SHA-512 and the npm registry metadata."
       },
       {
         "id": "dependencies",
-        "summary": "Bundled dependencies and npm-shrinkwrap.json entries are unchanged from 0.1.9 apart from the version number, and there are no npm lifecycle scripts."
+        "summary": "Bundled dependencies and their lock entries are unchanged from 0.1.13."
       },
       {
         "id": "build",
-        "summary": "The build step only checks that bundled files exist and records the plugin's install folder; 0.1.10 adds the new font module to that check.",
-        "details": "scripts/prepare-office.mjs writes server/generated/office-location.ts."
+        "summary": "The preparation script checks bundled files and records the local installation path."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plugin source is readable; the generated workers differ from 0.1.9 only in embedded build paths and minified names, and the WebAssembly files are unchanged."
+        "id": "renderer-continuity",
+        "summary": "Both compiled WASM renderers match the previous approved release byte for byte."
       },
       {
-        "id": "changes",
-        "summary": "Version 0.1.10 lets Word and PowerPoint previews use fonts installed on the host, with compatible substitutes and the bundled Simplified Chinese fallback.",
-        "details": "New server/office-fonts.cjs reads the document's font names, lists fonts with fc-list on Linux or by scanning standard font folders, and reads at most 48 font files (64 MiB) into the renderer. server/office-worker.cjs registers them before the bundled font."
+        "id": "citations",
+        "summary": "0.1.13 to 0.1.14 only escapes block markers at the start of table cells so they render as inline text."
       }
     ],
     "capabilities": [

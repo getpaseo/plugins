@@ -1,0 +1,56 @@
+{
+  "id": "binochoi/workspace-history",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/binochoi/paseo-workspace-history.git",
+    "commit": "392e12f12fbc091e823def128b746988dda2f69d"
+  },
+  "repository": {
+    "url": "https://github.com/binochoi/paseo-workspace-history",
+    "commit": "392e12f12fbc091e823def128b746988dda2f69d"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T04:03:22Z",
+  "submittedBy": "binochoi",
+  "publishedAt": "2026-12-07T04:03:22Z",
+  "reviewedAt": "2026-12-07T04:03:23Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4738",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the submitted Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin requires no preparation or installed dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client entry and implementation are readable source."
+      },
+      {
+        "id": "behavior",
+        "summary": "Command and arrow shortcuts reopen workspaces from the current window’s visit history."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace",
+        "label": "Workspace access",
+        "summary": "Keeps up to 100 visited workspace locations in memory for keyboard navigation.",
+        "details": "client/web.ts reads host and workspace IDs from the current route. client/go.tsx calls navigation.openWorkspace with the selected history entry."
+      }
+    ]
+  }
+}

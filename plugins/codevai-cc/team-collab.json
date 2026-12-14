@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "a87252b7371755e5e9290b9fe8d9d5280b772d17",
-    "tag": "v0.6.1"
+    "commit": "29c0bff104642976d20f89a099f9d7b532555b98",
+    "tag": "v0.6.2"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "a87252b7371755e5e9290b9fe8d9d5280b772d17"
+    "commit": "29c0bff104642976d20f89a099f9d7b532555b98"
   },
   "categories": [
     "orchestration",
@@ -24,7 +24,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4425",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5285",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.6.1 tag resolves to the pinned Git commit."
+        "summary": "The v0.6.2 tag resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Handoff summaries include committed branch changes, and automatic naming supports providers that return plain JSON."
+        "summary": "Adds a last-permission-activity brief per workspace to the sidebar from the local usage database; no new access."
       }
     ],
     "capabilities": [

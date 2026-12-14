@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "98cfd0b99f7258ea453ef00c5532a1c09d8b6ff4",
-    "tag": "v1.6.0"
+    "commit": "848c853efecf010ac171328ae96a975547c282eb",
+    "tag": "v1.7.1"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "98cfd0b99f7258ea453ef00c5532a1c09d8b6ff4"
+    "commit": "848c853efecf010ac171328ae96a975547c282eb"
   },
   "categories": [
     "sidebar"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-02T08:02:14Z",
+  "reviewedAt": "2026-12-07T06:01:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4045",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4751",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.6.0 resolves to the pinned commit 98cfd0b, which descends from the previous pin 84b3a1c (v1.5.1)."
+        "summary": "Tag v1.7.1 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
@@ -43,15 +43,15 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.0 shows the branch, labels and Branch title in By relation rows and keeps relationship lines steady when the sidebar is hidden."
+        "summary": "Project rename sends the chosen name to the local daemon after checking the project host."
       }
     ],
     "capabilities": [
       {
         "id": "cap.local-daemon",
         "label": "Local Paseo daemon",
-        "summary": "Connects to the Paseo daemon on the same host to read project icons and label colors, mark workspaces read or unread, and remove a project when you choose Remove.",
-        "details": "server/project-icon.ts loads the host daemon client from the running Paseo install and connects with the local daemon credential; server/remove-project.ts checks the project belongs to this daemon before removing it. No subprocesses and no outside network requests."
+        "summary": "Uses the local Paseo daemon to read project icons and label colors, mark workspaces read or unread, and rename or remove projects on request.",
+        "details": "server/daemon.ts uses the local host client. server/remove-project.ts checks the server ID before rename or removal."
       },
       {
         "id": "cap.plugin-settings",

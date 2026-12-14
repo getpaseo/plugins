@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "b5c27aa84c127a9a4fc37570df9e54f583598928",
-    "tag": "v0.11.0"
+    "commit": "7cb641f2675b9675b6be2577d6d06f4a92cea108",
+    "tag": "v0.29.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "b5c27aa84c127a9a4fc37570df9e54f583598928"
+    "commit": "7cb641f2675b9675b6be2577d6d06f4a92cea108"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,10 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-03T08:20:00Z",
+  "reviewedAt": "2026-12-13T14:02:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4215",
     "platforms": [
       "desktop",
       "web",
@@ -34,52 +33,61 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.11.0 resolves to the pinned commit b5c27aa, which descends from the previous pin 744c3d2."
+        "summary": "Tag v0.29.0 resolves to the pinned commit 7cb641f, which descends from the previous pin v0.27.0."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; the lockfile changes only the package version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "This release requires no installed dependencies or preparation commands, and the lockfile changes only the version."
       },
       {
         "id": "changes",
-        "summary": "Version 0.11.0 adds split views, saved pane layouts and in-pane answers to agent questions and permission requests, which are sent only when you press a button."
+        "summary": "Shows General as a docked bottom panel with clearance for Paseo's floating buttons on iOS and Android, shows only running subagents, and counts hidden subagents on folded parents; it adds no network access, dependencies or credential reads.",
+        "details": "Compared v0.27.0 and v0.29.0 (16 files). Changes are in client/chat.tsx, nested-sidebar.tsx, subagent-rows*.ts(x), tokens.ts and strings, plus tests and docs. No server code, manifest or dependency changes; package.json and the lockfile change only the version."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs the claude, codex and agy CLIs to list and, after you confirm, change MCP servers and plugins, read-only git for branch badges, and the Paseo CLI when you confirm a delete.",
-        "details": "Separate processes without a shell, as listed in OVERVIEW.md; macOS also reads extra Claude logins with /usr/bin/security. Deletes call paseo --home <daemon home> delete or project delete in server/delete.ts."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Account data",
-        "summary": "Reads Claude and Codex account files on the daemon host to show usage limits for extra accounts.",
-        "details": "Reads .claude.json, .credentials.json and auth.json; sends each extra Claude account's OAuth token only to api.anthropic.com/api/oauth/usage."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agents and chats",
-        "summary": "Reads agents, timelines, workspaces and open permission requests across your Paseo hosts, sends pane messages to agents you choose, and sends your answers to their questions and permission requests.",
-        "details": "Paseo daemon API; the chat.send RPC checks the target host, agent and workspace; client/panes/permission-card.tsx calls respondToPermission only from the Allow, Deny or Submit buttons."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local files",
-        "summary": "Stores sidebar order and pane layouts in the Paseo home, keeps General chats in ~/.paseo-chat and edits Antigravity MCP config only when you add or remove a server.",
-        "details": "~/.paseo/atrium/project-order.json, ~/.paseo/atrium/pane-layout/<host-hash>.json (0600, written atomically in server/core/pane-layout.ts), ~/.paseo-chat, ~/.gemini/config/mcp_config.json or <project>/.agents/mcp_config.json."
+        "id": "cap.subagents",
+        "label": "Subagent activity",
+        "summary": "Reads recent agent timelines and live events to show subagent names, status and task summaries."
       },
       {
         "id": "cap.destructive",
-        "label": "Deletes sessions and projects",
-        "summary": "Permanently deletes a session and its sub-sessions, or removes a project from Paseo, after you confirm; files on disk stay.",
-        "details": "server/delete.ts re-checks idle status, the session tree and git status --porcelain before each paseo delete or project delete, and only runs on the daemon's own host."
+        "label": "Deletes sessions and archives empty workspaces",
+        "summary": "After you confirm a session delete, Atrium deletes the session and archives workspaces it leaves empty when its checks pass."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git for badges and worktree checks and the Paseo CLI for confirmed deletes and stopping team agents."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent conversations",
+        "summary": "Reads agent timelines and sends messages or permission decisions you choose in Panes."
+      },
+      {
+        "id": "cap.restore",
+        "label": "Archived sessions",
+        "summary": "Lists archived sessions on connected hosts and reloads a session when you choose Restore."
+      },
+      {
+        "id": "cap.session-groups",
+        "label": "Session groups",
+        "summary": "Stores group names and session references with sidebar preferences on the daemon."
+      },
+      {
+        "id": "cap.row-preferences",
+        "label": "Sidebar preferences",
+        "summary": "Stores folded and manually opened row keys in browser or desktop local storage."
+      },
+      {
+        "id": "cap.teams",
+        "label": "Agent teams",
+        "summary": "After you approve a team, creates agent sessions and Git worktrees for its roles, archives sessions when the team closes or you archive it from the sidebar, and can clean up its own clean, merged worktrees when you ask.",
+        "details": "server/team/operations.ts and sessions.ts call the Paseo SDK; sessions.ts runs the paseo CLI (inspect, stop) by argv with no shell; cleanup.ts runs read-only git commands and fails closed on unknown state."
       }
-    ]
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5532"
   }
 }

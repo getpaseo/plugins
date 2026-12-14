@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "6906695679e48521767935407fb038446f8d885e",
-    "tag": "v0.13.0"
+    "commit": "dc81335b8f5a14443f7cf9f76dfc9815355e4b09",
+    "tag": "v0.17.1"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "6906695679e48521767935407fb038446f8d885e"
+    "commit": "dc81335b8f5a14443f7cf9f76dfc9815355e4b09"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,10 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
-  "reviewedAt": "2026-12-04T10:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4414",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5147",
     "platforms": [
       "desktop",
       "web",
@@ -34,19 +33,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 6906695 is tag v0.13.0 and descends from the previous pin 15f74e7 (v0.12.0)."
+        "summary": "Tag v0.17.1 resolves to the reviewed commit dc81335, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; the lockfile changes only the version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "The package has no runtime dependencies or preparation commands."
       },
       {
         "id": "changes",
-        "summary": "Version 0.13.0 adds sub-agent and background-work tabs and worktree cleanup, and replaces Paseo CLI calls with the existing local daemon connection."
+        "summary": "The update adds Windows reliability fixes for Git calls and state-file saves; no new access.",
+        "details": "server/core/exec.ts passes windowsHide and clears the timeout when the child exits; server/core/worktree.ts raises the Git timeout to 20s on Windows; new server/core/replace-state-file.ts retries rename on EPERM/EACCES/EBUSY on Windows. Package metadata changes are a version bump only."
       }
     ],
     "capabilities": [
@@ -75,5 +71,6 @@
         "details": "server/core/background-work-log.ts reads .output files only inside claude-<uid> temp folders, with ID patterns, realpath containment and an owner check; reads are capped slices."
       }
     ]
-  }
+  },
+  "reviewedAt": "2026-12-10T02:12:00Z"
 }

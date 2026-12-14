@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ywy50/paseo-claude-auth-switch.git",
-    "commit": "00ba67da84b318d795406fd4e9b2466d89df0617",
-    "tag": "v1.1.1"
+    "commit": "4d7188ae2ea040e19d890127ce512c7c8dc7e354"
   },
   "repository": {
     "url": "https://github.com/ywy50/paseo-claude-auth-switch",
-    "commit": "00ba67da84b318d795406fd4e9b2466d89df0617"
+    "commit": "4d7188ae2ea040e19d890127ce512c7c8dc7e354"
   },
   "categories": [
     "providers",
@@ -17,5 +16,51 @@
   "submittedAt": "2026-11-14T07:08:04Z",
   "submittedBy": "ywy50",
   "publishedAt": "2026-11-14T07:08:04Z",
-  "reviewedAt": "2026-11-14T08:01:35Z"
+  "reviewedAt": "2026-12-14T06:01:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4975",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v1.4.0 Git tag matches the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The release has no runtime dependencies or preparation commands, and the new lockfile entries are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The runtime code is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Claude credentials",
+        "summary": "Reads the key file selected for each Claude session on the daemon host.",
+        "details": "index.server.ts supplies the key as ANTHROPIC_API_KEY to Claude Code in the agent.open.before hook. The session picker receives key names and IDs."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Session selections and spending",
+        "summary": "Stores each session's selected login or key ID and a local spending ledger in the plugin data folder.",
+        "details": "server/spending.ts writes spending.json (mode 0600) with per-turn costs reported by Paseo, and index.server.ts writes modes.json."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Session reload and usage",
+        "summary": "Reloads the selected idle Claude session when you switch authentication and reads turn cost events from Claude sessions.",
+        "details": "server/monitor.ts subscribes to the timeline of sessions that use an API key and records the reported total cost."
+      }
+    ]
+  }
 }

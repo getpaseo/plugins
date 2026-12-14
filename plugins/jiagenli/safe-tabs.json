@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jiagenli/paseo-safe-tabs.git",
-    "commit": "f39adc0ed923171786b5ca5505cc5bc0509b9946",
-    "tag": "v1.0.3"
+    "commit": "d789e90ec1a5d33a7874b7e4baa695a0914119fa",
+    "tag": "v1.0.5"
   },
   "repository": {
     "url": "https://github.com/jiagenli/paseo-safe-tabs",
-    "commit": "f39adc0ed923171786b5ca5505cc5bc0509b9946"
+    "commit": "d789e90ec1a5d33a7874b7e4baa695a0914119fa"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-06T02:09:36Z",
   "submittedBy": "jiagenli",
   "publishedAt": "2026-12-06T02:09:36Z",
-  "reviewedAt": "2026-12-06T08:01:54Z",
+  "reviewedAt": "2026-12-09T09:00:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4630",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5063",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git commit matches the submitted v1.0.3 tag."
+        "summary": "Tag v1.0.5 resolves to the reviewed commit d789e90, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
@@ -39,6 +39,11 @@
       {
         "id": "listing",
         "summary": "The shipped interface screenshots show the Sessions panel and Layers popover."
+      },
+      {
+        "id": "changes",
+        "summary": "Reworks how tabs are hidden and restored (new client/layout-policy.ts and controller changes); no new network, subprocess or runtime dependency.",
+        "details": "The only dependency change is the dev-only react-test-renderer, resolved from registry.npmjs.org."
       }
     ],
     "capabilities": [

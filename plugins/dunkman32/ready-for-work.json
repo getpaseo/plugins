@@ -1,0 +1,73 @@
+{
+  "id": "dunkman32/ready-for-work",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/dunkman32/ready-for-work.git",
+    "commit": "b4ba2b98bd12ff8496ca24bf3f1565480d627fde"
+  },
+  "repository": {
+    "url": "https://github.com/dunkman32/ready-for-work",
+    "commit": "b4ba2b98bd12ff8496ca24bf3f1565480d627fde"
+  },
+  "categories": [
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-08T14:15:22Z",
+  "submittedBy": "dunkman32",
+  "publishedAt": "2026-12-08T14:15:22Z",
+  "reviewedAt": "2026-12-08T14:15:22Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4956",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit is the current main of the source repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step and no runtime dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All code is readable TypeScript."
+      },
+      {
+        "id": "user-control",
+        "summary": "Lid-closed mode is off by default and needs a sudoers rule the user installs; the overview explains it."
+      },
+      {
+        "id": "overview",
+        "summary": "The author OVERVIEW.md covers modes, the sudoers setup, commands run and limits."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Power-management commands",
+        "summary": "Runs caffeinate, systemd-inhibit, gnome-session-inhibit or PowerShell to keep the host awake, and on macOS pmset through sudo for the optional lid-closed mode.",
+        "details": "server/command.ts and server/lid.ts. pmset is only called with sudo -n and fixed arguments, and a detached watchdog restores sleep if the plugin dies."
+      },
+      {
+        "id": "cap.custom-command",
+        "label": "Optional custom command",
+        "summary": "Runs a keep-awake command you type into the settings, without a shell.",
+        "details": "server/command.ts parses the setting into a command and arguments and spawns it directly."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent activity",
+        "summary": "Watches agent and subagent activity, and runs the Paseo CLI to list running agents after a reload.",
+        "details": "server/tracker.ts, server/subagents.ts and server/cli-agents.ts."
+      }
+    ]
+  }
+}

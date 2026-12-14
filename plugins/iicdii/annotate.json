@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-annotate",
-    "version": "0.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.2.0.tgz",
-    "integrity": "sha512-IyR/0S/IOdFp5DNYWVI4sQk0ZNU9M8wfw5212b786vAuAdLJuM0PtQvqaOOsYbM8Ts57he9u1shLlM/LVPBlSQ=="
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.3.0.tgz",
+    "integrity": "sha512-29QTRF+Sg2U1mkpJhQsgKM13wrSDREkNTAEnaLwEEAlGocoIfDoGyCXLCRu3n0LxJDqG+D6x8uz8T6N2B0jv0A=="
   },
   "repository": {
     "url": "https://github.com/iicdii/paseo-annotate",
-    "commit": "cb7c7fe5de196c6ff23f57f771ede6d0e9e67f91"
+    "commit": "8aba545cf2269503f460b715eb0a1a8069f3be42"
   },
   "categories": [
     "utils"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-03T20:02:11Z",
+  "reviewedAt": "2026-12-08T09:10:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4328",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4898",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Published npm tarball paseo-annotate 0.2.0 matches the pinned SHA-512 integrity hash."
+        "summary": "Published npm tarball paseo-annotate 0.3.0 matches the pinned SHA-512 integrity hash."
       },
       {
         "id": "dependencies",
@@ -45,6 +45,10 @@
       {
         "id": "network",
         "summary": "The plugin makes no network requests, runs no subprocesses and has no eval or dynamic code loading."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Compared 0.2.0 with 0.3.0: annotations now also keep nearby text and the section heading so repeated quotes can be told apart; no new network, process or dynamic-code behavior."
       }
     ],
     "capabilities": [

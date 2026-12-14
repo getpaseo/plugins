@@ -1,0 +1,69 @@
+{
+  "id": "haoyuqi/notify",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/haoyuqi/paseo-notify.git",
+    "commit": "33ecc0eccfcd90b5da17c3f01a4234e91ca23567"
+  },
+  "repository": {
+    "url": "https://github.com/haoyuqi/paseo-notify",
+    "commit": "33ecc0eccfcd90b5da17c3f01a4234e91ca23567"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-13T20:01:05Z",
+  "submittedBy": "haoyuqi",
+  "publishedAt": "2026-12-13T20:01:05Z",
+  "reviewedAt": "2026-12-13T20:01:05Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5560",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the exact submitted commit, and the manifest, package metadata and entry files match."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies, no install or build step and a lockfile that is only used for development."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Source is plain TypeScript with no obfuscation, minification or remote code loading."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no outbound network requests and sends nothing except through the Paseo notification API."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-api",
+        "label": "Local notification API",
+        "summary": "Listens on a private Unix socket and accepts notifications from callers that present a configured token.",
+        "details": "server/submit-server.ts creates an HTTP server on a socket with mode 0600, checks a bearer token from config.json, and removes only a stale socket it can prove is its own."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "State files",
+        "summary": "Stores events and attachments in its own state directory and deletes them after the retention period.",
+        "details": "server/runtime.ts and server/retention.ts write events.sqlite and attachments/ under PASEO_HOME with owner-only modes, and delete expired entries (30 days by default)."
+      },
+      {
+        "id": "cap.agent-start",
+        "label": "Starts agent conversations",
+        "summary": "Starts an Agent conversation with the event text when a notification is opened and the user confirms.",
+        "details": "server/conversations.ts creates an agent in a configured working directory and provider from config.json, restricted to allowlisted overrides."
+      }
+    ]
+  }
+}

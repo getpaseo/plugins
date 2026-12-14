@@ -23,5 +23,45 @@
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-monitor/docs/images/agent-monitor-roster.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-monitor/docs/images/agent-monitor-settings.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5368",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "5.0.0 adds an attention pill, a monitor panel and server-side notifications; no new network, execution or dependency changes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent lists and archiving",
+        "summary": "Reads agents, workspaces and projects on the selected hosts and archives agents when you ask it to.",
+        "details": "Uses the host's existing client connection; client/agent-monitor.tsx calls agents.ref(id).archive() only from the archive action. No connection of its own."
+      },
+      {
+        "id": "cap.timelines",
+        "label": "Agent timelines",
+        "summary": "While the graph view is open, reads recent timeline entries from up to 60 agents to draw message and subagent links.",
+        "details": "client/graph-data.ts refetches up to 200 entries per agent, four at a time."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Settings",
+        "summary": "Stores display settings per host, shared by every connected client.",
+        "details": "index.server.ts registers shared/monitor-settings.ts."
+      }
+    ]
   }
 }

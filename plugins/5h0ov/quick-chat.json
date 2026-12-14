@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@5h0ov/paseo-quick-chat",
-    "version": "0.2.0",
-    "resolved": "https://registry.npmjs.org/@5h0ov/paseo-quick-chat/-/paseo-quick-chat-0.2.0.tgz",
-    "integrity": "sha512-9LPz9hF4qzfKpsUdSmw2bHAB/WkMSuA7PzlGzU/Xal9ZHNFPrZXw0tWOI0YykdPJHJlfUrtOuK7aX5eUu6r8cQ=="
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/@5h0ov/paseo-quick-chat/-/paseo-quick-chat-0.3.0.tgz",
+    "integrity": "sha512-EadBYGtGVYcUuPyH7edCOplxQxFZ0Vnofw8FlpA8RznNY1ON7dxpSdhudoUKgqCYVfGR3VrIhHtk04+lvE3pLw=="
   },
   "repository": {
     "url": "https://github.com/5h0ov/paseo-quick-chat",
-    "commit": "430e9241634f6f5751b942700a911887329f4938"
+    "commit": "95662d55d526e28c466c287caef15bb39eb32709"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,33 @@
   "submittedAt": "2026-11-20T16:06:07Z",
   "submittedBy": "5h0ov",
   "publishedAt": "2026-11-20T16:06:07Z",
-  "reviewedAt": "2026-11-20T16:06:07Z"
+  "reviewedAt": "2026-12-05T14:29:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4582",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 0.2.0 and 0.3.0 npm tarballs match both pins and npm metadata."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The release ships readable TypeScript and has no install or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-instructions",
+        "label": "Agent instructions",
+        "summary": "Adds a short no-project note when a Quick Chat session opens if the setting is enabled."
+      },
+      {
+        "id": "cap.transcript",
+        "label": "Chat transfer",
+        "summary": "Sends the conversation as text to a new agent when you connect a Quick Chat to a project."
+      }
+    ]
+  }
 }

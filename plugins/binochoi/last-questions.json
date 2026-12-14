@@ -1,0 +1,54 @@
+{
+  "id": "binochoi/last-questions",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-last-questions",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/paseo-last-questions/-/paseo-last-questions-0.1.0.tgz",
+    "integrity": "sha512-8y1Fc2Qz+r2SI+QkKnciA1N2mQLq77Ac8vL57vHAON1uFZXYapui3NzHZv6T3ojPBOzY8/GPUSY8Nv9DYu9m1A=="
+  },
+  "repository": {
+    "url": "https://github.com/binochoi/paseo-last-questions"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T04:09:42Z",
+  "submittedBy": "binochoi",
+  "publishedAt": "2026-12-07T04:09:42Z",
+  "reviewedAt": "2026-12-07T04:09:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4717",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball matches its pinned SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package declares no production dependencies or preparation commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The published package ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.history",
+        "label": "Conversation history",
+        "summary": "Reads the messages you sent in the current conversation and caches them in memory to show previous questions.",
+        "details": "index.server.ts pages through the Paseo user-message timeline and returns text and message IDs to the plugin client."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "kevinvandijk/paseo-entire",
+  "artifact": {
+    "kind": "npm",
+    "package": "@kevinvandijk/paseo-entire",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/@kevinvandijk/paseo-entire/-/paseo-entire-0.1.0.tgz",
+    "integrity": "sha512-8T1OtXgTisOE+JSpK9iIu2fbORWdEGDfnwwd/LIWK3Y7OpMhZvFVNexvF16qiIyWTvcxZRQlEVFWsB4A+pmT8Q=="
+  },
+  "repository": {
+    "url": "https://github.com/kevinvandijk/paseo-entire"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-04T16:29:08Z",
+  "submittedBy": "kevinvandijk",
+  "publishedAt": "2026-12-05T20:07:52Z",
+  "reviewedAt": "2026-12-05T20:07:52Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4492",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "external-cli",
+        "summary": "The review requires an existing Entire setup, whose hooks and provider behavior depend on your repository and provider configuration."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The tarball matches the pinned npm SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The release declares no production dependencies or preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Review commands",
+        "summary": "Runs Entire or a command you configure in the workspace checkout and follows the review processes."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local review data",
+        "summary": "Reads Entire results, Git metadata and reviewer session logs to display progress and findings."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Review environment",
+        "summary": "Passes configured provider authentication to the review command."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent handoff",
+        "summary": "Sends findings to an agent you choose, and asks for confirmation if the send requires interrupting it."
+      }
+    ]
+  }
+}

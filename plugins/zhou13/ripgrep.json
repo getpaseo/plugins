@@ -1,0 +1,53 @@
+{
+  "id": "zhou13/ripgrep",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zhou13/paseo-ripgrep.git",
+    "commit": "38ae8e6ab51dee281b4cbb8cd707c95a6e951771"
+  },
+  "repository": {
+    "url": "https://github.com/zhou13/paseo-ripgrep",
+    "commit": "38ae8e6ab51dee281b4cbb8cd707c95a6e951771"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-05T12:09:47Z",
+  "submittedBy": "zhou13",
+  "publishedAt": "2026-12-05T12:09:47Z",
+  "reviewedAt": "2026-12-05T12:09:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4515",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The requested Git commit matches the pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The npm lock fixes all three runtime packages, and preparation disables lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local search command",
+        "summary": "Runs the installed ripgrep executable on the daemon host.",
+        "details": "server/ripgrep.ts supplies query and flags as separate arguments, disables ripgrep configuration and sets a search deadline."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace search",
+        "summary": "Streams matching lines from workspace files to your Paseo client and follows symbolic links when you enable that option."
+      }
+    ]
+  }
+}

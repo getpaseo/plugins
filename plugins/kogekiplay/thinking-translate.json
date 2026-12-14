@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-thinking-translate.git",
-    "commit": "359a63680ebec8dc85884d122bb68da3b01161b5",
-    "tag": "v0.1.5"
+    "commit": "985bc14a4ea82bc5bb7568d2e23eb3f8b03432c0",
+    "tag": "v0.1.6"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-thinking-translate",
-    "commit": "359a63680ebec8dc85884d122bb68da3b01161b5"
+    "commit": "985bc14a4ea82bc5bb7568d2e23eb3f8b03432c0"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-23T04:03:16Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:03:16Z",
-  "reviewedAt": "2026-12-03T02:20:00Z",
+  "reviewedAt": "2026-12-06T06:01:15Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4163",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4627",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 359a636 matches tag v0.1.5 and descends from the previously listed v0.1.4."
+        "summary": "The pinned commit matches tag v0.1.6."
       },
       {
         "id": "dependencies",

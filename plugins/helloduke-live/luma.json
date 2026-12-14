@@ -1,0 +1,49 @@
+{
+  "id": "helloduke-live/luma",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/helloduke-live/paseo-luma.git",
+    "commit": "d742b8a23416c0917a3516cebf1fe191e15aff41"
+  },
+  "repository": {
+    "url": "https://github.com/helloduke-live/paseo-luma",
+    "commit": "d742b8a23416c0917a3516cebf1fe191e15aff41"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-05T05:39:26Z",
+  "submittedBy": "helloduke-live",
+  "publishedAt": "2026-12-05T06:01:11Z",
+  "reviewedAt": "2026-12-07T12:08:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4757",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The install pin matches the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The client uses host libraries and requires no installation scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-directory",
+        "label": "Agent directory",
+        "summary": "Reads agent and workspace metadata to place and animate its composer button.",
+        "details": "index.client.tsx subscribes to the host agent directory, and client/luma-button.tsx uses agent status."
+      }
+    ]
+  }
+}

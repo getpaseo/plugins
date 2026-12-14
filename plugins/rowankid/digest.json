@@ -1,0 +1,57 @@
+{
+  "id": "rowankid/digest",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/rowankid/paseo-digest.git",
+    "commit": "d7f3100fabd874d0f3568a06e84a1be638a1e466"
+  },
+  "repository": {
+    "url": "https://github.com/rowankid/paseo-digest",
+    "commit": "d7f3100fabd874d0f3568a06e84a1be638a1e466"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-04T10:11:24Z",
+  "submittedBy": "rowankid",
+  "publishedAt": "2026-12-04T12:01:37Z",
+  "reviewedAt": "2026-12-04T12:01:37Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4435",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the Git tree at commit d7f3100f on rowankid/paseo-digest, the repository's main branch at review time."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step; package.json has only development dependencies, and the code imports only Paseo host modules, zod, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests, runs no subprocesses, writes no files and has no eval or dynamic code loading."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Chat history",
+        "summary": "Reads the recent timeline of the agent you open in the Results panel and sends a short summary to the app.",
+        "details": "server/digest.ts reads up to 60 projected timeline entries (200 at most) through paseo.agents timeline refetch, and one canonical entry when you open a step, capped at 128 KB. It never writes to the agent."
+      }
+    ]
+  }
+}

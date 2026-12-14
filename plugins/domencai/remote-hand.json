@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/DomenCai/paseo-remote-hand.git",
-    "commit": "8294dc19a1a58199b5bb4817eb714938b0195e0a",
-    "tag": "v0.2.1"
+    "commit": "9cb45142dda47949cfcf58d08bdf73c7c21cf5b2",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/DomenCai/paseo-remote-hand",
-    "commit": "8294dc19a1a58199b5bb4817eb714938b0195e0a"
+    "commit": "9cb45142dda47949cfcf58d08bdf73c7c21cf5b2"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T14:03:16Z",
   "submittedBy": "DomenCai",
   "publishedAt": "2026-11-25T14:03:16Z",
-  "reviewedAt": "2026-12-03T06:20:00Z",
+  "reviewedAt": "2026-12-11T14:04:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4198",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5325",
     "platforms": [
       "desktop",
       "web",
@@ -32,12 +32,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 8294dc1 is the commit tagged v0.2.1 and descends from the previously reviewed v0.2.0."
+        "summary": "Pinned commit 9cb4514 is tagged v0.4.1 and was inspected at that exact tree."
       },
       {
         "id": "dependencies",
         "summary": "Installs production dependencies with npm ci from a lockfile that resolves only to the npm registry with integrity hashes, and skips install scripts.",
-        "details": "Build is npm ci --omit=dev --ignore-scripts; package.json and package-lock.json are unchanged since v0.2.0."
+        "details": "Build is npm ci --omit=dev --ignore-scripts; v0.4.0 adds smol-toml, undici and yaml."
       },
       {
         "id": "obfuscation",
@@ -46,6 +46,11 @@
       {
         "id": "network",
         "summary": "Connects only to the configured relay with end-to-end encryption, and downloads the optional EasyTier binary only after the user opts in, checking pinned SHA-256 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.4.1 groups mirror conversations into shared projects, retries a mirror manifest read once over the relay, and adds MCP and Skills scan status to settings.",
+        "details": "Reviewed diff v0.4.0..v0.4.1: server/brain/mirror-project.ts (addProject/renameProject on the local daemon client), server/direct/selected-port.ts, server/hand-capabilities.ts. No dependency, manifest or lockfile changes."
       }
     ],
     "capabilities": [
@@ -72,6 +77,24 @@
         "label": "Optional binary download",
         "summary": "Downloads the EasyTier networking binary for direct connections only after the user turns that on.",
         "details": "server/direct/easytier-binary.ts verifies the archive against SHA-256 values pinned in server/direct/easytier-release.ts."
+      },
+      {
+        "id": "cap.mirror",
+        "label": "Mirror sessions",
+        "summary": "When you choose a mirror session, syncs the worktree's text files to the brain and writes the agent's edits back to this computer.",
+        "details": "server/mirror/sync/source.ts scans with Git ignore rules, does not follow symlinks outside the root and skips binaries; files not ignored by Git (including .env) are synced. Turn off Allow mirror to stop it."
+      },
+      {
+        "id": "cap.hand-tools",
+        "label": "Image viewing and Paseo CLI",
+        "summary": "Lets the remote agent view images and, at the full level, run Paseo CLI commands on this computer.",
+        "details": "hand_view runs sips or ImageMagick with fixed arguments (server/hand-tools/view.ts); hand_paseo passes an allow-listed argv to the paseo CLI without a shell (server/hand-tools/paseo.ts) and in restricted mode allows only provider ls and provider models."
+      },
+      {
+        "id": "cap.mcp-proxy",
+        "label": "MCP tool proxy",
+        "summary": "At full access, lets the remote agent call tools on MCP servers the user configured on this computer, using credentials kept here.",
+        "details": "server/mcp-client.ts connects over Streamable HTTP, takes auth from environment variables or a user-configured helper command, and refuses redirects and blocked addresses."
       }
     ]
   }

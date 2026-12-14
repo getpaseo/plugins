@@ -1,0 +1,60 @@
+{
+  "id": "jinolacson/clickup-tasks",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jinolacson/paseo-clickup-tasks.git",
+    "commit": "32fac42dc4bc4a72e2f89525ad7aa11f87223c30"
+  },
+  "repository": {
+    "url": "https://github.com/jinolacson/paseo-clickup-tasks",
+    "commit": "32fac42dc4bc4a72e2f89525ad7aa11f87223c30"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T06:01:56Z",
+  "submittedBy": "jinolacson",
+  "publishedAt": "2026-12-14T06:01:56Z",
+  "reviewedAt": "2026-12-14T06:01:56Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4973",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The record pins commit 32fac42 of the author repository, which is the current main commit named in the author comment."
+      },
+      {
+        "id": "dependencies",
+        "summary": "package.json lists only development and host-provided dependencies, has no install or lifecycle scripts, and package-lock.json resolves every entry from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript with no bundled or minified code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "ClickUp API requests",
+        "summary": "Sends your ClickUp personal token to api.clickup.com to read lists, tasks and comments.",
+        "details": "server/clickup.ts sets the Authorization header on fetch to https://api.clickup.com/api/v2 only. All calls are GET requests."
+      },
+      {
+        "id": "cap.media",
+        "label": "ClickUp file downloads",
+        "summary": "Downloads images and videos attached to tasks from ClickUp-owned hosts and sends the token to those hosts.",
+        "details": "fetchMedia in server/clickup.ts accepts https URLs on clickup.com and clickup-attachments.com (anchored hostname check), follows up to 5 redirects only to those hosts, and limits files to 8 MB (images) and 40 MB (videos)."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Token storage",
+        "summary": "Stores the token in Paseo plugin settings and falls back to the CLICKUP_TOKEN environment variable when none is saved.",
+        "details": "getConfig in server/clickup.ts reads settings, then process.env.CLICKUP_TOKEN. The value is only used as the ClickUp Authorization header."
+      }
+    ]
+  }
+}

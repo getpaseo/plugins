@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sm1ee/paseo-session-recovery.git",
-    "commit": "16ba577b735b53c0f099fb4db0e0ce15872757cd",
-    "tag": "v0.6.15"
+    "commit": "ab103e3899322043ec2372da127508555a7e2e6f",
+    "tag": "v0.6.16"
   },
   "repository": {
     "url": "https://github.com/sm1ee/paseo-session-recovery",
-    "commit": "16ba577b735b53c0f099fb4db0e0ce15872757cd"
+    "commit": "ab103e3899322043ec2372da127508555a7e2e6f"
   },
   "categories": [
     "daemon-management",
@@ -18,5 +18,35 @@
   "submittedAt": "2026-10-19T23:31:19Z",
   "submittedBy": "sm1ee",
   "publishedAt": "2026-10-20T01:04:16Z",
-  "reviewedAt": "2026-10-29T22:10:26Z"
+  "reviewedAt": "2026-12-07T16:02:37.957Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4828",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git tag matches the exact reviewed commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The changed code is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Session data",
+        "summary": "Reads provider session history and resumes eligible interrupted sessions.",
+        "details": "Claude schedule summaries come from the selected transcript. Automatic recovery checks usage reports before sending a turn. An optional manually built companion hooks one hash-checked Paseo provider module."
+      }
+    ]
+  }
 }

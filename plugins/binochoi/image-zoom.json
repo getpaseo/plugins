@@ -1,0 +1,47 @@
+{
+  "id": "binochoi/image-zoom",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/binochoi/paseo-image-zoom.git",
+    "commit": "4842b7bd4e2cea24b201e9674fcb6981bcf82ea4"
+  },
+  "repository": {
+    "url": "https://github.com/binochoi/paseo-image-zoom",
+    "commit": "4842b7bd4e2cea24b201e9674fcb6981bcf82ea4"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T02:01:32Z",
+  "submittedBy": "binochoi",
+  "publishedAt": "2026-12-07T02:01:32Z",
+  "reviewedAt": "2026-12-07T02:01:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4726",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the submitted commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no installed runtime dependencies or preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat-images",
+        "label": "Chat images",
+        "summary": "Opens displayed images in a local viewer when clicked.",
+        "details": "The browser loads the existing image URLs for the viewer and thumbnails."
+      }
+    ]
+  }
+}

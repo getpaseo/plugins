@@ -1,0 +1,61 @@
+{
+  "id": "lwan-build/pillar-tabs",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lwan-build/paseo-plugins.git",
+    "commit": "cb710289dc1bed8b9cee0a2ca4634bb3056c443a",
+    "pluginPath": "pillar-tabs"
+  },
+  "repository": {
+    "url": "https://github.com/lwan-build/paseo-plugins",
+    "commit": "cb710289dc1bed8b9cee0a2ca4634bb3056c443a"
+  },
+  "categories": [
+    "sidebar",
+    "themes"
+  ],
+  "submittedAt": "2026-12-14T12:04:41Z",
+  "submittedBy": "Vivian-LWAN",
+  "publishedAt": "2026-12-14T12:04:41Z",
+  "reviewedAt": "2026-12-14T12:04:41Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5117",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the reviewed Git commit and plugin path."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source, no obfuscation detected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only development dependencies, all with a lockfile resolved from the npm registry; no install or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-metadata",
+        "label": "Agent metadata",
+        "summary": "Stores Read later bookmarks and handoff attention state on agent metadata.",
+        "details": "index.server.ts calls paseo.agents.ref(id).setMetadata for pillar-tabs.handoffAttention from agent.turn hooks."
+      },
+      {
+        "id": "cap.hooks",
+        "label": "Agent hooks",
+        "summary": "Listens to agent permission and turn hooks to show status dots.",
+        "details": "agent.permission.before/after, agent.turn.before/after and agent.close.after in index.server.ts."
+      }
+    ]
+  }
+}

@@ -47,7 +47,8 @@ function withCheckout<T>(
     const path = resolve(directory, artifact.pluginPath ?? ".");
     if (!existsSync(path)) throw new AuthorError(`The release has no plugin directory at ${artifact.pluginPath}. Correct the folder in Source or publish a release containing it.`);
     const plugin = realpathSync(path);
-    if (relative(directory, plugin).startsWith(".."))
+    // Compare real paths: on macOS the temp folder is itself a symlink (/var -> /private/var).
+    if (relative(realpathSync(directory), plugin).startsWith(".."))
       throw new AuthorError("The plugin directory points outside the repository. Replace the directory link with the plugin files and publish a new release.");
     const manifest = readOptional(plugin, "paseo-plugin.json");
     if (manifest === null) throw new AuthorError("The release does not contain paseo-plugin.json in the plugin directory. Add the manifest and publish a new release, or correct the folder in Source.");
@@ -57,6 +58,18 @@ function withCheckout<T>(
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+}
+
+/** Resolve a remote repository's default branch commit (`HEAD`). Intake never calls this. */
+function resolveDefaultBranch(remote: string): { commit: string } {
+  const output = run("git", ["ls-remote", "--", remote, "HEAD"]);
+  const commit = output
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => line.split("\t"))
+    .find(([, name]) => name === "HEAD")?.[0];
+  if (!commit) throw new AuthorError(`Default branch HEAD was not found in ${remote}.`);
+  return { commit };
 }
 
 /** Resolve a reviewer's selected ref. Intake never calls this. */
@@ -74,6 +87,18 @@ function resolveGitRef(remote: string, ref: string): { commit: string; tag?: str
   return { commit, ...(!refs.has(branch) ? { tag: tag.slice("refs/tags/".length) } : {}) };
 }
 
+export function gitRecordId(remoteUrl: string, pluginPath?: string, slug?: string): string {
+  const match = /^https:\/\/github\.com\/([a-zA-Z0-9-]+)\/([\w.-]+)$/.exec(remoteUrl);
+  if (!match) throw new Error("Use a GitHub repository URL");
+  const owner = match[1].toLowerCase();
+  if (slug?.includes("/") && !slug.startsWith(`${owner}/`))
+    throw new Error("ID owner must match repository owner");
+  const resolvedSlug =
+    slug?.split("/").at(-1) ??
+    deriveId(pluginPath?.split("/").at(-1) ?? match[2].toLowerCase());
+  return `${owner}/${resolvedSlug}`;
+}
+
 export function pinGit(input: {
   source: string;
   slug?: string;
@@ -82,6 +107,10 @@ export function pinGit(input: {
   submittedBy?: string;
   commit?: string;
   ref?: string;
+  submittedAt?: string;
+  publishedAt?: string;
+  now?: string;
+  listing?: PluginRecord["listing"];
 }): PluginRecord {
   const source = parseSubmissionSource(input.source);
   if (source.kind !== "git") throw new Error("Use a GitHub repository source");
@@ -89,33 +118,30 @@ export function pinGit(input: {
     throw new Error("Conflicting plugin paths");
   const pluginPath = source.pluginPath ?? input.pluginPath;
   const remote = source.source;
-  const match = /^https:\/\/github\.com\/([a-zA-Z0-9-]+)\/([\w.-]+)$/.exec(remote);
-  if (!match) throw new Error("Use a GitHub repository URL");
-  const owner = match[1].toLowerCase();
-  if (input.slug?.includes("/") && !input.slug.startsWith(`${owner}/`))
-    throw new Error("ID owner must match repository owner");
-  const slug =
-    input.slug?.split("/").at(-1) ??
-    deriveId(pluginPath?.split("/").at(-1) ?? match[2].toLowerCase());
+  const id = gitRecordId(remote, pluginPath, input.slug);
+  const selectedRef = input.ref ?? source.ref;
   const pin = input.commit !== undefined
     ? { commit: input.commit }
-    : resolveGitRef(`${remote}.git`, input.ref ?? source.ref ?? "main");
+    : selectedRef !== undefined
+      ? resolveGitRef(`${remote}.git`, selectedRef)
+      : resolveDefaultBranch(`${remote}.git`);
   const artifact = parseArtifact({
     kind: "git",
     remote: `${remote}.git`,
     ...pin,
     pluginPath,
   });
-  const now = recordTime();
+  const now = input.now ?? recordTime();
   const record: PluginRecord = {
-    id: `${owner}/${slug}`,
+    id,
     artifact,
     repository: { url: remote, commit: pin.commit },
     categories: input.categories,
-    submittedAt: now,
+    submittedAt: input.submittedAt ?? now,
     ...(input.submittedBy ? { submittedBy: input.submittedBy } : {}),
-    publishedAt: now,
+    publishedAt: input.publishedAt ?? now,
     reviewedAt: now,
+    ...(input.listing ? { listing: input.listing } : {}),
   };
   withGitArtifact(record, () => undefined);
   return record;

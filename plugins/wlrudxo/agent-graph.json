@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlrudxo/paseo-agent-graph.git",
-    "commit": "248c865f150037a115fd22a8c24bc023c52b741d",
-    "tag": "v0.2.1"
+    "commit": "97f45163f694f9548740ae1c8b3b61a6d4e25ec5",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/wlrudxo/paseo-agent-graph",
-    "commit": "248c865f150037a115fd22a8c24bc023c52b741d"
+    "commit": "97f45163f694f9548740ae1c8b3b61a6d4e25ec5"
   },
   "categories": [
     "orchestration",
@@ -17,5 +17,47 @@
   "submittedAt": "2026-12-01T04:00:12Z",
   "submittedBy": "wlrudxo",
   "publishedAt": "2026-12-01T06:05:24Z",
-  "reviewedAt": "2026-12-01T08:03:27Z"
+  "reviewedAt": "2026-12-14T04:45:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4896",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.3.0 resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only host-provided and development dependencies with a lockfile, no lifecycle scripts, and the dependency set is unchanged from v0.2.1."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable source with a vendored d3-force bundle that carries its license."
+      },
+      {
+        "id": "changes",
+        "summary": "The release shares graph positions, zoom and pan across panels on one host, and adds a reference width indicator, model tiers and an unread indicator."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.browser-storage",
+        "label": "Browser storage",
+        "summary": "Stores node positions, zoom, pan and a reference panel width in browser local storage.",
+        "details": "client/shared-view.js and client/width-guide.js use localStorage keys prefixed paseo-agent-graph, with a per-host key for the shared view."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Reads agent metadata from the selected host and can archive sessions you choose from the node menu.",
+        "details": "server/archive.ts handles the archive action, and client/metadata.ts lists agents through the Paseo client."
+      }
+    ]
+  }
 }

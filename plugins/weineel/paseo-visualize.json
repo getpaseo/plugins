@@ -1,0 +1,71 @@
+{
+  "id": "weineel/paseo-visualize",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/weineel/paseo-visualize.git",
+    "commit": "9041fd7b89e6dc45c209a894a7f46ee16b7f25b7"
+  },
+  "repository": {
+    "url": "https://github.com/weineel/paseo-visualize",
+    "commit": "9041fd7b89e6dc45c209a894a7f46ee16b7f25b7"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T14:15:38Z",
+  "submittedBy": "weineel",
+  "publishedAt": "2026-12-14T08:10:50Z",
+  "reviewedAt": "2026-12-14T08:10:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4479",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Plugin tree was read at the pinned commit 9041fd7b89e6dc45c209a894a7f46ee16b7f25b7."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No build command and no runtime dependencies, the lockfile lists only development packages from the npm registry."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Source is readable TypeScript with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Reads HTML files on the daemon",
+        "summary": "Checks referenced HTML files against the agent workspace and directories added in settings.",
+        "details": "server/preview.ts resolves the real path and requires it inside an allowed root, a regular .html file, readable, and under 1 MB. Files outside are reported as outside."
+      },
+      {
+        "id": "cap.writes",
+        "label": "Stores renderer rules",
+        "summary": "Saves rules and generated preview HTML under the plugin data directory on the daemon.",
+        "details": "server/rule-store.ts and server/preview.ts write atomically under PASEO_HOME/paseo-visualize with mode 0600 files."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Adds tools that let an agent read and save renderer rules when the user enables tool injection.",
+        "details": "visualize_rules and visualize_save_rule in index.server.ts; responses can contain renderer HTML."
+      },
+      {
+        "id": "cap.external-navigation",
+        "label": "Opened HTML can navigate",
+        "summary": "HTML opens only when the user chooses Open in Paseo, in Paseo's file panel, where the document can navigate its frame to an external URL on desktop and web.",
+        "details": "The plugin renders no HTML inline. The overview discloses this behavior."
+      }
+    ]
+  }
+}

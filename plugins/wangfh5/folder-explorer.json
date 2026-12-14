@@ -1,0 +1,58 @@
+{
+  "id": "wangfh5/folder-explorer",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wangfh5/paseo-folder-explorer.git",
+    "commit": "c0e8bae84309687b38e0a851656a0967b1e31aa3"
+  },
+  "repository": {
+    "url": "https://github.com/wangfh5/paseo-folder-explorer",
+    "commit": "c0e8bae84309687b38e0a851656a0967b1e31aa3"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-09T14:02:32Z",
+  "submittedBy": "wangfh5",
+  "publishedAt": "2026-12-09T14:02:32Z",
+  "reviewedAt": "2026-12-09T14:02:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5113",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git commit exists and the record pins it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has only development dependencies, so nothing is installed at runtime."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Folder browsing",
+        "summary": "Lists and searches folders on the daemon host, read-only.",
+        "details": "server/folders.ts uses readdir and stat only; it never writes, renames or deletes."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Open in editor",
+        "summary": "Starts your chosen editor or file manager on the host when you ask.",
+        "details": "openLocal in server/folders.ts spawns open, xdg-open or a fixed editor command with the path as one argument and no shell."
+      }
+    ]
+  }
+}

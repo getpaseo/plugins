@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.7.2",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.7.2.tgz",
-    "integrity": "sha512-Ds9KEN5gCyC/ld8h2WJkEwyke+E1ShexKgEvvqm4Bk09jswCTi61MKsgTnX5noPQHlrqfLgyFRF4YVrildJabg=="
+    "version": "2.7.4",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.7.4.tgz",
+    "integrity": "sha512-n/pzXHYW37tStg+GrhqFhw7Vx0TH4ewVhFpjZ38k+9LRtysOH5/ulojBYXM+oRzjyTfoE3B/2jaHXytnGVZZ5w=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "613838949ad5b4cd73c4ddd23c09bc67e66eb4b8"
+    "commit": "43f08ec68bc56a0c6aac57facc593e47eb29554b"
   },
   "categories": [
     "workspaces",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-08T14:12:00Z",
+  "reviewedAt": "2026-12-09T02:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4964",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5018",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.7.1 and 2.7.2 tarballs match the registry pins and npm SHA-512 metadata."
+        "summary": "The 2.7.4 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",

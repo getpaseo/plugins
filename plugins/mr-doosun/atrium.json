@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "7489ed165c90c2be586a044ff7ed6dea35ae34ce",
-    "tag": "v0.27.0"
+    "commit": "7cb641f2675b9675b6be2577d6d06f4a92cea108",
+    "tag": "v0.29.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "7489ed165c90c2be586a044ff7ed6dea35ae34ce"
+    "commit": "7cb641f2675b9675b6be2577d6d06f4a92cea108"
   },
   "categories": [
     "sidebar",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-12T14:40:00Z",
+  "reviewedAt": "2026-12-13T14:02:56Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.27.0 resolves to the pinned commit 7489ed1, which descends from the previous pin v0.22.0."
+        "summary": "Tag v0.29.0 resolves to the pinned commit 7cb641f, which descends from the previous pin v0.27.0."
       },
       {
         "id": "dependencies",
@@ -41,8 +41,8 @@
       },
       {
         "id": "changes",
-        "summary": "Adds a provider catalog and quota view for team planning, more cautious team archive and cleanup checks, a background-run stop control and a refreshed description; it adds no network access, new dependencies or credential reads.",
-        "details": "Compared v0.22.0 and v0.27.0 (about 70 non-test source files). New server code in server/team/provider-usage.ts runs the public paseo usage ls --json command to read the daemon quota cache; server/team/archive.ts and cleanup.ts add refusals before archiving descendants or removing team worktrees. package.json and the lockfile change only the version."
+        "summary": "Shows General as a docked bottom panel with clearance for Paseo's floating buttons on iOS and Android, shows only running subagents, and counts hidden subagents on folded parents; it adds no network access, dependencies or credential reads.",
+        "details": "Compared v0.27.0 and v0.29.0 (16 files). Changes are in client/chat.tsx, nested-sidebar.tsx, subagent-rows*.ts(x), tokens.ts and strings, plus tests and docs. No server code, manifest or dependency changes; package.json and the lockfile change only the version."
       }
     ],
     "capabilities": [
@@ -88,6 +88,6 @@
         "details": "server/team/operations.ts and sessions.ts call the Paseo SDK; sessions.ts runs the paseo CLI (inspect, stop) by argv with no shell; cleanup.ts runs read-only git commands and fails closed on unknown state."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5452"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5532"
   }
 }

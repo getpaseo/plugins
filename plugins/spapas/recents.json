@@ -1,0 +1,48 @@
+{
+  "id": "spapas/recents",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/spapas/paseo-recents.git",
+    "commit": "11fbc835d15621858513486e649a5fee06bd395e"
+  },
+  "repository": {
+    "url": "https://github.com/spapas/paseo-recents",
+    "commit": "11fbc835d15621858513486e649a5fee06bd395e"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T14:02:37Z",
+  "submittedBy": "spapas",
+  "publishedAt": "2026-12-13T14:02:37Z",
+  "reviewedAt": "2026-12-13T14:02:37Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5538",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 11fbc83, the head of the author's master branch at review time."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build commands; only host-provided and development packages are listed."
+      },
+      {
+        "id": "behavior",
+        "summary": "Client-only UI that reads workspaces already cached in the app; no network, file, subprocess or credential access.",
+        "details": "Read index.client.tsx and every file under client/; they import only react, react-native and @getpaseo/plugin."
+      }
+    ],
+    "capabilities": []
+  }
+}

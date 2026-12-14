@@ -1,0 +1,64 @@
+{
+  "id": "evative7/webhook-notify",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-webhook-notify",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/paseo-webhook-notify/-/paseo-webhook-notify-0.1.0.tgz",
+    "integrity": "sha512-i5grTbp2rAHiGAEoQ6mm4emKaEvsvg3qLzZb3OYVz3b/o1kDjIYhXwa8bOP2/FmahSi1kxOVmPZ6CNnwYaLDqg=="
+  },
+  "repository": {
+    "url": "https://github.com/EvATive7/paseo-webhook-notify"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-09T16:01:56Z",
+  "publishedAt": "2026-12-14T12:05:27Z",
+  "reviewedAt": "2026-12-14T12:05:27Z",
+  "submittedBy": "EvATive7",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The paseo-webhook-notify 0.1.0 npm tarball matches the pinned SHA-512 and npm's published integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or lifecycle scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Outgoing HTTP requests",
+        "summary": "Sends HTTP(S) requests to the webhook addresses you configure when selected agent or workspace events happen.",
+        "details": "server/http.ts calls fetch with redirect: \"manual\"; rejects non-HTTP(S) URLs and URLs with embedded credentials; retries only on network errors, timeouts and 5xx."
+      },
+      {
+        "id": "cap.data",
+        "label": "Event data in requests",
+        "summary": "Request templates can include agent replies, questions, permission details, workspace names, paths and hostnames."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Stored settings",
+        "summary": "Keeps targets, including any authentication headers you enter, as plain settings on the daemon host."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5128"
+  }
+}

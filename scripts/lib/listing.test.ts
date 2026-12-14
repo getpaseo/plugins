@@ -40,7 +40,7 @@ const record: PluginRecord = {
 test("publication preserves author, overview, and review dates", async () => {
   const client: NpmClient = {
     async packument() { return { name: doc.name, "dist-tags": { latest: doc.version }, versions: { [doc.version]: doc }, time: {} }; },
-    async file(_name, _version, path) { return path === "paseo-plugin.json" ? '{"name":"Dracula"}' : null; },
+    async file(_name, _version, path) { return path === "paseo-plugin.json" ? '{"id":"dracula","name":"Dracula"}' : null; },
     async files() { return []; },
     async provenance() { return null; },
     async tarball() { throw new Error("Not needed"); },
@@ -58,7 +58,7 @@ test("publication preserves author, overview, and review dates", async () => {
 test("publication keeps the first listing time when a later review updates the plugin", async () => {
   const client: NpmClient = {
     async packument() { return { name: doc.name, "dist-tags": { latest: doc.version }, versions: { [doc.version]: doc }, time: {} }; },
-    async file(_name, _version, path) { return path === "paseo-plugin.json" ? "{}" : null; },
+    async file(_name, _version, path) { return path === "paseo-plugin.json" ? '{"id":"dracula"}' : null; },
     async files() { return []; },
     async provenance() { return null; },
     async tarball() { throw new Error("Not needed"); },

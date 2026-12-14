@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/babo-jeonguk/paseo-usage-auto-resume.git",
-    "commit": "bb43eea234f2cc666b974be9104fad6c3562adf5",
-    "tag": "v1.4.4"
+    "commit": "4314d20459fb4f374e038c45e29934b214cfb9c4",
+    "tag": "v1.4.5"
   },
   "repository": {
     "url": "https://github.com/babo-jeonguk/paseo-usage-auto-resume",
-    "commit": "bb43eea234f2cc666b974be9104fad6c3562adf5"
+    "commit": "4314d20459fb4f374e038c45e29934b214cfb9c4"
   },
   "categories": [
     "orchestration",
@@ -18,16 +18,16 @@
   "submittedAt": "2026-10-12T13:08:46Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-12T13:43:14Z",
-  "reviewedAt": "2026-12-08T08:20:00Z",
+  "reviewedAt": "2026-12-12T20:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4915",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5472",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v1.4.4 Git tag matches the pinned commit."
+        "summary": "The v1.4.5 Git tag matches the pinned commit."
       },
       {
         "id": "dependencies",
@@ -35,7 +35,7 @@
       },
       {
         "id": "update-diff",
-        "summary": "v1.4.3 to v1.4.4 only changes how the conversation panel scrolls; no new network, process or storage behavior."
+        "summary": "v1.4.4 to v1.4.5 only widens the startup scan to closed agents with a saved limit error and refreshes the screen on reconnect; no new network, process or storage behavior."
       }
     ],
     "capabilities": [

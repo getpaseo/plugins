@@ -1,0 +1,74 @@
+{
+  "id": "assistedly-inc/scoped-inventory",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Assistedly-Inc/paseo-scoped-inventory.git",
+    "commit": "fac9cfd5361e7fa575d5cbd1873f3a53cb7c1500"
+  },
+  "repository": {
+    "url": "https://github.com/Assistedly-Inc/paseo-scoped-inventory",
+    "commit": "fac9cfd5361e7fa575d5cbd1873f3a53cb7c1500"
+  },
+  "categories": [
+    "daemon-management",
+    "utils"
+  ],
+  "submittedAt": "2026-12-08T14:10:21Z",
+  "submittedBy": "JoshFialkoff",
+  "publishedAt": "2026-12-08T14:10:21Z",
+  "reviewedAt": "2026-12-08T14:10:21Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4963",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.1.0 tag resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step and no runtime dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All code is readable TypeScript and shell."
+      },
+      {
+        "id": "user-control",
+        "summary": "The plugin is inactive until an operator writes a private policy file naming the workspaces."
+      },
+      {
+        "id": "overview",
+        "summary": "The author OVERVIEW.md states the setup and the isolation requirement."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "SSH inventory call",
+        "summary": "For selected workspaces, runs ssh-keygen and ssh to fetch a sanitized Docker service snapshot over a one-minute SSH certificate.",
+        "details": "server/ssh.ts uses execFile with argument arrays, a fixed host key file, and a forced remote command that only prints the snapshot."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tool and isolation",
+        "summary": "Adds a read-only inventory tool to selected workspaces and wraps their agents in an operator-configured isolation launcher.",
+        "details": "index.server.ts hooks agent.open.before, and disables host terminals and workspace commands in selected workspaces. The launcher must be root-owned (server/policy.ts)."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Policy file",
+        "summary": "Reads one operator policy file in the plugin data folder.",
+        "details": "server/policy.ts requires an owner-only regular file under 16 KB and refuses symlinks."
+      }
+    ]
+  }
+}

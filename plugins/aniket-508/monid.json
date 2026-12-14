@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Aniket-508/monid-paseo-plugin.git",
-    "commit": "5e653794034c9e2be8c1ca342cf8da7bf113e58d"
+    "commit": "bf2d2aa8e754f9ae90ef5a0a1e26420ac7d2cfef",
+    "tag": "v0.2.2"
   },
   "repository": {
     "url": "https://github.com/Aniket-508/monid-paseo-plugin",
-    "commit": "5e653794034c9e2be8c1ca342cf8da7bf113e58d"
+    "commit": "bf2d2aa8e754f9ae90ef5a0a1e26420ac7d2cfef"
   },
   "categories": [
     "orchestration",
@@ -16,18 +17,18 @@
   "submittedAt": "2026-12-06T12:17:05Z",
   "submittedBy": "Aniket-508",
   "publishedAt": "2026-12-06T18:11:07Z",
-  "reviewedAt": "2026-12-06T18:11:07Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/Aniket-508/monid-paseo-plugin/5e653794034c9e2be8c1ca342cf8da7bf113e58d/assets/flow-board.png",
-      "https://raw.githubusercontent.com/Aniket-508/monid-paseo-plugin/5e653794034c9e2be8c1ca342cf8da7bf113e58d/assets/rich-results.png"
-    ]
-  },
+  "reviewedAt": "2026-12-07T14:09:30Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4655",
-    "notes": [],
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4692",
+    "notes": [
+      {
+        "id": "opencode-version",
+        "summary": "The OpenCode MCP policy was checked against OpenCode 2.1.2.",
+        "details": "The planner uses an empty global config directory and a deny policy. Other OpenCode versions and managed host policies were outside verification."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
@@ -39,7 +40,7 @@
       },
       {
         "id": "planning",
-        "summary": "The Flow planner receives an empty model tool catalog and validates the proposed endpoints."
+        "summary": "The planner disables agent tools and validates proposed endpoints before execution."
       },
       {
         "id": "approval",
@@ -49,8 +50,8 @@
     "capabilities": [
       {
         "id": "cap.subprocesses",
-        "label": "Monid and OMP commands",
-        "summary": "Calls the separately installed Monid and OMP CLIs with argument arrays."
+        "label": "Local CLI commands",
+        "summary": "Calls the installed Monid CLI and the planning CLI you select through separate arguments."
       },
       {
         "id": "cap.network",

@@ -236,3 +236,71 @@ test("--changed checks HTTP 200 and media content-type on localized override URL
   assert.notEqual(badType.status, 0);
   assert.match(badType.stderr, /translations\.zh-CN\.media.*text\/html/);
 });
+
+test("--changed HEAD-checks external HTTPS manifest.media URLs and skips overridden invalid manifest.media", (t) => {
+  const f = createFixture(t);
+  const manifestPath = join(f.registry, "../remote/paseo-plugin.json");
+  const runGit = (cwd: string, ...args: string[]) => {
+    const result = spawnSync("git", args, { cwd, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  const commitManifest = (manifest: unknown) => {
+    writeFileSync(manifestPath, JSON.stringify(manifest));
+    runGit(join(f.registry, "../remote"), "add", "paseo-plugin.json");
+    runGit(join(f.registry, "../remote"), "commit", "-qm", "update manifest");
+    return runGit(join(f.registry, "../remote"), "rev-parse", "HEAD");
+  };
+  const runInline = (commit: string, listing?: PluginRecord["listing"]) => {
+    const path = join(f.registry, "plugins/acme/existing.json");
+    writeFileSync(path, serializeRecord({
+      ...f.existing,
+      artifact: { ...f.existing.artifact, kind: "git", remote: "https://github.com/acme/existing.git", commit },
+      repository: { ...f.existing.repository, commit },
+      ...(listing ? { listing } : {}),
+    }));
+    return spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { validateRegistry } from "./scripts/lib/validate-registry.ts";
+        const request = async (input) => {
+          const url = String(input);
+          if (url.endsWith("/ok.png")) return new Response(null, { status: 200, headers: { "content-type": "image/png" } });
+          if (url.endsWith("/octet.png")) return new Response(null, { status: 200, headers: { "content-type": "application/octet-stream" } });
+          return new Response(null, { status: 404, headers: { "content-type": "image/png" } });
+        };
+        await validateRegistry({ online: true, changedOnly: true, request });`,
+      ],
+      { cwd: f.registry, env: f.env, encoding: "utf8" },
+    );
+  };
+
+  const okCommit = commitManifest({
+    id: "fixture",
+    description: "Test plugin",
+    media: ["https://example.test/ok.png"],
+  });
+  assert.equal(runInline(okCommit).status, 0);
+
+  const badHeadCommit = commitManifest({
+    id: "fixture",
+    description: "Test plugin",
+    media: ["https://example.test/octet.png"],
+  });
+  const badHead = runInline(badHeadCommit);
+  assert.notEqual(badHead.status, 0);
+  assert.match(badHead.stderr, /media.*application\/octet-stream/);
+
+  const overriddenHead = runInline(badHeadCommit, { media: ["https://example.test/ok.png"] });
+  assert.equal(overriddenHead.status, 0, overriddenHead.stderr);
+
+  const badSyntaxCommit = commitManifest({
+    id: "fixture",
+    description: "Test plugin",
+    media: ["https://example.test/bad.svg"],
+  });
+  const overriddenSyntax = runInline(badSyntaxCommit, { media: [] });
+  assert.equal(overriddenSyntax.status, 0, overriddenSyntax.stderr);
+});

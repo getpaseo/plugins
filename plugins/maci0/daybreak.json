@@ -1,0 +1,59 @@
+{
+  "id": "maci0/daybreak",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-daybreak.git",
+    "commit": "6c4b8b1b5fb456bfeb9147d17d4152d11aacfa34"
+  },
+  "repository": {
+    "url": "https://github.com/maci0/paseo-daybreak",
+    "commit": "6c4b8b1b5fb456bfeb9147d17d4152d11aacfa34"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-11T08:10:56Z",
+  "submittedBy": "maci0",
+  "publishedAt": "2026-12-11T08:10:56Z",
+  "reviewedAt": "2026-12-11T08:10:56Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5298",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 6c4b8b1 is the exact commit the submission named and was inspected at that tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Small readable TypeScript and shell source with no bundled code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Codex launcher",
+        "summary": "Ships a launcher script that the daemon's Codex command can point at; it runs codex with a daybreak setting when the toggle is on.",
+        "details": "server/codex.sh accepts only true, false or empty for PASEO_DAYBREAK and execs codex with the original arguments; the plugin supplies that variable when a Codex session opens (index.server.ts)."
+      },
+      {
+        "id": "cap.metadata",
+        "label": "Chat setting",
+        "summary": "Stores the Daybreak choice for each Codex chat in agent metadata.",
+        "details": "index.server.ts, shared/daybreak.ts."
+      }
+    ]
+  }
+}

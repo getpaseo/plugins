@@ -1,0 +1,65 @@
+{
+  "id": "doganarif/night-shift",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/doganarif/paseo-night-shift.git",
+    "commit": "035314ec5e80cfe6d4c8bb6fef3ccb2acda71e9d"
+  },
+  "repository": {
+    "url": "https://github.com/doganarif/paseo-night-shift",
+    "commit": "035314ec5e80cfe6d4c8bb6fef3ccb2acda71e9d"
+  },
+  "categories": [
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-14T04:27:26Z",
+  "submittedBy": "doganarif",
+  "publishedAt": "2026-12-14T04:27:26Z",
+  "reviewedAt": "2026-12-14T04:27:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4886",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest and entry files the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has development dependencies only, which the host provides, and no install or build step runs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Starts agents",
+        "summary": "Creates a worktree workspace and starts an agent there for each chore during the hours the user sets.",
+        "details": "server/night.ts launch() calls paseo.workspaces.create and workspace.agents.create with the chore prompt, provider and mode the user saved."
+      },
+      {
+        "id": "cap.usage",
+        "label": "Provider usage",
+        "summary": "Reads provider quota usage through the Paseo API to decide whether a job may start.",
+        "details": "server/night.ts survey() calls paseo.providers.listUsage; server/shift.ts budget() compares each limit to steady use."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Sends a notification when a shift ends or when Paseo must be opened once so the shift can run.",
+        "details": "server/night.ts uses notifications.send."
+      }
+    ]
+  }
+}

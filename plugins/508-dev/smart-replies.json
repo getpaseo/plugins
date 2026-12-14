@@ -1,0 +1,69 @@
+{
+  "id": "508-dev/smart-replies",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/508-dev/paseo-plugins.git",
+    "commit": "ab8a7dd3dfdba146c3219cca92b09c4c917d5ec0",
+    "pluginPath": "plugins/replies"
+  },
+  "repository": {
+    "url": "https://github.com/508-dev/paseo-plugins",
+    "commit": "ab8a7dd3dfdba146c3219cca92b09c4c917d5ec0"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-08T08:53:00Z",
+  "submittedBy": "michaelmwu",
+  "publishedAt": "2026-12-14T06:01:57Z",
+  "reviewedAt": "2026-12-14T06:01:57Z",
+  "listing": {
+    "name": "Smart Replies"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4929",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit ab8a7dd3dfdba146c3219cca92b09c4c917d5ec0, which exists in the source repository, and the plugin path holds the manifest and entry files."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the plugin ships its TypeScript sources and its lockfile only covers development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Claude Code CLI on the daemon host to generate reply suggestions.",
+        "details": "server/suggestions.ts calls execFile(executable, args) without a shell, with --tools \"\", --strict-mcp-config, --setting-sources \"\" and --no-session-persistence, in the system temp directory with a 30 second timeout."
+      },
+      {
+        "id": "cap.network",
+        "label": "Model provider requests",
+        "summary": "Sends the last assistant message and the preceding user message to the user's Claude account through the CLI.",
+        "details": "Excerpts are capped at 4000 and 500 characters in shared/suggestions.ts. The plugin makes no direct network requests."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Executable lookup",
+        "summary": "Checks PATH, ~/.local/bin and common install folders for the claude executable.",
+        "details": "findClaude in server/suggestions.ts calls existsSync on candidate paths and reads no file contents."
+      }
+    ]
+  }
+}

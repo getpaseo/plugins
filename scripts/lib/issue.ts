@@ -50,9 +50,18 @@ export function isSubmissionIssue(body: string): boolean {
   return /^(?:###\s+Source\s*|Source:)\s*$/im.test(body);
 }
 
+function extractSourceToken(text: string): string | undefined {
+  const trimmed = text.trimStart();
+  const markdownLink = trimmed.match(/^\[[^\]]+\]\(\s*<?([^\s)>]+)>?(?:\s+["'][^"']*["'])?\s*\)/);
+  if (markdownLink) return markdownLink[1];
+  const autoLink = trimmed.match(/^<(https?:\/\/[^\s>]+)>/);
+  if (autoLink) return autoLink[1];
+  return trimmed.match(/^`?([^\s`]+)`?/)?.[1];
+}
+
 function normalizeIssueSource(text: string): SubmissionSource {
   // Keep the install expression on the first line; subsequent prose describes it.
-  const token = text.match(/^\s*`?([^\s`]+)`?/)?.[1];
+  const token = extractSourceToken(text);
   if (!token) throw new Error("Supply a plugin source.");
   const source = parseSubmissionSource(token);
   if (source.kind !== "git") return source;

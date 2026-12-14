@@ -25,5 +25,48 @@
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/queens/docs/images/queens-compact.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/queens/docs/images/queens-composer.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5379",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 6.0.0 matches the pinned SHA-512 integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 5.0.2, only client UI files, docs and the Paseo version range changed. The server code is byte-identical and there are no new network calls."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Puzzle downloads",
+        "summary": "Downloads puzzle data from a revision-pinned GitHub Gist when you open a puzzle size and difficulty.",
+        "details": "server/puzzle-catalog.ts fetches gist.githubusercontent.com URLs listed in server/curated-manifest.ts and checks each against a SHA-256 digest."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Saved game",
+        "summary": "Saves game progress, hints and completions in host-scoped plugin settings."
+      }
+    ]
   }
 }

@@ -1,0 +1,64 @@
+{
+  "id": "nextzhao/pdf-translate",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NeXTzhao/paseo-pdf-translate.git",
+    "commit": "9ec0b19028ad20f5d905fc7fbd980a85fed0f7dd",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/NeXTzhao/paseo-pdf-translate",
+    "commit": "9ec0b19028ad20f5d905fc7fbd980a85fed0f7dd"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T12:03:55Z",
+  "submittedBy": "NeXTzhao",
+  "publishedAt": "2026-12-14T12:03:55Z",
+  "reviewedAt": "2026-12-14T12:03:55Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5040",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.1.0 resolves to the pinned commit 9ec0b19."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One runtime dependency (pdfjs-dist 6.4.299) installs from package-lock.json with npm ci --omit=dev --ignore-scripts, all resolved from registry.npmjs.org with integrity hashes."
+      },
+      {
+        "id": "build",
+        "summary": "The build step only embeds files from pdfjs-dist into server/generated and writes nothing outside the plugin directory."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Translation requests",
+        "summary": "Sends selected text (up to 800 characters) to Google Translate when the user turns on selection translation.",
+        "details": "server/translate.ts fetches https://translate.googleapis.com/translate_a/single with the selected text only, redirect: error, 8s timeout; the switch is off each time a file tab opens."
+      },
+      {
+        "id": "cap.dynamic-import",
+        "label": "Embedded PDF.js runtime",
+        "summary": "Loads the bundled PDF.js modules from blob URLs in the web viewer.",
+        "details": "client/web/runtime.ts imports blob URLs built from pdfjs-dist sources that server/generated/pdfjs-assets.js serves; no remote code is fetched."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "sizhuanghe/session-cost",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SizhuangHe/paseo-session-cost.git",
+    "commit": "51a8ec93ebaa8493e4a471e9793706e605cf4207",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/SizhuangHe/paseo-session-cost",
+    "commit": "51a8ec93ebaa8493e4a471e9793706e605cf4207"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T18:08:35Z",
+  "submittedBy": "SizhuangHe",
+  "publishedAt": "2026-12-14T18:08:35Z",
+  "reviewedAt": "2026-12-14T18:08:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5347",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Tag v0.1.0 resolves to the pinned commit on the declared remote."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All dependencies are development-only or host-provided, so nothing is installed and no build runs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source, no obfuscation."
+      },
+      {
+        "id": "media",
+        "summary": "The listed screenshot shows the plugin card in English."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Network",
+        "summary": "Downloads the public models.dev price list at most once a day to estimate cost.",
+        "details": "server/prices.ts fetches https://models.dev/api.json with no credentials and sends no session data."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Session files",
+        "summary": "Reads agent session records from the Paseo home, Claude config folders, the Pi session file and the OpenCode database.",
+        "details": "server/history.ts reads files read-only; agent and session ids are checked against ^[A-Za-z0-9_-]+$ first."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs sqlite3 in read-only mode to read OpenCode session turns.",
+        "details": "execFile(\"sqlite3\", [\"-readonly\", \"-json\", db, sql]) with no shell; the session id in the SQL is validated against the safe-id pattern."
+      }
+    ]
+  }
+}

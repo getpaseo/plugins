@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/flashzzw/paseo-model-sync.git",
-    "commit": "22b3054e3f673361b64ede44a03c8ce672b7d25d"
+    "commit": "6666a6be1a284f82b6593f78d86bc34529177a3f"
   },
   "repository": {
     "url": "https://github.com/flashzzw/paseo-model-sync",
-    "commit": "22b3054e3f673361b64ede44a03c8ce672b7d25d"
+    "commit": "6666a6be1a284f82b6593f78d86bc34529177a3f"
   },
   "categories": [
     "providers",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-04T08:36:53Z",
   "submittedBy": "flashzzw",
   "publishedAt": "2026-12-04T10:02:29Z",
-  "reviewedAt": "2026-12-07T16:06:10.627Z",
+  "reviewedAt": "2026-12-14T06:02:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4823",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4944",
     "platforms": [
       "desktop",
       "web",
@@ -31,12 +31,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git revision matches the submitted commit."
+        "summary": "The pinned Git revision matches the submitted commit and tag v0.6.0."
       },
       {
         "id": "dependencies",
-        "summary": "Preparation installs from the committed lockfile with lifecycle scripts disabled.",
-        "details": "The new yaml 2.9.1 tarball from the configured mirror matches the lockfile SHA-512 and the official npm tarball."
+        "summary": "Preparation installs from the committed lockfile with lifecycle scripts disabled, and the dependency set is unchanged from the previous version.",
+        "details": "package-lock.json differs from the previously listed commit only in the package version. The one mirror-hosted entry, yaml 2.9.1, has the same SHA-512 as the official npm registry."
       },
       {
         "id": "network",
@@ -48,7 +48,8 @@
       },
       {
         "id": "changes",
-        "summary": "Dynamic refresh is off by default and override cleanup clears only model lists."
+        "summary": "New session defaults only fill mode and thinking values the caller left unset, skip internal sessions, and fail open.",
+        "details": "server/session-defaults.ts validates values against the live provider snapshot before patching. client/composer-defaults.tsx only acts in draft and new-workspace composers."
       }
     ],
     "capabilities": [
@@ -73,13 +74,19 @@
       {
         "id": "cap.ui",
         "label": "Settings screen",
-        "summary": "Adds a Model Sync settings screen with provider status, a preview of each catalog and sync controls."
+        "summary": "Adds a Model Sync settings screen with provider status, catalog previews, ordering, thinking defaults and sync controls."
       },
       {
         "id": "cap.discovery",
         "label": "Model discovery",
         "summary": "Refreshes the selected provider catalog on demand or through opt-in background automation.",
         "details": "Calls Paseo providers.refresh for the selected provider. Explicit override cleanup clears only models and additionalModels."
+      },
+      {
+        "id": "cap.session-defaults",
+        "label": "New session defaults",
+        "summary": "Pre-selects your configured permission mode and thinking effort when a new agent is created without them.",
+        "details": "index.server.ts registers an agent.create.before hook (server/session-defaults.ts), and index.client.tsx adds a headless composer item (client/composer-defaults.tsx). Both are inactive until a default is configured for a provider."
       }
     ]
   }

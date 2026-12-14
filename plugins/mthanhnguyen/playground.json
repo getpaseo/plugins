@@ -1,0 +1,65 @@
+{
+  "id": "mthanhnguyen/playground",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mthanhnguyen/paseo-playground.git",
+    "commit": "ce8d7701488b101b7bfcdca6b8ba5f1603d85071",
+    "tag": "v0.5.0"
+  },
+  "repository": {
+    "url": "https://github.com/mthanhnguyen/paseo-playground",
+    "commit": "ce8d7701488b101b7bfcdca6b8ba5f1603d85071"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-11T08:18:07Z",
+  "submittedBy": "mthanhnguyen",
+  "publishedAt": "2026-12-11T08:18:07Z",
+  "reviewedAt": "2026-12-11T14:06:18Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5320",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.5.0 resolves to the pinned commit ce8d770 and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.5.0 adds a drawing editor for a third mascot, resizing, shared preferences and a manifest icon.",
+        "details": "Reviewed diff v0.4.0..v0.5.0; new code is client-only (client/drawing-editor.tsx, preferences.ts, wardrobe.ts) and uses localStorage and a canvas."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Conversation overlay",
+        "summary": "Draws two pixel mascots and a whip effect over the agent conversation pane and plays short sound effects.",
+        "details": "client/playground.tsx, client/sound.ts (Web Audio), client/web.ts (canvas)."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Device storage",
+        "summary": "Saves mascot looks, drawings, sizes and positions in local storage on this device.",
+        "details": "client/preferences.ts and client/wardrobe.ts use localStorage; no server code and no network requests."
+      }
+    ]
+  }
+}

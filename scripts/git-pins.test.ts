@@ -103,6 +103,84 @@ test("reviewer resolves main without tags and honors a supplied Git ref", (t) =>
   assert.equal(f.record().artifact.commit, head);
 });
 
+test("reviewer resolves non-main default branch (HEAD, e.g. master) when ref is omitted", (t) => {
+  const f = fixture(t);
+  f.git("branch", "-m", "main", "master");
+  f.git("commit", "--allow-empty", "-qm", "master advances");
+  const head = f.git("rev-parse", "HEAD");
+  const result = f.add();
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(f.record().artifact.commit, head);
+  assert.equal(f.record().artifact.tag, undefined);
+});
+
+test("add --update repins an existing Git record while preserving listing history and passing changed validation", (t) => {
+  const f = fixture(t, "plugins/example");
+  f.git("tag", "v1.0.0");
+  assert.equal(f.cli("add", "https://github.com/acme/fixture#v1.0.0", "--plugin-path", "plugins/example", "--categories", "utils", "--submitted-by", "acme").status, 0);
+
+  const initial = f.record();
+  initial.submittedAt = "2026-09-11";
+  initial.publishedAt = "2026-09-11";
+  initial.reviewedAt = "2026-09-11";
+  initial.listing = { name: "Custom Fixture", description: "Preserved custom description" };
+  initial.review = { status: "passed", score: 4, notes: [], passed: [], capabilities: [] };
+  writeFileSync(f.recordPath, JSON.stringify(initial, null, 2));
+
+  const registryGit = (...args: string[]) => {
+    const r = spawnSync("git", args, { cwd: f.registry, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+  };
+  registryGit("init", "-q");
+  registryGit("config", "user.name", "Test");
+  registryGit("config", "user.email", "test@example.com");
+  registryGit("add", "plugins", "categories.json", "featured.json");
+  registryGit("commit", "-qm", "initial listing");
+  registryGit("update-ref", "refs/remotes/origin/main", "HEAD");
+
+  // Duplicate add without --update still fails.
+  assert.notEqual(f.add().status, 0);
+
+  f.git("commit", "--allow-empty", "-qm", "v1.1.0");
+  f.git("tag", "v1.1.0");
+  const v110 = f.git("rev-parse", "HEAD");
+
+  const updated = f.cli("add", "https://github.com/acme/fixture/tree/v1.1.0/plugins/example", "--update");
+  assert.equal(updated.status, 0, updated.stderr);
+  const record = f.record();
+  assert.equal(record.id, "acme/example");
+  assert.equal(record.artifact.commit, v110);
+  assert.equal(record.artifact.tag, "v1.1.0");
+  assert.equal(record.repository.commit, v110);
+  assert.equal(record.submittedAt, "2026-09-11");
+  assert.equal(record.publishedAt, "2026-09-11");
+  assert.notEqual(record.reviewedAt, "2026-09-11");
+  assert.equal(record.submittedBy, "acme");
+  assert.deepEqual(record.categories, ["utils"]);
+  assert.deepEqual(record.listing, { name: "Custom Fixture", description: "Preserved custom description" });
+  assert.equal("review" in record, false);
+
+  // Updating with explicit categories replaces categories, and updating to a commit clears tag.
+  f.git("commit", "--allow-empty", "-qm", "untagged");
+  const head = f.git("rev-parse", "HEAD");
+  const updatedCommit = f.cli("add", "https://github.com/acme/fixture", "--plugin-path", "plugins/example", "--commit", head, "--categories", "extras,utils", "--update");
+  assert.equal(updatedCommit.status, 0, updatedCommit.stderr);
+  const record2 = f.record();
+  assert.equal(record2.artifact.commit, head);
+  assert.equal("tag" in record2.artifact, false);
+  assert.deepEqual(record2.categories, ["extras", "utils"]);
+
+  registryGit("add", "plugins");
+  registryGit("commit", "-qm", "update listing");
+  const validate = f.cli("validate", "--online", "--changed");
+  assert.equal(validate.status, 0, validate.stderr);
+
+  // --update on an unlisted plugin fails cleanly.
+  rmSync(f.recordPath);
+  const missing = f.cli("add", "https://github.com/acme/fixture", "--plugin-path", "plugins/example", "--update");
+  assert.notEqual(missing.status, 0);
+});
+
 test("add rejects malformed, missing and unreachable commits", (t) => {
   const f = fixture(t);
   const branch = f.git("branch", "--show-current");

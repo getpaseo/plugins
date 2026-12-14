@@ -1,0 +1,85 @@
+{
+  "id": "laoyu103/custom-provider",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/laoyu103/paseo-custom-provider.git",
+    "commit": "0059461fd2309357713f74e4d7b5c225a40bc9b4"
+  },
+  "repository": {
+    "url": "https://github.com/laoyu103/paseo-custom-provider",
+    "commit": "0059461fd2309357713f74e4d7b5c225a40bc9b4"
+  },
+  "categories": [
+    "providers",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-09T08:33:01Z",
+  "submittedBy": "laoyu103",
+  "publishedAt": "2026-12-09T20:08:49Z",
+  "reviewedAt": "2026-12-09T20:08:49Z",
+  "listing": {
+    "description": "Add and manage third-party model providers from a form, test the connection, pick models and use them like built-in providers."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5082",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 0059461 on main."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json lists only development dependencies and package-lock.json is present."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled or minified code."
+      },
+      {
+        "id": "credentials",
+        "summary": "Stored keys are returned to the app only as their last four characters, and saved credentials are sent only to the origin they were saved for, with cross-origin redirects blocked."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.providers",
+        "label": "Edits provider configuration",
+        "summary": "Adds, changes and removes custom provider entries, including API keys, in Paseo's config through the daemon.",
+        "details": "server/service.ts and server/entry.ts write agents.providers entries through the daemon config API."
+      },
+      {
+        "id": "cap.network",
+        "label": "Requests to your provider services",
+        "summary": "Sends connection tests and optional balance queries from the daemon to the addresses you configure.",
+        "details": "server/connection-test.ts and server/usage-runner.ts; server/safe-fetch.ts follows redirects only within the first request's origin."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the claude or codex CLI (or the command you set) with fixed arguments to check the version and list built-in models.",
+        "details": "server/connection-test.ts runs <cli> --version; server/cli-catalog.ts runs codex debug models. Both use execCommand with argument arrays."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Balance-query secrets",
+        "summary": "Stores balance-query credentials in the plugin's data folder with owner-only permissions.",
+        "details": "server/state.ts writes plugin-data/custom-providers/secrets.json with mode 0600."
+      },
+      {
+        "id": "cap.scripts",
+        "label": "Balance scripts",
+        "summary": "Runs the optional balance script you provide in a restricted JavaScript context to build and read one request.",
+        "details": "server/usage-runner.ts uses node:vm with no require, fetch or process, a one second limit, and the plugin sends the request itself. node:vm is not a security boundary, and the script comes from your own provider settings."
+      }
+    ]
+  }
+}

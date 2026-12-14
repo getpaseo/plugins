@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/aaronleesmith/paseo-freehand.git",
-    "commit": "df9e7e33cc4b7ac2fadc02eea97b9b68c7aa4635"
+    "commit": "8c6d11b1aff5356ec5d146aa587d19a814ef0837"
   },
   "repository": {
     "url": "https://github.com/aaronleesmith/paseo-freehand",
-    "commit": "df9e7e33cc4b7ac2fadc02eea97b9b68c7aa4635"
+    "commit": "8c6d11b1aff5356ec5d146aa587d19a814ef0837"
   },
   "categories": [
     "providers"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-07T16:19:52Z",
   "submittedBy": "aaronleesmith",
   "publishedAt": "2026-12-07T18:09:32Z",
-  "reviewedAt": "2026-12-07T18:09:32Z",
+  "reviewedAt": "2026-12-08T00:01:30Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4836",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4854",
     "platforms": [
       "desktop",
       "web",
@@ -40,6 +40,10 @@
       {
         "id": "dependencies",
         "summary": "The plugin uses the host SDK and has no installed dependencies or preparation."
+      },
+      {
+        "id": "launch-arguments",
+        "summary": "The plugin validates model and thinking effort before passing them as Freehand arguments."
       }
     ],
     "capabilities": [
@@ -53,6 +57,13 @@
         "label": "Provider and update traffic",
         "summary": "Freehand contacts the configured model service, and the plugin checks public package metadata on PyPI."
       }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/aaronleesmith/paseo-freehand/8c6d11b1aff5356ec5d146aa587d19a814ef0837/assets/model-picker.png",
+      "https://raw.githubusercontent.com/aaronleesmith/paseo-freehand/8c6d11b1aff5356ec5d146aa587d19a814ef0837/assets/thinking-effort.png",
+      "https://raw.githubusercontent.com/aaronleesmith/paseo-freehand/8c6d11b1aff5356ec5d146aa587d19a814ef0837/assets/provider-settings.png"
     ]
   }
 }

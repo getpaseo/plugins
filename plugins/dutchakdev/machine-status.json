@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-machine-status",
-    "version": "0.7.1",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-status/-/paseo-plugin-machine-status-0.7.1.tgz",
-    "integrity": "sha512-oc9VrsnX4U7v4yLI7QkNgXstEC+Qb5YvY8WzAeDcq6pZ2PnFxbnM4vZhVSojvTsg1WqFo4VCsdGbu1RL0xVa2w=="
+    "version": "0.7.2",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-status/-/paseo-plugin-machine-status-0.7.2.tgz",
+    "integrity": "sha512-Xm+CPYY83abGzpLyf940Nyc7FoZuvuNnukUDrgb7QxBQIi0BDOwR9f3wKOQC0JbEFCupYqwIb7Jvdpph+BH47A=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-machine-status",
-    "commit": "66a08ce2612e20ca027e25dba0090fcbc94d7305"
+    "commit": "095e91c93ef2736bc8c03b0f30f5e2ec02d5e6b0"
   },
   "categories": [
     "daemon-management",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-10-15T18:15:32Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-22T14:02:57Z",
-  "reviewedAt": "2026-12-09T21:54:23Z",
+  "reviewedAt": "2026-12-14T00:19:27Z",
   "listing": {
     "name": "Machine Activity",
     "description": "CPU, memory, GPU, ports, and Docker monitoring for macOS and Linux hosts in Paseo.",

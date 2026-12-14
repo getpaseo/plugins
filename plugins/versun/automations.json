@@ -1,0 +1,77 @@
+{
+  "id": "versun/automations",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/versun/paseo-automations.git",
+    "commit": "fa42a831d31df7eca96c242a857614d6e1a37819",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/versun/paseo-automations",
+    "commit": "fa42a831d31df7eca96c242a857614d6e1a37819"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T12:38:01Z",
+  "submittedBy": "versun",
+  "publishedAt": "2026-12-13T14:02:59Z",
+  "reviewedAt": "2026-12-13T14:02:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5529",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v1.0.0 resolves to the pinned commit fa42a83 on the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One runtime dependency, @getpaseo/client 0.17.4; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation detected."
+      },
+      {
+        "id": "credentials",
+        "summary": "Trigger tokens stay in a 0600 file, go only to the configured GitHub, Gitea or GitLab API, and are redacted from logs and script environments."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the shell commands the user writes into script jobs and optional pre-run gates.",
+        "details": "server/runner.ts spawnAndCapture runs the user's command with $SHELL -lc; event data reaches scripts only as PASEO_AUTOMATIONS_TRIGGER_* environment variables, never inside the command string."
+      },
+      {
+        "id": "cap.network",
+        "label": "Repository APIs",
+        "summary": "Polls GitHub, Gitea and GitLab APIs with the user's access token for event triggers.",
+        "details": "server/triggers/*.ts use fetchTriggerJson against the configured base URL."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Starts or continues Paseo agent sessions on schedule and exposes automations_* tools to agents unless turned off.",
+        "details": "server/agent-tools.ts; the exposeToAgents setting disables the tools."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Stores jobs, run history and credentials under the plugin-data folder.",
+        "details": "server/storage.ts writes JSON under $PASEO_HOME/plugin-data/paseo-automations/."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "little-sheep666/yang-paseo-workspace-limit",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/little-sheep666/yang-paseo-workspace-limit.git",
+    "commit": "cedf154b5b43e2ce0c237b7f9c72c3139df1c845"
+  },
+  "repository": {
+    "url": "https://github.com/little-sheep666/yang-paseo-workspace-limit",
+    "commit": "cedf154b5b43e2ce0c237b7f9c72c3139df1c845"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-09T15:55:42Z",
+  "publishedAt": "2026-12-14T12:04:45Z",
+  "reviewedAt": "2026-12-14T12:04:45Z",
+  "submittedBy": "little-sheep666",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Git tree v1.0.0 resolves to the pinned commit; package-lock.json resolves only from the npm registry and the plugin lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled code, install scripts or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar view",
+        "summary": "Adds a sidebar view that folds long item lists in each workspace and offers pin, rename, copy path and archive actions.",
+        "details": "client/WorkspaceActionsModal.tsx; archive asks for a second confirmation press."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local settings",
+        "summary": "Saves sort mode and collapsed workspace headers on the device."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5126"
+  }
+}

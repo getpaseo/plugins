@@ -1,0 +1,60 @@
+{
+  "id": "tusharpandey13/shelf",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/tusharpandey13/paseo-shelf.git",
+    "commit": "04e8a20ebe0b86d0c7ed5f83f231e0e0580090c7"
+  },
+  "repository": {
+    "url": "https://github.com/tusharpandey13/paseo-shelf",
+    "commit": "04e8a20ebe0b86d0c7ed5f83f231e0e0580090c7"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-08T05:31:19Z",
+  "submittedBy": "tusharpandey13",
+  "publishedAt": "2026-12-08T05:31:19Z",
+  "reviewedAt": "2026-12-14T04:40:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4894",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest and the entry files the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no production dependencies and no build step, and the lockfile covers development dependencies only, all from registry.npmjs.org with integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.storage",
+        "label": "Layout settings",
+        "summary": "Saves your groups, placements and archived projects as a plugin settings document on the host it is installed on.",
+        "details": "index.server.ts calls server.registerSettings(layoutHost) and is the only daemon-side code. The client keeps display choices and caches on the device."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Reads project, workspace and archived-agent lists from every connected host and can ask a host to unarchive an agent.",
+        "details": "client/archive.ts reads archived agents per host, and restoring opens Paseo restore screen."
+      }
+    ]
+  }
+}

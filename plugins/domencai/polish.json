@@ -1,0 +1,55 @@
+{
+  "id": "domencai/polish",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/DomenCai/paseo-polish.git",
+    "commit": "083601e7571e7a7f8c0afb4a39b3cd0d43f6516d",
+    "tag": "1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/DomenCai/paseo-polish",
+    "commit": "083601e7571e7a7f8c0afb4a39b3cd0d43f6516d"
+  },
+  "categories": [
+    "themes",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-09T15:20:17Z",
+  "submittedBy": "DomenCai",
+  "publishedAt": "2026-12-14T12:07:12Z",
+  "reviewedAt": "2026-12-14T12:07:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5124",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 083601e is the author's 1.1.0 tag and the tip of main."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No build or install step, and no runtime dependencies; every dependency in package.json is a dev dependency."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-daemon",
+        "label": "Local daemon connection",
+        "summary": "Opens a connection to the local Paseo daemon to read subagent timelines for display.",
+        "details": "server/subagent-timeline.ts loads the host's @getpaseo/client, reads the local daemon address and credential, and fetches provider subagent timelines; no data leaves the host."
+      },
+      {
+        "id": "cap.ui-styling",
+        "label": "Interface styling",
+        "summary": "Injects a style layer into the desktop and web app to change colors, spacing and code-block wrapping.",
+        "details": "client/appearance/css-layer.ts adds a style element and observes document attributes; it can be turned off in settings."
+      }
+    ]
+  }
+}

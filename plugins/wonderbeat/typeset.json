@@ -1,0 +1,52 @@
+{
+  "id": "wonderbeat/typeset",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/WonderBeat/paseo-typeset.git",
+    "commit": "ff3864b1921c39d89efc44efdf35e3a92f7fd4c7"
+  },
+  "repository": {
+    "url": "https://github.com/WonderBeat/paseo-typeset",
+    "commit": "ff3864b1921c39d89efc44efdf35e3a92f7fd4c7"
+  },
+  "categories": [
+    "themes",
+    "extras"
+  ],
+  "submittedAt": "2026-12-13T13:34:48Z",
+  "submittedBy": "WonderBeat",
+  "publishedAt": "2026-12-13T13:34:48Z",
+  "reviewedAt": "2026-12-13T14:02:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5534",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit ff3864b is the current main commit on the author repository and was read as an exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands; package.json lists only development dependencies, and the plugin runs from its source files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation; the large files are embedded OFL-licensed fonts as base64 with their licences alongside."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui-styles",
+        "label": "Page styling",
+        "summary": "Injects a stylesheet on web and desktop that changes the font and line width of chat text.",
+        "details": "client/stylesheet.ts adds one style element with id paseo-typeset and removes it when the plugin unloads; it does nothing on iOS and Android."
+      }
+    ]
+  }
+}

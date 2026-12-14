@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/paseo-win2k-theme.git",
-    "commit": "cee2726d5b1660af517bad7d938cb8fcae17661b"
+    "commit": "dbf5caeb5071b7336e125dfcb053303d47d37e83"
   },
   "repository": {
     "url": "https://github.com/maci0/paseo-win2k-theme",
-    "commit": "cee2726d5b1660af517bad7d938cb8fcae17661b"
+    "commit": "dbf5caeb5071b7336e125dfcb053303d47d37e83"
   },
   "categories": [
     "themes"
@@ -15,5 +15,43 @@
   "submittedAt": "2026-11-09T05:17:31Z",
   "submittedBy": "maci0",
   "publishedAt": "2026-11-09T05:30:54Z",
-  "reviewedAt": "2026-11-09T06:31:12Z"
+  "reviewedAt": "2026-12-09T02:40:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5026",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.2.0 resolves to the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies, install scripts or build commands; devDependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds tests and narrows the client type; the theme code is unchanged."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Page styling",
+        "summary": "On web, adds a stylesheet and marks buttons and dialogs so the Windows 2000 look can style them.",
+        "details": "client/web.ts creates a style element and a MutationObserver on document.body; it only runs while the theme is active (--w2k-active). No network, storage or subprocess use."
+      }
+    ]
+  }
 }

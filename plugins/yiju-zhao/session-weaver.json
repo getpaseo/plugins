@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yiju-zhao/paseo-session-weaver.git",
-    "commit": "84885a1c2e93891ba9b646edc12f94f3b6010750",
-    "tag": "v0.2.12",
+    "commit": "e182be75eed46451d83fe5be11fd7e24437c6b71",
+    "tag": "v0.2.14",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/yiju-zhao/paseo-session-weaver",
-    "commit": "84885a1c2e93891ba9b646edc12f94f3b6010750"
+    "commit": "e182be75eed46451d83fe5be11fd7e24437c6b71"
   },
   "categories": [
     "orchestration",
@@ -19,15 +19,15 @@
   "submittedAt": "2026-12-02T23:02:26Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-12-03T00:03:31Z",
-  "reviewedAt": "2026-12-10T14:20:00Z",
+  "reviewedAt": "2026-12-11T08:13:05Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5223",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5297",
     "notes": [
       {
-        "id": "remote-http",
-        "summary": "Remote center traffic uses plain HTTP unless you protect it with an encrypted overlay or HTTPS endpoint."
+        "id": "remote-loopback-http",
+        "summary": "Loopback listening stays plain HTTP; remote centers now require HTTPS with a pinned certificate or a CA-verified endpoint."
       },
       {
         "id": "non-claude-isolation",
@@ -38,7 +38,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.2.12 annotated Git tag matches the pinned commit and plugin directory."
+        "summary": "Tag v0.2.14 resolves to the pinned commit e182be7, inspected against the previous pin 8041194."
       },
       {
         "id": "dependencies",
@@ -62,7 +62,8 @@
       },
       {
         "id": "changes",
-        "summary": "The Regroup outline action, host badge labels and guide text use the existing analysis and board paths; no new network, process or credential access."
+        "summary": "Adds a topic tree, a resources tab that lists files, links and pull requests found in sessions, and search and filter changes; it adds no new network, subprocess or credential access.",
+        "details": "Resource extraction is text parsing in src/context/session-resources.ts; server/base.ts only passes it through."
       }
     ],
     "capabilities": [
@@ -87,8 +88,8 @@
       {
         "id": "cap.remote-center",
         "label": "Remote center",
-        "summary": "Optionally connects a secondary host to another host's Session Weaver center with a pairing code or URL and token, forwards board requests there, and pushes that host's own Paseo sessions to it unless the primary already collects them.",
-        "details": "plugin/server/remote-center.ts: /plugin-rpc/ping, /invoke, /events and /collector/* require the center's user token. A sw-pair:// code is the center URL and user token encoded in base64url, shown only when the user reveals it in Settings → System; the suggested URL is http:// on a Tailscale or LAN address. Secondary hosts enroll through /plugin-rpc/collector/enroll and push sessions with the same token; the remote URL and token are saved in remote-center.json with mode 0600."
+        "summary": "Optionally connects a secondary host to another host's Session Weaver center over HTTPS with a pairing code or URL and token, forwards board requests there, and pushes that host's own Paseo sessions to it unless the primary already collects them.",
+        "details": "plugin/server/remote-center.ts: non-loopback centers must use https://; a sw-pair:// code carries the URL, user token and certificate SHA-256 fingerprint, which is checked in the TLS handshake before any request is sent. src/server/tls.ts generates a self-signed ECDSA certificate with Node crypto under ~/.config/paseo-task-manager/<server-id>/tls (0600). The remote URL, token and pin are saved in remote-center.json with mode 0600."
       },
       {
         "id": "cap.agents",

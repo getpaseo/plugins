@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-goal",
-    "version": "0.1.16",
-    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.16.tgz",
-    "integrity": "sha512-G1v10wM4r/FVqpmRMTHE2Le40j2htsgpiwzVOlJ900SmYZYAPqgQNhV7Zia7Rl1wghAsaszJv46vi+Vl6ULU7Q=="
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.2.0.tgz",
+    "integrity": "sha512-SMQ1EIf9qAN0qwBr+zlM4O1LnJzpIhKXfvcAMBrOkaW81H55TY8jOMDF0pC6j9KXqSUUcBCPg+91Z+OOjzImrg=="
   },
   "repository": {
     "url": "https://github.com/Fu021/paseo-codex-goal",
-    "commit": "bf260153f6e9e0bcd04e150893be99d20e2a7a32"
+    "commit": "b5eef05a133d62348045f4b4c71c0dd0db81570f"
   },
   "categories": [
     "utils"
@@ -17,23 +17,24 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-07T08:03:08Z",
+  "reviewedAt": "2026-12-13T08:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4782",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5496",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball matches the pinned SHA-512 hash."
+        "summary": "The 0.2.0 tarball matches the pinned SHA-512 hash and npm metadata, and npm's gitHead matches the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "The shipped shrinkwrap pins the unchanged TOML dependency."
+        "summary": "The shipped shrinkwrap differs from 0.1.20 only in the version, and there is no install-time script."
       },
       {
         "id": "changes",
-        "summary": "Provider handoff checks the destination session before writing its goal."
+        "summary": "The update shows interrupted Antigravity goals, clears one on a cancel marker, and stops reporting resolved failed changes as unconfirmed.",
+        "details": "Compared the 0.1.20 and 0.2.0 tarballs: changes are in index.server.ts, server/antigravity.ts, shared/goal.ts, client/goal.tsx, client/messages.ts, docs and version files. They add no network, subprocess, credential or file access."
       }
     ],
     "capabilities": [

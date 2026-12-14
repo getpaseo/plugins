@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/chaaaron000/paseo-skillbucket.git",
-    "commit": "acf56b30d337cce2923fca240b1fa2593439639b"
+    "commit": "ef8d730792ed5960fde9889d7d013f6206e751c9"
   },
   "repository": {
     "url": "https://github.com/chaaaron000/paseo-skillbucket",
-    "commit": "acf56b30d337cce2923fca240b1fa2593439639b"
+    "commit": "ef8d730792ed5960fde9889d7d013f6206e751c9"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-12T20:07:41Z",
   "submittedBy": "chaaaron000",
   "publishedAt": "2026-12-12T20:07:41Z",
-  "reviewedAt": "2026-12-12T20:07:50Z",
+  "reviewedAt": "2026-12-13T08:01:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5468",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5493",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit acf56b3 is the main HEAD at review time and was inspected at that exact tree."
+        "summary": "Pinned commit ef8d730 is the main HEAD at review time and was inspected at that exact tree; the diff from the previous pin adds only a screenshot, README lines, one overview link and a translations.ko.media entry."
       },
       {
         "id": "dependencies",

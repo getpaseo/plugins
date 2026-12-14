@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-secure-input",
-    "version": "0.4.3",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-secure-input/-/paseo-plugin-secure-input-0.4.3.tgz",
-    "integrity": "sha512-TOGaJELs2693af68/Ox/JLa3Yv+hsRfWQNEIyaGyKa55yYMXn0y4tRjWjwUeQoJwMZEGsiPzCiUJ534+XsWdHg=="
+    "version": "0.5.0",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-secure-input/-/paseo-plugin-secure-input-0.5.0.tgz",
+    "integrity": "sha512-plxur1IRz8y47KtibwYtnuqqf4WcWVFkSpff3o0vhO2ErfF0n/UzHTBUXXVtslerKQH3JzVX/nWsELaV2kut+g=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-secure-input",
-    "commit": "48319bc515a34c752680e4c439e2d9460c1f1883"
+    "commit": "f7061d89de4d5317e6aec739e993da6a51241981"
   },
   "categories": [
     "utils"
@@ -17,42 +17,10 @@
   "submittedAt": "2026-10-28T12:01:16Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-28T12:01:16Z",
-  "reviewedAt": "2026-12-11T20:05:09Z",
+  "reviewedAt": "2026-12-14T00:18:36Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-secure-input/c14fba0a86cdee422902009ecae4ae6d0b9b63d5/docs/preview.png"
-    ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5255",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball for 0.4.3 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "changes",
-        "summary": "Compared with 0.4.2, only the agent-facing request instructions, the Spanish localization, docs and version strings changed; no new network, subprocess or file access."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Runtime dependencies (@noble/ciphers, curves, hashes) are pinned from the npm registry by the shipped shrinkwrap, with no install scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.filesystem",
-        "label": "Secret files",
-        "summary": "Writes each secret you enter to a short-lived private file on the daemon host and deletes it after it expires.",
-        "details": "server/io/drop.ts; the agent receives the file path, not the value."
-      }
     ]
   }
 }

@@ -1,0 +1,72 @@
+{
+  "id": "noctjar/zipper",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/noctjar/paseo-plugin-zipper.git",
+    "commit": "053aebd9841e3030cd491d4fec227f44de6ea737"
+  },
+  "repository": {
+    "url": "https://github.com/noctjar/paseo-plugin-zipper",
+    "commit": "053aebd9841e3030cd491d4fec227f44de6ea737"
+  },
+  "categories": [
+    "daemon-management",
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-08T08:04:20Z",
+  "submittedBy": "noctjar",
+  "publishedAt": "2026-12-08T08:04:20Z",
+  "reviewedAt": "2026-12-08T08:04:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4912",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest and entry files the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Production dependencies (@zipbox/sdk, cron-parser, luxon) are fixed by a lockfile with registry URLs and integrity hashes; the build uses npm ci with --ignore-scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Zipbox API",
+        "summary": "Calls the Zipbox API with the user's key to create, wake, pause and delete boxes, and posts to notification channels the user adds.",
+        "details": "server/zipbox.ts creates the client; server/notify.ts uses fetch for ntfy and webhook URLs the user configures."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local and remote commands",
+        "summary": "Runs the paseo CLI locally and runs scripts on the user's Zipbox VMs to set up the daemon, repos and tools.",
+        "details": "server/paseo-cli.ts uses execCommand; server/zipbox.ts box.exec runs bash scripts on the box."
+      },
+      {
+        "id": "cap.install",
+        "label": "Tool installs on boxes",
+        "summary": "Installs requested CLI tools on a Zipbox VM with apt, npm or vendor install scripts when the user's profile asks for them.",
+        "details": "server/tools.ts RECIPES, run only through Save & prepare or a scheduled profile; the overview discloses this."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local plugin data",
+        "summary": "Stores the Zipbox key and settings in an owner-only file under the Paseo home directory.",
+        "details": "server/store.ts writes $PASEO_HOME/plugin-data/zipper with restricted mode."
+      }
+    ]
+  }
+}

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-agent-crew",
-    "version": "4.1.7",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-crew/-/paseo-agent-crew-4.1.7.tgz",
-    "integrity": "sha512-FeuB+UOaSceI2xvq78jCBbH/KCSCndeRLICQ30lrRcbY8Oqby++nTPqJLfsrOedoBFATlBtIlmwbdzMbhRivpg=="
+    "version": "5.0.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-crew/-/paseo-agent-crew-5.0.0.tgz",
+    "integrity": "sha512-pIBop8ptW5Y1dafrrTT1c4qUAEp8uaxxLcD4xrvXDvYB4vgf2eT7ejixHpVINpsKBFWD+xj/6mVj+HK0rotOig=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/agent-crew",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "62afa24e8195389811dcd39d1af34fed83d7dc4d"
   },
   "categories": [
     "orchestration",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-02T18:06:00Z",
+  "reviewedAt": "2026-12-11T22:07:51Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-crew/docs/images/agent-crew-overview.png",
@@ -29,24 +29,20 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4104",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5367",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for version 4.1.7 matches the pinned SHA-512 integrity and npm's published metadata."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
       },
       {
         "id": "changes",
-        "summary": "Version 4.1.7 changes no code; it only widens the supported Paseo versions to 0.13.0 and later."
+        "summary": "5.0.0 adds crew chat footer and notifications on subagent permission requests and failures via Paseo's notification API; no new network, execution or dependency changes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
       }
     ],
     "capabilities": [

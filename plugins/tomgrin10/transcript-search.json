@@ -17,5 +17,44 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-11-05T13:24:27Z"
+  "reviewedAt": "2026-12-14T12:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5120",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity hash for paseo-transcript-search 1.1.0, the latest dist-tag."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with 1.0.0, the changes add OpenCode and Antigravity transcript reading, a helper-agent filter and display settings; there are no new runtime dependencies or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the package ships readable TypeScript source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs grep for literal searches and the paseo CLI to restore archived sessions on the daemon host.",
+        "details": "server/search.ts uses spawn without a shell for grep; server/restore-agent.ts uses execFile for paseo."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Transcript access",
+        "summary": "Reads Paseo session records and Claude, Codex, Antigravity and OpenCode transcripts, and writes only its own search index and OpenCode export cache.",
+        "details": "OpenCode's database is opened read-only in server/opencode.ts; caches live under $PASEO_HOME/plugin-data/agents-history/."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Gives interactive Claude and Codex sessions tools that search and read past transcripts on their own host."
+      }
+    ]
+  }
 }

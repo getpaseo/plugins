@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,8 +51,10 @@ function fixture(t: TestContext, source: string) {
     .replace("@acme/paseo-review", source);
   const issue = { body, author: { login: "acme" }, title: "Example plugin", state: "OPEN", labels: [{ name: "submission" }] };
   const issueFile = join(root, "issue.json");
+  const issuesPagesFile = join(root, "issues-pages.json");
   const callsFile = join(root, "calls.jsonl");
   const previousFile = join(root, "previous.json");
+  const previousPagesFile = join(root, "previous-pages.json");
   const membershipFile = join(root, "membership-status");
   const summaryFile = join(root, "summary.md");
   writeFileSync(membershipFile, "204");
@@ -64,12 +66,53 @@ function fixture(t: TestContext, source: string) {
 const args = process.argv.slice(2);
 fs.appendFileSync(process.env.SUBMIT_CALLS, JSON.stringify(args) + "\\n");
 if (args[0] === "issue" && args[1] === "list") console.log(JSON.stringify([{ number: 42, ...JSON.parse(fs.readFileSync(process.env.SUBMIT_ISSUE, "utf8")) }]));
-else if (args[0] === "issue" && args[1] === "view") console.log(fs.readFileSync(process.env.SUBMIT_ISSUE, "utf8"));
+else if (args[0] === "issue" && args[1] === "view") {
+  const num = Number(args[2]);
+  if (fs.existsSync(process.env.SUBMIT_ISSUES_PAGES)) {
+    const pages = JSON.parse(fs.readFileSync(process.env.SUBMIT_ISSUES_PAGES, "utf8"));
+    const match = pages.flat().find((entry) => entry.number === num);
+    if (match) { console.log(JSON.stringify(match)); process.exit(0); }
+  }
+  console.log(fs.readFileSync(process.env.SUBMIT_ISSUE, "utf8"));
+}
 else if (args[0] === "pr" && args[1] === "list") console.log(fs.readFileSync(process.env.SUBMIT_PREVIOUS, "utf8"));
 else if (args[0] === "pr" && args[1] === "create") console.log("https://github.com/acme/registry/pull/1");
 else if (args[0] === "pr" && args[1] === "edit") {}
 else if (args[0] === "api") {
-  if (args[1] === "graphql") { const value = fs.readFileSync(process.env.SUBMIT_MEMBERSHIP, "utf8"); console.log(value === "204" ? JSON.stringify({data:{repository:{issue:{lastEditedAt:null,comments:{nodes:[]}}}}}) : value); process.exit(0); }\n  const status = Number(fs.readFileSync(process.env.SUBMIT_MEMBERSHIP, "utf8"));
+  if (args[1] === "graphql") {
+    const query = args.find((a) => a.includes("query")) || "";
+    if (query.includes("pullRequests(")) {
+      const paginated = args.includes("--paginate") && args.includes("--slurp");
+      const pages = fs.existsSync(process.env.SUBMIT_PREVIOUS_PAGES)
+        ? JSON.parse(fs.readFileSync(process.env.SUBMIT_PREVIOUS_PAGES, "utf8"))
+        : [JSON.parse(fs.readFileSync(process.env.SUBMIT_PREVIOUS, "utf8"))];
+      const toPage = (nodes) => ({ data: { repository: { pullRequests: { nodes, pageInfo: { hasNextPage: false, endCursor: null } } } } });
+      console.log(JSON.stringify(paginated ? pages.map(toPage) : toPage(pages[0] ?? [])));
+      process.exit(0);
+    }
+    if (query.includes("issues(")) {
+      const paginated = args.includes("--paginate") && args.includes("--slurp");
+      const pages = fs.existsSync(process.env.SUBMIT_ISSUES_PAGES)
+        ? JSON.parse(fs.readFileSync(process.env.SUBMIT_ISSUES_PAGES, "utf8"))
+        : [[{ number: 42, ...JSON.parse(fs.readFileSync(process.env.SUBMIT_ISSUE, "utf8")) }]];
+      const toPage = (nodes) => ({
+        data: {
+          repository: {
+            issues: {
+              nodes: nodes.map((n) => ({ ...n, labels: { nodes: (n.labels ?? []).map((l) => (typeof l === "string" ? { name: l } : l)) } })),
+              pageInfo: { hasNextPage: false, endCursor: null },
+            },
+          },
+        },
+      });
+      console.log(JSON.stringify(paginated ? pages.map(toPage) : toPage(pages[0] ?? [])));
+      process.exit(0);
+    }
+    const value = fs.readFileSync(process.env.SUBMIT_MEMBERSHIP, "utf8");
+    console.log(value === "204" ? JSON.stringify({data:{repository:{issue:{lastEditedAt:null,comments:{nodes:[]}}}}}) : value);
+    process.exit(0);
+  }
+  const status = Number(fs.readFileSync(process.env.SUBMIT_MEMBERSHIP, "utf8"));
   console.log("HTTP/2.0 " + status);
   process.exit(status === 204 ? 0 : 1);
 }
@@ -82,10 +125,10 @@ else if (args[0] !== "issue" || !["close", "comment", "edit"].includes(args[1]))
   writeFileSync(join(registry, "package.json"), JSON.stringify({ type: "module", scripts: { test: "node --test scripts/lib/issue.test.ts" } }));
   const run = (script = "submit") => spawnSync(process.execPath, [`scripts/${script}.ts`], {
     cwd: registry, encoding: "utf8",
-    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, ISSUE_NUMBER: "42", SUBMIT_CALLS: callsFile, SUBMIT_ISSUE: issueFile, SUBMIT_PREVIOUS: previousFile, SUBMIT_MEMBERSHIP: membershipFile, GITHUB_STEP_SUMMARY: summaryFile,
+    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, ISSUE_NUMBER: "42", SUBMIT_CALLS: callsFile, SUBMIT_ISSUE: issueFile, SUBMIT_ISSUES_PAGES: issuesPagesFile, SUBMIT_PREVIOUS: previousFile, SUBMIT_PREVIOUS_PAGES: previousPagesFile, SUBMIT_MEMBERSHIP: membershipFile, GITHUB_STEP_SUMMARY: summaryFile,
       GIT_CONFIG_COUNT: "1", GIT_CONFIG_KEY_0: `url.file://${remote}.insteadOf`, GIT_CONFIG_VALUE_0: "https://github.com/acme/example.git" },
   });
-  return { run, issue, issueFile, previousFile, membershipFile, summaryFile, remote, registry, git, calls: () => readFileSync(callsFile, "utf8").trim().split("\n").map((line) => JSON.parse(line)), unchanged: () => assert.equal(readFileSync(recordFile, "utf8"), original) };
+  return { run, issue, issueFile, issuesPagesFile, previousFile, previousPagesFile, membershipFile, summaryFile, remote, registry, git, calls: () => readFileSync(callsFile, "utf8").trim().split("\n").map((line) => JSON.parse(line)), unchanged: () => assert.equal(readFileSync(recordFile, "utf8"), original) };
 }
 
 
@@ -211,7 +254,8 @@ for (const source of [
   const record = JSON.parse(readFileSync(join(f.registry, "submissions/42.json"), "utf8"));
   assert.equal(record.source.ref, "355eb2af7953163e1d2e54a56193291bade13e94");
   assert.ok(f.calls().some(a => a.includes("--add-label") && a.includes("submission")));
-  assert.ok(!f.calls().find(a => a[0] === "issue" && a[1] === "list").includes("--label"));
+  const issuesQuery = f.calls().find(a => a[0] === "api" && a[1] === "graphql" && a.some(arg => arg.includes("issues(")))?.find(arg => arg.includes("issues("));
+  assert.ok(issuesQuery && !issuesQuery.includes("labels:"));
 });
 
 test("plain Source heading accepts npm followed by repository context", (t) => {
@@ -237,7 +281,7 @@ test("ordinary issues are ignored without labels or comments", (t) => {
   writeFileSync(f.issueFile, JSON.stringify({ ...f.issue, labels: [], body: "Something is broken" }));
   assert.equal(f.run("retry-submissions").status, 0);
   assert.equal(f.run().status, 0);
-  assert.ok(f.calls().every(a => a[1] === "list" || a[1] === "view"));
+  assert.ok(f.calls().every(a => a[0] === "api" || a[1] === "view"));
 });
 
 test("bot replies after closure do not reopen a stale submission", (t) => {
@@ -264,4 +308,37 @@ test("recovery still exits non-zero on unexpected system or API errors", (t) => 
   f.git(f.registry, "remote", "set-url", "origin", "/nonexistent-intake-test-remote");
   const result = f.run("retry-submissions");
   assert.notEqual(result.status, 0);
+});
+
+for (const prShape of [
+  { url: "https://github.com/acme/registry/pull/5360" },
+  { pull_request: { url: "https://api.github.com/repos/acme/registry/pulls/5360" } },
+]) {
+  test(`intake ignores pull requests even when labeled submission (${Object.keys(prShape)[0]})`, (t) => {
+    const f = fixture(t, "github:acme/example");
+    writeFileSync(f.issueFile, JSON.stringify({ ...f.issue, ...prShape }));
+    const result = f.run();
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(f.calls().every((a) => a[0] === "issue" && a[1] === "view"), true);
+  });
+}
+
+test("recovery paginates open PRs and issues without truncating older open PRs", (t) => {
+  const f = fixture(t, "github:acme/example");
+  // Page 1 has unrelated PRs; page 2 has the older open PR for issue #42.
+  writeFileSync(f.previousPagesFile, JSON.stringify([
+    [{ headRefName: "submit/issue-9999", state: "OPEN" }],
+    [{ headRefName: "submit/issue-42", state: "OPEN" }],
+  ]));
+  // Page 1 has issue #42 (already in review on PR page 2); page 2 has waiting issue #43.
+  writeFileSync(f.issuesPagesFile, JSON.stringify([
+    [{ number: 42, ...f.issue }],
+    [{ number: 43, ...f.issue, labels: [] }],
+  ]));
+  const result = f.run("retry-submissions");
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(f.calls().some((a) => a[0] === "api" && a.includes("--paginate")), true);
+  assert.equal(f.calls().filter((a) => a[0] === "pr" && a[1] === "create").length, 1);
+  assert.equal(existsSync(join(f.registry, "submissions/43.json")), true);
+  assert.equal(existsSync(join(f.registry, "submissions/42.json")), false);
 });

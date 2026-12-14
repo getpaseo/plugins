@@ -1,0 +1,63 @@
+{
+  "id": "laotoutou/cloudbrowser-status",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/laotoutou/paseo-cloudbrowser-status.git",
+    "commit": "d1eabb3c46f975272ad6c89dce3cb70f32857031"
+  },
+  "repository": {
+    "url": "https://github.com/laotoutou/paseo-cloudbrowser-status",
+    "commit": "d1eabb3c46f975272ad6c89dce3cb70f32857031"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T20:13:28Z",
+  "submittedBy": "laotoutou",
+  "publishedAt": "2026-12-14T20:13:28Z",
+  "reviewedAt": "2026-12-14T20:13:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5387",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest and the server entry file."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only development dependencies, no install or build commands, and the lockfile resolves from the npm registry."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, the source is one readable TypeScript file."
+      },
+      {
+        "id": "opt-in",
+        "summary": "The tool is only added to agents labelled cloudbrowser/status=true."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Cloudbrowser API request",
+        "summary": "Requests one page of the browser inventory from the Cloudbrowser API when an opted-in agent calls the tool.",
+        "details": "index.server.ts calls fetch on the fixed URL https://cloudbrowser.tv/api/v1/browsers?limit=100 with redirect set to error and a 5 second timeout, and returns only counts per state."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Token file",
+        "summary": "Reads a Cloudbrowser API token from the file named by PASEO_CLOUDBROWSER_TOKEN_FILE and sends it only to the Cloudbrowser API.",
+        "details": "readToken in index.server.ts opens the absolute path read-only, rejects non-regular files and files over 4096 bytes, and the token is used only in the Authorization header."
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "hibyezero/continuity-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hibyezero/paseo-continuity-plus.git",
+    "commit": "9af637085edd7bac63898ae5b2221e2ede618189"
+  },
+  "repository": {
+    "url": "https://github.com/hibyezero/paseo-continuity-plus",
+    "commit": "9af637085edd7bac63898ae5b2221e2ede618189"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-08T00:03:01Z",
+  "submittedBy": "hibyezero",
+  "publishedAt": "2026-12-08T00:03:01Z",
+  "reviewedAt": "2026-12-08T00:03:01Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/hibyezero/paseo-continuity-plus/9af637085edd7bac63898ae5b2221e2ede618189/assets/popover-en.png",
+      "https://raw.githubusercontent.com/hibyezero/paseo-continuity-plus/9af637085edd7bac63898ae5b2221e2ede618189/assets/settings-en.png",
+      "https://raw.githubusercontent.com/hibyezero/paseo-continuity-plus/9af637085edd7bac63898ae5b2221e2ede618189/assets/context-summary-en.png"
+    ],
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/hibyezero/paseo-continuity-plus/9af637085edd7bac63898ae5b2221e2ede618189/assets/settings-zh-CN.png"
+        ]
+      }
+    }
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4852",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The exact Git commit contains both plugin entries, the overviews and the screenshots."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no preparation or production dependencies."
+      },
+      {
+        "id": "storage-paths",
+        "summary": "The plugin checks workspace storage paths for links and preserves existing ignore rules."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Writes handoffs and optional automatic checkpoints inside the workspace."
+      },
+      {
+        "id": "cap.agent-control",
+        "label": "Agent handoffs",
+        "summary": "Reads timelines and starts successor agents on the current provider or a configured fallback."
+      },
+      {
+        "id": "cap.provider-data",
+        "label": "Provider context",
+        "summary": "Sends conversation excerpts to the successor provider and to a separate summarizer when enabled."
+      }
+    ]
+  }
+}

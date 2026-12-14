@@ -1,0 +1,70 @@
+{
+  "id": "nerveband/decision-desk",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/nerveband/decision-desk.git",
+    "commit": "9c7d59f5f21d846dad5b9daf5a2f4063bcac77a2",
+    "tag": "v0.2.1"
+  },
+  "repository": {
+    "url": "https://github.com/nerveband/decision-desk",
+    "commit": "9c7d59f5f21d846dad5b9daf5a2f4063bcac77a2"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar",
+    "themes",
+    "utils"
+  ],
+  "submittedAt": "2026-12-11T14:01:58Z",
+  "submittedBy": "nerveband",
+  "publishedAt": "2026-12-11T14:01:58Z",
+  "reviewedAt": "2026-12-11T14:01:58Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5331",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 9c7d59f5 exists and tag v0.2.1 resolves to it."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation or bundled blobs."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step and no runtime dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs a refresh command only if you configure one.",
+        "details": "server/snapshot.ts calls execCommand(config.refreshCommand) with a 45s timeout; the command comes from host settings, DECISION_DESK_REFRESH_CMD or ~/.config/decision-desk/config.json."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads feed files and folders you point it at.",
+        "details": "server/snapshot.ts and server/config.ts read configured feed paths and the optional config file, read-only."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Paseo agents",
+        "summary": "Reads agents and workspaces and sends decision prompts to your orchestrator agent.",
+        "details": "server/relay.ts sends queued [Decision Desk] messages via the Paseo SDK handle.send."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maci0/paseo-swarm.git",
-    "commit": "e79f073ef28e2f60f20300fced95ba60a5326834",
-    "tag": "v0.1.0"
+    "commit": "09e9e77ebeae07bc09e8478297f6aafd871873bd",
+    "tag": "v0.2.2"
   },
   "repository": {
     "url": "https://github.com/maci0/paseo-swarm",
-    "commit": "e79f073ef28e2f60f20300fced95ba60a5326834"
+    "commit": "09e9e77ebeae07bc09e8478297f6aafd871873bd"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-11T08:02:47Z",
   "submittedBy": "maci0",
   "publishedAt": "2026-12-11T08:02:47Z",
-  "reviewedAt": "2026-12-11T08:02:47Z",
+  "reviewedAt": "2026-12-11T14:07:06Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5304",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5318",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit e79f073 is the commit tagged v0.1.0 and was inspected at that exact tree."
+        "summary": "Pinned commit 09e9e77 is the commit tagged v0.2.2 and was inspected at that exact tree."
       },
       {
         "id": "dependencies",
@@ -41,6 +41,11 @@
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript; server/art.ts is generated base64 sprite data."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.2.2 replaces polling with daemon subscriptions and fs.watch, adds a sidebar popover and new screenshots.",
+        "details": "Reviewed diff v0.1.0..v0.2.2: server/agy-watch.ts watches only ~/.gemini swarm folders read-only; server/paseo-watch.ts uses the Paseo agent-list and timeline subscriptions. No new capabilities."
       }
     ],
     "capabilities": [

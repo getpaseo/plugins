@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-context-mode",
-    "version": "4.0.10",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-context-mode/-/paseo-context-mode-4.0.10.tgz",
-    "integrity": "sha512-utg7Y5SiU9F86YGjeGCcqRZRA1sp6vODV1Ek10IpElHfx0wqaNQL8SQQ/GglfvkzJO+OW9/iFFcvaGIkwThjNQ=="
+    "version": "5.0.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-context-mode/-/paseo-context-mode-5.0.1.tgz",
+    "integrity": "sha512-2O1THH/sTvEgJyudvYUhb7UTdVxvhe7tIkkyQEVh40x2hLDjes9NfhrjmzXjwScySvzngJN86dnk5f1whAP/WQ=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/context-mode",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "9ace043ad43d6dcce4f8aac7d73dce3e93036742"
   },
   "categories": [
     "providers",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-26",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-26",
-  "reviewedAt": "2026-12-02T18:04:34Z",
+  "reviewedAt": "2026-12-13T02:25:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/context-mode/screenshot.png",
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4108",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5476",
     "notes": [
       {
         "id": "inspection-scope",
@@ -36,13 +36,13 @@
       },
       {
         "id": "bundled-dependency",
-        "summary": "The bundled context-mode 2.2.4 package was checked by integrity and install scripts only; its code was not read."
+        "summary": "The bundled context-mode 2.2.11 package was checked by integrity and install scripts only; its code was not read."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 4.0.10 matches the pinned SHA-512 integrity and the version npm reports."
+        "summary": "The npm tarball for 5.0.1 matches the pinned SHA-512 integrity and the version npm reports."
       },
       {
         "id": "obfuscation",
@@ -50,7 +50,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "The one runtime dependency, context-mode 2.2.4, is fixed by npm-shrinkwrap.json with a registry.npmjs.org SHA-512 that matches npm, and has no install scripts."
+        "summary": "The one runtime dependency, context-mode 2.2.11, is fixed by npm-shrinkwrap.json with a registry.npmjs.org SHA-512 that matches npm, and has no install scripts."
       },
       {
         "id": "execution",
@@ -67,8 +67,8 @@
       {
         "id": "cap.mcp",
         "label": "Agent MCP server",
-        "summary": "Adds a Context Mode MCP server to new Claude, Codex, Copilot and OpenCode agents unless turned off.",
-        "details": "server/integration.ts adds mcpServers on agent creation and skips it when Context Mode is already configured."
+        "summary": "Adds a Context Mode MCP server to Claude, Codex, Copilot and OpenCode agents each time they open, unless turned off.",
+        "details": "server/integration.ts adds mcpServers in the agent.open.before hook for agents marked at creation, and skips it when Context Mode is already configured. The server is not saved on the agent."
       },
       {
         "id": "cap.filesystem",

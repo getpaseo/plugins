@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/m190/paseo-agent-tabs.git",
-    "commit": "c998e1cec18d697ec8e4646aed42493e5665254a",
-    "tag": "v0.3.0"
+    "commit": "b843ed8c7928e7943a4c71daf756c359893ccc15",
+    "tag": "v0.3.2"
   },
   "repository": {
     "url": "https://github.com/m190/paseo-agent-tabs",
-    "commit": "c998e1cec18d697ec8e4646aed42493e5665254a"
+    "commit": "b843ed8c7928e7943a4c71daf756c359893ccc15"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T10:33:40Z",
   "submittedBy": "m190",
   "publishedAt": "2026-11-11T10:33:40Z",
-  "reviewedAt": "2026-12-01T18:20:00Z",
+  "reviewedAt": "2026-12-13T20:25:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3976",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5446",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.3.0 resolves to the pinned commit c998e1c, which descends from the previous pin 2207db8."
+        "summary": "Tag v0.3.2 resolves to the pinned commit b843ed8, which descends from the previous pin c998e1c."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; the lockfile changes only Paseo SDK and ws development versions."
+        "summary": "No runtime dependencies or install scripts; the lockfile changes only development dependencies and every entry resolves from registry.npmjs.org."
       },
       {
         "id": "obfuscation",
@@ -44,7 +44,7 @@
       },
       {
         "id": "remote-code",
-        "summary": "The new notification code adds no network requests, subprocesses, eval or remote code."
+        "summary": "The update adds no network requests, subprocesses, eval or remote code; it changes list scrolling and Claude Code footer parsing."
       }
     ],
     "capabilities": [
@@ -65,6 +65,18 @@
         "label": "Sidebar, board and header buttons",
         "summary": "Adds a sidebar view, a board screen and header buttons that open and close tabs.",
         "details": "client/ui.tsx, client/board.tsx, client/header-buttons.ts."
+      },
+      {
+        "id": "cap.terminals",
+        "label": "Start and close terminals",
+        "summary": "Starts a terminal from a Paseo terminal profile and closes tabs when you ask.",
+        "details": "server/launcher.ts calls the host daemon's createTerminal and closeItems; the command comes from your Paseo terminal profiles."
+      },
+      {
+        "id": "cap.app-bundle",
+        "label": "Reads the app's own script bundle",
+        "summary": "On web and desktop it reads the Paseo app's script files to find internal navigation and layout functions.",
+        "details": "client/app/bundle.ts fetches the app's own /_expo/static/js/web/index-*.js script URLs and looks up modules through Metro __r; nothing is sent elsewhere. server/host-daemon.ts connects to the local daemon socket with the local credential."
       }
     ]
   }

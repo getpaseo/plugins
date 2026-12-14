@@ -107,3 +107,101 @@ for (const scenario of ["present", "absent", "network"] as const) {
     }
   });
 }
+
+test("bump review: removes only localized registry overviews now shipped by the artifact", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "registry-bump-review-i18n-"));
+  const registry = join(directory, "registry");
+  try {
+    mkdirSync(join(registry, "plugins/acme"), { recursive: true });
+    const recordPath = join(registry, "plugins/acme/example.json");
+    const zhPath = join(registry, "plugins/acme/example.zh-CN.md");
+    const jaPath = join(registry, "plugins/acme/example.ja.md");
+    const siblingZhPath = join(registry, "plugins/acme/example-extra.zh-CN.md");
+    const previous: PluginRecord = {
+      id: "acme/example",
+      categories: ["utils"],
+      submittedAt: "2026-10-06",
+      publishedAt: "2026-10-06",
+      reviewedAt: "2026-10-06",
+      repository: { url: "https://github.com/acme/bump" },
+      artifact: {
+        kind: "npm",
+        package: "@acme/example",
+        version: "1.0.0",
+        resolved: "https://registry.npmjs.org/example-1.0.0.tgz",
+        integrity: "sha512-YWJj",
+      },
+    };
+    const next: PluginRecord = {
+      ...previous,
+      artifact: {
+        ...previous.artifact,
+        kind: "npm",
+        package: "@acme/example",
+        version: "1.1.0",
+        resolved: "https://registry.npmjs.org/example-1.1.0.tgz",
+        integrity: "sha512-YWJj",
+      },
+    };
+    const options = { cwd: registry };
+    writeFileSync(recordPath, serializeRecord(previous));
+    writeFileSync(zhPath, "Registry zh-CN fallback.");
+    writeFileSync(jaPath, "Registry ja fallback.");
+    writeFileSync(siblingZhPath, "Sibling plugin zh-CN fallback.");
+    run("git", ["init", "-q"], options);
+    run("git", ["config", "user.name", "Test"], options);
+    run("git", ["config", "user.email", "test@example.com"], options);
+    run("git", ["add", "plugins"], options);
+    run("git", ["commit", "-qm", "initial"], options);
+    run("git", ["update-ref", "refs/remotes/origin/main", "HEAD"], options);
+    const base = run("git", ["rev-parse", "HEAD"], options);
+
+    const client: NpmClient = {
+      async packument() {
+        return {
+          name: "@acme/example",
+          "dist-tags": { latest: "1.1.0" },
+          time: {},
+          versions: {
+            "1.1.0": {
+              name: "@acme/example",
+              version: "1.1.0",
+              dist: {
+                tarball: "https://registry.npmjs.org/example-1.1.0.tgz",
+                integrity: "sha512-YWJj",
+              },
+            },
+          },
+        };
+      },
+      async files() {
+        return ["paseo-plugin.json", "OVERVIEW.zh-CN.md"];
+      },
+      async file(_name, _version, path) {
+        if (path === "paseo-plugin.json") return '{"id":"example","description":"Example plugin"}';
+        if (path === "OVERVIEW.zh-CN.md") return "Author zh-CN overview.";
+        return null;
+      },
+      async provenance() { return null; },
+      async tarball() { throw new Error("Plugin artifacts must not execute"); },
+    };
+
+    const result = await commitBumpForReview({
+      client,
+      next,
+      version: "1.1.0",
+      registryRoot: registry,
+      validate: async () => "Inline validation passed.",
+    });
+
+    const commit = run("git", ["rev-parse", "HEAD"], options);
+    assert.notEqual(commit, base);
+    assert.equal(existsSync(zhPath), false);
+    assert.equal(existsSync(jaPath), true);
+    assert.equal(existsSync(siblingZhPath), true);
+    assert.match(run("git", ["diff", "--name-status", base, commit], options), /D\s+plugins\/acme\/example\.zh-CN\.md/);
+    assert.match(result.note, /OVERVIEW\.zh-CN\.md/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

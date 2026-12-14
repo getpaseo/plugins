@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-machine-cleaner",
-    "version": "1.1.3",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-cleaner/-/paseo-plugin-machine-cleaner-1.1.3.tgz",
-    "integrity": "sha512-HOs7xVe0Y3LAW35+SueUVORoQoB7uKJzoPnis+BOcewg8KVVI8abSjw2TX50g5z2lg+2GJyfii/Tt2E9mfq3zw=="
+    "version": "1.1.4",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-cleaner/-/paseo-plugin-machine-cleaner-1.1.4.tgz",
+    "integrity": "sha512-2Uz1RF4sIeyQ5jr0YOiPDMzjejbn3M/kJhkKrwNgySU1IAol69nKaTUE98mOaqpZ0bzhR42/a8n6ez+bplqtlw=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-machine-cleaner",
-    "commit": "f32a5db37cbe732ff9d3b6451cc051a965f614aa"
+    "commit": "473bb33b1665bfc6677d2183dd1767c30daa11e9"
   },
   "categories": [
     "daemon-management",
@@ -18,5 +18,5 @@
   "submittedAt": "2026-12-10T19:33:50Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-12-10T20:04:21Z",
-  "reviewedAt": "2026-12-11T20:26:11Z"
+  "reviewedAt": "2026-12-14T00:14:02Z"
 }

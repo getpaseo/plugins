@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f",
-    "tag": "v2.17.0"
+    "commit": "7cee0b0afbcd6ceb9d8d0cb7a5b15de7e21ed9bd",
+    "tag": "v2.22.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "2dce47990a58e4891bb6fb30af7cfe63bbd3a64f"
+    "commit": "7cee0b0afbcd6ceb9d8d0cb7a5b15de7e21ed9bd"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-07T20:00:11Z",
+  "reviewedAt": "2026-12-13T20:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4846",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5558",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both release tags resolve to the compared registry pins."
+        "summary": "Tag v2.22.0 resolves to the pinned commit 7cee0b0, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "The release declares no production dependencies or installation commands."
+        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
       },
       {
         "id": "changes",
-        "summary": "Workflow definitions freeze selected bot settings, script arguments and run inputs at admission."
+        "summary": "Redraws status marks as small spinners in the sidebar and bot screens. Adds no network, subprocess or credential access.",
+        "details": "Compared v2.21.0 and v2.22.0 (12 files): client drawing code in status-indicator.tsx, status-model.ts, avatar.tsx and home-tab.tsx, tests and docs. package.json and the lockfile change only the version; dependencies are unchanged."
       }
     ],
     "capabilities": [

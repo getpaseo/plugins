@@ -1,0 +1,68 @@
+{
+  "id": "nickmaglowsch/browser-recorder",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/nickmaglowsch/paseo-browser-recorder.git",
+    "commit": "3e41da90d99e041a24c0b9083e79613ff3331afd"
+  },
+  "repository": {
+    "url": "https://github.com/nickmaglowsch/paseo-browser-recorder",
+    "commit": "3e41da90d99e041a24c0b9083e79613ff3331afd"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T18:10:08Z",
+  "submittedBy": "nickmaglowsch",
+  "publishedAt": "2026-12-14T18:10:08Z",
+  "reviewedAt": "2026-12-14T18:10:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5352",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned commit 3e41da9 is the current main of the declared remote."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All dependencies are development-only or host-provided, so nothing is installed and no build runs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source, no obfuscation."
+      },
+      {
+        "id": "media",
+        "summary": "The listed screenshot shows the recording card in English."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs ffmpeg and ffprobe to encode and inspect recorded video.",
+        "details": "server/encoder.ts spawn(ffmpegPath, args) with an argument array and no shell."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Daemon credential",
+        "summary": "Reads the local daemon credential to call the daemon browser tools, and sends it only to a loopback address.",
+        "details": "resolveDaemonToken in server/recorder.ts reads local-credential from the Paseo home; callDaemonTool refuses non-loopback origins and redirects."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files",
+        "summary": "Writes recordings to a path the agent chooses and keeps an index of the last 200 under ~/.cache/paseo-browser-recorder.",
+        "details": "server/files.ts creates files privately and never replaces an existing file; the card can request only recordings by ID."
+      }
+    ]
+  }
+}

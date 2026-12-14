@@ -1,0 +1,69 @@
+{
+  "id": "zhaoxinbeizhucele/focus-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zhaoxinbeizhucele/paseo-focus-sidebar.git",
+    "commit": "13727a6ba489ed5720c87b65322236220c2e22d3"
+  },
+  "repository": {
+    "url": "https://github.com/zhaoxinbeizhucele/paseo-focus-sidebar",
+    "commit": "13727a6ba489ed5720c87b65322236220c2e22d3"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T06:22:58Z",
+  "submittedBy": "zhaoxinbeizhucele",
+  "publishedAt": "2026-12-13T08:01:29Z",
+  "reviewedAt": "2026-12-13T08:01:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5498",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned commit 13727a6 exists on the declared remote and is the head of its main branch."
+      },
+      {
+        "id": "dependencies",
+        "summary": "package.json lists only development dependencies, so installing the plugin needs no dependency install."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscation, no bundled code and no network requests."
+      },
+      {
+        "id": "overview",
+        "summary": "The artifact ships OVERVIEW.md and OVERVIEW.zh-CN.md, and English screenshots are in media."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Background agents",
+        "summary": "Starts a short-lived background agent on the host to write workspace titles when title generation is on or requested.",
+        "details": "server/auto-title.ts calls paseo.agents.create with a system prompt that forbids tools, sends up to 1,200 characters of one user message, denies every permission request from the helper and archives it afterward."
+      },
+      {
+        "id": "cap.workspace",
+        "label": "Workspace control",
+        "summary": "Renames workspaces, and archives workspaces after confirmation when the user asks.",
+        "details": "index.server.ts calls workspace.setTitle and setMetadata; client/workspace-row.tsx confirms before archiving when agents run or Git state is dirty."
+      },
+      {
+        "id": "cap.files",
+        "label": "Temporary directory",
+        "summary": "Creates one temporary directory on the host as the working directory of the title helper.",
+        "details": "server/auto-title.ts runs mkdir on join(tmpdir(), \"paseo-focus-sidebar-title\")."
+      }
+    ]
+  }
+}

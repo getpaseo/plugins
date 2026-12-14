@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-agent-controls-zh.git",
-    "commit": "1e8ae0da1c10d1925fe70e474b0f2e92870e750d",
-    "tag": "v0.3.6"
+    "commit": "c873e3aed6c4846e2b4b505d283cc61ca6fa9c0c",
+    "tag": "v0.3.7"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-agent-controls-zh",
-    "commit": "1e8ae0da1c10d1925fe70e474b0f2e92870e750d"
+    "commit": "c873e3aed6c4846e2b4b505d283cc61ca6fa9c0c"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-16T08:58:24Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-16T09:05:44Z",
-  "reviewedAt": "2026-12-03T16:15:00Z",
+  "reviewedAt": "2026-12-09T02:55:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4292",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5020",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 1e8ae0d exists on the author's repository, tag v0.3.6 points at it, and it descends from the previous pin bc9afff (v0.3.5)."
+        "summary": "Pinned commit c873e3a exists on the author's repository and tag v0.3.7 points at it."
       },
       {
         "id": "changes",
-        "summary": "The update adds translations and Paseo 0.19 interface selectors; it adds no new data access, network or execution."
+        "summary": "The update raises the Paseo range to <0.21.0, re-applies the Chinese strings when the locale store loads a new chunk, and adds translations; it adds no new data access, network or execution."
       },
       {
         "id": "dependencies",

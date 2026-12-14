@@ -17,5 +17,26 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-10T21:02:54Z"
+  "reviewedAt": "2026-12-10T21:02:54Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5261",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "0.4.0 adds annotation previews, a tray and edit support in the client UI; no new network, storage, server or dependency changes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": []
+  }
 }

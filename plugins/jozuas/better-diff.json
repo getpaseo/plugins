@@ -16,5 +16,26 @@
   "submittedAt": "2026-11-20T20:37:38Z",
   "submittedBy": "jozuas",
   "publishedAt": "2026-11-21T12:02:41Z",
-  "reviewedAt": "2026-12-10T21:03:33Z"
+  "reviewedAt": "2026-12-10T21:03:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5262",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "2.0.1 changes only docs, screenshots, icon and listing text; the code is identical to 2.0.0."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": []
+  }
 }

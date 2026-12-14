@@ -1,0 +1,56 @@
+{
+  "id": "djchen/slash-commands",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/djchen/paseo-slash-commands.git",
+    "commit": "0d020b46b4703e31d79522f0fa93ccc6a110f60d",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/djchen/paseo-slash-commands",
+    "commit": "0d020b46b4703e31d79522f0fa93ccc6a110f60d"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-12T08:04:14Z",
+  "submittedBy": "djchen",
+  "publishedAt": "2026-12-13T20:30:00Z",
+  "reviewedAt": "2026-12-13T20:30:00Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/djchen/paseo-slash-commands/0d020b46b4703e31d79522f0fa93ccc6a110f60d/docs/listing/run.png",
+      "https://raw.githubusercontent.com/djchen/paseo-slash-commands/0d020b46b4703e31d79522f0fa93ccc6a110f60d/docs/listing/pick.png",
+      "https://raw.githubusercontent.com/djchen/paseo-slash-commands/0d020b46b4703e31d79522f0fa93ccc6a110f60d/docs/listing/write.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5428",
+    "platforms": ["desktop", "web", "ios", "android"],
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Pinned commit 0d020b4 is the author's v0.1.0 release tag, as the author requested." },
+      { "id": "dependencies", "summary": "The plugin ships TypeScript sources with no build step and no runtime dependencies; the lockfile only covers development tooling." },
+      { "id": "network", "summary": "The shipped code makes no network requests." },
+      { "id": "execution", "summary": "The shipped code has no subprocess, eval or dynamic code execution, and it rejects templates that contain shell blocks." },
+      { "id": "obfuscation", "summary": "No obfuscation detected; the source is readable." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Command files",
+        "summary": "Reads, creates, renames and deletes Markdown command files in ~/.config/paseo-commands/ on the daemon host.",
+        "details": "server/store.ts uses node:fs under os.homedir()/.config/paseo-commands, limits files to 256 KB, and removes only the file or symlink named in a Settings delete. server/watch.ts watches that folder for changes."
+      },
+      {
+        "id": "cap.agent-control",
+        "label": "Agent settings and messages",
+        "summary": "Registers slash commands in the composer and can switch an agent's provider, model, mode and thinking level when a command has a preset.",
+        "details": "client/register.ts calls addSlashCommand through the Paseo client; client/preset.ts applies paseo-provider, paseo-model, paseo-mode and paseo-thinking from a command file's header."
+      }
+    ]
+  }
+}

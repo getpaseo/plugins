@@ -273,6 +273,7 @@ npm run add -- https://github.com/acme/plugins --plugin-path plugins/example --c
 npm run add -- acme/plugins:plugins/example --categories utils
 npm run add -- https://github.com/acme/plugin --commit "$COMMIT" --categories utils
 npm run add -- acme/plugins:plugins/example --commit "$COMMIT" --categories utils
+npm run add -- https://github.com/acme/plugin#v1.1.0 --update
 npm run validate -- --online
 npm run bump -- --dry-run
 npm run build
@@ -280,7 +281,7 @@ npm run build
 
 `COMMIT` in these examples is the full 40-character SHA. `--commit` is supported
 by the maintainer add command for GitHub sources. It pins
-that exact reachable commit and records no tag. Without it, the reviewer command resolves the supplied source ref, or `main` when omitted. The manifest and author overview belong at
+that exact reachable commit and records no tag. Without it, the reviewer command resolves the supplied source ref, or the repository's default branch (`HEAD`) when omitted. Pass `--update` to repin an existing record while keeping its `submittedAt`, `publishedAt`, and `listing` overrides. The manifest and author overview belong at
 the pin, under `--plugin-path` (or the shorthand path) for a monorepo.
 
 Online validation checks records against their pinned artifacts. Registry-wide online

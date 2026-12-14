@@ -17,5 +17,32 @@
   "submittedAt": "2026-11-17T19:48:11Z",
   "submittedBy": "agaman",
   "publishedAt": "2026-11-17T20:00:38Z",
-  "reviewedAt": "2026-11-17T22:01:20Z"
+  "reviewedAt": "2026-11-17T22:01:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5360",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "commit",
+        "summary": "Pinned commit 1cb43d2 exists and tag v0.1.4 identifies it; old and new trees compared."
+      },
+      {
+        "id": "changes",
+        "summary": "0.1.4 moves popover padding and scrolling into the plugin (client UI only); dev-dependency lockfile refresh."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": []
+  }
 }

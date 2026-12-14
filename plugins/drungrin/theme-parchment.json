@@ -1,0 +1,48 @@
+{
+  "id": "drungrin/theme-parchment",
+  "artifact": {
+    "kind": "npm",
+    "package": "@drungrin/paseo-theme-parchment",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/@drungrin/paseo-theme-parchment/-/paseo-theme-parchment-0.1.0.tgz",
+    "integrity": "sha512-4m8X1I9prnQT8gM0hIZZrggKfgVosxCZpBVxhFqu9eAsDleXhNPaFM0c4zgELUiPqF7an9eG5MVWZQgrUa+EBg=="
+  },
+  "repository": {
+    "url": "https://github.com/drungrin/paseo-ui-kit/tree/HEAD/packages/theme-parchment"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-07T17:31:23Z",
+  "submittedBy": "drungrin",
+  "publishedAt": "2026-12-07T18:01:08Z",
+  "reviewedAt": "2026-12-07T18:01:08Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/drungrin/paseo-sbx/16e3830d495a765987997e99ff697810c41cc457/docs/screenshots/phone-dark.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4844",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball matches its pinned SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The theme requires no dependency installation or preparation."
+      }
+    ],
+    "capabilities": []
+  }
+}

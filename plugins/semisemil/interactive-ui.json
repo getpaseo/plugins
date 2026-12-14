@@ -1,0 +1,72 @@
+{
+  "id": "semisemil/interactive-ui",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/semisemil/interactive-ui.git",
+    "commit": "6d182d133ad6dd810eca82c16a22d3f8cbfb9c52",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/semisemil/interactive-ui",
+    "commit": "6d182d133ad6dd810eca82c16a22d3f8cbfb9c52"
+  },
+  "categories": [
+    "workspaces",
+    "extras"
+  ],
+  "submittedAt": "2026-12-12T08:14:45Z",
+  "submittedBy": "semisemil",
+  "publishedAt": "2026-12-12T08:14:45Z",
+  "reviewedAt": "2026-12-13T08:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5495",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 6d182d1 (tag v0.2.0) of the author repository, plugin path plugin; the commit exists and the tag identifies it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "package.json, package-lock.json dependencies and the build command npm ci --omit=dev --ignore-scripts are unchanged from the previously reviewed commit; only the version number changed.",
+        "details": "The lockfile still resolves @openuidev/lang-core to a pinned commit tarball and pele 1.13.0."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "overview",
+        "summary": "The author ships OVERVIEW.md and OVERVIEW.ko.md beside paseo-plugin.json."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Pane data",
+        "summary": "Stores its work panes and form drafts as JSON files in its own folder under the Paseo home.",
+        "details": "server/repository.ts and server/projection.ts write atomically to PASEO_HOME/interactive-ui-data."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tools",
+        "summary": "Gives agents render and read tools, and delivers form answers to the agent.",
+        "details": "server/session.ts and index.server.ts use Paseo agent and timeline APIs only."
+      },
+      {
+        "id": "cap.files.read",
+        "label": "Workspace data files",
+        "summary": "Reads a CSV or JSON file from the agent's workspace when a data view asks for it.",
+        "details": "server/data.ts readDataset resolves the path with realpath, rejects anything outside the workspace, limits files to 2 MiB and refuses non-regular files."
+      }
+    ]
+  }
+}

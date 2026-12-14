@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sm1ee/paseo-session-triage.git",
-    "commit": "fa8ba19d36a8c64563d1a22c478a36340ece6016",
-    "tag": "v0.4.4"
+    "commit": "36dd390a7ecb34c6bcc6eeb803f27b8e1dc4309e",
+    "tag": "v0.4.5"
   },
   "repository": {
     "url": "https://github.com/sm1ee/paseo-session-triage",
-    "commit": "fa8ba19d36a8c64563d1a22c478a36340ece6016"
+    "commit": "36dd390a7ecb34c6bcc6eeb803f27b8e1dc4309e"
   },
   "categories": [
     "sidebar",
@@ -17,5 +17,35 @@
   "submittedAt": "2026-10-19T12:16:52Z",
   "submittedBy": "sm1ee",
   "publishedAt": "2026-10-19T12:31:36Z",
-  "reviewedAt": "2026-10-29T13:36:49Z"
+  "reviewedAt": "2026-12-07T16:03:18.413Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4827",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git tag matches the exact reviewed commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The changed code is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Session data",
+        "summary": "Reads live session events and sends selected goal text to the configured model for optional title generation.",
+        "details": "TitleGoalEvents queues hints from active session timelines. TitleShortener verifies the running goal and applies the existing request budget before calling the chosen model."
+      }
+    ]
+  }
 }

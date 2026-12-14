@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/weineel/paseo-gittree.git",
-    "commit": "79c4ab96e2beae39b89d368db8a1ca682c199304",
-    "tag": "v0.3.0"
+    "commit": "fa2e9f1c9007192ce17b6244e21d80edaed147db",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/weineel/paseo-gittree",
-    "commit": "79c4ab96e2beae39b89d368db8a1ca682c199304"
+    "commit": "fa2e9f1c9007192ce17b6244e21d80edaed147db"
   },
   "categories": [
     "git",
@@ -17,24 +17,24 @@
   "submittedAt": "2026-12-02T14:40:27Z",
   "submittedBy": "weineel",
   "publishedAt": "2026-12-02T16:02:54Z",
-  "reviewedAt": "2026-12-05T22:04:29Z",
+  "reviewedAt": "2026-12-08T08:20:00Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/79c4ab96e2beae39b89d368db8a1ca682c199304/assets/source-control.png",
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/79c4ab96e2beae39b89d368db8a1ca682c199304/assets/source-control-narrow.png",
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/79c4ab96e2beae39b89d368db8a1ca682c199304/assets/full-file-diff.png",
-      "https://raw.githubusercontent.com/weineel/paseo-gittree/79c4ab96e2beae39b89d368db8a1ca682c199304/assets/history-graph.png"
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/fa2e9f1c9007192ce17b6244e21d80edaed147db/assets/source-control.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/fa2e9f1c9007192ce17b6244e21d80edaed147db/assets/source-control-narrow.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/fa2e9f1c9007192ce17b6244e21d80edaed147db/assets/full-file-diff.png",
+      "https://raw.githubusercontent.com/weineel/paseo-gittree/fa2e9f1c9007192ce17b6244e21d80edaed147db/assets/history-graph.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4475",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4908",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git tree matches the submitted commit and the v0.3.0 tag."
+        "summary": "The pinned Git tree matches the submitted commit and the v0.4.0 tag."
       },
       {
         "id": "dependencies",
@@ -42,7 +42,7 @@
       },
       {
         "id": "changes",
-        "summary": "Compared v0.2.0 with v0.3.0, including the image preview pipeline, history filters, and Git actions."
+        "summary": "Compared v0.3.0 with v0.4.0: new locale files, branches dialog, path copy, amend-with-previous-message, and layout changes; no new dependencies or commands."
       }
     ],
     "capabilities": [

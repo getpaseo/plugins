@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "8bce652fea67e54972b7fc33d32ff9adfedf5df3",
-    "tag": "v0.6.0"
+    "commit": "0f24e749855829a17b8711cb70814bc106c3cd0c",
+    "tag": "v0.6.1"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "8bce652fea67e54972b7fc33d32ff9adfedf5df3"
+    "commit": "0f24e749855829a17b8711cb70814bc106c3cd0c"
   },
   "categories": [
     "sidebar",
@@ -65,7 +65,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.6.0 Git tag resolves to the pinned commit 8bce652, which descends from the previous pin."
+        "summary": "The v0.6.1 Git tag resolves to the pinned commit 0f24e74, which descends from the previous pin."
       },
       {
         "id": "dependencies",

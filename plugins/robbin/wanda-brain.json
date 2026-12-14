@@ -1,0 +1,81 @@
+{
+  "id": "robbin/wanda-brain",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/robbin/wanda.git",
+    "commit": "2cfb1220b863a3529a069696f545ffba7d8abe91",
+    "pluginPath": "plugins/paseo-wanda-brain"
+  },
+  "repository": {
+    "url": "https://github.com/robbin/wanda",
+    "commit": "2cfb1220b863a3529a069696f545ffba7d8abe91"
+  },
+  "categories": [
+    "providers",
+    "extras"
+  ],
+  "submittedAt": "2026-12-14T22:01:27Z",
+  "submittedBy": "robbin",
+  "publishedAt": "2026-12-14T22:01:27Z",
+  "reviewedAt": "2026-12-14T22:01:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5426",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v1.3.0 tag resolves to the pinned commit and the plugin directory was read at that commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies and needs no install or build step; its only dependencies are development tools and the host-provided plugin SDK."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with an author-supplied OVERVIEW.md."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests of its own."
+      },
+      {
+        "id": "execution",
+        "summary": "The only subprocess is the local wanda CLI, started with spawn and shell disabled and a fixed list of environment variables."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local Wanda CLI",
+        "summary": "Runs the wanda command on the daemon host to load a bot's shared brain and to append chat history.",
+        "details": "server/wanda-cli.ts spawns the configured wanda binary with shell:false, a 10 second timeout, a 512 KiB output cap and an allowlisted environment, running `brain-context` and `history append --stdin`."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Wanda provider mapping",
+        "summary": "Reads ~/.wanda/paseo-providers.json to find which Paseo providers are bound to a Wanda bot.",
+        "details": "server/config.ts opens the file with O_NOFOLLOW, checks ownership, permissions and a 64 KiB size cap, and ignores providers not listed in it."
+      },
+      {
+        "id": "cap.agent-context",
+        "label": "Agent prompts and MCP",
+        "summary": "Adds the bot's instructions to the system prompt and mounts the wanda-brain MCP server for mapped providers only.",
+        "details": "index.server.ts hooks agent.open.before and appends brain.instructions and the stdio MCP spec returned by the wanda CLI."
+      },
+      {
+        "id": "cap.history",
+        "label": "Conversation history",
+        "summary": "Sends completed turn messages of mapped providers to the local Wanda CLI for archiving, unless archiving is turned off.",
+        "details": "index.server.ts hooks agent.turn.after, reads the turn through the agent timeline, and passes user and assistant text to wanda history append."
+      }
+    ]
+  }
+}

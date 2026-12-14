@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/judongli/paseo-task-view.git",
-    "commit": "f29d54fcfee09cd8cf38dc3b2b5b2e8384a01bbf",
-    "tag": "v1.0.1"
+    "commit": "91be9d6031b72deb07fcf984c8278b34ae8aeab9",
+    "tag": "v2.5.0"
   },
   "repository": {
     "url": "https://github.com/judongli/paseo-task-view",
-    "commit": "f29d54fcfee09cd8cf38dc3b2b5b2e8384a01bbf"
+    "commit": "91be9d6031b72deb07fcf984c8278b34ae8aeab9"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-04T04:25:27Z",
   "submittedBy": "judongli",
   "publishedAt": "2026-12-04T06:02:08Z",
-  "reviewedAt": "2026-12-04T06:02:08Z",
+  "reviewedAt": "2026-12-14T02:02:15Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4381",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5591",
     "platforms": [
       "desktop",
       "web"
@@ -37,11 +37,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit f29d54f on judongli/paseo-task-view, tagged v1.0.1."
+        "summary": "Reviewed tree is pinned to commit 91be9d6 on judongli/paseo-task-view, tagged v2.5.0."
       },
       {
         "id": "dependencies",
-        "summary": "Installs nothing: all package.json dependencies are development-only, and there are no install or build scripts."
+        "summary": "Installs only @getpaseo/client 0.18.2 with npm ci --omit=dev --ignore-scripts from a lockfile that pins every package to registry.npmjs.org with SHA-512 integrity."
       },
       {
         "id": "obfuscation",
@@ -90,6 +90,30 @@
         "label": "Optional routing service",
         "summary": "When you add a System One API key, sends your Secretary message with short summaries of active tasks to that service to choose which agent receives it.",
         "details": "server/jev-router.ts POSTs to https://api.typesafe.ai/v1/systemone or your configured endpoint with a Bearer key from TYPESAFE_API_KEY or jev-config.json (saved with mode 0600). Without a key, nothing is sent."
+      },
+      {
+        "id": "cap.daemon-connection",
+        "label": "Local daemon connection",
+        "summary": "Its scheduled memory upkeep connects to the local Paseo daemon with the daemon's local credential file, and only if the daemon address is on this machine.",
+        "details": "server/local-dream-paseo.ts reads paseo.pid and local-credential under PASEO_HOME or ~/.paseo, refuses non-local listen addresses, and checks that the daemon serverId and pid match the plugin worker before using the connection. It is used only when no plugin RPC or hook has run yet (tick in index.server.ts)."
+      },
+      {
+        "id": "cap.memory-agent",
+        "label": "Background memory agent",
+        "summary": "Every 15 minutes it checks whether a daily or task-change memory update is due, then starts a hidden agent whose only plugin tool writes the plugin's own memory files.",
+        "details": "server/memory-dream.ts creates a background agent in the Secretary folder with the Secretary provider and exposes only writeTool (toolsFor). The daily run defaults to 03:00 host time. Memory is stored under ~/.paseo/plugin-data/paseo-task-view/memory."
+      },
+      {
+        "id": "cap.attachments",
+        "label": "Feedback images",
+        "summary": "Saves images you paste into Progress Map feedback as private local files and sends their paths to the submitting Leader.",
+        "details": "server/review-attachments.ts accepts png, jpg, webp and gif, up to four images of 3 MiB each, and writes them with mode 0600 under the plugin data folder."
+      },
+      {
+        "id": "cap.sandboxed-html",
+        "label": "Sandboxed inline apps",
+        "summary": "Shows app blocks from agent messages in sandboxed iframes with a no-network content policy.",
+        "details": "client/inline-app-block.tsx uses sandbox=\"allow-scripts\" and a CSP with default-src 'none', frame-src 'none' and img-src data:. It does not set allow-same-origin."
       }
     ]
   }

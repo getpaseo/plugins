@@ -18,5 +18,36 @@
   "submittedAt": "2026-12-10T19:33:50Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-12-10T20:04:21Z",
-  "reviewedAt": "2026-12-14T00:14:02Z"
+  "reviewedAt": "2026-12-14T00:14:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5355",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "1.1.4 scales fonts to the Paseo setting and adds a GitHub link; server code is unchanged from 1.1.2."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "File deletion",
+        "summary": "Deletes caches and files you select and confirm.",
+        "details": "server/clean.ts and server/trash.ts use rm and a trash directory; unchanged in this release."
+      }
+    ]
+  }
 }

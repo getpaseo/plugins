@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/john-lo7798/paseo-mcp-switchboard.git",
-    "commit": "1f6c57c73c9189a379e2f5bb05c5cc52aadf937f",
-    "tag": "v0.11.1"
+    "commit": "a771ae1714ef259669552d8d1da64d7f7190da07",
+    "tag": "v0.11.2"
   },
   "repository": {
     "url": "https://github.com/john-lo7798/paseo-mcp-switchboard",
-    "commit": "1f6c57c73c9189a379e2f5bb05c5cc52aadf937f"
+    "commit": "a771ae1714ef259669552d8d1da64d7f7190da07"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:18:27Z",
   "submittedBy": "john-lo7798",
   "publishedAt": "2026-12-02T10:02:22Z",
-  "reviewedAt": "2026-12-09T03:05:00Z",
+  "reviewedAt": "2026-12-10T08:02:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5017",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5189",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.11.1 resolves to the pinned commit 1f6c57c, which descends from the previous pin."
+        "summary": "Tag v0.11.2 resolves to the pinned commit a771ae1, which descends from the previous pin."
       },
       {
         "id": "dependencies",
@@ -51,8 +51,7 @@
       },
       {
         "id": "changes",
-        "summary": "The update adds per-server selection to configuration export, follows Paseo's live provider list in settings, and shortens the overview; it adds no new network, subprocess or credential access.",
-        "details": "server/export.ts now exports only the server IDs the user selected, including disabled ones; export still returns copyable text and never writes files."
+        "summary": "The update makes OAuth client registration accept servers that answer 200 instead of 201; it adds no new network, subprocess or credential access."
       }
     ],
     "capabilities": [

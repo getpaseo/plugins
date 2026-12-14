@@ -97,9 +97,13 @@ function fixture(
   };
   const base = kind === "npm" ? "https://cdn.jsdelivr.net/npm/@acme/example@1.0.0/"
     : `https://github.com/acme/manifest/raw/${commit}/${pluginPath}/`;
-  const detail = (githubFunding?: PluginRecord["listing"] extends infer L ? L extends { funding?: infer F } ? F : never : never) =>
-    resolvePlugin(client, record, "Imported overview", {}, githubFunding);
-  const validate = () => validateArtifact(client, record, { registryOverview: "Imported overview" });
+  const detail = (
+    githubFunding?: PluginRecord["listing"] extends infer L ? L extends { funding?: infer F } ? F : never : never,
+    onWarning?: (warning: string) => void,
+  ) =>
+    resolvePlugin(client, record, "Imported overview", {}, githubFunding, { onWarning });
+  const validate = (onWarning?: (warning: string) => void) =>
+    validateArtifact(client, record, { registryOverview: "Imported overview", onWarning });
   return { record, client, detail, validate, base };
 }
 
@@ -119,7 +123,7 @@ for (const kind of ["npm", "git"] as const) {
   });
 
   test(`${kind}: registry overrides win per field and unused manifest files need not exist`, async (t) => {
-    const f = fixture(t, kind, { name: "Author name", description: "Manifest description", icon: "missing.png", media: ["missing.png"] }, {
+    const f = fixture(t, kind, { id: "example", name: "Author name", description: "Manifest description", icon: "missing.png", media: ["missing.png"] }, {
       name: "Maintainer name", description: "Maintainer description", icon: "https://example.test/override.png", media: [],
     });
     f.record.categories = ["utils"];
@@ -131,7 +135,7 @@ for (const kind of ["npm", "git"] as const) {
   });
 
   test(`${kind}: overriding only the name preserves manifest icon and media`, async (t) => {
-    const f = fixture(t, kind, { name: "Author name", description: "Manifest description", icon: "assets/icon.png", media: ["assets/screen shot.PNG"] }, { name: "Issue title" });
+    const f = fixture(t, kind, { id: "example", name: "Author name", description: "Manifest description", icon: "assets/icon.png", media: ["assets/screen shot.PNG"] }, { name: "Issue title" });
     const detail = await f.detail();
     assert.equal(detail.name, "Issue title");
     assert.equal(detail.description, kind === "npm" ? "Package description" : "Manifest description");
@@ -140,13 +144,13 @@ for (const kind of ["npm", "git"] as const) {
   });
 
   test(`${kind}: an explicit empty media override is preserved regardless of category`, async (t) => {
-    const f = fixture(t, kind, { media: ["assets/screen shot.PNG"] }, { media: [] });
+    const f = fixture(t, kind, { id: "example", description: "Manifest description", media: ["assets/screen shot.PNG"] }, { media: [] });
     assert.deepEqual((await f.detail()).media, []);
     assert.deepEqual(await f.validate(), []);
   });
 
   test(`${kind}: missing metadata uses existing defaults and ignores the retired listing file`, async (t) => {
-    const f = fixture(t, kind, { id: "example" });
+    const f = fixture(t, kind, { id: "example", ...(kind === "git" ? { description: "Manifest description" } : {}) });
     f.record.categories = ["utils"];
     const detail = await f.detail();
     assert.equal(detail.name, "Example");
@@ -157,13 +161,13 @@ for (const kind of ["npm", "git"] as const) {
   });
 
   test(`${kind}: a Themes category does not impose screenshot requirements`, async (t) => {
-    const f = fixture(t, kind, { media: ["assets/demo.mp4"] });
+    const f = fixture(t, kind, { id: "example", description: "Manifest description", media: ["assets/demo.mp4"] });
     assert.deepEqual((await f.detail()).media, [`${f.base}assets/demo.mp4`]);
     assert.deepEqual(await f.validate(), []);
   });
 
   test(`${kind}: media references are published for review without requiring an image`, async (t) => {
-    const f = fixture(t, kind, { media: ["https://example.test/demo.mp4", "assets/review.png"] });
+    const f = fixture(t, kind, { id: "example", description: "Manifest description", media: ["https://example.test/demo.mp4", "assets/review.png"] });
     assert.deepEqual((await f.detail()).media, ["https://example.test/demo.mp4", `${f.base}assets/review.png`]);
     assert.deepEqual(await f.validate(), []);
   });
@@ -176,7 +180,7 @@ for (const kind of ["npm", "git"] as const) {
     ["unsupported format", { media: ["https://example.test/image.svg"] }, /png|image/],
   ] as const) {
     test(`${kind}: ${label} gives an author-fixable error`, async (t) => {
-      const f = fixture(t, kind, manifest);
+      const f = fixture(t, kind, { id: "example", description: "Manifest description", ...manifest });
       await assert.rejects(f.validate(), (error: Error) => error instanceof AuthorError && pattern.test(error.message));
     });
   }
@@ -204,7 +208,7 @@ for (const field of ["integrity", "resolved"] as const) {
 for (const kind of ["npm", "git"] as const) {
   test(`${kind}: translated publication uses only the reviewed artifact and overrides each field`, async (t) => {
     const f = fixture(t, kind, {
-      name: "Example", description: "English description",
+      id: "example", name: "Example", description: "English description",
       translations: { "zh-CN": { name: "示例", description: "中文描述" }, fr: { name: "Exemple" } },
     }, { translations: { "zh-CN": { name: "审阅名称" }, de: { description: "Beschreibung" } } }, {
       "OVERVIEW.zh-CN.md": "中文概述", "OVERVIEW.ja.md": "日本語の概要",
@@ -234,6 +238,7 @@ for (const kind of ["npm", "git"] as const) {
       t,
       kind,
       {
+        id: "example",
         name: "Example",
         description: "English description",
         media: ["assets/screen shot.PNG"],
@@ -281,6 +286,8 @@ for (const kind of ["npm", "git"] as const) {
       t,
       kind,
       {
+        id: "example",
+        description: "Manifest description",
         media: ["assets/screen shot.PNG"],
         translations: { "zh-CN": { name: "示例", media: ["assets/demo.mp4"] } },
       },
@@ -296,6 +303,8 @@ for (const kind of ["npm", "git"] as const) {
       t,
       kind,
       {
+        id: "example",
+        description: "Manifest description",
         media: ["missing.png"],
         translations: { "zh-CN": { media: ["missing-zh.png"] } },
       },
@@ -314,6 +323,8 @@ for (const kind of ["npm", "git"] as const) {
       t,
       kind,
       {
+        id: "example",
+        description: "Manifest description",
         media: ["assets/screen shot.PNG"],
         translations: {
           zh: { media: ["assets/demo.mp4"] },
@@ -336,6 +347,8 @@ for (const kind of ["npm", "git"] as const) {
       t,
       kind,
       {
+        id: "example",
+        description: "Manifest description",
         media: ["assets/screen shot.PNG"],
         translations: {
           zh: { media: ["assets/demo.mp4"] },
@@ -363,22 +376,22 @@ for (const kind of ["npm", "git"] as const) {
   for (const [label, manifest, listing] of [
     [
       "manifest localized media without default media",
-      { translations: { "zh-CN": { media: ["assets/screen shot.PNG"] } } },
+      { id: "example", description: "Manifest description", translations: { "zh-CN": { media: ["assets/screen shot.PNG"] } } },
       undefined,
     ],
     [
       "manifest localized media with empty default media",
-      { media: [], translations: { "zh-CN": { media: ["assets/screen shot.PNG"] } } },
+      { id: "example", description: "Manifest description", media: [], translations: { "zh-CN": { media: ["assets/screen shot.PNG"] } } },
       undefined,
     ],
     [
       "listing localized media without default media",
-      {},
+      { id: "example", description: "Manifest description" },
       { translations: { "zh-CN": { media: ["https://example.test/zh.png"] } } },
     ],
     [
       "manifest localized media when listing clears default media",
-      { media: ["assets/screen shot.PNG"], translations: { "zh-CN": { media: ["assets/demo.mp4"] } } },
+      { id: "example", description: "Manifest description", media: ["assets/screen shot.PNG"], translations: { "zh-CN": { media: ["assets/demo.mp4"] } } },
       { media: [] },
     ],
   ] as const) {
@@ -391,20 +404,20 @@ for (const kind of ["npm", "git"] as const) {
 
   for (const translations of [
     { "zh-cn": { name: "示例" } }, { en: { name: "Example" } }, { "not a tag": {} },
-    { "zh-CN": { name: " " } }, { "zh-CN": { desc: "错别字" } }, { "zh-CN": [] }, [],
+    { "zh-CN": { name: " " } }, { "zh-CN": [] }, [],
     { "zh-CN": { media: "assets/zh.png" } },
     { "zh-CN": { media: ["../outside.png"] } },
     { "zh-CN": { media: ["https://example.test/zh.svg"] } },
   ]) {
     test(`${kind}: invalid listing translations ${JSON.stringify(translations)}`, async (t) => {
-      const f = fixture(t, kind, { translations });
+      const f = fixture(t, kind, { id: "example", description: "Manifest description", translations });
       await assert.rejects(f.validate(), AuthorError);
       await assert.rejects(f.detail(), AuthorError);
     });
   }
   for (const filename of ["OVERVIEW.backup.md", "OVERVIEW.notes.md", "OVERVIEW.not a tag.md", "OVERVIEW.zh-cn.md", "OVERVIEW.en.md", "README.zh-CN.md"]) {
     test(`${kind}: auxiliary overview ${filename} is ignored`, async (t) => {
-      const f = fixture(t, kind, {}, undefined, { [filename]: "Auxiliary content" });
+      const f = fixture(t, kind, { id: "example", description: "Manifest description" }, undefined, { [filename]: "Auxiliary content" });
       const detail = await f.detail();
       assert.equal(detail.readme, "A theme for focused work.");
       assert.equal(detail.overviewTranslations, undefined);
@@ -413,7 +426,7 @@ for (const kind of ["npm", "git"] as const) {
   }
 
   test(`${kind}: overview discovery loads canonical 2/3-letter language codes`, async (t) => {
-    const f = fixture(t, kind, {}, undefined, {
+    const f = fixture(t, kind, { id: "example", description: "Manifest description" }, undefined, {
       "OVERVIEW.zh-CN.md": "中文概述", "OVERVIEW.fr.md": "Présentation",
       "OVERVIEW.ast.md": "Resume n'asturianu",
     });
@@ -430,7 +443,7 @@ for (const kind of ["npm", "git"] as const) {
 for (const kind of ["npm", "git"] as const) {
   for (const filename of ["OVERVIEW.md", "OVERVIEW.zh-CN.md", "OVERVIEW.fr.md"]) {
     test(`${kind}: ${filename} uses the same file boundary checks`, async (t) => {
-      const f = fixture(t, kind, {}, undefined, {}, [filename]);
+      const f = fixture(t, kind, { id: "example", description: "Manifest description" }, undefined, {}, [filename]);
       await assert.rejects(f.validate(), /regular file|escapes plugin directory/);
       await assert.rejects(f.detail(), /regular file|escapes plugin directory/);
     });
@@ -440,14 +453,14 @@ for (const kind of ["npm", "git"] as const) {
     const githubFallback = [{ url: "https://github.com/sponsors/repo-owner", platform: "github" }];
 
     // 4. GitHub fallback when nothing higher is declared.
-    const fromGitHub = fixture(t, kind, { id: "example" });
+    const fromGitHub = fixture(t, kind, { id: "example", description: "Manifest description" });
     assert.deepEqual((await fromGitHub.detail(githubFallback)).funding, githubFallback);
 
     // 3. package.json funding works for both npm AND git plugins and beats GitHub.
     const fromPackage = fixture(
       t,
       kind,
-      { id: "example" },
+      { id: "example", description: "Manifest description" },
       undefined,
       {},
       [],
@@ -461,7 +474,7 @@ for (const kind of ["npm", "git"] as const) {
     const fromManifest = fixture(
       t,
       kind,
-      { id: "example", funding: [{ url: "https://buymeacoffee.com/alice" }] },
+      { id: "example", description: "Manifest description", funding: [{ url: "https://buymeacoffee.com/alice" }] },
       undefined,
       {},
       [],
@@ -474,7 +487,7 @@ for (const kind of ["npm", "git"] as const) {
     const manifestOptOut = fixture(
       t,
       kind,
-      { id: "example", funding: [] },
+      { id: "example", description: "Manifest description", funding: [] },
       undefined,
       {},
       [],
@@ -486,7 +499,7 @@ for (const kind of ["npm", "git"] as const) {
     const fromListing = fixture(
       t,
       kind,
-      { id: "example", funding: [{ url: "https://buymeacoffee.com/alice" }] },
+      { id: "example", description: "Manifest description", funding: [{ url: "https://buymeacoffee.com/alice" }] },
       { funding: [{ url: "https://polar.sh/alice", label: "Back on Polar" }] },
     );
     assert.deepEqual((await fromListing.detail(githubFallback)).funding, [
@@ -496,7 +509,7 @@ for (const kind of ["npm", "git"] as const) {
     const listingOptOut = fixture(
       t,
       kind,
-      { id: "example", funding: [{ url: "https://buymeacoffee.com/alice" }] },
+      { id: "example", description: "Manifest description", funding: [{ url: "https://buymeacoffee.com/alice" }] },
       { funding: [] },
     );
     assert.equal((await listingOptOut.detail(githubFallback)).funding, undefined);
@@ -504,8 +517,210 @@ for (const kind of ["npm", "git"] as const) {
 }
 
 test("git: malformed package.json falls through cleanly to GitHub fundingLinks", async (t) => {
-  const f = fixture(t, "git", { id: "example" }, undefined, {}, [], "{ not valid json");
+  const f = fixture(t, "git", { id: "example", description: "Manifest description" }, undefined, {}, [], "{ not valid json");
   const githubFallback = [{ url: "https://ifdian.net/a/xrsec" }];
   assert.deepEqual((await f.detail(githubFallback)).funding, githubFallback);
   assert.deepEqual(await f.validate(), []);
+});
+
+for (const kind of ["npm", "git"] as const) {
+  test(`${kind}: manifest requirements.app is accepted, validated, and preserved in published metadata`, async (t) => {
+    const f = fixture(t, kind, {
+      id: "example",
+      description: "Manifest description",
+      requirements: { paseo: " >=0.18.0 ", app: " >=0.19.2 " },
+    });
+    const detail = await f.detail();
+    assert.deepEqual(detail.requirements, { paseo: ">=0.18.0", app: ">=0.19.2" });
+    assert.deepEqual(summarize(detail).requirements, { paseo: ">=0.18.0", app: ">=0.19.2" });
+    assert.deepEqual(await f.validate(), []);
+
+    const appOnly = fixture(t, kind, {
+      id: "example",
+      description: "Manifest description",
+      requirements: { app: ">=0.19.2" },
+    });
+    assert.deepEqual((await appOnly.detail()).requirements, { app: ">=0.19.2" });
+    assert.deepEqual(await appOnly.validate(), []);
+
+    const overridden = fixture(
+      t,
+      kind,
+      { id: "example", description: "Manifest description", requirements: { paseo: ">=0.18.0", app: ">=0.19.2" } },
+      { requirements: { app: ">=0.20.0" } },
+    );
+    assert.deepEqual((await overridden.detail()).requirements, { paseo: ">=0.18.0", app: ">=0.20.0" });
+
+    for (const badApp of ["", "   ", 42]) {
+      const invalid = fixture(t, kind, {
+        id: "example",
+        description: "Manifest description",
+        requirements: { paseo: ">=0.18.0", app: badApp },
+      });
+      await assert.rejects(
+        invalid.validate(),
+        (error: Error) => error instanceof AuthorError && /requirements\.app must be a non-empty string/.test(error.message),
+      );
+      await assert.rejects(
+        invalid.detail(),
+        (error: Error) => error instanceof AuthorError && /requirements\.app must be a non-empty string/.test(error.message),
+      );
+    }
+  });
+
+  test(`${kind}: external manifest ignores unknown future keys in requirements, links, funding, and translations with warnings`, async (t) => {
+    const f = fixture(t, kind, {
+      id: "example",
+      name: "Example",
+      description: "English description",
+      requirements: { paseo: ">=0.18.0", app: ">=0.19.2", futureRuntime: ">=1.0.0" },
+      links: [{ label: "Docs", url: "https://example.com/docs", icon: "book", badge: "new" }],
+      funding: [{ url: "https://ko-fi.com/alice", platform: "kofi", tier: "gold" }],
+      translations: {
+        "zh-CN": { name: "示例", subtitle: "未来字段" },
+        fr: { futureOnly: "ignored" },
+      },
+    });
+
+    const detailWarnings: string[] = [];
+    const detail = await f.detail(undefined, (message) => detailWarnings.push(message));
+    assert.deepEqual(detail.requirements, { paseo: ">=0.18.0", app: ">=0.19.2" });
+    assert.deepEqual(detail.links, [{ label: "Docs", url: "https://example.com/docs", icon: "book" }]);
+    assert.deepEqual(detail.funding, [{ url: "https://ko-fi.com/alice", platform: "kofi" }]);
+    assert.deepEqual(detail.translations, { "zh-CN": { name: "示例" } });
+
+    const validateWarnings: string[] = [];
+    assert.deepEqual(await f.validate((message) => validateWarnings.push(message)), []);
+
+    for (const warnings of [detailWarnings, validateWarnings]) {
+      assert.equal(warnings.length, 5);
+      for (const expectedField of [
+        "requirements.futureRuntime",
+        "links[0].badge",
+        "funding[0].tier",
+        "translations.zh-CN.subtitle",
+        "translations.fr.futureOnly",
+      ]) {
+        assert.ok(
+          warnings.some((warning) => warning.includes("acme/example") && warning.includes(expectedField)),
+          `expected warning for ${expectedField}, got: ${JSON.stringify(warnings)}`,
+        );
+      }
+    }
+
+    const unknownOnlyRequirements = fixture(t, kind, {
+      id: "example",
+      description: "Manifest description",
+      requirements: { futureRuntime: ">=1.0.0" },
+      translations: { fr: { futureOnly: "ignored" } },
+    });
+    const unknownOnlyWarnings: string[] = [];
+    const unknownOnlyDetail = await unknownOnlyRequirements.detail(undefined, (w) => unknownOnlyWarnings.push(w));
+    assert.equal(unknownOnlyDetail.requirements, undefined);
+    assert.equal(unknownOnlyDetail.translations, undefined);
+    assert.equal(unknownOnlyWarnings.length, 2);
+  });
+
+  test(`${kind}: requires valid manifest.id matching PluginIdSchema`, async (t) => {
+    for (const badId of [undefined, "", "Example", "1bad", "acme/example", "bad_id", 42]) {
+      const f = fixture(t, kind, {
+        ...(badId !== undefined ? { id: badId } : {}),
+        description: "Manifest description",
+      });
+      await assert.rejects(
+        f.validate(),
+        (error: Error) => error instanceof AuthorError && /id/i.test(error.message),
+      );
+      await assert.rejects(
+        f.detail(),
+        (error: Error) => error instanceof AuthorError && /id/i.test(error.message),
+      );
+    }
+  });
+
+  test(`${kind}: validates manifest.build argv matrix when present`, async (t) => {
+    const validBuild = fixture(t, kind, {
+      id: "example",
+      description: "Manifest description",
+      build: [["npm", "run", "build"], ["node", "scripts/copy.mjs"]],
+    });
+    assert.deepEqual(await validBuild.validate(), []);
+
+    for (const badBuild of [[], [[]], ["npm run build"], [[""]], [["   "]], [[42]], "npm run build", {}]) {
+      const invalidBuild = fixture(t, kind, {
+        id: "example",
+        description: "Manifest description",
+        build: badBuild,
+      });
+      await assert.rejects(
+        invalidBuild.validate(),
+        (error: Error) => error instanceof AuthorError && /build/i.test(error.message),
+      );
+    }
+  });
+
+  test(`${kind}: validates semver range syntax on manifest requirements`, async (t) => {
+    for (const badRange of ["latest", ">=abc", "workspace:*", "||", ">=0.18.0 ||", "1.2.3.4"]) {
+      const invalidReq = fixture(t, kind, {
+        id: "example",
+        description: "Manifest description",
+        requirements: { paseo: badRange },
+      });
+      await assert.rejects(
+        invalidReq.validate(),
+        (error: Error) => error instanceof AuthorError && /requirements\.paseo.*semver/i.test(error.message),
+      );
+    }
+  });
+
+  test(`${kind}: listing.media override ignores invalid manifest.media`, async (t) => {
+    const f = fixture(
+      t,
+      kind,
+      {
+        id: "example",
+        description: "Manifest description",
+        media: ["https://example.test/invalid.svg"],
+        translations: { "zh-CN": { media: ["../outside.png"] } },
+      },
+      {
+        media: ["https://example.test/override.png"],
+        translations: { "zh-CN": { media: [] } },
+      },
+    );
+    assert.deepEqual(await f.validate(), []);
+    const detail = await f.detail();
+    assert.deepEqual(detail.media, ["https://example.test/override.png"]);
+    assert.deepEqual(detail.translations, { "zh-CN": { media: [] } });
+  });
+}
+
+test("git: requires non-empty trimmed manifest.description unless listing.description overrides it", async (t) => {
+  const trimmed = fixture(t, "git", { id: "example", description: "  Trimmed git description  " });
+  assert.equal((await trimmed.detail()).description, "Trimmed git description");
+  assert.deepEqual(await trimmed.validate(), []);
+
+  for (const badDesc of [undefined, "", "   ", 42]) {
+    const missing = fixture(t, "git", {
+      id: "example",
+      ...(badDesc !== undefined ? { description: badDesc } : {}),
+    });
+    await assert.rejects(
+      missing.validate(),
+      (error: Error) => error instanceof AuthorError && /description/i.test(error.message),
+    );
+    await assert.rejects(
+      missing.detail(),
+      (error: Error) => error instanceof AuthorError && /description/i.test(error.message),
+    );
+  }
+
+  const overridden = fixture(
+    t,
+    "git",
+    { id: "example" },
+    { description: "Legacy registry description override" },
+  );
+  assert.equal((await overridden.detail()).description, "Legacy registry description override");
+  assert.deepEqual(await overridden.validate(), []);
 });

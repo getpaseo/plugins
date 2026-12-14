@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-machine-status",
-    "version": "0.6.0",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-status/-/paseo-plugin-machine-status-0.6.0.tgz",
-    "integrity": "sha512-BZ6jVwQS0TVQh8Cmy3RG+uFFJIgtNGCWBbJVBU9F36ZsTNU4Gf3R7mmjZr6curWaBoikVA08pVEa9EtJU5zuOQ=="
+    "version": "0.7.2",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-status/-/paseo-plugin-machine-status-0.7.2.tgz",
+    "integrity": "sha512-Xm+CPYY83abGzpLyf940Nyc7FoZuvuNnukUDrgb7QxBQIi0BDOwR9f3wKOQC0JbEFCupYqwIb7Jvdpph+BH47A=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-machine-status",
-    "commit": "6d52cdd8c4196f76fb29574d5ab463b9a130a4f3"
+    "commit": "095e91c93ef2736bc8c03b0f30f5e2ec02d5e6b0"
   },
   "categories": [
     "daemon-management",
@@ -18,54 +18,56 @@
   "submittedAt": "2026-10-15T18:15:32Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-22T14:02:57Z",
-  "reviewedAt": "2026-12-05T22:01:35Z",
+  "reviewedAt": "2026-12-14T00:19:27Z",
   "listing": {
+    "name": "Machine Activity",
+    "description": "CPU, memory, GPU, ports, and Docker monitoring for macOS and Linux hosts in Paseo.",
     "media": [
-      "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/623eff7da45763537742bd7f7ea749213f85b05f/docs/banner.png",
-      "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/623eff7da45763537742bd7f7ea749213f85b05f/docs/preview.png"
+      "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/89d9f3ac56c359aedf8b76108bb4e537e2363b01/assets/machine-overview.png",
+      "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/89d9f3ac56c359aedf8b76108bb4e537e2363b01/assets/machine-widget.png",
+      "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/89d9f3ac56c359aedf8b76108bb4e537e2363b01/assets/machine-settings.png",
+      "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/89d9f3ac56c359aedf8b76108bb4e537e2363b01/assets/machine-ports.png",
+      "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/89d9f3ac56c359aedf8b76108bb4e537e2363b01/assets/machine-docker.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4482",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5138",
+    "platforms": [
+      "desktop"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
+        "summary": "Published 0.7.2 tarball matches the pinned npm SHA-512 integrity."
       },
       {
         "id": "changes",
-        "summary": "Version 0.6.0 adds local GPU readings to Machine Overview."
+        "summary": "0.7.2 adds the widget, shared load updates and Docker/Colima handling; compared against 0.6.0."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build scripts."
+        "summary": "No runtime dependencies and no install scripts."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
+        "summary": "Plain TypeScript source with no obfuscation."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subprocesses",
         "label": "System commands",
-        "summary": "Runs system tools such as ps, df and docker to show machine stats, open ports and containers.",
-        "details": "server/exec.ts uses execFile without a shell; called from metrics.ts, processes.ts and docker.ts."
+        "summary": "Runs system tools such as ps, ss, nvidia-smi and docker to show machine stats, ports and containers.",
+        "details": "execFile without a shell via server/exec.ts and server/docker-cli.ts."
       },
       {
         "id": "cap.processes",
         "label": "Container control",
-        "summary": "Starts, stops and restarts Docker containers and the Docker app when you ask it to.",
+        "summary": "Starts, stops, restarts and cleans up Docker containers and images when you confirm.",
         "details": "server/docker.ts."
-      },
-      {
-        "id": "cap.gpu",
-        "label": "GPU monitoring",
-        "summary": "Reads GPU statistics on the daemon host and shows them in Machine Overview.",
-        "details": "server/gpu.ts reads Linux sysfs and invokes nvidia-smi or ioreg with fixed arguments through execFile."
       }
     ]
   }

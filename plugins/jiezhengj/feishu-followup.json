@@ -28,7 +28,10 @@
       "android"
     ],
     "notes": [
-      "The shipped OVERVIEW.md says the plugin registers no bot and only uses the user identity, but server/bot-event-engine.ts also runs `lark-cli event consume im.message.receive_v1 --as bot` for group messages. The page should mention it."
+      {
+        "id": "overview-bot-identity",
+        "summary": "The shipped overview says no bot is registered and only the user identity is used, but server/bot-event-engine.ts also runs lark-cli event consume --as bot for group messages."
+      }
     ],
     "passed": [
       {

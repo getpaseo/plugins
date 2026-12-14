@@ -22,5 +22,37 @@
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-mermaid/b5390f229cf289249873ec345fe4e31ecc593f33/docs/preview.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5586",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.6.0 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.5.3, the changes are a full-screen pan and zoom viewer, selectable labels, copy buttons, and docs; the manifest is unchanged."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies diagram text or Mermaid source to the clipboard when you press a Copy button.",
+        "details": "client/toolbar.tsx calls copyText from @getpaseo/plugin/client/react-native only from the Copy text and Copy source button handlers."
+      }
+    ]
   }
 }

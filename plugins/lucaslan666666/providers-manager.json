@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/LucasLan666666/paseo-providers-manager.git",
-    "commit": "4021621a75e213683c1200138197c38b3c4834d3",
-    "tag": "v0.2.1"
+    "commit": "71c863d5570e56eed91a64b4379c5e34f8a4a7e5",
+    "tag": "v0.2.2"
   },
   "repository": {
     "url": "https://github.com/LucasLan666666/paseo-providers-manager",
-    "commit": "4021621a75e213683c1200138197c38b3c4834d3"
+    "commit": "71c863d5570e56eed91a64b4379c5e34f8a4a7e5"
   },
   "categories": [
     "providers"
@@ -16,15 +16,15 @@
   "submittedAt": "2026-11-26T04:36:13Z",
   "submittedBy": "LucasLan666666",
   "publishedAt": "2026-11-26T08:03:42Z",
-  "reviewedAt": "2026-12-10T14:02:07Z",
+  "reviewedAt": "2026-12-12T20:40:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5221",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5460",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.2.1 tag resolves to the pinned commit 4021621 on the declared remote."
+        "summary": "The v0.2.2 tag resolves to the pinned commit 71c863d on the declared remote."
       },
       {
         "id": "dependencies",
@@ -32,7 +32,7 @@
       },
       {
         "id": "changes",
-        "summary": "Since v0.2.0 the only code change moves the agent icon SVGs to shared/agentIcons.ts and adds iconSvg to the generated provider entries."
+        "summary": "v0.2.1 to v0.2.2 only adds a same-origin model-list retry for Anthropic sub-path gateways (server/catalog.ts); no new destinations beyond the origin the user entered."
       },
       {
         "id": "obfuscation",

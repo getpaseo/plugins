@@ -1,0 +1,60 @@
+{
+  "id": "jaehyunyoo/poby-split-session",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JaehyunYoo/poby-split-session.git",
+    "commit": "a1ed86406ed34917640da93875a90c70aaed3835"
+  },
+  "repository": {
+    "url": "https://github.com/JaehyunYoo/poby-split-session",
+    "commit": "a1ed86406ed34917640da93875a90c70aaed3835"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-08T08:09:17Z",
+  "submittedBy": "JaehyunYoo",
+  "publishedAt": "2026-12-14T04:27:34Z",
+  "reviewedAt": "2026-12-14T04:27:34Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4917",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest, entry files and assets the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "There is no build or install step, and package.json lists only development dependencies with a lockfile."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace and agent access",
+        "summary": "Reads workspaces and agents on the connected host and embeds any agent session in a split pane using the Paseo AgentChat component.",
+        "details": "client/split-session-panel.tsx renders AgentChat from the plugin client SDK, with Full, Simple and Watch composer modes."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Plugin settings",
+        "summary": "Stores four preference values in host plugin settings.",
+        "details": "shared/settings.ts defines defaultSplitSize, defaultComposerMode, otherWorkspacesOnly and runningOnlyByDefault."
+      }
+    ]
+  }
+}

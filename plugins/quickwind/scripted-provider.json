@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-scripted-provider",
-    "version": "0.4.1",
-    "resolved": "https://registry.npmjs.org/paseo-scripted-provider/-/paseo-scripted-provider-0.4.1.tgz",
-    "integrity": "sha512-ASozEqVyl7Igo8QYWZ8FknrQHVwGGeTJUH6c43ObiJv1gOhdWOwnv+u0M2h1bQEWblCvFGuuvluQghm30qEVhA=="
+    "version": "0.5.1",
+    "resolved": "https://registry.npmjs.org/paseo-scripted-provider/-/paseo-scripted-provider-0.5.1.tgz",
+    "integrity": "sha512-mI/Z6vZtf5t1KxZ2A1iTjsby8OkefFHdwVNTAq1uvpLI43UcHiWhNdLt/oLyYPJNRTmjOXMuZVoCWG2j97BMDw=="
   },
   "repository": {
     "url": "https://github.com/quickwind/paseo-scripted-provider",
-    "commit": "058ba6591d7a8ce6dd28f7afe7de8804a5c8d26c"
+    "commit": "fdaca8a0acfb0bc62dff0666ebd89c62d942c8a9"
   },
   "categories": [
     "providers",
@@ -18,5 +18,44 @@
   "submittedAt": "2026-11-22T04:39:20Z",
   "submittedBy": "quickwind",
   "publishedAt": "2026-11-22T06:02:40Z",
-  "reviewedAt": "2026-11-22T06:02:40Z"
+  "reviewedAt": "2026-12-08T08:50:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4900",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package declares no production dependencies and has no install scripts."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Compared 0.4.1 with 0.5.1: session-replay templating, config and permission changes; no new network, process or file-execution code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Scripted agent provider",
+        "summary": "Adds a model-free provider that replays scripted replies and tool cards without running anything on disk."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Optional event log",
+        "summary": "Appends session events to a received.jsonl log only when the user configures one.",
+        "details": "Described in OVERVIEW.md; credential fields env and mcpServers are omitted."
+      }
+    ]
+  }
 }

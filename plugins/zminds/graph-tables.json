@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zminds/paseo-plugin-graph-tables.git",
-    "commit": "3c9f9fc431d69e957e234dd67bc0d739b62b0f26"
+    "commit": "82c48ff43c1163598490a1d63945ebd775c0af11"
   },
   "repository": {
     "url": "https://github.com/zminds/paseo-plugin-graph-tables",
-    "commit": "3c9f9fc431d69e957e234dd67bc0d739b62b0f26"
+    "commit": "82c48ff43c1163598490a1d63945ebd775c0af11"
   },
   "categories": [
     "extras"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-11-24T12:02:35Z",
   "submittedBy": "zminds",
   "publishedAt": "2026-11-24T12:02:35Z",
-  "reviewedAt": "2026-12-04T12:15:00Z",
+  "reviewedAt": "2026-12-11T20:08:46Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4424",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5321",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 3c9f9fc exists on main and descends from the previous pin ec28bcd."
+        "summary": "Pinned commit 82c48ff exists on the remote and descends from the previous pin 3c9f9fc."
       },
       {
         "id": "dependencies",
@@ -42,7 +42,8 @@
       },
       {
         "id": "changes",
-        "summary": "This version stops adding a system prompt to agent sessions; it now only attaches the show_view tool, and the prompt-injection setting is removed."
+        "summary": "This version renders inline Markdown in table cells; it adds no data source, tool or permission.",
+        "details": "Compared 3c9f9fc..82c48ff: new shared/inline-markdown.ts tokenizer and client/inline-text.tsx renderer, table-view.tsx wiring, skill text and tests. Links open only on a click through openExternalUrl and only for http, https, file and mailto."
       }
     ],
     "capabilities": [

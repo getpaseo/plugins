@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/alt3rn4t0r/paseo-gitlab-issues.git",
-    "commit": "65841a65949d7758dc06a634b72c1173a22e4fd3",
-    "tag": "v0.1.0"
+    "commit": "8e9013cc93dd8c77a5260c0b4905974f30234ec3",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/alt3rn4t0r/paseo-gitlab-issues",
-    "commit": "65841a65949d7758dc06a634b72c1173a22e4fd3"
+    "commit": "8e9013cc93dd8c77a5260c0b4905974f30234ec3"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-03T16:25:44Z",
   "submittedBy": "alt3rn4t0r",
   "publishedAt": "2026-12-03T18:01:42Z",
-  "reviewedAt": "2026-12-03T18:01:42Z",
+  "reviewedAt": "2026-12-07T12:06:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4313",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4801",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 65841a65 (tag v0.1.0) on alt3rn4t0r/paseo-gitlab-issues."
+        "summary": "The v0.2.0 tag matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
@@ -68,6 +68,11 @@
         "label": "GitLab API",
         "summary": "Reads issues from gitlab.com or the self-managed GitLab host you configure.",
         "details": "Requests go through glab api with your glab login; no other destinations."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Send to agents",
+        "summary": "On request, sends an issue with its comments to an existing or newly created agent."
       }
     ]
   }

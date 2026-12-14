@@ -1,0 +1,76 @@
+{
+  "id": "apat183/github",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/apat183/paseo-github.git",
+    "commit": "d8c6af15a2c160421c34b58c91a18373a24e8012",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/apat183/paseo-github",
+    "commit": "d8c6af15a2c160421c34b58c91a18373a24e8012"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T02:01:04Z",
+  "submittedBy": "apat183",
+  "publishedAt": "2026-12-13T02:01:04Z",
+  "reviewedAt": "2026-12-13T02:01:04Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/apat183/paseo-github/19c968ac18c41f2494341d480de0d2da35b6d6e9/assets/chat-references.png",
+      "https://raw.githubusercontent.com/apat183/paseo-github/19c968ac18c41f2494341d480de0d2da35b6d6e9/assets/chat-pr.png",
+      "https://raw.githubusercontent.com/apat183/paseo-github/19c968ac18c41f2494341d480de0d2da35b6d6e9/assets/chat-issue.png",
+      "https://raw.githubusercontent.com/apat183/paseo-github/d8c6af15a2c160421c34b58c91a18373a24e8012/assets/pull-requests.png",
+      "https://raw.githubusercontent.com/apat183/paseo-github/d8c6af15a2c160421c34b58c91a18373a24e8012/assets/issues.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5480",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pin is the v1.0.0 tag commit, which exists on the remote and matches the reviewed tree."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The release ships readable TypeScript with no build step."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All dependencies are development-only, and the lockfile resolves every entry from the npm registry with integrity hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the GitHub CLI and git on the host to read and change GitHub items.",
+        "details": "server/gh.ts calls execFile(\"gh\", argv) and execFile(\"git\", [\"-C\", dir, \"remote\", \"get-url\", \"origin\"]) without a shell."
+      },
+      {
+        "id": "cap.network",
+        "label": "GitHub access",
+        "summary": "Sends searches, repository names and item numbers to GitHub through the host user’s signed-in GitHub CLI, and loads avatars from github.com.",
+        "details": "Comments, labels, issue state and merges go through gh api and gh pr merge when the user selects them. client/detail.tsx loads https://github.com/<author>.png."
+      },
+      {
+        "id": "cap.agent-instructions",
+        "label": "Chat shortcuts",
+        "summary": "Prepares drafts that can share item text with the chat’s agent provider when the user sends them."
+      }
+    ]
+  }
+}

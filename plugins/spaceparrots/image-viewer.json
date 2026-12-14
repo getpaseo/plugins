@@ -1,0 +1,80 @@
+{
+  "id": "spaceparrots/image-viewer",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SpaceParrots/paseo-image-viewer.git",
+    "commit": "00593df49eaee7699bc7bdeb969210164f78c95a"
+  },
+  "repository": {
+    "url": "https://github.com/SpaceParrots/paseo-image-viewer",
+    "commit": "00593df49eaee7699bc7bdeb969210164f78c95a"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-08T08:43:13Z",
+  "submittedBy": "kevmtt",
+  "publishedAt": "2026-12-14T04:27:42Z",
+  "reviewedAt": "2026-12-14T04:27:42Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/SpaceParrots/paseo-image-viewer/00593df49eaee7699bc7bdeb969210164f78c95a/docs/screenshots/01-inline-gallery.png",
+      "https://raw.githubusercontent.com/SpaceParrots/paseo-image-viewer/00593df49eaee7699bc7bdeb969210164f78c95a/docs/screenshots/02-side-panel-gallery.png",
+      "https://raw.githubusercontent.com/SpaceParrots/paseo-image-viewer/00593df49eaee7699bc7bdeb969210164f78c95a/docs/screenshots/03-image-menu.png",
+      "https://raw.githubusercontent.com/SpaceParrots/paseo-image-viewer/00593df49eaee7699bc7bdeb969210164f78c95a/docs/screenshots/04-new-tab-menu.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4925",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest and entry files the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "There are no runtime dependencies, package.json lists only development dependencies and the plugin has no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Image files",
+        "summary": "Reads image files from the daemon machine, and renames, duplicates or deletes them only when the user picks that from the image menu.",
+        "details": "server/image-files.ts checks extension, size (20 MB) and magic bytes and rejects network paths. server/file-actions.ts copies with COPYFILE_EXCL and never overwrites."
+      },
+      {
+        "id": "cap.plugin-data",
+        "label": "Gallery storage",
+        "summary": "Saves each chat session gallery as a list of file paths in the Paseo home.",
+        "details": "server/gallery-file.ts writes plugin-data/paseo-image-viewer/galleries.json."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the file manager of the daemon machine to reveal an image when the user asks.",
+        "details": "server/file-actions.ts runs open, xdg-open or explorer.exe through spawn without a shell, on a path that passed the image checks."
+      },
+      {
+        "id": "cap.agent-instructions",
+        "label": "Agent prompt and tools",
+        "summary": "Adds a short paragraph to agent system prompts and two tools, show_image and open_image_panel, when agent tools are enabled.",
+        "details": "index.server.ts and server/agent-tools.ts. Both tools only show an image that passed the same file checks."
+      }
+    ]
+  }
+}

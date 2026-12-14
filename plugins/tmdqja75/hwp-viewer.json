@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/tmdqja75/paseo-hwp-viewer.git",
-    "commit": "22ba839ebed1fb23f51369684d2cf57fddd084b6"
+    "commit": "994133a1fe2f98998bfd3b61897cb45c06ab843f"
   },
   "repository": {
     "url": "https://github.com/tmdqja75/paseo-hwp-viewer",
-    "commit": "22ba839ebed1fb23f51369684d2cf57fddd084b6"
+    "commit": "994133a1fe2f98998bfd3b61897cb45c06ab843f"
   },
   "categories": [
     "extras",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-04T01:34:55Z",
   "submittedBy": "tmdqja75",
   "publishedAt": "2026-12-04T02:01:44Z",
-  "reviewedAt": "2026-12-04T02:20:00Z",
+  "reviewedAt": "2026-12-11T08:16:38Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4346",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5293",
     "platforms": [
       "desktop",
       "web"
@@ -35,11 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 22ba839 on tmdqja75/paseo-hwp-viewer main."
+        "summary": "Pinned commit 994133a is the exact commit the submission named and was inspected against the previous pin 22ba839."
       },
       {
         "id": "dependencies",
-        "summary": "Installation runs npm ci --omit=dev --ignore-scripts from a committed lockfile; the only runtime dependency is @rhwp/core 0.9.1 from registry.npmjs.org, whose SHA-512 matches the lockfile and npm.",
+        "summary": "Builds with npm ci --omit=dev --ignore-scripts; the lockfile resolves only to the npm registry and adds saxes and xmlchars.",
         "details": "@rhwp/core has no install scripts and no dependencies; it ships rhwp.js (wasm-bindgen glue), rhwp_bg.wasm and license notices."
       },
       {
@@ -50,6 +50,11 @@
       {
         "id": "obfuscation",
         "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds reader controls and renders each page as a sanitized image; the server code is unchanged.",
+        "details": "client/safe-page.ts parses page SVG with saxes and rebuilds it from an element, attribute and value allowlist; only base64 raster pictures are kept and the result is shown as a data: image."
       }
     ],
     "capabilities": [

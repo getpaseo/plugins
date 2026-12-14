@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/review-inbox.git",
-    "commit": "ed72fd17cb0789a6f8fd8e7e1f44199869129939",
-    "tag": "paseo-v0.5.6",
+    "commit": "0e525cf0b5527eed7231886d20af617f3c11fc57",
+    "tag": "paseo-v0.8.1",
     "pluginPath": "paseo"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/review-inbox",
-    "commit": "ed72fd17cb0789a6f8fd8e7e1f44199869129939"
+    "commit": "0e525cf0b5527eed7231886d20af617f3c11fc57"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T01:11:34Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-29T02:01:33Z",
-  "reviewedAt": "2026-12-07T08:10:21Z",
+  "reviewedAt": "2026-12-09T20:45:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4772",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5089",
     "platforms": [
       "desktop",
       "web",
@@ -39,7 +39,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The release tag identifies the reviewed Git commit and plugin directory."
+        "summary": "The release tag paseo-v0.8.1 identifies the reviewed Git commit and plugin directory."
       },
       {
         "id": "dependencies",
@@ -67,6 +67,18 @@
         "id": "cap.filesystem",
         "label": "Temporary review files",
         "summary": "Copies GitHub context and your selected skills into a local review folder and removes it when the run ends."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the GitHub CLI, git and Claude Code on the daemon host to fetch pull requests, prepare review checkouts and write summaries.",
+        "details": "server/gh.ts, server/ask.ts and server/review.ts spawn gh, git and claude with argument arrays and no shell. Pull request checkouts are detached worktrees; git signs in through gh's credential helper."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "GitHub sign-in",
+        "summary": "Uses your selected GitHub CLI account's token for GitHub calls and git fetches.",
+        "details": "server/gh.ts reads gh auth token for the chosen account and passes it as GH_TOKEN to gh and git child processes only."
       }
     ]
   }

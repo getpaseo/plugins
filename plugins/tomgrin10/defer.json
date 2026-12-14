@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-defer",
-    "version": "4.2.1",
-    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.2.1.tgz",
-    "integrity": "sha512-BKEtgQNoHZze9eC1/Nmfk4HZ667qhwvx9JM3Nh0kyyKZ52h/ZCDjZOGI8yaTyw+0qZEghtk6NiSFxaao84w9Pg=="
+    "version": "4.3.0",
+    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.3.0.tgz",
+    "integrity": "sha512-Zh46gRo9nc62ftA148zR0y8AqdAHRvNcRacYyvxsIuaIRhQU9xmHYJ/jz+FdSszK0zIRwMgVqfl62GcxKgrjng=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-defer",
-    "commit": "d9555ffa24862b326384314653e2a6ab178efbc1"
+    "commit": "8ef356847d3a71a753354609c2d017d148472f9c"
   },
   "categories": [
     "utils"
@@ -17,16 +17,16 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-06T18:04:00Z",
+  "reviewedAt": "2026-12-09T20:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4684",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5105",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 4.2.0 and 4.2.1 tarballs match the npm registry metadata and pinned hashes."
+        "summary": "The 4.3.0 tarball matches the npm registry metadata and the pinned hash."
       },
       {
         "id": "dependencies",

@@ -1,9 +1,10 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { readArtifactFiles } from "./artifact-files.ts";
 import type { NpmClient } from "./npm.ts";
-import { readAuthorOverview } from "./overview.ts";
 import { type PluginRecord, recordPath, writeRecord } from "./record.ts";
 import { git } from "./shell.ts";
+import { overviewTranslationFiles } from "./translations.ts";
 
 /** Commit the next pin and its overview handoff, then collect review validation. */
 export async function commitBumpForReview(input: {
@@ -19,19 +20,38 @@ export async function commitBumpForReview(input: {
   const overviewPath = join(directory, `${next.id}.md`);
   const options = { cwd };
   // Invalid content and source failures stop before the branch or records change.
-  const author = await readAuthorOverview(client, next);
+  const files = await readArtifactFiles(client, next.artifact);
+  const author = files.overview;
+  const authorTranslations = files.overviewTranslations ?? {};
   git(["checkout", "-B", `bump/${next.id}-${version}`, "origin/main"], options);
+  const targetRecordPath = recordPath(next.id, directory);
   writeRecord(next, directory);
-  git(["add", recordPath(next.id, directory)], options);
-  const drop = author !== null && existsSync(overviewPath);
-  const note = author === null
+  git(["add", targetRecordPath], options);
+
+  const dropOverview = author !== null && existsSync(overviewPath);
+  if (dropOverview) git(["rm", "--quiet", overviewPath], options);
+
+  const pluginDir = dirname(targetRecordPath);
+  const slug = basename(targetRecordPath, ".json");
+  const droppedTranslations = overviewTranslationFiles(readdirSync(pluginDir), slug).filter(
+    ({ locale }) => Object.hasOwn(authorTranslations, locale),
+  );
+  for (const { path } of droppedTranslations) {
+    git(["rm", "--quiet", join(pluginDir, path)], options);
+  }
+
+  const baseNote = author === null
     ? existsSync(overviewPath)
       ? "This version has no OVERVIEW.md. The registry overview is retained for review and publication.\n\n"
       : "This version has no overview. The reviewer can write the registry overview before publication.\n\n"
-    : drop
+    : dropOverview
       ? "This version ships OVERVIEW.md, so the registry's copy is removed in this bump.\n\n"
       : "";
-  if (drop) git(["rm", "--quiet", overviewPath], options);
+  const translationNote = droppedTranslations.length > 0
+    ? `This version ships ${droppedTranslations.map(({ locale }) => `OVERVIEW.${locale}.md`).join(", ")}, so the matching registry translation${droppedTranslations.length === 1 ? " is" : "s are"} removed in this bump.\n\n`
+    : "";
+  const note = `${baseNote}${translationNote}`;
+
   git(["commit", "-m", `Bump ${next.id} to ${version}`], options);
   let validation: string;
   try {

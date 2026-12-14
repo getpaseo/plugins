@@ -29,5 +29,46 @@
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/89d9f3ac56c359aedf8b76108bb4e537e2363b01/assets/machine-ports.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-machine-status/89d9f3ac56c359aedf8b76108bb4e537e2363b01/assets/machine-docker.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5138",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Published 0.7.2 tarball matches the pinned npm SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "0.7.2 adds the widget, shared load updates and Docker/Colima handling; compared against 0.6.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "System commands",
+        "summary": "Runs system tools such as ps, ss, nvidia-smi and docker to show machine stats, ports and containers.",
+        "details": "execFile without a shell via server/exec.ts and server/docker-cli.ts."
+      },
+      {
+        "id": "cap.processes",
+        "label": "Container control",
+        "summary": "Starts, stops, restarts and cleans up Docker containers and images when you confirm.",
+        "details": "server/docker.ts."
+      }
+    ]
   }
 }

@@ -19,5 +19,33 @@
   "submittedAt": "2026-10-24T14:22:22Z",
   "submittedBy": "omercnet",
   "publishedAt": "2026-10-24T14:31:17Z",
-  "reviewedAt": "2026-12-11T22:09:31Z"
+  "reviewedAt": "2026-12-11T22:09:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5372",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "0.3.0 splits the host screen into new client components and adds Command Center entries; no network, execution or dependency changes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected host management",
+        "summary": "Adds, edits, disables and removes the hosts saved on the selected daemon when you ask it to.",
+        "details": "client/screen.tsx calls the SDK hosts.add, hosts.update and hosts.remove; the daemon enforces its own permissions and never returns saved credentials."
+      }
+    ]
+  }
 }

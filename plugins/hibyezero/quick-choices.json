@@ -1,0 +1,79 @@
+{
+  "id": "hibyezero/quick-choices",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hibyezero/paseo-quick-choices.git",
+    "commit": "fd47a8ed8feee6f4fb04f55301dc59c05771224c"
+  },
+  "repository": {
+    "url": "https://github.com/hibyezero/paseo-quick-choices",
+    "commit": "fd47a8ed8feee6f4fb04f55301dc59c05771224c"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-13T22:26:37Z",
+  "submittedBy": "hibyezero",
+  "publishedAt": "2026-12-14T02:01:46Z",
+  "reviewedAt": "2026-12-14T02:01:46Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/hibyezero/paseo-quick-choices/fd47a8ed8feee6f4fb04f55301dc59c05771224c/assets/choices-card-en.png",
+      "https://raw.githubusercontent.com/hibyezero/paseo-quick-choices/fd47a8ed8feee6f4fb04f55301dc59c05771224c/assets/settings-en.png"
+    ],
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/hibyezero/paseo-quick-choices/fd47a8ed8feee6f4fb04f55301dc59c05771224c/assets/settings-zh-CN.png"
+        ]
+      }
+    }
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5579",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The exact Git commit contains both plugin entries, the overviews and the screenshots."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares only development dependencies and has no install or build step."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no external network requests and runs no subprocesses."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-control",
+        "label": "Agent timelines",
+        "summary": "Reads the latest completed turn and adds a choices card to the timeline.",
+        "details": "server/handler.ts calls timeline.refetch and timeline.append on the agent after agent.turn.after."
+      },
+      {
+        "id": "cap.agent-messages",
+        "label": "Sends replies",
+        "summary": "Sends the clicked option or typed text to the same agent.",
+        "details": "client/QuickChoicesCard.tsx calls paseo.agents.ref(agentId).send on user click."
+      },
+      {
+        "id": "cap.permission-guard",
+        "label": "Question guard",
+        "summary": "When enabled in settings, denies blocking ask_question prompts and asks the agent to list choices in its reply.",
+        "details": "Off by default. server/ask-question-guard.ts calls respondToPermission with a deny, rate limited per agent."
+      }
+    ]
+  }
+}

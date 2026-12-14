@@ -1,0 +1,72 @@
+{
+  "id": "kwon0516/workspace-tree",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kwon0516/paseo-plugins.git",
+    "commit": "70c7a2fa045949176662b49c58bb4d2f74b52efb"
+  },
+  "repository": {
+    "url": "https://github.com/kwon0516/paseo-plugins",
+    "commit": "70c7a2fa045949176662b49c58bb4d2f74b52efb"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-08T05:12:17Z",
+  "submittedBy": "kwon0516",
+  "publishedAt": "2026-12-08T05:12:17Z",
+  "reviewedAt": "2026-12-14T04:27:47Z",
+  "listing": {
+    "description": "Shows projects and workspaces from several machines in a nested, draggable sidebar tree with groups, icons and chat activity markers.",
+    "media": [
+      "https://raw.githubusercontent.com/kwon0516/paseo-plugins/70c7a2fa045949176662b49c58bb4d2f74b52efb/docs/sidebar.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4890",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit is reachable on the declared remote and contains paseo-plugin.json and the client and server entry files the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies and no build step, and package-lock.json lists only registry.npmjs.org sources with integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Renames a chat by running the installed Paseo CLI through Node on the host that owns the chat.",
+        "details": "index.server.ts spawns process.execPath with the static script in server/rename-program.ts, and passes the request as a base64 argument that is validated (agent UUID, title length, host id) before execFileSync runs `paseo agent update`."
+      },
+      {
+        "id": "cap.remote-hosts",
+        "label": "SSH to configured machines",
+        "summary": "Sends chat rename requests over SSH to machines the administrator lists in workspace-tree-routes.json.",
+        "details": "index.server.ts runs ssh -T with BatchMode=yes and an alias matched against ^[a-zA-Z0-9][a-zA-Z0-9.-]*$, only for host ids present in the routes file in the Paseo home directory."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Paseo home files",
+        "summary": "Reads the server id and the optional routes file from the Paseo home directory, and stores layout through Paseo settings.",
+        "details": "index.server.ts reads $PASEO_HOME/server-id and workspace-tree-routes.json. It does not write files itself."
+      }
+    ]
+  }
+}

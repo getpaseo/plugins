@@ -23,5 +23,37 @@
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/tell-agent/docs/images/tell-agent-picker.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/tell-agent/docs/images/tell-agent-compose.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5381",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 3.0.0 matches the pinned SHA-512 integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Client-only plugin with no runtime dependencies and no install or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 2.0.5, only client files, docs and the Paseo version range changed. The server code is unchanged and there is no new network call."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent messaging",
+        "summary": "Reads agent, workspace and project names on the connected host and asks the current agent to forward your message to another agent.",
+        "details": "client/agents.ts lists agents; client/messaging.ts sends the forward request over the existing host connection. No files or other services."
+      }
+    ]
   }
 }

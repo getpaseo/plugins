@@ -3,7 +3,7 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Moyf/paseo-sidechat.git",
-    "commit": "e1ce6025d864a4f7768ca45e40110971b1f65e57"
+    "commit": "7b1842ff6ad18c1995680c37e0d5c74a9b58c9ad"
   },
   "repository": {
     "url": "https://github.com/Moyf/paseo-sidechat"
@@ -17,5 +17,51 @@
   "submittedAt": "2026-10-17T15:38:23Z",
   "submittedBy": "Moyf",
   "publishedAt": "2026-10-17T17:33:07Z",
-  "reviewedAt": "2026-11-03T11:12:08Z"
+  "reviewedAt": "2026-12-14T10:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4979",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 7b1842ff6ad18c1995680c37e0d5c74a9b58c9ad, which exists in the source repository and holds the manifest and entry files."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the plugin ships TypeScript sources and its lockfile only covers development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local state file",
+        "summary": "Saves side-chat questions and answers to a file in the user's Paseo home folder so threads survive restarts.",
+        "details": "server/persist.ts writes JSON with writeFile under the home directory."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Reads and starts agent sessions",
+        "summary": "Reads recent main-session messages and starts temporary side agents on the user's own host.",
+        "details": "server/context.ts reads the timeline tail through paseo.agents.ref(...).timeline.refetch, and server/runner.ts creates and archives the side agents."
+      },
+      {
+        "id": "cap.environment",
+        "label": "Locale environment",
+        "summary": "Reads locale variables (PASEO_SIDECHAT_LANGUAGE, LC_ALL, LC_MESSAGES, LANG, LANGUAGE) only to choose the answer language.",
+        "details": "resolveResponseLanguage in server/locale.ts uses the values to name a language in the prompt and sends them nowhere."
+      }
+    ]
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/gabemeola/paseo-duo-wide-chat.git",
-    "commit": "e31b1df53eee6840ffc684bc027ea1e6c14f1c1b",
-    "tag": "v1.1.0"
+    "commit": "53dac708a33d96e78b94a9c3b0d59f5e4bd623cd",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/gabemeola/paseo-duo-wide-chat",
-    "commit": "e31b1df53eee6840ffc684bc027ea1e6c14f1c1b"
+    "commit": "53dac708a33d96e78b94a9c3b0d59f5e4bd623cd"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-04T02:46:02Z",
   "submittedBy": "gabemeola",
   "publishedAt": "2026-12-04T04:01:34Z",
-  "reviewedAt": "2026-12-05T18:03:12Z",
+  "reviewedAt": "2026-12-12T20:25:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4596",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5465",
     "platforms": [
       "ios"
     ],
@@ -47,6 +47,10 @@
       {
         "id": "obfuscation",
         "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "update-diff",
+        "summary": "v1.1.0 to v1.2.0 only changes how the plugin finds Paseo 0.21's layout state in the app; no new network, process or storage behavior."
       }
     ],
     "capabilities": [

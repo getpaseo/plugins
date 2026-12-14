@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-magpie.git",
-    "commit": "32423f24923e0a53f66d8e053c8309398449b8ab"
+    "commit": "b281029188dde1a302bcebf569d517b99907cd97"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-magpie",
-    "commit": "32423f24923e0a53f66d8e053c8309398449b8ab"
+    "commit": "b281029188dde1a302bcebf569d517b99907cd97"
   },
   "categories": [
     "extras",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-18T01:36:14Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-18T02:00:57Z",
-  "reviewedAt": "2026-12-03T02:20:00Z",
+  "reviewedAt": "2026-12-14T12:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4165",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5048",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 32423f2 is the head of main and descends from the previous pin bfbc763 (tag v0.10.1)."
+        "summary": "Pinned commit b281029 is the head of main and descends from the previous pin 32423f2 (v0.10.2)."
       },
       {
         "id": "dependencies",
@@ -43,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.10.2 binds config.json keys to their own gateway address, adds settings-change sync between clients, and reworks history, comparison, routing pills and chart controls."
+        "summary": "Versions 0.10.3 and 0.11.0 fix route popover padding and scrolling, and add all, through-Magpie, local-session and reported request filters with source totals; the changes parse more gateway fields and add no new network, file or process access."
       }
     ],
     "capabilities": [

@@ -18,5 +18,43 @@
   "submittedAt": "2026-10-18T06:32:51Z",
   "submittedBy": "omercnet",
   "publishedAt": "2026-10-18T06:32:51Z",
-  "reviewedAt": "2026-12-11T22:14:27Z"
+  "reviewedAt": "2026-12-11T22:14:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5382",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 3.0.0 matches the pinned SHA-512 integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 2.0.2, the server changes add a heavy-process view, settings and name mapping. Process scanning still reads /proc and keeps only PASEO_AGENT_ID from each environment, with no new subprocess or network call."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Process and disk stats",
+        "summary": "Reads host CPU, memory, disk and process information to show usage and agent sessions.",
+        "details": "On Linux reads /proc stat, environ and diskstats in server/processes.ts and server/usage.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Process listing",
+        "summary": "On macOS and Windows, runs ps or one PowerShell command to list processes.",
+        "details": "server/platform.ts uses execFile without a shell; PASEO_TOP_SESSIONS=off disables process listing."
+      }
+    ]
+  }
 }

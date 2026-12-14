@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wangfh5/paseo-homebot.git",
-    "commit": "b73e9618c4bf1b3ac10984e09337fdc7d4e1acd5",
-    "tag": "v0.3.0"
+    "commit": "a156d8d0ea4e978e45ecf604dfb1824fbc5303d9",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/wangfh5/paseo-homebot",
-    "commit": "b73e9618c4bf1b3ac10984e09337fdc7d4e1acd5"
+    "commit": "a156d8d0ea4e978e45ecf604dfb1824fbc5303d9"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-08T14:07:08Z",
   "submittedBy": "wangfh5",
   "publishedAt": "2026-12-08T14:07:08Z",
-  "reviewedAt": "2026-12-13T02:01:30Z",
+  "reviewedAt": "2026-12-13T08:01:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5486",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5491",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit exists on the source repository and the v0.3.0 tag points at it."
+        "summary": "The pinned commit exists on the source repository and the v0.4.0 tag points at it."
       },
       {
         "id": "dependencies",
@@ -45,7 +45,7 @@
       },
       {
         "id": "overview",
-        "summary": "The author OVERVIEW.md and its zh-CN translation are present and describe the new structure review and cleanup prompt."
+        "summary": "The author OVERVIEW.md and its zh-CN translation are present and describe the schedule following, Schedules section and profile picker."
       }
     ],
     "capabilities": [
@@ -66,6 +66,12 @@
         "label": "Memory tidy-up",
         "summary": "Can run a nightly or weekly memory tidy-up and a weekly structure review for a bot when you turn them on.",
         "details": "server/tidy-schedule.ts, server/tidy.ts and server/dream.ts use Paseo schedules and agents on a staging copy of memory/, with path, symlink, size and concurrent-edit checks before changes are applied and snapshots in .homebot/changes/."
+      },
+      {
+        "id": "cap.schedules.follow",
+        "label": "Schedule harness sync",
+        "summary": "Writes the main chat provider, model, thinking level and mode into the stored Paseo schedules of a bot that follow it, and can pause, resume or run those schedules when you ask.",
+        "details": "server/schedules.ts connects to the plugin own daemon through DaemonClient (server/handle.ts connectDaemon, same-machine ws address read from the daemon pid file) to list schedules and update only the harness. Schedules edited elsewhere become custom and are not overwritten; prompt, cadence and deletion are never touched. State is kept in homebot.json customSchedules and .homebot/schedules.json."
       },
       {
         "id": "cap.agents.cleanup",

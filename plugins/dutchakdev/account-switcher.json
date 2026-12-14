@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-account-switcher",
-    "version": "0.13.0",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.13.0.tgz",
-    "integrity": "sha512-C9SkwFiD2MVOp2PZ0y4lkvsWHZGvB01wV6dMDtKinpj5qNeP4E07iMJv2BJ0nlfaqr5CYVewzm5yTOv/94itRA=="
+    "version": "0.14.0",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.14.0.tgz",
+    "integrity": "sha512-ZxNUAGD8SY6VUErvcCWw5BByMAWQPtoEXNdkbGDABaoOYqTjs6PsGdO5I/p2MwCI5el4CbpOL8HBDUQLJB+TXQ=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-account-switcher",
-    "commit": "b8e8545a030e27b90000d7726a3fe08413b07ba2"
+    "commit": "db771f30e3dac981d7d5ff0d11b78a0acbaa6960"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-12-13T01:26:16Z",
+  "reviewedAt": "2026-12-14T00:12:37Z",
   "listing": {
     "name": "Account Switcher",
     "icon": "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/56583a986d6592fcc53d814b6382839ba8eb8c7e/docs/assets/icon.png",
@@ -31,20 +31,20 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5485",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5585",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.13.0 matches its pinned SHA-512 integrity."
+        "summary": "The npm tarball for 0.14.0 matches its pinned SHA-512 integrity."
       },
       {
         "id": "changes",
-        "summary": "The update adds sign-in recovery with identity checks, a shared profile-path helper, and carries the Claude entrypoint label into launched CLIs, with no new network or execution paths."
+        "summary": "The update adds a per-chat starting-account picker and a check of the local Claude transcript tail to confirm a rate-limit stop, with no new network or execution paths."
       },
       {
         "id": "dependencies",
-        "summary": "One runtime dependency (@iarna/toml) pinned from the npm registry by the shipped shrinkwrap, with no install scripts."
+        "summary": "One runtime dependency (@iarna/toml) pinned by the shipped shrinkwrap, unchanged, with no install scripts."
       },
       {
         "id": "obfuscation",
@@ -75,6 +75,12 @@
         "label": "API keys",
         "summary": "Optionally stores an Anthropic or OpenAI API key you add and uses it only as a paid fallback you turn on.",
         "details": "server/api-keys.ts writes Claude keys to <plugin data>/keys/<account id> with mode 0600 and pipes Codex keys to `codex login --with-api-key` on stdin. server/launcher-main.ts passes a Claude key to the CLI as ANTHROPIC_API_KEY at launch. Keys are checked with GET https://api.anthropic.com/v1/models or https://api.openai.com/v1/models with redirects refused."
+      },
+      {
+        "id": "cap.files",
+        "label": "Claude transcript",
+        "summary": "Reads the last 512 KiB of the bound Claude session transcript to confirm a rate-limit stop.",
+        "details": "server/claude-quota.ts opens one regular, non-symlink JSONL under the account profile's projects directory with O_NOFOLLOW; nothing from it is stored or sent."
       }
     ]
   }

@@ -1,0 +1,62 @@
+{
+  "id": "listky/ego-browser",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/listky/paseo-ego-browser.git",
+    "commit": "79f8266c8a9f76b0021b1d891159e91cdcaec133"
+  },
+  "repository": {
+    "url": "https://github.com/listky/paseo-ego-browser",
+    "commit": "79f8266c8a9f76b0021b1d891159e91cdcaec133"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T08:10:59Z",
+  "submittedBy": "listky",
+  "publishedAt": "2026-12-14T08:10:59Z",
+  "reviewedAt": "2026-12-14T08:10:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4834",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "artifact",
+        "summary": "Record pins the reviewed Git commit, and the manifest, entry files and embedded runtime match it."
+      },
+      {
+        "id": "install",
+        "summary": "No preparation step, and the lockfile covers development dependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, and the embedded runtime archive matches the readable runtime sources byte for byte."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts Node.js worker processes and a Chrome or Edge browser on the daemon host.",
+        "details": "server/worker-runner.ts and runtime/bootstrap.mjs use spawn without a shell, with a filtered environment and a dedicated browser profile directory."
+      },
+      {
+        "id": "cap.browser",
+        "label": "Browser control",
+        "summary": "Navigates, reads and clicks pages in a shared browser profile through the local debugging port.",
+        "details": "runtime/*.mjs talk to Chrome over CDP on 127.0.0.1 with fixed expressions and input events, and no arbitrary script tool."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Writes runtime files, locks and page ownership state under the plugin data directory.",
+        "details": "server/state-store.ts, server/root-lease.ts and server/runtime-assets.ts write and remove files inside the data root."
+      }
+    ]
+  }
+}

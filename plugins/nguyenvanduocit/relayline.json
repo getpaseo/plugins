@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nguyenvanduocit/paseo-relayline.git",
-    "commit": "e523cf9510cae57e53de0a934d084a6dba8f2af4"
+    "commit": "4b925764891417ca3bc8872c5e6f997ca28c3325"
   },
   "repository": {
     "url": "https://github.com/nguyenvanduocit/paseo-relayline",
-    "commit": "e523cf9510cae57e53de0a934d084a6dba8f2af4"
+    "commit": "4b925764891417ca3bc8872c5e6f997ca28c3325"
   },
   "categories": [
     "orchestration"
@@ -15,5 +15,57 @@
   "submittedAt": "2026-11-24T18:06:32Z",
   "submittedBy": "nguyenvanduocit",
   "publishedAt": "2026-11-24T18:06:32Z",
-  "reviewedAt": "2026-11-24T18:06:32Z"
+  "reviewedAt": "2026-12-14T08:10:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4793",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 4b925764891417ca3bc8872c5e6f997ca28c3325 (tag v1.4.3), which exists in the source repository and holds the manifest and entry files."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the plugin ships TypeScript sources and its lockfile only covers development dependencies from registry.npmjs.org with integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Anthropic requests",
+        "summary": "Sends each stored account token to api.anthropic.com to read quota and rate-limit state.",
+        "details": "server/quota.ts calls the usage endpoint and server/probe.ts sends a one-token Haiku Messages request about every five minutes per account, with redirects rejected. The probe uses the Claude Code system prompt, which the OVERVIEW.md explains."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the local Claude CLI through Python helpers to sign in and to relay live sessions on the daemon host.",
+        "details": "server/setup-token.py runs `claude setup-token` in a PTY after a user action, server/claude-live.py wraps the Claude command and forwards OAuth updates over a private 0700 socket, and server/setup.ts runs which and paseo reload with execFile and no shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Paseo settings and token storage",
+        "summary": "Stores account tokens under the Paseo home and sets the Claude command in config.json when the user enables live switching.",
+        "details": "server/setup.ts writes ~/.paseo/relayline/claude-live.py and rewrites config.json atomically with mode 0600, refusing to replace a custom Claude command and restoring the file if reload fails."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Account tokens",
+        "summary": "Holds Claude setup tokens on the host and offers password-encrypted backup and restore.",
+        "details": "server/backup.ts encrypts token records with scrypt and AES-256-GCM before returning them to the client."
+      }
+    ]
+  }
 }

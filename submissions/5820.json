@@ -1,0 +1,15 @@
+{
+  "issue": 5820,
+  "title": "Compass",
+  "submittedBy": "gcko",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/spacedock-dev/paseo-plugins",
+    "ref": "compass-v0.1.2",
+    "pluginPath": "compass"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ]
+}

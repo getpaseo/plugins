@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "7cb641f2675b9675b6be2577d6d06f4a92cea108",
-    "tag": "v0.29.0"
+    "commit": "ec1b8cd0b500b75bc1aea0b29116314188821b24",
+    "tag": "v0.34.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "7cb641f2675b9675b6be2577d6d06f4a92cea108"
+    "commit": "ec1b8cd0b500b75bc1aea0b29116314188821b24"
   },
   "categories": [
     "sidebar",
@@ -19,10 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-13T14:02:56Z",
+  "reviewedAt": "2026-12-15T00:03:14Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5720",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.29.0 resolves to the pinned commit 7cb641f, which descends from the previous pin v0.27.0."
+        "summary": "Tag v0.34.0 resolves to the pinned commit ec1b8cd, which descends from the previous pin v0.29.0."
       },
       {
         "id": "dependencies",
@@ -41,8 +42,8 @@
       },
       {
         "id": "changes",
-        "summary": "Shows General as a docked bottom panel with clearance for Paseo's floating buttons on iOS and Android, shows only running subagents, and counts hidden subagents on folded parents; it adds no network access, dependencies or credential reads.",
-        "details": "Compared v0.27.0 and v0.29.0 (16 files). Changes are in client/chat.tsx, nested-sidebar.tsx, subagent-rows*.ts(x), tokens.ts and strings, plus tests and docs. No server code, manifest or dependency changes; package.json and the lockfile change only the version."
+        "summary": "Adds a team task ledger, goal images, compaction re-briefs, a team map and keyboard and layout fixes; it adds no network access, dependencies, environment or credential reads.",
+        "details": "Compared v0.29.0 and v0.34.0 (359 files, mostly tests, docs screenshots and client UI). The manifest is unchanged. New server code is server/team/attachments.ts, ledger.ts and compaction.ts plus changes to operations.ts, store.ts and tools.ts; a search of the changed client, server and shared code found no fetch, child process, eval, environment or credential access."
       }
     ],
     "capabilities": [
@@ -86,8 +87,13 @@
         "label": "Agent teams",
         "summary": "After you approve a team, creates agent sessions and Git worktrees for its roles, archives sessions when the team closes or you archive it from the sidebar, and can clean up its own clean, merged worktrees when you ask.",
         "details": "server/team/operations.ts and sessions.ts call the Paseo SDK; sessions.ts runs the paseo CLI (inspect, stop) by argv with no shell; cleanup.ts runs read-only git commands and fails closed on unknown state."
+      },
+      {
+        "id": "cap.goal-images",
+        "label": "Team goal images",
+        "summary": "Stores images you attach to a team goal in a private folder beside the host team records and shows them to the team agents.",
+        "details": "server/team/attachments.ts writes validated png/jpeg/webp/gif files with mode 0600 under <team store dir>/attachments/<teamId>, rejects paths outside that directory, and deletes only that directory when the team is deleted."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5532"
+    ]
   }
 }

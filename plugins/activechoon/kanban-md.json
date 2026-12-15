@@ -17,5 +17,46 @@
   "submittedAt": "2026-11-03T21:50:13Z",
   "submittedBy": "ActiveChooN",
   "publishedAt": "2026-11-03T23:10:58Z",
-  "reviewedAt": "2026-12-14T22:54:12Z"
+  "reviewedAt": "2026-12-14T22:54:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5710",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity; 0.2.0 and 0.2.1 compared."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies; the plugin build runs npm ci with --omit=dev and --ignore-scripts against a shrinkwrap with registry.npmjs.org sources and integrity hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the kanban-md CLI on the daemon host to read and edit tickets.",
+        "details": "server/ calls kanban-md by name with argument arrays."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Ticket files",
+        "summary": "Reads and writes kanban-md ticket files under each project's kanban folder.",
+        "details": "Attachment search reads the board of every project on the host."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Starts Paseo agents with ticket content in the prompt when you launch or attach a ticket."
+      }
+    ]
+  }
 }

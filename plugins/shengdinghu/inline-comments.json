@@ -1,0 +1,66 @@
+{
+  "id": "shengdinghu/inline-comments",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ShengdingHu/paseo-inline-comments.git",
+    "commit": "73c9f8670172ed1ebd23aa2d524c98b7f6aee7c4"
+  },
+  "repository": {
+    "url": "https://github.com/ShengdingHu/paseo-inline-comments",
+    "commit": "73c9f8670172ed1ebd23aa2d524c98b7f6aee7c4"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T16:07:08Z",
+  "submittedBy": "ShengdingHu",
+  "publishedAt": "2026-12-14T16:07:08Z",
+  "reviewedAt": "2026-12-14T16:07:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5167",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 73c9f8670172ed1ebd23aa2d524c98b7f6aee7c4, which exists in the source repository and holds the manifest and entry files."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs; the plugin ships its TypeScript sources and only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local daemon connection",
+        "summary": "Opens a loopback WebSocket to the local Paseo daemon to render LaTeX through the advanced-markdown plugin and to promote a comment session into a visible Fork.",
+        "details": "server/daemon-bridge.ts reads ~/.paseo/paseo.pid and ~/.paseo/local-credential and connects to ws://<listen>/ws (default 127.0.0.1:6767). No external servers are contacted."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Background agents",
+        "summary": "Starts a hidden agent with the main session's provider and model that receives the conversation up to the commented message.",
+        "details": "server/comments.ts createComment calls agents.create with background: true and a text attachment of prior messages."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local comment storage",
+        "summary": "Stores comment metadata under ~/.paseo/plugin-data/paseo-inline-comments/comments.json.",
+        "details": "server/store.ts writes the file with mode 0600; the card width is kept in browser localStorage."
+      }
+    ]
+  }
+}

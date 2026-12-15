@@ -3,24 +3,25 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "848c853efecf010ac171328ae96a975547c282eb",
-    "tag": "v1.7.1"
+    "commit": "39b3896ea66f8ce0a214f5edd466f7fca48a3e7a",
+    "tag": "v1.8.2"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "848c853efecf010ac171328ae96a975547c282eb"
+    "commit": "39b3896ea66f8ce0a214f5edd466f7fca48a3e7a"
   },
   "categories": [
-    "sidebar"
+    "sidebar",
+    "workspaces"
   ],
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-07T06:01:48Z",
+  "reviewedAt": "2026-12-15T06:07:10Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4751",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5666",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.7.1 matches the reviewed Git commit."
+        "summary": "The v1.8.2 tag resolves to the pinned commit 39b3896 on the declared remote."
       },
       {
         "id": "dependencies",
@@ -43,7 +44,11 @@
       },
       {
         "id": "changes",
-        "summary": "Project rename sends the chosen name to the local daemon after checking the project host."
+        "summary": "v1.7.1 to v1.8.2 adds running-subagent rows (provider subagent list from the local daemon) and a read-only lookup of model and effort in the local Codex database; no new network destinations."
+      },
+      {
+        "id": "execution",
+        "summary": "No subprocesses, eval or remote code."
       }
     ],
     "capabilities": [
@@ -58,6 +63,12 @@
         "label": "Plugin settings",
         "summary": "Stores your groups, colors and icons in its own plugin settings on the daemon.",
         "details": "shared/settings.ts registers the groups and decorations settings documents; appearance and folding are stored per device."
+      },
+      {
+        "id": "cap.codex-state",
+        "label": "Reads Codex state",
+        "summary": "Reads the model and reasoning effort of running Codex subagents from the local Codex database, read-only.",
+        "details": "server/codex-models.ts opens $CODEX_HOME/state_5.sqlite (default ~/.codex) with node:sqlite readOnly and runs SELECT model, reasoning_effort FROM threads WHERE id = ? for running subagent IDs only."
       }
     ]
   }

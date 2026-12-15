@@ -1,0 +1,69 @@
+{
+  "id": "asherlc/profile-lab",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Asherlc/paseo-plugins.git",
+    "commit": "3f6e65a857dff4926e7835331687d7eeb3afb49f",
+    "pluginPath": "plugins/profile-lab"
+  },
+  "repository": {
+    "url": "https://github.com/Asherlc/paseo-plugins",
+    "commit": "3f6e65a857dff4926e7835331687d7eeb3afb49f"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T18:03:08Z",
+  "submittedBy": "Asherlc",
+  "publishedAt": "2026-12-14T18:03:08Z",
+  "reviewedAt": "2026-12-14T18:03:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5254",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned Git commit exists on the declared remote and the plugin path holds paseo-plugin.json."
+      },
+      {
+        "id": "install",
+        "summary": "Install runs npm ci --ignore-scripts --omit=dev against a lockfile whose entries all resolve to registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source, no obfuscation or generated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git and macOS sandbox-exec to fetch and score public ReviewBench cases.",
+        "details": "server/reviewbench.ts and server/paseo.ts spawn git, xcode-select and sandbox-exec with fixed arguments and no shell."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network",
+        "summary": "Downloads published review scores and ReviewBench snapshots, and sends review input to the configured judge provider.",
+        "details": "server/published.ts fetches codereviewbench.com and a pinned ironbee-ai raw GitHub file; server/reviewbench.ts fetches github.com/review-bench mirrors."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Judge credential",
+        "summary": "Reads a judge API key from a user-configured private file and passes it only to the sandboxed judge process.",
+        "details": "readJudgeKey in server/reviewbench.ts requires a private regular file owned by the daemon user."
+      },
+      {
+        "id": "cap.config",
+        "label": "Saved profiles",
+        "summary": "Edits saved agent profiles when a challenger is promoted or rolled back.",
+        "details": "Writes happen through the Paseo client in server/paseo.ts for profiles named in the user config."
+      }
+    ]
+  }
+}

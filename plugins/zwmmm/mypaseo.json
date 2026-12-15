@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/my-paseo.git",
-    "commit": "33aa1ba41b3b57d4894946410c9b62ddae017ca7",
-    "tag": "v0.1.7"
+    "commit": "e39e70f3188ceca252dd1a2f7cfbe91b992aee8d",
+    "tag": "v0.1.8"
   },
   "repository": {
     "url": "https://github.com/zwmmm/my-paseo",
-    "commit": "33aa1ba41b3b57d4894946410c9b62ddae017ca7"
+    "commit": "e39e70f3188ceca252dd1a2f7cfbe91b992aee8d"
   },
   "categories": [
     "extras",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T12:03:29Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-29T12:11:59Z",
-  "reviewedAt": "2026-12-13T08:30:00Z",
+  "reviewedAt": "2026-12-15T12:04:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5505",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5737",
     "platforms": [
       "desktop",
       "web"
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.1.7 Git tag resolves to the pinned commit 33aa1ba, which descends from the previous pin."
+        "summary": "The v0.1.8 Git tag resolves to the pinned commit e39e70f, which descends from the previous pin."
       },
       {
         "id": "dependencies",
-        "summary": "All dependencies are development-only and the lockfile change is the version bump, so installation fetches nothing at runtime."
+        "summary": "Installation runs npm ci --omit=dev --ignore-scripts against a committed lockfile whose only runtime dependency is marked 18.4.1 from the npm registry with an integrity hash."
       },
       {
         "id": "obfuscation",
@@ -43,11 +43,11 @@
       },
       {
         "id": "execution",
-        "summary": "No eval, subprocesses, remote code or network requests in the plugin source."
+        "summary": "No eval, subprocesses, remote code or network requests were added in the plugin source."
       },
       {
         "id": "changes",
-        "summary": "v0.1.5 to v0.1.7 changes only the README, listing media in paseo-plugin.json, promo images and video, and version numbers; no source file changed."
+        "summary": "v0.1.7 to v0.1.8 adds the chat screenshot panel, a runtime dependency on marked, overview text and translations."
       }
     ],
     "capabilities": [
@@ -68,6 +68,12 @@
         "label": "Runs title agents",
         "summary": "Uses an agent on your configured provider to name new workspaces.",
         "details": "index.server.ts listens to agent.created and calls nameWorkspace in server/namer.ts."
+      },
+      {
+        "id": "cap.chat-screenshot",
+        "label": "Renders chat screenshots",
+        "summary": "Reads the active conversation timeline and renders selected messages to a PNG that you copy or save.",
+        "details": "client/share-panel.tsx reads agents.ref(agentId).timeline.refetch; client/share-image.ts renders locally through an SVG foreignObject; clipboard write and file download in client/share-panel.tsx happen only on a button press."
       }
     ]
   }

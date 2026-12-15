@@ -1,0 +1,75 @@
+{
+  "id": "zack-will/infinipanel",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Zack-Will/InfiniPanel.git",
+    "commit": "d9e1cefa2cde9ac5cd3c0021094339866951d174",
+    "tag": "v0.5.1",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/Zack-Will/InfiniPanel",
+    "commit": "d9e1cefa2cde9ac5cd3c0021094339866951d174"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T04:03:12Z",
+  "submittedBy": "Zack-Will",
+  "publishedAt": "2026-12-15T04:03:12Z",
+  "reviewedAt": "2026-12-15T04:03:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5634",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit d9e1cef under plugin/, which annotated tag v0.5.1 on Zack-Will/InfiniPanel identifies."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; package.json lists only development and host-provided libraries."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.storage",
+        "label": "Local storage",
+        "summary": "Stores canvas layouts, notes, images and snapshots under Paseo's plugin-data/infinipanel directory.",
+        "details": "server/store.ts and server/images.ts write with mode 0600 under $PASEO_HOME/plugin-data/infinipanel; canvas-snapshot.ts writes PNG/SVG to INFINIPANEL_SNAPSHOT_DIR or the OS temp directory."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "When exporting a canvas snapshot without an open client, runs a fixed set of local image tools to rasterize the SVG.",
+        "details": "execFile without a shell for fc-match and the rasterizers in server/canvas-snapshot.ts; arguments are built from generated file paths."
+      },
+      {
+        "id": "cap.network",
+        "label": "Outbound webhook",
+        "summary": "Posts patrol reports to a webhook URL only when the user enables the Sidecar webhook output and enters a URL.",
+        "details": "postReport in server/sidecar.ts: http(s) only, no credentials in URL, redirects rejected, 5s timeout; off by default."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Reads and directs agents",
+        "summary": "Reads agent activity and timelines and can dispatch tasks to agents when the user enables Master orchestration or Sidecar patrols.",
+        "details": "server/orchestration.ts, server/sidecar.ts, server/master-callback.ts, server/tools/*."
+      }
+    ]
+  }
+}

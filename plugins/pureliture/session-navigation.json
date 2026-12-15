@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/pureliture/session-navigation.git",
-    "commit": "c1e6e42de6b1f2c46a7d189260ba40b75bd9fb42",
+    "commit": "35306c889a55853749fb0e94d648027efc98110f",
     "pluginPath": "paseo-plugin"
   },
   "repository": {
     "url": "https://github.com/pureliture/session-navigation",
-    "commit": "c1e6e42de6b1f2c46a7d189260ba40b75bd9fb42"
+    "commit": "35306c889a55853749fb0e94d648027efc98110f"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T09:25:01Z",
   "submittedBy": "pureliture",
   "publishedAt": "2026-11-28T12:07:00Z",
-  "reviewedAt": "2026-12-12T08:08:19Z",
+  "reviewedAt": "2026-12-15T22:06:29Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5418",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5861",
     "platforms": [
       "desktop",
       "web"
@@ -29,17 +29,22 @@
     "notes": [
       {
         "id": "embedded-worker",
-        "summary": "The prebuilt worker (server/worker-source.ts) is a base64-embedded bundle. I decoded it and found no network, subprocess or eval use, but did not rebuild it from source to confirm it matches the TypeScript."
+        "summary": "The prebuilt worker (server/worker-source.ts) is a base64-embedded bundle. I decoded it and found no network, subprocess or eval use, and its changes since the previous pin match the TypeScript changes, but I did not rebuild it from source to confirm it matches."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git commit exists and the record pins it."
+        "summary": "The Git commit 35306c8 exists on the author repository and the record pins it."
       },
       {
         "id": "dependencies",
         "summary": "The shrinkwrap resolves only to registry.npmjs.org and the packages are development-only."
+      },
+      {
+        "id": "changes",
+        "summary": "Caps the Hermes unverified-scope list, speeds up matching chat rows for jumps, and the overview now says the Hermes toggle edits config files; no new access.",
+        "details": "Compared c1e6e42 with 35306c8 under paseo-plugin: server/adapterToggles.ts (limit of 20 listed scopes plus a count), client/chatNavigation.ts (row lookup), client/settingsScreen.tsx and shared/sessionNav.ts (hint text), the embedded worker bundle (decoded; same scope-count change only), OVERVIEW.md and two images. package.json and npm-shrinkwrap.json unchanged."
       }
     ],
     "capabilities": [

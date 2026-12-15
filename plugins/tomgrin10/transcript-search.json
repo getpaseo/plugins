@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transcript-search",
-    "version": "1.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-transcript-search/-/paseo-transcript-search-1.1.0.tgz",
-    "integrity": "sha512-TUwl6wSV/TYrBNgk7UHmRF0G8nxYbLUU5e/Q4D/FqSJHU1EMUvmQB8RYpwPnCtK1oG+lEAemLq8GMH81dJDOlw=="
+    "version": "1.1.1",
+    "resolved": "https://registry.npmjs.org/paseo-transcript-search/-/paseo-transcript-search-1.1.1.tgz",
+    "integrity": "sha512-VVZOMbfTpFDRwphwahXUJSpN0g0L6fSbgQBotX1ncUYCIk5y7ugezbY89kZUP1SL/csy3Hempt8TtHwktX/Xyw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transcript-search",
-    "commit": "2790c232e74c7e5b38de952bc53d491ad4e058f0"
+    "commit": "2dff50eb5422436080c12a0eeb4a63b1dfd14eee"
   },
   "categories": [
     "utils"

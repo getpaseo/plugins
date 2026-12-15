@@ -3,13 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-watch.git",
-    "commit": "79a21e73a494b16988210191db461a807d67667b",
-    "tag": "v0.1.12-store",
+    "commit": "8e12c87d6a41c56d2dbf94089909e7510d3729a7",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-watch",
-    "commit": "79a21e73a494b16988210191db461a807d67667b"
+    "commit": "8e12c87d6a41c56d2dbf94089909e7510d3729a7"
   },
   "categories": [
     "orchestration",
@@ -18,11 +17,17 @@
   "submittedAt": "2026-12-06T04:06:46Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-12-06T04:06:46Z",
-  "reviewedAt": "2026-12-09T08:30:00Z",
+  "reviewedAt": "2026-12-15T02:04:23Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-queue.png",
+      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-patrol.png"
+    ]
+  },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5069",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5614",
     "platforms": [
       "desktop",
       "web"
@@ -36,7 +41,7 @@
     "passed": [
       {
         "id": "dependencies",
-        "summary": "No runtime packages or preparation commands are declared."
+        "summary": "No runtime packages or preparation commands are declared; the lockfile resolves only to registry.npmjs.org and lists development-only packages."
       },
       {
         "id": "permissions",
@@ -44,11 +49,11 @@
       },
       {
         "id": "integrity",
-        "summary": "Tag v0.1.12-store resolves to the reviewed commit 79a21e7 and plugin directory."
+        "summary": "Tag v0.1.13-store resolves to the pinned commit 8e12c87 and the plugin directory."
       },
       {
         "id": "changes",
-        "summary": "Adds a clear 'remote media unavailable' state, reads the Paseo home through one helper, and renames the media fence to watch-media; no new network destinations or commands."
+        "summary": "Adds Bot history trimming, paragraph quoting and UI changes; no new subprocesses, network destinations or remote code."
       }
     ],
     "capabilities": [
@@ -69,17 +74,17 @@
         "details": "plugin/server/media.ts checks allowed paths and attachment identity. Forwarded media requires a user load action."
       },
       {
+        "id": "cap.history",
+        "label": "Bot history files",
+        "summary": "Writes summarized Bot conversation history blocks to a private plugin directory when trimming.",
+        "details": "plugin/server/bot-history.ts creates 0600 files under the plugin history directory with symlink and link-count checks and removes only its own blocks."
+      },
+      {
         "id": "cap.daemon-credential",
         "label": "Local daemon access",
         "summary": "Authenticates to the local daemon before opening a media route to a connected host.",
         "details": "plugin/server/peer-rpc.ts sends the local credential to loopback only. The peer handshake omits it."
       }
-    ]
-  },
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-queue.png",
-      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-patrol.png"
     ]
   }
 }

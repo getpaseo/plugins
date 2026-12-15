@@ -1,0 +1,31 @@
+{
+  "id": "holin-ai/magpie-manager",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Holin-ai/paseo-magpie-manager.git",
+    "commit": "263d5977a8f8ddc9a0bda4af0c7fb43626279837"
+  },
+  "repository": {
+    "url": "https://github.com/Holin-ai/paseo-magpie-manager",
+    "commit": "263d5977a8f8ddc9a0bda4af0c7fb43626279837"
+  },
+  "categories": [
+    "providers",
+    "git",
+    "sidebar",
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T06:04:28Z",
+  "submittedBy": "Holin-ai",
+  "publishedAt": "2026-12-15T06:04:28Z",
+  "reviewedAt": "2026-12-15T06:04:28Z",
+  "listing": {
+    "description": "Manage a local Magpie setup from Paseo: switch models for Pi, Codex and Claude Code, share skills and resources, resume sessions and view usage.",
+    "translations": {
+      "zh-CN": {
+        "description": "在 Paseo 管理 Agent、模型、资源库、会话和用量。需要在同一主机上安装 Magpie 并启用 Web 管理服务。"
+      }
+    }
+  }
+}

@@ -17,14 +17,11 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-03T14:20:00Z",
-  "listing": {
-    "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/64d66aee241ab83b339b96531e1078a51a117d02/assets/tomgrin10/send-to-paseo/icon.png"
-  },
+  "reviewedAt": "2026-12-15T22:11:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4665",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5890",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.7.0 npm tarball matches the registry SHA-512 pin and npm metadata."
+        "summary": "The 2.7.2 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -47,7 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Failed sends appear in Follow-up when the local daemon acknowledges the alert."
+        "summary": "Patch release: only the icon, README, package description and version constant changed; no code, dependency or access changes.",
+        "details": "Compared 2.7.0 and 2.7.2 tarballs: differences are assets/icon.png and icon.svg, README.md, the package.json description and version, shared/contracts.ts(version_constant). No dependency, script or network changes."
       }
     ],
     "capabilities": [

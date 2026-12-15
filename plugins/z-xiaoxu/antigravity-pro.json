@@ -1,0 +1,71 @@
+{
+  "id": "z-xiaoxu/antigravity-pro",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/z-xiaoxu/paseo-antigravity-pro.git",
+    "commit": "62bec6334ea14606969ed21e4dbb21dc05bc329a"
+  },
+  "repository": {
+    "url": "https://github.com/z-xiaoxu/paseo-antigravity-pro",
+    "commit": "62bec6334ea14606969ed21e4dbb21dc05bc329a"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-15T04:03:42Z",
+  "submittedBy": "z-xiaoxu",
+  "publishedAt": "2026-12-15T04:03:42Z",
+  "reviewedAt": "2026-12-15T04:03:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5645",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 62bec63 on the repository's main branch; server, shared and client sources were inspected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies (lockfile present)."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the user's agy CLI for sessions, version checks, quota reports and a user-triggered update.",
+        "details": "server/provider.ts spawnProcess(agy acp) with optional wrap command; server/usage.ts execCommand(agy -p /usage --output-format json); provider update action runs agy update only when the user triggers it. Argument arrays, no shell."
+      },
+      {
+        "id": "cap.files",
+        "label": "File access",
+        "summary": "Reads Antigravity artifact files and restores files edited during a session.",
+        "details": "server/brain.ts reads .md files under ~/.gemini/antigravity-cli/brain/<uuid>; server/file-snapshots.ts snapshots and restores only regular files inside the session workspace on user-requested rewind; server/usage.ts writes a 0600 cache under the Paseo plugin-data directory."
+      },
+      {
+        "id": "cap.config",
+        "label": "Configuration and environment",
+        "summary": "Reads the Paseo config for agy command and env overrides and passes the daemon environment to agy.",
+        "details": "server/agy-binary.ts readInheritedAntigravityConfig and resolveAgyRuntime; no credential files are read and no direct network requests are made."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Agent panels",
+        "summary": "Adds Artifacts and Subagents panels, a settings screen and an /artifact command.",
+        "details": "client/ArtifactsPanel.tsx, client/SubagentsPanel.tsx, client/SettingsScreen.tsx."
+      }
+    ]
+  }
+}

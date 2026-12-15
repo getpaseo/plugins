@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/hsleedevelop/paseo-worktree-view.git",
-    "commit": "a5226210ef1e285cac06d0aa5644d5da08637de7"
+    "commit": "83a05b9576c00a73482621b101c541310f95a864"
   },
   "repository": {
     "url": "https://github.com/hsleedevelop/paseo-worktree-view",
-    "commit": "a5226210ef1e285cac06d0aa5644d5da08637de7"
+    "commit": "83a05b9576c00a73482621b101c541310f95a864"
   },
   "categories": [
     "git",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-05T12:07:48Z",
   "submittedBy": "hsleedevelop",
   "publishedAt": "2026-12-05T12:07:48Z",
-  "reviewedAt": "2026-12-05T12:07:48Z",
+  "reviewedAt": "2026-12-14T16:07:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4541",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5195",
     "notes": [],
     "passed": [
       {
@@ -40,13 +40,25 @@
       {
         "id": "cap.subprocesses",
         "label": "Local Git commands",
-        "summary": "Runs local Git commands to list worktrees, summarize changed files, and display diffs.",
-        "details": "server/worktrees.ts invokes Git with argument arrays and checks the requested worktree and path before reading a diff."
+        "summary": "Runs local Git commands to list worktrees, summarize changed files, display diffs and mark ignored files.",
+        "details": "server/worktrees.ts calls execFile/spawn(\"git\", ...) with argument arrays and no shell; the requested worktree must be one Git lists for a registered project and the path must stay inside it."
       },
       {
         "id": "cap.workspace-data",
         "label": "Workspace metadata",
         "summary": "Reads registered projects and workspaces on the selected daemon to show which workspaces use the worktrees."
+      },
+      {
+        "id": "cap.filesystem-read",
+        "label": "Worktree file listing",
+        "summary": "Lists directories inside a known worktree so the Files view can browse it.",
+        "details": "listTree in server/worktrees.ts resolves the directory with realpath and rejects anything outside the worktree; the .git directory is hidden."
+      },
+      {
+        "id": "cap.workspace-create",
+        "label": "Creates workspaces",
+        "summary": "Adds a worktree that Paseo does not know as a workspace of its project, after a confirmation press.",
+        "details": "registerWorktree calls paseo.workspaces.create with a directory source only from the Add to Paseo confirm button; it does not modify files or git state."
       }
     ]
   }

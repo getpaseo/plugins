@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sebaram/workspace-notepad.git",
-    "commit": "11523f4ea0f5852db123417e38866f72d5135db7"
+    "commit": "b8a5d39feb7f80c89ebe2d6b4c1aedf89d891c76"
   },
   "repository": {
     "url": "https://github.com/sebaram/workspace-notepad",
-    "commit": "11523f4ea0f5852db123417e38866f72d5135db7"
+    "commit": "b8a5d39feb7f80c89ebe2d6b4c1aedf89d891c76"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-28T13:05:20Z",
   "submittedBy": "sebaram",
   "publishedAt": "2026-11-28T14:03:05Z",
-  "reviewedAt": "2026-12-14T20:13:13Z",
+  "reviewedAt": "2026-12-15T08:00:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5405",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5707",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 11523f4e exists on the source repository and the reviewed tree matches it."
+        "summary": "Pinned commit b8a5d39f exists on the source repository and the reviewed tree matches it."
       },
       {
         "id": "obfuscation",
@@ -43,7 +43,7 @@
       },
       {
         "id": "changes",
-        "summary": "Changes since the previous release are limited to registering the panel in the Explorer, a plugin icon, and updated descriptions."
+        "summary": "Changes since the previous release only fix first-save waiting on idle or failed hosts, plus a test."
       }
     ],
     "capabilities": [

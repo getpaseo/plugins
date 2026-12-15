@@ -1,0 +1,60 @@
+{
+  "id": "gadanihiman/wake-queue",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/gadanihiman/paseo-wake-queue.git",
+    "commit": "62440e73025762f526e4e21a352658386fa3f428"
+  },
+  "repository": {
+    "url": "https://github.com/gadanihiman/paseo-wake-queue",
+    "commit": "62440e73025762f526e4e21a352658386fa3f428"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T06:02:37Z",
+  "submittedBy": "gadanihiman",
+  "publishedAt": "2026-12-15T06:02:37Z",
+  "reviewedAt": "2026-12-15T06:02:37Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5654",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 62440e73025762f526e4e21a352658386fa3f428 (tag v0.1.1), which exists in the source repository, and the manifest and entry files are at the repository root."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs; the plugin ships TypeScript sources and its lockfile covers only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Session control",
+        "summary": "Reads agent status, titles and context size, and sends a continue prompt or /compact to sessions stopped by a usage limit.",
+        "details": "server/host.ts reads agents via the Paseo SDK; server/runner.ts sends only after checking the session is idle, not awaiting permission, and has no newer user message."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Queue file",
+        "summary": "Stores the queue in the plugin data folder on the daemon host.",
+        "details": "server/store.ts writes plugin-data/wake-queue/state.json under PASEO_HOME or ~/.paseo via tmp file and rename."
+      }
+    ]
+  }
+}

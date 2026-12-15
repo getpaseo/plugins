@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-annotate",
-    "version": "0.4.0",
-    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.4.0.tgz",
-    "integrity": "sha512-3G/6gcS6U9FVvTjdXSnhSUk4nJomqlflKjtgruYj72+XikaZQGmbw9+3n7OxnU/T09himvA7XpwXwll+cqIpwA=="
+    "version": "0.4.1",
+    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.4.1.tgz",
+    "integrity": "sha512-VyLEP0mXSUK3hXk2/2OYqWyj7dbUfQBtVpCT27Y1eWj36K7HVa5Pvwli9/eCWDt2e5yA8A2iYGlDj80CWhjPnw=="
   },
   "repository": {
     "url": "https://github.com/iicdii/paseo-annotate",
-    "commit": "9c5c2aef29bd88a95319dc7fec4ec22379b02de6"
+    "commit": "1a049e70b62d0f8abd1686c040b820e49a9e8356"
   },
   "categories": [
     "utils"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-10T21:02:54Z",
+  "reviewedAt": "2026-12-15T10:01:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5261",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5714",
     "notes": [],
     "passed": [
       {
@@ -30,7 +30,7 @@
       },
       {
         "id": "changes",
-        "summary": "0.4.0 adds annotation previews, a tray and edit support in the client UI; no new network, storage, server or dependency changes."
+        "summary": "0.4.1 changes the chip URL to about:blank and stops clicks on this plugin's own chips; no new network, storage, server or dependency changes."
       },
       {
         "id": "obfuscation",

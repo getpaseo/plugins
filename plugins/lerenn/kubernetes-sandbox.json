@@ -1,0 +1,21 @@
+{
+  "id": "lerenn/kubernetes-sandbox",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lerenn/paseo-kubernetes-sandboxes.git",
+    "commit": "62e9bc5774f05c23a3c94f1df5cc00bc5f0f457b",
+    "pluginPath": "plugin",
+    "tag": "v0.9.30"
+  },
+  "repository": {
+    "url": "https://github.com/lerenn/paseo-kubernetes-sandboxes",
+    "commit": "62e9bc5774f05c23a3c94f1df5cc00bc5f0f457b"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-15T10:35:07Z",
+  "submittedBy": "lerenn",
+  "publishedAt": "2026-12-15T16:02:47Z",
+  "reviewedAt": "2026-12-15T16:02:47Z"
+}

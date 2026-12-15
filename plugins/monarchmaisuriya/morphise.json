@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-14T22:05:02Z",
+  "reviewedAt": "2026-12-15T22:02:41Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5508",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5858",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.177.3 resolves to the pinned commit ee8542fb2cb8f983602747647780c9c6a14bc145, which exists on the author repository."
+        "summary": "Tag v0.179.0 resolves to the pinned commit 43e5b2792ae54ec51de28799c94ffc96f50dcac5, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "package.json and package-lock.json differ from v0.170.1 only in the version number, and the build command is unchanged."
+        "summary": "package.json and package-lock.json differ from v0.177.3 only in the version number, and the build command is unchanged."
       },
       {
         "id": "changes",
-        "summary": "Adds a per-workspace newest pull request lookup through the gh CLI, a one-time read of recent chat logs on start, status spinners, and a settings cleanup that removes the custom CSS layer.",
-        "details": "server/workspace-pr.ts runs gh repo view --json nameWithOwner and gh pr view <url> --json ... through execCommand with no shell, a 30 second timeout and cwd set to the workspace folder, after each chat turn and every 5 minutes while the recorded pull request is open. Only links matching https://github.com/<owner>/<repo>/pull/<n> in the chat's own replies and shell output, in the workspace's own repository, are used (shared/workspace-pr.ts). The result is stored under the workspace metadata key morphise.pr. server/workspace-pr-log.ts reads at most the last 16 MiB of each chat's own Claude Code or Codex log on start for workspaces with no record, keeps nothing read, and sends nothing. server/turn-recap.ts now treats recaps as on unless turned off. No other server file changed apart from registration in index.server.ts."
+        "summary": "Changes how agent-written pages are styled (page CSS now overrides the built-in defaults, tables turn into cards on narrow screens); adds no new network, command or file access.",
+        "details": "Compared v0.177.3 (ee8542f) with v0.179.0 (43e5b27): server/polish/pages/guide.ts and html-tool.ts (tool wording and layout checks), shared/polish/page.ts and page-kit.ts (CSS and kit script for tables and defaults) plus tests, README and CHANGELOG. No new fetch, subprocess, eval or filesystem calls in the changed files."
       }
     ],
     "capabilities": [

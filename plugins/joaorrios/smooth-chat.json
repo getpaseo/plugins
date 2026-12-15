@@ -1,0 +1,94 @@
+{
+  "id": "joaorrios/smooth-chat",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/joaorrios/paseo-plugins.git",
+    "commit": "ebe9e0307af01aa0a48b3d9953a468a74a1003a0",
+    "pluginPath": "plugins/smooth-chat"
+  },
+  "repository": {
+    "url": "https://github.com/joaorrios/paseo-plugins",
+    "commit": "ebe9e0307af01aa0a48b3d9953a468a74a1003a0"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "submittedAt": "2026-12-14T20:14:36Z",
+  "submittedBy": "joaorrios",
+  "publishedAt": "2026-12-14T20:14:36Z",
+  "reviewedAt": "2026-12-14T20:14:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5403",
+    "platforms": [
+      "desktop",
+      "web",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit ebe9e030 exists in the source repository and the plugin directory plugins/smooth-chat was inspected at that commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; the web editor bundle is built at install from the source and locked packages."
+      },
+      {
+        "id": "install",
+        "summary": "Build runs npm ci --ignore-scripts and a local esbuild script; the lockfile resolves 426 packages from registry.npmjs.org with integrity hashes."
+      },
+      {
+        "id": "library-access",
+        "summary": "Library file previews are limited to files the daemon would serve for the chat, after symlink resolution."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git, gh and, on macOS, sips on the host to read repository details and scale thumbnails.",
+        "details": "execFile without a shell in server/mentions.ts, server/workspace-paths.ts and server/library.ts."
+      },
+      {
+        "id": "cap.network",
+        "label": "GitHub requests",
+        "summary": "Fetches pull request, issue, commit and repository details from the GitHub API when you hover a mention.",
+        "details": "server/mentions.ts uses gh api when available, else fetch to https://api.github.com. The client also reads Paseo's own app script to locate its modules (client/compatibility.ts)."
+      },
+      {
+        "id": "cap.model-provider",
+        "label": "Model provider",
+        "summary": "When you ask for Context, sends the excerpt and surrounding chat history to the model provider you select.",
+        "details": "server/context.ts starts a background agent with tools disabled for Claude and a read-only sandbox for Codex, then archives it."
+      },
+      {
+        "id": "cap.workspace-files",
+        "label": "Workspace files",
+        "summary": "Reads workspace files to show mention and Library previews.",
+        "details": "Mention previews stay inside the chat workspace (server/mentions.ts). Library previews use authorizedFile in server/workspace-paths.ts and exclude other Paseo home state."
+      },
+      {
+        "id": "cap.provider-command",
+        "label": "Claude command",
+        "summary": "If you turn on Prompt suggestions, replaces the host's Claude command with a launcher that adds --prompt-suggestions.",
+        "details": "server/prompt-suggestions.ts patches providers.claude.command to a script in the plugin data folder, keeps the previous command, and restores it when suggestions are turned off or the plugin stops. Off by default."
+      },
+      {
+        "id": "cap.run-terminal",
+        "label": "Run in terminal",
+        "summary": "Opens a terminal and runs a shell code block from an agent reply when you click its button.",
+        "details": "shared/run-terminal.ts wraps the block in sh -c; it runs only on an explicit click and can be switched off."
+      },
+      {
+        "id": "cap.app-patching",
+        "label": "Paseo app modules",
+        "summary": "Hooks into Paseo's own web and Android app modules to add its composer and comment features.",
+        "details": "client/compatibility.ts matches the app bundle by hash or module markers; index.client.tsx evaluates the plugin's own bundled editor with new Function."
+      }
+    ]
+  }
+}

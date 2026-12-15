@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@liuzq1103/agent-tower",
-    "version": "0.0.2",
-    "resolved": "https://registry.npmjs.org/@liuzq1103/agent-tower/-/agent-tower-0.0.2.tgz",
-    "integrity": "sha512-N2Hf78U/dfmh+NHhLLE0Lorf4Cyvl37NL/NH+qjbOQhzzcfNMgLuwcBXpmv6lU3RB+i5ug4dXE0W66JaXoKfCA=="
+    "version": "0.0.3",
+    "resolved": "https://registry.npmjs.org/@liuzq1103/agent-tower/-/agent-tower-0.0.3.tgz",
+    "integrity": "sha512-LoC7E22njcM5RuM0ODcr0eXP53Iq+hHraI3sAJgTNiOLvAKyiYEN707wbnwtXI/bijSJjHO+LxtEG+Ura9U8Pg=="
   },
   "repository": {
     "url": "https://github.com/liuzq1103/agent-tower"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-11T14:08:17Z",
   "submittedBy": "liuzq1103",
   "publishedAt": "2026-12-11T14:08:17Z",
-  "reviewedAt": "2026-12-12T08:01:40Z",
+  "reviewedAt": "2026-12-15T10:01:41Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5313",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5717",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for @liuzq1103/agent-tower 0.0.2 matches the pinned SHA-512 and npm's published integrity."
+        "summary": "The npm tarball for @liuzq1103/agent-tower 0.0.3 matches the pinned SHA-512 and npm's published integrity."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.0.2 fixes stopped-session handling, subscription card editing and quota merging, removes the unused team and archive code, and adds a screenshot."
+        "summary": "Version 0.0.3 extends MiniMax 4-hour and 5-hour quota matching, opens multi-window subscriptions fully expanded and refreshes the screenshot."
       }
     ],
     "capabilities": [

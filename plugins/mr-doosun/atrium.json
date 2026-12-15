@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "ec1b8cd0b500b75bc1aea0b29116314188821b24",
-    "tag": "v0.34.0"
+    "commit": "b285c85f1b974cc24965995ece253ed045cbedf1",
+    "tag": "v0.36.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "ec1b8cd0b500b75bc1aea0b29116314188821b24"
+    "commit": "b285c85f1b974cc24965995ece253ed045cbedf1"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-15T00:03:14Z",
+  "reviewedAt": "2026-12-15T16:02:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5720",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5815",
     "platforms": [
       "desktop",
       "web",
@@ -34,23 +34,24 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.34.0 resolves to the pinned commit ec1b8cd, which descends from the previous pin v0.29.0."
+        "summary": "Tag v0.36.0 resolves to the pinned commit b285c85, which descends from the previous pin v0.34.0."
       },
       {
         "id": "dependencies",
-        "summary": "This release requires no installed dependencies or preparation commands, and the lockfile changes only the version."
+        "summary": "No installed dependencies or preparation commands; the lockfile changes only the version."
       },
       {
         "id": "changes",
-        "summary": "Adds a team task ledger, goal images, compaction re-briefs, a team map and keyboard and layout fixes; it adds no network access, dependencies, environment or credential reads.",
-        "details": "Compared v0.29.0 and v0.34.0 (359 files, mostly tests, docs screenshots and client UI). The manifest is unchanged. New server code is server/team/attachments.ts, ledger.ts and compaction.ts plus changes to operations.ts, store.ts and tools.ts; a search of the changed client, server and shared code found no fetch, child process, eval, environment or credential access."
+        "summary": "Adds a read-only subagent panel and layout polish, and removes the recently-archived list; it adds no network access, dependencies, environment or credential reads.",
+        "details": "Compared v0.34.0 and v0.36.0 (77 files, mostly client UI, strings and tests). The manifest is unchanged. The only server change is server/subagents.ts, which now keeps each subagent's timeline rows in memory (TranscriptBuffer in shared/subagents/transcript.ts) and streams them to open panels over the existing daemon event subscription. A search of the changed client, server and shared code found no fetch, child process, eval, environment or credential access."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subagents",
         "label": "Subagent activity",
-        "summary": "Reads recent agent timelines and live events to show subagent names, status and task summaries."
+        "summary": "Reads recent agent timelines and live events to show subagent names, status, task summaries and, in a read-only panel, what a running subagent says.",
+        "details": "server/subagents.ts keeps the latest rows of each subagent in memory only, never on disk, and sends them to a panel you open."
       },
       {
         "id": "cap.destructive",
@@ -66,11 +67,6 @@
         "id": "cap.agents",
         "label": "Agent conversations",
         "summary": "Reads agent timelines and sends messages or permission decisions you choose in Panes."
-      },
-      {
-        "id": "cap.restore",
-        "label": "Archived sessions",
-        "summary": "Lists archived sessions on connected hosts and reloads a session when you choose Restore."
       },
       {
         "id": "cap.session-groups",

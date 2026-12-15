@@ -16,5 +16,49 @@
   "submittedAt": "2026-12-09T16:01:56Z",
   "submittedBy": "EvATive7",
   "publishedAt": "2026-12-14T12:05:27Z",
-  "reviewedAt": "2026-12-14T22:56:13Z"
+  "reviewedAt": "2026-12-14T22:56:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5712",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The paseo-webhook-notify 0.2.0 npm tarball matches the pinned SHA-512 and npm's published integrity; 0.1.0 and 0.2.0 compared."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or lifecycle scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Outgoing HTTP requests",
+        "summary": "Sends HTTP(S) requests to the webhook addresses you configure when selected agent or workspace events happen.",
+        "details": "server/http.ts (unchanged in 0.2.0) calls fetch with redirect: \"manual\"; rejects non-HTTP(S) URLs and URLs with embedded credentials; retries only on network errors, timeouts and 5xx."
+      },
+      {
+        "id": "cap.data",
+        "label": "Event data in requests",
+        "summary": "Request templates can include agent replies, questions, permission details, workspace names, paths and hostnames."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Stored settings",
+        "summary": "Keeps targets, including any authentication headers you enter, as plain settings on the daemon host."
+      }
+    ]
+  }
 }

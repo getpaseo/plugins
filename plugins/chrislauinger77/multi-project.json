@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "1c3a094c8942d326df4c3c12db7fa5355d7737b1",
-    "tag": "v0.1.9"
+    "commit": "15144507eb0ed8435b97cbffe1a1470e9608ec84",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "1c3a094c8942d326df4c3c12db7fa5355d7737b1"
+    "commit": "15144507eb0ed8435b97cbffe1a1470e9608ec84"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-12-11T14:05:33Z",
+  "reviewedAt": "2026-12-15T08:02:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5323",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5703",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 1c3a094 exists and tag v0.1.9 resolves to it."
+        "summary": "Pinned commit 1514450 exists and tag v0.2.0 resolves to it."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no build step; the version bump only changes development dependencies."
+        "summary": "No runtime dependencies and no build step; development dependencies only."
       },
       {
         "id": "obfuscation",
@@ -45,8 +45,7 @@
       },
       {
         "id": "changes",
-        "summary": "v0.1.9 sorts project lists by displayed name and refreshes the screenshot and overview.",
-        "details": "Reviewed diff v0.1.8..v0.1.9: shared/projects.ts, server/discovery.ts, server/projects.ts, client pickers."
+        "summary": "v0.2.0 only changes the coordinator prompt to rely on Paseo's default completion notifications (shared/prompt.ts), plus docs, tests and dev dependencies."
       }
     ],
     "capabilities": [

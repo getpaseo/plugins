@@ -19,9 +19,14 @@ export function submitIssue(issueNumber: string): void {
       author: { login: string };
       title: string;
       state: string;
+      url?: string;
+      pull_request?: unknown;
       labels: Array<{ name: string }>;
       comments?: Array<{ body: string }>;
-    }>(["issue", "view", issueNumber, "--json", "body,author,title,state,labels,comments"]);
+    }>(["issue", "view", issueNumber, "--json", "body,author,title,state,url,labels,comments"]);
+    if (issue.pull_request || /\/pull\/\d+(?:[?#].*)?$/.test(issue.url ?? "")) {
+      return;
+    }
     comments = issue.comments ?? [];
     if (
       issue.state !== "OPEN" ||

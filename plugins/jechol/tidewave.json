@@ -1,0 +1,66 @@
+{
+  "id": "jechol/tidewave",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jechol/paseo-tidewave.git",
+    "commit": "1740edd543baa7f176204a73f39b4fc23eb1cf52"
+  },
+  "repository": {
+    "url": "https://github.com/jechol/paseo-tidewave",
+    "commit": "1740edd543baa7f176204a73f39b4fc23eb1cf52"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T20:14:10Z",
+  "submittedBy": "jechol",
+  "publishedAt": "2026-12-14T20:14:10Z",
+  "reviewedAt": "2026-12-14T20:14:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5416",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 1740edd543baa7f176204a73f39b4fc23eb1cf52, which exists in the source repository and is the commit tagged v0.1.1."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the plugin ships TypeScript sources and its lockfile only covers development and host-provided dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git, codex and direnv on the daemon host to find the project's Tidewave endpoint.",
+        "details": "server/tidewave-address.ts calls execFile without a shell for git rev-parse, codex mcp list --json and direnv exec . printenv <NAME>, with a 3.5 second timeout. Only variables named as ${NAME} in the project's .mcp.json tidewave entry are read."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network requests",
+        "summary": "Checks that the project's Tidewave Connect page responds, and adds the project's Tidewave MCP endpoint to Codex sessions.",
+        "details": "reachableConnectPage fetches the /tidewave/connect page with redirects disabled and a 2 second timeout. The endpoint URL and headers come from .mcp.json or Codex configuration, and the URL must end in /tidewave/mcp."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Project configuration",
+        "summary": "Reads .mcp.json in the workspace and its git root.",
+        "details": "server/tidewave-address.ts reads .mcp.json only, and the plugin writes no files."
+      }
+    ]
+  }
+}

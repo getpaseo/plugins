@@ -1,0 +1,53 @@
+{
+  "id": "llt22/session-hub",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/llt22/paseo-session-hub.git",
+    "commit": "4168d439e664b0ab8faa8110981face2fd3e5b05"
+  },
+  "repository": {
+    "url": "https://github.com/llt22/paseo-session-hub",
+    "commit": "4168d439e664b0ab8faa8110981face2fd3e5b05"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-09T16:12:48Z",
+  "publishedAt": "2026-12-14T12:05:56Z",
+  "reviewedAt": "2026-12-14T12:05:56Z",
+  "submittedBy": "llt22",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Git tree v0.1.1 resolves to the pinned commit; the plugin has only development dependencies and no install or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar view",
+        "summary": "Adds a sidebar view that lists sessions grouped by project, with search, host switching and status icons."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local settings",
+        "summary": "Stores view preferences on the device."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5131"
+  }
+}

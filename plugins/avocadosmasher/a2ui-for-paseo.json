@@ -1,0 +1,64 @@
+{
+  "id": "avocadosmasher/a2ui-for-paseo",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/avocadosmasher/a2ui-for-paseo.git",
+    "commit": "d1c98fbe3e0aacbd585d6c1c7d357f1990037413"
+  },
+  "repository": {
+    "url": "https://github.com/avocadosmasher/a2ui-for-paseo",
+    "commit": "d1c98fbe3e0aacbd585d6c1c7d357f1990037413"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T12:05:54Z",
+  "submittedBy": "avocadosmasher",
+  "publishedAt": "2026-12-14T12:05:54Z",
+  "reviewedAt": "2026-12-14T12:05:54Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5119",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Build runs npm ci --omit=dev --ignore-scripts against a lockfile that resolves only from registry.npmjs.org with integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript; the vendored Express compiler bundle is the generated, unminified A2UI parser with a documented build script."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests in plugin code; links and media open only on a user tap for http and https."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-tool",
+        "label": "Agent tool",
+        "summary": "Gives interactive agents an a2ui_render tool and a short system prompt paragraph to show forms in chat.",
+        "details": "server/tool/render-tool.ts and server/prompt/*; sub-agents get no tool by default."
+      },
+      {
+        "id": "cap.open-url",
+        "label": "Open links",
+        "summary": "Opens http and https links from forms in the system handler after a tap.",
+        "details": "client/components/url-opener.ts and client/web.ts, gated by checkExternalUrl."
+      }
+    ]
+  }
+}

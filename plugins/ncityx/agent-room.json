@@ -1,0 +1,71 @@
+{
+  "id": "ncityx/agent-room",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NcityX/paseo-agent-room.git",
+    "commit": "e6f0d087fc1207cc52372b0af0765718ddbe35c5"
+  },
+  "repository": {
+    "url": "https://github.com/NcityX/paseo-agent-room",
+    "commit": "e6f0d087fc1207cc52372b0af0765718ddbe35c5"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-15T12:05:01Z",
+  "submittedBy": "NcityX",
+  "publishedAt": "2026-12-15T12:05:01Z",
+  "reviewedAt": "2026-12-15T12:05:01Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/NcityX/paseo-agent-room/e6f0d087fc1207cc52372b0af0765718ddbe35c5/docs/demo.gif"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5752",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit e6f0d087fc1207cc52372b0af0765718ddbe35c5, which is the current main of the source repository, and the manifest and entry files are at the repository root."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the package has no runtime dependencies and its lockfile only covers development dependencies from the npm registry."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Creates and controls agents",
+        "summary": "Creates dedicated agents for each invited participant, sends them room messages, interrupts and archives them.",
+        "details": "server/paseo-bridge.ts calls the Paseo SDK agents.create, send, reload, and archive. Provider, model, mode and thinking are the ones the user picked, and the room adds no permission restrictions."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Room state and folders",
+        "summary": "Stores transcripts under the user's state folder and creates private room folders when the user creates a room.",
+        "details": "server/store.ts writes one JSON file per workspace under ~/.local/state/paseo-agent-room (or AGENT_ROOM_STATE_DIR) atomically with mode 0600. server/create-room.ts creates a 0700 folder under ~/.local/share/paseo-agent-room/workspaces (or AGENT_ROOM_WORKSPACE_DIR) only on an explicit Create room action."
+      },
+      {
+        "id": "cap.network",
+        "label": "No network access",
+        "summary": "Makes no network requests of its own, messages only reach the agents the user invited.",
+        "details": "No fetch, http, subprocess, eval or dynamic import appears in the shipped source."
+      }
+    ]
+  }
+}

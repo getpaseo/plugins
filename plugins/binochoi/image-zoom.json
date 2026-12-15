@@ -1,13 +1,14 @@
 {
   "id": "binochoi/image-zoom",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/binochoi/paseo-image-zoom.git",
-    "commit": "4842b7bd4e2cea24b201e9674fcb6981bcf82ea4"
+    "kind": "npm",
+    "package": "paseo-image-zoom",
+    "version": "0.1.4",
+    "resolved": "https://registry.npmjs.org/paseo-image-zoom/-/paseo-image-zoom-0.1.4.tgz",
+    "integrity": "sha512-EJIBcasPohgoS4BGWryQNCLlTgo22T7MarigMB9lf6L16HlYIEfjssLI3Qo2MCSqJF+et/S/rTzOQsYxtAF2kQ=="
   },
   "repository": {
-    "url": "https://github.com/binochoi/paseo-image-zoom",
-    "commit": "4842b7bd4e2cea24b201e9674fcb6981bcf82ea4"
+    "url": "https://github.com/binochoi/paseo-image-zoom"
   },
   "categories": [
     "utils"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-07T02:01:32Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T02:01:32Z",
-  "reviewedAt": "2026-12-07T02:01:32Z",
+  "reviewedAt": "2026-12-15T16:02:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4726",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5799",
     "platforms": [
       "desktop",
       "web"
@@ -28,19 +29,27 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git pin matches the submitted commit."
+        "summary": "Published npm tarball 0.1.4 matches the pinned SHA-512 integrity hash."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no installed runtime dependencies or preparation commands."
+        "summary": "The package has no runtime dependencies or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the client code is readable source."
+      },
+      {
+        "id": "behavior",
+        "summary": "Clicking a chat image opens a full-screen zoom viewer, with an optional download button."
       }
     ],
     "capabilities": [
       {
         "id": "cap.chat-images",
-        "label": "Chat images",
-        "summary": "Opens displayed images in a local viewer when clicked.",
-        "details": "The browser loads the existing image URLs for the viewer and thumbnails."
+        "label": "Chat image access",
+        "summary": "Reads images already shown in the chat and can save the current one when you press Download.",
+        "details": "client/web.ts listens for clicks on img elements; client/viewer.ts fetch(url) of the displayed image only runs when the Download button is pressed."
       }
     ]
   }

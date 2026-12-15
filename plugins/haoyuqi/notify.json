@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-13T20:01:05Z",
   "submittedBy": "haoyuqi",
   "publishedAt": "2026-12-13T20:01:05Z",
-  "reviewedAt": "2026-12-13T20:01:05Z",
+  "reviewedAt": "2026-12-15T20:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5560",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5844",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Record pins the exact submitted commit, and the manifest, package metadata and entry files match."
+        "summary": "Pinned commit 23ca96e is the commit behind the v0.2.0 tag and current main of the author repository."
       },
       {
         "id": "dependencies",
@@ -44,6 +44,10 @@
       {
         "id": "network",
         "summary": "The plugin makes no outbound network requests and sends nothing except through the Paseo notification API."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v0.1.1 (33ecc0e), changes add per-caller token auth and policies, declarative JSON mapping, rate limits and a validated private listen address; package.json differs only in the version and no install or build step runs."
       }
     ],
     "capabilities": [
@@ -64,6 +68,12 @@
         "label": "Starts agent conversations",
         "summary": "Starts an Agent conversation with the event text when a notification is opened and the user confirms.",
         "details": "server/conversations.ts creates an agent in a configured working directory and provider from config.json, restricted to allowlisted overrides."
+      },
+      {
+        "id": "cap.local-listener",
+        "label": "Local HTTP listener",
+        "summary": "Listens on 127.0.0.1:6766 by default, or a private IP you configure, and accepts notifications only with a valid per-caller bearer token.",
+        "details": "server/submit-server.ts and server/listen-address.ts accept only loopback, RFC 1918, CGNAT or IPv6 ULA addresses and reject wildcards and public IPs; server/auth.ts compares SHA-256 digests of tokens in constant time and applies per-caller policies."
       }
     ]
   }

@@ -1,0 +1,62 @@
+{
+  "id": "rpbritton/workshop",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/rpbritton/paseo-workshop.git",
+    "commit": "7199fec3320e682182229754f33049d364f79f7d",
+    "tag": "plugin-v0.1.3",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/rpbritton/paseo-workshop",
+    "commit": "7199fec3320e682182229754f33049d364f79f7d"
+  },
+  "categories": [
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-13T08:28:05Z",
+  "submittedBy": "rpbritton",
+  "publishedAt": "2026-12-14T22:01:51Z",
+  "reviewedAt": "2026-12-14T22:01:51Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5512",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag plugin-v0.1.3 resolves to the pinned commit 7199fec, which exists on the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no production dependencies and no install or build commands.",
+        "details": "plugin/package.json lists only devDependencies and the typecheck and test scripts; a lockfile is present."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Source is plain TypeScript and readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the workshop and paseo command line tools on the daemon host to list, start and stop workshops and to register them as hosts.",
+        "details": "server/workshop.ts and server/hosts.ts call execCommand with argument arrays and no shell. PASEO_CLI can replace the paseo command."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Adds, updates, disables and removes SSH host registrations for workshops that include the Paseo SDK.",
+        "details": "server/runtime.ts registers ssh://workshop@<hostname>?daemonPort=6767 using the hostname from workshop info, and only edits hosts it created (metadata managed-by=paseo-workshop)."
+      }
+    ]
+  }
+}

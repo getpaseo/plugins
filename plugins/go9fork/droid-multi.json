@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/go9fork/paseo-droid-multi.git",
-    "commit": "57343c807d3b766100cd675d3fd2beb5d8322309",
-    "tag": "v1.0.0"
+    "commit": "14efbd61880579167691225ba17d95569ea48229",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/go9fork/paseo-droid-multi",
-    "commit": "57343c807d3b766100cd675d3fd2beb5d8322309"
+    "commit": "14efbd61880579167691225ba17d95569ea48229"
   },
   "categories": [
     "providers"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-10T16:15:04Z",
   "submittedBy": "go9sky",
   "publishedAt": "2026-12-10T20:16:00Z",
-  "reviewedAt": "2026-12-10T20:16:00Z",
+  "reviewedAt": "2026-12-14T22:03:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5237",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5437",
     "platforms": [
       "desktop"
     ],
@@ -28,11 +28,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The annotated v1.0.0 tag resolves to the pinned commit, which is the head of the multi branch."
+        "summary": "The annotated v1.2.0 tag resolves to the pinned commit, which is the head of the multi branch."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Since v1.0.0 the plugin adds session import, rewind, archive sync, subagent sessions and idle-turn handling, all through the existing Droid SDK connection, with no new endpoints or subprocesses."
       },
       {
         "id": "dependencies",
-        "summary": "Installation uses npm ci --ignore-scripts with a lockfile whose 427 packages all resolve to registry.npmjs.org with sha512 integrity; the build only bundles the Factory SDK with esbuild."
+        "summary": "Installation uses npm ci --omit=dev --ignore-scripts with a lockfile whose 430 packages all resolve to registry.npmjs.org with sha512 integrity; the only runtime change is the transitive zod moving from 4.6.7 to 4.4.3."
       },
       {
         "id": "obfuscation",
@@ -40,11 +44,11 @@
       },
       {
         "id": "network",
-        "summary": "The only requests go to api.factory.ai with the account's own API key: the quota endpoint and the profile email lookup; redirects are refused."
+        "summary": "The only requests go to api.factory.ai (or api.eu.factory.ai) with the account's own API key, unchanged from v1.0.0."
       },
       {
         "id": "execution",
-        "summary": "Subprocesses use execFile with fixed or user-configured argument lists, never a shell string."
+        "summary": "Subprocesses use fixed or user-configured argument lists without a shell, unchanged from v1.0.0."
       }
     ],
     "capabilities": [
@@ -71,6 +75,12 @@
         "label": "Paseo config",
         "summary": "Reads and writes Droid account providers in Paseo's config.json from the settings page.",
         "details": "server/accounts.ts and server/account-admin.ts read the providers section of config.json under the Paseo home."
+      },
+      {
+        "id": "cap.sessions",
+        "label": "Droid sessions",
+        "summary": "Lists, imports, rewinds and archives the Droid sessions of an account in the current directory.",
+        "details": "server/native-sessions.ts and server/provider.ts call the Droid SDK; a rewind restores or deletes only the files Droid reports through getRewindInfo for that message."
       }
     ]
   }

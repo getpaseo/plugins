@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@kelvicthrust/paseo-agent-productivity-hq",
-    "version": "1.7.0",
-    "resolved": "https://registry.npmjs.org/@kelvicthrust/paseo-agent-productivity-hq/-/paseo-agent-productivity-hq-1.7.0.tgz",
-    "integrity": "sha512-56n0GFneN7F+xxLuQDWwWqQjCCep3R781QYcXEwPh+FHWU9Onz3mCOYrxvBOJp5ui5HqD/pCSksXNo5EErpcGw=="
+    "version": "1.8.0",
+    "resolved": "https://registry.npmjs.org/@kelvicthrust/paseo-agent-productivity-hq/-/paseo-agent-productivity-hq-1.8.0.tgz",
+    "integrity": "sha512-lEF2beeGtlKyB8rjAO8yIJkHSDvNxTnawK0QGv4IIWlLhGj1/TJJxWPNmNNFYXSDtYJnnrCKjb5diChhB7h16A=="
   },
   "repository": {
     "url": "https://github.com/kelvicthrust/agent-productivity-hq",
-    "commit": "bf568d4c6973f6b9d5eda05c559fc5b9a949e951"
+    "commit": "1f4efa54eb5e9d74a9998b8afd614c560ad185cc"
   },
   "categories": [
     "sidebar"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-20T08:44:57Z",
   "submittedBy": "kelvicthrust",
   "publishedAt": "2026-11-20T10:06:47Z",
-  "reviewedAt": "2026-12-07T00:05:26Z",
+  "reviewedAt": "2026-12-15T10:02:12Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4709",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5716",
     "platforms": [
       "desktop"
     ],
@@ -42,8 +42,8 @@
       },
       {
         "id": "changes",
-        "summary": "The workspace sidebar can now show pending PDLC owner requests for Antigravity sessions.",
-        "details": "server/pdlc-handoff.ts reads owner-only workspace databases with SQLite in read-only mode and binds the session ID as a query parameter."
+        "summary": "1.8.0 replaces the PDLC owner-request check with Lavish review handoffs and desktop/mobile notifications, and adds a delegated-workers roster.",
+        "details": "New server/lavish-handoff.ts (GET to 127.0.0.1 /health with size and time limits, read-only reads of ~/.lavish-axi state), server/handoff-watcher.ts, runtime/.../delegatedWorkers.js (read-only status files under ~/.local/state/agent-hq/workers). Dependencies and shrinkwrap are unchanged; no new URLs or child_process use."
       }
     ],
     "capabilities": [
@@ -61,9 +61,9 @@
       },
       {
         "id": "cap.workspace-files",
-        "label": "Workspace project state",
-        "summary": "Reads PDLC project databases in workspace folders, read-only, to show which workspaces wait for the owner.",
-        "details": "server/pdlc-handoff.ts opens .pdlc/local/pdlc.db with node:sqlite readOnly after ownership and permission checks."
+        "label": "Local handoff state",
+        "summary": "Reads Lavish review state in your home folder and agent status files, read-only, to show which workspaces wait for you.",
+        "details": "server/lavish-handoff.ts probes http://127.0.0.1:<port>/health and opens ~/.lavish-axi files read-only; delegatedWorkers.js reads ~/.local/state/agent-hq/workers without writing."
       },
       {
         "id": "cap.credentials",

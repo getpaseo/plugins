@@ -1,0 +1,73 @@
+{
+  "id": "oliverwalker1122/team",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/OliverWalker1122/paseo-team.git",
+    "commit": "e7820a55e762648fa1b4745a3c8116c4bce6bbf3"
+  },
+  "repository": {
+    "url": "https://github.com/OliverWalker1122/paseo-team",
+    "commit": "e7820a55e762648fa1b4745a3c8116c4bce6bbf3"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T04:01:14Z",
+  "submittedBy": "OliverWalker1122",
+  "publishedAt": "2026-12-15T14:02:13Z",
+  "reviewedAt": "2026-12-15T14:02:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5746",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Commit e7820a5 exists in OliverWalker1122/paseo-team, is tagged v0.7.1, and holds the manifest and entry files."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs; the plugin ships its TypeScript sources and the lockfile only covers development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Creates and messages Paseo agent sessions for the team roles and can approve team dispatch automatically.",
+        "details": "server/handlers.ts and server/failover.ts call paseo.agents.create and ref(...).send; members can start in another active workspace of the same project via workspaceId."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git rev-parse to find the main repository root.",
+        "details": "server/config-store.ts resolveProjectKey uses spawnSync(\"git\", [...]) with fixed arguments and no shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin config files",
+        "summary": "Stores settings, pending deliveries and long reports in a paseo-team folder under the user config directory.",
+        "details": "server/config-store.ts and server/delivery.ts write under $XDG_CONFIG_HOME or ~/.config/paseo-team with mode 0600/0700 and delete reports older than seven days."
+      },
+      {
+        "id": "cap.system-prompt",
+        "label": "Agent instructions",
+        "summary": "Adds team-workflow instructions to chats that use team mode.",
+        "details": "server/prompts.ts builds the Coordinator and role instructions."
+      }
+    ]
+  }
+}

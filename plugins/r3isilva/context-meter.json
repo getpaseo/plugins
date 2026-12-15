@@ -1,0 +1,59 @@
+{
+  "id": "r3isilva/context-meter",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/R3ISilva/paseo-context-meter.git",
+    "commit": "73aec6fea87c919972315c446345151a40020388"
+  },
+  "repository": {
+    "url": "https://github.com/R3ISilva/paseo-context-meter",
+    "commit": "73aec6fea87c919972315c446345151a40020388"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T18:06:31Z",
+  "submittedBy": "R3ISilva",
+  "publishedAt": "2026-12-14T18:06:31Z",
+  "reviewedAt": "2026-12-14T18:06:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned Git commit exists on the declared remote and the repository root holds paseo-plugin.json."
+      },
+      {
+        "id": "install",
+        "summary": "No build step and no runtime dependencies, so nothing is installed."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "About 165 lines of readable TypeScript, no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-metadata",
+        "label": "Agent metadata",
+        "summary": "Writes its own agent ID into each agent's metadata so the composer item can find its agent.",
+        "details": "stamp() in index.client.tsx calls paseo.agents.ref(id).setMetadata({ 'paseo-context-meter.agentId': id })."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent usage",
+        "summary": "Reads agent context usage over the app's existing Paseo connection.",
+        "details": "paseo.agents.list with a subscription in index.client.tsx; no other network access."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5357"
+  }
+}

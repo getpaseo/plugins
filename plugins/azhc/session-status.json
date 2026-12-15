@@ -1,0 +1,57 @@
+{
+  "id": "azhc/session-status",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Azhc/paseo-session-status.git",
+    "commit": "0e7bd264900dd38009c197f20c76923cdb3538bf"
+  },
+  "repository": {
+    "url": "https://github.com/Azhc/paseo-session-status",
+    "commit": "0e7bd264900dd38009c197f20c76923cdb3538bf"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T18:01:59Z",
+  "submittedBy": "Azhc",
+  "publishedAt": "2026-12-15T18:01:59Z",
+  "reviewedAt": "2026-12-15T18:01:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5779",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to an exact commit; its tree was fetched and read."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; lockfile present and only development dependencies are declared."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests, subprocesses or dynamic code execution."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem-read",
+        "label": "Reads file locations",
+        "summary": "Checks which transcript and agent-record files exist on the daemon host to show their paths.",
+        "details": "server/status.ts uses fs.access/stat/readdir (bounded depth and entry count) under ~/.paseo/agents, ~/.claude/projects, ~/.codex/sessions, ~/.pi, ~/.gemini/antigravity-cli and OpenCode storage; file contents are never read."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "apegurus/gpt-voice",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Apegurus/paseo-plugin-gpt-voice.git",
+    "commit": "5a0a0c20e14de373af94f0ec3ac169693e0fbcde"
+  },
+  "repository": {
+    "url": "https://github.com/Apegurus/paseo-plugin-gpt-voice",
+    "commit": "5a0a0c20e14de373af94f0ec3ac169693e0fbcde"
+  },
+  "categories": [
+    "sidebar",
+    "extras"
+  ],
+  "submittedAt": "2026-12-14T18:08:44Z",
+  "submittedBy": "OrangutAI",
+  "publishedAt": "2026-12-14T18:08:44Z",
+  "reviewedAt": "2026-12-14T18:08:44Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5343",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 5a0a0c2 is the main HEAD at review time and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Lockfile lists only registry.npmjs.org sources and the build runs npm ci --omit=dev --ignore-scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "ChatGPT sign-in",
+        "summary": "Reads the Codex ChatGPT OAuth token on the daemon host and sends it only to OpenAI realtime endpoints.",
+        "details": "server/auth.ts reads CODEX_AUTH_FILE, $CODEX_HOME/auth.json or ~/.codex/auth.json; server/gpt-live.ts attaches the bearer token to chatgpt.com and api.openai.com requests; errors are redacted."
+      },
+      {
+        "id": "cap.network",
+        "label": "OpenAI realtime",
+        "summary": "Streams voice audio and a bounded excerpt of the selected conversation to OpenAI during a call.",
+        "details": "server/gpt-live.ts uses chatgpt.com/backend-api/codex/realtime/calls and wss://api.openai.com/v1/live/. The overview lists the data sent."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs codex app-server to refresh tokens and list voices, and paseo stop to cancel an agent turn.",
+        "details": "server/auth.ts and server/cancel.ts use the plugin SDK spawnProcess/execCommand with fixed arguments and no shell."
+      },
+      {
+        "id": "cap.microphone",
+        "label": "Microphone",
+        "summary": "The client opens the microphone through browser WebRTC after the user starts a call.",
+        "details": "client/web.ts uses getUserMedia; native mobile is unsupported."
+      }
+    ]
+  }
+}

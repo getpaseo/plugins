@@ -20,11 +20,11 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-15T08:10:00Z",
+  "reviewedAt": "2026-12-15T22:04:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5706",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5859",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.8.0 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.8.1 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -50,6 +50,11 @@
         "id": "user-control",
         "summary": "An agent request to install Send to Paseo waits for user approval in Needs you.",
         "details": "The agent confirms a plan to file an approval request. The approval handler accepts the developer actor and then calls the setup handler."
+      },
+      {
+        "id": "changes",
+        "summary": "Patch release: stops Pull requests rows moving under the pointer and words an unconfirmed Graphite merge as unconfirmed; no new access.",
+        "details": "Compared 2.8.0 and 2.8.1 tarballs: new client/steady-rows.ts and shared/steady-rows.ts (row-layout hold and click guard), server/graphite.ts (merge timeout 8 s to 30 s, new message), server/pr-inbox.ts (marks an unconfirmed merge as submitted when the PR reads as merged). package.json differs only in version. No new network destinations, subprocesses or dependencies."
       }
     ],
     "capabilities": [

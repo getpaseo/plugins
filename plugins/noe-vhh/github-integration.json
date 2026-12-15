@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/noe-vhh/paseo-github-integration.git",
-    "commit": "3da5554ab18826a4e6c0913fd4fd0d01bdc9134c",
-    "tag": "v1.2.1"
+    "commit": "f38717d73d5c22d8a184150292b40d6d0f0eb9df",
+    "tag": "v1.3.0"
   },
   "repository": {
     "url": "https://github.com/noe-vhh/paseo-github-integration",
-    "commit": "3da5554ab18826a4e6c0913fd4fd0d01bdc9134c"
+    "commit": "f38717d73d5c22d8a184150292b40d6d0f0eb9df"
   },
   "categories": [
     "git",
@@ -17,18 +17,18 @@
   "submittedAt": "2026-12-13T14:02:35Z",
   "submittedBy": "noe-vhh",
   "publishedAt": "2026-12-13T14:02:35Z",
-  "reviewedAt": "2026-12-13T14:02:35Z",
+  "reviewedAt": "2026-12-15T00:02:25Z",
   "listing": {
+    "description": "Adds a GitHub screen listing the pull requests, issues, discussions and Projects boards you are involved in, with review actions and hand-off to agents.",
     "media": [
-      "https://raw.githubusercontent.com/noe-vhh/paseo-github-integration/3da5554ab18826a4e6c0913fd4fd0d01bdc9134c/images/board.png",
-      "https://raw.githubusercontent.com/noe-vhh/paseo-github-integration/3da5554ab18826a4e6c0913fd4fd0d01bdc9134c/images/detail-panel.png"
-    ],
-    "description": "Adds a GitHub screen listing the pull requests, issues, discussions and Projects boards you are involved in, with review actions and hand-off to agents."
+      "https://raw.githubusercontent.com/noe-vhh/paseo-github-integration/f38717d73d5c22d8a184150292b40d6d0f0eb9df/images/board.png",
+      "https://raw.githubusercontent.com/noe-vhh/paseo-github-integration/f38717d73d5c22d8a184150292b40d6d0f0eb9df/images/detail-panel.png"
+    ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5540",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5549",
     "platforms": [
       "desktop"
     ],
@@ -36,11 +36,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.2.1 resolves to the pinned commit 3da5554 on the author repository."
+        "summary": "Tag v1.3.0 resolves to the pinned commit f38717d on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "No build or install step; the only dependency is the host-provided @getpaseo/plugin."
+        "summary": "No build or install step; the only runtime dependency is the host-provided @getpaseo/plugin."
       },
       {
         "id": "obfuscation",

@@ -1,0 +1,62 @@
+{
+  "id": "namiton/terminal-run",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/namiton/paseo-terminal-run.git",
+    "commit": "0f9cb91c942761cfb6df22af8ca5e29f66f239fa"
+  },
+  "repository": {
+    "url": "https://github.com/namiton/paseo-terminal-run",
+    "commit": "0f9cb91c942761cfb6df22af8ca5e29f66f239fa"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T10:02:24Z",
+  "publishedAt": "2026-12-14T10:02:24Z",
+  "reviewedAt": "2026-12-14T10:02:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4982",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the exact reviewed Git commit of the plugin repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All dependencies are development-only and the lockfile pins registry sources with integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Source is plain TypeScript with no obfuscation or bundled code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests of its own."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.terminals",
+        "label": "Terminal commands",
+        "summary": "Creates a terminal in the agent workspace and types a shell code block into it when the user presses Run.",
+        "details": "client/runnable-message.tsx calls paseo.terminals.create and terminals.ref(id).write/sendKeys/kill. Nothing runs without a press on Run or Run again, and blocks with hidden control characters are disabled."
+      },
+      {
+        "id": "cap.terminal-output",
+        "label": "Terminal output",
+        "summary": "Reads terminal output through the Paseo API about every 0.6 seconds to show it under the block.",
+        "details": "client/terminal-view.tsx; output is kept on screen only."
+      }
+    ]
+  }
+}

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/moft82/paseo-document-view.git",
-    "commit": "9531916f8ce8dd39cc7c7af54dddd9ba4e5f3ddf"
+    "commit": "623d750b65e384bc1ff619f5bdc13fe77a04542e",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/moft82/paseo-document-view",
-    "commit": "9531916f8ce8dd39cc7c7af54dddd9ba4e5f3ddf"
+    "commit": "623d750b65e384bc1ff619f5bdc13fe77a04542e"
   },
   "categories": [
     "workspaces"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-11T02:05:35Z",
   "submittedBy": "moft82",
   "publishedAt": "2026-12-11T02:05:35Z",
-  "reviewedAt": "2026-12-11T02:05:35Z",
+  "reviewedAt": "2026-12-15T16:02:22Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5284",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5806",
     "platforms": [
       "desktop",
       "web",
@@ -30,15 +31,20 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 9531916 is the commit tagged v0.1.0."
+        "summary": "Tag v0.1.1 resolves to the pinned commit 623d750; the update was compared against the previously listed v0.1.0 commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only the package version changed in the manifest and lockfile; the build still runs npm ci with --ignore-scripts and the unchanged office2pdf installer."
       },
       {
         "id": "obfuscation",
         "summary": "Readable source; no obfuscation detected."
       },
       {
-        "id": "dependencies",
-        "summary": "package-lock.json fixes the dependency tree with integrity hashes; build runs npm ci with --ignore-scripts."
+        "id": "update-scope",
+        "summary": "The update resolves symlinks and Unicode path spelling before checking the file is inside the workspace, and still rejects files outside it.",
+        "details": "server/files.mjs resolveSource compares realpath(root) with realpath(path) and readSource re-checks before opening."
       }
     ],
     "capabilities": [

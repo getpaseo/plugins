@@ -1,0 +1,14 @@
+{
+  "issue": 5810,
+  "title": "Kubernetes Sandbox",
+  "submittedBy": "lerenn",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/lerenn/paseo-kubernetes-sandboxes",
+    "ref": "v0.9.30",
+    "pluginPath": "plugin"
+  },
+  "categories": [
+    "workspaces"
+  ]
+}

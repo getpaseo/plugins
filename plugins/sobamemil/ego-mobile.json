@@ -1,0 +1,81 @@
+{
+  "id": "sobamemil/ego-mobile",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/sobamemil/paseo-ego-mobile.git",
+    "commit": "5ce856f0bb0f40ef0142d9859fb5b719a82575da"
+  },
+  "repository": {
+    "url": "https://github.com/sobamemil/paseo-ego-mobile",
+    "commit": "5ce856f0bb0f40ef0142d9859fb5b719a82575da"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T07:30:40Z",
+  "submittedBy": "sobamemil",
+  "publishedAt": "2026-12-15T14:02:40Z",
+  "reviewedAt": "2026-12-15T14:02:40Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5783",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 5ce856f exists in sobamemil/paseo-ego-mobile, matches tag v0.6.1, and holds the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install step; the lockfile resolves only development packages from the npm registry."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; all source is readable TypeScript."
+      },
+      {
+        "id": "cdp-allowlist",
+        "summary": "The local bridge accepts only navigation, input, dialog and viewport CDP methods and requires a per-launch bearer token on loopback."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the ego-browser executable on the daemon host to run its local bridge.",
+        "details": "server/worker-manager.ts spawns the located ego-browser binary with the argument nodejs through spawnProcess and a whitelisted environment, then pipes a bootstrap script to its stdin."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local bridge server",
+        "summary": "Runs an HTTP server on 127.0.0.1 protected by a random bearer token to stream the browser screen.",
+        "details": "server/worker-source.ts creates the server on an ephemeral port, checks the token with timingSafeEqual and restricts POST /cdp to an allowlist of methods."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Writes a worker script, config and ready file with owner-only permissions in the plugin data folder, and a space-owner map.",
+        "details": "server/worker-manager.ts and server/space-owners.ts write files with mode 0600 inside a 0700 runtime directory."
+      },
+      {
+        "id": "cap.system-prompt",
+        "label": "Agent instructions and tool",
+        "summary": "Adds a short instruction and the ego_mobile_bind_space tool to non-background agents unless turned off in settings.",
+        "details": "server/agent-hooks.ts registers an agent.open.before hook that appends a system prompt and a tool, and sets PASEO_EGO_MOBILE_AGENT_ID in the agent environment."
+      },
+      {
+        "id": "cap.browser-pages",
+        "label": "Browser page access",
+        "summary": "Reads form field labels and types from the active browser tab and relays screen frames and typed text between the browser and your Paseo client.",
+        "details": "server/worker-form-page.ts and server/worker-form.ts run Runtime.evaluate inside the page to inspect form metadata; the CDP allowlist applies only to client-supplied /cdp requests."
+      }
+    ]
+  }
+}

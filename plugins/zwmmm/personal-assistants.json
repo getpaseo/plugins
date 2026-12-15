@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "8c272ae07ba2d1fd5ae40334363116d6cbb8055c",
-    "tag": "v0.5.0"
+    "commit": "9edfa762fa99e7556effd4d107731c532774d758",
+    "tag": "v0.6.3"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "8c272ae07ba2d1fd5ae40334363116d6cbb8055c"
+    "commit": "9edfa762fa99e7556effd4d107731c532774d758"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-12T20:30:00Z",
+  "reviewedAt": "2026-12-15T10:03:00Z",
   "listing": {
     "description": "Delegate work from any Paseo chat to personal AI assistants with memory, private Skills, connected apps and scheduled tasks.",
     "media": [
@@ -54,7 +54,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5461",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5611",
     "platforms": [
       "desktop",
       "web",
@@ -65,7 +65,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.5.0 Git tag resolves to the pinned commit 8c272ae, which descends from the previous pin."
+        "summary": "The v0.6.3 Git tag resolves to the pinned commit 9edfa76, which descends from the previous pin 8c272ae."
       },
       {
         "id": "dependencies",
@@ -87,6 +87,11 @@
         "id": "connected-apps",
         "summary": "New app connections (Notion, Feishu Docs, Obsidian, Apple apps) are user-initiated, read-oriented and limited to fixed endpoints, with OAuth using PKCE, a random state and a loopback callback.",
         "details": "server/connect-oauth.ts, server/connect-mcp.ts, server/connect-lark.ts, server/connect-obsidian.ts, server/connect-apple.ts."
+      },
+      {
+        "id": "composio",
+        "summary": "Composio connections are user-initiated, use fixed Composio hosts, and expose only an allow-list of read-only tools; credentials stay on the host.",
+        "details": "server/connect-composio.ts: sign-in through backend.composio.dev and dashboard.composio.dev with a PKCE-style verifier, MCP endpoint checked against fixed Composio origins, tool-router session created with only the listed read tools and with connection management, workbench and proxy execution disabled."
       }
     ],
     "capabilities": [
@@ -119,6 +124,12 @@
         "label": "Connected apps",
         "summary": "Lets Bots you authorise read from Notion over OAuth, Feishu Docs through your lark-cli, Obsidian through its local REST plugin, and Apple apps on macOS; Obsidian edits wait for your review.",
         "details": "Endpoints are fixed in shared/connect.ts (https://mcp.notion.com/mcp, 127.0.0.1:27123); OAuth tokens are stored on the host by server/connect.ts. Apple apps run the bundled mcp-icloud package in local mode as a stdio subprocess (server/connect-apple.ts); Feishu runs the installed lark-cli with a filtered environment (server/connect-lark.ts)."
+      },
+      {
+        "id": "cap.composio",
+        "label": "Composio connected apps",
+        "summary": "When you sign in to Composio, lets Bots you authorise read from your Composio-connected apps (such as GitHub, Notion, Google Drive, Docs, Sheets, Gmail and Calendar) through a read-only tool list.",
+        "details": "server/connect-composio.ts and shared/connect.ts; the Composio credential is stored on the host and you manage app access in the Composio dashboard."
       }
     ]
   }

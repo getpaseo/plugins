@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zhaoxinbeizhucele/paseo-focus-sidebar.git",
-    "commit": "13727a6ba489ed5720c87b65322236220c2e22d3"
+    "commit": "9d8b5ab5d963006d8ddb72e7e289129d45c10760"
   },
   "repository": {
     "url": "https://github.com/zhaoxinbeizhucele/paseo-focus-sidebar",
-    "commit": "13727a6ba489ed5720c87b65322236220c2e22d3"
+    "commit": "9d8b5ab5d963006d8ddb72e7e289129d45c10760"
   },
   "categories": [
     "sidebar"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-13T06:22:58Z",
   "submittedBy": "zhaoxinbeizhucele",
   "publishedAt": "2026-12-13T08:01:29Z",
-  "reviewedAt": "2026-12-13T08:01:29Z",
+  "reviewedAt": "2026-12-15T02:25:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5498",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5599",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Pinned commit 13727a6 exists on the declared remote and is the head of its main branch."
+        "summary": "Pinned commit 9d8b5ab exists on the declared remote, is the head of its main branch, and descends from the previous pin 13727a6."
       },
       {
         "id": "dependencies",

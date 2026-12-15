@@ -1,0 +1,78 @@
+{
+  "id": "sm1ee/poolbar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/sm1ee/paseo-poolbar.git",
+    "commit": "94e787220735271bf51d0b9ab0e6f75ab41a68a3",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/sm1ee/paseo-poolbar",
+    "commit": "94e787220735271bf51d0b9ab0e6f75ab41a68a3"
+  },
+  "categories": [
+    "sidebar",
+    "providers"
+  ],
+  "submittedAt": "2026-12-07T14:55:30Z",
+  "publishedAt": "2026-12-14T08:10:52.953Z",
+  "reviewedAt": "2026-12-14T08:10:52.953Z",
+  "submittedBy": "sm1ee",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/sm1ee/paseo-poolbar/6317c185122684de5d3fd010e0456ce9b2facb77/assets/preview.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4830",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git commit and tag v0.2.0 match the reviewed tree."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The code is readable TypeScript with no obfuscation."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only development dependencies are declared and the manifest has no preparation step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Service and provider requests",
+        "summary": "Requests quota data from the configured codex-lb or CLIProxyAPI server, from provider usage endpoints, and from public provider status pages.",
+        "details": "server/api.ts, server/cpa.ts, server/direct.ts and server/status.ts. Dashboard requests use the configured server URL and do not follow redirects. CLIProxyAPI proxies provider calls with its own stored login."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Local logins",
+        "summary": "Reads the Codex and Claude Code logins on the Paseo host and saved dashboard passwords from the macOS Keychain.",
+        "details": "server/direct.ts and server/credentials.ts call /usr/bin/security without a shell and read ~/.codex and ~/.claude credential files. Tokens go only to the matching provider endpoint and are not refreshed."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Quota cache",
+        "summary": "Writes a quota cache file in the Paseo plugin data directory.",
+        "details": "server/cpa.ts saveCache writes plugin-data/poolbar/cpa-quota-cache.json with mode 0600."
+      },
+      {
+        "id": "cap.account-actions",
+        "label": "Account actions",
+        "summary": "Pauses accounts, changes routing and spends provider reset credits when the user confirms in the interface.",
+        "details": "server/cpa.ts reset and the codex-lb controls in server/api.ts."
+      }
+    ]
+  }
+}

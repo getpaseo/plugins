@@ -1,0 +1,54 @@
+{
+  "id": "immrk/token-speed",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/immrk/paseo-token-speed.git",
+    "commit": "bd82764f05ae729ed13efc52bd75a40173aa67bf",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/immrk/paseo-token-speed",
+    "commit": "bd82764f05ae729ed13efc52bd75a40173aa67bf"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T08:02:14Z",
+  "submittedBy": "immrk",
+  "publishedAt": "2026-12-15T08:02:14Z",
+  "reviewedAt": "2026-12-15T08:02:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5692",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v0.1.1 resolves to the pinned commit bd82764."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build commands; the lockfile covers development-only packages."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem-read",
+        "label": "Agent session files",
+        "summary": "Reads token counts and timestamps from local Antigravity, Claude Code, Codex and Pi session stores on the daemon host.",
+        "details": "server/readers/*.ts read ~/.gemini/antigravity-cli/conversations/<uuid>.db (read-only node:sqlite), ~/.claude/projects, ~/.codex/sessions and ~/.pi/agent/sessions; session IDs are pattern-checked and paths verified with realpath."
+      }
+    ]
+  }
+}

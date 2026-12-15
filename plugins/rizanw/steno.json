@@ -18,5 +18,49 @@
   "submittedAt": "2026-11-22T11:30:14Z",
   "submittedBy": "rizanw",
   "publishedAt": "2026-11-22T18:06:06Z",
-  "reviewedAt": "2026-12-14T23:00:38Z"
+  "reviewedAt": "2026-12-15T10:01:51Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5718",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for steno-paseo 0.2.2 matches the pinned SHA-512 and npm's published integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or lifecycle scripts; esbuild and others are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin code is readable TypeScript; the bundled steno CLI and language server are unminified generated bundles."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.2.2 adds a skills out-of-date notice with a Refresh skills action and a new cover screenshot."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs its bundled steno CLI and language server with Node, and `steno --version` from PATH, on the daemon host.",
+        "details": "server/vendor/host.mjs spawns process.execPath with shell:false and STENO_NO_UPDATE_CHECK=1; arguments come from the panel's actions."
+      },
+      {
+        "id": "cap.files",
+        "label": "Workspace and plugin-data files",
+        "summary": "Reads and writes spec files in the workspace and unpacks its bundled programs to ~/.paseo/plugin-data/steno/.",
+        "details": "Approve, Mark Done, Reopen, New Spec, Set Up and Refresh skills write .steno/, spec files and agent skills folders on user action."
+      }
+    ]
+  }
 }

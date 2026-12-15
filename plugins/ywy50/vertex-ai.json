@@ -1,0 +1,68 @@
+{
+  "id": "ywy50/vertex-ai",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ywy50/paseo-vertex-ai.git",
+    "commit": "9a35b92e89e05d5cb97088f4e1b9635cc7f96cbe"
+  },
+  "repository": {
+    "url": "https://github.com/ywy50/paseo-vertex-ai",
+    "commit": "9a35b92e89e05d5cb97088f4e1b9635cc7f96cbe"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-14T16:07:29Z",
+  "submittedBy": "ywy50",
+  "publishedAt": "2026-12-14T16:07:29Z",
+  "reviewedAt": "2026-12-14T16:07:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5668",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned Git commit 9a35b92 exists and matches the v0.1.5 tag."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation detected."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build commands and no runtime dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Google Cloud requests",
+        "summary": "Calls Google's OAuth and Vertex AI APIs with your Application Default Credentials, and fetches the public model list from models.dev.",
+        "details": "server/gcp.ts: fetch to oauth2.googleapis.com/token, Vertex AI endpoints and https://models.dev/api.json; the models.dev request carries no project data."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs gcloud for credentials and your OpenCode command to list effort levels.",
+        "details": "server/gcp.ts execCommand(\"gcloud\", [...]); server/opencode-variants.ts spawnProcess(command, [\"models\",\"--verbose\"]) with the user-configured command."
+      },
+      {
+        "id": "cap.files",
+        "label": "Credentials file",
+        "summary": "Reads your Google Application Default Credentials file to obtain access tokens.",
+        "details": "server/gcp.ts adcPath(): GOOGLE_APPLICATION_CREDENTIALS or ~/.config/gcloud/application_default_credentials.json; sent only to Google's token endpoint."
+      },
+      {
+        "id": "cap.config",
+        "label": "Provider configuration",
+        "summary": "Adds and removes only the Claude (Vertex) and OpenCode (Vertex) providers in Paseo's configuration.",
+        "details": "server/apply.ts config.patch limited to entries carrying the plugin's description marker."
+      }
+    ]
+  }
+}

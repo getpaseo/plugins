@@ -1,0 +1,69 @@
+{
+  "id": "jcooky/html-frame",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jcooky/paseo-html-frame.git",
+    "commit": "d3955ecdde580f01f0e79a66658648e6919590f4"
+  },
+  "repository": {
+    "url": "https://github.com/jcooky/paseo-html-frame",
+    "commit": "d3955ecdde580f01f0e79a66658648e6919590f4"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T07:16:51Z",
+  "submittedBy": "jcooky",
+  "publishedAt": "2026-12-15T14:03:59Z",
+  "reviewedAt": "2026-12-15T14:03:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5777",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Record pins commit d3955ec of jcooky/paseo-html-frame, which is main and the v0.1.3 tag named in the submission issue."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No build or install step and no runtime npm dependencies; package-lock.json covers development dependencies only, all from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or minified code."
+      },
+      {
+        "id": "media",
+        "summary": "Two PNG screenshots of views in the chat are present in the pinned tree and listed in the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.system-prompt",
+        "label": "Agent instructions and tool",
+        "summary": "Adds short instructions and, where the provider supports it, a show_widget or show_html tool to foreground agents unless turned off per agent.",
+        "details": "index.server.ts registers an agent.open.before hook that appends the guide and tool; the label html-frame/enabled=false disables it."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Read HTML views",
+        "summary": "Reads an .html or .htm file an agent references, only inside that agent's working directory and up to 1 MB.",
+        "details": "server/read-view-file.ts resolves symlinks with realpath and rejects paths outside the agent's cwd, other extensions and larger files."
+      },
+      {
+        "id": "cap.sandboxed-code",
+        "label": "Agent-written pages in a frame",
+        "summary": "Renders agent-written HTML in Paseo's sandboxed frame, which loads only pinned three.js and d3 from cdn.jsdelivr.net.",
+        "details": "shared/frame-document.ts sets the library origin to https://cdn.jsdelivr.net/npm/; the plugin itself sends nothing to any service."
+      }
+    ]
+  }
+}

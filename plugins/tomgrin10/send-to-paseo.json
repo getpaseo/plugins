@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.7.0",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.7.0.tgz",
-    "integrity": "sha512-+PCnFL9Kh1ayTbdFhaOY5OcxXjkrRBDqB17sJXA7xFfhC4cBEvDWtY0JF43XTdoKSXy1dCk/R+h4QpPeTYcYBg=="
+    "version": "2.7.1",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.7.1.tgz",
+    "integrity": "sha512-EKtXEw29L2DjiNJRe/pOMm8LZJv/LCnuIGZh+hZ8+V/Tu3MX/1NK+P6T+wZPbWNWBm29jFNBSU64gD2EbXqgFQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "f1781be906d6d1904058280f4213a4e98e03a2cf"
+    "commit": "f031330b65f0151b237094d8678a729359ff43ee"
   },
   "categories": [
     "git"

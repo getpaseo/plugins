@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/paseo-live-dictation.git",
-    "commit": "eab582e33dc88c6c3f8aa8ab74bd570b54ea6607"
+    "commit": "a4cd0a2dbd46cfb9bb5ad1b8e5d71667d8029194"
   },
   "repository": {
     "url": "https://github.com/june-oh/paseo-live-dictation",
-    "commit": "eab582e33dc88c6c3f8aa8ab74bd570b54ea6607"
+    "commit": "a4cd0a2dbd46cfb9bb5ad1b8e5d71667d8029194"
   },
   "categories": [
     "extras",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-13T00:04:54Z",
   "submittedBy": "june-oh",
   "publishedAt": "2026-12-13T02:01:12Z",
-  "reviewedAt": "2026-12-13T02:01:12Z",
+  "reviewedAt": "2026-12-14T02:10:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5483",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5581",
     "platforms": [
       "desktop"
     ],
@@ -28,10 +28,6 @@
       {
         "id": "python-environment",
         "summary": "The plugin runs a Python worker that needs a user-installed Python environment, which the registry cannot inspect or pin. Only the plugin code at the pinned commit was reviewed."
-      },
-      {
-        "id": "media-urls",
-        "summary": "Screenshot and demo URLs point at the main branch of the source repository, so they can change after review."
       }
     ],
     "passed": [
@@ -50,6 +46,10 @@
       {
         "id": "network",
         "summary": "The plugin code makes no network requests, model downloads run only when the user presses Download in settings."
+      },
+      {
+        "id": "media-urls",
+        "summary": "Screenshot and demo URLs are pinned to a fixed commit of the source repository and return image content types."
       }
     ],
     "capabilities": [

@@ -1,0 +1,67 @@
+{
+  "id": "starcarlos/session-title",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/starCarlos/paseo-session-title.git",
+    "commit": "62ff009df390678b098b028a70fa666ff82f639b"
+  },
+  "repository": {
+    "url": "https://github.com/starCarlos/paseo-session-title",
+    "commit": "62ff009df390678b098b028a70fa666ff82f639b"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T04:02:43Z",
+  "submittedBy": "starCarlos",
+  "publishedAt": "2026-12-15T04:02:43Z",
+  "reviewedAt": "2026-12-15T04:02:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5643",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 62ff009 on the repository's main branch; all 11 files were read."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Single readable TypeScript server file with no bundled code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo CLI to rename a session.",
+        "details": "index.server.ts execCommand(PASEO_BIN, [\"agent\",\"update\",id,\"--name\",title]) with an argument array and no shell; PASEO_BIN env var overrides the binary."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Model requests",
+        "summary": "Creates a hidden helper agent that sends up to 600 characters of the first prompt to the user's configured model provider.",
+        "details": "index.server.ts titleAgent: paseo.agents.create with background and autoArchive; model chosen from SESSION_TITLE_MODEL, Host metadata settings, or the session's own provider."
+      },
+      {
+        "id": "cap.workspace",
+        "label": "Rename sessions and workspaces",
+        "summary": "Sets agent titles and default-named workspace titles.",
+        "details": "index.server.ts rename and syncWorkspaceTitle; skips hand-renamed sessions and workspaces."
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "shangshui0302/project-tree",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Shangshui0302/paseo-project-tree.git",
+    "commit": "de5a4573d205d57f842d4d95ed57480c9faffd5e"
+  },
+  "repository": {
+    "url": "https://github.com/Shangshui0302/paseo-project-tree",
+    "commit": "de5a4573d205d57f842d4d95ed57480c9faffd5e"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T12:03:52Z",
+  "submittedBy": "Shangshui0302",
+  "publishedAt": "2026-12-15T12:03:52Z",
+  "reviewedAt": "2026-12-15T12:03:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5763",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit de5a457 is the head of the author's main branch, and the tree was read at that exact commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "There is no install or build step, package-lock.json is present, and every dependency is a development dependency or host-provided."
+      },
+      {
+        "id": "network",
+        "summary": "The server code makes no HTTP requests, so no data leaves the daemon host."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo CLI, a desktop folder picker and the file manager on the daemon host in response to sidebar actions.",
+        "details": "server/projects.ts calls execCommand(\"paseo\", [\"project\", create|delete|rename, ...]) and spawnProcess(open|explorer|xdg-open, [dir]) without a shell. server/directoryPicker.ts runs osascript, powershell, kdialog, zenity, yad or qarma, or talks to the XDG portal over the local D-Bus socket."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Filesystem",
+        "summary": "Checks whether a path exists and creates a missing directory only after the user confirms.",
+        "details": "registerProject in server/projects.ts runs mkdir recursive only when createIfMissing is true, which the client sets after the confirmation dialog."
+      }
+    ]
+  }
+}

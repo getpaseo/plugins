@@ -1,0 +1,65 @@
+{
+  "id": "lcooood/calendar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/LCOOOOD/paseo-calendar.git",
+    "commit": "969745364578c69e2561974895d82696bee0ac12"
+  },
+  "repository": {
+    "url": "https://github.com/LCOOOOD/paseo-calendar",
+    "commit": "969745364578c69e2561974895d82696bee0ac12"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T00:02:19Z",
+  "submittedBy": "LCOOOOD",
+  "publishedAt": "2026-12-15T00:02:19Z",
+  "reviewedAt": "2026-12-15T00:02:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5543",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The record pins the reviewed commit of the repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies and no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the locally installed ekctl binary through /usr/bin/open and signs a helper app with codesign on macOS.",
+        "details": "server/ekctl.ts calls execCommand(\"/usr/bin/open\", [...]) and execCommand(\"/usr/bin/codesign\", [\"--force\",\"--sign\",\"-\",appDir]) with argument arrays and no shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Helper app files",
+        "summary": "Copies ekctl into a helper app under ~/Library/Application Support/paseo-calendar and reads per-call output from a temporary directory.",
+        "details": "server/ekctl.ts buildHelperAppIfNeeded and runEkctl; the temporary directory is removed after each call."
+      },
+      {
+        "id": "cap.personal-data",
+        "label": "Calendar and reminders",
+        "summary": "Lets agents read and change macOS Calendar events and Reminders, and manage ekctl aliases in ~/.ekctl/config.json.",
+        "details": "15 ekctl_* tools in server/tools.ts; macOS asks for Calendars and Reminders permission and results go to the agent session."
+      }
+    ]
+  }
+}

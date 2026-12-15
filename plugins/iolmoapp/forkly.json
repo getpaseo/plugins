@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "a3755c0b812f905d3a7e7ce3dc111bc9504fe22e"
+    "commit": "251a32364657456eef1b0cc5a73228608a2a1b38"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "a3755c0b812f905d3a7e7ce3dc111bc9504fe22e"
+    "commit": "251a32364657456eef1b0cc5a73228608a2a1b38"
   },
   "categories": [
     "orchestration",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-10T14:02:06Z",
+  "reviewedAt": "2026-12-14T16:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5215",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5230",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit a3755c0 is the current main of iolmoapp/forkly and matches the reviewed tree."
+        "summary": "Pinned commit 251a323 is the current main of iolmoapp/forkly and matches the reviewed tree."
       },
       {
         "id": "dependencies",
-        "summary": "The only production dependency is @getpaseo/client, pinned in a lockfile whose entries all resolve to registry.npmjs.org with integrity hashes, and installation runs with --ignore-scripts."
+        "summary": "The only production dependency is @getpaseo/client, pinned in a lockfile (unchanged apart from the version) whose entries all resolve to registry.npmjs.org with integrity hashes, and installation runs with --ignore-scripts."
       },
       {
         "id": "network",
@@ -68,6 +68,12 @@
         "label": "Replaces the built-in fork button",
         "summary": "Takes over the click on Paseo's fork icon, using a document-level capture handler on desktop and web and a wrapper around react/jsx-runtime on iOS and Android.",
         "details": "client/web.ts registers capture-phase listeners on document and removes them on cleanup; client/native.ts patches jsx and jsxs and restores them on cleanup. Option/Alt-click or long-press opens the original menu."
+      },
+      {
+        "id": "cap.rewind",
+        "label": "Adds Rewind conversation",
+        "summary": "Adds a Rewind conversation action on your messages for supported providers, which stops a running turn and opens a truncated copy of the chat in its place.",
+        "details": "server/handlers.ts rewindToMessage cancels a running agent through the local daemon, forks the provider session at the chosen turn or creates a clean agent for the first message; client/native.ts wraps the user-message component to enable the action. server/assets.ts reads only the plugin's own OVERVIEW.md, manifest and PNG assets for the settings screen."
       }
     ]
   }

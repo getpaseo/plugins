@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "7cee0b0afbcd6ceb9d8d0cb7a5b15de7e21ed9bd",
-    "tag": "v2.22.0"
+    "commit": "c661214f1eb7ef458bfdfb1ffcdddbfc947759bc",
+    "tag": "v2.23.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "7cee0b0afbcd6ceb9d8d0cb7a5b15de7e21ed9bd"
+    "commit": "c661214f1eb7ef458bfdfb1ffcdddbfc947759bc"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-13T20:20:00Z",
+  "reviewedAt": "2026-12-15T04:04:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5558",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5646",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.22.0 resolves to the pinned commit 7cee0b0, which exists on the author repository."
+        "summary": "Tag v2.23.0 resolves to the pinned commit c661214, which exists on the author repository."
       },
       {
         "id": "dependencies",
@@ -40,8 +40,8 @@
       },
       {
         "id": "changes",
-        "summary": "Redraws status marks as small spinners in the sidebar and bot screens. Adds no network, subprocess or credential access.",
-        "details": "Compared v2.21.0 and v2.22.0 (12 files): client drawing code in status-indicator.tsx, status-model.ts, avatar.tsx and home-tab.tsx, tests and docs. package.json and the lockfile change only the version; dependencies are unchanged."
+        "summary": "Moves a bot chat's status spinner onto the corner of the bot picture and fixes the spinner size. Adds no network, subprocess or credential access.",
+        "details": "Compared v2.22.0 and v2.23.0 (11 files): client drawing code in avatar.tsx, bot-chats.tsx and status-indicator.tsx, tests and docs. package.json and the lockfile change only the version; dependencies are unchanged."
       }
     ],
     "capabilities": [

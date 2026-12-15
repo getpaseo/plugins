@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "6e31a47f7229a2dc56ba4bdc07cbb66cb619b7e4",
-    "tag": "catppuccin-theme-v0.2.2",
+    "commit": "998ac06787b392ee42066ea0940b21550d54a58b",
+    "tag": "catppuccin-theme-v0.2.3",
     "pluginPath": "plugins/catppuccin-theme"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "6e31a47f7229a2dc56ba4bdc07cbb66cb619b7e4"
+    "commit": "998ac06787b392ee42066ea0940b21550d54a58b"
   },
   "categories": [
     "themes"
@@ -17,16 +17,22 @@
   "submittedAt": "2026-10-07",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-10-06",
-  "reviewedAt": "2026-12-02T00:01:00Z",
+  "reviewedAt": "2026-12-15T00:02:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4004",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5576",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag catppuccin-theme-v0.2.2 identifies the pinned commit 6e31a47, which descends from the previous pin ebfd6e6 (v0.2.1)."
+        "summary": "Tag catppuccin-theme-v0.2.3 resolves to the pinned commit 998ac06, which descends from the previous pin 6e31a47 (v0.2.2)."
       },
       {
         "id": "dependencies",
@@ -46,7 +52,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.2.2 only lists the four screenshots in the manifest and bumps the version; the theme code is unchanged."
+        "summary": "Version 0.2.3 adds a PNG listing icon, a manifest icon entry, a changelog entry and the version bump; the theme code is unchanged."
       }
     ],
     "capabilities": [

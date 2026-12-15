@@ -1,0 +1,66 @@
+{
+  "id": "iolmoapp/mcpsly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/mcpsly.git",
+    "commit": "476bb6b23267df368e06df8dc4139a5025be1905"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/mcpsly",
+    "commit": "476bb6b23267df368e06df8dc4139a5025be1905"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T16:07:40Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-14T16:07:40Z",
+  "reviewedAt": "2026-12-14T16:07:40Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5233",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the exact Git tree at the pinned commit (tag v1.2.0)."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source; no obfuscation or minified code."
+      },
+      {
+        "id": "install",
+        "summary": "No install, build or lifecycle scripts; dependencies are development-only."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs shell expressions that start with ! in the user's own MCP header config.",
+        "details": "server/auth.ts execFileSync(\"/bin/sh\", [\"-c\", ...]) with a 10 second timeout; the expression comes from the user's mcp.json."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Config and token files",
+        "summary": "Reads the user's MCP config and Pi OAuth files and writes refreshed tokens back.",
+        "details": "server/config.ts, server/auth.ts (~/.pi/agent/mcp-auth.json, auth.json, 0600 writes); state in $PASEO_HOME/plugin-data/mcpsly/state.json."
+      },
+      {
+        "id": "cap.network",
+        "label": "OAuth refresh",
+        "summary": "Posts refresh tokens to the OAuth token endpoint recorded for the MCP server.",
+        "details": "server/auth.ts fetch(endpoint) where endpoint is token_endpoint from stored discovery metadata, or oauth2.googleapis.com for googleapis.com servers."
+      }
+    ]
+  }
+}

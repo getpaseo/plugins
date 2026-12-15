@@ -1,0 +1,76 @@
+{
+  "id": "dmeledon/rooms",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/dmeledon/paseo-rooms.git",
+    "commit": "26744fec08ddc228c8be12c0c6737432dd94adbf"
+  },
+  "repository": {
+    "url": "https://github.com/dmeledon/paseo-rooms",
+    "commit": "26744fec08ddc228c8be12c0c6737432dd94adbf"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-14T10:02:24Z",
+  "submittedBy": "dmeledon",
+  "publishedAt": "2026-12-14T10:02:24Z",
+  "reviewedAt": "2026-12-14T10:02:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5007",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the reviewed Git commit on the author repository."
+      },
+      {
+        "id": "install",
+        "summary": "No build command and no runtime dependencies, the lockfile only fixes development dependencies from the npm registry."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests, subprocesses, eval or dynamic imports in the plugin code."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source, no obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Adds room_start, room_post and room_read tools to every non-background agent.",
+        "details": "index.server.ts adds the tools through the agent.open.before hook."
+      },
+      {
+        "id": "cap.agent-messaging",
+        "label": "Messages to agents",
+        "summary": "Sends room messages to member agents, which wakes idle agents and steers busy ones.",
+        "details": "index.server.ts calls paseo.agents.ref(id).send with activeTurnBehavior steer and sourceAgentId."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local files",
+        "summary": "Stores rooms and transcripts in a state file under the Paseo home directory.",
+        "details": "Reads and writes $PASEO_HOME/plugin-data/paseo-rooms/state.json, and moves an unreadable file aside."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Notifies the user when an agent mentions them or a room pauses.",
+        "details": "server.notifications.send in index.server.ts."
+      }
+    ]
+  }
+}

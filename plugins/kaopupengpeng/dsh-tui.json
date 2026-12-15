@@ -1,0 +1,64 @@
+{
+  "id": "kaopupengpeng/dsh-tui",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kaopupengpeng/paseo-plugin-dsh-tui.git",
+    "commit": "f85042883f32e0319e366b4e0d2fd61a17c4fed3"
+  },
+  "repository": {
+    "url": "https://github.com/kaopupengpeng/paseo-plugin-dsh-tui",
+    "commit": "f85042883f32e0319e366b4e0d2fd61a17c4fed3"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-15T03:37:38Z",
+  "submittedBy": "kaopupengpeng",
+  "publishedAt": "2026-12-15T12:06:14Z",
+  "reviewedAt": "2026-12-15T12:06:25Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5741",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pin is the default-branch commit f850428 of the submitted repository, and the manifest, package metadata and entry files match it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies and no build or install command, only development dependencies with a lockfile that pins npm registry packages."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no minified or generated code."
+      },
+      {
+        "id": "execution",
+        "summary": "The only subprocesses are the user's dsh binary, started without a shell with fixed arguments."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests in the plugin source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Runs the dsh program",
+        "summary": "Starts one dsh acp process per agent and runs dsh --version for provider status, using the dsh on your PATH or the one named by DSH_BIN.",
+        "details": "server/transport.ts spawn(dshBinary(), [\"acp\"]) without a shell and server/provider.ts execFile(dshBinary(), [\"--version\"]) with a 30 second timeout; the child inherits the daemon environment with DSH_PERMISSION_MODE set."
+      },
+      {
+        "id": "cap.provider",
+        "label": "Agent provider",
+        "summary": "Adds DSH as an agent provider with three permission modes and slash commands handled by the plugin.",
+        "details": "server/permission.ts defines read-only, workspace-write and full-access modes; full access passes no sandbox and no approval prompts to dsh when the user chooses it."
+      }
+    ]
+  }
+}

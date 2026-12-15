@@ -17,5 +17,42 @@
   "submittedAt": "2026-11-26T03:13:11Z",
   "submittedBy": "shotgun1107",
   "publishedAt": "2026-11-26T06:02:05Z",
-  "reviewedAt": "2026-12-13T20:07:46Z"
+  "reviewedAt": "2026-12-15T00:03:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5570",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash, and npm reports the same value for 0.9.6."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.9.6 only widens the declared Paseo range from below 0.20 to below 0.22 and updates the version and the matching compatibility text in the READMEs and overviews.",
+        "details": "Compared 0.9.5 and 0.9.6: only OVERVIEW.md, OVERVIEW.ko.md, README.md, package.json and paseo-plugin.json differ, and no runtime file changed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package declares no production dependencies or preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.preview",
+        "label": "Artifact preview",
+        "summary": "Reads selected conversation and workspace artifacts and renders HTML and React previews."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local artifact history",
+        "summary": "Keeps imported artifacts and edits on the daemon host."
+      }
+    ]
+  }
 }

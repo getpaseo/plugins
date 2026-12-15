@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lianxin255/paseo-plugin-zcode.git",
-    "commit": "d97fe7f711e9371d69ff620580e4b2888303d102",
-    "tag": "v0.3.6"
+    "commit": "07d5ff4687d32c843d4f2f2313d1b6f992de5ed7",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/lianxin255/paseo-plugin-zcode",
-    "commit": "d97fe7f711e9371d69ff620580e4b2888303d102"
+    "commit": "07d5ff4687d32c843d4f2f2313d1b6f992de5ed7"
   },
   "categories": [
     "providers"
@@ -16,12 +16,62 @@
   "submittedAt": "2026-10-20T01:11:04Z",
   "submittedBy": "lianxin255",
   "publishedAt": "2026-10-20T01:35:49Z",
-  "reviewedAt": "2026-10-20T03:04:39Z",
+  "reviewedAt": "2026-12-14T12:09:42Z",
   "listing": {
     "name": "ZCode",
     "description": "Use your installed ZCode agent in Paseo and view GLM Coding Plan usage.",
     "media": [
-      "https://raw.githubusercontent.com/lianxin255/paseo-plugin-zcode/d97fe7f711e9371d69ff620580e4b2888303d102/images/zcode-usage-card.png"
+      "https://raw.githubusercontent.com/lianxin255/paseo-plugin-zcode/07d5ff4687d32c843d4f2f2313d1b6f992de5ed7/images/zcode-usage-card.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5045",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.4.0 (annotated) resolves to the pinned commit 07d5ff4, a descendant release of the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "zcode-acp-server is pinned to 0.109.0 in package-lock.json; all 229 integrity-checked packages resolve from registry.npmjs.org and install with --ignore-scripts."
+      },
+      {
+        "id": "build",
+        "summary": "scripts/patch-zcode-acp.mjs edits three files in node_modules/zcode-acp-server only when their SHA-256 matches the expected original, then verifies the patched hash."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds account-identity guards for the ZCode bridge and an accounts module for usage; it adds no destinations beyond api.z.ai and bigmodel.cn."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the ZCode CLI through a launcher script and runs node to probe its version.",
+        "details": "index.server.ts uses execFile and execFileSync for node --version and writes a 0700 launcher under ~/.paseo/plugin-launch/."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "ZCode account credentials",
+        "summary": "Reads your signed-in ZCode account to show Coding Plan usage and sends it only to Z.ai or BigModel.",
+        "details": "server/accounts.ts reads ZCode credential files and sends the token to hard-coded api.z.ai / open.bigmodel.cn quota endpoints with redirect: error."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local ZCode files",
+        "summary": "Reads ZCode settings and credential stores on the daemon host.",
+        "details": "server/accounts.ts and index.server.ts read ZCode_HOME-style config and package files."
+      }
     ]
   }
 }

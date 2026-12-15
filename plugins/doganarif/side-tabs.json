@@ -1,0 +1,75 @@
+{
+  "id": "doganarif/side-tabs",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/doganarif/paseo-side-tabs.git",
+    "commit": "c41a2830f93b6295c408e1dd5666d41652c6c7f5"
+  },
+  "repository": {
+    "url": "https://github.com/doganarif/paseo-side-tabs",
+    "commit": "c41a2830f93b6295c408e1dd5666d41652c6c7f5"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-08T04:26:14Z",
+  "submittedBy": "doganarif",
+  "publishedAt": "2026-12-14T04:27:31Z",
+  "reviewedAt": "2026-12-14T04:27:31Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/doganarif/paseo-side-tabs/c41a2830f93b6295c408e1dd5666d41652c6c7f5/assets/side-tabs.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4885",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit is on the default branch and contains the manifest and entry files the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only development dependencies, fixed by a lockfile with registry URLs and integrity hashes, and installation from Git has no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.dom",
+        "label": "Page styling",
+        "summary": "Injects a style rule in the web and desktop apps to hide the top tab bar while the side list is shown.",
+        "details": "client/web.ts adds a style element keyed on Paseo data-testid values and watches DOM changes with a MutationObserver to find workspaces on screen."
+      },
+      {
+        "id": "cap.workspace-layout",
+        "label": "Workspace layout",
+        "summary": "Adds, moves and closes tabs in the workspaces on screen, and closes a tab when the user clicks the X on its row.",
+        "details": "client/dock.tsx and client/rail.tsx call useWorkspaceLayout open, move, focus and close."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent status",
+        "summary": "Reads agent status and pending permission prompts to show each agent state in the list.",
+        "details": "client/rail.tsx uses useAgent and paseo.agents.ref(id).refresh()."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Local setting",
+        "summary": "Stores one on or off setting on the device.",
+        "details": "shared/preferences.ts defines a device-scoped setting."
+      }
+    ]
+  }
+}

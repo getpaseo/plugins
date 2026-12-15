@@ -1,0 +1,58 @@
+{
+  "id": "uestc-simon/smart-file-open",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/UESTC-Simon/paseo-smart-file-open.git",
+    "commit": "5483c6de1cfd1e096da2cc23af886ca416d5156f"
+  },
+  "repository": {
+    "url": "https://github.com/UESTC-Simon/paseo-smart-file-open",
+    "commit": "5483c6de1cfd1e096da2cc23af886ca416d5156f"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T10:01:41Z",
+  "submittedBy": "UESTC-Simon",
+  "publishedAt": "2026-12-15T10:01:41Z",
+  "reviewedAt": "2026-12-15T10:01:41Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5728",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 5483c6de1cfd1e096da2cc23af886ca416d5156f, which exists in the source repository and holds paseo-plugin.json and both entry files."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs; the plugin ships TypeScript sources and its lockfile only covers development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Opens a file with the daemon host default application (explorer.exe, open or xdg-open).",
+        "details": "server/opener.ts openWithSystemDefault uses spawn() with an argument array and no shell; executable and script extensions are revealed in the file manager (-R or /select) instead of being opened."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Reads local files",
+        "summary": "Reads files you click to build an in-app preview, up to 15 MiB.",
+        "details": "server/opener.ts loadFilePreview stats and reads the requested path; server/docx-extract.ts parses .docx text with node:zlib. Paths can be outside the workspace and are resolved with the daemon user permissions. Nothing is written."
+      }
+    ]
+  }
+}

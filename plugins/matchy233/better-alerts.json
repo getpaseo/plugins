@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matchy233/paseo-better-alerts.git",
-    "commit": "b5e99dd3292c94babd153d8da2281b4db77f84c2",
-    "tag": "v0.3.1"
+    "commit": "95b8c7424db67f722582ca83ccd04847fc7a097f",
+    "tag": "v0.3.2"
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-better-alerts",
-    "commit": "b5e99dd3292c94babd153d8da2281b4db77f84c2"
+    "commit": "95b8c7424db67f722582ca83ccd04847fc7a097f"
   },
   "categories": [
     "utils"
@@ -20,7 +20,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4625",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5641",
     "platforms": [
       "desktop",
       "web"
@@ -29,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted v0.3.1 Git tag resolves to the pinned commit."
+        "summary": "The v0.3.2 Git tag resolves to the pinned commit."
       },
       {
         "id": "dependencies",
@@ -42,7 +42,8 @@
       },
       {
         "id": "changes",
-        "summary": "On macOS, the client only asks a daemon to draw a floating card when its ID matches the local desktop daemon."
+        "summary": "On macOS, the helper claims a window only when the claiming Paseo Desktop's daemon ID matches its own; on Windows it removes only empty leftover helper directories.",
+        "details": "server/floating/mac-driver.ts compares desktopDaemonId with readDaemonServerId(); server/floating/helper-driver.ts rmdirSync only removes empty paseo-better-alerts-* directories older than a minute in the temp folder."
       }
     ],
     "capabilities": [

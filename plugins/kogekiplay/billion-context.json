@@ -1,0 +1,67 @@
+{
+  "id": "kogekiplay/billion-context",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
+    "commit": "f75af5d28a6bcf0f6b31e1db6694c27bd4d87f45"
+  },
+  "repository": {
+    "url": "https://github.com/kogekiplay/paseo-billion-context",
+    "commit": "f75af5d28a6bcf0f6b31e1db6694c27bd4d87f45"
+  },
+  "categories": [
+    "providers",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T04:03:50Z",
+  "submittedBy": "kogekiplay",
+  "publishedAt": "2026-12-15T04:03:50Z",
+  "reviewedAt": "2026-12-15T04:03:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5640",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Listing pins the exact reviewed Git commit (tag v0.2.2)."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step; dependencies are development-only."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the separately installed bili proxy and wraps Codex and Claude Code launches when enabled.",
+        "details": "server/proxy.ts spawns the configured bili binary with argument arrays; server/launch.ts wraps provider commands with /bin/sh or node execve, passing the endpoint as data."
+      },
+      {
+        "id": "cap.config",
+        "label": "Config reads",
+        "summary": "Reads Codex config.toml and Claude settings.json for the API base URL only.",
+        "details": "server/launch.ts reads only model_provider/openai_base_url and env.ANTHROPIC_BASE_URL; auth data is not copied."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local proxy",
+        "summary": "Routes interactive model requests through a loopback proxy that forwards them to your chosen upstream.",
+        "details": "server/proxy.ts binds 127.0.0.1; shared/settings.ts restricts the external URL to loopback and upstream to HTTPS."
+      }
+    ]
+  }
+}

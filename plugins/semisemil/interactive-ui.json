@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "6d182d133ad6dd810eca82c16a22d3f8cbfb9c52",
+    "commit": "458f0c74e30c665c87e2b57c7add8b5098396134",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "6d182d133ad6dd810eca82c16a22d3f8cbfb9c52"
+    "commit": "458f0c74e30c665c87e2b57c7add8b5098396134"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-12T08:14:45Z",
   "submittedBy": "semisemil",
   "publishedAt": "2026-12-12T08:14:45Z",
-  "reviewedAt": "2026-12-13T08:20:00Z",
+  "reviewedAt": "2026-12-15T02:06:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5495",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5608",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,20 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to commit 6d182d1 (tag v0.2.0) of the author repository, plugin path plugin; the commit exists and the tag identifies it."
+        "summary": "Pinned to commit 458f0c7 of the author repository, plugin path plugin, the exact commit the author asked for; the commit exists."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Compared with v0.2.0: adds a compact syntax, an optional A2UI runtime, copying chat views into panes and a configurable file size limit; no subprocesses, eval or network requests were added."
       },
       {
         "id": "dependencies",
-        "summary": "package.json, package-lock.json dependencies and the build command npm ci --omit=dev --ignore-scripts are unchanged from the previously reviewed commit; only the version number changed.",
-        "details": "The lockfile still resolves @openuidev/lang-core to a pinned commit tarball and pele 1.13.0."
+        "summary": "Build command npm ci --omit=dev --ignore-scripts is unchanged; the lockfile resolves only registry.npmjs.org packages with integrity hashes, and the GitHub tarball dependency is replaced by a vendored build with its MIT license.",
+        "details": "Runtime dependencies are pele 1.13.0 and zod 4.6.7; the vendored @openuidev/lang-core build in shared/vendor/lang-core is readable ESM and contains no network, process or eval calls."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "Readable TypeScript source and an unminified vendored library with no obfuscation."
       },
       {
         "id": "overview",
@@ -64,8 +68,8 @@
       {
         "id": "cap.files.read",
         "label": "Workspace data files",
-        "summary": "Reads a CSV or JSON file from the agent's workspace when a data view asks for it.",
-        "details": "server/data.ts readDataset resolves the path with realpath, rejects anything outside the workspace, limits files to 2 MiB and refuses non-regular files."
+        "summary": "Reads a CSV or JSON file from the agent's workspace when a data view asks for it, up to a size limit set in settings (default 2 MiB, at most 10 MiB).",
+        "details": "server/data.ts readDataset resolves the path with realpath, rejects anything outside the workspace, refuses non-regular files, applies the maxFileMiB setting (shared/dataset.ts fileLimitMiB) and a 100,000-cell cap."
       }
     ]
   }

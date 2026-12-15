@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-artifact-viewer",
-    "version": "0.9.5",
-    "resolved": "https://registry.npmjs.org/paseo-artifact-viewer/-/paseo-artifact-viewer-0.9.5.tgz",
-    "integrity": "sha512-TAThGmQcn4O+ZwaH/6uGKU2il8YtbDSfxkaOaFJiDcuFub8DUK+hbW5ZskMXkqiXNSlxK4oQTlfVh6JC0c+IDg=="
+    "version": "0.9.6",
+    "resolved": "https://registry.npmjs.org/paseo-artifact-viewer/-/paseo-artifact-viewer-0.9.6.tgz",
+    "integrity": "sha512-Hi3aQ4sxPyryG8pIfAN2C8WryYeR6+YOQ439h3Fq8oC1KGCrJq47aV1bRxeTFHqkcjHtswfWad3qqvCHQ+tAyg=="
   },
   "repository": {
     "url": "https://github.com/shotgun1107/paseo-artifact-viewer"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-26T03:13:11Z",
   "submittedBy": "shotgun1107",
   "publishedAt": "2026-11-26T06:02:05Z",
-  "reviewedAt": "2026-12-05T14:03:55Z",
+  "reviewedAt": "2026-12-15T00:03:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4577",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5570",
     "platforms": [
       "desktop",
       "web"
@@ -30,11 +30,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm archives match their SHA-512 pins."
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash, and npm reports the same value for 0.9.6."
       },
       {
         "id": "changes",
-        "summary": "The new release extends declared Paseo compatibility through 0.19 and keeps the runtime files byte for byte."
+        "summary": "Version 0.9.6 only widens the declared Paseo range from below 0.20 to below 0.22 and updates the version and the matching compatibility text in the READMEs and overviews.",
+        "details": "Compared 0.9.5 and 0.9.6: only OVERVIEW.md, OVERVIEW.ko.md, README.md, package.json and paseo-plugin.json differ, and no runtime file changed."
       },
       {
         "id": "dependencies",

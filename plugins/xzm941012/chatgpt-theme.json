@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xzm941012/paseo-chatgpt-theme.git",
-    "commit": "40e863c0f15979c059b49a2526a94c2481361ad5"
+    "commit": "076f30c6058504215104df21e8c97f71eb313d2b"
   },
   "repository": {
     "url": "https://github.com/xzm941012/paseo-chatgpt-theme",
-    "commit": "40e863c0f15979c059b49a2526a94c2481361ad5"
+    "commit": "076f30c6058504215104df21e8c97f71eb313d2b"
   },
   "categories": [
     "themes",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-14T12:47:40Z",
   "submittedBy": "xzm941012",
   "publishedAt": "2026-12-15T06:02:56Z",
-  "reviewedAt": "2026-12-15T06:02:56Z",
+  "reviewedAt": "2026-12-15T14:20:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5672",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5775",
     "platforms": [
       "desktop",
       "web",
@@ -30,17 +30,21 @@
     "notes": [
       {
         "id": "language",
-        "summary": "Long-press chat actions and plugin settings screens are in Chinese only; the main sidebar and themes support English and Chinese."
+        "summary": "Long-press chat actions, settings and handoff prompts are in Chinese only; the main sidebar labels and themes support English and Chinese."
+      },
+      {
+        "id": "windows-only",
+        "summary": "Local Codex session import and takeover are tested on Windows only; the Windows lock helper needs a per-user Python 3 install."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The record pins commit 40e863c of the author repository, the current main commit at review."
+        "summary": "Record pins commit 076f30c of xzm941012/paseo-chatgpt-theme, which is the repository's main and v0.6.1 tag; the tree was read at that commit."
       },
       {
         "id": "dependencies",
-        "summary": "The build is `npm ci --omit=dev --ignore-scripts`; package-lock.json resolves all 11 packages from registry.npmjs.org with integrity hashes and there are no lifecycle scripts."
+        "summary": "Build is `npm ci --omit=dev --ignore-scripts`; package-lock.json resolves every package from registry.npmjs.org with integrity hashes, and the only install scripts belong to development dependencies."
       },
       {
         "id": "obfuscation",
@@ -51,14 +55,32 @@
       {
         "id": "cap.local-host",
         "label": "Local Paseo connection",
-        "summary": "For rename, read-status and label actions the server connects to the local Paseo daemon on loopback.",
-        "details": "index.server.ts reads $PASEO_HOME/paseo.pid, accepts only a 127.0.0.1:<port> listen address, connects with createLeanHostClient and calls updateAgent, clearWorkspaceAttention, markWorkspaceUnread or listWorkspaceLabels. The endpoint is never taken from the UI."
+        "summary": "The server connects to the local Paseo daemon on loopback for chat actions and session import.",
+        "details": "server/local.ts reads $PASEO_HOME/paseo.pid and connects to the listen address; the endpoint is never taken from the UI."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local Codex history",
+        "summary": "Reads local Codex and Paseo SQLite indexes and Codex session logs so connected clients can browse and preview Codex conversations.",
+        "details": "server/sqlite.ts opens databases with PRAGMA query_only=ON; server/history.ts and server/sleep.ts read session logs; server/catalog.ts lists them. Nothing is written to Codex data."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Windows lock helper",
+        "summary": "On Windows runs a bundled Python helper to inspect who holds a Codex thread's writer lock.",
+        "details": "server/writer.ts spawns a per-user python.exe with -I -S and the helper from server/windows.ts; no shell and no client-supplied code."
+      },
+      {
+        "id": "cap.process-termination",
+        "label": "Force takeover",
+        "summary": "After an explicit confirmation on the requesting client, ends the verified same-user Codex app-server process that holds a thread's lock.",
+        "details": "server/windows.ts calls TerminateProcess on the same handle it verified (codex.exe, same SID, app-server command line, single lock owner, matching stamp); other threads held by that process are interrupted, as the overview warns."
       },
       {
         "id": "cap.agents",
         "label": "Conversation changes",
-        "summary": "Pins, renames and archives conversations when you choose those actions in the sidebar.",
-        "details": "client/actions.tsx calls paseo.agents.ref(...).setMetadata/archive and paseo.workspaces.ref(...).setPinned after an explicit tap; archive asks for confirmation."
+        "summary": "Pins, renames, imports and archives conversations when you choose those actions in the sidebar.",
+        "details": "index.server.ts and server/session.ts call the local Paseo daemon after explicit actions; archive can archive the underlying Codex thread."
       }
     ]
   }

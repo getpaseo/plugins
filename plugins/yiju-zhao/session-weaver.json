@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yiju-zhao/paseo-session-weaver.git",
-    "commit": "e182be75eed46451d83fe5be11fd7e24437c6b71",
-    "tag": "v0.2.14",
+    "commit": "fd8561d0e2cbe01bfc6d84852d7c60d5076d0c26",
+    "tag": "v0.3.0",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/yiju-zhao/paseo-session-weaver",
-    "commit": "e182be75eed46451d83fe5be11fd7e24437c6b71"
+    "commit": "fd8561d0e2cbe01bfc6d84852d7c60d5076d0c26"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-02T23:02:26Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-12-03T00:03:31Z",
-  "reviewedAt": "2026-12-11T08:13:05Z",
+  "reviewedAt": "2026-12-15T12:05:29Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5297",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5739",
     "notes": [
       {
         "id": "remote-loopback-http",
@@ -33,12 +33,17 @@
         "id": "non-claude-isolation",
         "summary": "Ask Steward and analysis workers rely on each provider's own permission handling; per-action confirmation hooks and disabled shell and edit tools apply on Claude only.",
         "details": "plugin/server/permission-policy.ts and plugin/server/steward.ts: on non-Claude providers the plugin auto-allows only its own read-only board tools and analysis tools, denies shell, file edits, mode switches and other MCP servers, and leaves agent messages and default-mode agent creation for user confirmation. plugin/server/analysis-agent.ts: Codex workers use a read-only sandbox, OpenCode workers deny built-in tools, Antigravity workers now run in default mode instead of full access, and custom providers use the safest listed non-unattended mode."
+      },
+      {
+        "id": "overview-gap",
+        "summary": "The shipped OVERVIEW.md does not mention the new automatic local repository indexing, the context API routes or the Agent Skills installer.",
+        "details": "Indexing is in src/context/coordinator.ts (enabled by default in src/server/center.ts), the routes in src/server/context-v2.ts, and the installer in plugin/server/skills-installer.ts. Each is local and token-gated or button-triggered, so this does not block listing."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.14 resolves to the pinned commit e182be7, inspected against the previous pin 8041194."
+        "summary": "Tag v0.3.0 resolves to the pinned commit fd8561d, which descends from the previous pin e182be7 and was inspected against it."
       },
       {
         "id": "dependencies",
@@ -62,8 +67,8 @@
       },
       {
         "id": "changes",
-        "summary": "Adds a topic tree, a resources tab that lists files, links and pull requests found in sessions, and search and filter changes; it adds no new network, subprocess or credential access.",
-        "details": "Resource extraction is text parsing in src/context/session-resources.ts; server/base.ts only passes it through."
+        "summary": "v0.2.14 to v0.3.0 adds a local Git and file context index with read-only API routes behind existing bearer tokens, lifecycle hooks that record context events, a settings button that installs two bundled skills, and a session map topic tree.",
+        "details": "Lockfiles change only the version. server/build.mjs copies the repository skills folder into plugin/skills at build time."
       }
     ],
     "capabilities": [
@@ -108,6 +113,24 @@
         "label": "Paseo host settings",
         "summary": "Can turn on Paseo's agent-tools setting on the local host when you leave the Host Mode setup switch on or click Enable in Settings → Models.",
         "details": "plugin/server/paseo-tools.ts calls patchDaemonConfig({ mcp: { injectIntoAgents: true } }) on the local daemon connection only when status is disabled; plugin/client/onboarding.tsx shows the switch (on by default) and the OVERVIEW.md describes it."
+      },
+      {
+        "id": "cap.repo-index",
+        "label": "Indexes local repositories",
+        "summary": "Reads Git history and non-ignored text files of workspaces seen in your sessions into the local database and watches them for changes.",
+        "details": "src/context/coordinator.ts, repo-indexer.ts and file-indexer.ts: git is run with execFile (rev-parse, status, log, diff-tree, show), symlinks are not followed, .env, key files and large or binary data are skipped or metadata-only, and a .contextignore is honored."
+      },
+      {
+        "id": "cap.skills-install",
+        "label": "Installs agent skills",
+        "summary": "When you press Install skills in Settings, writes two bundled SKILL.md files into ~/.agents, ~/.claude and ~/.gemini skill folders.",
+        "details": "plugin/server/skills-installer.ts writes fixed names under the home directory, triggered only by the settings.context-skills RPC with action install from client/settings-screen.tsx."
+      },
+      {
+        "id": "cap.context-api",
+        "label": "Context API",
+        "summary": "Serves read-only context routes and an event stream on the existing local center, requiring an mcp or admin bearer token.",
+        "details": "src/server/context-v2.ts uses requireScope(isContextReader) on every /api/v2/context route; plugin/server/context-hooks.ts records agent turn and permission events from Paseo hooks."
       }
     ]
   }

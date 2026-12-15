@@ -1,0 +1,83 @@
+{
+  "id": "phamxuanphuc/muse",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/phamxuanphuc/paseo-muse.git",
+    "commit": "5ec5f542755db3c1ee0078bfde20d71f7375d746",
+    "pluginPath": "paseo-muse",
+    "tag": "v1.0.1"
+  },
+  "repository": {
+    "url": "https://github.com/phamxuanphuc/paseo-muse",
+    "commit": "5ec5f542755db3c1ee0078bfde20d71f7375d746"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T05:08:39Z",
+  "submittedBy": "phamxuanphuc",
+  "publishedAt": "2026-12-15T12:07:36Z",
+  "reviewedAt": "2026-12-15T12:07:36Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5757",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [
+      {
+        "id": "workbench-scope",
+        "summary": "The plugin only talks to a separately installed Muse Workbench service on the daemon host. That service is outside the reviewed plugin directory and was not reviewed."
+      },
+      {
+        "id": "platform",
+        "summary": "The author tested on Linux with the web client, and file attachments and video work only on Paseo Web."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Commit 5ec5f54, tag v1.0.1, exists in phamxuanphuc/paseo-muse and the paseo-muse directory was read at that commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies, package-lock.json lists only development tools from the npm registry with integrity hashes and there is no build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs no subprocesses and evaluates no generated or remote code."
+      },
+      {
+        "id": "network",
+        "summary": "The daemon side only calls the Workbench service on 127.0.0.1 and refuses redirects, the client loads images and videos only from https URLs or from data returned by Workbench."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-service",
+        "label": "Local Muse Workbench",
+        "summary": "Sends account actions, chat messages and attached files to a Muse Workbench service on the daemon host, and can turn Workbench MCP access on or off.",
+        "details": "index.server.ts fetches http://127.0.0.1:<MUSE_WORKBENCH_PORT or 3001> for /api/state, /api/accounts, /api/account-tools, /api/chat, /api/chat/media and /api/settings/mcp, with redirect: 'error'."
+      },
+      {
+        "id": "cap.uploads",
+        "label": "File attachments",
+        "summary": "Holds files chosen in Paseo Web in daemon memory for up to five minutes before passing them to Workbench.",
+        "details": "index.server.ts buffers chunks in a Map (at most 100 files and 120 MB, 30 MB per message) and drops them when the message is sent or the entry expires."
+      },
+      {
+        "id": "cap.external-links",
+        "label": "External links and media",
+        "summary": "Replies from Muse can show https images and videos and open https links in the browser.",
+        "details": "client/reply.tsx renders Part.url (validated as https:// in shared/chat.ts) with Image/video and openExternalUrl."
+      }
+    ]
+  }
+}

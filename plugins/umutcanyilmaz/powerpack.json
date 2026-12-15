@@ -1,0 +1,68 @@
+{
+  "id": "umutcanyilmaz/powerpack",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/UmutcanYilmaz/paseo-powerpack.git",
+    "commit": "3635840cf9219eb3077b28451ae34e927dcaebde"
+  },
+  "repository": {
+    "url": "https://github.com/UmutcanYilmaz/paseo-powerpack",
+    "commit": "3635840cf9219eb3077b28451ae34e927dcaebde"
+  },
+  "categories": [
+    "git",
+    "orchestration",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-07T19:49:39Z",
+  "submittedBy": "UmutcanYilmaz",
+  "publishedAt": "2026-12-14T08:10:53Z",
+  "reviewedAt": "2026-12-14T08:10:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4850",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Git tree inspected at pinned commit 3635840cf9219eb3077b28451ae34e927dcaebde, which matches tag v1.0.2."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Package lists only development dependencies, has no install or lifecycle scripts, and ships a pnpm lockfile."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source, no obfuscation detected."
+      },
+      {
+        "id": "destructive-actions",
+        "summary": "Forced PR branch reset runs only after explicit user confirmation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git and gh commands on the daemon host for checkpoints and the pull request inbox.",
+        "details": "server/exec.ts calls execCommand for git (with fsmonitor disabled) and gh without a shell; server/checkpoints.ts writes refs under refs/paseo-checkpoints/."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Paseo agents",
+        "summary": "Launches Paseo CLI runs for review agents and workflow stages, passing upstream stage output into later prompts.",
+        "details": "server/workflows.ts and server/prs.ts spawn the paseo binary (PASEO_BIN or common install paths) with the inherited environment."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace and project files",
+        "summary": "Scans project directories for Git repositories, creates sibling worktrees, and stores workflow run state in ~/.paseo/powerpack-workflows.json.",
+        "details": "server/pr-discovery.ts reads PASEO_PROJECTS_DIRS, ~/Projects and ~/projects one level deep."
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "meluon1/gemini-web",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/meluon1/paseo-gemini-web.git",
+    "commit": "3eb0152028e31d38311902dff8323ee2c6e99ca3"
+  },
+  "repository": {
+    "url": "https://github.com/meluon1/paseo-gemini-web",
+    "commit": "3eb0152028e31d38311902dff8323ee2c6e99ca3"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-14T22:01:34Z",
+  "submittedBy": "meluon1",
+  "publishedAt": "2026-12-14T22:01:34Z",
+  "reviewedAt": "2026-12-14T22:01:34Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5488",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 3eb0152028e31d38311902dff8323ee2c6e99ca3, which holds the manifest and entry files at the repository root."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the plugin ships its TypeScript sources and its lockfile only covers development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the separately installed agx tool and curl on the daemon host to sign in, send messages and read usage.",
+        "details": "server/accounts.ts runAgx calls execFile(agx, args) without a shell, with AGX_HOME set to a per-account folder and AGX_/GEMINI_ environment variables removed. server/usage.ts calls execFile(\"curl\", ...) with --proto =https and the request headers passed on stdin."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Browser sign-in cookies",
+        "summary": "Reads Google sign-in cookies from the Chrome profile you select and saves them in the plugin folder for the daemon user.",
+        "details": "agx login --chrome (server/accounts.ts connect and scanBrowserAccounts) writes cookie.txt and session_state.json under the plugin folder in the Paseo home with owner-only permissions. The cookie is only attached to requests to gemini.google.com in server/usage.ts."
+      },
+      {
+        "id": "cap.network",
+        "label": "Google Gemini requests",
+        "summary": "Sends your prompts to Google Gemini and reads usage from the Gemini web pages, plus public Google page assets.",
+        "details": "Prompts go through agx chat. server/usage.ts requests https://gemini.google.com and https://www.gstatic.com/bg3/boq-bard-web/islands/assets/ only. Codex forwarding is off by default and each request needs approval showing account, model and full text (server/approvals.ts)."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local history",
+        "summary": "Saves account settings and Gemini Web session history in the plugin folder and can delete them on request.",
+        "details": "server/provider.ts writes conversation files with mode 0600 under provider-sessions, and server/accounts.ts removes account folders on disconnect or remove."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lazy9sascha/p-999k.git",
-    "commit": "85b6bb452deac662d8f4e5f384d2cfbd7127a32d",
+    "commit": "1533d602eedb62c190a49cad0ea1db9276b5179e",
     "pluginPath": "plugins/paseo-p-999k"
   },
   "repository": {
     "url": "https://github.com/lazy9sascha/p-999k",
-    "commit": "85b6bb452deac662d8f4e5f384d2cfbd7127a32d"
+    "commit": "1533d602eedb62c190a49cad0ea1db9276b5179e"
   },
   "categories": [
     "orchestration",
@@ -17,17 +17,17 @@
   "submittedAt": "2026-12-02T08:55:13Z",
   "submittedBy": "lazy9sascha",
   "publishedAt": "2026-12-02T10:03:04Z",
-  "reviewedAt": "2026-12-09T21:00:00Z",
+  "reviewedAt": "2026-12-14T18:06:28Z",
   "listing": {
     "media": [
-      "https://cdn.jsdelivr.net/gh/lazy9sascha/p-999k@85b6bb452deac662d8f4e5f384d2cfbd7127a32d/plugins/paseo-p-999k/assets/demo.mp4",
-      "https://cdn.jsdelivr.net/gh/lazy9sascha/p-999k@85b6bb452deac662d8f4e5f384d2cfbd7127a32d/plugins/paseo-p-999k/assets/poster.png"
+      "https://cdn.jsdelivr.net/gh/lazy9sascha/p-999k@1533d602eedb62c190a49cad0ea1db9276b5179e/plugins/paseo-p-999k/assets/demo.mp4",
+      "https://cdn.jsdelivr.net/gh/lazy9sascha/p-999k@1533d602eedb62c190a49cad0ea1db9276b5179e/plugins/paseo-p-999k/assets/poster.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5086",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5309",
     "platforms": [
       "desktop",
       "web",
@@ -38,7 +38,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 85b6bb4 on main, under plugins/paseo-p-999k."
+        "summary": "Reviewed tree is pinned to commit 1533d60 on main, under plugins/paseo-p-999k."
       },
       {
         "id": "dependencies",
@@ -62,7 +62,7 @@
         "id": "cap.mcp",
         "label": "Agent tools",
         "summary": "Adds a local P-999K mailbox MCP server to agents opened after you turn attachment on.",
-        "details": "The agent.open.before hook in index.server.ts adds a stdio MCP server named p-999k that runs `<binary> stdio-mcp --home <hub> --mailbox <name> --bearer-file <file> [--peer <peer>]` with an argument array. An existing p-999k entry is left unchanged. Paths (a leading `~/` is expanded to the home folder) must resolve to absolute without `..`; mailbox and peer names are limited to lowercase letters, digits, `_`, `-` (and `.` for peer)."
+        "details": "The agent.open.before hook in index.server.ts adds a stdio MCP server named p-999k that runs `<binary> stdio-mcp --home <hub> --mailbox <name> --bearer-file <file> [--peer <peer>]` with an argument array. An existing p-999k entry is left unchanged. Paths (a leading `~/` is expanded to the home folder) must resolve to absolute without `..`; mailbox and peer names are limited to lowercase letters, digits and internal hyphens."
       },
       {
         "id": "cap.subprocesses",

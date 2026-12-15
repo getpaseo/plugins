@@ -8,4 +8,4 @@ Nx targets that come from Nx plugins cannot be read from files. **Load inferred 
 
 The plugin keeps your ten most recent tasks per workspace in a file in the Paseo data directory on the host. It makes no network requests of its own.
 
-It needs Paseo 0.15 or newer and a macOS or Linux host. Windows hosts show that they are not supported yet.
+It needs Paseo 0.19 or newer and a macOS or Linux host. Windows hosts show that they are not supported yet.

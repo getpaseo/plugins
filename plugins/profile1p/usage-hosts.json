@@ -1,0 +1,61 @@
+{
+  "id": "profile1p/usage-hosts",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/profile1p/paseo-usage-hosts.git",
+    "commit": "4ea5bc9e0d77e2989b90254f4fc8b8620dbe0ed1",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/profile1p/paseo-usage-hosts",
+    "commit": "4ea5bc9e0d77e2989b90254f4fc8b8620dbe0ed1"
+  },
+  "categories": [
+    "sidebar",
+    "extras"
+  ],
+  "submittedAt": "2026-12-15T18:03:20Z",
+  "submittedBy": "profile1p",
+  "publishedAt": "2026-12-15T18:03:20Z",
+  "reviewedAt": "2026-12-15T18:03:28Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5824",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the exact Git tree at the pinned commit (tag v0.1.0)."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source; no obfuscation or minified code."
+      },
+      {
+        "id": "install",
+        "summary": "No install, build or lifecycle scripts; all lockfile dependencies are development-only."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Multiple hosts",
+        "summary": "Reads provider usage from every connected Paseo host.",
+        "details": "client/data.ts calls getPaseoClient(serverId).providers.listUsage() for each online host; read-only."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local settings",
+        "summary": "Saves pin choices and ordering on the current device.",
+        "details": "shared/settings.ts defineSettings scope device; stores serverId/providerId/readingId only."
+      }
+    ]
+  }
+}

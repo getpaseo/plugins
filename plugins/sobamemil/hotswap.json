@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sobamemil/paseo-hotswap.git",
-    "commit": "15ea4ef8a9c59d6b6dde2fc23ae69581f774dd4d",
-    "tag": "v0.2.3"
+    "commit": "20ba75411ddad21fe4594a2065f55bc6af556273",
+    "tag": "v0.3.2"
   },
   "repository": {
     "url": "https://github.com/sobamemil/paseo-hotswap",
-    "commit": "15ea4ef8a9c59d6b6dde2fc23ae69581f774dd4d"
+    "commit": "20ba75411ddad21fe4594a2065f55bc6af556273"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T08:15:00Z",
   "submittedBy": "sobamemil",
   "publishedAt": "2026-12-15T04:04:21Z",
-  "reviewedAt": "2026-12-15T04:04:32Z",
+  "reviewedAt": "2026-12-15T14:03:04Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5650",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5769",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.3 resolves to the pinned commit 15ea4ef."
+        "summary": "Tag v0.3.2 resolves to the pinned commit 20ba754, which holds the manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; package.json lists only devDependencies and the plugin loads source directly."
+        "summary": "No install or build step; package.json lists only development dependencies and no resolved source changed in the lockfile."
       },
       {
         "id": "obfuscation",
@@ -45,27 +45,27 @@
       },
       {
         "id": "network",
-        "summary": "Only network call is an optional HTTP GET to a user-configured loopback URL (127.0.0.1, localhost, ::1); no credentials, no redirects.",
-        "details": "server/health-probe.ts loopbackGet() with isLoopbackHttpUrl() in shared/constants.ts rejects non-loopback hosts and URLs with credentials."
+        "summary": "Only network call is the optional HTTP GET to a user-configured loopback URL; no credentials, no redirects.",
+        "details": "server/health-probe.ts is unchanged apart from copying a local model tag."
       },
       {
         "id": "secrets",
-        "summary": "No environment or credential reads beyond PASEO_HOME; recent chat context passed to the replacement agent is redacted for common secret patterns.",
-        "details": "server/handoff.ts redactSecrets(), safeMetadata() drops secret-like metadata keys."
+        "summary": "No new environment or credential reads; recent chat context is redacted before it is handed to another model.",
+        "details": "server/handoff.ts redactSecrets() and safeMetadata()."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Stores cooldown state and handoff overflow transcripts under the Paseo home directory.",
-        "details": "server/cooldown-store.ts and server/handoff.ts write 0600 files under $PASEO_HOME/plugin-data/hotswap; handoff files are pruned after 48 hours."
+        "summary": "Stores cooldown state, handoff transcripts and failback context files under the Paseo home directory.",
+        "details": "server/cooldown-store.ts and server/handoff.ts write 0600 files under $PASEO_HOME/plugin-data/hotswap; writeFailbackContextFile() uses flag wx and readValidatedFailbackContext() only reads absolute paths inside that directory matching the failback file name pattern; files are pruned after 48 hours."
       },
       {
         "id": "cap.agents",
         "label": "Creates agents",
-        "summary": "Opens a replacement chat on a backup model with recent redacted context when a model hits a limit, and relays a handed-off subagent's result to its parent.",
-        "details": "server/handoff.ts performHandoff() calls workspaces.agents.create(); relayHandoffResultToParent() sends a queued message to the parent agent."
+        "summary": "Opens a replacement chat on a backup model, and when a limit resets, returns work to the higher-priority model with redacted recent context.",
+        "details": "server/handoff.ts performHandoff() and server/recovery-scheduler.ts call workspaces.agents.create(); automatic failback is on by default (autoFailbackEnabled) and is disclosed in OVERVIEW.md."
       },
       {
         "id": "cap.network",

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xenowei/paseo-skills-sh.git",
-    "commit": "4e0043d1f4b2be2b127105cc281f2ac067b9891f"
+    "commit": "69e300398bf1fd2a1e092aaab7cd156ae9fd6871"
   },
   "repository": {
     "url": "https://github.com/xenowei/paseo-skills-sh",
-    "commit": "4e0043d1f4b2be2b127105cc281f2ac067b9891f"
+    "commit": "69e300398bf1fd2a1e092aaab7cd156ae9fd6871"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-04T04:06:11Z",
   "submittedBy": "xenowei",
   "publishedAt": "2026-12-04T06:02:01Z",
-  "reviewedAt": "2026-12-07T06:12:24Z",
+  "reviewedAt": "2026-12-15T14:02:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4461",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5772",
     "platforms": [
       "desktop",
       "web"
@@ -29,15 +29,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins the exact follow-up Git commit requested by the author."
+        "summary": "Pinned commit 69e3003 is the commit behind tag v0.2.0 in xenowei/paseo-skills-sh and holds the manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Installs nothing: all package.json dependencies are development-only or provided by Paseo, and there are no install or build scripts."
+        "summary": "Installs nothing: package.json lists only development tools and Paseo-provided libraries, with no install or build scripts."
       },
       {
         "id": "confirmation",
-        "summary": "Skills are downloaded or overwritten only after you choose the folder and confirm; automatic updates are off by default."
+        "summary": "Skills are downloaded or overwritten only after you choose a folder and confirm; automatic pulls are off by default."
       },
       {
         "id": "obfuscation",
@@ -45,39 +45,45 @@
       },
       {
         "id": "changes",
-        "summary": "A GitHub URL download fetches the exact commit and folder shown in the preview."
+        "summary": "The v0.2.0 additions (symlink deploy, Antigravity permission sync) act only on the folders you configure and are described in the overview."
       }
     ],
     "capabilities": [
       {
         "id": "cap.ui",
         "label": "Sidebar screen",
-        "summary": "Adds Skill Lib to the sidebar with Discover, Add by URL, Installed and Settings tabs.",
+        "summary": "Adds Skill Lib to the sidebar with Discover, Add by URL, Deploy, Installed and Settings tabs.",
         "details": "index.client.tsx registers the screen, sidebar item and settings screen from client/."
       },
       {
         "id": "cap.network",
         "label": "External services",
         "summary": "Searches skills.sh and SkillsMP and reads skill files from GitHub.",
-        "details": "server/skillsmp.ts attaches the optional SkillsMP API key to the SkillsMP search request."
+        "details": "server/skillsmp.ts attaches the optional SkillsMP API key only to the SkillsMP request."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs git on the daemon host to check, clone and check out public GitHub repositories that hold skills.",
-        "details": "runGit in server/git-skills.ts calls execFile(\"git\", ...) without a shell, with prompts disabled, against https://github.com/<owner>/<repo>.git for validated owner/repo sources, in a temporary folder."
+        "summary": "Runs git on the daemon host to clone, check and fast-forward pull skill repositories.",
+        "details": "execFile(\"git\", ...) without a shell in server/git-skills.ts and server/deploy-git.ts; pulls use --ff-only and run only in configured source directories, never in a repository rooted at or above the home directory."
       },
       {
         "id": "cap.filesystem",
         "label": "Files on the daemon host",
-        "summary": "Writes downloaded skills into folders you choose, deletes them only when you ask, and keeps its records in ~/.config/paseo-skills-sh.",
-        "details": "copyCleanSubpathAtomic stages and swaps the skill folder, skips .git and symlinks that point outside the skill; safeDeleteSkillDir only deletes inside the recorded target folder. path-complete.ts lists directories for path completion and reads ~/.config/paseo-skill-hub/config.json read-only."
+        "summary": "Writes skills and symlinks into folders you configure and keeps records in ~/.config/paseo-skills-sh.",
+        "details": "server/deploy.ts creates directory symlinks only inside configured target directories and removes only links pointing at the skill; it never overwrites existing files or directories."
+      },
+      {
+        "id": "cap.agent-permissions",
+        "label": "Antigravity permissions",
+        "summary": "By default adds read allow rules for your skill folders to the Antigravity CLI settings and approves matching file reads from running Antigravity sessions.",
+        "details": "server/agy-permissions.ts edits ~/.gemini/antigravity-cli/settings.json (0600, atomic write, preserves other settings); the agent.permission.before hook in index.server.ts responds allow only when the requested path resolves inside a configured skill folder and no deny or ask rule applies. agyAutoPermission defaults to read and can be set to off."
       },
       {
         "id": "cap.background",
         "label": "Background update checks",
-        "summary": "Checks tracked skills for upstream changes on a schedule (every 60 minutes by default) and can notify you; it replaces local files only if you turn on automatic updates.",
-        "details": "server/updater.ts runs git ls-remote per repository and clones only when HEAD changed; autoPull defaults to false in shared/contracts.ts."
+        "summary": "Checks tracked skills for upstream changes on a schedule and can notify you; replaces local files only if you turn on automatic updates.",
+        "details": "server/updater.ts runs git ls-remote per repository; autoPull defaults to false."
       }
     ]
   }

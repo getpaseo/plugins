@@ -1,0 +1,64 @@
+{
+  "id": "chaaaron000/roster",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/chaaaron000/paseo-roster.git",
+    "commit": "1090d73e3bb389f823945b44c87cc89a915e9320"
+  },
+  "repository": {
+    "url": "https://github.com/chaaaron000/paseo-roster",
+    "commit": "1090d73e3bb389f823945b44c87cc89a915e9320"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-14T18:06:38Z",
+  "submittedBy": "chaaaron000",
+  "publishedAt": "2026-12-14T18:06:38Z",
+  "reviewedAt": "2026-12-14T18:06:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5341",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 1090d73 is the main HEAD at review time and was inspected at that exact tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Lockfile lists only registry.npmjs.org sources and the build runs npm ci --omit=dev --ignore-scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "media",
+        "summary": "Two English PNG screenshots in the manifest resolve with image/png."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Project files",
+        "summary": "Reads and writes .paseo/roster files (profiles, ensembles, workflow rules and run folders) inside the project.",
+        "details": "server/files.ts, server/ensemble-run.ts write via temp file and rename; runs are kept out of git with a .gitignore."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Starts several agents for an ensemble run and edits host agent profiles on user request.",
+        "details": "server/ensemble-service.ts, server/service.ts use the Paseo plugin SDK; no network or subprocess calls in the plugin code."
+      }
+    ]
+  }
+}

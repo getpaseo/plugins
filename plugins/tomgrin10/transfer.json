@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transfer",
-    "version": "3.2.1",
-    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.1.tgz",
-    "integrity": "sha512-Xmndaz4Q+lcD17CxfpKJvldujiwkK5OZNXFcMVQWr+7jzLMsCWNfGTsO0A3X3PMzxb/By7FxwhwFXmP1h+z6ag=="
+    "version": "3.2.2",
+    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.2.tgz",
+    "integrity": "sha512-3yqi9NRFCTh0mXPQjDUVR1orz2rztuiU6OUMy6OfDbkdvtwNSpf7LU5vSRo91UebOMdATpynhOxG23A7a9bcXg=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transfer",
-    "commit": "bb70a2dec5b1526d3dabeeffd190601c0a89ca9a"
+    "commit": "6a7a3b4795cc2a77336e3c66fbca3cf075bc424c"
   },
   "categories": [
     "orchestration"

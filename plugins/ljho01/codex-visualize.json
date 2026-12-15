@@ -1,0 +1,65 @@
+{
+  "id": "ljho01/codex-visualize",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ljho01/paseo-codex-visualize.git",
+    "commit": "05595b0d9c3344cda7bcb6aa1e2d403f4ed3afa0"
+  },
+  "repository": {
+    "url": "https://github.com/ljho01/paseo-codex-visualize",
+    "commit": "05595b0d9c3344cda7bcb6aa1e2d403f4ed3afa0"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-15T12:36:39Z",
+  "submittedBy": "ljho01",
+  "publishedAt": "2026-12-15T20:03:08Z",
+  "reviewedAt": "2026-12-15T20:03:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5834",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 05595b0 is the head of the author repository main branch at review time."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies and no install or build script runs; only host-provided and development-only packages are listed."
+      },
+      {
+        "id": "widget-sandbox",
+        "summary": "Generated HTML runs in a script-only sandboxed iframe with a content security policy that blocks network and external resources."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-prompt",
+        "label": "System prompt",
+        "summary": "Adds instructions to interactive agent system prompts so they write HTML charts into a per-agent folder.",
+        "details": "index.server.ts appends instructions on agent.open.before for interactive, non-background agents."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads generated HTML files (up to 1 MB) from ~/.paseo/visualizations/<agent-id>/ on the daemon host.",
+        "details": "index.server.ts opens with O_NOFOLLOW, requires the file in the agent directory, a .html extension and a single hard link."
+      },
+      {
+        "id": "cap.widget-actions",
+        "label": "Widget actions",
+        "summary": "Charts can ask to open an HTTP(S) link or send a follow-up prompt to the same agent, each after a confirmation dialog.",
+        "details": "client/widget-card.tsx uses window.confirm before sending prompts or opening links; state up to 16 KiB is saved to browser localStorage."
+      }
+    ]
+  }
+}

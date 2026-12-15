@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/spacedock-dev/paseo-safehouse.git",
-    "commit": "d7217b5691171b8e8d2e715e35073f05f0511e17",
-    "tag": "v0.5.2"
+    "commit": "57d7aeacb3062af7a31dff2d64e99258bff0f595",
+    "tag": "v0.6.0"
   },
   "repository": {
     "url": "https://github.com/spacedock-dev/paseo-safehouse",
-    "commit": "d7217b5691171b8e8d2e715e35073f05f0511e17"
+    "commit": "57d7aeacb3062af7a31dff2d64e99258bff0f595"
   },
   "categories": [
     "providers",
@@ -16,5 +16,47 @@
   ],
   "submittedAt": "2026-11-11T08:01:35Z",
   "publishedAt": "2026-11-11T08:01:35Z",
-  "reviewedAt": "2026-12-01T00:04:47Z"
+  "reviewedAt": "2026-12-15T06:05:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5682",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit 57d7aea is what tag v0.6.0 resolves to on the source repository, and the tree has no submodules."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No build or install command; package.json lists only development dependencies and the lockfile's resolved sources are unchanged from 0.5.2."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or encoded code."
+      },
+      {
+        "id": "changes",
+        "summary": "Replaces generated Safehouse provider IDs with wrapping of the native Claude, Codex and Pi launches; no new network destinations, downloads or credential reads.",
+        "details": "Compared 0.5.2 and 0.6.0. server/launch.ts keeps a single launcher that only runs a prepared snapshot under the agent-safehouse binary; server/setup.ts and server/providers.ts drop the derived-provider bootstrap; index.server.ts reads a per-agent route record under the plugin's own state directory."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Launches the user's coding agent under the agent-safehouse sandbox binary on the daemon Mac.",
+        "details": "server/launch.ts renders a /bin/sh launcher that runs the safehouse binary found on PATH with a generated sandbox profile; the harness command is the one Paseo supplies."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files",
+        "summary": "Writes sandbox profiles, launchers and per-agent route records under its own Safehouse state directory.",
+        "details": "server/setup.ts and index.server.ts write under the Safehouse state root with atomic writes; it reads the daemon's Paseo configuration to learn provider settings."
+      }
+    ]
+  }
 }

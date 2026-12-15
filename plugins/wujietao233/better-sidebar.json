@@ -1,0 +1,64 @@
+{
+  "id": "wujietao233/better-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wujietao233/paseo-better-sidebar.git",
+    "commit": "a462009cbb2968fb57ec32c176a88ec96125c6ef"
+  },
+  "repository": {
+    "url": "https://github.com/wujietao233/paseo-better-sidebar",
+    "commit": "a462009cbb2968fb57ec32c176a88ec96125c6ef"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-14T16:07:30Z",
+  "submittedBy": "wujietao233",
+  "publishedAt": "2026-12-14T16:07:30Z",
+  "reviewedAt": "2026-12-14T16:07:30Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5228",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The exact Git commit contains the manifest, server and client entries, overview and screenshot."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Preparation is npm ci with lifecycle scripts disabled against a lockfile that resolves only to registry.npmjs.org with integrity hashes."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests; conversation data stays local."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local session files",
+        "summary": "Reads local Codex, DeepSeek Harness and OpenCode session records to show real reply times.",
+        "details": "server/saved-reply.ts, codex-reply.ts, dsh.ts, opencode-reply.ts read agent JSON and provider session files under the provider home directories (CODEX_HOME, DSH_HOME, XDG_DATA_HOME or defaults)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Workspace move (Windows desktop)",
+        "summary": "After the user confirms a move, restarts Paseo and rewrites the workspace index with a backup.",
+        "details": "server/move.ts spawns tools/workspace-move.cjs, which runs tools/restart-and-move.ps1 (fixed PowerShell arguments, no shell string). The script closes the verified desktop and daemon, backs up projects/workspaces.json, sets the workspace projectId, and relaunches Paseo. Limited to Windows, a desktop-managed local host and non-git directory projects."
+      }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/wujietao233/paseo-better-sidebar/a462009cbb2968fb57ec32c176a88ec96125c6ef/assets/sidebar-en.png"
+    ]
+  }
+}

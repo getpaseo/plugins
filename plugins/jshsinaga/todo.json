@@ -1,0 +1,66 @@
+{
+  "id": "jshsinaga/todo",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jshsinaga/paseo-todo-plugin.git",
+    "commit": "e6f2ee99e55fc2040eaeabb324d749c9afa4b7bf"
+  },
+  "repository": {
+    "url": "https://github.com/jshsinaga/paseo-todo-plugin",
+    "commit": "e6f2ee99e55fc2040eaeabb324d749c9afa4b7bf"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T11:08:41Z",
+  "submittedBy": "jshsinaga",
+  "publishedAt": "2026-12-14T08:10:38Z",
+  "reviewedAt": "2026-12-14T08:10:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4805",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit e6f2ee99 exists on the source repository and its tree was inspected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and a lockfile, and the code imports Paseo host modules, zod and React."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "No outbound network requests, subprocesses, eval or dynamic code loading."
+      },
+      {
+        "id": "permissions",
+        "summary": "Automatic approval is limited to the exact names mcp__paseo__todo_write and paseo.todo_write on agents the plugin attached the tool to; OpenCode requests go to Paseo's normal prompt."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.permissions",
+        "label": "Approves its own tool",
+        "summary": "Answers permission requests for its own todo_write tool on Claude Code and Codex without asking you.",
+        "details": "index.server.ts hooks agent.permission.before and calls respondToPermission allow only when server/todo-server.ts shouldAutoAllow passes: agent attached by this plugin, request kind tool, and an exact name match in shared/todo.ts OWNED_TOOL_NAMES."
+      },
+      {
+        "id": "cap.timeline",
+        "label": "Writes todo boxes to the chat",
+        "summary": "Appends a todo list row to the agent timeline and adds a short instruction to the agent's system prompt.",
+        "details": "server/todo-server.ts calls timeline.append with a plugin row and attach() appends TODO_SYSTEM_PROMPT; lists are limited by MAX_LIST_BYTES."
+      }
+    ]
+  }
+}

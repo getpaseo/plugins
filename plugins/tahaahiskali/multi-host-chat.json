@@ -1,0 +1,67 @@
+{
+  "id": "tahaahiskali/multi-host-chat",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/tahaahiskali/paseo-multi-host-chat.git",
+    "commit": "bf0812c93d93fabad76a25932270feab78d298d6"
+  },
+  "repository": {
+    "url": "https://github.com/tahaahiskali/paseo-multi-host-chat",
+    "commit": "bf0812c93d93fabad76a25932270feab78d298d6"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-14T16:07:29Z",
+  "submittedBy": "tahaahiskali",
+  "publishedAt": "2026-12-14T16:07:29Z",
+  "reviewedAt": "2026-12-14T16:07:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5225",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned commit bf0812c matches the v0.9.0 tag and the submitted release."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscation."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step; devDependencies only, lockfile with integrity hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.host-messaging",
+        "label": "Sends messages to connected hosts",
+        "summary": "Sends user-confirmed messages and pipeline handoffs to selected chats through existing Paseo connections.",
+        "details": "client/broadcast.ts, client/pipeline.ts; the review screen lists recipients before starting."
+      },
+      {
+        "id": "cap.local-storage",
+        "label": "Local recovery storage",
+        "summary": "Optionally keeps a passphrase-encrypted copy of drafts and tasks in the browser's IndexedDB.",
+        "details": "client/journal.ts, client/vault.ts (PBKDF2 600000 iterations, AES-GCM)."
+      },
+      {
+        "id": "cap.file-export",
+        "label": "Exports and attachments",
+        "summary": "Exports comparisons as Markdown or via the print dialog and attaches user-chosen text or image files to group sends.",
+        "details": "client/comparison.ts, client/images.ts."
+      }
+    ]
+  }
+}

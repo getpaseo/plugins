@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/laoyu103/paseo-custom-provider.git",
-    "commit": "0059461fd2309357713f74e4d7b5c225a40bc9b4"
+    "commit": "d9e380be168aeb0e5b6312b3b70e28239ed820e1"
   },
   "repository": {
     "url": "https://github.com/laoyu103/paseo-custom-provider",
-    "commit": "0059461fd2309357713f74e4d7b5c225a40bc9b4"
+    "commit": "d9e380be168aeb0e5b6312b3b70e28239ed820e1"
   },
   "categories": [
     "providers",
@@ -16,14 +16,14 @@
   "submittedAt": "2026-12-09T08:33:01Z",
   "submittedBy": "laoyu103",
   "publishedAt": "2026-12-09T20:08:49Z",
-  "reviewedAt": "2026-12-09T20:08:49Z",
+  "reviewedAt": "2026-12-14T16:20:00Z",
   "listing": {
     "description": "Add and manage third-party model providers from a form, test the connection, pick models and use them like built-in providers."
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5082",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5193",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 0059461 on main."
+        "summary": "Reviewed tree is pinned to commit d9e380b on main."
       },
       {
         "id": "dependencies",
@@ -59,8 +59,8 @@
       {
         "id": "cap.network",
         "label": "Requests to your provider services",
-        "summary": "Sends connection tests and optional balance queries from the daemon to the addresses you configure.",
-        "details": "server/connection-test.ts and server/usage-runner.ts; server/safe-fetch.ts follows redirects only within the first request's origin."
+        "summary": "Sends connection tests and optional balance queries from the daemon to the addresses you configure, and downloads the public models.dev catalog (at most daily) to prefill model limits.",
+        "details": "server/connection-test.ts and server/usage-runner.ts; server/safe-fetch.ts follows redirects only within the first request's origin. server/models-dev.ts GETs https://models.dev/api.json with no user data and matches models locally."
       },
       {
         "id": "cap.subprocesses",

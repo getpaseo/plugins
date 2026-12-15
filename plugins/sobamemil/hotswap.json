@@ -1,0 +1,78 @@
+{
+  "id": "sobamemil/hotswap",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/sobamemil/paseo-hotswap.git",
+    "commit": "15ea4ef8a9c59d6b6dde2fc23ae69581f774dd4d",
+    "tag": "v0.2.3"
+  },
+  "repository": {
+    "url": "https://github.com/sobamemil/paseo-hotswap",
+    "commit": "15ea4ef8a9c59d6b6dde2fc23ae69581f774dd4d"
+  },
+  "categories": [
+    "providers",
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T08:15:00Z",
+  "submittedBy": "sobamemil",
+  "publishedAt": "2026-12-15T04:04:21Z",
+  "reviewedAt": "2026-12-15T04:04:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5650",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.2.3 resolves to the pinned commit 15ea4ef."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json lists only devDependencies and the plugin loads source directly."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no bundled or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Only network call is an optional HTTP GET to a user-configured loopback URL (127.0.0.1, localhost, ::1); no credentials, no redirects.",
+        "details": "server/health-probe.ts loopbackGet() with isLoopbackHttpUrl() in shared/constants.ts rejects non-loopback hosts and URLs with credentials."
+      },
+      {
+        "id": "secrets",
+        "summary": "No environment or credential reads beyond PASEO_HOME; recent chat context passed to the replacement agent is redacted for common secret patterns.",
+        "details": "server/handoff.ts redactSecrets(), safeMetadata() drops secret-like metadata keys."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores cooldown state and handoff overflow transcripts under the Paseo home directory.",
+        "details": "server/cooldown-store.ts and server/handoff.ts write 0600 files under $PASEO_HOME/plugin-data/hotswap; handoff files are pruned after 48 hours."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Creates agents",
+        "summary": "Opens a replacement chat on a backup model with recent redacted context when a model hits a limit, and relays a handed-off subagent's result to its parent.",
+        "details": "server/handoff.ts performHandoff() calls workspaces.agents.create(); relayHandoffResultToParent() sends a queued message to the parent agent."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local network",
+        "summary": "Optionally checks user-configured loopback health URLs for local model servers.",
+        "details": "server/health-probe.ts via node:http get, loopback only."
+      }
+    ]
+  }
+}

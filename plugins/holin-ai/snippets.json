@@ -1,0 +1,78 @@
+{
+  "id": "holin-ai/snippets",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Holin-ai/paseo-snippets.git",
+    "commit": "a4037c311de8ce2364a13aee7b8800dcf8455558"
+  },
+  "repository": {
+    "url": "https://github.com/Holin-ai/paseo-snippets",
+    "commit": "a4037c311de8ce2364a13aee7b8800dcf8455558"
+  },
+  "categories": [
+    "sidebar",
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T11:00:06Z",
+  "submittedBy": "Holin-ai",
+  "publishedAt": "2026-12-15T06:04:26Z",
+  "reviewedAt": "2026-12-15T06:04:45Z",
+  "listing": {
+    "name": "Paseo Snippets",
+    "description": "Save reusable commands and agent prompts, fill in variables, and send or paste them into the current agent or terminal.",
+    "media": [
+      "https://raw.githubusercontent.com/Holin-ai/paseo-snippets/a4037c311de8ce2364a13aee7b8800dcf8455558/assets/desktop.png",
+      "https://raw.githubusercontent.com/Holin-ai/paseo-snippets/a4037c311de8ce2364a13aee7b8800dcf8455558/assets/mobile.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5664",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "language",
+        "summary": "The interface, README and screenshots are Chinese only; the English description and overview were written during review."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Listing pins the exact reviewed Git commit of the default branch."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only development dependencies, a lockfile, and no install or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      },
+      {
+        "id": "execution",
+        "summary": "No subprocesses, eval or remote code; the plugin makes no network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Stores snippets",
+        "summary": "Reads and writes one snippets file in the plugin data directory on the daemon host.",
+        "details": "server/store.ts writes snippets.json under $PASEO_HOME/plugin-data/paseo-snippets/ with mode 0600 via a temporary file and rename."
+      },
+      {
+        "id": "cap.terminal-input",
+        "label": "Sends text to agents and terminals",
+        "summary": "Sends a snippet you choose to the selected agent or writes it to the selected terminal, optionally pressing Enter.",
+        "details": "client/target-actions.ts calls terminal.write and terminal.sendKeys([\"Enter\"]) after checking the target is still visible in the current workspace."
+      }
+    ]
+  }
+}

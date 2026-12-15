@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JuanRdBO/paseo-workstream-sidebar.git",
-    "commit": "1325491befc03dea3dae078c217f211665178dd6",
-    "tag": "v1.0.9"
+    "commit": "b0504514e238739116b92e986dce287857c6e6a4",
+    "tag": "v1.0.11"
   },
   "repository": {
     "url": "https://github.com/JuanRdBO/paseo-workstream-sidebar",
-    "commit": "1325491befc03dea3dae078c217f211665178dd6"
+    "commit": "b0504514e238739116b92e986dce287857c6e6a4"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-08T08:10:52Z",
   "submittedBy": "JuanRdBO",
   "publishedAt": "2026-12-08T08:10:52Z",
-  "reviewedAt": "2026-12-10T02:03:27Z",
+  "reviewedAt": "2026-12-14T20:13:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5154",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5385",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit is the one tagged v1.0.9 and contains the manifest and entry files."
+        "summary": "The pinned commit is the one tagged v1.0.11 and contains the manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies and no install or build commands."
+        "summary": "No production dependencies and no install or build commands, the lockfile only lists development dependencies."
       },
       {
         "id": "obfuscation",
-        "summary": "No obfuscation detected; the source is readable TypeScript."
+        "summary": "No obfuscation detected, the source is readable TypeScript."
       },
       {
         "id": "network",
         "summary": "The plugin makes no network requests."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with v1.0.9, the server code is unchanged and the client adds project and pin drag ordering and an archive dialog fix."
       }
     ],
     "capabilities": [
@@ -63,7 +67,7 @@
       {
         "id": "cap.workspace-changes",
         "label": "Workspace metadata",
-        "summary": "Stores group and dismissal info in workspace metadata and can rename or archive workspaces when you choose.",
+        "summary": "Stores group, dismissal and project order info in plugin and workspace metadata, and can rename, pin or archive workspaces when you choose.",
         "details": "Actions start from the sidebar context menu."
       },
       {

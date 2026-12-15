@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jinolacson/paseo-clickup-tasks.git",
-    "commit": "32fac42dc4bc4a72e2f89525ad7aa11f87223c30"
+    "commit": "f2527992a7057d2bf512efd33a8e9ff35fddb1ce"
   },
   "repository": {
     "url": "https://github.com/jinolacson/paseo-clickup-tasks",
-    "commit": "32fac42dc4bc4a72e2f89525ad7aa11f87223c30"
+    "commit": "f2527992a7057d2bf512efd33a8e9ff35fddb1ce"
   },
   "categories": [
     "sidebar",
@@ -16,20 +16,26 @@
   "submittedAt": "2026-12-14T06:01:56Z",
   "submittedBy": "jinolacson",
   "publishedAt": "2026-12-14T06:01:56Z",
-  "reviewedAt": "2026-12-14T06:01:56Z",
+  "reviewedAt": "2026-12-15T06:10:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4973",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5674",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The record pins commit 32fac42 of the author repository, which is the current main commit named in the author comment."
+        "summary": "The record pins commit f252799 of the author repository, the commit the submission asked for and the current main commit."
       },
       {
         "id": "dependencies",
-        "summary": "package.json lists only development and host-provided dependencies, has no install or lifecycle scripts, and package-lock.json resolves every entry from registry.npmjs.org."
+        "summary": "package.json and package-lock.json are unchanged from the previously reviewed version: no install or lifecycle scripts, and every lockfile entry resolves from registry.npmjs.org."
       },
       {
         "id": "obfuscation",
@@ -40,8 +46,14 @@
       {
         "id": "cap.network",
         "label": "ClickUp API requests",
-        "summary": "Sends your ClickUp personal token to api.clickup.com to read lists, tasks and comments.",
-        "details": "server/clickup.ts sets the Authorization header on fetch to https://api.clickup.com/api/v2 only. All calls are GET requests."
+        "summary": "Sends your ClickUp personal token to api.clickup.com to read lists, tasks and comments, and to change a task's status when you pick one.",
+        "details": "server/clickup.ts sets the Authorization header on fetch to https://api.clickup.com/api/v2 only. Reads are GET; updateTaskStatus sends PUT /task/{id} with {status}, only after the user taps a status in the task detail."
+      },
+      {
+        "id": "cap.writes",
+        "label": "Changes ClickUp task status",
+        "summary": "Writes to ClickUp: changes a task's status when you choose one in task detail.",
+        "details": "client/tasks.tsx StatusPicker calls updateTaskStatusRpc on press; the task id is URL-encoded and the status comes from the list's own status options. No other writes exist."
       },
       {
         "id": "cap.media",

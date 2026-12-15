@@ -1,0 +1,64 @@
+{
+  "id": "r3isilva/heartbeat-quota-summary",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/R3ISilva/heartbeat-quota-summary.git",
+    "commit": "1fdf27a5db08174cd98b68f068966fbdaab555a2"
+  },
+  "repository": {
+    "url": "https://github.com/R3ISilva/heartbeat-quota-summary",
+    "commit": "1fdf27a5db08174cd98b68f068966fbdaab555a2"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T08:00:40Z",
+  "submittedBy": "R3ISilva",
+  "publishedAt": "2026-12-15T08:00:40Z",
+  "reviewedAt": "2026-12-15T08:00:55Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5694",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned Git commit exists on the declared remote and the repository root holds paseo-plugin.json."
+      },
+      {
+        "id": "install",
+        "summary": "No build step; package.json lists only development and host-provided dependencies, so nothing is installed."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "About 450 lines of readable TypeScript, no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI on the daemon host to read an agent's quota and send the heartbeat prompt.",
+        "details": "server/paseo.ts calls execFile(process.env.PASEO_CLI || \"paseo\", [...args, \"--home\", home, \"--json\"]) without a shell, with usage ls, agent inspect and agent send."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin state files",
+        "summary": "Writes its scheduling progress under the daemon home and a temporary prompt file.",
+        "details": "index.server.ts writes <daemon home>/heartbeat-quota-summary/progress.json (mode 0600); server/paseo.ts writes the prompt to a mkdtemp file in the OS temp dir and removes it after sending."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent prompts",
+        "summary": "Sends the configured heartbeat prompt to one configured agent on a schedule.",
+        "details": "Prompt, agent ID, interval and optional daemon home come from the plugin settings in shared/heartbeat.ts."
+      }
+    ]
+  }
+}

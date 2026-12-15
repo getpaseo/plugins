@@ -1,0 +1,65 @@
+{
+  "id": "xzm941012/chatgpt-theme",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/xzm941012/paseo-chatgpt-theme.git",
+    "commit": "40e863c0f15979c059b49a2526a94c2481361ad5"
+  },
+  "repository": {
+    "url": "https://github.com/xzm941012/paseo-chatgpt-theme",
+    "commit": "40e863c0f15979c059b49a2526a94c2481361ad5"
+  },
+  "categories": [
+    "themes",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-14T12:47:40Z",
+  "submittedBy": "xzm941012",
+  "publishedAt": "2026-12-15T06:02:56Z",
+  "reviewedAt": "2026-12-15T06:02:56Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5672",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "language",
+        "summary": "Long-press chat actions and plugin settings screens are in Chinese only; the main sidebar and themes support English and Chinese."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The record pins commit 40e863c of the author repository, the current main commit at review."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The build is `npm ci --omit=dev --ignore-scripts`; package-lock.json resolves all 11 packages from registry.npmjs.org with integrity hashes and there are no lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or minified code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-host",
+        "label": "Local Paseo connection",
+        "summary": "For rename, read-status and label actions the server connects to the local Paseo daemon on loopback.",
+        "details": "index.server.ts reads $PASEO_HOME/paseo.pid, accepts only a 127.0.0.1:<port> listen address, connects with createLeanHostClient and calls updateAgent, clearWorkspaceAttention, markWorkspaceUnread or listWorkspaceLabels. The endpoint is never taken from the UI."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Conversation changes",
+        "summary": "Pins, renames and archives conversations when you choose those actions in the sidebar.",
+        "details": "client/actions.tsx calls paseo.agents.ref(...).setMetadata/archive and paseo.workspaces.ref(...).setPinned after an explicit tap; archive asks for confirmation."
+      }
+    ]
+  }
+}

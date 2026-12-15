@@ -1,0 +1,59 @@
+{
+  "id": "nobles92ts-ship-it/session-deck",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/nobles92ts-ship-it/session-deck.git",
+    "commit": "4ea04011086cd5ba204e3e9ad295eb7929832c3c",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/nobles92ts-ship-it/session-deck",
+    "commit": "4ea04011086cd5ba204e3e9ad295eb7929832c3c"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T12:23:09Z",
+  "submittedBy": "nobles92ts-ship-it",
+  "publishedAt": "2026-12-15T18:03:01Z",
+  "reviewedAt": "2026-12-15T18:03:01Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5831",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.1.0 resolves to the pinned commit 4ea0401 on the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build or install step; the lockfile covers development tooling only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source (about 1,500 lines); no obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Saved layout",
+        "summary": "Stores your decks (session, workspace and host references, titles and resized custom images) in host-scoped plugin settings.",
+        "details": "index.server.ts registers shared/preferences.ts with defineSettings (scope host)."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Shows chats from every connected host using the Paseo AgentChat component.",
+        "details": "client/screen.tsx renders AgentChat with the item hostId; no direct network calls in plugin code."
+      }
+    ]
+  }
+}

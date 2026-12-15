@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NeXTzhao/paseo-pdf-translate.git",
-    "commit": "9ec0b19028ad20f5d905fc7fbd980a85fed0f7dd",
-    "tag": "v0.1.0"
+    "commit": "277f69feeb6209ce15e40222c269f5cab5f3a1cb",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/NeXTzhao/paseo-pdf-translate",
-    "commit": "9ec0b19028ad20f5d905fc7fbd980a85fed0f7dd"
+    "commit": "277f69feeb6209ce15e40222c269f5cab5f3a1cb"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T12:03:55Z",
   "submittedBy": "NeXTzhao",
   "publishedAt": "2026-12-14T12:03:55Z",
-  "reviewedAt": "2026-12-14T12:03:55Z",
+  "reviewedAt": "2026-12-15T08:00:59Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5040",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5688",
     "platforms": [
       "desktop",
       "web"
@@ -31,15 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.1.0 resolves to the pinned commit 9ec0b19."
+        "summary": "Tag v0.2.0 resolves to the pinned commit 277f69f."
       },
       {
         "id": "dependencies",
-        "summary": "One runtime dependency (pdfjs-dist 6.4.299) installs from package-lock.json with npm ci --omit=dev --ignore-scripts, all resolved from registry.npmjs.org with integrity hashes."
+        "summary": "Dependencies are unchanged from v0.1.0: pdfjs-dist 6.4.299 from package-lock.json; only the version string changed in the lockfile."
       },
       {
         "id": "build",
-        "summary": "The build step only embeds files from pdfjs-dist into server/generated and writes nothing outside the plugin directory."
+        "summary": "Build commands are unchanged and only embed pdfjs-dist files into server/generated."
       },
       {
         "id": "obfuscation",
@@ -50,14 +50,20 @@
       {
         "id": "cap.network",
         "label": "Translation requests",
-        "summary": "Sends selected text (up to 800 characters) to Google Translate when the user turns on selection translation.",
-        "details": "server/translate.ts fetches https://translate.googleapis.com/translate_a/single with the selected text only, redirect: error, 8s timeout; the switch is off each time a file tab opens."
+        "summary": "Sends text you submit in the sidebar box, or selected PDF text when selection translation is on, to Google Translate.",
+        "details": "server/translate.ts fetches https://translate.google.com.hk/translate_a/t with the text only (max 800 characters), redirect: error, 8s timeout; sidebar text is sent only on submit."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies or pastes text in the translation input when you use its right-click menu or copy button.",
+        "details": "client/web/translation-input.tsx calls navigator.clipboard.writeText/readText from user-initiated menu actions."
       },
       {
         "id": "cap.dynamic-import",
         "label": "Embedded PDF.js runtime",
         "summary": "Loads the bundled PDF.js modules from blob URLs in the web viewer.",
-        "details": "client/web/runtime.ts imports blob URLs built from pdfjs-dist sources that server/generated/pdfjs-assets.js serves; no remote code is fetched."
+        "details": "client/web/runtime.ts imports blob URLs built from pdfjs-dist sources served by server/generated/pdfjs-assets.js; no remote code is fetched."
       }
     ]
   }

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/haoyuqi/paseo-notify.git",
-    "commit": "33ecc0eccfcd90b5da17c3f01a4234e91ca23567"
+    "commit": "23ca96ec58b684e21ffaf71e7ed0065475eaea38",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/haoyuqi/paseo-notify",
-    "commit": "33ecc0eccfcd90b5da17c3f01a4234e91ca23567"
+    "commit": "23ca96ec58b684e21ffaf71e7ed0065475eaea38"
   },
   "categories": [
     "utils"

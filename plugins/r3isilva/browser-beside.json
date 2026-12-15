@@ -1,0 +1,51 @@
+{
+  "id": "r3isilva/browser-beside",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/R3ISilva/paseo-browser-beside.git",
+    "commit": "d8d35d8f3072f29f6a0154e6955bb6fd9bee9f2b"
+  },
+  "repository": {
+    "url": "https://github.com/R3ISilva/paseo-browser-beside",
+    "commit": "d8d35d8f3072f29f6a0154e6955bb6fd9bee9f2b"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-14T18:08:13Z",
+  "submittedBy": "R3ISilva",
+  "publishedAt": "2026-12-14T18:08:13Z",
+  "reviewedAt": "2026-12-14T18:08:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned Git commit exists on the declared remote and the repository root holds paseo-plugin.json."
+      },
+      {
+        "id": "install",
+        "summary": "No build step and no runtime dependencies, so nothing is installed."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "About 120 lines of readable TypeScript, no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.layout",
+        "label": "Workspace layout",
+        "summary": "Moves browser tabs that an agent opens into a pane beside the chat on windows at least 2400 pixels wide.",
+        "details": "watchLayout in client/beside.ts subscribes to each workspace layout and calls layout.move and layout.focus; index.client.tsx lists workspaces through the app's Paseo connection."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5359"
+  }
+}

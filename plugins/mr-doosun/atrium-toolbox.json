@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "8f6b8242aa0a18b95c72ff8f01c7265e276966ab",
+    "commit": "edf84e84e00bcd68b204c7af2abb36401ee38c5a",
     "pluginPath": "plugins/atrium-toolbox",
-    "tag": "atrium-toolbox-v0.1.0"
+    "tag": "atrium-toolbox-v0.1.2"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "8f6b8242aa0a18b95c72ff8f01c7265e276966ab"
+    "commit": "edf84e84e00bcd68b204c7af2abb36401ee38c5a"
   },
   "categories": [
     "utils"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-06T22:59:56Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-12-07T00:03:04Z",
-  "reviewedAt": "2026-12-07T00:03:04Z",
+  "reviewedAt": "2026-12-15T00:02:45Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4707",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5547",
     "platforms": [
       "desktop",
       "web"
@@ -35,6 +35,10 @@
       {
         "id": "dependencies",
         "summary": "The plugin declares no dependencies or build commands."
+      },
+      {
+        "id": "bump-diff",
+        "summary": "Compared v0.1.0 and v0.1.2: the code changes are client-side keyboard handling and documentation."
       }
     ],
     "capabilities": [

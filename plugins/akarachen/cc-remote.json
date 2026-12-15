@@ -1,0 +1,66 @@
+{
+  "id": "akarachen/cc-remote",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/AkaraChen/cc-remote.git",
+    "commit": "95f5d792534bdbe20a57794645a95394b81adff2",
+    "pluginPath": "paseo-plugin"
+  },
+  "repository": {
+    "url": "https://github.com/AkaraChen/cc-remote",
+    "commit": "95f5d792534bdbe20a57794645a95394b81adff2"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-14T22:03:08Z",
+  "submittedBy": "AkaraChen",
+  "publishedAt": "2026-12-14T22:03:08Z",
+  "reviewedAt": "2026-12-14T22:03:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5490",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 95f5d792534bdbe20a57794645a95394b81adff2, and the paseo-plugin path holds the manifest, entry files and OVERVIEW.md."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the plugin ships its TypeScript sources and its lockfile only covers development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the separately installed cc-remote executable on the daemon host, which connects to your server over ssh.",
+        "details": "server/launch.ts spawn() and execFile() run the configured executable (default cc-remote) with --host and no shell, and set CC_REMOTE_SSH from the ssh command setting. The Check button runs cc-remote doctor with a 60 second timeout."
+      },
+      {
+        "id": "cap.network",
+        "label": "Remote host connection",
+        "summary": "The cc-remote tool connects to the ssh host you configure, the plugin itself makes no network requests.",
+        "details": "The plugin passes the host from Settings, $CC_REMOTE_HOST or ~/.config/cc-remote/host to cc-remote. It contains no fetch or socket code."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Settings and host file lookup",
+        "summary": "Checks for ~/.config/cc-remote/host and ~/.local/bin and ~/.bun/bin on PATH to find the host and executable.",
+        "details": "requireHost in server/launch.ts calls existsSync on the host file and reads no file contents. launch() passes the daemon environment to cc-remote."
+      }
+    ]
+  }
+}

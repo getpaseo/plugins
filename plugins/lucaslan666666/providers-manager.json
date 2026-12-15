@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/LucasLan666666/paseo-providers-manager.git",
-    "commit": "71c863d5570e56eed91a64b4379c5e34f8a4a7e5",
-    "tag": "v0.2.2"
+    "commit": "028ea9a382d40885b36e4ab6dba77b94c8a6cf1e",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/LucasLan666666/paseo-providers-manager",
-    "commit": "71c863d5570e56eed91a64b4379c5e34f8a4a7e5"
+    "commit": "028ea9a382d40885b36e4ab6dba77b94c8a6cf1e"
   },
   "categories": [
     "providers"
@@ -16,23 +16,23 @@
   "submittedAt": "2026-11-26T04:36:13Z",
   "submittedBy": "LucasLan666666",
   "publishedAt": "2026-11-26T08:03:42Z",
-  "reviewedAt": "2026-12-12T20:40:00Z",
+  "reviewedAt": "2026-12-15T06:03:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5460",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5662",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.2.2 tag resolves to the pinned commit 71c863d on the declared remote."
+        "summary": "The v0.3.0 tag resolves to the pinned commit 028ea9a on the declared remote."
       },
       {
         "id": "dependencies",
-        "summary": "The package has development-only dependencies, a lockfile, and no install or build step."
+        "summary": "The package has development-only dependencies, a lockfile with registry-only sources, and no install or build step."
       },
       {
         "id": "changes",
-        "summary": "v0.2.1 to v0.2.2 only adds a same-origin model-list retry for Anthropic sub-path gateways (server/catalog.ts); no new destinations beyond the origin the user entered."
+        "summary": "v0.2.2 to v0.3.0 adds thinking-level discovery by running the local opencode or omp CLI once to list models, with a placeholder key (server/adapter-opencode.ts, server/omp-probe.ts)."
       },
       {
         "id": "obfuscation",
@@ -40,7 +40,7 @@
       },
       {
         "id": "execution",
-        "summary": "No eval or remote code, and the one subprocess is a fixed codex command without a shell."
+        "summary": "No eval or remote code; subprocesses are fixed codex, opencode and omp commands without a shell."
       }
     ],
     "capabilities": [
@@ -65,8 +65,8 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs codex debug models --bundled in a temporary CODEX_HOME to read Codex built-in model limits.",
-        "details": "server/codex-catalog.ts uses execFile(\"codex\", ...) without a shell, with a 30 second timeout."
+        "summary": "Runs codex, opencode and omp commands locally to read model limits and thinking levels.",
+        "details": "server/codex-catalog.ts uses execFile(\"codex\") with a timeout; server/adapter-opencode.ts uses execFile(\"opencode\", [\"models\", ...]) and server/omp-probe.ts spawns omp in RPC mode, both without a shell, with a placeholder key and a 30 second timeout."
       },
       {
         "id": "cap.filesystem",

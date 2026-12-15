@@ -1,0 +1,64 @@
+{
+  "id": "mustafasoylu/folder-fence",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mustafasoylu/paseo-folder-fence.git",
+    "commit": "fe6bc9117c1b3eb7858391ea7a02048bbc06ac4b",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/mustafasoylu/paseo-folder-fence",
+    "commit": "fe6bc9117c1b3eb7858391ea7a02048bbc06ac4b"
+  },
+  "categories": [
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-14T12:03:08Z",
+  "submittedBy": "mustafasoylu",
+  "publishedAt": "2026-12-15T06:06:08Z",
+  "reviewedAt": "2026-12-15T06:06:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5670",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.1.1 tag resolves to the pinned commit fe6bc91 on the declared remote."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only development dependencies, a lockfile resolving to the npm registry, and no install or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      },
+      {
+        "id": "execution",
+        "summary": "No subprocesses, eval, remote code or network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Checks folder paths",
+        "summary": "Resolves and reads file-system metadata of folders Paseo is about to use, to decide whether a fence rule applies.",
+        "details": "server/match.ts resolves symlinks and folder identities; server/hooks.ts refuses covered operations (workspace, worktree, agent, terminal, setup command) and sends a notification naming the folder and rule note."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Own settings",
+        "summary": "Reads its own plugin settings for fence rules; broken settings make covered operations refuse.",
+        "details": "shared/settings.ts, server/rpc.ts."
+      }
+    ]
+  }
+}

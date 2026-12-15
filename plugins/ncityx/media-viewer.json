@@ -1,0 +1,71 @@
+{
+  "id": "ncityx/media-viewer",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NcityX/paseo-media-viewer.git",
+    "commit": "f7583bc0e00f9cfa8b637921f54d11d177e6bad1"
+  },
+  "repository": {
+    "url": "https://github.com/NcityX/paseo-media-viewer",
+    "commit": "f7583bc0e00f9cfa8b637921f54d11d177e6bad1"
+  },
+  "categories": [
+    "utils",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-15T12:05:06Z",
+  "submittedBy": "NcityX",
+  "publishedAt": "2026-12-15T12:05:06Z",
+  "reviewedAt": "2026-12-15T12:05:06Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/NcityX/paseo-media-viewer/f7583bc0e00f9cfa8b637921f54d11d177e6bad1/docs/demo.gif"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5753",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit f7583bc0e00f9cfa8b637921f54d11d177e6bad1, which is the current main of the source repository, and the manifest and entry files are at the repository root."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the package has no runtime dependencies and its lockfile only covers development dependencies from the npm registry."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Document previews over HTTPS",
+        "summary": "Fetches up to 256 KB of an https text document linked in a chat when the user opens its preview.",
+        "details": "server/files.ts readRemoteDocument accepts only https URLs for md, txt, json, log, csv, yaml and yml, resolves DNS and refuses private, loopback and special addresses, connects to the checked address, follows at most 3 redirects, and times out after 5 seconds. No credentials are sent."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local media and documents",
+        "summary": "Reads local images and text documents that appear in a chat, inside that agent's workspace folder.",
+        "details": "server/paths.ts resolveReadableFile requires the file to be listed in that agent's timeline and to resolve inside the agent cwd, and refuses credential-like paths and symlinks. Images are capped at 10 MB and documents at 256 KB."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Reads agent timelines",
+        "summary": "Reads chat timelines of agents in the workspace to build the gallery.",
+        "details": "server/list.ts reads up to the 60 newest non-archived agents and does not change them. Videos play only from https URLs inside a sandboxed frame."
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "uestc-simon/paste-files",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/UESTC-Simon/paseo-paste-files.git",
+    "commit": "ed00b24a0bb87a9e6f9d3a08fc863a919109631b"
+  },
+  "repository": {
+    "url": "https://github.com/UESTC-Simon/paseo-paste-files",
+    "commit": "ed00b24a0bb87a9e6f9d3a08fc863a919109631b"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T01:57:44Z",
+  "submittedBy": "UESTC-Simon",
+  "publishedAt": "2026-12-15T10:01:10Z",
+  "reviewedAt": "2026-12-15T10:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5727",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit exists on the source repository and is the current default branch head."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package declares no runtime dependencies or lifecycle scripts; the lockfile covers development-only packages."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The runtime code is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the platform clipboard tool to read copied file paths on the daemon host.",
+        "details": "server/clipboard.ts calls execFile without a shell for powershell.exe, osascript, wl-paste and xclip with fixed arguments."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Clipboard files and staged copies",
+        "summary": "Reads the size and type of files you copied and saves browser-pasted files to the daemon's temporary folder.",
+        "details": "server/clipboard.ts stats clipboard paths and writes uploads (up to 50 MiB) with owner-only permissions into a new mkdtemp directory under the OS temp folder, using a sanitized file name."
+      }
+    ]
+  }
+}

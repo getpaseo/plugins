@@ -30,7 +30,10 @@
       "android"
     ],
     "notes": [
-      "The interface is in Simplified Chinese only, so the default screenshot and in-app text are Chinese. The listing description and overview are in English."
+      {
+        "id": "language",
+        "summary": "The interface is in Simplified Chinese only, so the default screenshot and in-app text are Chinese; the listing description and overview are in English."
+      }
     ],
     "passed": [
       {

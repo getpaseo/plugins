@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xenowei/paseo-continuity-pro.git",
-    "commit": "5f0069442b74f1e1a6cd3e20dfa5419fa5157889",
-    "tag": "v1.0.0"
+    "commit": "5f52d53e05b978bbae6a024a652862f6d19a2b8a",
+    "tag": "v1.0.1"
   },
   "repository": {
     "url": "https://github.com/xenowei/paseo-continuity-pro",
-    "commit": "5f0069442b74f1e1a6cd3e20dfa5419fa5157889"
+    "commit": "5f52d53e05b978bbae6a024a652862f6d19a2b8a"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-14T04:45:06Z",
   "submittedBy": "xenowei",
   "publishedAt": "2026-12-15T02:04:37Z",
-  "reviewedAt": "2026-12-15T02:04:37Z",
+  "reviewedAt": "2026-12-15T12:08:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5623",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5759",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.0.0 resolves to the pinned commit 5f00694."
+        "summary": "Tag v1.0.1 resolves to the pinned commit 5f52d53."
       },
       {
         "id": "dependencies",
-        "summary": "The only runtime dependency is @getpaseo/client 0.21.1, fixed by package-lock.json with npm registry sources and integrity hashes, no install scripts, and the build step uses --ignore-scripts."
+        "summary": "The only runtime dependency is still @getpaseo/client 0.21.1, fixed by package-lock.json with npm registry sources and integrity hashes, and the update changes only the version fields in package.json and package-lock.json."
       },
       {
         "id": "obfuscation",
@@ -49,6 +49,10 @@
       {
         "id": "network",
         "summary": "Makes no requests of its own, it connects only to the local Paseo daemon."
+      },
+      {
+        "id": "update-diff",
+        "summary": "The v1.0.0 to v1.0.1 diff maps opencode-go/* models to Paseo's opencode-go usage report in shared/usage.ts, adds tests, and updates documentation and translations, with no new network, filesystem or execution code."
       }
     ],
     "capabilities": [

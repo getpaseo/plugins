@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-deepseek-harness",
-    "version": "0.1.0-beta.23",
-    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.23.tgz",
-    "integrity": "sha512-cduv9vC/SunUy75e0PxhJBCTZL6yza/NFBu8SWl/ERb4c16QaVI/dO6Es4otYdGUXz6B6NLuYTb9kFe+TPTVmw=="
+    "version": "0.1.0-beta.25",
+    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.25.tgz",
+    "integrity": "sha512-cgmZpq4SZUGVKdkw8kJYv+K4hwO7dsls2pBurxBETgPW4fKJmsSGD7JwbgtTFdevGapvny+rOl8Mu3AbaJOAAA=="
   },
   "repository": {
     "url": "https://github.com/geoqiao/paseo-stuff/tree/HEAD/plugins/deepseek-harness",
-    "commit": "30726d878e56d1cf0243d9a81e0fda1c4351ab4f"
+    "commit": "46d77140525a8c8bb3364979fde985c52eb04cd3"
   },
   "categories": [
     "providers"
@@ -17,11 +17,58 @@
   "submittedAt": "2026-09-12",
   "submittedBy": "geoqiao",
   "publishedAt": "2026-09-12",
-  "reviewedAt": "2026-11-30T17:07:01Z",
+  "reviewedAt": "2026-12-13T20:02:09Z",
   "listing": {
     "name": "DeepSeek Harness",
     "media": [
       "https://raw.githubusercontent.com/geoqiao/paseo-stuff/724473250b01b70c335ad0d546c587e233720568/plugins/deepseek-harness/images/cover.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5561",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tarball for 0.1.0-beta.25 matches the pinned SHA-512 and npm lists the same integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Dependencies are unchanged from beta.23 and pinned with an npm-shrinkwrap.json that points at registry.npmjs.org with integrity hashes; no install lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source, no obfuscation detected."
+      },
+      {
+        "id": "remote-code",
+        "summary": "The changes add no network requests, eval or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the dsh CLI for each agent session, plus short dsh --version and --dump-config checks at startup.",
+        "details": "server/dsh-compatibility.ts calls spawnProcess from the Paseo plugin host with argument arrays and no shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads DSH session logs and configuration to replay history, caches image previews in a private folder, and writes a temporary startup patch that is deleted when the session closes.",
+        "details": "server/session-replay.ts and server/dsh-home.ts read under DSH_HOME; server/image-attachments.ts caches under the user's home with mode 0700 and 0600; server/image-startup.ts writes the patch to a 0600 file in a mkdtemp directory."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent instructions",
+        "summary": "Passes Paseo's system prompt to DSH by appending it to the persona suffix of the system-prompt row.",
+        "details": "server/system-prompt.ts builds a --patch file from the --dump-config output and only changes personaSuffix."
+      }
     ]
   }
 }

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ABorakati/beautiful-chat.git",
-    "commit": "4e42ef89102cf3a1eed575d780ed40599493e9e9"
+    "commit": "abe300cacf83c8de691a1ff6fe2da4ce7005b21c",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/ABorakati/beautiful-chat",
-    "commit": "4e42ef89102cf3a1eed575d780ed40599493e9e9"
+    "commit": "abe300cacf83c8de691a1ff6fe2da4ce7005b21c"
   },
   "categories": [
     "utils"
@@ -15,24 +16,24 @@
   "submittedAt": "2026-09-15",
   "submittedBy": "ABorakati",
   "publishedAt": "2026-09-15",
-  "reviewedAt": "2026-12-02T16:20:00Z",
+  "reviewedAt": "2026-12-15T08:02:58Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/images/hero.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/images/thread.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/docs/images/tool-bash.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/docs/images/tool-read.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/docs/images/tool-image.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/docs/images/tool-edit.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/docs/images/tool-thinking.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/4e42ef89102cf3a1eed575d780ed40599493e9e9/docs/images/tool-mcp.png"
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/images/hero.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/images/thread.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-bash.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-read.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-image.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-edit.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-thinking.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-mcp.png"
     ],
     "description": "Restyles the chat stream with themed, syntax-highlighted cards for tool calls, reasoning, prompts, and replies."
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4129",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5690",
     "platforms": [
       "desktop",
       "web",
@@ -43,11 +44,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.3.0 resolves to the pinned commit 4e42ef8, which descends from the previous pin 2879830."
+        "summary": "Annotated tag v0.4.0 resolves to the pinned commit abe300c, which descends from the previous pin 4e42ef8."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies are unchanged; the build still runs npm ci from a lockfile whose packages come from the npm registry with integrity hashes."
+        "summary": "Dependencies are unchanged; only the version string changed in package.json and the lockfile."
       },
       {
         "id": "obfuscation",
@@ -55,7 +56,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.3.0 changes only client rendering: wait and eval cards and a prompt bubble style setting, with no server, network or file access changes."
+        "summary": "Version 0.4.0 changes client rendering and file-open behavior; the only server change is a headless-Linux check before the existing open/reveal commands."
       }
     ],
     "capabilities": [
@@ -68,20 +69,26 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads image files up to 3 MB from the agent's working folder or an absolute path to show thumbnails.",
+        "summary": "Reads image files up to 3 MB from the agent's working folder or an absolute path to show thumbnails, including pasted prompt images.",
         "details": "imageRpc handler in index.server.ts (MAX_IMAGE_BYTES)."
       },
       {
         "id": "cap.subprocesses",
         "label": "Open and reveal files",
         "summary": "Reveals a file in the host's file manager, or opens it in the default app after a confirmation the daemon enforces for code-capable files and paths outside the working folder.",
-        "details": "server/path-launcher.ts spawns open, xdg-open or explorer.exe without a shell; server/path-open-policy.ts checks the real path, executable bits and an extension allowlist; macOS also reads xattr names."
+        "details": "server/path-launcher.ts spawns open, xdg-open or explorer.exe without a shell; server/path-open-policy.ts checks the real path, executable bits and an extension allowlist; macOS also reads xattr names. On Linux hosts without DISPLAY or WAYLAND_DISPLAY it now refuses instead of calling xdg-open."
       },
       {
         "id": "cap.settings",
         "label": "Paseo app settings",
         "summary": "On desktop and web, reads Paseo's own display settings from browser storage to match fonts and tool folding.",
         "details": "client/host-settings.ts reads the @paseo:app-settings localStorage entry; it does not write it."
+      },
+      {
+        "id": "cap.workspace",
+        "label": "Paseo panels",
+        "summary": "Opens clicked file paths in Paseo's in-app file viewer and adds selected text to the owning agent's composer.",
+        "details": "client/components/workspace-file-open.ts uses client.workspaceLayout to open paseo/file and paseo/files panels; client/components/selection-actions.ts uses client.composers({ agentId })."
       }
     ]
   }

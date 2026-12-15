@@ -1,0 +1,60 @@
+{
+  "id": "jsga/git-graph",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jsga/git-graph.git",
+    "commit": "42283632597b3e9cb8693e893eae6ef1f4448d2c"
+  },
+  "repository": {
+    "url": "https://github.com/jsga/git-graph",
+    "commit": "42283632597b3e9cb8693e893eae6ef1f4448d2c"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-15T13:25:09Z",
+  "submittedBy": "jsga",
+  "publishedAt": "2026-12-15T20:09:00Z",
+  "reviewedAt": "2026-12-15T20:09:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5841",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 4228363 is the commit behind the v1.0.0 tag the author submitted."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only host-provided and development-only packages; no install or build step runs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git in the active workspace on the daemon host to read history and, when you ask, switch branch or pull.",
+        "details": "server/git.ts calls execFile(\"git\", ...) without a shell; switch uses `git switch --no-guess` on an existing local branch and pull uses `--no-rebase --ff-only --no-autostash`."
+      },
+      {
+        "id": "cap.network",
+        "label": "Git remote access",
+        "summary": "Pull contacts the branch's configured upstream using Git's existing credentials; the plugin makes no other network requests.",
+        "details": "No fetch, WebSocket or HTTP calls in the client or server code."
+      }
+    ]
+  }
+}

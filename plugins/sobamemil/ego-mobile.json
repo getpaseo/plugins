@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sobamemil/paseo-ego-mobile.git",
-    "commit": "5ce856f0bb0f40ef0142d9859fb5b719a82575da"
+    "commit": "e9239e10d24de67f424b94439013a2198eb1f472"
   },
   "repository": {
     "url": "https://github.com/sobamemil/paseo-ego-mobile",
-    "commit": "5ce856f0bb0f40ef0142d9859fb5b719a82575da"
+    "commit": "e9239e10d24de67f424b94439013a2198eb1f472"
   },
   "categories": [
     "utils"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-15T07:30:40Z",
   "submittedBy": "sobamemil",
   "publishedAt": "2026-12-15T14:02:40Z",
-  "reviewedAt": "2026-12-15T14:02:40Z",
+  "reviewedAt": "2026-12-15T20:17:26Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5783",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5884",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 5ce856f exists in sobamemil/paseo-ego-mobile, matches tag v0.6.1, and holds the manifest and entry files."
+        "summary": "Pinned commit e9239e1 is the commit behind the v0.7.1 tag the author submitted."
       },
       {
         "id": "dependencies",
@@ -43,6 +43,10 @@
       {
         "id": "cdp-allowlist",
         "summary": "The local bridge accepts only navigation, input, dialog and viewport CDP methods and requires a per-launch bearer token on loopback."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v0.6.1 (5ce856f), changes add agent auto-resume, image CAPTCHA capture, Turnstile detection, pinch zoom and form-detection fixes; package.json and the lockfile differ only in the version, and the CDP method allowlist and loopback bridge are unchanged in kind."
       }
     ],
     "capabilities": [
@@ -75,6 +79,18 @@
         "label": "Browser page access",
         "summary": "Reads form field labels and types from the active browser tab and relays screen frames and typed text between the browser and your Paseo client.",
         "details": "server/worker-form-page.ts and server/worker-form.ts run Runtime.evaluate inside the page to inspect form metadata; the CDP allowlist applies only to client-supplied /cdp requests."
+      },
+      {
+        "id": "cap.agent-resume",
+        "label": "Agent wake-up message",
+        "summary": "When you tap Done or finish a Quick Fill sign-in, sends a fixed one-line message to the bound agent to continue, unless you turn Auto-resume off.",
+        "details": "server/agent-resume.ts sends a template containing only the space number via handle.send with activeTurnBehavior queue; it contains no page content, URLs or credentials."
+      },
+      {
+        "id": "cap.captcha-image",
+        "label": "CAPTCHA image capture",
+        "summary": "For image CAPTCHAs, takes a cropped screenshot (up to 96 KB) of the CAPTCHA box so you can type it in Quick Fill.",
+        "details": "server/worker-form.ts calls Page.captureScreenshot with a clip around the CAPTCHA element; interactive challenges such as Turnstile are detected and sent to Live Screen."
       }
     ]
   }

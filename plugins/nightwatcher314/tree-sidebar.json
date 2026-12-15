@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "dc81335b8f5a14443f7cf9f76dfc9815355e4b09",
-    "tag": "v0.17.1"
+    "commit": "72bb990704ac5e3b0668869ae9439228455a3a77",
+    "tag": "v0.18.2"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "dc81335b8f5a14443f7cf9f76dfc9815355e4b09"
+    "commit": "72bb990704ac5e3b0668869ae9439228455a3a77"
   },
   "categories": [
     "sidebar",
@@ -19,10 +19,11 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
+  "reviewedAt": "2026-12-15T04:02:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5147",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5628",
     "platforms": [
       "desktop",
       "web",
@@ -33,16 +34,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.17.1 resolves to the reviewed commit dc81335, a descendant of the previous pin."
+        "summary": "Tag v0.18.2 resolves to the reviewed commit 72bb990, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no runtime dependencies or preparation commands."
+        "summary": "The package has no runtime dependencies or preparation commands; the lockfile only moves development dependencies."
       },
       {
         "id": "changes",
-        "summary": "The update adds Windows reliability fixes for Git calls and state-file saves; no new access.",
-        "details": "server/core/exec.ts passes windowsHide and clears the timeout when the child exits; server/core/worktree.ts raises the Git timeout to 20s on Windows; new server/core/replace-state-file.ts retries rename on EPERM/EACCES/EBUSY on Windows. Package metadata changes are a version bump only."
+        "summary": "The update adds branch focus, pin groups, closed-session grouping and terminal rows; server changes narrow access.",
+        "details": "server/agent.ts now reads agent info through the plugin SDK (paseo.agents.ref().refresh) and only inspects background work when the requested host is the plugin's own; server/retitle.ts reads config through paseo.config.get instead of reading ~/.paseo/config.json; server/sidebar-state.ts gains a state-change action. No network, subprocess or eval code was added in client/ or shared/."
       }
     ],
     "capabilities": [
@@ -67,10 +68,9 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads Paseo's config and server ID, and Claude Code background task output when you open that task's tab.",
-        "details": "server/core/background-work-log.ts reads .output files only inside claude-<uid> temp folders, with ID patterns, realpath containment and an owner check; reads are capped slices."
+        "summary": "Reads Claude Code background task output when you open that task's tab.",
+        "details": "server/core/background-work-log.ts reads .output files only inside claude-<uid> temp folders, with ID patterns, realpath containment and an owner check; reads are capped slices. Paseo config is now read through the plugin SDK."
       }
     ]
-  },
-  "reviewedAt": "2026-12-10T02:12:00Z"
+  }
 }

@@ -1,0 +1,80 @@
+{
+  "id": "kevin-coder80/threadmap",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Kevin-coder80/paseo-threadMap.git",
+    "commit": "33b87ab54df5c4f763ffaae8fcb8f9a06e0a89da"
+  },
+  "repository": {
+    "url": "https://github.com/Kevin-coder80/paseo-threadMap",
+    "commit": "33b87ab54df5c4f763ffaae8fcb8f9a06e0a89da"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-15T04:03:45Z",
+  "submittedBy": "Kevin-coder80",
+  "publishedAt": "2026-12-15T04:03:45Z",
+  "reviewedAt": "2026-12-15T04:04:02Z",
+  "listing": {
+    "description": "View a chat session as a canvas of turn cards, read each turn in detail, and continue or branch the conversation from any point."
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5636",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [
+      {
+        "id": "language",
+        "summary": "The plugin's own interface text and the listing screenshot are in Chinese; the listing description and overview are in English."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 33b87ab on Kevin-coder80/paseo-threadMap (current main at review time)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; package.json lists only development and host-provided libraries."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests and runs no subprocesses."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Reads and creates agents",
+        "summary": "Reads session timelines to draw the canvas and creates a new agent session when you create a branch or send a follow-up.",
+        "details": "server/index-loader.ts, detail-loader.ts, followup.ts; agents.create in server/branch-orchestrator.ts."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local storage",
+        "summary": "Saves card layouts and branch context under ~/.paseo/plugin-data/paseo-threadmap.",
+        "details": "server/storage.ts writes atomically via temp files and keeps a few backups."
+      },
+      {
+        "id": "cap.files",
+        "label": "Reads image files",
+        "summary": "Loads local image files that an agent referenced by absolute path so they can be shown in the detail drawer.",
+        "details": "server/detail-loader.ts: absolute paths with image extensions only, regular files up to a size cap, returned as data URIs to the UI."
+      },
+      {
+        "id": "cap.prompt",
+        "label": "Adds branch context to new sessions",
+        "summary": "Appends the saved branch context to the system prompt of sessions it created for a branch.",
+        "details": "agent.open.before hook in server/branch-context-hook.ts, only when the threadmap-op-id label is present."
+      }
+    ]
+  }
+}

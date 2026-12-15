@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-10T09:11:02Z",
   "submittedBy": "js2me",
   "publishedAt": "2026-11-10T09:11:02Z",
-  "reviewedAt": "2026-12-10T14:02:51Z",
+  "reviewedAt": "2026-12-15T04:04:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5211",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5630",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.4.11 annotated Git tag resolves to the pinned commit."
+        "summary": "The v0.5.0 annotated Git tag resolves to the pinned commit 80db63f."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies and shrinkwrap are unchanged apart from the version; all 563 locked packages resolve to registry.npmjs.org with integrity hashes."
+        "summary": "The shrinkwrap changes only the package version; locked dependencies are unchanged."
       },
       {
         "id": "build",
-        "summary": "The install and build commands and their scripts are byte-identical to the previously listed version and run with --ignore-scripts."
+        "summary": "The build and install commands and the scripts they invoke are unchanged from the previously listed version."
       },
       {
         "id": "obfuscation",
@@ -49,14 +49,19 @@
       {
         "id": "execution",
         "summary": "No eval or remote code download; browser tools run in the page only through the user's own Chromium or Desktop tab."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds WebMCP tools that let agents call tools a website registers; no new network, install or execution paths.",
+        "details": "server/native/mcp-entry.ts adds list_webmcp_tools and execute_webmcp_tool; client/workspace/webmcp.ts passes the tool name and input as data through the CDP WebMCP domain or the page API and never interpolates site text into code; browser launch flags enable the Chrome DevTools MCP webmcp and third-party tool categories (execute_3p_developer_tool); shared/agent-guidance.ts tells agents to treat site descriptions and results as untrusted."
       }
     ],
     "capabilities": [
       {
         "id": "cap.browser-control",
         "label": "Browser control",
-        "summary": "Lets agents drive a shared browser: navigate, read pages, fill forms, run page JavaScript, read and edit cookies, storage and network settings.",
-        "details": "server/native/mcp-entry.ts forwards tool calls to the local relay; shared/browser-actions.ts and server/workspace/advanced-tools.ts expose cdp_send, browser_cookies, browser_storage, browser_network and DOM/CSS tools. Results go to the agent's model provider."
+        "summary": "Lets agents drive a shared browser: navigate, read pages, fill forms, run page JavaScript, read and edit cookies, storage and network settings, and call tools that a website registers through WebMCP.",
+        "details": "server/native/mcp-entry.ts forwards tool calls to the local relay; shared/browser-actions.ts and server/workspace/advanced-tools.ts expose cdp_send, browser_cookies, browser_storage, browser_network and DOM/CSS tools. Results go to the agent's model provider. client/workspace/webmcp.ts and server/native/mcp-entry.ts add list_webmcp_tools and execute_webmcp_tool; a site tool call can change site state."
       },
       {
         "id": "cap.local-server",

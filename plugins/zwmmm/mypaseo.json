@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/my-paseo.git",
-    "commit": "e39e70f3188ceca252dd1a2f7cfbe91b992aee8d",
-    "tag": "v0.1.8"
+    "commit": "a95fa0d0675d6dc2291079dccd321cd97bd1aadd",
+    "tag": "v0.1.9"
   },
   "repository": {
     "url": "https://github.com/zwmmm/my-paseo",
-    "commit": "e39e70f3188ceca252dd1a2f7cfbe91b992aee8d"
+    "commit": "a95fa0d0675d6dc2291079dccd321cd97bd1aadd"
   },
   "categories": [
     "extras",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T12:03:29Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-29T12:11:59Z",
-  "reviewedAt": "2026-12-15T12:04:03Z",
+  "reviewedAt": "2026-12-16T14:04:57Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5737",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6012",
     "platforms": [
       "desktop",
       "web"
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.1.8 Git tag resolves to the pinned commit e39e70f, which descends from the previous pin."
+        "summary": "Record pins commit a95fa0d, the commit behind tag v0.1.9, which descends from the previous pin e39e70f."
       },
       {
         "id": "dependencies",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "v0.1.7 to v0.1.8 adds the chat screenshot panel, a runtime dependency on marked, overview text and translations."
+        "summary": "v0.1.8 to v0.1.9 is a client-only change: the screenshot panel can select all messages from a chosen message to the end of the conversation, with translations and tests. No server, network, subprocess or dependency changes; the lockfile changes only the version."
       }
     ],
     "capabilities": [

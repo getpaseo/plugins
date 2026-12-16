@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "f26216fd55278a3a269de0c3ead9b8321d94b7ef"
+    "commit": "f44eb0b61283b0598bb6b95917708f4a8bd2953a"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "f26216fd55278a3a269de0c3ead9b8321d94b7ef"
+    "commit": "f44eb0b61283b0598bb6b95917708f4a8bd2953a"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-15T20:23:50Z",
+  "reviewedAt": "2026-12-16T14:08:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5878",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6018",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit f26216f is the commit behind the v0.39.0 tag the author submitted."
+        "summary": "Pinned commit f44eb0b is the commit behind the v0.40.0 release the author submitted; it descends from the previous pin f26216f."
       },
       {
         "id": "dependencies",
@@ -41,12 +41,12 @@
       },
       {
         "id": "changes",
-        "summary": "Adds a team task ledger, goal images, compaction re-briefs, a team map and keyboard and layout fixes; it adds no network access, dependencies, environment or credential reads.",
+        "summary": "v0.39.0 to v0.40.0 reworks the Agent Teams map cards, creation stages and proposal-review scrolling; it adds no network access, dependencies, environment or credential reads.",
         "details": "Compared v0.29.0 and v0.34.0 (359 files, mostly tests, docs screenshots and client UI). The manifest is unchanged. New server code is server/team/attachments.ts, ledger.ts and compaction.ts plus changes to operations.ts, store.ts and tools.ts; a search of the changed client, server and shared code found no fetch, child process, eval, environment or credential access."
       },
       {
         "id": "update-scope",
-        "summary": "Compared with v0.34.0 (ec1b8cd), changes are client UI and logic (team sidebar, map views, subagent dock, archive) plus tests and docs; package.json and the lockfile differ only in the version, the manifest is unchanged, and the diff adds no network, subprocess, eval or storage calls."
+        "summary": "The full v0.39.0..v0.40.0 diff is client UI, strings, tests and docs; package.json and the lockfile differ only in the version and the diff adds no network, subprocess, eval or storage calls."
       }
     ],
     "capabilities": [

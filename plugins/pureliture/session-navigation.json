@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/pureliture/session-navigation.git",
-    "commit": "3a8f2c3297079370aaef23cc71839d8325e7552f",
+    "commit": "f5badaf59b9f3cf1e785ef718633ef96a6eea053",
     "pluginPath": "paseo-plugin"
   },
   "repository": {
     "url": "https://github.com/pureliture/session-navigation",
-    "commit": "3a8f2c3297079370aaef23cc71839d8325e7552f"
+    "commit": "f5badaf59b9f3cf1e785ef718633ef96a6eea053"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T09:25:01Z",
   "submittedBy": "pureliture",
   "publishedAt": "2026-11-28T12:07:00Z",
-  "reviewedAt": "2026-12-16T02:03:39Z",
+  "reviewedAt": "2026-12-16T14:11:13Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5914",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6020",
     "platforms": [
       "desktop",
       "web"
@@ -29,13 +29,13 @@
     "notes": [
       {
         "id": "embedded-worker",
-        "summary": "The prebuilt worker (server/worker-source.ts) is a base64-embedded bundle. It is unchanged since the version reviewed in #5861, where I decoded it and found no network, subprocess or eval use, but it has not been rebuilt from source to confirm it matches."
+        "summary": "The prebuilt worker (server/worker-source.ts) is a base64-embedded bundle. I decoded the old and new bundles and found the same Node modules, environment reads and network-related references in both, but I did not rebuild it from source to confirm it matches."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git commit 3a8f2c3 exists on the author repository, is the commit the author submitted, and the record pins it."
+        "summary": "The Git commit f5badaf exists on the author repository, is the commit the author submitted, and the record pins it; it descends from the previous pin 3a8f2c3."
       },
       {
         "id": "dependencies",
@@ -43,8 +43,8 @@
       },
       {
         "id": "changes",
-        "summary": "Client-only change that labels prompts as Human or Agent in the outline; no new access.",
-        "details": "Compared 35306c8 with 3a8f2c3 under paseo-plugin: client/promptActor.ts (new), chatNavigation.ts, fallbackTimeline.ts, outlineRows.tsx, outlineWindow.ts, previewContent.ts, sessionNavPanel.tsx and an optional agent_message_call_id field in shared/sessionNav.ts. server/, the embedded worker bundle, OVERVIEW.md, paseo-plugin.json, package.json, npm-shrinkwrap.json and assets are unchanged."
+        "summary": "Refactors the outline panel and Hermes history/adapter-toggle code into smaller modules and adds session-follow sync; no new network, subprocess or eval use, and no manifest, package or shrinkwrap changes.",
+        "details": "Compared 3a8f2c3 with f5badaf under paseo-plugin. Added lines contain no new fetch, spawn, exec, eval, process.env or file-deletion calls outside tests; server/adapterToggles.ts splits YAML parsing helpers without changing which files it edits. paseo-plugin.json, package.json, npm-shrinkwrap.json, OVERVIEW.md and assets are unchanged."
       }
     ],
     "capabilities": [

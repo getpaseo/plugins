@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jeroenfrenken/paseo-k8s.git",
-    "commit": "acb2d8184f9475721cb248b898b32c1ad97e4a80",
-    "tag": "v0.7-final"
+    "commit": "f1e2a9a122747c1b7e07f195b08b3fcd96f1c253",
+    "tag": "v1.0.0"
   },
   "repository": {
     "url": "https://github.com/jeroenfrenken/paseo-k8s",
-    "commit": "acb2d8184f9475721cb248b898b32c1ad97e4a80"
+    "commit": "f1e2a9a122747c1b7e07f195b08b3fcd96f1c253"
   },
   "categories": [
     "daemon-management"

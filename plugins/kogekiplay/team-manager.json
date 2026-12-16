@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "ca8fd00158c76977067388ddb44484d47fe7a915",
-    "tag": "v0.6.3"
+    "commit": "4c57f74dff9f766a6d980092b90c6df1582688e6",
+    "tag": "v0.7.0"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "ca8fd00158c76977067388ddb44484d47fe7a915"
+    "commit": "4c57f74dff9f766a6d980092b90c6df1582688e6"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-15T16:02:20Z",
+  "reviewedAt": "2026-12-16T04:06:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5804",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5939",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.6.3 resolves to the pinned commit ca8fd00; the update was compared against the previously listed v0.5.2 commit."
+        "summary": "Pinned to the exact reviewed Git commit (tag v0.7.0)."
       },
       {
         "id": "dependencies",
@@ -73,6 +73,12 @@
         "id": "cap.workspaces",
         "label": "Team worktree visibility",
         "summary": "Reads direct child agent status and workspace paths to show team activity across worktrees."
+      },
+      {
+        "id": "cap.desktop-qa-lock",
+        "label": "Desktop QA lock",
+        "summary": "When you turn on the Freefall option, gives trusted operator subagents a tool that queues desktop QA sessions so only one runs at a time on the host.",
+        "details": "server/desktop-qa-lock.ts keeps the lock in memory only; server/desktop-qa-tool.ts is mounted only when enableFreefallMcp is true (default false); no network, file or process access was added."
       }
     ]
   }

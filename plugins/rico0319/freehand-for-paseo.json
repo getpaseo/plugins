@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Rico0319/FreeHand-for-Paseo.git",
-    "commit": "cf362f2c82a7d609a7a93196ee776dc452ab3420"
+    "commit": "8ac7b2f0d06c21574e09b29ec1407d4f2ca70234"
   },
   "repository": {
     "url": "https://github.com/Rico0319/FreeHand-for-Paseo",
-    "commit": "cf362f2c82a7d609a7a93196ee776dc452ab3420"
+    "commit": "8ac7b2f0d06c21574e09b29ec1407d4f2ca70234"
   },
   "categories": [
     "providers"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-15T14:14:08Z",
   "submittedBy": "Rico0319",
   "publishedAt": "2026-12-15T20:22:05Z",
-  "reviewedAt": "2026-12-15T20:22:05Z",
+  "reviewedAt": "2026-12-16T00:03:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5850",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5906",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit cf362f2 is the v0.2.3 commit the author asked to be reviewed."
+        "summary": "Pinned commit 8ac7b2f is the commit the author asked to be reviewed."
       },
       {
         "id": "dependencies",
@@ -65,6 +65,12 @@
         "label": "FreeHand session files",
         "summary": "Reads FreeHand session metadata and messages from FREEHAND_HOME (default ~/.freehand) to import sessions.",
         "details": "server/sessions.ts reads files with a schema check and requires an absolute FREEHAND_HOME."
+      },
+      {
+        "id": "cap.history",
+        "label": "Paseo history",
+        "summary": "Reads the local Paseo timeline of a FreeHand chat to recover message IDs after an upgrade.",
+        "details": "server/history.ts calls timeline.refetch on the agent's own timeline and keeps only hashes and IDs."
       }
     ]
   }

@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T08:15:00Z",
   "submittedBy": "sobamemil",
   "publishedAt": "2026-12-15T04:04:21Z",
-  "reviewedAt": "2026-12-16T02:03:10Z",
+  "reviewedAt": "2026-12-16T16:04:41Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5912",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6035",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 1068101 is the commit behind the annotated v0.4.1 tag the author submitted."
+        "summary": "Pinned commit 4c9bb06 is the commit behind the v0.6.3 tag the author submitted."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; package.json lists only development dependencies and no resolved source changed in the lockfile."
+        "summary": "No install or build step; package.json and the lockfile differ from v0.4.1 only in the version."
       },
       {
         "id": "obfuscation",
@@ -45,17 +45,16 @@
       },
       {
         "id": "network",
-        "summary": "Only network call is the optional HTTP GET to a user-configured loopback URL; no credentials, no redirects.",
-        "details": "No new network code; server/health-probe.ts is unchanged."
+        "summary": "Only network call is the optional HTTP GET to a user-configured loopback URL; no credentials, no redirects."
       },
       {
         "id": "secrets",
-        "summary": "No new environment or credential reads; recent chat context is redacted before it is handed to another model.",
+        "summary": "No new environment or credential reads; recent chat context is still redacted before handoff.",
         "details": "server/handoff.ts redactSecrets() and safeMetadata()."
       },
       {
         "id": "update-scope",
-        "summary": "Compared with v0.4.0 (d94669a), changes add cache warming with a longer deadline for cooled-down routes, HTTP 402 billing detection, a strict permission-rank check on configured fallbacks and an optional refuse-when-exhausted setting; package.json and the lockfile differ only in the version."
+        "summary": "Compared with v0.4.1, changes add manual and periodic usage refresh, inherited permission ceilings on handoff, a settings auto-save flow and refreshed docs and screenshots; no new network, filesystem or subprocess code."
       }
     ],
     "capabilities": [
@@ -80,7 +79,7 @@
       {
         "id": "cap.availability-probe",
         "label": "Background availability check",
-        "summary": "For models without usage data, sends a one-line read-only prompt to test availability before switching, then archives the test chat.",
+        "summary": "For models without usage data, sends a short read-only prompt to test availability before switching or on a manual refresh, then archives the test chat.",
         "details": "server/recovery-probe.ts runs in an empty 0700 directory under $PASEO_HOME/plugin-data/hotswap/probe, caches a healthy result for 60 seconds and marks the chat with a probe metadata flag."
       },
       {

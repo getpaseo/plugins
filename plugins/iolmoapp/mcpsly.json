@@ -1,0 +1,90 @@
+{
+  "id": "iolmoapp/mcpsly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/mcpsly.git",
+    "commit": "ec5df2af81a885866f0d719af35f2353ff531955",
+    "tag": "v1.5.1"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/mcpsly",
+    "commit": "ec5df2af81a885866f0d719af35f2353ff531955"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T16:07:40Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-14T16:07:40Z",
+  "reviewedAt": "2026-12-16T02:02:39Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5910",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the exact Git tree at the pinned commit, which is the commit behind tag v1.5.1."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source; no obfuscation or minified code."
+      },
+      {
+        "id": "install",
+        "summary": "No install, build or lifecycle scripts; dependencies are development-only."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v1.3.1, changes add an Add MCP form, a delete-everywhere action, a sidebar item and an Antigravity directory environment variable.",
+        "details": "package.json and package-lock.json differ from v1.3.1 only in version and description."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs shell expressions that start with ! in the user's own MCP header config.",
+        "details": "server/auth.ts and server/mcp-bridge.mjs execFileSync(\"/bin/sh\", [\"-c\", ...]) with a timeout; the expression comes from the user's mcp.json."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Config and token files",
+        "summary": "Reads the user's MCP config and Pi OAuth files and writes refreshed tokens back.",
+        "details": "server/config.ts, server/auth.ts (~/.pi/agent/mcp-auth.json, auth.json, 0600 writes); state in $PASEO_HOME/plugin-data/mcpsly/state.json."
+      },
+      {
+        "id": "cap.network",
+        "label": "OAuth refresh",
+        "summary": "Posts refresh tokens to the OAuth token endpoint recorded for the MCP server.",
+        "details": "server/auth.ts fetch(endpoint) where endpoint is token_endpoint from stored discovery metadata, or oauth2.googleapis.com for googleapis.com servers."
+      },
+      {
+        "id": "cap.filesystem.cli",
+        "label": "Other CLI config files",
+        "summary": "Mirrors the shared MCP server list into Pi, OpenCode, Antigravity, Codex and Claude Code config files, imports servers added there, and removes a server from all of them when the user confirms a delete.",
+        "details": "server/sync.ts writes ~/.pi/agent/mcp.json, ~/.gemini/config/mcp_config.json, ~/.codex/config.toml (marked block, plus removeCodexMcpServer in server/toml.ts for unmanaged sections), ~/.config/opencode/opencode.json and ~/.claude.json (other keys preserved) with 0600 atomic writes; deleteServerEverywhere() only removes the named server entry, after a confirmation modal; on by default, per-platform switches in settings."
+      },
+      {
+        "id": "cap.launch",
+        "label": "Session launch changes",
+        "summary": "Gives Paseo sessions shadow config directories and, for Antigravity, a launcher wrapper.",
+        "details": "server/isolation.ts sets PI_CODING_AGENT_DIR, CODEX_HOME, OPENCODE_CONFIG_DIR, CLAUDE_CONFIG_DIR under plugin-data/mcpsly/shadow; server/wrap-launcher.mjs spawns the requested agent command unchanged apart from --gemini-dir."
+      },
+      {
+        "id": "cap.filesystem.create",
+        "label": "Creates MCP servers",
+        "summary": "The Add MCP form writes a new server entry to the user's mcp.json and syncs it to enabled CLIs.",
+        "details": "server/config.ts createServer validates name and http(s) URL, writes atomically with mode 0600; triggered by the mcpsly.server.create RPC from the settings screen."
+      }
+    ]
+  }
+}

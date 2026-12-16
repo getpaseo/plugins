@@ -1,0 +1,69 @@
+{
+  "id": "sdwolf4103/better-grok",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/sdwolf4103/paseo-better-grok.git",
+    "commit": "3f22f53eb75f90027b2be1ae4c062d72924cf81a",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/sdwolf4103/paseo-better-grok",
+    "commit": "3f22f53eb75f90027b2be1ae4c062d72924cf81a"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-05T20:11:47Z",
+  "submittedBy": "sdwolf4103",
+  "publishedAt": "2026-12-05T20:11:47Z",
+  "reviewedAt": "2026-12-06T16:11:35Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4669",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "grok-cli",
+        "summary": "Uses the installed Grok CLI and relies on its session event format to restore permission mode."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag resolves to the submitted Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The production lock pins the dependency tree and preparation disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Grok CLI",
+        "summary": "Runs the authenticated Grok CLI on the daemon host and exchanges conversation and tool events over standard input and output."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Grok session files",
+        "summary": "Reads local session records and terminal logs to restore permission mode and display background activity."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Grok permissions",
+        "summary": "Shows plans for manual review and answers eligible tool prompts automatically when the Grok session is in Always approve mode."
+      },
+      {
+        "id": "cap.rewind",
+        "label": "Conversation rewind",
+        "summary": "On request, removes the selected message and later messages from the Grok conversation."
+      }
+    ]
+  }
+}

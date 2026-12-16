@@ -1,0 +1,84 @@
+{
+  "id": "wangfh5/homebot",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wangfh5/paseo-homebot.git",
+    "commit": "a156d8d0ea4e978e45ecf604dfb1824fbc5303d9",
+    "tag": "v0.4.0"
+  },
+  "repository": {
+    "url": "https://github.com/wangfh5/paseo-homebot",
+    "commit": "a156d8d0ea4e978e45ecf604dfb1824fbc5303d9"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-08T14:07:08Z",
+  "submittedBy": "wangfh5",
+  "publishedAt": "2026-12-08T14:07:08Z",
+  "reviewedAt": "2026-12-13T08:01:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5491",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit exists on the source repository and the v0.4.0 tag points at it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step and no runtime dependencies; the lockfile lists only development packages and the plugin uses host-provided libraries."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All code is readable TypeScript."
+      },
+      {
+        "id": "overview",
+        "summary": "The author OVERVIEW.md and its zh-CN translation are present and describe the schedule following, Schedules section and profile picker."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Bot folders",
+        "summary": "Creates and edits bot folders you choose, writing soul, memory, skills and settings template files and a local Claude settings file.",
+        "details": "server/home.ts only creates missing files, never overwrites existing ones, and can undo a failed create."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Bot chat setup",
+        "summary": "Adds the bot rules and memory index to chats opened in a bot folder, and pre-approves starting worker agents for bot chats.",
+        "details": "server/hooks.ts adds prompt text on chat open; .claude/settings.json allows mcp__paseo__create_agent and list_profiles."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Memory tidy-up",
+        "summary": "Can run a nightly or weekly memory tidy-up and a weekly structure review for a bot when you turn them on.",
+        "details": "server/tidy-schedule.ts, server/tidy.ts and server/dream.ts use Paseo schedules and agents on a staging copy of memory/, with path, symlink, size and concurrent-edit checks before changes are applied and snapshots in .homebot/changes/."
+      },
+      {
+        "id": "cap.schedules.follow",
+        "label": "Schedule harness sync",
+        "summary": "Writes the main chat provider, model, thinking level and mode into the stored Paseo schedules of a bot that follow it, and can pause, resume or run those schedules when you ask.",
+        "details": "server/schedules.ts connects to the plugin own daemon through DaemonClient (server/handle.ts connectDaemon, same-machine ws address read from the daemon pid file) to list schedules and update only the harness. Schedules edited elsewhere become custom and are not overwritten; prompt, cadence and deletion are never touched. State is kept in homebot.json customSchedules and .homebot/schedules.json."
+      },
+      {
+        "id": "cap.agents.cleanup",
+        "label": "Leftover subagent cleanup",
+        "summary": "When you archive a bot chat that left active subagents in other workspaces, asks whether to keep them or restore the chat and ask the bot to clean up.",
+        "details": "server/orphans.ts tags agents created by bot chats with homebotParent metadata, and only sends the cleanup request to the archived chat after you choose Restore; it never archives agents itself."
+      }
+    ]
+  }
+}

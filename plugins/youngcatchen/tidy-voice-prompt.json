@@ -1,0 +1,68 @@
+{
+  "id": "youngcatchen/tidy-voice-prompt",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/YoungCatChen/paseo-tidy-voice-prompt.git",
+    "commit": "72c76da941be749cc1e9b27225b4aae3b65c0552",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/YoungCatChen/paseo-tidy-voice-prompt",
+    "commit": "72c76da941be749cc1e9b27225b4aae3b65c0552"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-06T04:07:59Z",
+  "submittedBy": "YoungCatChen",
+  "publishedAt": "2026-12-06T04:07:59Z",
+  "reviewedAt": "2026-12-06T04:07:59Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4519",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "mobile-recording",
+        "summary": "Mobile recording uses private Paseo app interfaces that can change between releases."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.3.0 matches the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime packages or preparation commands are declared."
+      },
+      {
+        "id": "discard",
+        "summary": "Discard cancels the recording on the client without sending it to the daemon."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.audio",
+        "label": "Microphone and model requests",
+        "summary": "Sends audio, composer text, and recent conversation context to the configured endpoint when you choose Insert or Send."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Optional key command",
+        "summary": "Runs a user-configured shell command to obtain an API key on the daemon host."
+      },
+      {
+        "id": "cap.agent",
+        "label": "Send a prompt",
+        "summary": "Sends the transcribed prompt to the selected agent when you choose Transcribe and send."
+      }
+    ]
+  }
+}

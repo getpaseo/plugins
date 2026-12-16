@@ -3,24 +3,25 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "98cfd0b99f7258ea453ef00c5532a1c09d8b6ff4",
-    "tag": "v1.6.0"
+    "commit": "01078f1e36688fe8bec9a2974bc035360efd8ca5",
+    "tag": "v1.9.0"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "98cfd0b99f7258ea453ef00c5532a1c09d8b6ff4"
+    "commit": "01078f1e36688fe8bec9a2974bc035360efd8ca5"
   },
   "categories": [
-    "sidebar"
+    "sidebar",
+    "workspaces"
   ],
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-02T08:02:14Z",
+  "reviewedAt": "2026-12-15T14:03:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4045",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5781",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.6.0 resolves to the pinned commit 98cfd0b, which descends from the previous pin 84b3a1c (v1.5.1)."
+        "summary": "The v1.9.0 tag resolves to the pinned commit 01078f1 on the declared remote."
       },
       {
         "id": "dependencies",
@@ -43,21 +44,37 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.0 shows the branch, labels and Branch title in By relation rows and keeps relationship lines steady when the sidebar is hidden."
+        "summary": "v1.8.2 to v1.9.0 adds a hover Archive button on workspace and agent rows with a confirmation for worktrees and running work, and fixes relation tree lines; no new network destinations, subprocesses or dependencies."
+      },
+      {
+        "id": "execution",
+        "summary": "No subprocesses, eval or remote code."
       }
     ],
     "capabilities": [
       {
         "id": "cap.local-daemon",
         "label": "Local Paseo daemon",
-        "summary": "Connects to the Paseo daemon on the same host to read project icons and label colors, mark workspaces read or unread, and remove a project when you choose Remove.",
-        "details": "server/project-icon.ts loads the host daemon client from the running Paseo install and connects with the local daemon credential; server/remove-project.ts checks the project belongs to this daemon before removing it. No subprocesses and no outside network requests."
+        "summary": "Uses the local Paseo daemon to read project icons and label colors, mark workspaces read or unread, and rename or remove projects on request.",
+        "details": "server/daemon.ts uses the local host client. server/remove-project.ts checks the server ID before rename or removal."
       },
       {
         "id": "cap.plugin-settings",
         "label": "Plugin settings",
         "summary": "Stores your groups, colors and icons in its own plugin settings on the daemon.",
         "details": "shared/settings.ts registers the groups and decorations settings documents; appearance and folding are stored per device."
+      },
+      {
+        "id": "cap.codex-state",
+        "label": "Reads Codex state",
+        "summary": "Reads the model and reasoning effort of running Codex subagents from the local Codex database, read-only.",
+        "details": "server/codex-models.ts opens $CODEX_HOME/state_5.sqlite (default ~/.codex) with node:sqlite readOnly and runs SELECT model, reasoning_effort FROM threads WHERE id = ? for running subagent IDs only."
+      },
+      {
+        "id": "cap.archive",
+        "label": "Archive workspaces and agents",
+        "summary": "Archives a workspace or agent through Paseo when you press the Archive button, asking first for worktrees and running work.",
+        "details": "client/view.tsx calls paseo.workspaces.ref(ref).archive() and paseo.agents.ref(ref).archive() only from the row button; client/dialogs.tsx shows the confirmation."
       }
     ]
   }

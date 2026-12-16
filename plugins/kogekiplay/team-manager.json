@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "93cabf028dc2cf1c6cacff6c19d64e6cdf8f1e91",
-    "tag": "v0.4.2"
+    "commit": "112b349c85f1af66fbea038c1029a9b991866c28",
+    "tag": "v0.8.2"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "93cabf028dc2cf1c6cacff6c19d64e6cdf8f1e91"
+    "commit": "112b349c85f1af66fbea038c1029a9b991866c28"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-03T04:20:00Z",
+  "reviewedAt": "2026-12-16T06:03:28Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4172",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5957",
     "platforms": [
       "desktop",
       "web",
@@ -34,23 +34,20 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 93cabf0 exists on the author's repository and tag v0.4.2 points at it."
+        "summary": "Tag v0.8.2 resolves to the pinned commit 112b349; the update was compared against the previously listed v0.7.0 commit."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no runtime dependencies and needs no install or build step."
+        "summary": "Only the package version changed in package.json; no runtime dependencies, install scripts or build step, and the lockfile resolved sources are unchanged."
       },
       {
         "id": "obfuscation",
-        "summary": "Source is plain readable TypeScript with no bundled or obfuscated code."
+        "summary": "Source is readable TypeScript with no bundled code."
       },
       {
-        "id": "network",
-        "summary": "The plugin makes no external network requests."
-      },
-      {
-        "id": "execution",
-        "summary": "No subprocesses, eval or remote code."
+        "id": "update-scope",
+        "summary": "Adds optional desktop QA automation settings, cross-OS QA lanes and a Reload All Idle Sessions button; all desktop QA features are off by default.",
+        "details": "Compared v0.7.0 with v0.8.2 (about 40 files, mostly tests, locales and docs). package.json changed only in version; no runtime dependencies, install scripts or build step. The one new filesystem use is server/workflow-store.ts (opt-in); no new network, subprocess or eval."
       }
     ],
     "capabilities": [
@@ -58,19 +55,42 @@
         "id": "cap.agents",
         "label": "Agent configuration",
         "summary": "Adds team instructions and roster tools to top-level agents and fills in model, thinking level and provider options for role subagents.",
-        "details": "index.server.ts registers agent create/open hooks; server/hooks.ts fills unset model, thinkingOptionId, modeId and providerOptions from the role's exact (provider, model) pool slot, applying a session mode only when the user configured one; a child subagent can inherit its parent commander's team setting through a 500 ms read-only parent lookup; server/tools.ts exposes team_get_roster and team_update_member_model, and the team.clear_session_overrides RPC clears session overrides stored in the commander's agent metadata."
+        "details": "index.server.ts registers agent create/open hooks; server/hooks.ts fills unset model, thinkingOptionId, modeId and providerOptions; server/tools.ts exposes team_get_roster and team_update_member_model."
       },
       {
         "id": "cap.providers",
         "label": "Provider catalog",
         "summary": "Reads the host's ready providers and models to pick a model for each role.",
-        "details": "server/provider-catalog-cache.ts and server/rpc.ts query the Paseo host catalog; shared/catalog-defaults.ts selects models and allows the high-cost codex/auto/gpt-6.2-astra only for the advisor default pool."
+        "details": "server/provider-catalog-cache.ts and server/rpc.ts query the Paseo host catalog."
       },
       {
         "id": "cap.settings",
         "label": "Plugin settings",
         "summary": "Stores team presets and roles in Paseo plugin settings.",
-        "details": "shared/settings.ts defines the v5 settings schema, migrates earlier versions in place and repairs duplicate member IDs; writes are refused while settings are invalid."
+        "details": "shared/settings.ts."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Team worktree visibility",
+        "summary": "Reads direct child agent status and workspace paths to show team activity across worktrees."
+      },
+      {
+        "id": "cap.desktop-qa-lock",
+        "label": "Desktop QA lock",
+        "summary": "When you turn on the Freefall option, gives trusted operator subagents a tool that queues desktop QA sessions so only one runs at a time on the host.",
+        "details": "server/desktop-qa-lock.ts keeps the lock in memory only; the desktop QA tool is mounted only when desktopQA.enabled is true (default false); it queues sessions through the existing host tool surface and adds no network or process access."
+      },
+      {
+        "id": "cap.agents-reload",
+        "label": "Reload idle sessions",
+        "summary": "A settings button reloads active agent sessions that are idle, skipping any that are running.",
+        "details": "server/tools.ts handleReloadIdleSessions lists active non-archived agents, rechecks each with refresh() and calls reload() only if still idle; it runs only when the user presses the button (team.reload_idle_sessions RPC)."
+      },
+      {
+        "id": "cap.workflow-store",
+        "label": "Saved QA workflows",
+        "summary": "When you turn on both the desktop QA and workflow reuse options, saves sanitized QA step outlines in the plugin data folder on the Paseo host.",
+        "details": "server/workflow-store.ts writes plugin-data/paseo-team-manager/workflows.v1.json (directory 0700, file 0600) only when desktopQA.enabled and reuseWorkflows are both true (both default off); shared/freefall-workflow.ts strips element numbers, coordinates, screenshots and secrets before saving, and the store keeps at most 100 entries. No network access."
       }
     ]
   }

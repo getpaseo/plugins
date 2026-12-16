@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/muzhi1991/paseo-dsh-superagent.git",
-    "commit": "a4bb8578023cceff7467f71b5707855dd5318771"
+    "commit": "065873d7afd201e83deaff462bb3c15c3b02d26e"
   },
   "repository": {
     "url": "https://github.com/muzhi1991/paseo-dsh-superagent",
-    "commit": "a4bb8578023cceff7467f71b5707855dd5318771"
+    "commit": "065873d7afd201e83deaff462bb3c15c3b02d26e"
   },
   "categories": [
     "orchestration",
@@ -16,5 +16,57 @@
   "submittedAt": "2026-11-27T13:18:08Z",
   "submittedBy": "muzhi1991",
   "publishedAt": "2026-11-27T14:01:37Z",
-  "reviewedAt": "2026-11-28T18:07:06Z"
+  "reviewedAt": "2026-12-16T06:01:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5949",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 065873d7afd201e83deaff462bb3c15c3b02d26e, which exists in the source repository and holds the manifest and entry files."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs, the plugin ships its TypeScript sources and the lockfile only covers development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "DSH instance requests",
+        "summary": "Sends requests only to the DSH address the user configures, which must be HTTPS or a local address.",
+        "details": "server/connection.ts calls fetch with redirect set to manual against the configured URL and rejects other protocols. The host polls every 15 seconds for notifications in server/notifications.ts."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Stored DSH login",
+        "summary": "Stores the DSH login cookie in the plugin data folder on the Paseo host.",
+        "details": "server/connection.ts writes plugin-data/paseo-dsh-superagent/connection.json with mode 0600 and sends the cookie only to the configured DSH address."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Sends Paseo notifications with ticket titles, and the question text for a single question.",
+        "details": "server/notifications.ts calls notifications.send for completed tickets and new questions."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local file reads",
+        "summary": "Reads an optional agent binding file from the DSH state directory when DSH runs on the same machine.",
+        "details": "server/bindings.ts reads paseo-bindings/<ticket>.json only for loopback DSH addresses and a validated ticket id."
+      }
+    ]
+  }
 }

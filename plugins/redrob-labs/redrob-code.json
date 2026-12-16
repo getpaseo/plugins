@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/redrob-labs/redrob-code.git",
-    "commit": "200821a393616f003b2877b5782621734e38d1e4",
+    "commit": "602fcba5bc6ced5a872aa075db0d0a53fefad160",
     "pluginPath": "packages/paseo"
   },
   "repository": {
     "url": "https://github.com/redrob-labs/redrob-code",
-    "commit": "200821a393616f003b2877b5782621734e38d1e4"
+    "commit": "602fcba5bc6ced5a872aa075db0d0a53fefad160"
   },
   "categories": [
     "providers"
@@ -16,15 +16,11 @@
   "submittedAt": "2026-12-04T08:02:40Z",
   "submittedBy": "its-janghoon",
   "publishedAt": "2026-12-04T08:02:40Z",
-  "reviewedAt": "2026-12-04T10:02:34Z",
-  "listing": {
-    "name": "Redrob Code",
-    "description": "Adds Redrob Code as an agent provider in Paseo, so you can run it in chats and worktrees with models billed to your Redrob console workspace."
-  },
+  "reviewedAt": "2026-12-05T04:06:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4406",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4434",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 200821a on redrob-labs/redrob-code in packages/paseo, the revision the submitter asked to have reviewed."
+        "summary": "The registry pins the submitted Git commit and the packages/paseo directory."
       },
       {
         "id": "dependencies",
@@ -48,6 +44,10 @@
       {
         "id": "obfuscation",
         "summary": "The plugin is one short readable TypeScript file with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "This update adds the author’s listing details, overview and PNG icon while preserving the previous runtime code."
       }
     ],
     "capabilities": [

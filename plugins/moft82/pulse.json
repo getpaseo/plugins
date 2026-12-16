@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/moft82/pulse.git",
-    "commit": "9e2eeab52345e6fa17e272279ab8529ca29d4e2e"
+    "commit": "d416908b2e758905f1a114535d5a2c91f41500d5"
   },
   "repository": {
     "url": "https://github.com/moft82/pulse",
-    "commit": "9e2eeab52345e6fa17e272279ab8529ca29d4e2e"
+    "commit": "d416908b2e758905f1a114535d5a2c91f41500d5"
   },
   "categories": [
     "providers",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-12-03T04:17:14Z",
   "submittedBy": "moft82",
   "publishedAt": "2026-12-03T06:02:42Z",
-  "reviewedAt": "2026-12-03T10:10:00Z",
+  "reviewedAt": "2026-12-16T08:08:19Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-overview.png",
@@ -26,32 +26,34 @@
     ]
   },
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4203",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5974",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "inspection",
+        "summary": "Large release; the service, scanner and client files were pattern-scanned rather than read in full."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 9e2eeab is the head of main on the submitted repository, owned by the submitting account; it adds only listing screenshots to the reviewed commit e7b7bae, which descends from tag v0.1.0."
+        "summary": "Pinned to commit d416908b2e758905f1a114535d5a2c91f41500d5 on the author repository (v0.4.0 plus later commits; no tag points at it)."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; package.json has only development dependencies and the plugin imports Paseo host modules, zod, React and React Native."
+        "summary": "No runtime dependencies added; package.json and package-lock.json change only the version number."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or generated code."
-      },
-      {
-        "id": "credentials",
-        "summary": "Sign-in tokens are read only to call the matching provider's own usage endpoints and are never returned to the app, logged or exported."
+        "id": "changes",
+        "summary": "Adds a 3-tab UI, brand icons, user-clicked CLI updates, per-machine quota attribution, local session scanning, workspace project rules, a turn log, and two opt-in outbound clients (Pulse Sync and OTLP export), both off by default.",
+        "details": "Compared v0.3.0 (a88ef32) with d416908. Read server/otel-exporter.ts and shared/telemetry.ts payload builder in full; read the fetch, auth and payload sites in server/sync-client.ts and the privacy fields in shared/sync.ts; checked shared/preferences.ts defaults (syncEnabled and otelEnabled default false). Both clients send with redirect: 'error' and bind the token or headers to the configured origin. The OTLP payload carries model, token counts, timings and the project name and group, not paths or prompts. server/service.ts (+1,500 lines), local-session-scanner.ts, quota-attribution.ts and the client views were pattern-scanned, not read line by line."
       }
     ],
     "capabilities": [
@@ -70,8 +72,8 @@
       {
         "id": "cap.filesystem",
         "label": "Account homes and ledgers",
-        "summary": "Creates separate provider homes under $PASEO_HOME/paseo-pulse that link to shared history and settings, and keeps a local time ledger and exports.",
-        "details": "server/homes.ts symlinks non-secret entries from ~/.claude, ~/.codex and ~/.grok and copies non-account keys of ~/.claude.json; removeHome only deletes inside the plugin's homes directory."
+        "summary": "Creates separate provider homes under $PASEO_HOME/paseo-pulse that link to shared history and settings, and keeps a local time ledger and exports. Reads local Claude, Codex and OpenCodex session logs read-only to count tokens and turn durations.",
+        "details": "server/homes.ts symlinks non-secret entries from ~/.claude, ~/.codex and ~/.grok and copies non-account keys of ~/.claude.json; removeHome only deletes inside the plugin's homes directory. server/local-session-scanner.ts reads ~/.claude/projects, ~/.codex/sessions and ~/.opencodex/usage.jsonl and keeps only counts and durations."
       },
       {
         "id": "cap.agent-environment",
@@ -82,14 +84,20 @@
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Calls provider usage endpoints, and only when you configure them, an alert or ntfy webhook and an OpenCodex gateway.",
-        "details": "server/alerts.ts POSTs alert text and optional Markdown time reports; testOpenCodexGateway GETs <gateway>/v1/models. Claude banked-limit resets are redeemed only on request or with the off-by-default autoRedeem setting."
+        "summary": "Calls provider usage endpoints, and only when you configure them, an alert or ntfy webhook and an OpenCodex gateway. Optionally sends turn timing, token and cost metadata to a Pulse Sync server or an OTLP collector you configure (off by default).",
+        "details": "server/alerts.ts POSTs alert text and optional Markdown time reports; testOpenCodexGateway GETs <gateway>/v1/models. Claude banked-limit resets are redeemed only on request or with the off-by-default autoRedeem setting. server/sync-client.ts and server/otel-exporter.ts: HTTPS or local endpoints, redirect: error, credentials bound to the configured origin; OTLP spans include model, token counts and project name/group."
       },
       {
         "id": "cap.other-plugin-data",
         "label": "Imports paseo-accounts",
         "summary": "On start, imports account labels, defaults and folder rules from an existing paseo-accounts install without changing it.",
         "details": "server/legacy-import.ts reads $PASEO_HOME/paseo-accounts(-pro)/state.json and reuses existing account homes in place."
+      },
+      {
+        "id": "cap.cli-updates",
+        "label": "CLI Doctor",
+        "summary": "Checks installed CLI versions and runs supported official updates or Homebrew Cask installs after confirmation.",
+        "details": "server/cli-manager.ts rejects npm install and update methods. The overview documents the manual npm options and the supported commands."
       }
     ]
   }

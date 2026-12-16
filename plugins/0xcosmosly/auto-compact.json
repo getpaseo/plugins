@@ -1,0 +1,66 @@
+{
+  "id": "0xcosmosly/auto-compact",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/0xCosmosly/paseo-auto-compact.git",
+    "commit": "cfb4734d6af5eb68ccc8b66b5aa95bd7166f2493",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/0xCosmosly/paseo-auto-compact",
+    "commit": "cfb4734d6af5eb68ccc8b66b5aa95bd7166f2493"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T21:18:35Z",
+  "submittedBy": "0xCosmosly",
+  "publishedAt": "2026-12-16T00:04:10Z",
+  "reviewedAt": "2026-12-16T04:03:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5933",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to the exact reviewed Git commit (tag v0.1.1)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only host-provided and development-only npm packages; no install or build step runs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Sends /compact",
+        "summary": "After an idle turn above your token limit, sends /compact to that chat, optionally with your focus text.",
+        "details": "server/compactor.ts calls ref.send(\"/compact ...\") with activeTurnBehavior queue, only when the agent advertises /compact or the provider is in forceCompactProviders."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local state file",
+        "summary": "Stores per-chat compaction timestamps in its own plugin-data folder.",
+        "details": "server/state.ts writes ~/.paseo/plugin-data/paseo-auto-compact/state.json."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Settings and timeline notice",
+        "summary": "Adds a settings screen, an optional one-line timeline notice, and an option to hide the plugin's own /compact message row.",
+        "details": "index.client.tsx registers client/SettingsScreen.tsx and client/NoticeRow.tsx; client/compact-message-hider.ts adds a timeline transformer that hides only user messages whose id carries the plugin's auto-compact: prefix."
+      }
+    ]
+  }
+}

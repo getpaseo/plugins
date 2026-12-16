@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@kevlai22/paseo-fleet-jobs",
-    "version": "0.2.1",
-    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-fleet-jobs/-/paseo-fleet-jobs-0.2.1.tgz",
-    "integrity": "sha512-GMe0DBKtRrcGVQZzyYKW1h6bD0u6/qyEXvRhys7iiWXETv4nLZ3pQp5jaju/9F6NPZpS9jZgAuTX7u+wN6b0qw=="
+    "version": "0.2.2",
+    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-fleet-jobs/-/paseo-fleet-jobs-0.2.2.tgz",
+    "integrity": "sha512-8vJwRc5yarEx1+ca8Jk04BIdMd6qCrZCLr+5Voa/bep2efiQ/leAb18KpxsxlP7Hr605sVukVHugSb2dS4GxpQ=="
   },
   "repository": {
-    "url": "https://github.com/kevguy/paseo-fleet-jobs"
+    "url": "https://github.com/kevguy/paseo-fleet-jobs",
+    "commit": "f2837d8c110a2de91ab9ac3b9bdec1217363221c"
   },
   "categories": [
     "daemon-management",
@@ -17,5 +18,28 @@
   "submittedAt": "2026-11-21T14:09:50Z",
   "submittedBy": "kevguy",
   "publishedAt": "2026-11-21T14:09:50Z",
-  "reviewedAt": "2026-11-21T16:08:37Z"
+  "reviewedAt": "2026-12-06T00:04:28Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4613",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball matches the pinned SHA-512 hash."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Job evidence",
+        "summary": "Reads configured receipts, resource paths, and selected evidence and logs, and stores its monitor state locally."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses SSH for read-only queries to configured hosts and local system tools for resource readings."
+      }
+    ]
+  }
 }

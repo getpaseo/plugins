@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ClarePhang/paseo-im.git",
-    "commit": "bfc4fd29c732aa001c7abf736db044148e50fe1c",
-    "tag": "v0.1.4"
+    "commit": "591747d6126ab44a4c5c9f224da65fa2bc188e17",
+    "tag": "v0.1.5"
   },
   "repository": {
     "url": "https://github.com/ClarePhang/paseo-im",
-    "commit": "bfc4fd29c732aa001c7abf736db044148e50fe1c"
+    "commit": "591747d6126ab44a4c5c9f224da65fa2bc188e17"
   },
   "categories": [
     "orchestration",
@@ -18,10 +18,60 @@
   "submittedAt": "2026-11-10T04:00:40Z",
   "submittedBy": "ClarePhang",
   "publishedAt": "2026-11-10T04:33:40Z",
-  "reviewedAt": "2026-11-25T16:02:50Z",
+  "reviewedAt": "2026-12-05T20:05:02Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/ClarePhang/paseo-im/bfc4fd29c732aa001c7abf736db044148e50fe1c/docs/webui-acceptance/shots/02-im-screen.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4496",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "host-client",
+        "summary": "The bridge needs a Paseo host installation that exposes its client package.",
+        "details": "server/daemon.ts resolves @getpaseo/client relative to the running daemon entry or the Paseo executable on PATH. It stops connecting if neither resolves."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both release tags resolve to the compared registry pins."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The production lock pins the dependency tree and preparation disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Messaging services",
+        "summary": "Routes messages and replies between configured chat services and the selected Paseo agent."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Stores messaging credentials locally and uses the daemon credential to connect back to the same Paseo host."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent routing",
+        "summary": "Sends messages to a linked chat or creates agents in the workspace you select."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local message data",
+        "summary": "Stores connection settings and inbound media on the daemon host."
+      }
     ]
   }
 }

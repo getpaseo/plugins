@@ -1,0 +1,73 @@
+{
+  "id": "spacedock-dev/spacedock-review",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/spacedock-dev/paseo-plugins.git",
+    "commit": "e1113283b8d7a12127d4458b1b457362640b0a10",
+    "tag": "spacedock-review-v0.1.1",
+    "pluginPath": "spacedock-review"
+  },
+  "repository": {
+    "url": "https://github.com/spacedock-dev/paseo-plugins",
+    "commit": "e1113283b8d7a12127d4458b1b457362640b0a10"
+  },
+  "categories": [
+    "workspaces",
+    "extras"
+  ],
+  "submittedAt": "2026-12-15T02:07:58Z",
+  "submittedBy": "iamcxa",
+  "publishedAt": "2026-12-15T02:07:58Z",
+  "reviewedAt": "2026-12-15T02:07:58Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5619",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag spacedock-review-v0.1.1 resolves to the pinned commit e111328 and the spacedock-review plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime packages or install commands are declared; the lockfile resolves only to registry.npmjs.org and lists development-only packages."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Spacedock Review service",
+        "summary": "Sends review requests, comments and published Markdown to review.spacedock.md or a Review server this computer is paired with.",
+        "details": "server/relay.ts request() refuses redirects so cookies and device credentials reach only the address they were issued for; server/review-api.ts sends the device credential as headers."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Spacedock device credential",
+        "summary": "Reads the device credential shared with the rr command and writes one when you pair this computer.",
+        "details": "server/credential.ts stores it in the rr credential directory with 0600 permissions."
+      },
+      {
+        "id": "cap.files",
+        "label": "Markdown publishing",
+        "summary": "Reads a Markdown file you or an agent name and uploads it to Spacedock Review, after the agent asks once for a first upload.",
+        "details": "server/publish.ts reads the file through realpath and size checks."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Adds tools and a system prompt instruction so agents show finished documents as a review card in the chat."
+      }
+    ]
+  }
+}

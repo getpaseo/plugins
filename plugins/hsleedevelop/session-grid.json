@@ -1,0 +1,64 @@
+{
+  "id": "hsleedevelop/session-grid",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hsleedevelop/paseo-session-grid.git",
+    "commit": "851ed6a2fb7cee36cd5164dc98f3f0a4abca5a47",
+    "tag": "v1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/hsleedevelop/paseo-session-grid",
+    "commit": "851ed6a2fb7cee36cd5164dc98f3f0a4abca5a47"
+  },
+  "categories": [
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-06T12:12:04Z",
+  "submittedBy": "hsleedevelop",
+  "publishedAt": "2026-12-06T12:12:04Z",
+  "reviewedAt": "2026-12-06T12:12:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4561",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the exact Git tree inspected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has development dependencies only and declares no installation or build command."
+      },
+      {
+        "id": "media",
+        "summary": "The three listing images show the Grid, Rooms, and Floors with sample data."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected host activity",
+        "summary": "Reads session timelines, terminal screens and pending approvals from connected Paseo hosts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local session deletion",
+        "summary": "Runs the local Paseo CLI to delete an idle agent after confirmation.",
+        "details": "server/delete-agent.ts validates the agent ID and checks its state before calling the CLI."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Terminal hooks",
+        "summary": "Lets you enable terminal agent hooks separately on each connected host."
+      }
+    ]
+  }
+}

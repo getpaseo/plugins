@@ -22,6 +22,8 @@ When the extension has Follow-up browser access on, opening a pull request's pop
 
 With Follow-up 2.3.1 or later, the bridge also passes along the color for each workspace status.
 
+When a send fails, compatible Follow-up shows its pull request label and error in Needs you. The sidebar keeps its red dot if Follow-up does not acknowledge the alert.
+
 ## Private address and several machines
 
 One bridge, beside the browser, can forward to other Paseo machines. Each additional machine shares a connection code containing its private bridge URL and token, so treat the code as a secret. The forwarding bridge reaches it over authenticated HTTPS. The private address must be an HTTPS origin, for example from a reverse proxy, and the **Enable private access** button runs `tailscale serve --bg <port>`, which publishes the loopback bridge on your tailnet. Use Tailscale Serve and not Funnel, since Funnel is public.

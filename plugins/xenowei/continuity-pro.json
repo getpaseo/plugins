@@ -1,0 +1,79 @@
+{
+  "id": "xenowei/continuity-pro",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/xenowei/paseo-continuity-pro.git",
+    "commit": "5f52d53e05b978bbae6a024a652862f6d19a2b8a",
+    "tag": "v1.0.1"
+  },
+  "repository": {
+    "url": "https://github.com/xenowei/paseo-continuity-pro",
+    "commit": "5f52d53e05b978bbae6a024a652862f6d19a2b8a"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T04:45:06Z",
+  "submittedBy": "xenowei",
+  "publishedAt": "2026-12-15T02:04:37Z",
+  "reviewedAt": "2026-12-15T12:08:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5759",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v1.0.1 resolves to the pinned commit 5f52d53."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The only runtime dependency is still @getpaseo/client 0.21.1, fixed by package-lock.json with npm registry sources and integrity hashes, and the update changes only the version fields in package.json and package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs no subprocesses and evaluates no generated or remote code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no requests of its own, it connects only to the local Paseo daemon."
+      },
+      {
+        "id": "update-diff",
+        "summary": "The v1.0.0 to v1.0.1 diff maps opencode-go/* models to Paseo's opencode-go usage report in shared/usage.ts, adds tests, and updates documentation and translations, with no new network, filesystem or execution code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.daemon-client",
+        "label": "Local daemon connection",
+        "summary": "Connects to the local Paseo daemon with its local credential to switch an agent's provider or model in place.",
+        "details": "server/native-switch.ts reads paseo.pid and local-credential under PASEO_HOME (default ~/.paseo), optionally PASEO_PASSWORD, and calls switchAgentProvider, setAgentModel, setAgentMode, setAgentThinkingOption and sendAgentMessage on the loopback endpoint."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Writes redacted handoffs and checkpoints under .paseo/continuity-pro/ in the workspace and prunes its own checkpoints older than 7 days.",
+        "details": "server/checkpoint.ts, server/handoff-file.ts and server/storage-guard.ts write inside <cwd>/.paseo/continuity-pro/, refuse symlinked directories, and only delete files starting with '# Checkpoint:'."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent actions",
+        "summary": "Creates new agents for same-model handoffs and optional summaries, and sends /compact to idle sessions when auto-compact is enabled.",
+        "details": "server/failover.ts and server/summarize.ts call workspace.agents.create; auto-compact is off by default."
+      }
+    ]
+  }
+}

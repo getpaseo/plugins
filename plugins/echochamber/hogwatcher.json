@@ -1,0 +1,73 @@
+{
+  "id": "echochamber/hogwatcher",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/echochamber/paseo-hogwatcher.git",
+    "commit": "ee8da712f1ab1bfe5c0368d143b677ea65d33a66"
+  },
+  "repository": {
+    "url": "https://github.com/echochamber/paseo-hogwatcher",
+    "commit": "ee8da712f1ab1bfe5c0368d143b677ea65d33a66"
+  },
+  "categories": [
+    "daemon-management",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T02:03:41Z",
+  "submittedBy": "echochamber",
+  "publishedAt": "2026-12-15T02:03:41Z",
+  "reviewedAt": "2026-12-15T02:03:41Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5598",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The record pins the reviewed commit of the repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies and no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs ps and lsof on macOS and getconf on Linux to list the user's processes, and PowerShell on Windows.",
+        "details": "server/platform/darwin.ts and linux.ts call execCommand with argument arrays and no shell; win32.ts spawns pwsh or powershell.exe, and Windows reports unsupported in the overview."
+      },
+      {
+        "id": "cap.process-control",
+        "label": "Stops processes",
+        "summary": "Sends SIGTERM to processes the user selects or bulk stops, after re-checking PID and start time.",
+        "details": "server/process-monitor/stop.ts and server/platform/posix.ts; bulk scopes only include verified, attributed processes."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Process inspection",
+        "summary": "Reads /proc entries (cmdline, environ, cwd, fds) and process log file ages on the daemon host.",
+        "details": "server/platform/linux.ts readFile on /proc/<pid>/* and /proc/net/tcp; nothing is sent to external servers."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Investigator agent",
+        "summary": "Optionally starts an agent with process metadata (PIDs, command lines, working directories) after user confirmation, and offers an off-by-default read-only agent tool.",
+        "details": "server/process-monitor/investigate.ts and agent-tool.ts; metadata goes to the user's selected model provider."
+      }
+    ]
+  }
+}

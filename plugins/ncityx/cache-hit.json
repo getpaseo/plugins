@@ -1,0 +1,63 @@
+{
+  "id": "ncityx/cache-hit",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NcityX/paseo-cache-hit.git",
+    "commit": "69047c3a5b98424e775f8c0a29100ffaeaa462a5"
+  },
+  "repository": {
+    "url": "https://github.com/NcityX/paseo-cache-hit",
+    "commit": "69047c3a5b98424e775f8c0a29100ffaeaa462a5"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T05:58:59Z",
+  "submittedBy": "NcityX",
+  "publishedAt": "2026-12-15T14:02:29Z",
+  "reviewedAt": "2026-12-15T14:02:29Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/NcityX/paseo-cache-hit/69047c3a5b98424e775f8c0a29100ffaeaa462a5/docs/demo.gif"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5767",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 69047c3 exists in NcityX/paseo-cache-hit and the tree was read at that commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json lists only development dependencies and the plugin loads its TypeScript source directly."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; all source is readable TypeScript."
+      },
+      {
+        "id": "network",
+        "summary": "The server code makes no network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local session logs",
+        "summary": "Reads provider session logs on the daemon host and keeps a small index file in the home directory.",
+        "details": "server/agents.ts and server/parsers.ts read Claude, Codex (CODEX_HOME or ~/.codex), Antigravity, Grok and Pi session logs and keep token, model and timing fields only; server/store.ts writes ~/.paseo/cache/paseo-cache-hit-v1.json."
+      }
+    ]
+  }
+}

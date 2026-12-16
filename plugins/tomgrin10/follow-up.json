@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.6.0",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.6.0.tgz",
-    "integrity": "sha512-QL45n3aa6H51oJWmCJ5ZyExiCIyoeh4VLAH1Xz51dUyngYP9YloWpWOcEzDIkQ9QB2lxv0DB3z/Z4t15p+9ayg=="
+    "version": "2.8.1",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.8.1.tgz",
+    "integrity": "sha512-/TFap8pudVxMqvCVpCm1MVT8fMyF4rn/9BMofAVcXwZmFTYGAosukNjsn883JEd4Srx4VSHYJmQBOCPHdYX+UA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "b75457aa46835aca5981ee57c889730e10dc7e14"
+    "commit": "73de1bed3b72792134816ff263b7048786204502"
   },
   "categories": [
     "workspaces",
@@ -20,11 +20,14 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-02T10:05:13Z",
+  "reviewedAt": "2026-12-15T22:04:32Z",
+  "listing": {
+    "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/0f32c213f8071a5b8d7e4dc5171140fc4c772717/assets/tomgrin10/follow-up/icon.png"
+  },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4060",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5859",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +38,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The paseo-follow-up 2.6.0 tarball matches the pinned SHA-512 integrity and npm's published integrity."
+        "summary": "The 2.8.1 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -44,31 +47,36 @@
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript and JavaScript with no minified or obfuscated code.",
-        "details": "server/mcp-source.ts, hook-source.ts and update-watchdog-source.ts were checked line by line against server/mcp.mjs, agent-hook.mjs and update-watchdog.mjs with the shared modules inlined, and match."
+        "summary": "Ships readable TypeScript, JavaScript and generated modules."
+      },
+      {
+        "id": "user-control",
+        "summary": "An agent request to install Send to Paseo waits for user approval in Needs you.",
+        "details": "The agent confirms a plan to file an approval request. The approval handler accepts the developer actor and then calls the setup handler."
       },
       {
         "id": "changes",
-        "summary": "Version 2.6.0 adds a workspace view, a sidebar that looks like Paseo's list, cards that agents use to show screenshots, tables and reports, asking an agent from the panel, and support for the Progress plugin."
+        "summary": "Patch release: stops Pull requests rows moving under the pointer and words an unconfirmed Graphite merge as unconfirmed; no new access.",
+        "details": "Compared 2.8.0 and 2.8.1 tarballs: new client/steady-rows.ts and shared/steady-rows.ts (row-layout hold and click guard), server/graphite.ts (merge timeout 8 s to 30 s, new message), server/pr-inbox.ts (marks an unconfirmed merge as submitted when the PR reads as merged). package.json differs only in version. No new network destinations, subprocesses or dependencies."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Reads and acts on GitHub pull requests and checks, and optionally Graphite merge status and Google Cloud Run deployments.",
-        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation."
+        "summary": "Reads and acts on GitHub pull requests and checks and GitLab merge requests, and optionally Graphite merge status and Google Cloud Run deployments.",
+        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation. GitLab calls go through your glab CLI (server/gitlab.ts, argument arrays, no shell) to gitlab.com or your own host; merges need your confirmation."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
-        "summary": "Uses your GitHub CLI, Graphite CLI and gcloud sign-ins and the Paseo daemon password, only for those services and the local daemon.",
-        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts)."
+        "summary": "Uses your GitHub CLI, GitLab CLI, Graphite CLI and gcloud sign-ins and the Paseo daemon password or local credential, only for those services and the local daemon.",
+        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts). The local credential is read from <PASEO_HOME>/local-credential only while paseo.pid shows that daemon listening at the address the plugin dials (server/daemon-url.mjs). glab uses its own sign-in (or GITLAB_TOKEN) per host; the plugin never reads the token."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs gh, git, gcloud and mcpproxy, and starts headless Claude Code, Codex or Pi jobs to rank and summarize work.",
+        "summary": "Runs gh, glab, git, gcloud and mcpproxy, and starts headless Claude Code, Codex or Pi jobs to rank and summarize work.",
         "details": "execFile/spawn with argument arrays (server/github.ts, server/daemon.ts, server/source-tools.ts, server/ai-jobs.ts). Claude jobs get a PreToolUse guard that denies tools outside the job's grant (server/job-guard.ts). Wait jobs run a command the agent supplies through sh server/wait-runner.sh."
       },
       {
@@ -86,14 +94,20 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads Claude Code and Codex transcripts for titles and activity, and copies image or video files that an agent shows from inside its workspace.",
-        "details": "server/transcript.ts and server/transcript-titles.ts read transcripts; server/cards.ts resolves card paths through symlinks and refuses paths outside the workspace. Progress plugin state is read from ~/.local/state/paseo-progress (server/outside-runs/progress.ts)."
+        "summary": "Reads Claude Code and Codex transcripts for titles and activity, the MCP servers in Claude Code's .claude.json, and copies image or video files that an agent shows from inside its workspace.",
+        "details": "server/transcript.ts and server/transcript-titles.ts read transcripts; server/cards.ts resolves card paths through symlinks and refuses paths outside the workspace. Progress plugin state is read from ~/.local/state/paseo-progress (server/outside-runs/progress.ts). server/source-hosts.ts reads the named user-scope entries of $CLAUDE_CONFIG_DIR/.claude.json (or ~/.claude.json) and passes only the sources you chose to read-only headless Claude jobs via --mcp-config."
       },
       {
         "id": "cap.runtime-install",
         "label": "Self-update",
-        "summary": "Checks npm for new Follow-up versions and asks Paseo to install them; this is automatic by default on a fresh install and can be turned off in Settings.",
+        "summary": "Offers self-updates for direct npm installs. Catalog installs follow the registry release.",
         "details": "server/update-registry.ts reads registry.npmjs.org; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs calls the daemon's plugin update and rolls back on failure. Existing installs default to notify."
+      },
+      {
+        "id": "cap.companion-install",
+        "label": "Optional companion install",
+        "summary": "Installs and starts Send to Paseo from npm when you click Install or approve an agent request.",
+        "details": "The daemon resolves the companion package at install time. Pairing with Chrome remains a separate user action."
       }
     ]
   }

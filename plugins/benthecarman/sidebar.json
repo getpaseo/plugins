@@ -1,0 +1,77 @@
+{
+  "id": "benthecarman/sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/benthecarman/paseo-sidebar.git",
+    "commit": "e361570d82a5d1388ae56b44c9b3efa5fb10a798",
+    "tag": "v0.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/benthecarman/paseo-sidebar",
+    "commit": "e361570d82a5d1388ae56b44c9b3efa5fb10a798"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces",
+    "git"
+  ],
+  "submittedAt": "2026-12-06T10:05:57Z",
+  "submittedBy": "benthecarman",
+  "publishedAt": "2026-12-06T10:05:57Z",
+  "reviewedAt": "2026-12-10T08:13:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5165",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.1.2 Git tag resolves to the pinned commit e361570, which descends from the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no preparation command or production dependencies."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds opt-in auto-archive rules for settled Paseo-owned worktrees, manual PR links and faster GitHub and title helpers; the rules are off by default and skip dirty, running or shared checkouts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "GitHub API",
+        "summary": "Checks pull requests and issues using credentials scoped to their GitHub host."
+      },
+      {
+        "id": "cap.agent-provider",
+        "label": "Title generation",
+        "summary": "Sends recent conversation and workspace context to Claude or OpenCode when you request a title.",
+        "details": "server/title-generator.ts requests tool denial and starts the helper in a temporary directory."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses installed tools for Git metadata, GitHub authentication and icon resizing."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Workspace metadata",
+        "summary": "Stores shelf state and compact pull request summaries in Paseo workspace metadata."
+      },
+      {
+        "id": "cap.auto-archive",
+        "label": "Auto-archive worktrees",
+        "summary": "If you turn on an auto-archive rule, archives settled Paseo-owned worktrees that are clean and idle.",
+        "details": "server/auto-archive.ts checks git status (including ignored files), live terminals, running scripts, PR merge ancestry and runs a single-branch git fetch with prompts disabled; archiving goes through the Paseo workspace API (server/workspace-monitor.ts) and never deletes files itself. All rules are off by default."
+      }
+    ]
+  }
+}

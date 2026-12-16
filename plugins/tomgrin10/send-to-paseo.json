@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.6.1",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.6.1.tgz",
-    "integrity": "sha512-OEFvKiEsIPncdulRJyNHV3lyTVGzlv+B9j/ZUi1bCJ8rsVLQ3KGBTfeZX4BQxJ96+aoUDBVy1dBQQR0SfOBcmQ=="
+    "version": "2.7.2",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.7.2.tgz",
+    "integrity": "sha512-vy2LffGD9ynRl3a7PX6mkP3O17Is2F4pq0j3jjgygnR+0w3XfyHONxO5ImiqICC7pFIyKCLiE/+dFrA1bnR7hQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "299a109dcb38c1cef8297b6f7d8544f94fd804d3"
+    "commit": "58150e2ad12723eb68dfa645364366cc9bc2eeb4"
   },
   "categories": [
     "git"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-03T14:20:00Z",
+  "reviewedAt": "2026-12-15T22:11:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4270",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5890",
     "platforms": [
       "desktop",
       "web",
@@ -32,12 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The downloaded send-to-paseo 2.6.1 tarball matches the pinned SHA-512 integrity and npm's published value."
+        "summary": "The 2.7.2 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no runtime dependencies, no install step and no npm lifecycle scripts; the new paseo-plugin-kit entry is a development dependency only.",
-        "details": "Vendored kit files (server/daemon-endpoint, server/settings-feed, client/settings-feed) are included as readable source."
+        "summary": "The package has no production dependencies or install commands."
       },
       {
         "id": "obfuscation",
@@ -45,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 2.6.1 can reach a daemon listening on a local socket or pipe, pushes display settings between clients instead of polling, reports queued delivery when steering a busy agent, and recognizes only Follow-up 2.x; it adds no new external network, credential or command access.",
-        "details": "server/daemon.ts resolves the endpoint from PASEO_DAEMON_URL or daemon.listen and borrows the ws package shipped with Paseo's client; server/follow-up-id.ts drops the old follow-through id."
+        "summary": "Patch release: only the icon, README, package description and version constant changed; no code, dependency or access changes.",
+        "details": "Compared 2.7.0 and 2.7.2 tarballs: differences are assets/icon.png and icon.svg, README.md, the package.json description and version, shared/contracts.ts(version_constant). No dependency, script or network changes."
       }
     ],
     "capabilities": [
@@ -70,6 +69,11 @@
         "id": "cap.credentials",
         "label": "Credentials",
         "summary": "Reads the daemon password, when one is set, to open its own daemon connection, and stores pairing tokens with owner-only permissions."
+      },
+      {
+        "id": "cap.plugin-rpc",
+        "label": "Follow-up alerts",
+        "summary": "Shares the latest failed send’s pull request label and error with Follow-up through the daemon."
       }
     ]
   }

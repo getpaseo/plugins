@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/review-inbox.git",
-    "commit": "c473699e93129245d5441bdfaa1effccc1f869f4",
+    "commit": "dfa14e86475ee1218854547d456184ec10f6ca0f",
+    "tag": "paseo-v0.9.5",
     "pluginPath": "paseo"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/review-inbox",
-    "commit": "c473699e93129245d5441bdfaa1effccc1f869f4"
+    "commit": "dfa14e86475ee1218854547d456184ec10f6ca0f"
   },
   "categories": [
     "git",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-11-29T01:11:34Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-29T02:01:33Z",
-  "reviewedAt": "2026-12-15T14:04:03Z",
+  "reviewedAt": "2026-12-16T08:02:33Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5773",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5962",
     "platforms": [
       "desktop",
       "web",
@@ -38,20 +39,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit c473699 is the commit behind tag paseo-v0.9.1 in SummerRiversound/review-inbox and holds the plugin under paseo/."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The manifest has no preparation command and the package lists only development dependencies."
-      },
-      {
-        "id": "reviewer",
-        "summary": "The reviewer still limits Claude to file reads plus its own answer tools, and v0.9.1 only adds those two tools to an allow list.",
-        "details": "paseo/server/agent.ts passes allowed-tools with the reviewer's own submit and request tools; tools stay Read,Grep,Glob and file reads outside the working folder remain blocked."
+        "summary": "Tag paseo-v0.9.5 resolves to the pinned commit dfa14e86475ee1218854547d456184ec10f6ca0f under paseo/."
       },
       {
         "id": "changes",
-        "summary": "The changes since v0.8.1 are settings and panel updates, a setup-check panel, a separate skills setting for Review with Claude, and a list of the owner's repository names the reviewer may ask for."
+        "summary": "Version 0.9.1 to 0.9.5 changes the panel UI (multi-select, grouped All actions by repository folder, settings suggestions) and docs; no server, dependency or lockfile changes.",
+        "details": "Compared c473699 with dfa14e8 under paseo/: client/panel.tsx, client/fill.ts, client/locales.ts, shared/link.ts, shared/select.ts, tests, OVERVIEW files and package.json (version only). No new fetch, exec or storage use found in the added client lines."
       }
     ],
     "capabilities": [

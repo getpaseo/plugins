@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@drungrin/paseo-gsd-observer",
-    "version": "1.2.1",
-    "resolved": "https://registry.npmjs.org/@drungrin/paseo-gsd-observer/-/paseo-gsd-observer-1.2.1.tgz",
-    "integrity": "sha512-86p/4jSSTU5nSC4l0reHWSNDtAAv5x4J6ZmUKAIT2d9Wbpa9kdcM7jDT1q5UESk1sLpi+II6QdG+tQ6nkygUOA=="
+    "version": "1.2.2",
+    "resolved": "https://registry.npmjs.org/@drungrin/paseo-gsd-observer/-/paseo-gsd-observer-1.2.2.tgz",
+    "integrity": "sha512-wpAgMMSyDwXAQ9k/yrVIRJkJ/KWIEYjCr91+gCmRz8/k+yFyGBxeyBQ1R6PZyuDqW1eql6ZjmZaFdAO1Otug+w=="
   },
   "repository": {
     "url": "https://github.com/drungrin/paseo-gsd-observer"
@@ -16,5 +16,49 @@
   "submittedAt": "2026-10-30T01:48:52Z",
   "submittedBy": "drungrin",
   "publishedAt": "2026-10-30T02:02:22Z",
-  "reviewedAt": "2026-11-03T22:23:30Z"
+  "reviewedAt": "2026-12-16T01:21:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity and npm's metadata."
+      },
+      {
+        "id": "changes",
+        "summary": "1.2.1 to 1.2.2 adds a 'waiting' agent status chip and ignores unknown statuses; the shrinkwrap changes only in the version number."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Ships npm-shrinkwrap.json with 389 entries, all from registry.npmjs.org with integrity; the only install script is the optional fsevents."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Reads planning and usage files",
+        "summary": "Reads GSD planning files in the workspace and Claude Code and Codex session logs on the daemon host, and writes nothing.",
+        "details": "server/path-reader.ts and server/allowed-reader.ts read an allowlist inside .planning or .project; server/usage-index.ts reads ~/.claude/projects, ~/.codex/sessions and the GSD_DAEMON_CONFIG or ~/.gsd-path/daemon.json file."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs one read-only git log in GSD Path workspaces to find milestone ship times.",
+        "details": "server/ship-times.ts calls execFile(\"git\", [\"-C\", root, ...]) without a shell, with a 2 second timeout."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5920"
+  }
 }

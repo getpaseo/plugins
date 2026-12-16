@@ -21,7 +21,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6002",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6022",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.186.4 resolves to the pinned commit 396caa7449c0d9d0868aaae87d250801fa96dbcd, which exists on the author repository."
+        "summary": "Tag v0.187.1 resolves to the pinned commit a1db17fb5266e179ffefbe574d4811966ff7fae2, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency changes; package.json and package-lock.json differ from v0.185.0 only in the version number, and the build command is still npm ci --omit=dev --ignore-scripts."
+        "summary": "No dependency changes; package.json and package-lock.json differ from v0.186.4 only in the version number."
       },
       {
         "id": "changes",
-        "summary": "Compared v0.185.0 (162f885) with v0.186.4 (396caa7): Send now passes up to 1,000 lines whole, sidebar row layout is adjusted, and the project icon menu also reads GitHub owners from an independent project's manifest.",
-        "details": "shared/run/limits.ts raises inlineLines to 1,000 and inlineChars to 256 KiB. server/project-icons.ts reads morphise-project.json in the project folder and runs the existing git remote lookup on listed member paths; URL members are parsed without any request. client/sidebar-view.tsx is layout only. No new network destination, subprocess, credential read or eval."
+        "summary": "Compared v0.186.4 (396caa7) with v0.187.1 (a1db17f): Keep awake remembers its mode across a plugin restart, the Keep awake menu and status bar are reworked, and a CSS rule gives the composer pill bar a background.",
+        "details": "server/keep-awake.ts saves the mode to a file in the plugin's data folder (0600) and at start-up only restores Caffeine (caffeinate); Cocaine is never restored and needs a new password. client/polish/web/restyle-css.ts adds one CSS rule. No new network destination, subprocess, credential read or eval."
       }
     ],
     "capabilities": [

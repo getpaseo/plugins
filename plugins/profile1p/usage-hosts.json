@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/profile1p/paseo-usage-hosts.git",
-    "commit": "4ea5bc9e0d77e2989b90254f4fc8b8620dbe0ed1",
-    "tag": "v0.1.0"
+    "commit": "f488f608504b0ab66c4ea34023be0cbd5b94c1d2",
+    "tag": "v0.1.2"
   },
   "repository": {
     "url": "https://github.com/profile1p/paseo-usage-hosts",
-    "commit": "4ea5bc9e0d77e2989b90254f4fc8b8620dbe0ed1"
+    "commit": "f488f608504b0ab66c4ea34023be0cbd5b94c1d2"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T18:03:20Z",
   "submittedBy": "profile1p",
   "publishedAt": "2026-12-15T18:03:20Z",
-  "reviewedAt": "2026-12-15T18:03:28Z",
+  "reviewedAt": "2026-12-16T04:09:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5824",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5943",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit (tag v0.1.0)."
+        "summary": "Reviewed the exact Git tree at the pinned commit (tag v0.1.2)."
       },
       {
         "id": "obfuscation",

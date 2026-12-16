@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Azhc/paseo-focus-sidebar.git",
-    "commit": "63c3d4ac058fe82f265e8c59ba7256cc46d48e72"
+    "commit": "c307aaeae4a791b1511df927c7bd28e1da8f2af9"
   },
   "repository": {
     "url": "https://github.com/Azhc/paseo-focus-sidebar",
-    "commit": "63c3d4ac058fe82f265e8c59ba7256cc46d48e72"
+    "commit": "c307aaeae4a791b1511df927c7bd28e1da8f2af9"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-16T10:01:50Z",
   "submittedBy": "Azhc",
   "publishedAt": "2026-12-16T10:01:50Z",
-  "reviewedAt": "2026-12-16T10:01:50Z",
+  "reviewedAt": "2026-12-16T12:01:58Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5980",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6006",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,11 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Pinned commit 63c3d4a is the head of main on the declared remote and its tree contains the manifest and entry files."
+        "summary": "Pinned commit c307aae matches tag v0.2.0 and the head of main on the declared remote; its tree contains the manifest and entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with the previous pin, v0.2.0 adds a By Project grouping mode, a project picker and updated screenshots; no new network, subprocess, file or credential access."
       },
       {
         "id": "dependencies",
@@ -43,15 +47,15 @@
       },
       {
         "id": "overview",
-        "summary": "The artifact ships OVERVIEW.md and OVERVIEW.zh-CN.md, and English screenshots are in media."
+        "summary": "The artifact ships OVERVIEW.md and OVERVIEW.zh-CN.md, and English screenshots are the default media."
       }
     ],
     "capabilities": [
       {
         "id": "cap.workspace",
         "label": "Workspace control",
-        "summary": "Pins, renames, labels and archives workspaces when the user asks.",
-        "details": "client/focus-sidebar.tsx calls paseo.workspaces.ref(ref).setPinned/setTitle/archive; row archive needs a second click and Clean up opens a confirmation modal before archiving in bulk."
+        "summary": "Pins, renames, labels and archives workspaces when the user asks, and opens Paseo's New Workspace screen for a chosen project.",
+        "details": "client/focus-sidebar.tsx calls paseo.workspaces.ref(ref).setPinned/setTitle/archive and navigation.openProject; row archive needs a second click and Clean up opens a confirmation modal before archiving in bulk."
       }
     ]
   }

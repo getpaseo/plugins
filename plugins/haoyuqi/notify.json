@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-13T20:01:05Z",
   "submittedBy": "haoyuqi",
   "publishedAt": "2026-12-13T20:01:05Z",
-  "reviewedAt": "2026-12-15T20:15:00Z",
+  "reviewedAt": "2026-12-16T04:13:16Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5844",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5947",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Pinned commit 23ca96e is the commit behind the v0.2.0 tag and current main of the author repository."
+        "summary": "Pinned commit d451125 is the commit behind the v0.2.1 tag of the author repository."
       },
       {
         "id": "dependencies",
@@ -47,7 +47,7 @@
       },
       {
         "id": "update-scope",
-        "summary": "Compared with v0.1.1 (33ecc0e), changes add per-caller token auth and policies, declarative JSON mapping, rate limits and a validated private listen address; package.json differs only in the version and no install or build step runs."
+        "summary": "Compared with v0.2.0 (23ca96e), changes add an automatic migration of legacy config tokens and a legacy-token auth path; it writes only inside the plugin's config directory; package.json differs only in the version and no install or build step runs."
       }
     ],
     "capabilities": [

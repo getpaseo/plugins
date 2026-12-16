@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/pureliture/session-navigation.git",
-    "commit": "c1e6e42de6b1f2c46a7d189260ba40b75bd9fb42",
+    "commit": "3a8f2c3297079370aaef23cc71839d8325e7552f",
     "pluginPath": "paseo-plugin"
   },
   "repository": {
     "url": "https://github.com/pureliture/session-navigation",
-    "commit": "c1e6e42de6b1f2c46a7d189260ba40b75bd9fb42"
+    "commit": "3a8f2c3297079370aaef23cc71839d8325e7552f"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T09:25:01Z",
   "submittedBy": "pureliture",
   "publishedAt": "2026-11-28T12:07:00Z",
-  "reviewedAt": "2026-12-12T08:08:19Z",
+  "reviewedAt": "2026-12-16T02:03:39Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5418",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5914",
     "platforms": [
       "desktop",
       "web"
@@ -29,17 +29,22 @@
     "notes": [
       {
         "id": "embedded-worker",
-        "summary": "The prebuilt worker (server/worker-source.ts) is a base64-embedded bundle. I decoded it and found no network, subprocess or eval use, but did not rebuild it from source to confirm it matches the TypeScript."
+        "summary": "The prebuilt worker (server/worker-source.ts) is a base64-embedded bundle. It is unchanged since the version reviewed in #5861, where I decoded it and found no network, subprocess or eval use, but it has not been rebuilt from source to confirm it matches."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git commit exists and the record pins it."
+        "summary": "The Git commit 3a8f2c3 exists on the author repository, is the commit the author submitted, and the record pins it."
       },
       {
         "id": "dependencies",
         "summary": "The shrinkwrap resolves only to registry.npmjs.org and the packages are development-only."
+      },
+      {
+        "id": "changes",
+        "summary": "Client-only change that labels prompts as Human or Agent in the outline; no new access.",
+        "details": "Compared 35306c8 with 3a8f2c3 under paseo-plugin: client/promptActor.ts (new), chatNavigation.ts, fallbackTimeline.ts, outlineRows.tsx, outlineWindow.ts, previewContent.ts, sessionNavPanel.tsx and an optional agent_message_call_id field in shared/sessionNav.ts. server/, the embedded worker bundle, OVERVIEW.md, paseo-plugin.json, package.json, npm-shrinkwrap.json and assets are unchanged."
       }
     ],
     "capabilities": [

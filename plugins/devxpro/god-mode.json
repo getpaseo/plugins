@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/devXpro/paseo-god-mode-plugin.git",
-    "commit": "0bc2e07c40fc472adcddb60e10fc69a67b8d5abc"
+    "commit": "274a4f1b655a596961d9e1ed4416947c77c6a32b",
+    "tag": "v1.7.1"
   },
   "repository": {
     "url": "https://github.com/devXpro/paseo-god-mode-plugin",
-    "commit": "0bc2e07c40fc472adcddb60e10fc69a67b8d5abc"
+    "commit": "274a4f1b655a596961d9e1ed4416947c77c6a32b"
   },
   "categories": [
     "orchestration"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-13T11:39:05Z",
   "submittedBy": "devXpro",
   "publishedAt": "2026-12-14T22:04:24Z",
-  "reviewedAt": "2026-12-14T22:04:24Z",
+  "reviewedAt": "2026-12-16T00:02:28Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5519",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5882",
     "platforms": [
       "desktop"
     ],
@@ -36,7 +37,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Record pins commit 0bc2e07c, the commit behind tag v1.6.0, which holds the manifest and entry files at the repository root."
+        "summary": "Record pins commit 274a4f1, the commit behind tag v1.7.1, which descends from the previous pin and holds the manifest and entry files at the repository root."
       },
       {
         "id": "dependencies",
@@ -49,6 +50,10 @@
       {
         "id": "obfuscation",
         "summary": "Source is plain TypeScript and JavaScript with no obfuscation or bundled code."
+      },
+      {
+        "id": "changes",
+        "summary": "v1.6.0 to v1.7.1 asks the user before a new chat starts without permission prompts, marks chat text returned to the assistant as other people's words, and updates listing images. Lockfile changes only the version; no new network, subprocess or file access was added."
       }
     ],
     "capabilities": [

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "555cbba1395d489f52c01ae67fefe6435ea4d9fc"
+    "commit": "2667e66fd2aba0120f2b7d77c9f31dda882309d1"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "555cbba1395d489f52c01ae67fefe6435ea4d9fc"
+    "commit": "2667e66fd2aba0120f2b7d77c9f31dda882309d1"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-09T09:35:00Z",
+  "reviewedAt": "2026-12-16T06:08:56Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5058",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5953",
     "platforms": [
       "desktop",
       "web",
@@ -34,17 +34,17 @@
       },
       {
         "id": "inspection-scope",
-        "summary": "The review read the changed server code and the existing subprocess, relay and import paths; the client interface code, about 2,000 changed lines, was not read line by line."
+        "summary": "The review read the new channel storage, tool and scheduler code and pattern-scanned the rest of the server diff; channel-manager.ts (about 1,200 lines) and the client interface code were not read line by line."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins commit 555cbba, the head of the author's main branch (Bot Chat 0.8.11), which descends from the previous pin 9a1efdf."
+        "summary": "The registry pins commit 2667e66, Bot Chat 0.9.0, which exists on the author's repository and descends from the previous pin 555cbba."
       },
       {
         "id": "dependencies",
-        "summary": "The locked dependency tree is unchanged, and preparation installs it with lifecycle scripts disabled."
+        "summary": "Adds the WeCom and Feishu SDKs; every new package in npm-shrinkwrap.json resolves from registry.npmjs.org, and preparation installs with npm ci --omit=dev --ignore-scripts, so the one install script (protobufjs) does not run."
       },
       {
         "id": "obfuscation",
@@ -52,8 +52,8 @@
       },
       {
         "id": "changes",
-        "summary": "Adds imported Paseo agent context with a read-only tool that reads the timelines of agents you imported, a memory journal update, new bot avatars and a web file picker.",
-        "details": "server/agent-contexts.ts stores imported sources under the plugin data directory; server/tools/agent-context.ts read_paseo_agent only reads agents listed there. The shrinkwrap changes only the version string; no new dependencies or commands."
+        "summary": "Adds external chat through a WeCom robot and a Feishu app, an agent tool for sending messages and buttons to those chats, and new routine run-chat modes.",
+        "details": "Compared 555cbba (0.8.11) with 2667e66 (0.9.0). Read server/channel-store.ts, channel-inbound.ts, tools/channels.ts and the scheduler diff, and pattern-scanned wecom-channel.ts, feishu-channel.ts and channel-manager.ts for network, process, eval and file access; no subprocess, eval or fetch was added. Connections are made by the two official SDKs with credentials the user enters."
       }
     ],
     "capabilities": [
@@ -98,6 +98,12 @@
         "label": "Draft storage",
         "summary": "Stores unsent private and room drafts on the current device.",
         "details": "client/chat/composer/draft-store.ts writes device settings after a pause or on flush, with a browser storage mirror."
+      },
+      {
+        "id": "cap.external-chat",
+        "label": "WeCom and Feishu chat",
+        "summary": "If you bind a WeCom robot or Feishu app, messages sent to it become prompts to your bots, and bot replies and agent messages go back to those chats. Anyone who can message that robot can use your bots.",
+        "details": "server/wecom-channel.ts and server/feishu-channel.ts open long connections to WeCom and Feishu through @wecom/aibot-node-sdk and @larksuiteoapi/node-sdk; server/channel-manager.ts routes inbound text and images (WeCom images are downloaded and forwarded) to the selected bot or room topic. There is no sender allowlist in the plugin, so access is controlled by who the WeCom or Feishu admin lets message the robot. Credentials are stored in plugin-data/paseo-bot-chat/channels.json (mode 0600) and never returned by the settings RPC. The send_external_message tool only targets conversations that already used that chat. Nothing connects until you bind a robot."
       }
     ]
   }

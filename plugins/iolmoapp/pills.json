@@ -1,0 +1,61 @@
+{
+  "id": "iolmoapp/pills",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/pills.git",
+    "commit": "ee258c8063bcf70507801ccc134c2a7bd0b5277c",
+    "tag": "v1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/pills",
+    "commit": "ee258c8063bcf70507801ccc134c2a7bd0b5277c"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "submittedAt": "2026-12-16T00:02:58Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-16T00:02:58Z",
+  "reviewedAt": "2026-12-16T00:02:58Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5900",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the exact Git tree at the pinned commit (tag v1.1.0)."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source; no obfuscation or minified code."
+      },
+      {
+        "id": "install",
+        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile resolves only from registry.npmjs.org."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Own plugin files",
+        "summary": "Reads its own bundled images, overview and manifest, and Paseo's config.json to locate its install folder, for the in-app preview.",
+        "details": "server/assets.ts findPluginRoot/readFile under $PASEO_HOME/config.json (plugins.pills entry only) and the plugin directory; nothing is sent anywhere."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Composer bar changes",
+        "summary": "Wraps react/jsx-runtime and edits composer pill styles on web to hide and reorder pills.",
+        "details": "client/pill-controller.ts intercepts ComposerTrackBar; client/web.ts sets display/order on composer-track-scroll children via DOM and a MutationObserver, only when Platform.OS is web."
+      }
+    ]
+  }
+}

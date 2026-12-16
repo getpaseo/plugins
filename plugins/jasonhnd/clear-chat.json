@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "12c4c41b44eda8ff92591c12da4d7b7484f7a98c",
-    "tag": "v0.20.3.2"
+    "commit": "d9cfdd36a1d5110b21a4082388666ed2bcdb3a29",
+    "tag": "v0.21.4.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "12c4c41b44eda8ff92591c12da4d7b7484f7a98c"
+    "commit": "d9cfdd36a1d5110b21a4082388666ed2bcdb3a29"
   },
   "categories": [
     "utils"
@@ -16,8 +16,18 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-12T20:45:00Z",
+  "reviewedAt": "2026-12-16T00:03:36Z",
   "listing": {
+    "translations": {
+      "zh-CN": {
+        "name": "Clear Chat",
+        "description": "回答卡片：回复里有字母选项题时，用卡片选题或自己写答案，预览后发送；「发送前留 5 秒撤销」打开时（默认打开）5 秒内可以撤销；还没答完时可以先只发已答的题；一道题可以勾多个答案；「答题队列」按先后一次一张卡片列出所有在等的对话；待审批的请求和子代理的题也算在等，侧栏会数出来；卡片上方写你最后说的话、这一轮做了什么和这个对话已经定过的事；答完留一条回执，并补上回答后那一轮做了什么；「我说的话」可以按周列出一周的决定，复制为 Markdown 或 CSV；同一项目里同一道题会写上次怎么答；题一直没答会在 30 分钟后、可选 2 小时后再提醒；agent 可以用一个只读工具查这个项目已经定过的事。不绘制对话。"
+      },
+      "ja": {
+        "name": "Clear Chat",
+        "description": "回答カード：返信にアルファベットの選択肢があるとき、カードで選ぶか自分で書き、プレビューして送信します。「送信前に 5 秒間の取り消しを設ける」がオンのとき（既定）は 5 秒以内なら取り消せます。まだ答えていない質問があっても、答えた分だけを先に送れます。1 つの質問に複数の答えを選べます。「回答キュー」では回答待ちの会話を古い順に 1 枚ずつ表示します。承認待ちのリクエストと子エージェントの質問も回答待ちとして数え、サイドバーに表示します。カードの上に最後に送ったメッセージ、このターンの内容、この会話で決めたことを表示します。回答後は受領表示が残り、回答の次のターンで何をしたかも追加されます。「自分の発言」では 1 週間の決定を Markdown または CSV としてコピーでき、同じプロジェクトの同じ質問には前回の回答が出ます。回答待ちが続くと 30 分後、任意で 2 時間後にもう一度通知します。エージェントは読み取り専用のツールで、このプロジェクトで決めたことを調べられます。会話は描きません。"
+      }
+    },
     "media": [
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-card.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/35c4889852e96575df848362f4492127f43c2b02/docs/images/answer-pill.png",
@@ -70,22 +80,12 @@
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8/docs/images/readme/r16-rephrase.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8/docs/images/readme/r16-pick-limit.png",
       "https://raw.githubusercontent.com/jasonhnd/paseo-clear-chat/9bbab0f784c2d7eb7d252ce6ec7e25553a3c70f8/docs/images/readme/r15-send-stuck.png"
-    ],
-    "translations": {
-      "zh-CN": {
-        "name": "Clear Chat",
-        "description": "回答卡片：回复里有字母选项题时，用卡片选题或自己写答案，预览后发送；「发送前留 5 秒撤销」打开时（默认打开）5 秒内可以撤销；还没答完时可以先只发已答的题；一道题可以勾多个答案；「答题队列」按先后一次一张卡片列出所有在等的对话；待审批的请求和子代理的题也算在等，侧栏会数出来；卡片上方写你最后说的话、这一轮做了什么和这个对话已经定过的事；答完留一条回执，并补上回答后那一轮做了什么；「我说的话」可以按周列出一周的决定，复制为 Markdown 或 CSV；同一项目里同一道题会写上次怎么答；题一直没答会在 30 分钟后、可选 2 小时后再提醒；agent 可以用一个只读工具查这个项目已经定过的事。不绘制对话。"
-      },
-      "ja": {
-        "name": "Clear Chat",
-        "description": "回答カード：返信にアルファベットの選択肢があるとき、カードで選ぶか自分で書き、プレビューして送信します。「送信前に 5 秒間の取り消しを設ける」がオンのとき（既定）は 5 秒以内なら取り消せます。まだ答えていない質問があっても、答えた分だけを先に送れます。1 つの質問に複数の答えを選べます。「回答キュー」では回答待ちの会話を古い順に 1 枚ずつ表示します。承認待ちのリクエストと子エージェントの質問も回答待ちとして数え、サイドバーに表示します。カードの上に最後に送ったメッセージ、このターンの内容、この会話で決めたことを表示します。回答後は受領表示が残り、回答の次のターンで何をしたかも追加されます。「自分の発言」では 1 週間の決定を Markdown または CSV としてコピーでき、同じプロジェクトの同じ質問には前回の回答が出ます。回答待ちが続くと 30 分後、任意で 2 時間後にもう一度通知します。エージェントは読み取り専用のツールで、このプロジェクトで決めたことを調べられます。会話は描きません。"
-      }
-    }
+    ]
   },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5458",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5876",
     "platforms": [
       "desktop",
       "web",
@@ -101,15 +101,15 @@
     "passed": [
       {
         "id": "dependencies",
-        "summary": "The preparation script uses the committed npm lock and suppresses dependency lifecycle scripts."
+        "summary": "The preparation script uses the committed npm lock and suppresses dependency lifecycle scripts; both are unchanged from v0.21.3.1 apart from the version string."
       },
       {
         "id": "integrity",
-        "summary": "The v0.20.3.2 tag matches the pinned commit."
+        "summary": "The v0.21.4.1 tag resolves to the pinned commit."
       },
       {
         "id": "changes",
-        "summary": "v0.20.3.1 to v0.20.3.2 adds question copy, queue coverage and not-a-decision exclusions (one small local table); no new network access, subprocesses or install steps."
+        "summary": "v0.21.3.1 to v0.21.4.1 changes composer focus, command-password masking and the notification screen parameters; no new network access, subprocesses or install steps."
       }
     ],
     "capabilities": [

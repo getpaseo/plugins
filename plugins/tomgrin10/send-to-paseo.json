@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.7.0",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.7.0.tgz",
-    "integrity": "sha512-+PCnFL9Kh1ayTbdFhaOY5OcxXjkrRBDqB17sJXA7xFfhC4cBEvDWtY0JF43XTdoKSXy1dCk/R+h4QpPeTYcYBg=="
+    "version": "2.7.2",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.7.2.tgz",
+    "integrity": "sha512-vy2LffGD9ynRl3a7PX6mkP3O17Is2F4pq0j3jjgygnR+0w3XfyHONxO5ImiqICC7pFIyKCLiE/+dFrA1bnR7hQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "f1781be906d6d1904058280f4213a4e98e03a2cf"
+    "commit": "58150e2ad12723eb68dfa645364366cc9bc2eeb4"
   },
   "categories": [
     "git"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-03T14:20:00Z",
+  "reviewedAt": "2026-12-15T22:11:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4665",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5890",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.7.0 npm tarball matches the registry SHA-512 pin and npm metadata."
+        "summary": "The 2.7.2 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -44,7 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Failed sends appear in Follow-up when the local daemon acknowledges the alert."
+        "summary": "Patch release: only the icon, README, package description and version constant changed; no code, dependency or access changes.",
+        "details": "Compared 2.7.0 and 2.7.2 tarballs: differences are assets/icon.png and icon.svg, README.md, the package.json description and version, shared/contracts.ts(version_constant). No dependency, script or network changes."
       }
     ],
     "capabilities": [

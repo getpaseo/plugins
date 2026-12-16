@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-project-memory.git",
-    "commit": "e322724ee42cac89bfd9749bab584005aec73995",
-    "tag": "v1.4.0"
+    "commit": "e4dd699f888de45873ab9498f3aca321712f84f2",
+    "tag": "v1.5.0"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-project-memory",
-    "commit": "e322724ee42cac89bfd9749bab584005aec73995"
+    "commit": "e4dd699f888de45873ab9498f3aca321712f84f2"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-30T18:08:07Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-11-30T22:03:40Z",
-  "reviewedAt": "2026-12-16T16:20:00Z",
+  "reviewedAt": "2026-12-16T22:01:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6028",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6062",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.4.0 resolves to the pinned commit e322724, and the diff from the previous pin 2d2f969 was read in full."
+        "summary": "Tag v1.5.0 resolves to the pinned commit e4dd699, and the diff from the previous pin e322724 was read."
       },
       {
         "id": "dependencies",
@@ -45,10 +45,6 @@
       {
         "id": "remote-code",
         "summary": "No network requests, eval, or remote code."
-      },
-      {
-        "id": "secret-check",
-        "summary": "New secret-refusal check in server/secrets.ts only matches text locally and never sends or logs it."
       }
     ],
     "capabilities": [
@@ -56,7 +52,7 @@
         "id": "cap.filesystem",
         "label": "Plugin data files",
         "summary": "Reads and writes Markdown memory files in the plugin's data folder inside the Paseo home on the daemon machine.",
-        "details": "server/store.ts writes under PASEO_HOME (default ~/.paseo)/plugin-data/project-memory; server/rollout.ts reads an optional rollout.json there."
+        "details": "server/store.ts writes under PASEO_HOME (default ~/.paseo)/plugin-data/project-memory; server/rollout.ts reads an optional rollout.json there. server/split.ts also reads the Paseo home server-id file and the plugin data folder of the project's earlier host key to report notes left behind after a git remote was added; it only reads and counts them."
       },
       {
         "id": "cap.agents",

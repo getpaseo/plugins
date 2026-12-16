@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@oliexe/paseo-bots",
-    "version": "0.5.0",
-    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.5.0.tgz",
-    "integrity": "sha512-2Dj788IBXCz9cToaD0jAJAki/xS0zgXYaxHkjGKdusHoKBDtq3QYVYwueUwtBDbO7g7MQGv9txiXkKIMxiW5kw=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.6.0.tgz",
+    "integrity": "sha512-2CComh8WasSInz9J1aHGE4JcCesRyrwhdUohSzpLmn4tcouzQ5WR4a9RQlFUS9DBPwvk47LBUvGWgSc/jxOuug=="
   },
   "repository": {
     "url": "https://github.com/oliexe/paseo-bots",
-    "commit": "0586afdfb1bf82e5deed8cb672fcff650295428b"
+    "commit": "7864aa1252c944f0c74f1fb42561cd86d780cb2f"
   },
   "categories": [
     "orchestration",
@@ -19,65 +19,5 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-14T03:03:20Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5602",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball for 0.5.0 matches the pinned SHA-512 integrity, version, and SLSA provenance commit."
-      },
-      {
-        "id": "changes",
-        "summary": "Compared with 0.3.1, adds blob avatars, Simplified Chinese UI and OVERVIEW.zh-CN.md, visible workspace option, chat rename/seen/reply notifications, genui card rendering, and memory opt-out."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The shipped npm-shrinkwrap.json resolves all packages from registry.npmjs.org, adding only paseo-plugin-genui@0.3.3 with matching integrity and no new install scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "All code is readable TypeScript and TSX with no obfuscation."
-      },
-      {
-        "id": "overview",
-        "summary": "OVERVIEW.md and OVERVIEW.zh-CN.md cover features, Paseo 0.18.0+ setup, Composio/OAuth credentials, and host data permissions."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.network",
-        "label": "Local relay and Composio",
-        "summary": "Runs a 127.0.0.1 HTTP MCP relay for per-bot tools and forwards allowed app calls to Composio.",
-        "details": "server/relay.ts binds 127.0.0.1 with HMAC-signed bearer tokens; server/composio.ts calls the Composio API with redirect: \"error\"."
-      },
-      {
-        "id": "cap.notifications",
-        "label": "Reply notifications",
-        "summary": "Sends Paseo notifications when a bot replies in an unwatched background chat.",
-        "details": "server/chat-controls.ts and shared/notify.ts skip silent replies and visible-workspace chats."
-      },
-      {
-        "id": "cap.daemon",
-        "label": "Local daemon control",
-        "summary": "Connects to the local Paseo daemon to rename bot chats, clear attention dots, and keep schedules active.",
-        "details": "server/daemon-control.ts resolves the daemon address via execFile(\"paseo\", [\"daemon\", \"status\", \"--json\", \"--home\", ...]) without a shell."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Host state and memory",
-        "summary": "Reads and writes bot memory, daily logs, interaction cards, and Composio relay state on the host.",
-        "details": "server/composio.ts and server/interactions.ts write state files with mode 0o600."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-16T01:24:33Z"
 }

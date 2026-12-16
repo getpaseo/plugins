@@ -17,5 +17,61 @@
   "submittedAt": "2026-12-15T14:33:14Z",
   "submittedBy": "supermomonga",
   "publishedAt": "2026-12-15T20:26:26Z",
-  "reviewedAt": "2026-12-16T01:25:58Z"
+  "reviewedAt": "2026-12-16T01:25:58Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5926",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tarball matches the pinned npm SHA-512 integrity hash for 0.3.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime npm dependencies and the shipped runtime lockfile for the managed dsh install is unchanged from 0.2.0."
+      },
+      {
+        "id": "runtime-install",
+        "summary": "Node.js and dsh are still downloaded only after the user chooses Install, as in 0.2.0."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript and unminified bundled JavaScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.install",
+        "label": "Runtime download",
+        "summary": "After you choose Install, downloads Node.js from nodejs.org and installs dsh and its dependencies from npm with a locked `npm ci` (about 1.1 GB).",
+        "details": "server/runtime/installer.ts checks the Node.js archive size and SHA-256, then runs npm ci --omit=dev on the shipped runtime/dsh lockfile; the manifest approves install scripts for four named packages at locked versions."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the managed dsh harness as a subprocess that executes agent turns, tools and MCP servers on the daemon host.",
+        "details": "server/harness-process.ts and server/connection.ts launch dsh with DSH_HOME set to the plugin data directory."
+      },
+      {
+        "id": "cap.network",
+        "label": "Model, usage and web search APIs",
+        "summary": "Sends prompts to the model providers you configure, reads usage and model catalogs from OpenCode Go, Command Code, Experiential Labs and DeepSeek, and sends web searches and page requests to the search providers you switch on.",
+        "details": "Requests are made by the bundled dsh profile (dist/index.js, dist/router.js, dist/web.js) to the configured provider hosts and to Exa, Parallel, Keenable, Firecrawl, Jina, Brave, Tavily and TinyFish; catalog reads can be turned off with PASEO_HARNESS_COMMANDCODE_CATALOG=off and PASEO_HARNESS_EXPLABS_CATALOG=off."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "API keys",
+        "summary": "Stores provider and web search API keys in dsh's own credential file under the plugin data directory and shows them masked.",
+        "details": "Keys live in $XDG_DATA_HOME/paseo-harness (or the platform equivalent); each key is sent only to its own vendor; the user's own ~/.dsh is not read."
+      }
+    ]
+  }
 }

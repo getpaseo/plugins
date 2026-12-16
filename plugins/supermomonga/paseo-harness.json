@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@supermomonga/paseo-harness-provider",
-    "version": "0.3.0",
-    "resolved": "https://registry.npmjs.org/@supermomonga/paseo-harness-provider/-/paseo-harness-provider-0.3.0.tgz",
-    "integrity": "sha512-mS98K0Vrp67y5/D6L0wqhCghAZBy5vOaUtQdnyJe9KpYPWIHzOD9bbwcv7/gEWv9zGuq1e8y2Nm+lv1XCiMYEw=="
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/@supermomonga/paseo-harness-provider/-/paseo-harness-provider-0.4.0.tgz",
+    "integrity": "sha512-v2zSXnzjlRVDulgNjDR6581dchtMSXgmyRClWjGaIp+9gTl56rUEPzY4pv5cZPb74gskD7jUfDRNa2K3Nz1wWg=="
   },
   "repository": {
     "url": "https://github.com/supermomonga/paseo-harness/tree/HEAD/packages/provider",
-    "commit": "93a1e65b7cae966ea5f2afb1188ff0c570145119"
+    "commit": "7ebb324ee36992909467d603c29bdc80dd1117cb"
   },
   "categories": [
     "providers"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T14:33:14Z",
   "submittedBy": "supermomonga",
   "publishedAt": "2026-12-15T20:26:26Z",
-  "reviewedAt": "2026-12-16T01:25:58Z",
+  "reviewedAt": "2026-12-16T18:09:44Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5926",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6045",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tarball matches the pinned npm SHA-512 integrity hash for 0.3.0."
+        "summary": "Tarball matches the pinned npm SHA-512 integrity hash for 0.4.0."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime npm dependencies and the shipped runtime lockfile for the managed dsh install is unchanged from 0.2.0."
+        "summary": "No runtime npm dependencies; the shipped runtime lockfile for the managed dsh install and the plugin manifest are unchanged from 0.3.0."
       },
       {
         "id": "runtime-install",
-        "summary": "Node.js and dsh are still downloaded only after the user chooses Install, as in 0.2.0."
+        "summary": "Node.js and dsh are still downloaded only after the user chooses Install, as in 0.3.0."
       },
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript and unminified bundled JavaScript."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.4.0 adds a Sakura AI Engine route (one new HTTPS destination, api.ai.sakura.ad.jp, used with the user's own key like the existing routes) and a Router option that hides its routes from the model picker."
       }
     ],
     "capabilities": [
@@ -63,8 +67,8 @@
       {
         "id": "cap.network",
         "label": "Model, usage and web search APIs",
-        "summary": "Sends prompts to the model providers you configure, reads usage and model catalogs from OpenCode Go, Command Code, Experiential Labs and DeepSeek, and sends web searches and page requests to the search providers you switch on.",
-        "details": "Requests are made by the bundled dsh profile (dist/index.js, dist/router.js, dist/web.js) to the configured provider hosts and to Exa, Parallel, Keenable, Firecrawl, Jina, Brave, Tavily and TinyFish; catalog reads can be turned off with PASEO_HARNESS_COMMANDCODE_CATALOG=off and PASEO_HARNESS_EXPLABS_CATALOG=off."
+        "summary": "Sends prompts to the model providers you configure, reads usage and model catalogs from OpenCode Go, Command Code, Experiential Labs, Sakura AI Engine and DeepSeek, and sends web searches and page requests to the search providers you switch on.",
+        "details": "Requests are made by the bundled dsh profile (dist/index.js, dist/router.js, dist/web.js, dist/sakura-ai-engine.js) to the configured provider hosts and to Exa, Parallel, Keenable, Firecrawl, Jina, Brave, Tavily and TinyFish; catalog reads can be turned off with PASEO_HARNESS_COMMANDCODE_CATALOG=off and PASEO_HARNESS_EXPLABS_CATALOG=off."
       },
       {
         "id": "cap.credentials",

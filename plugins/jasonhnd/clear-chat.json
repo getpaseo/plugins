@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "91d2d3f0317aa503a13988a8737f62a206280e88",
-    "tag": "v0.21.3.1"
+    "commit": "d9cfdd36a1d5110b21a4082388666ed2bcdb3a29",
+    "tag": "v0.21.4.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "91d2d3f0317aa503a13988a8737f62a206280e88"
+    "commit": "d9cfdd36a1d5110b21a4082388666ed2bcdb3a29"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-15T08:01:42Z",
+  "reviewedAt": "2026-12-16T00:03:36Z",
   "listing": {
     "translations": {
       "zh-CN": {
@@ -85,7 +85,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5701",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5876",
     "platforms": [
       "desktop",
       "web",
@@ -101,15 +101,15 @@
     "passed": [
       {
         "id": "dependencies",
-        "summary": "The preparation script uses the committed npm lock and suppresses dependency lifecycle scripts; unchanged from v0.20.3.2."
+        "summary": "The preparation script uses the committed npm lock and suppresses dependency lifecycle scripts; both are unchanged from v0.21.3.1 apart from the version string."
       },
       {
         "id": "integrity",
-        "summary": "The v0.21.3.1 tag resolves to the pinned commit."
+        "summary": "The v0.21.4.1 tag resolves to the pinned commit."
       },
       {
         "id": "changes",
-        "summary": "v0.20.3.2 to v0.21.3.1 adds reminder delays, notification wording and command-text sanitizing; no new network access, subprocesses or install steps."
+        "summary": "v0.21.3.1 to v0.21.4.1 changes composer focus, command-password masking and the notification screen parameters; no new network access, subprocesses or install steps."
       }
     ],
     "capabilities": [

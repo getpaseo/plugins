@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sobamemil/paseo-hotswap.git",
-    "commit": "d94669a017bfdf08fd8d5ef6830dc7dcb3c284e0"
+    "commit": "106810137a5f0e4e4dc0fc0069786888d514c075",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/sobamemil/paseo-hotswap",
-    "commit": "d94669a017bfdf08fd8d5ef6830dc7dcb3c284e0"
+    "commit": "106810137a5f0e4e4dc0fc0069786888d514c075"
   },
   "categories": [
     "providers",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-14T08:15:00Z",
   "submittedBy": "sobamemil",
   "publishedAt": "2026-12-15T04:04:21Z",
-  "reviewedAt": "2026-12-15T20:19:06Z",
+  "reviewedAt": "2026-12-16T02:03:10Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5848",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5912",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit d94669a is the commit behind the v0.4.0 tag the author submitted."
+        "summary": "Pinned commit 1068101 is the commit behind the annotated v0.4.1 tag the author submitted."
       },
       {
         "id": "dependencies",
@@ -45,7 +46,7 @@
       {
         "id": "network",
         "summary": "Only network call is the optional HTTP GET to a user-configured loopback URL; no credentials, no redirects.",
-        "details": "server/health-probe.ts is unchanged apart from copying a local model tag."
+        "details": "No new network code; server/health-probe.ts is unchanged."
       },
       {
         "id": "secrets",
@@ -54,7 +55,7 @@
       },
       {
         "id": "update-scope",
-        "summary": "Compared with v0.3.2 (20ba754), changes add an availability probe, image forwarding from Paseo upload folders, automatic resume on failback, archiving of replaced chats and quota-message detection; package.json and the lockfile differ only in the version."
+        "summary": "Compared with v0.4.0 (d94669a), changes add cache warming with a longer deadline for cooled-down routes, HTTP 402 billing detection, a strict permission-rank check on configured fallbacks and an optional refuse-when-exhausted setting; package.json and the lockfile differ only in the version."
       }
     ],
     "capabilities": [

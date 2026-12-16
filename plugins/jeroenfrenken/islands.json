@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jeroenfrenken/paseo-islands.git",
-    "commit": "a1bcca85a8737bfd57b3182e48ee186c8aa27232"
+    "commit": "b99de2f6e349f71c11a0a023681a455820ed406a",
+    "tag": "v0.1.2"
   },
   "repository": {
     "url": "https://github.com/jeroenfrenken/paseo-islands",
-    "commit": "a1bcca85a8737bfd57b3182e48ee186c8aa27232"
+    "commit": "b99de2f6e349f71c11a0a023681a455820ed406a"
   },
   "categories": [
     "themes"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-16T00:03:18Z",
   "submittedBy": "jeroenfrenken",
   "publishedAt": "2026-12-16T00:03:18Z",
-  "reviewedAt": "2026-12-16T00:03:18Z",
+  "reviewedAt": "2026-12-16T10:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5902",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5988",
     "platforms": [
       "desktop",
       "web"
@@ -28,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit of the default branch."
+        "summary": "Reviewed the exact Git tree at the pinned commit; tag v0.1.2 resolves to it."
       },
       {
         "id": "obfuscation",
@@ -57,6 +58,12 @@
         "label": "Interface takeover",
         "summary": "Replaces Paseo's New workspace page and Cmd+N with its own dialog and restyles the desktop and web layout.",
         "details": "client/takeover.ts and client/web.ts inject a stylesheet and observe the page DOM, only when Platform.OS is web; can be turned off in plugin settings."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Browser storage",
+        "summary": "Reads Paseo's last-used provider, model and mode choices and remembers your mode choice per provider.",
+        "details": "client/composer.tsx reads localStorage \"@paseo:create-agent-preferences\" (read only) and writes its own key \"@paseo-floating-islands:modes\"."
       }
     ]
   }

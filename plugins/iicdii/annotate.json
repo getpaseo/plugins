@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-annotate",
-    "version": "0.4.1",
-    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.4.1.tgz",
-    "integrity": "sha512-VyLEP0mXSUK3hXk2/2OYqWyj7dbUfQBtVpCT27Y1eWj36K7HVa5Pvwli9/eCWDt2e5yA8A2iYGlDj80CWhjPnw=="
+    "version": "0.4.2",
+    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.4.2.tgz",
+    "integrity": "sha512-GrBnc1EpT18L02ILYbCoAKrr41yF+okkxmanqUwXxHbCq7LYEL9ksyyvLoyy3CDR1dLMgP13HzrOpTSu+cUydw=="
   },
   "repository": {
     "url": "https://github.com/iicdii/paseo-annotate",
-    "commit": "1a049e70b62d0f8abd1686c040b820e49a9e8356"
+    "commit": "9b5aeaa917d52071f36f1fda6b176bb300045909"
   },
   "categories": [
     "utils"
@@ -17,26 +17,5 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-15T10:01:52Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5714",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
-      },
-      {
-        "id": "changes",
-        "summary": "0.4.1 changes the chip URL to about:blank and stops clicks on this plugin's own chips; no new network, storage, server or dependency changes."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected."
-      }
-    ],
-    "capabilities": []
-  }
+  "reviewedAt": "2026-12-16T01:23:10Z"
 }

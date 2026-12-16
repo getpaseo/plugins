@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-15T22:02:41Z",
+  "reviewedAt": "2026-12-16T06:06:46Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5858",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5952",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.179.0 resolves to the pinned commit 43e5b2792ae54ec51de28799c94ffc96f50dcac5, which exists on the author repository."
+        "summary": "Tag v0.180.0 resolves to the pinned commit be3e7db099f9ebb808226ac89b1eca5387435bb7, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "package.json and package-lock.json differ from v0.177.3 only in the version number, and the build command is unchanged."
+        "summary": "package.json and package-lock.json differ from v0.179.0 only in the version number, and the build command is unchanged."
       },
       {
         "id": "changes",
-        "summary": "Changes how agent-written pages are styled (page CSS now overrides the built-in defaults, tables turn into cards on narrow screens); adds no new network, command or file access.",
-        "details": "Compared v0.177.3 (ee8542f) with v0.179.0 (43e5b27): server/polish/pages/guide.ts and html-tool.ts (tool wording and layout checks), shared/polish/page.ts and page-kit.ts (CSS and kit script for tables and defaults) plus tests, README and CHANGELOG. No new fetch, subprocess, eval or filesystem calls in the changed files."
+        "summary": "Pages fill the chat width, workspace rows get a branch icon and arrows, and a new File item lists workspace files or creates an empty one; the only new access is read-only git ls-files and creating a file inside the workspace.",
+        "details": "Compared v0.179.0 (43e5b27) with v0.180.0 (be3e7db): server/file-tab.ts and shared/file-tab.ts (new), client/file-tab.tsx, client/sidebar-view.tsx, page CSS (shared/polish/page.ts, page-kit.ts) and agent wording (guide.ts, html-tool.ts). No new network, eval or dependency. server/file-tab.ts refuses absolute paths and .. and checks the real parent folder against the workspace root, though it creates missing folders before that check."
       }
     ],
     "capabilities": [
@@ -110,6 +110,12 @@
         "label": "Chat sources",
         "summary": "Labels sidebar rows with where a chat came from (Slack, Jira, Notion, pull request review, branch, plain chat or Botwise bot run).",
         "details": "shared/chat-source.ts reads the chat title first; when it names no source, server/stats/messages.ts reads the first user message (first 2,000 characters) from the chat's own Claude Code or Codex log, the same log Session stats already reads, keeps it in memory only and never sends or stores it."
+      },
+      {
+        "id": "cap.workspace-files",
+        "label": "Workspace file list and new files",
+        "summary": "The File item lists the files in a workspace folder and can create one new empty file there at a path you type, then opens it in Paseo's file tab.",
+        "details": "server/file-tab.ts: files.workspace.list runs git ls-files --cached --others --exclude-standard (10 second timeout, at most 5,000 paths) or a directory walk that skips build folders; files.workspace.create opens the path with flag wx (never overwrites) after rejecting absolute and .. paths. The folder comes from Paseo's workspace record. No network access."
       }
     ]
   }

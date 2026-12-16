@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/djchen/paseo-slash-commands.git",
-    "commit": "0d020b46b4703e31d79522f0fa93ccc6a110f60d",
-    "tag": "v0.1.0"
+    "commit": "4f2f010f27ac9743df52b10d16308aa0e159b1d8",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/djchen/paseo-slash-commands",
-    "commit": "0d020b46b4703e31d79522f0fa93ccc6a110f60d"
+    "commit": "4f2f010f27ac9743df52b10d16308aa0e159b1d8"
   },
   "categories": [
     "orchestration",
@@ -17,26 +17,33 @@
   "submittedAt": "2026-12-12T08:04:14Z",
   "submittedBy": "djchen",
   "publishedAt": "2026-12-13T20:30:00Z",
-  "reviewedAt": "2026-12-13T20:30:00Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/djchen/paseo-slash-commands/0d020b46b4703e31d79522f0fa93ccc6a110f60d/docs/listing/run.png",
-      "https://raw.githubusercontent.com/djchen/paseo-slash-commands/0d020b46b4703e31d79522f0fa93ccc6a110f60d/docs/listing/pick.png",
-      "https://raw.githubusercontent.com/djchen/paseo-slash-commands/0d020b46b4703e31d79522f0fa93ccc6a110f60d/docs/listing/write.png"
-    ]
-  },
+  "reviewedAt": "2026-12-16T08:05:39Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5428",
-    "platforms": ["desktop", "web", "ios", "android"],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5968",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
-      { "id": "integrity", "summary": "Pinned commit 0d020b4 is the author's v0.1.0 release tag, as the author requested." },
-      { "id": "dependencies", "summary": "The plugin ships TypeScript sources with no build step and no runtime dependencies; the lockfile only covers development tooling." },
-      { "id": "network", "summary": "The shipped code makes no network requests." },
-      { "id": "execution", "summary": "The shipped code has no subprocess, eval or dynamic code execution, and it rejects templates that contain shell blocks." },
-      { "id": "obfuscation", "summary": "No obfuscation detected; the source is readable." }
+      {
+        "id": "integrity",
+        "summary": "Tag v0.2.0 resolves to the pinned commit 4f2f010f27ac9743df52b10d16308aa0e159b1d8."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One runtime dependency, yaml 2.9.1, is fixed in package-lock.json with its npmjs.org URL and SHA-512 integrity; the build is npm ci --omit=dev --ignore-scripts.",
+        "details": "yaml declares no dependencies in the lockfile; other changes are dev-only version bumps."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds an agent-profile import, provider checks, a sample preview and a rewritten command list and front-matter parser; no new network, subprocess or eval use.",
+        "details": "Compared v0.1.0 (0d020b4) with v0.2.0 (4f2f010). Searched server/, client/ and index files for fetch, child_process, eval and env use: none added. server/store.ts and frontmatter.ts keep operating on ~/.config/paseo-commands. client/settings/profiles.ts reads the host's agentProfiles once through config.get. Tests, e2e and screenshot scripts are not part of the installed package."
+      }
     ],
     "capabilities": [
       {
@@ -50,6 +57,12 @@
         "label": "Agent settings and messages",
         "summary": "Registers slash commands in the composer and can switch an agent's provider, model, mode and thinking level when a command has a preset.",
         "details": "client/register.ts calls addSlashCommand through the Paseo client; client/preset.ts applies paseo-provider, paseo-model, paseo-mode and paseo-thinking from a command file's header."
+      },
+      {
+        "id": "cap.host-config",
+        "label": "Agent profiles",
+        "summary": "Reads the host's saved agent profiles when you choose Fill from agent profiles, to copy a profile's provider, model and mode into a command preset.",
+        "details": "client/settings/profiles.ts calls the Paseo client's config.get and keeps only the preset fields."
       }
     ]
   }

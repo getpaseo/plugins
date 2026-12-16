@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/OliverWalker1122/paseo-team.git",
-    "commit": "e7820a55e762648fa1b4745a3c8116c4bce6bbf3"
+    "commit": "c67848aaa31a6172b7945b712653b859f7d51b2d",
+    "tag": "v0.7.2"
   },
   "repository": {
     "url": "https://github.com/OliverWalker1122/paseo-team",
-    "commit": "e7820a55e762648fa1b4745a3c8116c4bce6bbf3"
+    "commit": "c67848aaa31a6172b7945b712653b859f7d51b2d"
   },
   "categories": [
     "orchestration",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-15T04:01:14Z",
   "submittedBy": "OliverWalker1122",
   "publishedAt": "2026-12-15T14:02:13Z",
-  "reviewedAt": "2026-12-15T14:02:13Z",
+  "reviewedAt": "2026-12-16T08:07:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5746",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5972",
     "platforms": [
       "desktop",
       "web",
@@ -32,23 +33,24 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Commit e7820a5 exists in OliverWalker1122/paseo-team, is tagged v0.7.1, and holds the manifest and entry files."
+        "summary": "Tag v0.7.2 resolves to the pinned commit c67848aaa31a6172b7945b712653b859f7d51b2d."
       },
       {
         "id": "install",
-        "summary": "No build or install step runs; the plugin ships its TypeScript sources and the lockfile only covers development dependencies."
+        "summary": "No runtime dependencies, install or build command; package-lock.json changes only the version."
       },
       {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected, all source is readable."
+        "id": "changes",
+        "summary": "Adds a paseo_team_answer tool that lets the Coordinator answer or dismiss its own team's pending question cards, and turns Focus entries into longer multiline role instructions.",
+        "details": "Compared v0.7.1 with v0.7.2: server/handlers.ts createTeamAnswerTool, index.server.ts, server/prompts.ts, shared/contracts.ts. The tool refuses callers that are team subagents, refuses the coordinator's own cards, only targets live non-background subagents of the caller's team group, and refuses any pending request whose kind is not question (permission approvals stay with the user). No fetch, process or eval use added."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Agent sessions",
-        "summary": "Creates and messages Paseo agent sessions for the team roles and can approve team dispatch automatically.",
-        "details": "server/handlers.ts and server/failover.ts call paseo.agents.create and ref(...).send; members can start in another active workspace of the same project via workspaceId."
+        "summary": "Creates and messages Paseo agent sessions for the team roles and can approve team dispatch automatically, and can answer or dismiss question cards raised by its own team's subagents (never tool permission approvals).",
+        "details": "server/handlers.ts and server/failover.ts call paseo.agents.create and ref(...).send; members can start in another active workspace of the same project via workspaceId. server/handlers.ts createTeamAnswerTool (paseo_team_answer) checks request kind === question before responding."
       },
       {
         "id": "cap.subprocesses",

@@ -19,5 +19,72 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-16T01:24:33Z"
+  "reviewedAt": "2026-12-16T02:15:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5924",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.6.0 matches the pinned SHA-512 integrity and version, and npm gitHead matches the recorded repository commit."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.5.0, adds Auto-rename for chat titles (user-triggered), Paseo slash commands in the composer, one-shot handoff notifications, and passes PASEO_PASSWORD to the plugin own daemon connections.",
+        "details": "New server/chat-title.ts sends a short chat excerpt to a Paseo helper agent or runs claude, codex or gemini via execFile without a shell, with tools and user config disabled. server/daemon-control.ts localDaemonClientOptions reads PASEO_PASSWORD for the local daemon only."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm-shrinkwrap.json differs from 0.5.0 only in the version; dependencies and scripts are unchanged."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All code is readable TypeScript and TSX with no obfuscation."
+      },
+      {
+        "id": "overview",
+        "summary": "OVERVIEW.md and OVERVIEW.zh-CN.md cover features, Paseo 0.18.0+ setup, Composio/OAuth credentials, host data permissions, and now Auto-rename data use."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local relay and Composio",
+        "summary": "Runs a 127.0.0.1 HTTP MCP relay for per-bot tools and forwards allowed app calls to Composio.",
+        "details": "server/relay.ts binds 127.0.0.1 with HMAC-signed bearer tokens; server/composio.ts calls the Composio API with redirect: \"error\"."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Reply notifications",
+        "summary": "Sends Paseo notifications when a bot replies in an unwatched background chat.",
+        "details": "server/chat-controls.ts and shared/notify.ts skip silent replies and visible-workspace chats."
+      },
+      {
+        "id": "cap.daemon",
+        "label": "Local daemon control",
+        "summary": "Connects to the local Paseo daemon to rename bot chats, clear attention dots, and keep schedules active.",
+        "details": "server/daemon-control.ts resolves the daemon address via execFile(\"paseo\", [\"daemon\", \"status\", \"--json\", \"--home\", ...]) without a shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Host state and memory",
+        "summary": "Reads and writes bot memory, daily logs, interaction cards, and Composio relay state on the host.",
+        "details": "server/composio.ts and server/interactions.ts write state files with mode 0o600."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Auto-rename can run the claude, codex or gemini CLI on the daemon host to title a chat.",
+        "details": "server/chat-title.ts runTitleCli uses execFile with a validated model name, a temp working directory and a 45 second timeout; it runs only when the user picks Auto-rename."
+      }
+    ]
+  }
 }

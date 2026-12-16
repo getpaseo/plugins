@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-15T07:30:40Z",
   "submittedBy": "sobamemil",
   "publishedAt": "2026-12-15T14:02:40Z",
-  "reviewedAt": "2026-12-15T20:17:26Z",
+  "reviewedAt": "2026-12-16T16:04:09Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5884",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6039",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit e9239e1 is the commit behind the v0.7.1 tag the author submitted."
+        "summary": "Pinned commit deab3bb is the commit behind the v0.7.2 tag the author submitted; source files match v0.7.1, only documentation, images and version numbers changed."
       },
       {
         "id": "dependencies",

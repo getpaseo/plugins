@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/edynasty/paseo-plugin-repowiki.git",
-    "commit": "413c7ffd975fce320b2330aacc36df2f848dd449",
-    "tag": "v0.2.4"
+    "commit": "13f9afe4d079a97819b57960841b8e1d47220cdf",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/edynasty/paseo-plugin-repowiki",
-    "commit": "413c7ffd975fce320b2330aacc36df2f848dd449"
+    "commit": "13f9afe4d079a97819b57960841b8e1d47220cdf"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-06T12:12:52Z",
   "submittedBy": "edynasty",
   "publishedAt": "2026-12-06T12:12:52Z",
-  "reviewedAt": "2026-12-06T12:12:52Z",
+  "reviewedAt": "2026-12-16T08:04:21Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4465",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5964",
     "platforms": [
       "desktop",
       "web",
@@ -38,36 +38,42 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The release tag matches the exact Git tree inspected."
+        "summary": "Tag v0.3.1 resolves to the pinned commit 13f9afe4d079a97819b57960841b8e1d47220cdf."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has development dependencies only and declares no installation or build command."
+        "summary": "No runtime dependencies; package.json and package-lock.json change only the version number (dev dependencies unchanged), and there is no build or install command."
       },
       {
-        "id": "installation",
-        "summary": "Release downloads and Go installs each require confirmation, and release archives are checked before extraction."
-      },
-      {
-        "id": "exports",
-        "summary": "Export checks reject symbolic links and paths outside the chosen destination."
+        "id": "changes",
+        "summary": "Adds a Wiki Assistant drawer, analytics and trigger-history panels, GitHub Pages and GitHub Wiki publishing, Antigravity account support and workspace ignore controls.",
+        "details": "Compared v0.2.4 (413c7ff) with v0.3.1 (13f9afe). Read the network, process and file-write sites in server/wiki-chat.ts, github-pages-sync.ts, github-wiki-sync.ts, agy-accounts.ts, stats.ts and rwiki.ts. Client views (WikiView, WikiStatsPanel, WikiChatDrawer, TriggerHistoryPanel) were pattern-scanned, not read line by line."
       }
     ],
     "capabilities": [
       {
         "id": "cap.workspace-files",
         "label": "Repository and wiki files",
-        "summary": "Reads repositories and writes wiki files, mirrors and exports in the locations you select."
+        "summary": "Reads repositories and writes wiki files, mirrors and exports in the locations you select; Wiki Assistant edits are written to .rwiki/knowledge only after you click Apply (default mode).",
+        "details": "server/wiki-chat.ts writes through a temp file and rename after path confinement checks."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local tools",
-        "summary": "Runs rwiki and Git on the daemon host and runs Go if you confirm a source install."
+        "summary": "Runs rwiki, git and gh on the daemon host, installs rwiki Git hooks when you turn on Auto-Update, and runs Go only if you confirm a source install.",
+        "details": "server/rwiki.ts, server/github-pages-sync.ts and github-wiki-sync.ts call execFile with fixed argument lists (no shell); git/gh commands add -- delimiters before user-supplied remotes and branches."
       },
       {
         "id": "cap.network",
         "label": "Model and release connections",
-        "summary": "Wiki generation sends repository context to your configured executor, and confirmed Release installation downloads from the project on GitHub."
+        "summary": "Wiki generation and the Wiki Assistant send repository context to the provider or Direct API endpoint you configure (with your API key as a Bearer token), and confirmed rwiki installs download a SHA-256-checked release from the project on GitHub.",
+        "details": "server/wiki-chat.ts runDirectApiTurn posts to <baseUrl>/chat/completions from settings; server/rwiki.ts downloads rwiki release archives and checks them against checksums.txt after a confirmation dialog. Static Pages output optionally loads Mermaid from jsDelivr when viewed in a browser."
+      },
+      {
+        "id": "cap.github-publishing",
+        "label": "GitHub publishing",
+        "summary": "Pushes rendered wiki pages to a repository's gh-pages branch or wiki remote, and writes optional GitHub Actions workflow files, only when you click Publish or enable auto-publish for that repository.",
+        "details": "server/github-pages-sync.ts and github-wiki-sync.ts use your existing git and gh authentication; workflow files are written to .github/workflows/ only from the setup button."
       }
     ]
   }

@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-16T02:15:00Z",
+  "reviewedAt": "2026-12-16T10:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5924",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5982",
     "platforms": [
       "desktop",
       "web",
@@ -34,16 +34,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.6.0 matches the pinned SHA-512 integrity and version, and npm gitHead matches the recorded repository commit."
+        "summary": "The npm tarball for 0.6.1 matches the pinned SHA-512 integrity and version, and npm gitHead matches the recorded repository commit."
       },
       {
         "id": "changes",
-        "summary": "Compared with 0.5.0, adds Auto-rename for chat titles (user-triggered), Paseo slash commands in the composer, one-shot handoff notifications, and passes PASEO_PASSWORD to the plugin own daemon connections.",
-        "details": "New server/chat-title.ts sends a short chat excerpt to a Paseo helper agent or runs claude, codex or gemini via execFile without a shell, with tools and user config disabled. server/daemon-control.ts localDaemonClientOptions reads PASEO_PASSWORD for the local daemon only."
+        "summary": "Compared with 0.6.0, fixes chat scroll position on open, inline skill slash commands in the composer, and the Default model label; client-side changes only.",
+        "details": "Changed files are client/*, shared/bot.ts and shared/version.ts. No server code, manifest, or dependency changes."
       },
       {
         "id": "dependencies",
-        "summary": "npm-shrinkwrap.json differs from 0.5.0 only in the version; dependencies and scripts are unchanged."
+        "summary": "npm-shrinkwrap.json differs from 0.6.0 only in the version; dependencies and scripts are unchanged."
       },
       {
         "id": "obfuscation",
@@ -51,7 +51,7 @@
       },
       {
         "id": "overview",
-        "summary": "OVERVIEW.md and OVERVIEW.zh-CN.md cover features, Paseo 0.18.0+ setup, Composio/OAuth credentials, host data permissions, and now Auto-rename data use."
+        "summary": "OVERVIEW.md and OVERVIEW.zh-CN.md ship with the package and are unchanged."
       }
     ],
     "capabilities": [

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@oliexe/paseo-bots",
-    "version": "0.6.1",
-    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.6.1.tgz",
-    "integrity": "sha512-oJMHzoheL2phMZJe8SNGWaoQ3Op8pMUtEhDI8ljP/DAEB+zYxhXiI3ih3Gyv5gWruDaRvAYHtCDqDougA07v5w=="
+    "version": "0.6.2",
+    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.6.2.tgz",
+    "integrity": "sha512-xWBMjAk0sqFtzSVwUhkkddr/7PujEf4IFfCsCjfvUQ3yrqK9Lr3yYPfQr9MfzIt14yRTeYZi9wMiqdEF7sZS+w=="
   },
   "repository": {
     "url": "https://github.com/oliexe/paseo-bots",
-    "commit": "06c1c3d4b4107758d5ae93eec49846157cde1866"
+    "commit": "8abf1d46e1870cda2972c6d7bbce77eb374ed8a9"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-16T10:20:00Z",
+  "reviewedAt": "2026-12-16T18:15:28Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5982",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6051",
     "platforms": [
       "desktop",
       "web",
@@ -34,24 +34,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.6.1 matches the pinned SHA-512 integrity and version, and npm gitHead matches the recorded repository commit."
-      },
-      {
-        "id": "changes",
-        "summary": "Compared with 0.6.0, fixes chat scroll position on open, inline skill slash commands in the composer, and the Default model label; client-side changes only.",
-        "details": "Changed files are client/*, shared/bot.ts and shared/version.ts. No server code, manifest, or dependency changes."
+        "summary": "The npm tarball for 0.6.2 matches the pinned SHA-512 integrity and npm's published value."
       },
       {
         "id": "dependencies",
-        "summary": "npm-shrinkwrap.json differs from 0.6.0 only in the version; dependencies and scripts are unchanged."
+        "summary": "npm-shrinkwrap.json differs from 0.6.1 only in the version string; no install scripts were added."
       },
       {
-        "id": "obfuscation",
-        "summary": "All code is readable TypeScript and TSX with no obfuscation."
-      },
-      {
-        "id": "overview",
-        "summary": "OVERVIEW.md and OVERVIEW.zh-CN.md ship with the package and are unchanged."
+        "id": "changes",
+        "summary": "Version 0.6.2 makes long selects scrollable and removes a blank flash when switching bot chats, using client code only and no new network, process or credential access."
       }
     ],
     "capabilities": [

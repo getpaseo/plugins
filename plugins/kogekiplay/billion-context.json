@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
-    "commit": "f75af5d28a6bcf0f6b31e1db6694c27bd4d87f45"
+    "commit": "210a85b9ec3a5856dd8ad28812a681a91d3826c1",
+    "tag": "v0.2.3"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-billion-context",
-    "commit": "f75af5d28a6bcf0f6b31e1db6694c27bd4d87f45"
+    "commit": "210a85b9ec3a5856dd8ad28812a681a91d3826c1"
   },
   "categories": [
     "providers",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-15T04:03:50Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-12-15T04:03:50Z",
-  "reviewedAt": "2026-12-15T04:03:50Z",
+  "reviewedAt": "2026-12-16T00:03:10Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5640",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5886",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Listing pins the exact reviewed Git commit (tag v0.2.2)."
+        "summary": "Record pins commit 210a85b, the commit behind tag v0.2.3, which descends from the previous pin f75af5d."
       },
       {
         "id": "obfuscation",
@@ -41,6 +42,10 @@
       {
         "id": "install",
         "summary": "No install or build step; dependencies are development-only."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.2.2 to v0.2.3 adds client-only chat notices for compressed block lists, search and expansion results and a Gemini thought_signature recovery hint, plus matching overview text. The diff touches no server code and adds no network, subprocess or file access; the lockfile changes only the version."
       }
     ],
     "capabilities": [

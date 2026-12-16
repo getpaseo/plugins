@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "be3e7db099f9ebb808226ac89b1eca5387435bb7",
-    "tag": "v0.180.0"
+    "commit": "4700ac4e3c018cc645fb0ff0623ca81423d4ac33",
+    "tag": "v0.184.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "be3e7db099f9ebb808226ac89b1eca5387435bb7"
+    "commit": "4700ac4e3c018cc645fb0ff0623ca81423d4ac33"
   },
   "categories": [
     "sidebar",
@@ -21,7 +21,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5952",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5960",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,17 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.180.0 resolves to the pinned commit be3e7db099f9ebb808226ac89b1eca5387435bb7, which exists on the author repository."
+        "summary": "Tag v0.184.0 resolves to the pinned commit 4700ac4e3c018cc645fb0ff0623ca81423d4ac33, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "package.json and package-lock.json differ from v0.179.0 only in the version number, and the build command is unchanged."
+        "summary": "One new runtime dependency, material-icon-theme 5.41.0 (with chroma-js 3.3.0), is fixed in package-lock.json with registry URLs and SHA-512 integrity; the build command is still npm ci --omit=dev --ignore-scripts.",
+        "details": "Compared v0.180.0 (be3e7db) with v0.184.0 (4700ac4): package.json and package-lock.json. No lifecycle scripts are run by the build."
       },
       {
         "id": "changes",
-        "summary": "Pages fill the chat width, workspace rows get a branch icon and arrows, and a new File item lists workspace files or creates an empty one; the only new access is read-only git ls-files and creating a file inside the workspace.",
-        "details": "Compared v0.179.0 (43e5b27) with v0.180.0 (be3e7db): server/file-tab.ts and shared/file-tab.ts (new), client/file-tab.tsx, client/sidebar-view.tsx, page CSS (shared/polish/page.ts, page-kit.ts) and agent wording (guide.ts, html-tool.ts). No new network, eval or dependency. server/file-tab.ts refuses absolute paths and .. and checks the real parent folder against the workspace root, though it creates missing folders before that check."
+        "summary": "Adds GitHub avatars as project icons, file and folder icons from Material Icon Theme, and a path-based File tab; independent project members become real clones instead of linked worktrees.",
+        "details": "Read server/file-tab.ts, server/file-icons.ts, server/project-icons.ts, server/independent-projects.ts and the shared/client changes in the diff. No eval, no new credential reads; icon SVGs are read from the dependency's icons folder by basename only; avatars use the existing github.com / avatars.githubusercontent.com fetcher."
       }
     ],
     "capabilities": [
@@ -79,7 +80,7 @@
         "id": "cap.network",
         "label": "External services",
         "summary": "Connects to Jira Cloud with credentials you enter, loads GitHub and Jira attachment images and avatars, checks npm for the latest Claude Code, Codex and OpenCode versions when you ask or turn on daily checks, and downloads hash-checked icon sets and a headless Chrome only for options you turn on. For user-requested remote MCP Sign in / Reconnect, passes a provider-produced HTTPS authorization URL with a loopback redirect_uri to the client to open in its browser. The provider login process receives the callback and stores credentials; Morphise does not read or store those credentials.",
-        "details": "server/connections/jira.ts, server/connections/attachments.ts, server/github-avatars.ts, server/provider-updates.ts (GET registry.npmjs.org/<package>/latest, no credentials, daily checks off by default), server/polish/media/icons.ts (SHA-512 checked), server/polish/pages/headless-shell.ts (SHA-256 checked). server/mcp-manager/sign-in.ts filters provider output for an HTTPS authorization URL whose redirect_uri points to localhost, 127.0.0.1 or ::1, with a 20-second URL wait and five-minute login limit."
+        "details": "server/connections/jira.ts, server/connections/attachments.ts, server/github-avatars.ts, server/provider-updates.ts (GET registry.npmjs.org/<package>/latest, no credentials, daily checks off by default), server/polish/media/icons.ts (SHA-512 checked), server/polish/pages/headless-shell.ts (SHA-256 checked). server/mcp-manager/sign-in.ts filters provider output for an HTTPS authorization URL whose redirect_uri points to localhost, 127.0.0.1 or ::1, with a 20-second URL wait and five-minute login limit. server/project-icons.ts avatarDataUri fetches GitHub owner avatars for the project icon menu (github.com and avatars.githubusercontent.com only)."
       },
       {
         "id": "cap.filesystem",
@@ -96,8 +97,8 @@
       {
         "id": "cap.independent-projects",
         "label": "Independent projects",
-        "summary": "Clones Git repositories you add by URL and creates linked worktrees for multi-repository tasks.",
-        "details": "server/independent-projects.ts runs git clone --bare and git worktree commands, and the paseo project command, only when the user creates a project or task."
+        "summary": "Clones Git repositories you add by URL and creates one local clone per member repository inside the task workspace for multi-repository tasks; converts older linked-worktree tasks at daemon start.",
+        "details": "server/independent-projects.ts runs git clone --bare --local, git fetch, git update-ref and git branch commands, and the paseo project command, when the user creates a project or task; migrateTask rewrites an old task's member folder in place and keeps uncommitted files. Archiving hands the task branch back to the source repository."
       },
       {
         "id": "cap.ports",
@@ -113,9 +114,9 @@
       },
       {
         "id": "cap.workspace-files",
-        "label": "Workspace file list and new files",
-        "summary": "The File item lists the files in a workspace folder and can create one new empty file there at a path you type, then opens it in Paseo's file tab.",
-        "details": "server/file-tab.ts: files.workspace.list runs git ls-files --cached --others --exclude-standard (10 second timeout, at most 5,000 paths) or a directory walk that skips build folders; files.workspace.create opens the path with flag wx (never overwrites) after rejecting absolute and .. paths. The folder comes from Paseo's workspace record. No network access."
+        "label": "Open or create any file",
+        "summary": "The File item opens a file from a path you type (absolute, ~/, or relative to the workspace) or creates a new empty file there, then opens it in Paseo's file tab; it can reach any path on the daemon computer, not only the workspace.",
+        "details": "server/file-tab.ts: files.path.look-up stats the path; files.path.create makes missing parent folders and opens the path with flag wx (never overwrites). The workspace-only restriction of v0.180.0 was removed on purpose. No network access."
       }
     ]
   }

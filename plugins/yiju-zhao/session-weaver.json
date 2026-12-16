@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yiju-zhao/paseo-session-weaver.git",
-    "commit": "fd8561d0e2cbe01bfc6d84852d7c60d5076d0c26",
-    "tag": "v0.3.0",
+    "commit": "c8891c7152e6413bd1d5fd0f37757d0a7e5e51cf",
+    "tag": "v0.3.1",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/yiju-zhao/paseo-session-weaver",
-    "commit": "fd8561d0e2cbe01bfc6d84852d7c60d5076d0c26"
+    "commit": "c8891c7152e6413bd1d5fd0f37757d0a7e5e51cf"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-02T23:02:26Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-12-03T00:03:31Z",
-  "reviewedAt": "2026-12-15T12:05:29Z",
+  "reviewedAt": "2026-12-16T00:03:35Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5739",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5888",
     "notes": [
       {
         "id": "remote-loopback-http",
@@ -38,12 +38,17 @@
         "id": "overview-gap",
         "summary": "The shipped OVERVIEW.md does not mention the new automatic local repository indexing, the context API routes or the Agent Skills installer.",
         "details": "Indexing is in src/context/coordinator.ts (enabled by default in src/server/center.ts), the routes in src/server/context-v2.ts, and the installer in plugin/server/skills-installer.ts. Each is local and token-gated or button-triggered, so this does not block listing."
+      },
+      {
+        "id": "overview-paired-host",
+        "summary": "The shipped OVERVIEW.md describes Client Mode only over HTTPS with a pairing code and does not mention the new paired-Paseo-host connection.",
+        "details": "Listing text is plugin/OVERVIEW.md; the new option is in plugin/server/paseo-host-transport.ts and plugin/server/remote-center.ts. It is a local, user-initiated setting, so this does not block listing."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.3.0 resolves to the pinned commit fd8561d, which descends from the previous pin e182be7 and was inspected against it."
+        "summary": "Tag v0.3.1 resolves to the pinned commit c8891c7, which descends from the previous pin fd8561d and was inspected against it."
       },
       {
         "id": "dependencies",
@@ -67,8 +72,8 @@
       },
       {
         "id": "changes",
-        "summary": "v0.2.14 to v0.3.0 adds a local Git and file context index with read-only API routes behind existing bearer tokens, lifecycle hooks that record context events, a settings button that installs two bundled skills, and a session map topic tree.",
-        "details": "Lockfiles change only the version. server/build.mjs copies the repository skills folder into plugin/skills at build time."
+        "summary": "v0.3.0 to v0.3.1 lets a secondary host connect to a paired host's Session Weaver center through Paseo's own host channel instead of an HTTPS address, token and certificate pin, with matching onboarding and settings changes.",
+        "details": "Both lockfiles change only the version. New plugin/server/paseo-host-transport.ts opens a routed client to the chosen paired host via the local daemon, lists plugins there, and calls three new Host Mode RPCs (remote.ping, remote.collector.enroll, remote.collector.ingest) handled in plugin/server/plugin.ts. No new subprocess, eval, file or arbitrary-URL access was added."
       }
     ],
     "capabilities": [
@@ -131,6 +136,12 @@
         "label": "Context API",
         "summary": "Serves read-only context routes and an event stream on the existing local center, requiring an mcp or admin bearer token.",
         "details": "src/server/context-v2.ts uses requireScope(isContextReader) on every /api/v2/context route; plugin/server/context-hooks.ts records agent turn and permission events from Paseo hooks."
+      },
+      {
+        "id": "cap.paseo-host-link",
+        "label": "Paired host link",
+        "summary": "When you pick a paired Paseo host as the remote center, forwards board requests and pushes this host's own session data to that host's Session Weaver through Paseo's host channel.",
+        "details": "plugin/server/paseo-host-transport.ts uses DaemonClient with createHostChannelTransport from the local daemon to the chosen paired host's serverId, checks the reported server id and plugin id, and calls remote.ping, remote.collector.enroll and remote.collector.ingest. In Host Mode the same RPCs accept pushes from other Paseo clients that can reach this daemon's plugin RPC; there is no separate Session Weaver token on that path."
       }
     ]
   }

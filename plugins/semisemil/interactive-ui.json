@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "33432661c11a4f2fc308a767ef8f4caa504e10f4",
+    "commit": "9279440942c06c8e27c6463b536624762a952c72",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "33432661c11a4f2fc308a767ef8f4caa504e10f4"
+    "commit": "9279440942c06c8e27c6463b536624762a952c72"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-12T08:14:45Z",
   "submittedBy": "semisemil",
   "publishedAt": "2026-12-12T08:14:45Z",
-  "reviewedAt": "2026-12-16T04:08:24Z",
+  "reviewedAt": "2026-12-16T12:01:59Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5941",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6000",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to commit 3343266 of the author repository, plugin path plugin, the exact commit the author asked for; the commit exists."
+        "summary": "Pinned to commit 9279440 (tag v0.4.1) of the author repository, plugin path plugin, the exact commit the author asked for; the commit exists."
       },
       {
         "id": "update-diff",
-        "summary": "Compared with v0.3.0: adds the Studio theme, size and secondary-accent options, an Explore toolbar, a Proactive UI setting and render performance work; no subprocesses, eval or network requests were added."
+        "summary": "Compared with the previously listed commit 3343266: adds a shared submit bar for multiple questions across tabs and blocks; no subprocesses, eval or network requests were added, and dependencies are unchanged."
       },
       {
         "id": "dependencies",
-        "summary": "Build command npm ci --omit=dev --ignore-scripts is unchanged; the lockfile resolves only registry.npmjs.org packages with integrity hashes, and the GitHub tarball dependency is replaced by a vendored build with its MIT license.",
-        "details": "Runtime dependencies are pele 1.13.0 and zod 4.6.7; the vendored @openuidev/lang-core build in shared/vendor/lang-core is readable ESM and contains no network, process or eval calls."
+        "summary": "Build command npm ci --omit=dev --ignore-scripts is unchanged; the lockfile differs only in the version string, and runtime dependencies are unchanged."
       },
       {
         "id": "obfuscation",

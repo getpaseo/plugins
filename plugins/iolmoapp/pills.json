@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/pills.git",
-    "commit": "ee258c8063bcf70507801ccc134c2a7bd0b5277c",
-    "tag": "v1.1.0"
+    "commit": "ab09908be1f62446884621951e56a609d648e7ae",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/pills",
-    "commit": "ee258c8063bcf70507801ccc134c2a7bd0b5277c"
+    "commit": "ab09908be1f62446884621951e56a609d648e7ae"
   },
   "categories": [
     "utils",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-16T00:02:58Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T00:02:58Z",
-  "reviewedAt": "2026-12-16T00:02:58Z",
+  "reviewedAt": "2026-12-16T16:04:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5900",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6034",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit (tag v1.1.0)."
+        "summary": "Reviewed the exact Git tree at pinned commit ab09908; tag v1.2.0 still resolves to it."
       },
       {
         "id": "obfuscation",
@@ -40,7 +40,11 @@
       },
       {
         "id": "install",
-        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile resolves only from registry.npmjs.org."
+        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile is unchanged apart from the version."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v1.1.0, changes add New tab menu (+) visibility and ordering, a settings section, a screenshot and docs; no network, process or eval use."
       }
     ],
     "capabilities": [
@@ -52,9 +56,9 @@
       },
       {
         "id": "cap.ui",
-        "label": "Composer bar changes",
-        "summary": "Wraps react/jsx-runtime and edits composer pill styles on web to hide and reorder pills.",
-        "details": "client/pill-controller.ts intercepts ComposerTrackBar; client/web.ts sets display/order on composer-track-scroll children via DOM and a MutationObserver, only when Platform.OS is web."
+        "label": "Composer bar and New tab menu changes",
+        "summary": "Wraps react/jsx-runtime and edits composer pill and New tab menu styles on web to hide and reorder entries.",
+        "details": "client/pill-controller.ts intercepts ComposerTrackBar and the workspace new-tab menu; client/web.ts sets display/order on matching [data-testid] elements via DOM and a MutationObserver, only when Platform.OS is web."
       }
     ]
   }

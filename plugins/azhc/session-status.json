@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Azhc/paseo-session-status.git",
-    "commit": "0e7bd264900dd38009c197f20c76923cdb3538bf"
+    "commit": "48595d45124fb801789ad8396f028030ffb48a30",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/Azhc/paseo-session-status",
-    "commit": "0e7bd264900dd38009c197f20c76923cdb3538bf"
+    "commit": "48595d45124fb801789ad8396f028030ffb48a30"
   },
   "categories": [
     "utils"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-15T18:01:59Z",
   "submittedBy": "Azhc",
   "publishedAt": "2026-12-15T18:01:59Z",
-  "reviewedAt": "2026-12-15T18:01:59Z",
+  "reviewedAt": "2026-12-16T08:08:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5779",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5976",
     "platforms": [
       "desktop",
       "web",
@@ -30,27 +31,24 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to an exact commit; its tree was fetched and read."
+        "summary": "Tag v0.2.0 resolves to the pinned commit 48595d45124fb801789ad8396f028030ffb48a30."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; lockfile present and only development dependencies are declared."
+        "summary": "No runtime dependencies and no install or build command; package.json changes only the version and description."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation."
-      },
-      {
-        "id": "network",
-        "summary": "No network requests, subprocesses or dynamic code execution."
+        "id": "changes",
+        "summary": "Adds live session telemetry (context breakdown, token totals, speed, latency) read from local session logs, a host settings screen and a two-tab popover.",
+        "details": "Compared v0.1.0 (0e7bd26) with v0.2.0 (48595d4). Read server/telemetry.ts entry points and file-access sites: transcript paths come from the existing resolveProviderTranscript checks (single-segment ids, inside-base checks, lstat regular-file checks); Antigravity databases open through node:sqlite with readOnly: true; no fetch, subprocess, eval or writes. The long client UI files were pattern-scanned, not read line by line."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem-read",
         "label": "Reads file locations",
-        "summary": "Checks which transcript and agent-record files exist on the daemon host to show their paths.",
-        "details": "server/status.ts uses fs.access/stat/readdir (bounded depth and entry count) under ~/.paseo/agents, ~/.claude/projects, ~/.codex/sessions, ~/.pi, ~/.gemini/antigravity-cli and OpenCode storage; file contents are never read."
+        "summary": "Reads the current session's transcript and Antigravity conversation database on the daemon host, read-only, to show token, speed and latency figures and the file paths.",
+        "details": "server/telemetry.ts parses Claude and Codex JSONL and Antigravity transcript.jsonl with bounded streaming readers and opens conversations/<id>.db with node:sqlite readOnly: true; paths are validated against the provider's own folders. Nothing is written and nothing leaves the host."
       }
     ]
   }

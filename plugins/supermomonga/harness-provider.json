@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@supermomonga/paseo-harness-provider",
-    "version": "0.2.0",
-    "resolved": "https://registry.npmjs.org/@supermomonga/paseo-harness-provider/-/paseo-harness-provider-0.2.0.tgz",
-    "integrity": "sha512-tlvZKdlD7jq/W3Ngi7AglaDKBAt3sAMG3k6rzX4RaklDesf21sclfTxvQ8GfFyHbqt2kVa67n+eteeeyGa2F5A=="
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/@supermomonga/paseo-harness-provider/-/paseo-harness-provider-0.3.0.tgz",
+    "integrity": "sha512-mS98K0Vrp67y5/D6L0wqhCghAZBy5vOaUtQdnyJe9KpYPWIHzOD9bbwcv7/gEWv9zGuq1e8y2Nm+lv1XCiMYEw=="
   },
   "repository": {
     "url": "https://github.com/supermomonga/paseo-harness/tree/HEAD/packages/provider",
-    "commit": "cee7aeeac0fc6e3bb20a5603faf89abb69da3a62"
+    "commit": "93a1e65b7cae966ea5f2afb1188ff0c570145119"
   },
   "categories": [
     "providers"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T14:33:14Z",
   "submittedBy": "supermomonga",
   "publishedAt": "2026-12-15T20:26:26Z",
-  "reviewedAt": "2026-12-15T20:26:26Z",
+  "reviewedAt": "2026-12-16T01:25:58Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5855",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5926",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tarball matches the pinned npm SHA-512 integrity hash for 0.2.0."
+        "summary": "Tarball matches the pinned npm SHA-512 integrity hash for 0.3.0."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no runtime npm dependencies; its managed runtime installs from a shipped lockfile where all 737 entries have integrity hashes and resolve to registry.npmjs.org."
+        "summary": "No runtime npm dependencies and the shipped runtime lockfile for the managed dsh install is unchanged from 0.2.0."
       },
       {
         "id": "runtime-install",
-        "summary": "Node.js and dsh are downloaded only after the user chooses Install, with a pinned SHA-256 for Node.js and `npm ci` from the shipped lockfile for dsh."
+        "summary": "Node.js and dsh are still downloaded only after the user chooses Install, as in 0.2.0."
       },
       {
         "id": "obfuscation",
@@ -62,15 +62,15 @@
       },
       {
         "id": "cap.network",
-        "label": "Model and usage APIs",
-        "summary": "Sends prompts to the model providers you configure and reads usage and model catalogs from OpenCode Go, Command Code, Experiential Labs and DeepSeek with your stored key.",
-        "details": "Requests are made by the bundled dsh profile (dist/index.js) to the configured provider hosts; catalog reads can be turned off with PASEO_HARNESS_COMMANDCODE_CATALOG=off and PASEO_HARNESS_EXPLABS_CATALOG=off."
+        "label": "Model, usage and web search APIs",
+        "summary": "Sends prompts to the model providers you configure, reads usage and model catalogs from OpenCode Go, Command Code, Experiential Labs and DeepSeek, and sends web searches and page requests to the search providers you switch on.",
+        "details": "Requests are made by the bundled dsh profile (dist/index.js, dist/router.js, dist/web.js) to the configured provider hosts and to Exa, Parallel, Keenable, Firecrawl, Jina, Brave, Tavily and TinyFish; catalog reads can be turned off with PASEO_HARNESS_COMMANDCODE_CATALOG=off and PASEO_HARNESS_EXPLABS_CATALOG=off."
       },
       {
         "id": "cap.credentials",
         "label": "API keys",
-        "summary": "Stores provider API keys in dsh's own credential file under the plugin data directory and shows them masked.",
-        "details": "Keys live in $XDG_DATA_HOME/paseo-harness (or the platform equivalent); the user's own ~/.dsh is not read."
+        "summary": "Stores provider and web search API keys in dsh's own credential file under the plugin data directory and shows them masked.",
+        "details": "Keys live in $XDG_DATA_HOME/paseo-harness (or the platform equivalent); each key is sent only to its own vendor; the user's own ~/.dsh is not read."
       }
     ]
   }

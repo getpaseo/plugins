@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/alt3rn4t0r/paseo-gitlab-issues.git",
-    "commit": "8e9013cc93dd8c77a5260c0b4905974f30234ec3",
-    "tag": "v0.2.0"
+    "commit": "be5e1884d2be68fc0f87820c5233aa02f358c7bc",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/alt3rn4t0r/paseo-gitlab-issues",
-    "commit": "8e9013cc93dd8c77a5260c0b4905974f30234ec3"
+    "commit": "be5e1884d2be68fc0f87820c5233aa02f358c7bc"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-03T16:25:44Z",
   "submittedBy": "alt3rn4t0r",
   "publishedAt": "2026-12-03T18:01:42Z",
-  "reviewedAt": "2026-12-07T12:06:56Z",
+  "reviewedAt": "2026-12-16T00:02:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4801",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5904",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.2.0 tag matches the reviewed Git commit."
+        "summary": "The v0.3.0 tag matches the reviewed Git commit."
       },
       {
         "id": "dependencies",

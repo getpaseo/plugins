@@ -1,0 +1,63 @@
+{
+  "id": "jeroenfrenken/islands",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jeroenfrenken/paseo-islands.git",
+    "commit": "a1bcca85a8737bfd57b3182e48ee186c8aa27232"
+  },
+  "repository": {
+    "url": "https://github.com/jeroenfrenken/paseo-islands",
+    "commit": "a1bcca85a8737bfd57b3182e48ee186c8aa27232"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-16T00:03:18Z",
+  "submittedBy": "jeroenfrenken",
+  "publishedAt": "2026-12-16T00:03:18Z",
+  "reviewedAt": "2026-12-16T00:03:18Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5902",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the exact Git tree at the pinned commit of the default branch."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source; no obfuscation or minified code."
+      },
+      {
+        "id": "install",
+        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile resolves only from registry.npmjs.org."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git to list branches of the project you pick in the New workspace dialog.",
+        "details": "server/git.ts execCommand(\"git\", [\"-C\", cwd, \"for-each-ref\" | \"symbolic-ref\"]) without a shell, absolute path required, 10 s timeout."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Attachment files",
+        "summary": "Saves files you attach to a new workspace into a private folder in the host's temp directory.",
+        "details": "server/attachments.ts writes <tmp>/paseo-floating-islands/<uuid>/<sanitized name> with 0600 mode, 10 MB limit."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Interface takeover",
+        "summary": "Replaces Paseo's New workspace page and Cmd+N with its own dialog and restyles the desktop and web layout.",
+        "details": "client/takeover.ts and client/web.ts inject a stylesheet and observe the page DOM, only when Platform.OS is web; can be turned off in plugin settings."
+      }
+    ]
+  }
+}

@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-progress",
-    "version": "1.22.4",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.4.tgz",
-    "integrity": "sha512-Nt9ZQMA2YPMRm+SzCUyyH3wSjdJFMCxnYkU41DmKd2HFo0o9xG8Xoj2WiDz+5TmVlCg/VkZvRyXDuZ1H1lDfYg=="
+    "version": "1.22.5",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.5.tgz",
+    "integrity": "sha512-27Ouoh6609uXKQBVHqxGLCRVuGYYmtK2p4g+cnVumsqpE9yV2aWk744LbPwXOHmEMwsQMIbhz4mMYQ0rX+3Iqw=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/progress"
@@ -16,62 +16,5 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-15T00:03:08Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5571",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash, and npm reports the same value for 1.22.4."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The update adds no dependencies, install commands or lifecycle scripts, and package.json differs only in the version."
-      },
-      {
-        "id": "changes",
-        "summary": "The release makes tickets and the pill keep moving while any agent that wrote to a working ticket is running, including helpers in other worktrees.",
-        "details": "New client/agents-running.ts lists running agents from the host's agent list. shared/dashboard.ts records every agent that updated a ticket as agentIds, and server/dashboard.ts returns the working tickets' agent ids in the pill's attention answer. The bundled dist/server/cli.js differs only by the same three agentIds lines as shared/dashboard.ts. No new network, file, subprocess or credential use."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source ships with an esbuild bundle of the CLI that is not minified, and the bundle change matches the source change."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.ui",
-        "label": "Workspace panel and pill",
-        "summary": "Adds a Progress panel in Explorer, a pill above the message box and a settings screen.",
-        "details": "client/panel.tsx, client/pills.tsx, client/pill-popover.tsx, client/settings.tsx."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agent tools and messages",
-        "summary": "Gives agents Progress tools and sends your answers to the agent that asked a question.",
-        "details": "server/tool.ts and server/answers.ts."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Files on the daemon host",
-        "summary": "Stores progress data under ~/.local/state/paseo-progress and, when you press the setup buttons, writes the paseo-progress command and copies its skill into agent skill folders.",
-        "details": "server/system.ts refuses names with .. and folders that are links; server/launcher.ts writes ~/.local/bin/paseo-progress; server/skill.ts writes ~/.agents, ~/.claude and ~/.gemini/config skills folders. Files the agent attached can be sent whole (up to 200 MB) to another computer connected through Paseo, from server/open.ts, only after realpath checks keep them inside the worktree. Unchanged in 1.22.4."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs git to find and remember the repo folder, the paseo CLI to locate the plugin, and the system opener for files you open.",
-        "details": "execFile without a shell in server/system.ts (runProgram); a cmd.exe line only for Windows .cmd programs; callers are server/store.ts, server/skill.ts and server/open.ts. Unchanged in 1.22.4."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-16T01:25:20Z"
 }

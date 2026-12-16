@@ -1,0 +1,84 @@
+{
+  "id": "eliottcrancee/gen-ui-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/eliottcrancee/paseo-plugin-gen-ui-plus.git",
+    "commit": "f54d7252e2c8312a67f169fe3d5a9a84c6d5bdd8"
+  },
+  "repository": {
+    "url": "https://github.com/eliottcrancee/paseo-plugin-gen-ui-plus",
+    "commit": "f54d7252e2c8312a67f169fe3d5a9a84c6d5bdd8"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T17:15:28Z",
+  "submittedBy": "eliottcrancee",
+  "publishedAt": "2026-12-16T12:02:36Z",
+  "reviewedAt": "2026-12-16T12:02:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4498",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned to the exact Git commit f54d725 (v0.5.2) of the author repository; manifest, entry files, assets and lockfile are present."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step; the lockfile only fixes development dependencies."
+      },
+      {
+        "id": "redirects",
+        "summary": "HTTP MCP inspection and OAuth token exchange, refresh and client registration refuse redirects, so configured headers and credentials are not forwarded."
+      },
+      {
+        "id": "confirmation",
+        "summary": "Inspecting a stdio MCP server that uses a package runner asks the user to confirm the command, package and registry first, and the overview documents these downloads."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git for workspace views and skill libraries, and starts the MCP servers you configure when you inspect them.",
+        "details": "execFile(\"git\") in server/project.ts, server/skills.ts and server/plugin-updates.ts; spawn(config.command) in server/mcp-inspect.ts after a UI confirmation for package runners."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Reads files inside the agent workspace, its thread storage, /tmp and folders you add in settings, and manages skill folders under ~/.paseo and ~/.agents.",
+        "details": "server/data-source.ts resolves realpath and checks containment; server/skills.ts removes only paths inside allowed skill roots."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network requests",
+        "summary": "Contacts your configured MCP servers, GitHub for update checks, and public web services for optional lookups.",
+        "details": "server/web/net.ts allows only public https addresses and re-checks every redirect; MCP inspection and OAuth use manual redirects."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "MCP OAuth tokens",
+        "summary": "Stores OAuth tokens for MCP servers you sign in to in a private file on the daemon host.",
+        "details": "server/mcp-oauth.ts writes ~/.paseo/genui-mcp-oauth.json with mode 0600; a loopback callback server runs only during sign-in."
+      },
+      {
+        "id": "cap.localserver",
+        "label": "Local MCP bridge",
+        "summary": "Runs a localhost-only MCP server that gives each agent a per-agent bearer token scoped to its workspace.",
+        "details": "server/mcp-bridge.ts listens on 127.0.0.1, stores only token hashes and never trusts scope headers."
+      }
+    ]
+  }
+}

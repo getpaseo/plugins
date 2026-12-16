@@ -3,25 +3,24 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/rapidhere121345/paseo-companion.git",
-    "commit": "00991c57be999cadb5d23ec490b558fa2fbe7e06",
-    "tag": "v1.0.1"
+    "commit": "f069eafc172e86eecaf951534aefea6287a9baec",
+    "tag": "v2.2.0"
   },
   "repository": {
     "url": "https://github.com/rapidhere121345/paseo-companion",
-    "commit": "00991c57be999cadb5d23ec490b558fa2fbe7e06"
+    "commit": "f069eafc172e86eecaf951534aefea6287a9baec"
   },
   "categories": [
-    "sidebar",
     "extras"
   ],
   "submittedAt": "2026-12-02T04:20:27Z",
   "submittedBy": "rapidhere121345",
   "publishedAt": "2026-12-02T06:02:23Z",
-  "reviewedAt": "2026-12-02T06:02:23Z",
+  "reviewedAt": "2026-12-16T18:13:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4025",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6049",
     "platforms": [
       "desktop",
       "web",
@@ -32,23 +31,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 00991c5 is tag v1.0.1 in the author's repository."
+        "summary": "Reviewed the exact Git tree at the pinned commit f069eaf (tag v2.2.0) in the author's repository."
       },
       {
         "id": "dependencies",
-        "summary": "No install step is needed: the plugin uses only host-provided modules, and the lockfile covers development tools from the npm registry."
+        "summary": "No install step is needed: the plugin uses only host-provided modules, and the lockfile resolves development tools only from registry.npmjs.org."
       },
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source; the generated asset files contain only embedded PNG images."
       },
       {
-        "id": "network",
-        "summary": "Makes no network requests outside the existing Paseo connection."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs no subprocesses, eval or remote code, and does not read or write files."
+        "id": "changes",
+        "summary": "Version 2.2.0 moves the companion to the chat footer and filters completion ticks per conversation, using host status fields only and adding no network, subprocess or credential access."
       }
     ],
     "capabilities": [

@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sobamemil/paseo-hotswap.git",
-    "commit": "20ba75411ddad21fe4594a2065f55bc6af556273",
-    "tag": "v0.3.2"
+    "commit": "d94669a017bfdf08fd8d5ef6830dc7dcb3c284e0"
   },
   "repository": {
     "url": "https://github.com/sobamemil/paseo-hotswap",
-    "commit": "20ba75411ddad21fe4594a2065f55bc6af556273"
+    "commit": "d94669a017bfdf08fd8d5ef6830dc7dcb3c284e0"
   },
   "categories": [
     "providers",
@@ -18,11 +17,11 @@
   "submittedAt": "2026-12-14T08:15:00Z",
   "submittedBy": "sobamemil",
   "publishedAt": "2026-12-15T04:04:21Z",
-  "reviewedAt": "2026-12-15T14:03:04Z",
+  "reviewedAt": "2026-12-15T20:19:06Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5769",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5848",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.3.2 resolves to the pinned commit 20ba754, which holds the manifest and entry files."
+        "summary": "Pinned commit d94669a is the commit behind the v0.4.0 tag the author submitted."
       },
       {
         "id": "dependencies",
@@ -52,6 +51,10 @@
         "id": "secrets",
         "summary": "No new environment or credential reads; recent chat context is redacted before it is handed to another model.",
         "details": "server/handoff.ts redactSecrets() and safeMetadata()."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v0.3.2 (20ba754), changes add an availability probe, image forwarding from Paseo upload folders, automatic resume on failback, archiving of replaced chats and quota-message detection; package.json and the lockfile differ only in the version."
       }
     ],
     "capabilities": [
@@ -72,6 +75,24 @@
         "label": "Local network",
         "summary": "Optionally checks user-configured loopback health URLs for local model servers.",
         "details": "server/health-probe.ts via node:http get, loopback only."
+      },
+      {
+        "id": "cap.availability-probe",
+        "label": "Background availability check",
+        "summary": "For models without usage data, sends a one-line read-only prompt to test availability before switching, then archives the test chat.",
+        "details": "server/recovery-probe.ts runs in an empty 0700 directory under $PASEO_HOME/plugin-data/hotswap/probe, caches a healthy result for 60 seconds and marks the chat with a probe metadata flag."
+      },
+      {
+        "id": "cap.image-forwarding",
+        "label": "Image attachment forwarding",
+        "summary": "Carries up to 4 recent user images into the replacement chat when a session is handed off.",
+        "details": "Reads only png, jpeg, webp and gif files up to 5 MiB each (10 MiB total) inside $PASEO_HOME/uploads and $PASEO_HOME/paseo-attachments, rejecting symlinks via realpath, lstat and O_NOFOLLOW."
+      },
+      {
+        "id": "cap.archive-superseded",
+        "label": "Archives replaced chats",
+        "summary": "By default archives the failed chat it replaced, but only when idle with no pending permissions or live background work.",
+        "details": "server/handoff.ts archiveSupersededSourceIfSafe; controlled by the archiveSupersededSession setting (default on)."
       }
     ]
   }

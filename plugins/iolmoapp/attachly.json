@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "16d32a5a380bdfb156b563d55cb3816f32c97393",
-    "tag": "v0.1.0"
+    "commit": "4754713c6683a4a2f329b02b99825d73f5f61d9e"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "16d32a5a380bdfb156b563d55cb3816f32c97393"
+    "commit": "4754713c6683a4a2f329b02b99825d73f5f61d9e"
   },
   "categories": [
     "utils",
@@ -18,11 +17,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-16T12:02:18Z",
+  "reviewedAt": "2026-12-16T20:04:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6008",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6060",
     "platforms": [
       "desktop",
       "web"
@@ -31,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Git tag v0.1.0 resolves to the pinned commit 16d32a5a380b."
+        "summary": "Git tag v0.2.0 resolves to the pinned commit 4754713c6683."
       },
       {
         "id": "dependencies",
@@ -44,20 +43,25 @@
       {
         "id": "obfuscation",
         "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.1.0 to v0.2.0 adds inline mention pills and an Add to chat action for selected message text; no dependencies, network, subprocess or eval additions.",
+        "details": "Diffed both trees. New client/rich-editor.tsx, client/selection-quote.ts and shared/composer-fiber.ts read the composer through React fiber props to attach quote chips; the quote button markup comes from a static SVG constant. Quoted text is kept in localStorage/sessionStorage (attachly.quotedMessages.v1, 200 entries)."
       }
     ],
     "capabilities": [
       {
         "id": "cap.ui",
         "label": "Composer and Files tab changes",
-        "summary": "Replaces the composer @ suggestions with a list of the current draft attachments and adds an Add to chat action for folders in the Files tab.",
-        "details": "client/controller.tsx wraps react/jsx-runtime jsx/jsxs and swaps in its own components when it recognises the composer autocomplete, file explorer rows, context menu and attachment label props; unmatched elements pass through unchanged and the wrapper is removed on unload."
+        "summary": "Replaces the composer @ suggestions with inline attachment pills, and adds Add to chat for selected message text and for folders in the Files tab.",
+        "details": "client/controller.tsx wraps react/jsx-runtime jsx/jsxs and swaps in its own components when it recognises the composer autocomplete, file explorer rows, context menu and attachment label props; unmatched elements pass through unchanged and the wrapper is removed on unload. shared/composer-fiber.ts walks React fiber props to find the live composer attachment setter; client/selection-quote.ts adds a floating button on text selection."
       },
       {
         "id": "cap.storage",
         "label": "Session storage",
-        "summary": "Remembers up to 200 attached folder paths in the browser session so folder chips keep their icon.",
-        "details": "client/folder-registry.ts uses sessionStorage key attachly.attachedFolders.v1; workspace roots come from client.paseo.workspaces.list()."
+        "summary": "Remembers up to 200 attached folders and 200 quoted messages in browser storage.",
+        "details": "client/folder-registry.ts uses attachly.attachedFolders.v1 and attachly.quotedMessages.v1 in localStorage with sessionStorage fallback."
       },
       {
         "id": "cap.filesystem",

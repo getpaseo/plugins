@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-projectgarden",
-    "version": "0.1.1",
-    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.1.1.tgz",
-    "integrity": "sha512-82zS/hMHwUGOxQgi3P71ybMpqDWqp2srYK+Aau78A/Rz4phCBAjoOgstSTMfEZbGbg5rKbBin8s9utforq9ErA=="
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.2.0.tgz",
+    "integrity": "sha512-vi+DWVNyEdoHixtRQqaQoqsGsKPy6eCvd29ildskntxPIQ01V6t29u3j8J6sJtBYOEOvJVFSFBXl2mftihXsXA=="
   },
   "repository": {
     "url": "https://github.com/je00/paseo-projectgarden/tree/HEAD/tools/paseo-plugin"
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-11T02:03:30Z",
   "submittedBy": "je00",
   "publishedAt": "2026-12-11T02:03:30Z",
-  "reviewedAt": "2026-12-11T02:03:30Z",
+  "reviewedAt": "2026-12-16T02:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5287",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5923",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Published tarball matches the pinned npm SHA-512 integrity hash."
+        "summary": "Published tarball for 0.2.0 matches the pinned npm SHA-512 integrity hash."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.1.1, the update fixes how questions and busy sessions are counted, adds a sidebar ideas view, handles a missing Python and git together, and cleans up empty leftover worktree folders.",
+        "details": "server/guard.ts, client/sidebar-ideas.tsx, server/pg.ts isPrereqMissing, bundled/pgtool/landfacts.py (reap_deferred_worktrees only rmdir empty directories whose receipt matches, never the current directory). No new network, credential or subprocess use beyond the existing pg and git calls."
       },
       {
         "id": "obfuscation",
@@ -41,7 +46,7 @@
       },
       {
         "id": "install",
-        "summary": "No install-time scripts; prepack/postpack only run when publishing."
+        "summary": "No dependencies added and no install-time scripts; prepack/postpack only run when publishing."
       }
     ],
     "capabilities": [

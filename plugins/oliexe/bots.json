@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@oliexe/paseo-bots",
-    "version": "0.5.0",
-    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.5.0.tgz",
-    "integrity": "sha512-2Dj788IBXCz9cToaD0jAJAki/xS0zgXYaxHkjGKdusHoKBDtq3QYVYwueUwtBDbO7g7MQGv9txiXkKIMxiW5kw=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.6.0.tgz",
+    "integrity": "sha512-2CComh8WasSInz9J1aHGE4JcCesRyrwhdUohSzpLmn4tcouzQ5WR4a9RQlFUS9DBPwvk47LBUvGWgSc/jxOuug=="
   },
   "repository": {
     "url": "https://github.com/oliexe/paseo-bots",
-    "commit": "0586afdfb1bf82e5deed8cb672fcff650295428b"
+    "commit": "7864aa1252c944f0c74f1fb42561cd86d780cb2f"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-14T03:03:20Z",
+  "reviewedAt": "2026-12-16T02:15:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5602",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5924",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.5.0 matches the pinned SHA-512 integrity, version, and SLSA provenance commit."
+        "summary": "The npm tarball for 0.6.0 matches the pinned SHA-512 integrity and version, and npm gitHead matches the recorded repository commit."
       },
       {
         "id": "changes",
-        "summary": "Compared with 0.3.1, adds blob avatars, Simplified Chinese UI and OVERVIEW.zh-CN.md, visible workspace option, chat rename/seen/reply notifications, genui card rendering, and memory opt-out."
+        "summary": "Compared with 0.5.0, adds Auto-rename for chat titles (user-triggered), Paseo slash commands in the composer, one-shot handoff notifications, and passes PASEO_PASSWORD to the plugin own daemon connections.",
+        "details": "New server/chat-title.ts sends a short chat excerpt to a Paseo helper agent or runs claude, codex or gemini via execFile without a shell, with tools and user config disabled. server/daemon-control.ts localDaemonClientOptions reads PASEO_PASSWORD for the local daemon only."
       },
       {
         "id": "dependencies",
-        "summary": "The shipped npm-shrinkwrap.json resolves all packages from registry.npmjs.org, adding only paseo-plugin-genui@0.3.3 with matching integrity and no new install scripts."
+        "summary": "npm-shrinkwrap.json differs from 0.5.0 only in the version; dependencies and scripts are unchanged."
       },
       {
         "id": "obfuscation",
@@ -50,7 +51,7 @@
       },
       {
         "id": "overview",
-        "summary": "OVERVIEW.md and OVERVIEW.zh-CN.md cover features, Paseo 0.18.0+ setup, Composio/OAuth credentials, and host data permissions."
+        "summary": "OVERVIEW.md and OVERVIEW.zh-CN.md cover features, Paseo 0.18.0+ setup, Composio/OAuth credentials, host data permissions, and now Auto-rename data use."
       }
     ],
     "capabilities": [
@@ -77,6 +78,12 @@
         "label": "Host state and memory",
         "summary": "Reads and writes bot memory, daily logs, interaction cards, and Composio relay state on the host.",
         "details": "server/composio.ts and server/interactions.ts write state files with mode 0o600."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Auto-rename can run the claude, codex or gemini CLI on the daemon host to title a chat.",
+        "details": "server/chat-title.ts runTitleCli uses execFile with a validated model name, a temp working directory and a 45 second timeout; it runs only when the user picks Auto-rename."
       }
     ]
   }

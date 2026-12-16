@@ -1,0 +1,58 @@
+{
+  "id": "azhc/focus-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Azhc/paseo-focus-sidebar.git",
+    "commit": "63c3d4ac058fe82f265e8c59ba7256cc46d48e72"
+  },
+  "repository": {
+    "url": "https://github.com/Azhc/paseo-focus-sidebar",
+    "commit": "63c3d4ac058fe82f265e8c59ba7256cc46d48e72"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-16T10:01:50Z",
+  "submittedBy": "Azhc",
+  "publishedAt": "2026-12-16T10:01:50Z",
+  "reviewedAt": "2026-12-16T10:01:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5980",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned commit 63c3d4a is the head of main on the declared remote and its tree contains the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "package.json lists only development dependencies, so installing the plugin needs no dependency install."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscation, no bundled code and no network requests."
+      },
+      {
+        "id": "overview",
+        "summary": "The artifact ships OVERVIEW.md and OVERVIEW.zh-CN.md, and English screenshots are in media."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace",
+        "label": "Workspace control",
+        "summary": "Pins, renames, labels and archives workspaces when the user asks.",
+        "details": "client/focus-sidebar.tsx calls paseo.workspaces.ref(ref).setPinned/setTitle/archive; row archive needs a second click and Clean up opens a confirmation modal before archiving in bulk."
+      }
+    ]
+  }
+}

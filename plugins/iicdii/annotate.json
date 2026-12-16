@@ -17,5 +17,30 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-16T01:23:10Z"
+  "reviewedAt": "2026-12-16T01:23:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity and npm's metadata."
+      },
+      {
+        "id": "changes",
+        "summary": "0.4.2 lets selections and highlights work in timeline plugin rows and replies split into several bodies; no new network, storage, server or dependency changes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5922"
+  }
 }

@@ -22,5 +22,43 @@
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-secure-input/c14fba0a86cdee422902009ecae4ae6d0b9b63d5/docs/preview.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6001",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.5.1 matches the pinned SHA-512 integrity and the version npm reports."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.5.0, the only code change is in client/form-state.ts, which keeps each key and value pair as data instead of a loop-bound closure; no new network, subprocess or file access."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The shipped shrinkwrap is unchanged apart from the version string, and the only scripts are prepack and postpack, which do not run on install."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Secret files",
+        "summary": "Writes each secret you enter to a short-lived private file on the daemon host and deletes it after it expires.",
+        "details": "server/io/drop.ts; the agent receives the file path, not the value."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Sends a Paseo notification that opens the requesting chat when a new form is waiting, with fixed text and no form details.",
+        "details": "server/paseo/tools.ts calls context.notifications.send with title \"Secure Input\" and body \"Open the chat to complete a form.\"."
+      }
+    ]
   }
 }

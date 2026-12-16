@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "458f0c74e30c665c87e2b57c7add8b5098396134",
+    "commit": "33432661c11a4f2fc308a767ef8f4caa504e10f4",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "458f0c74e30c665c87e2b57c7add8b5098396134"
+    "commit": "33432661c11a4f2fc308a767ef8f4caa504e10f4"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-12T08:14:45Z",
   "submittedBy": "semisemil",
   "publishedAt": "2026-12-12T08:14:45Z",
-  "reviewedAt": "2026-12-15T02:06:08Z",
+  "reviewedAt": "2026-12-16T04:08:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5608",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5941",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to commit 458f0c7 of the author repository, plugin path plugin, the exact commit the author asked for; the commit exists."
+        "summary": "Pinned to commit 3343266 of the author repository, plugin path plugin, the exact commit the author asked for; the commit exists."
       },
       {
         "id": "update-diff",
-        "summary": "Compared with v0.2.0: adds a compact syntax, an optional A2UI runtime, copying chat views into panes and a configurable file size limit; no subprocesses, eval or network requests were added."
+        "summary": "Compared with v0.3.0: adds the Studio theme, size and secondary-accent options, an Explore toolbar, a Proactive UI setting and render performance work; no subprocesses, eval or network requests were added."
       },
       {
         "id": "dependencies",

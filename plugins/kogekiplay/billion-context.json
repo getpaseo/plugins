@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
-    "commit": "210a85b9ec3a5856dd8ad28812a681a91d3826c1",
-    "tag": "v0.2.3"
+    "commit": "871dc61a39d408435a4b4bfd1249540279c2a60c",
+    "tag": "v0.2.4"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-billion-context",
-    "commit": "210a85b9ec3a5856dd8ad28812a681a91d3826c1"
+    "commit": "871dc61a39d408435a4b4bfd1249540279c2a60c"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:03:50Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-12-15T04:03:50Z",
-  "reviewedAt": "2026-12-16T00:03:10Z",
+  "reviewedAt": "2026-12-16T04:11:26Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5886",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5946",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins commit 210a85b, the commit behind tag v0.2.3, which descends from the previous pin f75af5d."
+        "summary": "Record pins commit 871dc61, the commit behind tag v0.2.4, which descends from the previous pin 210a85b."
       },
       {
         "id": "obfuscation",
@@ -45,7 +45,7 @@
       },
       {
         "id": "changes",
-        "summary": "v0.2.2 to v0.2.3 adds client-only chat notices for compressed block lists, search and expansion results and a Gemini thought_signature recovery hint, plus matching overview text. The diff touches no server code and adds no network, subprocess or file access; the lockfile changes only the version."
+        "summary": "v0.2.3 to v0.2.4 is a client-only display change: skipped ranges and invalid-reference notices are shown separately and collapsed. The diff touches no server code and adds no network, subprocess or file access; the lockfile changes only the version."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "162f885283cf39a9c42c770ee0601e7e36d29799",
-    "tag": "v0.185.0"
+    "commit": "396caa7449c0d9d0868aaae87d250801fa96dbcd",
+    "tag": "v0.186.4"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "162f885283cf39a9c42c770ee0601e7e36d29799"
+    "commit": "396caa7449c0d9d0868aaae87d250801fa96dbcd"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-16T10:01:43Z",
+  "reviewedAt": "2026-12-16T12:01:53Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5981",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6002",
     "platforms": [
       "desktop",
       "web",
@@ -32,17 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.185.0 resolves to the pinned commit 162f885283cf39a9c42c770ee0601e7e36d29799, which exists on the author repository."
+        "summary": "Tag v0.186.4 resolves to the pinned commit 396caa7449c0d9d0868aaae87d250801fa96dbcd, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency changes; package-lock.json differs from v0.184.0 only in the version number, and the build command is still npm ci --omit=dev --ignore-scripts.",
-        "details": "Compared v0.184.0 (4700ac4) with v0.185.0 (162f885): 12 files, the functional changes are server/keep-awake.ts, shared/keep-awake.ts, client/status-bar.tsx and one registration line in index.server.ts."
+        "summary": "No dependency changes; package.json and package-lock.json differ from v0.185.0 only in the version number, and the build command is still npm ci --omit=dev --ignore-scripts."
       },
       {
         "id": "changes",
-        "summary": "Adds a Keep awake status bar item for Mac daemons: Caffeine (caffeinate) and Cocaine (lid-closed, behind the macOS administrator password prompt).",
-        "details": "Read server/keep-awake.ts in full. The root script is built from a numeric pid and a token path checked against [A-Za-z0-9/._ -], passed base64-encoded; it only runs pmset and ioreg, and ends when the plugin process exits, the token file is removed, or the battery drops below 10% on battery power. No eval, no new network destination or credential reads."
+        "summary": "Compared v0.185.0 (162f885) with v0.186.4 (396caa7): Send now passes up to 1,000 lines whole, sidebar row layout is adjusted, and the project icon menu also reads GitHub owners from an independent project's manifest.",
+        "details": "shared/run/limits.ts raises inlineLines to 1,000 and inlineChars to 256 KiB. server/project-icons.ts reads morphise-project.json in the project folder and runs the existing git remote lookup on listed member paths; URL members are parsed without any request. client/sidebar-view.tsx is layout only. No new network destination, subprocess, credential read or eval."
       }
     ],
     "capabilities": [

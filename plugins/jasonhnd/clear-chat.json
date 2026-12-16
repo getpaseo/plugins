@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "527a72a196ea28db73e2e86cd417bdfd48e30c11",
-    "tag": "v0.21.5.2"
+    "commit": "713bd30593e6a252dddd948a76e61d38c93b331f",
+    "tag": "v0.21.5.3"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "527a72a196ea28db73e2e86cd417bdfd48e30c11"
+    "commit": "713bd30593e6a252dddd948a76e61d38c93b331f"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-16T10:01:52Z",
+  "reviewedAt": "2026-12-16T16:01:57Z",
   "listing": {
     "translations": {
       "zh-CN": {
@@ -85,7 +85,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5998",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6024",
     "platforms": [
       "desktop",
       "web",
@@ -101,16 +101,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.21.5.2 resolves to the pinned commit 527a72a196ea28db73e2e86cd417bdfd48e30c11."
+        "summary": "Tag v0.21.5.3 resolves to the pinned commit 713bd30593e6a252dddd948a76e61d38c93b331f."
       },
       {
         "id": "dependencies",
-        "summary": "package.json and package-lock.json change only the version number; the plugin has no runtime dependency changes."
+        "summary": "package.json and package-lock.json change only the version number; the install script and dependencies are unchanged."
       },
       {
         "id": "changes",
-        "summary": "Refines password masking for mysql/mariadb command lines and adds the option lines after H to Copy this question.",
-        "details": "Compared v0.21.5.1 (f84e47e) with v0.21.5.2 (527a72a) outside tests and docs: client/command-sanitize.ts, client/answer-question-copy.ts, shared/option-questions.ts. All are text processing; no fetch, process, eval or environment use added."
+        "summary": "Refines command masking for escaped quotes and ssh options and keeps explanation lines under options after H in Copy this question.",
+        "details": "Compared v0.21.5.2 (527a72a) with v0.21.5.3 (713bd30) outside tests and docs: client/command-sanitize.ts, client/answer-question-copy.ts, shared/option-questions.ts. All are text processing; no fetch, process, eval or environment use added."
       }
     ],
     "capabilities": [

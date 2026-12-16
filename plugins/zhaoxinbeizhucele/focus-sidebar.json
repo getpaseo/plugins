@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-13T06:22:58Z",
   "submittedBy": "zhaoxinbeizhucele",
   "publishedAt": "2026-12-13T08:01:29Z",
-  "reviewedAt": "2026-12-15T02:25:00Z",
+  "reviewedAt": "2026-12-16T10:02:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5599",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5987",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Pinned commit 9d8b5ab exists on the declared remote, is the head of its main branch, and descends from the previous pin 13727a6."
+        "summary": "Pinned commit dc2fb3b exists on the declared remote, is the head of its main branch, and descends from the previous pin 9d8b5ab."
       },
       {
         "id": "dependencies",
@@ -47,22 +47,10 @@
     ],
     "capabilities": [
       {
-        "id": "cap.agents",
-        "label": "Background agents",
-        "summary": "Starts a short-lived background agent on the host to write workspace titles when title generation is on or requested.",
-        "details": "server/auto-title.ts calls paseo.agents.create with a system prompt that forbids tools, sends up to 1,200 characters of one user message, denies every permission request from the helper and archives it afterward."
-      },
-      {
         "id": "cap.workspace",
         "label": "Workspace control",
-        "summary": "Renames workspaces, and archives workspaces after confirmation when the user asks.",
-        "details": "index.server.ts calls workspace.setTitle and setMetadata; client/workspace-row.tsx confirms before archiving when agents run or Git state is dirty."
-      },
-      {
-        "id": "cap.files",
-        "label": "Temporary directory",
-        "summary": "Creates one temporary directory on the host as the working directory of the title helper.",
-        "details": "server/auto-title.ts runs mkdir on join(tmpdir(), \"paseo-focus-sidebar-title\")."
+        "summary": "Pins and archives workspaces when the user asks, with confirmation when work could be lost.",
+        "details": "client/workspace-row.tsx calls paseo.workspaces.ref(reference).setPinned and archive(); archive asks for confirmation when agents run, Git is dirty, commits are unpushed or Git status is unavailable."
       }
     ]
   }

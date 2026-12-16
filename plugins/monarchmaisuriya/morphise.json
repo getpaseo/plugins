@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-16T06:06:46Z",
+  "reviewedAt": "2026-12-16T10:01:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5960",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5981",
     "platforms": [
       "desktop",
       "web",
@@ -32,17 +32,17 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.184.0 resolves to the pinned commit 4700ac4e3c018cc645fb0ff0623ca81423d4ac33, which exists on the author repository."
+        "summary": "Tag v0.185.0 resolves to the pinned commit 162f885283cf39a9c42c770ee0601e7e36d29799, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "One new runtime dependency, material-icon-theme 5.41.0 (with chroma-js 3.3.0), is fixed in package-lock.json with registry URLs and SHA-512 integrity; the build command is still npm ci --omit=dev --ignore-scripts.",
-        "details": "Compared v0.180.0 (be3e7db) with v0.184.0 (4700ac4): package.json and package-lock.json. No lifecycle scripts are run by the build."
+        "summary": "No dependency changes; package-lock.json differs from v0.184.0 only in the version number, and the build command is still npm ci --omit=dev --ignore-scripts.",
+        "details": "Compared v0.184.0 (4700ac4) with v0.185.0 (162f885): 12 files, the functional changes are server/keep-awake.ts, shared/keep-awake.ts, client/status-bar.tsx and one registration line in index.server.ts."
       },
       {
         "id": "changes",
-        "summary": "Adds GitHub avatars as project icons, file and folder icons from Material Icon Theme, and a path-based File tab; independent project members become real clones instead of linked worktrees.",
-        "details": "Read server/file-tab.ts, server/file-icons.ts, server/project-icons.ts, server/independent-projects.ts and the shared/client changes in the diff. No eval, no new credential reads; icon SVGs are read from the dependency's icons folder by basename only; avatars use the existing github.com / avatars.githubusercontent.com fetcher."
+        "summary": "Adds a Keep awake status bar item for Mac daemons: Caffeine (caffeinate) and Cocaine (lid-closed, behind the macOS administrator password prompt).",
+        "details": "Read server/keep-awake.ts in full. The root script is built from a numeric pid and a token path checked against [A-Za-z0-9/._ -], passed base64-encoded; it only runs pmset and ioreg, and ends when the plugin process exits, the token file is removed, or the battery drops below 10% on battery power. No eval, no new network destination or credential reads."
       }
     ],
     "capabilities": [
@@ -117,6 +117,12 @@
         "label": "Open or create any file",
         "summary": "The File item opens a file from a path you type (absolute, ~/, or relative to the workspace) or creates a new empty file there, then opens it in Paseo's file tab; it can reach any path on the daemon computer, not only the workspace.",
         "details": "server/file-tab.ts: files.path.look-up stats the path; files.path.create makes missing parent folders and opens the path with flag wx (never overwrites). The workspace-only restriction of v0.180.0 was removed on purpose. No network access."
+      },
+      {
+        "id": "cap.admin-privileges",
+        "label": "Administrator command on a Mac",
+        "summary": "When you turn on Cocaine in Keep awake, runs one fixed guard script as root after macOS asks for your administrator password, to keep the Mac awake with the lid closed.",
+        "details": "server/keep-awake.ts: osascript \"do shell script ... with administrator privileges\" starts a detached guard that runs pmset -a disablesleep 1, loops every 5 seconds while the plugin process and a 0600 token file under $PASEO_HOME/plugin-data/morphise/keep-awake/ exist and the battery is not below 10%, then runs pmset -a disablesleep 0 (and pmset sleepnow if the lid is closed). Caffeine runs /usr/bin/caffeinate -d -i -m -w <pid> without privileges."
       }
     ]
   }

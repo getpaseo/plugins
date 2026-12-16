@@ -15,11 +15,11 @@
   "submittedAt": "2026-11-30T08:56:25Z",
   "submittedBy": "wvliteam",
   "publishedAt": "2026-11-30T10:03:24Z",
-  "reviewedAt": "2026-12-15T16:02:18Z",
+  "reviewedAt": "2026-12-16T18:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5802",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6041",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 35bd3ca matches the submitted reference; the update was compared against the previously listed v0.3.0 commit."
+        "summary": "Pinned commit 0865aea matches the submitted v0.3.2 reference; the update was compared against the previously listed commit 35bd3ca."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or lifecycle scripts; the lockfile covers development-only packages and its resolved sources moved from a mirror host to registry.npmjs.org."
+        "summary": "No runtime dependencies or lifecycle scripts; the lockfile change is a version bump for development-only packages."
       },
       {
         "id": "obfuscation",
@@ -42,7 +42,7 @@
       },
       {
         "id": "update-diff",
-        "summary": "The update refines recovery journaling, reminder timing and settings-save handling without new network destinations, subprocesses or credential reads."
+        "summary": "The update refines recovery journaling, lock cleanup, webhook request validation, rule matching and settings saves without new network destinations, subprocesses or credential reads."
       }
     ],
     "capabilities": [

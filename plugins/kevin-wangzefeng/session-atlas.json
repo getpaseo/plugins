@@ -1,0 +1,59 @@
+{
+  "id": "kevin-wangzefeng/session-atlas",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kevin-wangzefeng/paseo-session-atlas.git",
+    "commit": "dbba20ea3f0dbeea2d740f49f787207ba7ba395a"
+  },
+  "repository": {
+    "url": "https://github.com/kevin-wangzefeng/paseo-session-atlas",
+    "commit": "dbba20ea3f0dbeea2d740f49f787207ba7ba395a"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-16T14:37:41Z",
+  "submittedBy": "kevin-wangzefeng",
+  "publishedAt": "2026-12-16T16:01:42Z",
+  "reviewedAt": "2026-12-16T16:01:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6026",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the exact reviewed Git commit, which exists on the remote."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step; dev-only dependencies are locked by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source, no obfuscation or remote code loading."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo, codex and opencode command-line tools for import, rename and Archive Guard.",
+        "details": "spawnProcess with argument arrays and no shell in server/codex-import.ts, server/agent-rename.ts, server/guard.ts and server/codex-rpc.ts."
+      },
+      {
+        "id": "cap.files",
+        "label": "Reads and writes local files",
+        "summary": "Reads Codex's session database read-only and renames Claude Code session titles on request.",
+        "details": "node:sqlite opened with readOnly in server/codex-import.ts; server/claude-title.ts edits session JSONL titles; import log and settings are written under the Paseo home."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "4c57f74dff9f766a6d980092b90c6df1582688e6",
-    "tag": "v0.7.0"
+    "commit": "112b349c85f1af66fbea038c1029a9b991866c28",
+    "tag": "v0.8.2"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "4c57f74dff9f766a6d980092b90c6df1582688e6"
+    "commit": "112b349c85f1af66fbea038c1029a9b991866c28"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-16T04:06:49Z",
+  "reviewedAt": "2026-12-16T06:03:28Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5939",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5957",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to the exact reviewed Git commit (tag v0.7.0)."
+        "summary": "Tag v0.8.2 resolves to the pinned commit 112b349; the update was compared against the previously listed v0.7.0 commit."
       },
       {
         "id": "dependencies",
@@ -46,8 +46,8 @@
       },
       {
         "id": "update-scope",
-        "summary": "Adds a second built-in 3D modeling preset, compact prompts and roster payloads, and an off-by-default Freefall MCP guidance setting that only adds prompt text.",
-        "details": "Compared v0.5.2 with v0.6.3 (shared/prompt-builder.ts, shared/settings.ts, server/rpc.ts, server/hooks.ts, server/tools.ts); no network, subprocess, eval or filesystem calls were added."
+        "summary": "Adds optional desktop QA automation settings, cross-OS QA lanes and a Reload All Idle Sessions button; all desktop QA features are off by default.",
+        "details": "Compared v0.7.0 with v0.8.2 (about 40 files, mostly tests, locales and docs). package.json changed only in version; no runtime dependencies, install scripts or build step. The one new filesystem use is server/workflow-store.ts (opt-in); no new network, subprocess or eval."
       }
     ],
     "capabilities": [
@@ -78,7 +78,19 @@
         "id": "cap.desktop-qa-lock",
         "label": "Desktop QA lock",
         "summary": "When you turn on the Freefall option, gives trusted operator subagents a tool that queues desktop QA sessions so only one runs at a time on the host.",
-        "details": "server/desktop-qa-lock.ts keeps the lock in memory only; server/desktop-qa-tool.ts is mounted only when enableFreefallMcp is true (default false); no network, file or process access was added."
+        "details": "server/desktop-qa-lock.ts keeps the lock in memory only; the desktop QA tool is mounted only when desktopQA.enabled is true (default false); it queues sessions through the existing host tool surface and adds no network or process access."
+      },
+      {
+        "id": "cap.agents-reload",
+        "label": "Reload idle sessions",
+        "summary": "A settings button reloads active agent sessions that are idle, skipping any that are running.",
+        "details": "server/tools.ts handleReloadIdleSessions lists active non-archived agents, rechecks each with refresh() and calls reload() only if still idle; it runs only when the user presses the button (team.reload_idle_sessions RPC)."
+      },
+      {
+        "id": "cap.workflow-store",
+        "label": "Saved QA workflows",
+        "summary": "When you turn on both the desktop QA and workflow reuse options, saves sanitized QA step outlines in the plugin data folder on the Paseo host.",
+        "details": "server/workflow-store.ts writes plugin-data/paseo-team-manager/workflows.v1.json (directory 0700, file 0600) only when desktopQA.enabled and reuseWorkflows are both true (both default off); shared/freefall-workflow.ts strips element numbers, coordinates, screenshots and secrets before saving, and the store keeps at most 100 entries. No network access."
       }
     ]
   }

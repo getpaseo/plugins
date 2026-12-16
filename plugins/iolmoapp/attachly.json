@@ -55,7 +55,7 @@
         "id": "cap.ui",
         "label": "Composer and Files tab changes",
         "summary": "Replaces the composer @ suggestions with inline attachment pills, and adds Add to chat for selected message text and for folders in the Files tab.",
-        "details": "client/controller.tsx wraps react/jsx-runtime jsx/jsxs and swaps in its own components when it recognises the composer autocomplete, file explorer rows, context menu and attachment label props; unmatched elements pass through unchanged and the wrapper is removed on unload. client/composer-fiber.ts-style fiber lookup (shared/composer-fiber.ts) finds the live composer attachment setter; client/selection-quote.ts adds a floating button on text selection."
+        "details": "client/controller.tsx wraps react/jsx-runtime jsx/jsxs and swaps in its own components when it recognises the composer autocomplete, file explorer rows, context menu and attachment label props; unmatched elements pass through unchanged and the wrapper is removed on unload. shared/composer-fiber.ts walks React fiber props to find the live composer attachment setter; client/selection-quote.ts adds a floating button on text selection."
       },
       {
         "id": "cap.storage",

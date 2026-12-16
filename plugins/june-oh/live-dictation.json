@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/paseo-live-dictation.git",
-    "commit": "c1c9150d15160b44ec901b66fd2d1a23c7428543",
-    "tag": "v0.2.0"
+    "commit": "72021120dc7f462f49dab4f90a865d7fca830f03",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/june-oh/paseo-live-dictation",
-    "commit": "c1c9150d15160b44ec901b66fd2d1a23c7428543"
+    "commit": "72021120dc7f462f49dab4f90a865d7fca830f03"
   },
   "categories": [
     "extras",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-13T00:04:54Z",
   "submittedBy": "june-oh",
   "publishedAt": "2026-12-13T02:01:12Z",
-  "reviewedAt": "2026-12-15T06:20:00Z",
+  "reviewedAt": "2026-12-16T04:01:40Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5684",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5931",
     "platforms": [
       "desktop"
     ],
@@ -34,7 +34,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Pinned to the exact reviewed Git commit (tag v0.2.0), and the manifest, entry files and OVERVIEW.md are present."
+        "summary": "Pinned to the exact reviewed Git commit (tag v0.2.1), and the manifest, entry files and OVERVIEW.md are present."
       },
       {
         "id": "dependencies",
@@ -42,7 +42,7 @@
       },
       {
         "id": "obfuscation",
-        "summary": "No obfuscation; the embedded worker sources in server/worker-source.ts regenerate byte-for-byte from worker/."
+        "summary": "No obfuscation; the embedded worker sources in server/worker-source.ts match worker/ byte-for-byte."
       },
       {
         "id": "integrity",

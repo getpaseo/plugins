@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/0xCosmosly/paseo-auto-compact.git",
-    "commit": "bb5045f3293ad35cdfa7be84971ca3f2a73e93d4"
+    "commit": "cfb4734d6af5eb68ccc8b66b5aa95bd7166f2493",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/0xCosmosly/paseo-auto-compact",
-    "commit": "bb5045f3293ad35cdfa7be84971ca3f2a73e93d4"
+    "commit": "cfb4734d6af5eb68ccc8b66b5aa95bd7166f2493"
   },
   "categories": [
     "utils"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-15T21:18:35Z",
   "submittedBy": "0xCosmosly",
   "publishedAt": "2026-12-16T00:04:10Z",
-  "reviewedAt": "2026-12-16T00:04:10Z",
+  "reviewedAt": "2026-12-16T04:03:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5908",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5933",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit bb5045f is the current main commit of the submitted repository, resolved during review."
+        "summary": "Pinned to the exact reviewed Git commit (tag v0.1.1)."
       },
       {
         "id": "dependencies",
@@ -57,8 +58,8 @@
       {
         "id": "cap.ui",
         "label": "Settings and timeline notice",
-        "summary": "Adds a settings screen and an optional one-line timeline notice when it compacts.",
-        "details": "index.client.tsx registers client/SettingsScreen.tsx and client/NoticeRow.tsx."
+        "summary": "Adds a settings screen, an optional one-line timeline notice, and an option to hide the plugin's own /compact message row.",
+        "details": "index.client.tsx registers client/SettingsScreen.tsx and client/NoticeRow.tsx; client/compact-message-hider.ts adds a timeline transformer that hides only user messages whose id carries the plugin's auto-compact: prefix."
       }
     ]
   }

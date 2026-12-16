@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-progress",
-    "version": "1.22.4",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.4.tgz",
-    "integrity": "sha512-Nt9ZQMA2YPMRm+SzCUyyH3wSjdJFMCxnYkU41DmKd2HFo0o9xG8Xoj2WiDz+5TmVlCg/VkZvRyXDuZ1H1lDfYg=="
+    "version": "1.22.5",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.5.tgz",
+    "integrity": "sha512-27Ouoh6609uXKQBVHqxGLCRVuGYYmtK2p4g+cnVumsqpE9yV2aWk744LbPwXOHmEMwsQMIbhz4mMYQ0rX+3Iqw=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/progress"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-15T00:03:08Z",
+  "reviewedAt": "2026-12-16T02:10:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5571",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5925",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash, and npm reports the same value for 1.22.4."
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash, and npm reports the same value for 1.22.5."
       },
       {
         "id": "dependencies",
@@ -39,12 +39,12 @@
       },
       {
         "id": "changes",
-        "summary": "The release makes tickets and the pill keep moving while any agent that wrote to a working ticket is running, including helpers in other worktrees.",
-        "details": "New client/agents-running.ts lists running agents from the host's agent list. shared/dashboard.ts records every agent that updated a ticket as agentIds, and server/dashboard.ts returns the working tickets' agent ids in the pill's attention answer. The bundled dist/server/cli.js differs only by the same three agentIds lines as shared/dashboard.ts. No new network, file, subprocess or credential use."
+        "summary": "The release stops the Progress panel from polling while hidden and stops the pills from checking while the app is in the background.",
+        "details": "client/panel-visibility.ts, client/dashboard-query.ts and client/panel.tsx gate the dashboard query on panel visibility. client/pills.tsx adds a watchForeground helper using document visibilitychange or AppState. dist, server and shared files are unchanged. No new network, file, subprocess or credential use."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source ships with an esbuild bundle of the CLI that is not minified, and the bundle change matches the source change."
+        "summary": "Readable TypeScript source ships with an unminified CLI bundle, and the bundle is unchanged from 1.22.4."
       }
     ],
     "capabilities": [

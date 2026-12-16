@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/skillsly.git",
-    "commit": "b6c8c50644dc54eb9d2c69eed04b6ff63ebf6cad",
-    "tag": "v1.2.0"
+    "commit": "2f1508979847f320b69829c20f78f7a78cac6af2",
+    "tag": "v1.2.1"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/skillsly",
-    "commit": "b6c8c50644dc54eb9d2c69eed04b6ff63ebf6cad"
+    "commit": "2f1508979847f320b69829c20f78f7a78cac6af2"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-16T00:02:27Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T00:02:27Z",
-  "reviewedAt": "2026-12-16T00:02:27Z",
+  "reviewedAt": "2026-12-16T02:02:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5898",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5916",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit (tag v1.2.0)."
+        "summary": "Reviewed the exact Git tree at the pinned commit (tag v1.2.1)."
       },
       {
         "id": "obfuscation",

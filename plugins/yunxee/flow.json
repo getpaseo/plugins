@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-flow",
-    "version": "1.7.0",
-    "resolved": "https://registry.npmjs.org/paseo-flow/-/paseo-flow-1.7.0.tgz",
-    "integrity": "sha512-nxIMQBQdmQSJv1ggo9nI+Xld6DduaL7yedIx0eBzHCds6kAOAdaHXIeqt3JOjqwplfZP8Q31qPPSh+3yCfTsew=="
+    "version": "1.7.1",
+    "resolved": "https://registry.npmjs.org/paseo-flow/-/paseo-flow-1.7.1.tgz",
+    "integrity": "sha512-ZI3wo/PQ2zxiJBjHBvMVnrwU9HpQV2aOBpnviDsIbVNT3rQEJa0v3JQ1HXHZsB0QF2I9v5hRY+/MT2Fr5te14w=="
   },
   "repository": {
-    "url": "https://github.com/YunXEE/paseo-flow"
+    "url": "https://github.com/YunXEE/paseo-flow",
+    "commit": "dc70f6a97da97922108d348b9fc48f160961954f"
   },
   "categories": [
     "orchestration",
@@ -19,11 +20,11 @@
   "submittedAt": "2026-12-13T08:01:12Z",
   "submittedBy": "YunXEE",
   "publishedAt": "2026-12-13T08:01:12Z",
-  "reviewedAt": "2026-12-13T08:01:12Z",
+  "reviewedAt": "2026-12-16T01:26:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5500",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5927",
     "platforms": [
       "desktop",
       "web",
@@ -38,7 +39,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "One bundled dependency (js-base64 3.7.8) fixed by npm-shrinkwrap.json with integrity, and no install scripts."
+        "summary": "One bundled dependency (js-base64 3.7.8) fixed by npm-shrinkwrap.json with integrity, and no install scripts; unchanged from 1.7.0."
       },
       {
         "id": "obfuscation",

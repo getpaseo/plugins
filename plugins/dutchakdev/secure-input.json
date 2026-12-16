@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-secure-input",
-    "version": "0.5.0",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-secure-input/-/paseo-plugin-secure-input-0.5.0.tgz",
-    "integrity": "sha512-plxur1IRz8y47KtibwYtnuqqf4WcWVFkSpff3o0vhO2ErfF0n/UzHTBUXXVtslerKQH3JzVX/nWsELaV2kut+g=="
+    "version": "0.5.1",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-secure-input/-/paseo-plugin-secure-input-0.5.1.tgz",
+    "integrity": "sha512-XsjJwSgQcSqywxiN0p4LeXj5CYfbBPa8ZC/JqXOf+HEaUkTpIH8/Ct05lcb1Gw+WOz7fXR40HBJ3YM+F/LcTDg=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-secure-input",
-    "commit": "f7061d89de4d5317e6aec739e993da6a51241981"
+    "commit": "5abaea5bc4c58fe20df5ace23a45146c761e2ba4"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-28T12:01:16Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-28T12:01:16Z",
-  "reviewedAt": "2026-12-14T00:18:36Z",
+  "reviewedAt": "2026-12-16T10:27:10Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-secure-input/c14fba0a86cdee422902009ecae4ae6d0b9b63d5/docs/preview.png"
@@ -26,20 +26,20 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5587",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6001",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.5.0 matches the pinned SHA-512 integrity and the version npm reports."
+        "summary": "The npm tarball for 0.5.1 matches the pinned SHA-512 integrity and the version npm reports."
       },
       {
         "id": "changes",
-        "summary": "Compared with 0.4.3, the changes add a fixed-text form notification, a string length check that behaves the same across Zod versions, a guard against a `__proto__` key, and version strings; no new network, subprocess or file access."
+        "summary": "Compared with 0.5.0, the only code change is in client/form-state.ts, which keeps each key and value pair as data instead of a loop-bound closure; no new network, subprocess or file access."
       },
       {
         "id": "dependencies",
-        "summary": "The shipped shrinkwrap resolves the same runtime dependencies as 0.4.3, only a development-only dependency (vite) changed, and there are no install scripts."
+        "summary": "The shipped shrinkwrap is unchanged apart from the version string, and the only scripts are prepack and postpack, which do not run on install."
       },
       {
         "id": "obfuscation",

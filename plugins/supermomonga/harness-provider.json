@@ -1,0 +1,77 @@
+{
+  "id": "supermomonga/harness-provider",
+  "artifact": {
+    "kind": "npm",
+    "package": "@supermomonga/paseo-harness-provider",
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/@supermomonga/paseo-harness-provider/-/paseo-harness-provider-0.2.0.tgz",
+    "integrity": "sha512-tlvZKdlD7jq/W3Ngi7AglaDKBAt3sAMG3k6rzX4RaklDesf21sclfTxvQ8GfFyHbqt2kVa67n+eteeeyGa2F5A=="
+  },
+  "repository": {
+    "url": "https://github.com/supermomonga/paseo-harness/tree/HEAD/packages/provider",
+    "commit": "cee7aeeac0fc6e3bb20a5603faf89abb69da3a62"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-15T14:33:14Z",
+  "submittedBy": "supermomonga",
+  "publishedAt": "2026-12-15T20:26:26Z",
+  "reviewedAt": "2026-12-15T20:26:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5855",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tarball matches the pinned npm SHA-512 integrity hash for 0.2.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime npm dependencies; its managed runtime installs from a shipped lockfile where all 737 entries have integrity hashes and resolve to registry.npmjs.org."
+      },
+      {
+        "id": "runtime-install",
+        "summary": "Node.js and dsh are downloaded only after the user chooses Install, with a pinned SHA-256 for Node.js and `npm ci` from the shipped lockfile for dsh."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript and unminified bundled JavaScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.install",
+        "label": "Runtime download",
+        "summary": "After you choose Install, downloads Node.js from nodejs.org and installs dsh and its dependencies from npm with a locked `npm ci` (about 1.1 GB).",
+        "details": "server/runtime/installer.ts checks the Node.js archive size and SHA-256, then runs npm ci --omit=dev on the shipped runtime/dsh lockfile; the manifest approves install scripts for four named packages at locked versions."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the managed dsh harness as a subprocess that executes agent turns, tools and MCP servers on the daemon host.",
+        "details": "server/harness-process.ts and server/connection.ts launch dsh with DSH_HOME set to the plugin data directory."
+      },
+      {
+        "id": "cap.network",
+        "label": "Model and usage APIs",
+        "summary": "Sends prompts to the model providers you configure and reads usage and model catalogs from OpenCode Go, Command Code, Experiential Labs and DeepSeek with your stored key.",
+        "details": "Requests are made by the bundled dsh profile (dist/index.js) to the configured provider hosts; catalog reads can be turned off with PASEO_HARNESS_COMMANDCODE_CATALOG=off and PASEO_HARNESS_EXPLABS_CATALOG=off."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "API keys",
+        "summary": "Stores provider API keys in dsh's own credential file under the plugin data directory and shows them masked.",
+        "details": "Keys live in $XDG_DATA_HOME/paseo-harness (or the platform equivalent); the user's own ~/.dsh is not read."
+      }
+    ]
+  }
+}

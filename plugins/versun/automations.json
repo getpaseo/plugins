@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-automations.git",
-    "commit": "fa42a831d31df7eca96c242a857614d6e1a37819",
-    "tag": "v1.0.0"
+    "commit": "50ab47a322dc50e0d4d1df95bc96bd07bdf77ab1",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-automations",
-    "commit": "fa42a831d31df7eca96c242a857614d6e1a37819"
+    "commit": "50ab47a322dc50e0d4d1df95bc96bd07bdf77ab1"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-13T12:38:01Z",
   "submittedBy": "versun",
   "publishedAt": "2026-12-13T14:02:59Z",
-  "reviewedAt": "2026-12-13T14:02:59Z",
+  "reviewedAt": "2026-12-15T18:02:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5529",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5829",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.0.0 resolves to the pinned commit fa42a83 on the author repository."
+        "summary": "Tag v1.1.0 resolves to the pinned commit 50ab47a on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "One runtime dependency, @getpaseo/client 0.17.4; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+        "summary": "One runtime dependency, @getpaseo/client 0.21.4; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
       },
       {
         "id": "obfuscation",
@@ -71,6 +71,12 @@
         "label": "Plugin data files",
         "summary": "Stores jobs, run history and credentials under the plugin-data folder.",
         "details": "server/storage.ts writes JSON under $PASEO_HOME/plugin-data/paseo-automations/."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Push notifications",
+        "summary": "Sends Paseo push notifications with job names and run results when a job's notification policy asks for it.",
+        "details": "server/notifier.ts PaseoNotifierChannel calls the host server.notifications.send API; silent by default (history_only)."
       }
     ]
   }

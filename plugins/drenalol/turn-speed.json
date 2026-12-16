@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-turn-speed",
-    "version": "1.5.0",
-    "resolved": "https://registry.npmjs.org/paseo-turn-speed/-/paseo-turn-speed-1.5.0.tgz",
-    "integrity": "sha512-t7Lth8qJYWi4BnHLxHNCZyBUeQ8+Rk++d5nEbK0161aZBjVKJosZoys/FJr/Lrj4GleQAh/lsf94weBnLNMiEg=="
+    "version": "1.5.1",
+    "resolved": "https://registry.npmjs.org/paseo-turn-speed/-/paseo-turn-speed-1.5.1.tgz",
+    "integrity": "sha512-ibj8xyEca4Z7ptYssGvqaj3mWujy4Of/7Z6ayusQt/zHjP1TJ2jZCsy5AnGwja2qBIp60uBAAGtIzslf57h0gg=="
   },
   "repository": {
     "url": "https://github.com/Drenalol/paseo-turn-speed"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-15T09:38:49Z",
   "submittedBy": "Drenalol",
   "publishedAt": "2026-10-15T09:47:11Z",
-  "reviewedAt": "2026-12-06T14:31:43Z",
+  "reviewedAt": "2026-12-16T18:05:09Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/Drenalol/paseo-turn-speed/f8dae365f6339caa14265d6399d3f30ebec5f26b/images/desktop-popover.png",
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4674",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6042",
     "platforms": [
       "desktop",
       "web",
@@ -43,7 +43,11 @@
       },
       {
         "id": "dependencies",
-        "summary": "The release declares no installed dependencies or preparation commands."
+        "summary": "The release declares no installed dependencies or preparation commands; only development-only package ranges and the minimum Paseo version changed."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.5.1 adjusts the popover layout and settings screen for newer Paseo releases without new network, file or process access."
       }
     ],
     "capabilities": [

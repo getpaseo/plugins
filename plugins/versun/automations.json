@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-automations.git",
-    "commit": "50ab47a322dc50e0d4d1df95bc96bd07bdf77ab1",
-    "tag": "v1.1.0"
+    "commit": "5305504eeaf352c888eefd2477065483293a6386",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-automations",
-    "commit": "50ab47a322dc50e0d4d1df95bc96bd07bdf77ab1"
+    "commit": "5305504eeaf352c888eefd2477065483293a6386"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-13T12:38:01Z",
   "submittedBy": "versun",
   "publishedAt": "2026-12-13T14:02:59Z",
-  "reviewedAt": "2026-12-15T18:02:17Z",
+  "reviewedAt": "2026-12-16T04:05:01Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5829",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5937",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.1.0 resolves to the pinned commit 50ab47a on the author repository."
+        "summary": "Pinned to the exact reviewed Git commit (tag v1.2.0)."
       },
       {
         "id": "dependencies",

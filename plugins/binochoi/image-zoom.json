@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-image-zoom",
-    "version": "0.1.4",
-    "resolved": "https://registry.npmjs.org/paseo-image-zoom/-/paseo-image-zoom-0.1.4.tgz",
-    "integrity": "sha512-EJIBcasPohgoS4BGWryQNCLlTgo22T7MarigMB9lf6L16HlYIEfjssLI3Qo2MCSqJF+et/S/rTzOQsYxtAF2kQ=="
+    "version": "0.1.5",
+    "resolved": "https://registry.npmjs.org/paseo-image-zoom/-/paseo-image-zoom-0.1.5.tgz",
+    "integrity": "sha512-qVxWzbiowm2TfwlTeI4Qp9PS8iM+mmSWGqmA4dNNFY9nUj8DjO4bT1LSk4dmJ7MRpOzq5C8xta8SEyIFFit43A=="
   },
   "repository": {
     "url": "https://github.com/binochoi/paseo-image-zoom"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-07T02:01:32Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T02:01:32Z",
-  "reviewedAt": "2026-12-15T16:02:13Z",
+  "reviewedAt": "2026-12-17T11:48:14Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5799",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6163",
     "platforms": [
       "desktop",
       "web"

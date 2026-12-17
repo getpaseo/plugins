@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.38.1",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.38.1.tgz",
-    "integrity": "sha512-zkwdNddIAdQMdQ9UFlASZszRp5pcq0g8Lo0UQPEbsrWQFMbYzZ4WIQXdMaIu8ZcBX+jk6RMvs9GAUeHniJFIAA=="
+    "version": "1.40.0",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.40.0.tgz",
+    "integrity": "sha512-An28XiFSTufjqiT52FlOWOiWv2gxBfyAemxJ1F/gd4kysxaAIIYqAw+Epp/FdYMBY1TtsAKqa2cZJuikaQOgPQ=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-17T00:50:00Z",
+  "reviewedAt": "2026-12-17T11:51:29Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6068",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6169",
     "platforms": [
       "desktop",
       "web",
@@ -38,15 +38,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash for 1.38.1 and npm's published value."
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash for 1.40.0 and npm's published value."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts were added."
+        "summary": "No runtime dependencies or install scripts were added since 1.38.1."
       },
       {
         "id": "changes",
-        "summary": "Versions 1.37 to 1.38.1 add an optional Antigravity gateway API key, an account order setting and clearer sign-in and removal flows, using the same local files, CLI processes and endpoints the plugin already disclosed."
+        "summary": "Versions 1.39 to 1.40.0 add weekly-room placement for new Claude agents and Antigravity binary lookup from Paseo's provider config, using the same local files and CLI processes the plugin already disclosed."
       }
     ],
     "capabilities": []

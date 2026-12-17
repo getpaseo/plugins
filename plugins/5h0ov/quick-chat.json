@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@5h0ov/paseo-quick-chat",
-    "version": "0.4.0",
-    "resolved": "https://registry.npmjs.org/@5h0ov/paseo-quick-chat/-/paseo-quick-chat-0.4.0.tgz",
-    "integrity": "sha512-sZuiHYPJWezJd46S9l5kcXJWpaom3B7+v6D06HUK2yGEzv4vTT0Q9shqbDCBYiUBPMyIOQMIq8SCo7rePx3Ltw=="
+    "version": "0.5.1",
+    "resolved": "https://registry.npmjs.org/@5h0ov/paseo-quick-chat/-/paseo-quick-chat-0.5.1.tgz",
+    "integrity": "sha512-DFKeGHwbqrEf/Fa9DbonIr+OtkGvfAaznqjcNb6Hhj1MkaJu/txRDpBZ7HsMrP1kAuRNP0jEEmsgBCbhyQW8dQ=="
   },
   "repository": {
     "url": "https://github.com/5h0ov/paseo-quick-chat",
-    "commit": "c082ded96e8cb045f3f58cc8280c3a20aab2e836"
+    "commit": "b659fd10cae75e9be62f5d976ac233017ef29014"
   },
   "categories": [
     "workspaces",
@@ -18,43 +18,5 @@
   "submittedAt": "2026-11-20T16:06:07Z",
   "submittedBy": "5h0ov",
   "publishedAt": "2026-11-20T16:06:07Z",
-  "reviewedAt": "2026-12-17T00:30:00Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6066",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The 0.3.0 and 0.4.0 npm tarballs match the registry pins and npm metadata."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The release ships readable TypeScript and has no install or build step."
-      },
-      {
-        "id": "overview",
-        "summary": "The author OVERVIEW.md explains setup and capabilities."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.agent-instructions",
-        "label": "Agent instructions",
-        "summary": "Adds a short no-project note when a Quick Chat session opens if the setting is enabled."
-      },
-      {
-        "id": "cap.transcript",
-        "label": "Chat transfer",
-        "summary": "Sends the conversation as text to a new agent when you connect a Quick Chat to a project."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Folder search",
-        "summary": "Lists folder names under your home folder and mounted drives on the daemon host so you can pick a project.",
-        "details": "server/folders.ts uses readdir only (home, /mnt, /media/<user>, /run/media/<user>, /Volumes, Windows drive letters), skips git repositories and noise folders, and never reads file contents."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-17T11:46:07Z"
 }

@@ -24,5 +24,49 @@
       "https://raw.githubusercontent.com/Drenalol/paseo-turn-speed/f8dae365f6339caa14265d6399d3f30ebec5f26b/images/desktop-pill-live.png",
       "https://raw.githubusercontent.com/Drenalol/paseo-turn-speed/f8dae365f6339caa14265d6399d3f30ebec5f26b/images/mobile-popover.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6167",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match the pinned hashes."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The release declares no installed dependencies or preparation commands; only the version changed in package.json."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.5.2 changes how the composer pill label is measured and shortened to fit, plus matching README and settings text, without new network, file or process access.",
+        "details": "client/format.ts (text-width tables), client/pill.tsx (fitPillLabel, pill icon per turn state), client/settings.tsx (hint text)."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.usage",
+        "label": "Agent usage and timing",
+        "summary": "Reads live agent events to measure token counts and timing in the composer."
+      },
+      {
+        "id": "cap.diagnostics",
+        "label": "Local diagnostic logs",
+        "summary": "When enabled, writes agent and turn IDs, model names, timing, and token counters to the local app log.",
+        "details": "The trace records counts and timestamps rather than prompt or response text. See client/store.ts and client/trace.ts."
+      }
+    ]
   }
 }

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "7cbf2207fc39d425d7e93c105909058631a49acd"
+    "commit": "72e4fce7e1f6025d1633439215297722c0102b8f",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "7cbf2207fc39d425d7e93c105909058631a49acd"
+    "commit": "72e4fce7e1f6025d1633439215297722c0102b8f"
   },
   "categories": [
     "utils",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-17T02:04:33Z",
+  "reviewedAt": "2026-12-17T14:08:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6077",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6185",
     "platforms": [
       "desktop",
       "web"
@@ -30,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins the exact reviewed Git commit 7cbf2207fc39."
+        "summary": "Record pins the exact reviewed Git commit 72e4fce7e1f6; tag v0.3.0 resolves to it."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no build or install step; the lockfile lists development-only packages."
+        "summary": "No runtime dependencies and no build or install step; the lockfile lists development-only packages from registry.npmjs.org."
       },
       {
         "id": "network",
@@ -46,8 +47,8 @@
       },
       {
         "id": "changes",
-        "summary": "v0.2.0 to v0.2.1 removes inline tag pills from the composer text when their attachment is deleted; no new dependencies, network, subprocess or eval.",
-        "details": "Diffed both trees. client/controller.tsx adds a layout effect that compares previous and next attachment lists and rewrites the composer text via shared/mentions.ts helpers; package.json, lockfile (version only) and server/assets.ts change only the version string."
+        "summary": "v0.2.1 to v0.3.0 adds numbered @quote-N references, reversed @ list order and recovery of folder and quote chips for sent and forked messages through a read-only read of Paseo's timeline database.",
+        "details": "Diffed both trees. server/message-attachments.ts opens $PASEO_HOME/paseo.db with node:sqlite readOnly, selects one agent's user_message rows, and calls statSync on folder paths; client files, shared/mentions.ts, contracts and docs otherwise change local UI logic."
       }
     ],
     "capabilities": [
@@ -68,6 +69,12 @@
         "label": "Own plugin files",
         "summary": "The daemon reads the plugin own manifest, overview and preview images to show its Settings page.",
         "details": "server/assets.ts reads paseo-plugin.json, package.json, OVERVIEW.md and assets/*.png from the plugin directory and PASEO_HOME/config.json to locate it."
+      },
+      {
+        "id": "cap.paseo-db",
+        "label": "Reads Paseo's timeline database",
+        "summary": "Reads the saved user messages of one chat from Paseo's local database, read-only, to show folder and quote chips again after reload or fork.",
+        "details": "server/message-attachments.ts getAgentMessageAttachments: new DatabaseSync($PASEO_HOME/paseo.db, { readOnly: true }) with a parameterized query on timeline_scopes and timeline_rows for the given agent id; statSync checks whether extracted attachment paths are directories. Results go to the plugin's own client only."
       }
     ]
   }

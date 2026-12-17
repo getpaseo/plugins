@@ -1,0 +1,66 @@
+{
+  "id": "x-hansong/ref-fork",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/x-hansong/paseo-ref-fork.git",
+    "commit": "364458417d56aea2ab659e88326dd8cedd9f9c2a",
+    "tag": "v0.1.4"
+  },
+  "repository": {
+    "url": "https://github.com/x-hansong/paseo-ref-fork",
+    "commit": "364458417d56aea2ab659e88326dd8cedd9f9c2a"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-02T13:22:48Z",
+  "submittedBy": "x-hansong",
+  "publishedAt": "2026-12-02T14:02:03Z",
+  "reviewedAt": "2026-12-02T14:02:03Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4094",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 3644584 is the author's requested tag v0.1.4 and the head of main."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step; package.json has only development dependencies and the code imports Paseo host modules, zod, React, React Native, TanStack Query and Node built-ins."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no network requests of its own, runs no subprocesses and has no eval or dynamic code loading."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agents and worktrees",
+        "summary": "Reads an agent's conversation history and creates a new agent, and optionally a new worktree, when you start a Reference Fork.",
+        "details": "server/fork.ts reads the source timeline, daemon agent profiles and the provider catalog, then calls paseo.workspaces.create (branch-off worktree mode only) and agents.create, and sends the handoff prompt unless standby mode is chosen."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local conversation snapshots",
+        "summary": "Saves read-only copies of forked conversations under the Paseo data directory.",
+        "details": "server/storage.ts writes snapshot.json, an optional parent-transcript.md and standby-context.md to <PASEO_HOME>/plugin-data/paseo-ref-fork/snapshots/<forkId>/ with a validated id. The plugin does not delete them."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Gives forked agents three read-only tools that return parts of the parent conversation, which then go to that agent's model provider.",
+        "details": "index.server.ts adds list_parent_turns, search_parent_session and read_parent_session through agent.open.before only for agents with Reference Fork metadata or label (server/tools.ts)."
+      }
+    ]
+  }
+}

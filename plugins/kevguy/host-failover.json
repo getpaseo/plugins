@@ -1,0 +1,68 @@
+{
+  "id": "kevguy/host-failover",
+  "artifact": {
+    "kind": "npm",
+    "package": "@kevlai22/paseo-host-failover",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/@kevlai22/paseo-host-failover/-/paseo-host-failover-0.1.0.tgz",
+    "integrity": "sha512-v+MswM5xPbOVD29FvjxoE68OboG+FIua2wFFTirs6QLD3NxqkYK6niA9I05/EfbDSO1154c8e3/DEYxDz/s9RQ=="
+  },
+  "repository": {
+    "url": "https://github.com/kevguy/paseo-host-failover"
+  },
+  "categories": [
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-04T23:12:29Z",
+  "submittedBy": "kevguy",
+  "publishedAt": "2026-12-05T14:10:39Z",
+  "reviewedAt": "2026-12-05T14:10:39Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4509",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm archive matches the published SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The production tree is locked and preparation disables lifecycle scripts."
+      },
+      {
+        "id": "route-check",
+        "summary": "A route must reach the registered host identity before the plugin switches the connection."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Connection checks",
+        "summary": "Tests user-supplied routes to registered hosts using Paseo connections and lightweight TCP probes."
+      },
+      {
+        "id": "cap.local-commands",
+        "label": "SSH",
+        "summary": "Reads the effective local SSH configuration and opens a tunnel when testing a saved SSH route."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Saved route credentials",
+        "summary": "Keeps saved route links and connection credentials in a private local file."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Host switching",
+        "summary": "Updates a connected host’s route when you choose one or enable automatic switching for that host."
+      }
+    ]
+  }
+}

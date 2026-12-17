@@ -1,0 +1,26 @@
+{
+  "id": "cemreefe/paseo-drive",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/cemreefe/paseo-drive-plugin.git",
+    "commit": "adb5661f90b955ce87bf27361adf62150b1571de"
+  },
+  "repository": {
+    "url": "https://github.com/cemreefe/paseo-drive-plugin",
+    "commit": "adb5661f90b955ce87bf27361adf62150b1571de"
+  },
+  "categories": [
+    "orchestration"
+  ],
+  "submittedAt": "2026-11-30T11:21:31Z",
+  "submittedBy": "cemreefe",
+  "publishedAt": "2026-11-30T12:03:00Z",
+  "reviewedAt": "2026-11-30T12:03:00Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/cemreefe/paseo-drive-plugin/adb5661f90b955ce87bf27361adf62150b1571de/docs/screenshots/controls.jpg",
+      "https://raw.githubusercontent.com/cemreefe/paseo-drive-plugin/adb5661f90b955ce87bf27361adf62150b1571de/docs/screenshots/composer.jpg",
+      "https://raw.githubusercontent.com/cemreefe/paseo-drive-plugin/adb5661f90b955ce87bf27361adf62150b1571de/docs/screenshots/goal-editor.jpg"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "duegin/ensemble",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/DueGin/paseo-ensemble.git",
+    "commit": "ccfd467e19b62a12b154a6252380f9e91ed2af97",
+    "tag": "v0.6.8"
+  },
+  "repository": {
+    "url": "https://github.com/DueGin/paseo-ensemble",
+    "commit": "ccfd467e19b62a12b154a6252380f9e91ed2af97"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-11-19T16:11:08Z",
+  "submittedBy": "DueGin",
+  "publishedAt": "2026-11-21T10:06:57Z",
+  "reviewedAt": "2026-12-01T04:03:30Z"
+}

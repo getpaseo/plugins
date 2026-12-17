@@ -1,0 +1,93 @@
+{
+  "id": "flashzzw/model-sync",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/flashzzw/paseo-model-sync.git",
+    "commit": "6666a6be1a284f82b6593f78d86bc34529177a3f"
+  },
+  "repository": {
+    "url": "https://github.com/flashzzw/paseo-model-sync",
+    "commit": "6666a6be1a284f82b6593f78d86bc34529177a3f"
+  },
+  "categories": [
+    "providers",
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-04T08:36:53Z",
+  "submittedBy": "flashzzw",
+  "publishedAt": "2026-12-04T10:02:29Z",
+  "reviewedAt": "2026-12-14T06:02:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4944",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git revision matches the submitted commit and tag v0.6.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Preparation installs from the committed lockfile with lifecycle scripts disabled, and the dependency set is unchanged from the previous version.",
+        "details": "package-lock.json differs from the previously listed commit only in the package version. The one mirror-hosted entry, yaml 2.9.1, has the same SHA-512 as the official npm registry."
+      },
+      {
+        "id": "network",
+        "summary": "Sends nothing to external services; it only talks to the local Paseo daemon."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "New session defaults only fill mode and thinking values the caller left unset, skip internal sessions, and fail open.",
+        "details": "server/session-defaults.ts validates values against the live provider snapshot before patching. client/composer-defaults.tsx only acts in draft and new-workspace composers."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.providers",
+        "label": "Provider settings",
+        "summary": "Replaces selected Paseo provider model catalogs when you apply a sync or enable automatic application.",
+        "details": "server/coordinator.ts patches only the selected provider model list and clears its additionalModels overlay. Preview never writes."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Tool settings",
+        "summary": "Reads model settings from supported local tools or from a source path you choose.",
+        "details": "Adapters in server/sources parse local Claude Code, Codex, OpenCode, Pi, Oh My Pi, Antigravity and Paseo JSON catalogs."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Local daemon access",
+        "summary": "For background auto-sync, connects to the local Paseo daemon with its local credential and refuses non-local addresses.",
+        "details": "withLocalPaseo in server/connection.ts reads paseo.pid and local-credential from the Paseo home, accepts only localhost, loopback, Unix socket or Windows named-pipe listeners, and checks the daemon's server ID before use."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Settings screen",
+        "summary": "Adds a Model Sync settings screen with provider status, catalog previews, ordering, thinking defaults and sync controls."
+      },
+      {
+        "id": "cap.discovery",
+        "label": "Model discovery",
+        "summary": "Refreshes the selected provider catalog on demand or through opt-in background automation.",
+        "details": "Calls Paseo providers.refresh for the selected provider. Explicit override cleanup clears only models and additionalModels."
+      },
+      {
+        "id": "cap.session-defaults",
+        "label": "New session defaults",
+        "summary": "Pre-selects your configured permission mode and thinking effort when a new agent is created without them.",
+        "details": "index.server.ts registers an agent.create.before hook (server/session-defaults.ts), and index.client.tsx adds a headless composer item (client/composer-defaults.tsx). Both are inactive until a default is configured for a provider."
+      }
+    ]
+  }
+}

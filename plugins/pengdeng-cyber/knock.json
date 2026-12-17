@@ -1,0 +1,66 @@
+{
+  "id": "pengdeng-cyber/knock",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/PengDeng-Cyber/paseo-knock.git",
+    "commit": "414482563b1ca59535cbc5fd6010c4d571247331",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/PengDeng-Cyber/paseo-knock",
+    "commit": "414482563b1ca59535cbc5fd6010c4d571247331"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T05:50:52Z",
+  "submittedBy": "PengDeng-Cyber",
+  "publishedAt": "2026-12-03T08:15:00Z",
+  "reviewedAt": "2026-12-15T04:02:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5632",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 4144825, which annotated tag v0.3.0 on PengDeng-Cyber/paseo-knock identifies; compared against the previously reviewed v0.2.2 commit ecd7089."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies or install step; its lockfile lists only development tools from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests and runs no subprocesses or remote code at runtime.",
+        "details": "scripts/health.ts is an optional developer command (npm run health) that runs the paseo CLI and reads ~/.paseo/daemon.log; Paseo never runs it and it is outside package.json files."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Reads agent activity",
+        "summary": "Reads active agents (including background-work and pending-permission counts), the latest timeline entry and the workspace title to decide when an orchestrated task is finished or stuck and to label the notification.",
+        "details": "paseo.agents.list, agents.ref(id).timeline.refetch and workspaces.ref(id).refresh in index.server.ts; decision logic in server/notifier.ts."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Sends notifications",
+        "summary": "Sends Paseo notifications that open the finished or stuck agent.",
+        "details": "server.notifications.send from agent.turn.before/after, agent.close.after and agent.archive.after hooks in index.server.ts."
+      }
+    ]
+  }
+}

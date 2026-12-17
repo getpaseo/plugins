@@ -1,0 +1,63 @@
+{
+  "id": "tlikai/better-inline-diff",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/tlikai/better-inline-diff.git",
+    "commit": "9f03c14b7d217ef41a551879d21b4dd84ae5b222"
+  },
+  "repository": {
+    "url": "https://github.com/tlikai/better-inline-diff",
+    "commit": "9f03c14b7d217ef41a551879d21b4dd84ae5b222"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T02:44:25Z",
+  "submittedBy": "tlikai",
+  "publishedAt": "2026-12-03T04:01:47Z",
+  "reviewedAt": "2026-12-03T04:10:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4174",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 9f03c14 is the head of main, as resolved during review."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests, runs no commands and reads no files."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Chat timeline rendering",
+        "summary": "Replaces edit tool rows in chat with an expandable diff view and leaves other tool rows unchanged.",
+        "details": "index.client.tsx registers a tool_call timeline transformer and renderer; shared/diff.ts builds the diff from the tool call's oldString/newString, unifiedDiff or replacement chunks."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies the diff or file path to the clipboard when the user presses a copy button.",
+        "details": "client/edit-diff-row.tsx calls copyText from @getpaseo/plugin/client/ui."
+      }
+    ]
+  }
+}

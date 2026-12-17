@@ -1,0 +1,72 @@
+{
+  "id": "web-ant/conversation-hub",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/web-ant/Conversation-Hub-Paseo.git",
+    "commit": "72c5f795807cf083dda4ebd81e7d9d1e747d290e",
+    "tag": "v0.3.2"
+  },
+  "repository": {
+    "url": "https://github.com/web-ant/Conversation-Hub-Paseo",
+    "commit": "72c5f795807cf083dda4ebd81e7d9d1e747d290e"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-11-27T00:22:34Z",
+  "submittedBy": "vladimirDaron",
+  "publishedAt": "2026-11-27T02:03:52Z",
+  "reviewedAt": "2026-12-14T18:11:56Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5354",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "lockfile-mirror",
+        "summary": "One production dependency in the lockfile, base64-js 1.5.1, is fetched from registry.npmmirror.com instead of registry.npmjs.org.",
+        "details": "The lockfile pins an integrity hash for it, and npm ci verifies the tarball against that hash; the other ten production packages resolve from registry.npmjs.org."
+      }
+    ],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Tag v0.3.2 resolves to the pinned commit on the declared remote."
+      },
+      {
+        "id": "install",
+        "summary": "The build is npm ci --omit=dev --ignore-scripts against a lockfile with integrity hashes, and no production dependency has an install script."
+      },
+      {
+        "id": "update",
+        "summary": "The update from v0.3.1 changes plugin-to-plugin RPC addressing, folder routing and sidebar model code, with no new network access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo CLI to delete a conversation after the user confirms, and git to detect worktrees.",
+        "details": "server/conversation-actions.ts calls execFile with an argument array and no shell; server/workspace-routing.ts runs git rev-parse."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Daemon credential",
+        "summary": "Reads the local daemon address and credential to reconnect to the same host for settings and rename.",
+        "details": "server/local-host.ts reads paseo.pid and local-credential from the Paseo home and passes them to the SDK host client; nothing is sent elsewhere."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Renames, archives and permanently deletes conversations, and assigns new agents and workspaces to folders.",
+        "details": "Deletion and archiving require explicit confirmation and deletion compares the confirmed agent id."
+      }
+    ]
+  }
+}

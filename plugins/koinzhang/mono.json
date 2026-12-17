@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@koinzhang/paseo-plugin-mono",
-    "version": "0.4.0",
-    "resolved": "https://registry.npmjs.org/@koinzhang/paseo-plugin-mono/-/paseo-plugin-mono-0.4.0.tgz",
-    "integrity": "sha512-V3ilgP2Jl6YLGPT6GK4vHe4fwIfVoeZkGwItscanXS1/hu8H5T0fAk+R/CgHapptK5Yuc+TcOaBEBspKvp+fxQ=="
+    "version": "0.5.0",
+    "resolved": "https://registry.npmjs.org/@koinzhang/paseo-plugin-mono/-/paseo-plugin-mono-0.5.0.tgz",
+    "integrity": "sha512-VY97jtK75SqEgnD8JS9Qpby9BJKSGlXJrNRYqVCHmsla+xuPLdWXNtrnHc7j+k1/McLZTLzXcIQkY4DTZ95kSw=="
   },
   "repository": {
     "url": "https://github.com/koinzhang/paseo-plugins/tree/HEAD/mono",
-    "commit": "fdf5fadc7018c2e3cda3570ce870d0fe0d0dc6d3"
+    "commit": "94fd35ec21c4268d720143e4800925f331079feb"
   },
   "categories": [
     "themes"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "koinzhang",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-11-05T13:21:34Z",
+  "reviewedAt": "2026-11-29T14:24:01Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/koinzhang/paseo-plugins/8369d5710e27ccfe769b665416be1e62b21862bf/mono/images/mono-1.png",

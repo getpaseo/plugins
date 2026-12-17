@@ -1,0 +1,76 @@
+{
+  "id": "weineel/zootree",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/weineel/paseo-zootree.git",
+    "commit": "8a8aa036e6194dedce58ed6fc817432f9a74384b",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/weineel/paseo-zootree",
+    "commit": "8a8aa036e6194dedce58ed6fc817432f9a74384b"
+  },
+  "categories": [
+    "workspaces",
+    "git",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-02T13:48:48Z",
+  "submittedBy": "weineel",
+  "publishedAt": "2026-12-02T14:02:37Z",
+  "reviewedAt": "2026-12-08T08:30:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4906",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 8a8aa03 is the commit named in the submission and tag v0.3.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json changes only its version number, and the lockfile is unchanged."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no internet requests and has no eval or dynamic code loading; it talks only to the local Zootree daemon, git and the local Paseo CLI."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Compared v0.2.0 with v0.3.0: nine interface languages, board search and pagination, repository registration, Done-task deletion and cleanup; behavior stays within the disclosed local commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Zootree CLI to check its version and start its daemon, runs git to read branches and check repository folders, and runs the Paseo CLI to remove a finished task's project.",
+        "details": "server/zootree.ts runs `zootree --version`, `zootree config path` and `zootree daemon start` with execFile (no shell), from PATH or the absolute PASEO_ZOOTREE_BIN. server/board.ts runs `git for-each-ref refs/heads`, `git symbolic-ref HEAD` and `git rev-parse --is-inside-work-tree`. server/paseo-projects.ts runs `paseo project delete --home <PASEO_HOME> --json -- <projectId>` (PATH or absolute PASEO_CLI) as an argument list, after checking the CLI supports those flags. v0.3.0 also runs `paseo project rename` (server/paseo-projects.ts) to name shared projects."
+      },
+      {
+        "id": "cap.workspace-changes",
+        "label": "Worktree and branch changes",
+        "summary": "Asks Zootree to create, start, finish, cancel, reopen and delete tasks and to add or remove registered repositories, which can create or remove worktrees, switch branches, merge and push.",
+        "details": "server/zootree.ts sends these requests to the Zootree daemon over its local socket with the token from the daemon discovery file. Requests forward PATH, SSH agent and terminal-multiplexer variables so Zootree's own hooks and git push use the host's settings. Each action starts from a button press; branch switches and discarding uncommitted changes need a confirmation. Repository removal is refused while a task still uses that repository, and removing a registration leaves the repository itself in place. Deleting a canceled task needs a Zootree build with archived_workspace_cleanup."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Paseo workspaces and agents",
+        "summary": "Opens a Paseo workspace for each started task and starts an agent with the selected provider or saved agent profile and an editable first message.",
+        "details": "server/board.ts uses paseo.workspaces.open, setTitle and agents.create, reading the chosen profile's provider, model, mode, options and system prompt from paseo.config.get. After Zootree removes a task directory, it removes the Paseo project rooted at that directory (only when the directory no longer exists and the project root matches it) or archives the task's workspace in a shared project."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores drafts and task state in the Paseo profile and can copy a bundled Zootree skill into the Codex or Claude Code skills directory.",
+        "details": "server/state.ts writes ~/.paseo/paseo-zootree/board.json (0600). server/skills.ts copies server/official-skill.json (documentation only) to <CODEX_HOME or ~/.codex>/skills/zootree-usage or <CLAUDE_CONFIG_DIR or ~/.claude>/skills/zootree-usage only when you choose install, and never overwrites existing files."
+      }
+    ]
+  }
+}

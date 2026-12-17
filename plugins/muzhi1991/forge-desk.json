@@ -1,0 +1,76 @@
+{
+  "id": "muzhi1991/forge-desk",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/muzhi1991/paseo-forge-desk.git",
+    "commit": "d554bd2efb8bf70c76a788b217c57ee75c1ffdcb"
+  },
+  "repository": {
+    "url": "https://github.com/muzhi1991/paseo-forge-desk",
+    "commit": "d554bd2efb8bf70c76a788b217c57ee75c1ffdcb"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-07T08:04:11Z",
+  "submittedBy": "muzhi1991",
+  "publishedAt": "2026-12-07T08:04:11Z",
+  "reviewedAt": "2026-12-15T10:02:07Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5722",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin d554bd2 is the commit the author requested, on main of the listed repository, and descends from the previously listed commit 9c99847."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin loads readable source without an installation or build command; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds an Actions tab (runs, jobs, logs, cancel, re-run, manual dispatch), WIP-prefix removal, issue creation from the list and Forgejo merge-when-checks-succeed."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Git hosting",
+        "summary": "Uses the configured forge to read and update repositories, including your repository notifications and Actions runs, with your account permissions.",
+        "details": "server/forge.ts and server/github.ts call /notifications and /actions/* endpoints; GitHub job logs follow one https redirect to the download link GitHub returns, without the token attached."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Uses a saved token, an environment variable, or the GitHub CLI credential store.",
+        "details": "server/config.ts writes settings with mode 0600. A token entered in settings is stored in plain text."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Attachments",
+        "summary": "Uploads the device image or workspace file you select to the forge.",
+        "details": "server/attachment.ts checks canonical workspace containment before reading a workspace file."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git for remote discovery and optional merged-branch cleanup, and can call the GitHub CLI for authenticated requests."
+      }
+    ]
+  }
+}

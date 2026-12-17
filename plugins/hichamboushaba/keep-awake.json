@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-keep-awake",
-    "version": "0.1.4",
-    "resolved": "https://registry.npmjs.org/paseo-keep-awake/-/paseo-keep-awake-0.1.4.tgz",
-    "integrity": "sha512-B+Zb0oyMY82N2peJs1iUo8mC3+4GAB3pvs1BoYgP6wdMJVcwUAzRmZxyqI2f82dZplQbpHxDoYp+ga9Yybr4Mw=="
+    "version": "0.1.5",
+    "resolved": "https://registry.npmjs.org/paseo-keep-awake/-/paseo-keep-awake-0.1.5.tgz",
+    "integrity": "sha512-hsTZPrRHW1ndBFescJTE741ppQrQ69SpvaR2o42/MO7fTMy756fn+BWVzYlz7OkPNvlVfF4LVTl/YuBf3VJGzw=="
   },
   "repository": {
     "url": "https://github.com/hichamboushaba/paseo-plugins/tree/HEAD/keep-awake",
-    "commit": "937f11a900da8c233461c8ec8c6bf1bc348d6861"
+    "commit": "6d32713157c2351041023feafd37c3530d287990"
   },
   "categories": [
     "daemon-management"
@@ -17,11 +17,46 @@
   "submittedAt": "2026-09-28",
   "submittedBy": "hichamboushaba",
   "publishedAt": "2026-09-28",
-  "reviewedAt": "2026-10-29T21:52:18Z",
+  "reviewedAt": "2026-12-17T00:20:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/hichamboushaba/paseo-plugins/d15242bc107b004e493f2e13cccb057ccd4cc296/keep-awake/images/settings.png",
       "https://raw.githubusercontent.com/hichamboushaba/paseo-plugins/d15242bc107b004e493f2e13cccb057ccd4cc296/keep-awake/images/workspace-menu.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6067",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; only development packages are listed."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; all code is readable TypeScript."
+      },
+      {
+        "id": "overview",
+        "summary": "The author OVERVIEW.md explains behavior, host commands and limits."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs power-management commands on the daemon host to keep it awake, and the local paseo CLI to list running agents.",
+        "details": "server/suppressor.ts spawns caffeinate, systemd-inhibit, gnome-session-inhibit/gdbus or PowerShell (or the user's custom command) without a shell; server/cli-agents.ts runs `paseo agent ls -g --json`, and on Windows routes the .cmd shim through cmd.exe with quoted arguments and a check that rejects quotes, percent signs and newlines."
+      }
     ]
   }
 }

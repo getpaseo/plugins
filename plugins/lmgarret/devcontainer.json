@@ -1,0 +1,92 @@
+{
+  "id": "lmgarret/devcontainer",
+  "artifact": {
+    "kind": "npm",
+    "package": "@lmgarret/paseo-devcontainer-plugin",
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/@lmgarret/paseo-devcontainer-plugin/-/paseo-devcontainer-plugin-0.3.0.tgz",
+    "integrity": "sha512-OTS3mCxGRH+qSy03luYhx8xTxs0WgNTX70C4uOn7Q3ouRRhSVldCYcyHrpsfh5e+y3cI6k1mAotrrwcCm9UaKA=="
+  },
+  "repository": {
+    "url": "https://github.com/lmgarret/paseo-devcontainer-plugin",
+    "commit": "3d082ee11cd61ba08ceef4fa9f33ebe157694c58"
+  },
+  "categories": [
+    "daemon-management",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-01T10:47:35Z",
+  "submittedBy": "lmgarret",
+  "publishedAt": "2026-12-01T12:04:08Z",
+  "reviewedAt": "2026-12-01T12:04:08Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/lmgarret/paseo-devcontainer-plugin/4b0fcc2b60b1684d27c7d8e8bc1e5946cd04b42e/assets/screenshots/01-overview.png",
+      "https://raw.githubusercontent.com/lmgarret/paseo-devcontainer-plugin/4b0fcc2b60b1684d27c7d8e8bc1e5946cd04b42e/assets/screenshots/02-sidebar.png",
+      "https://raw.githubusercontent.com/lmgarret/paseo-devcontainer-plugin/4b0fcc2b60b1684d27c7d8e8bc1e5946cd04b42e/assets/screenshots/03-badges.png",
+      "https://raw.githubusercontent.com/lmgarret/paseo-devcontainer-plugin/4b0fcc2b60b1684d27c7d8e8bc1e5946cd04b42e/assets/screenshots/04-build.png",
+      "https://raw.githubusercontent.com/lmgarret/paseo-devcontainer-plugin/4b0fcc2b60b1684d27c7d8e8bc1e5946cd04b42e/assets/screenshots/05-paseo-in-containers.png",
+      "https://raw.githubusercontent.com/lmgarret/paseo-devcontainer-plugin/4b0fcc2b60b1684d27c7d8e8bc1e5946cd04b42e/assets/screenshots/06-worktrees.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3941",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches pinned npm SHA-512 integrity hash, with npm provenance from tag v0.3.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies; all packages are development-only and there are no lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no outbound requests of its own; forwarded ports listen only on this machine's loopback."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs docker, devcontainer, git and paseo with argument arrays; values placed in shell scripts are quoted."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs docker and the devcontainer CLI on this machine to list, start, stop and rebuild dev containers and to run commands inside them.",
+        "details": "server/process.ts run() uses spawn without a shell; server/controller.ts runs devcontainer up and docker exec ... bash -lc / sh -c with shellQuote()d paths (server/paseo-home.ts, server/guard.ts)."
+      },
+      {
+        "id": "cap.runtime-install",
+        "label": "Installs software in containers",
+        "summary": "Installs the Paseo CLI from npm inside a container on Start or Rebuild when it is missing, and installs this machine's enabled plugins in the container's daemon; both are on by default and can be turned off in settings.",
+        "details": "Default installCommand in shared/contract.ts is npm install -g --allow-scripts=esbuild,node-pty,msgpackr-extract @getpaseo/cli; plugin mirroring in server/plugin-mirror.ts and server/companion-plugins.ts runs paseo plugin add with this machine's pinned sources."
+      },
+      {
+        "id": "cap.network",
+        "label": "Port forwarding",
+        "summary": "Forwards the container daemon's port and detected container ports to 127.0.0.1 and ::1 on this machine through docker exec.",
+        "details": "server/forwarder.ts listens on loopback only and bridges each connection with docker exec -i ... node -e."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Paseo home and worktrees",
+        "summary": "Keeps each container's Paseo home under this plugin's data folder, mounts this machine's Paseo worktrees into containers, and restores git worktree records that a prune deleted.",
+        "details": "server/paseo-home.ts plans the mounts and links ~/.paseo in the container; server/worktree-guard.ts and server/guard.ts snapshot and rewrite records under the repository's .git/worktrees."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "SSH agent",
+        "summary": "Mounts this machine's SSH agent socket into containers it creates, so git in the container can use your keys.",
+        "details": "sshAgentSource in server/controller.ts uses $SSH_AUTH_SOCK on Linux or the Docker Desktop/OrbStack socket on macOS; setting on by default."
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "eviterlesroses2/better-paseo-math",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/EviterLesRoses2/better-paseo-math.git",
+    "commit": "9e54ce71f870c4f1d95211e02f9a104c76475a77",
+    "tag": "v1.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/EviterLesRoses2/better-paseo-math",
+    "commit": "9e54ce71f870c4f1d95211e02f9a104c76475a77"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-11-25T14:15:41Z",
+  "submittedBy": "EviterLesRoses2",
+  "publishedAt": "2026-11-25T16:02:54Z",
+  "reviewedAt": "2026-12-14T06:01:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4931",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag v1.3.0 resolves to the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "package.json and the lockfile change only in version number, and the build still installs from the committed lock with lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds conversation notes stored in the plugin data folder and a daemon call that lists prompt image paths for display."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.conversation",
+        "label": "Conversation editing",
+        "summary": "Reads conversation content to render the timeline and can edit, rewind or fork a conversation when you choose."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local notes and images",
+        "summary": "Stores workspace notes in a file in the plugin data folder and reads prompt images already attached to your conversations for display.",
+        "details": "server/workspace-notes.ts writes workspace-notes.json atomically via a temp file and rename; server/conversation-actions.ts promptImages returns image paths from user_message timeline entries."
+      },
+      {
+        "id": "cap.build",
+        "label": "Local preparation",
+        "summary": "Bundles the client and prepares local math and syntax highlighting assets during installation."
+      }
+    ]
+  }
+}

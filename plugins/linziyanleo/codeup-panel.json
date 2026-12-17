@@ -1,0 +1,79 @@
+{
+  "id": "linziyanleo/codeup-panel",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/linziyanleo/paseo-codeup-panel.git",
+    "commit": "2ebd99a6d4863cf24f3010e6e28eb3696ad91394",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/linziyanleo/paseo-codeup-panel",
+    "commit": "2ebd99a6d4863cf24f3010e6e28eb3696ad91394"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-04T07:23:22Z",
+  "submittedBy": "linziyanleo",
+  "publishedAt": "2026-12-04T08:01:48Z",
+  "reviewedAt": "2026-12-04T08:01:48Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4403",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v0.1.0 resolves to the pinned commit 2ebd99a, the head of main at review."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step: the plugin imports only host-provided modules and Node built-ins, and its package.json lists development dependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "read-only",
+        "summary": "Only reads from Yunxiao: no approvals, merges, branch changes or deployments.",
+        "details": "server/yunxiao-api.ts calls GET endpoints plus two POST list/search endpoints (changeRequests comments/list and AppStack changeRequests:search)."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Yunxiao API",
+        "summary": "Sends your Yunxiao access token to Alibaba Cloud's Yunxiao OpenAPI to read merge requests, review comments and AppStack workflows.",
+        "details": "All requests go to https://openapi-rdc.aliyuncs.com with the x-yunxiao-token header from server/yunxiao-api.ts; the token is not returned to the client."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Reads the Yunxiao token from plugin settings, daemon environment variables or ~/.config/yunxiao/env.zsh.",
+        "details": "server/auth.ts reads YUNXIAO_ACCESS_TOKEN, ALIBABA_CLOUD_YUNXIAO_ACCESS_TOKEN, YUNXIAO_TOKEN and organization ID variables, and parses simple assignments in env.zsh without running shell code."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands in the active workspace to find the Codeup remote and current branch.",
+        "details": "server/git.ts calls execCommand(\"git\", [\"-C\", cwd, ...]) for rev-parse, symbolic-ref and remote -v, and reads optional .paseo/codeup.json."
+      },
+      {
+        "id": "cap.composer",
+        "label": "Composer text",
+        "summary": "Inserts review comments into the focused agent composer, or copies them to the clipboard, when you press a button.",
+        "details": "client/MrSection.tsx sendToComposerOrCopy; nothing is sent until you submit the prompt."
+      }
+    ]
+  }
+}

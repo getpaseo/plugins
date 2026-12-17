@@ -1,0 +1,59 @@
+{
+  "id": "nexmoe/conductor-theme",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/nexmoe/paseo-conductor-theme.git",
+    "commit": "34cccc548695875a30872ee9dd605b58cbca5a60"
+  },
+  "repository": {
+    "url": "https://github.com/nexmoe/paseo-conductor-theme",
+    "commit": "34cccc548695875a30872ee9dd605b58cbca5a60"
+  },
+  "categories": [
+    "themes",
+    "extras"
+  ],
+  "submittedAt": "2026-12-01T12:56:34Z",
+  "submittedBy": "nexmoe",
+  "publishedAt": "2026-12-01T14:02:06Z",
+  "reviewedAt": "2026-12-05T06:04:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The new pin matches the verified Git tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses the unchanged lock and disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Workspace files",
+        "summary": "Shows per-turn Git changes and opens a file when you select its recap chip."
+      },
+      {
+        "id": "cap.local-rendering",
+        "label": "Local rendering",
+        "summary": "Renders Mermaid and HTML on the daemon and can use a locally installed Chrome Headless Shell for page previews."
+      },
+      {
+        "id": "cap.network",
+        "label": "HTML resources",
+        "summary": "Rendered pages can load external resources referenced in their HTML."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4533"
+  }
+}

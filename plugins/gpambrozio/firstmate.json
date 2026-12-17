@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@gpambrozio/paseo-firstmate",
-    "version": "0.4.1",
-    "resolved": "https://registry.npmjs.org/@gpambrozio/paseo-firstmate/-/paseo-firstmate-0.4.1.tgz",
-    "integrity": "sha512-Rx/VTqs1LeGvBj7VwBZ6V4Js/QWjT3/AhyeRnplXVN56aQOYfpGBtOCQEl5Dlm9mVAoiF4Ya2IqbNpONY073MA=="
+    "version": "0.5.1",
+    "resolved": "https://registry.npmjs.org/@gpambrozio/paseo-firstmate/-/paseo-firstmate-0.5.1.tgz",
+    "integrity": "sha512-WxR1ngqwZreax4TkjLxnRjX5/FCPsxgWGkdijy/cxGB8aG+6mnORn+HPsvF6BGuE6UjNinDntx/AzZtmmuaBPQ=="
   },
   "repository": {
     "url": "https://github.com/gpambrozio/paseo-plugins/tree/HEAD/firstmate",
-    "commit": "1fa52360760bdb2d234f7648ca0711634dc84ab6"
+    "commit": "e16415a99e283f8b589b5c997dfe15c67a3d26da"
   },
   "categories": [
     "orchestration"
@@ -17,13 +17,57 @@
   "submittedAt": "2026-09-25",
   "submittedBy": "gpambrozio",
   "publishedAt": "2026-09-25",
-  "reviewedAt": "2026-11-12T13:52:06Z",
+  "reviewedAt": "2026-12-14T22:56:54Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/gpambrozio/paseo-plugins/c262395428eb591ee41a14aa3867cdee64632a55/firstmate/docs/demo.webp",
       "https://raw.githubusercontent.com/gpambrozio/paseo-plugins/c262395428eb591ee41a14aa3867cdee64632a55/firstmate/docs/landed.png",
       "https://raw.githubusercontent.com/gpambrozio/paseo-plugins/c262395428eb591ee41a14aa3867cdee64632a55/firstmate/docs/board.png",
       "https://raw.githubusercontent.com/gpambrozio/paseo-plugins/c262395428eb591ee41a14aa3867cdee64632a55/firstmate/docs/watch.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5713",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.5.1 matches the pinned SHA-512 integrity hash and the registry value."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or lifecycle scripts; only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.5.1 adds Windows support: launching Paseo’s .cmd launcher and running scheduled watches through their #! interpreter inside a Windows job object, with no new network destinations or dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo command, scheduled watch scripts in the FirstMate home, and on Windows a fixed PowerShell supervisor that wraps each watch in a job object.",
+        "details": "server/cli.ts, server/watch-run.ts and server/windows-watch.ts spawn without a shell; the PowerShell source is fixed and receives paths as environment data."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data",
+        "summary": "Keeps its home, backlog, watch state, chat drafts and attached uploads under the Paseo home directory.",
+        "details": "server/data-dir.ts and server/watch-files.ts; watches are user-owned scripts in the first mate home."
+      }
     ]
   }
 }

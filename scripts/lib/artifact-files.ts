@@ -8,6 +8,7 @@ import type { PluginRecord } from "./record.ts";
 export interface ArtifactFiles {
   manifest: string | null;
   overview: string | null;
+  packageJson?: string;
   overviewTranslations?: Record<string, string>;
 }
 
@@ -17,11 +18,15 @@ export async function readArtifactFiles(
   artifact: PluginRecord["artifact"],
 ): Promise<ArtifactFiles> {
   if (artifact.kind === "git") {
-    return withGitArtifact({ artifact }, (directory) => ({
-      manifest: readOptional(directory, "paseo-plugin.json"),
-      overview: readOptional(directory, "OVERVIEW.md"),
-      ...localizedOverviews(readdirSync(directory), (path) => readOptional(directory, path)),
-    }));
+    return withGitArtifact({ artifact }, (directory) => {
+      const packageJson = readOptional(directory, "package.json");
+      return {
+        manifest: readOptional(directory, "paseo-plugin.json"),
+        overview: readOptional(directory, "OVERVIEW.md"),
+        ...(packageJson !== null ? { packageJson } : {}),
+        ...localizedOverviews(readdirSync(directory), (path) => readOptional(directory, path)),
+      };
+    });
   }
   const doc = resolveVersion(await client.packument(artifact.package), artifact.version);
   if (doc.dist.integrity !== artifact.integrity || doc.dist.tarball !== artifact.resolved) {

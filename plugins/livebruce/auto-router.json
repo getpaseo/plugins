@@ -1,0 +1,100 @@
+{
+  "id": "livebruce/auto-router",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/livebruce/paseo-auto-router.git",
+    "commit": "963078a31eaeda3239dae46757f3647c8e35638c",
+    "tag": "v1.0.2",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/livebruce/paseo-auto-router",
+    "commit": "963078a31eaeda3239dae46757f3647c8e35638c"
+  },
+  "categories": [
+    "providers",
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-02T22:46:47Z",
+  "submittedBy": "livebruce",
+  "publishedAt": "2026-12-03T00:02:02Z",
+  "reviewedAt": "2026-12-03T20:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4321",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 963078a is the commit tagged v1.0.2, as requested in the submission issue, and descends from the previously reviewed v1.0.1."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Since v1.0.1 only listing media, the overview, the description and version numbers changed in the plugin; no code, dependency or capability changes."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the lockfile changes only the package version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests of its own; chats and the optional classifier go only to providers the user has already enabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Starts delegate agents",
+        "summary": "Starts a delegate agent on the chosen provider model in the chat's workspace for each Auto chat, and archives the previous delegate when a chat moves.",
+        "details": "server/auto-provider.ts calls paseo.agents.create with the Auto chat as parent and archive() on replaced or unused delegates."
+      },
+      {
+        "id": "cap.conversation-handoff",
+        "label": "Conversation handoff",
+        "summary": "Sends a bounded summary of recent conversation to the new model when a chat is rerouted or restarted.",
+        "details": "server/handoff.ts builds a <chat-history-summary> from the timeline tail fetched through paseo.agents.ref().timeline.refetch."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Relays permission requests",
+        "summary": "Shows delegate permission requests on the Auto chat and passes only your answer back; the permission mode is the one you pick, Ask by default.",
+        "details": "server/auto-provider.ts forwards permission_requested events and calls respondToPermission only from the user's answer."
+      },
+      {
+        "id": "cap.provider-usage",
+        "label": "Reads provider usage",
+        "summary": "Reads your providers' model lists and the usage Paseo reports to skip models above your quota limit.",
+        "details": "paseo.providers.listModels, listUsage and snapshot."
+      },
+      {
+        "id": "cap.classifier",
+        "label": "Optional classifier agent",
+        "summary": "When you turn the classifier on, a hidden background agent on the model you choose receives up to 2,000 characters of a new chat's first message that matched no keywords; each message gets its own session.",
+        "details": "server/classifier.ts creates background agents labelled auto-router.classifier in Plan mode with the home directory as cwd. Each answers one question and is archived; one waiting helper first answers the fixed prompt \"Reply with only the word ready.\", which contains no chat text. Leftover helpers are archived on start. Off by default."
+      },
+      {
+        "id": "cap.system-prompt",
+        "label": "Adds delegate instructions",
+        "summary": "Adds a short list of your tier models to the system prompt of Claude Code, Codex and Muse delegates so they choose subagent models by task; a setting turns it off.",
+        "details": "index.server.ts agent.open.before hook appends shared/subagents.ts subagentInstruction to appendSystemPrompt for Auto delegates."
+      },
+      {
+        "id": "cap.pattern-sandbox",
+        "label": "Time-limited tier patterns",
+        "summary": "Runs your tier patterns on the daemon with a 50 ms limit per message, so a slow pattern cannot stall other chats.",
+        "details": "server/pattern.ts runs the fixed script pattern.test(text) in node:vm with a timeout; the only inputs are your own patterns and the message text. The settings screen's Try it calls the routing.match RPC to use the same check."
+      }
+    ]
+  }
+}

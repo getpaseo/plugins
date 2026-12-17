@@ -1,0 +1,73 @@
+{
+  "id": "edynasty/agy-auto-compact",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/edynasty/paseo-agy-auto-compact.git",
+    "commit": "4f966416a396fd40b58981adb20fa6452f06239d",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/edynasty/paseo-agy-auto-compact",
+    "commit": "4f966416a396fd40b58981adb20fa6452f06239d"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T15:37:42Z",
+  "submittedBy": "edynasty",
+  "publishedAt": "2026-12-03T18:01:16Z",
+  "reviewedAt": "2026-12-05T14:09:41Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4511",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both release tags resolve to the compared registry pins."
+      },
+      {
+        "id": "dependencies",
+        "summary": "There are no runtime dependencies or manifest preparation commands."
+      },
+      {
+        "id": "scope",
+        "summary": "The brake checks the owning session and skips AGY internal subagent transcripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Settings and composer",
+        "summary": "Adds a Context limits settings screen, a Command Center item and a threshold picker in the composer.",
+        "details": "index.client.tsx registers addSettingsScreen, addComposerItem and addCommandCenterItem."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Sends /compact to agents",
+        "summary": "Sends /compact with your configured prompt to Antigravity agents after a turn that crossed the token threshold.",
+        "details": "server/auto-compact.ts handles agent.turn.after for provider \"antigravity\" and calls agent.send with activeTurnBehavior \"queue\"."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Antigravity hook configuration",
+        "summary": "When you click Install hook, adds a PreInvocation command to the Antigravity hooks file and copies a small script into the plugin's data folder.",
+        "details": "server/status.ts writes ~/.gemini/config/hooks.json (or $ANTIGRAVITY_GEMINI_DIR/config/hooks.json) and <PASEO_HOME>/plugin-data/paseo-agy-auto-compact/agy-pre-invocation-brake.mjs. The script reads the tail of the AGY transcript and stops the turn between steps only inside Paseo-managed sessions."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Antigravity runs the hook script",
+        "summary": "Antigravity runs the installed hook script with Node before each model call inside a turn.",
+        "details": "The hooks.json entry runs \"node <data dir>/agy-pre-invocation-brake.mjs\" with a 5 second timeout; the script spawns nothing itself."
+      }
+    ]
+  }
+}

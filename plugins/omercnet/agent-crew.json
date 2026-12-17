@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-agent-crew",
-    "version": "4.1.4",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-crew/-/paseo-agent-crew-4.1.4.tgz",
-    "integrity": "sha512-ByDN39PJX5NYdX9j+qpH5YAOr8ytpnQFthZnsWILCJsapM4x+FlLLg5uvHA2EvpLET3XIJfe0bBYvpxtDEO1Qw=="
+    "version": "5.0.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-crew/-/paseo-agent-crew-5.0.0.tgz",
+    "integrity": "sha512-pIBop8ptW5Y1dafrrTT1c4qUAEp8uaxxLcD4xrvXDvYB4vgf2eT7ejixHpVINpsKBFWD+xj/6mVj+HK0rotOig=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/agent-crew",
-    "commit": "8a52b3e50382636dd6a82e0e120620530e4e57f9"
+    "commit": "62afa24e8195389811dcd39d1af34fed83d7dc4d"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,45 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-11-14T21:35:28Z",
+  "reviewedAt": "2026-12-11T22:07:51Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-crew/docs/images/agent-crew-overview.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-crew/docs/images/agent-crew-action.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5367",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "5.0.0 adds crew chat footer and notifications on subagent permission requests and failures via Paseo's notification API; no new network, execution or dependency changes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Shows a workspace's agents as a tree and, after confirmation, sends follow-ups, redirects, detaches or archives agents and answers permission requests.",
+        "details": "client/ actions use the plugin SDK; nothing is approved automatically."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data",
+        "summary": "With Auto open turned on, records opened workspaces in plugin-data/agent-crew/auto-open.json under the Paseo home folder.",
+        "details": "server/auto-open.ts."
+      }
     ]
   }
 }

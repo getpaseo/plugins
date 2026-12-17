@@ -1,0 +1,71 @@
+{
+  "id": "zhou13/modular-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zhou13/paseo-modular-sidebar.git",
+    "commit": "29fdcd86b707861535481c6f78fe9db035b06cd1",
+    "tag": "v0.2.1"
+  },
+  "repository": {
+    "url": "https://github.com/zhou13/paseo-modular-sidebar",
+    "commit": "29fdcd86b707861535481c6f78fe9db035b06cd1"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-03T07:52:32Z",
+  "submittedBy": "zhou13",
+  "publishedAt": "2026-12-03T10:02:23Z",
+  "reviewedAt": "2026-12-03T10:02:23Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4239",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 29fdcd86 (tag v0.2.1) on zhou13/paseo-modular-sidebar."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies, install scripts or build step; all packages are development-only and resolve from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "attribution",
+        "summary": "Fork of the MIT-licensed Workspace organizer with its own plugin ID and the original copyright kept."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Replaces the sidebar",
+        "summary": "Replaces Paseo's workspace sidebar with grouped, customizable rows and adds a merge celebration overlay on desktop and web.",
+        "details": "index.client.tsx and client/; settings in shared/cards.ts and shared/celebration/settings.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the gh and git commands already on the daemon machine to read pull request, issue and CI status.",
+        "details": "execFile without a shell in server/github-status.ts, server/pr-lookup.ts, server/link-resolve.ts and server/celebration/github.ts; links are checked against github.com PR and issue URLs first."
+      },
+      {
+        "id": "cap.files",
+        "label": "Reads Paseo files",
+        "summary": "Reads project icons and workspace label colors so rows match Paseo's appearance.",
+        "details": "Reads <paseo home>/projects/workspace-labels.json, projects/icons/<hash>.bin, and small icon files under project folders in server/label-colors.ts and server/project-icons.ts."
+      }
+    ]
+  }
+}

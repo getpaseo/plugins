@@ -1,0 +1,64 @@
+{
+  "id": "rapidhere121345/companion",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/rapidhere121345/paseo-companion.git",
+    "commit": "f069eafc172e86eecaf951534aefea6287a9baec",
+    "tag": "v2.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/rapidhere121345/paseo-companion",
+    "commit": "f069eafc172e86eecaf951534aefea6287a9baec"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-02T04:20:27Z",
+  "submittedBy": "rapidhere121345",
+  "publishedAt": "2026-12-02T06:02:23Z",
+  "reviewedAt": "2026-12-16T18:13:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6049",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the exact Git tree at the pinned commit f069eaf (tag v2.2.0) in the author's repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step is needed: the plugin uses only host-provided modules, and the lockfile resolves development tools only from registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; the generated asset files contain only embedded PNG images."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 2.2.0 moves the companion to the chat footer and filters completion ticks per conversation, using host status fields only and adding no network, subprocess or credential access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent status",
+        "summary": "Reads the status of your foreground agents and, on the host, listens for finished turns to drive the character's pose.",
+        "details": "client/companion-sidebar.tsx uses useHosts and useAgents and reads only status, background, backgroundWork, requiresAttention and attentionReason. index.server.ts registers an agent.turn.after hook; server/completions.ts pushes only { eventId, timestamp } for completed foreground turns over the companion.completions subscription."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Device settings",
+        "summary": "Stores the chosen character and two animation toggles on this device.",
+        "details": "shared/settings.ts defines device-scoped settings: character, animations, celebrateCompletions."
+      }
+    ]
+  }
+}

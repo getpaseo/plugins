@@ -1,0 +1,76 @@
+{
+  "id": "zminds/graph-tables",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zminds/paseo-plugin-graph-tables.git",
+    "commit": "82c48ff43c1163598490a1d63945ebd775c0af11"
+  },
+  "repository": {
+    "url": "https://github.com/zminds/paseo-plugin-graph-tables",
+    "commit": "82c48ff43c1163598490a1d63945ebd775c0af11"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-11-24T12:02:35Z",
+  "submittedBy": "zminds",
+  "publishedAt": "2026-11-24T12:02:35Z",
+  "reviewedAt": "2026-12-11T20:08:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5321",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 82c48ff exists on the remote and descends from the previous pin 3c9f9fc."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No preparation command and no runtime dependencies to install; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "This version renders inline Markdown in table cells; it adds no data source, tool or permission.",
+        "details": "Compared 3c9f9fc..82c48ff: new shared/inline-markdown.ts tokenizer and client/inline-text.tsx renderer, table-view.tsx wiring, skill text and tests. Links open only on a click through openExternalUrl and only for http, https, file and mailto."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs shell commands, inline scripts and psql for live data views only after you turn those sources on in settings.",
+        "details": "server/sources.ts: command and script sources use execCommand from @getpaseo/plugin/server (command with shell: true); postgres runs psql with a connection string from .env or the environment. All three are off by default."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files and skills",
+        "summary": "Reads files, folders and SQLite databases for views, writes exports to a folder you choose, and installs its SKILL.md into the Codex, Claude Code and Gemini skill folders.",
+        "details": "File and folder sources are off by default; SQLite is read-only through node:sqlite. server/export.ts (default ~/Downloads/paseo-exports); server/skill-sync.ts (~/.agents/skills, ~/.claude/skills, ~/.gemini/config/skills), can be turned off in settings."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network requests",
+        "summary": "Fetches HTTP data sources for views after you turn HTTP sources on in settings.",
+        "details": "server/sources.ts fetch() for kind \"http\"; off by default."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tools",
+        "summary": "Adds a show_view tool to interactive agent sessions; row previews it returns go to the agent and its model provider.",
+        "details": "index.server.ts agent.open.before; skipped for background and non-interactive sessions; can be turned off in settings."
+      }
+    ]
+  }
+}

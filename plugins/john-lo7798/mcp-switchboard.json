@@ -1,0 +1,100 @@
+{
+  "id": "john-lo7798/mcp-switchboard",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/john-lo7798/paseo-mcp-switchboard.git",
+    "commit": "a771ae1714ef259669552d8d1da64d7f7190da07",
+    "tag": "v0.11.2"
+  },
+  "repository": {
+    "url": "https://github.com/john-lo7798/paseo-mcp-switchboard",
+    "commit": "a771ae1714ef259669552d8d1da64d7f7190da07"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-02T08:18:27Z",
+  "submittedBy": "john-lo7798",
+  "publishedAt": "2026-12-02T10:02:22Z",
+  "reviewedAt": "2026-12-10T08:02:17Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5189",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.11.2 resolves to the pinned commit a771ae1, which descends from the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Three runtime dependencies are unchanged and install from the lock with lifecycle scripts disabled (npm ci --omit=dev --ignore-scripts)."
+      },
+      {
+        "id": "native",
+        "summary": "Native configuration reads expose only server names and source labels to the session dialog."
+      },
+      {
+        "id": "gateway",
+        "summary": "Local OAuth gateway passcodes are scoped to a server and an agent."
+      },
+      {
+        "id": "provider-defaults",
+        "summary": "A provider default applies only when you have enabled injection for that provider and left the draft selection unset."
+      },
+      {
+        "id": "changes",
+        "summary": "The update makes OAuth client registration accept servers that answer 200 instead of 201; it adds no new network, subprocess or credential access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-config",
+        "label": "Agent MCP servers",
+        "summary": "Adds the enabled servers from your list to agents of the selected providers when they open.",
+        "details": "agent.open.before hook merges saved servers into request.mcpServers (index.server.ts); history opens and agents labelled paseo-bots.bot are skipped (shared/switchboard.ts). stdio servers run the command you entered when the provider starts them."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Stored tokens",
+        "summary": "Stores the headers, environment variables, OAuth tokens and Composio keys you add in plain text on the daemon host.",
+        "details": "Server list in host-scoped plugin settings; OAuth tokens and Composio keys in $PASEO_HOME/plugin-data/mcp-switchboard/credentials.json (directory 0700, file 0600, server/store.ts)."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network access",
+        "summary": "Connects to MCP servers you sign in to or test, to Composio when you enable it, and to logos.composio.dev for app icons.",
+        "details": "OAuth discovery, registration and token requests go to the server's own HTTPS endpoints (server/oauth*.ts). Composio API calls go to backend.composio.dev and *.composio.dev session URLs (server/composio.ts). Icon requests send only the app slug without credentials (server/composio-icons.ts)."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs a saved stdio server's command when you test it, after you confirm.",
+        "details": "spawnProcess in server/probe.ts with a 60-second limit; the client asks for consent before stdio tests (client/probe-control.tsx)."
+      },
+      {
+        "id": "cap.local-server",
+        "label": "Local gateway",
+        "summary": "Forwards agent requests with stored OAuth credentials through a loopback gateway.",
+        "details": "server/gateway.ts checks the loopback Host and Origin and verifies HMAC credentials bound to the route and agent."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Native config files",
+        "summary": "Reads native CLI configuration to show server names in the session dialog and warn about duplicates when you save."
+      },
+      {
+        "id": "cap.session-profiles",
+        "label": "Session MCP profiles",
+        "summary": "Applies a selected provider’s default profile to new agents and saves their disabled server IDs."
+      }
+    ]
+  }
+}

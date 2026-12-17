@@ -1,0 +1,74 @@
+{
+  "id": "finly/sidebar-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/finly/paseo-sidebar-plus.git",
+    "commit": "7d5fb9f827f25d8fd1a88d146e76b9a58e3ecd15",
+    "tag": "v0.5.2"
+  },
+  "repository": {
+    "url": "https://github.com/finly/paseo-sidebar-plus",
+    "commit": "7d5fb9f827f25d8fd1a88d146e76b9a58e3ecd15"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-11-26T08:35:53Z",
+  "submittedBy": "finly",
+  "publishedAt": "2026-11-26T10:04:20Z",
+  "reviewedAt": "2026-12-14T22:05:16Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5443",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit matches the v0.5.2 tag."
+      },
+      {
+        "id": "update-diff",
+        "summary": "Since v0.5.1 the update only shows the new waiting workspace status in the sidebar, status sections and bulk archive, adds translations for it, and moves the development dependency on the plugin SDK to 0.21.1."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies; all packages are development-only and fixed by package-lock.json."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Runs no subprocesses and evaluates no generated or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Reads workspaces, projects, and hosts, and renames, pins, labels, or archives workspaces when you choose that action.",
+        "details": "client/workspace-actions.tsx and client/bulk-archive.tsx call paseo.workspaces.ref(...) actions; bulk archive needs an explicit selection and confirm."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Plugin settings",
+        "summary": "Saves groups, order, appearance, and display preferences in host plugin settings, and filters and collapsed state on each device.",
+        "details": "index.server.ts registers settings from shared/groups.ts, shared/appearance.ts, shared/display-settings.ts, shared/workspace-order.ts and shared/pinned-order.ts."
+      },
+      {
+        "id": "cap.external-links",
+        "label": "Opens links",
+        "summary": "Opens a pull request link in your browser when you press it.",
+        "details": "client/pull-request-fields.tsx calls openExternalUrl(url) on press."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Project icons",
+        "summary": "Reads project icon files and returns bytes that match the icon recorded by Paseo.",
+        "details": "server/project-icon.ts takes the root and hash from Paseo’s project list. Automatically detected file paths must resolve inside that project before bytes are read."
+      }
+    ]
+  }
+}

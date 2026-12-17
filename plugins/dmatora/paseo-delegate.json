@@ -1,0 +1,62 @@
+{
+  "id": "dmatora/paseo-delegate",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/dmatora/paseo-delegate.git",
+    "commit": "e201746ed76518884664c4c12dfaaaf5e7abb1a8",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/dmatora/paseo-delegate",
+    "commit": "e201746ed76518884664c4c12dfaaaf5e7abb1a8"
+  },
+  "categories": [
+    "orchestration",
+    "providers",
+    "utils"
+  ],
+  "submittedAt": "2026-11-24T20:01:54Z",
+  "submittedBy": "dmatora",
+  "publishedAt": "2026-11-24T20:01:54Z",
+  "reviewedAt": "2026-12-14T18:09:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Tag v0.2.0 resolves to the pinned commit on the declared remote."
+      },
+      {
+        "id": "install",
+        "summary": "No build step and no new dependencies; the lockfile changed only by the version number."
+      },
+      {
+        "id": "diff",
+        "summary": "Compared v0.1.0 and v0.2.0: new quick actions, helper retention and an Explainer prompt, with no new network, subprocess or credential access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Helper agents",
+        "summary": "Starts a helper agent from a saved profile and reads the current agent's timeline to build its request.",
+        "details": "server/service.ts uses the Paseo agents API with idempotency keys; context-only mode uses an empty temporary directory."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local storage",
+        "summary": "Keeps run records and saved quick actions in the plugin's own data directory.",
+        "details": "server/quick-action-store.ts writes quick-actions/state.json with mode 0600 through a temporary file and rename; the new rememberFrequentCalls setting (default on) can be turned off."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5364"
+  }
+}

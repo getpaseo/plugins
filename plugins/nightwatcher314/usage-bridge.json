@@ -1,0 +1,62 @@
+{
+  "id": "nightwatcher314/usage-bridge",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NightWatcher314/paseo-usage-bridge.git",
+    "commit": "8d500779ae6cf3e3cad1d8030651454fd979eed7",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/NightWatcher314/paseo-usage-bridge",
+    "commit": "8d500779ae6cf3e3cad1d8030651454fd979eed7"
+  },
+  "categories": [
+    "providers",
+    "utils"
+  ],
+  "submittedAt": "2026-11-27T10:41:20Z",
+  "submittedBy": "NightWatcher314",
+  "publishedAt": "2026-11-27T12:04:25Z",
+  "reviewedAt": "2026-12-15T04:03:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5629",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.2.0 resolves to the reviewed commit 8d50077, a descendant of the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies or preparation commands; the lockfile only moves development dependencies."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds per-script refresh policies, compact balance labels and an example NewAPI script; no new access.",
+        "details": "server/sources.ts parses an optional @refresh header (local, api, limited, manual; unknown values become manual); server/runner.ts skips manual scripts during discovery and Settings tests and runs them only on explicit refresh; examples/newapi-subscription.py is a sample that is not executed unless the user copies it into their scripts directory."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the executable scripts you place in your usage scripts directory to read usage and balances.",
+        "details": "server/runner.ts execFile on files in the configured scriptsDir, without a shell, with a timeout; scripts are chosen by the user and nothing is downloaded."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads the header comments of scripts in your scripts directory.",
+        "details": "server/sources.ts reads the first lines of each executable script for @name, @source and @refresh metadata."
+      }
+    ]
+  }
+}

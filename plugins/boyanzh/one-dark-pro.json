@@ -1,0 +1,48 @@
+{
+  "id": "boyanzh/one-dark-pro",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/BoYanZh/paseo-one-dark-pro.git",
+    "commit": "4824d7e08f41bea226031eacdf02d98d273ec165"
+  },
+  "repository": {
+    "url": "https://github.com/BoYanZh/paseo-one-dark-pro",
+    "commit": "4824d7e08f41bea226031eacdf02d98d273ec165"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-07T02:05:19Z",
+  "submittedBy": "BoYanZh",
+  "publishedAt": "2026-12-07T02:05:19Z",
+  "reviewedAt": "2026-12-07T02:05:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4719",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the exact Git tree inspected from main."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The theme declares no runtime dependencies or preparation commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.theme",
+        "label": "Appearance",
+        "summary": "Registers the One Dark Pro color palette in Paseo's appearance settings."
+      }
+    ]
+  }
+}

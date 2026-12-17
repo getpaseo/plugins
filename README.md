@@ -53,7 +53,7 @@ owner, even when the npm publisher has a different name. `artifact` is the insta
 pin; `repository` is the browseable source and optional proven source commit.
 
 Humans edit categories and optional `listing` overrides (`name`, `description`,
-HTTPS PNG `icon`, HTTPS `media`). The bot writes artifact pins and dates:
+HTTPS PNG `icon`, HTTPS `media`, and `translations`). The bot writes artifact pins and dates:
 
 | Field | Meaning |
 | --- | --- |
@@ -167,9 +167,20 @@ The existing record's `listing` values override the manifest **per field**:
 | Description | `listing.description` | npm package `description` for npm artifacts, manifest `description` for Git |
 | Icon | `listing.icon` | Manifest `icon`, or no icon |
 | Media | `listing.media` | Manifest `media`, or an empty array |
+| Funding | `listing.funding` | Manifest `funding`, then `package.json` `funding` (npm and Git), then GitHub `FUNDING.yml` |
 
-An explicit `listing.media: []` replaces all manifest media. The submission
-bot saves the issue title as `listing.name`. Maintainers can keep using the
+An explicit `listing.media: []` replaces all manifest media. An explicit `listing.funding: []` or manifest `funding: []` hides funding links from all lower sources.
+
+The registry collects funding links in this order and stops at the first source that provides links:
+
+1. `listing.funding` in the registry record.
+2. `funding` in `paseo-plugin.json`, as an array of `{ "url", "platform?", "label?" }` objects with HTTPS URLs.
+3. `funding` in `package.json` for both npm and Git plugins, in npm's string, object, or array form.
+4. GitHub `repository.fundingLinks`, read from `.github/FUNDING.yml` in the plugin repository or in the owner's `.github` repository.
+
+Owner-level GitHub Sponsors profiles are not added automatically unless `.github/FUNDING.yml` or one of the higher sources opts in. The registry normalizes `platform` identifiers for GitHub Sponsors (`github`), Ko-fi (`kofi`), Buy Me a Coffee (`buymeacoffee`), Open Collective (`opencollective`), Patreon (`patreon`), Polar (`polar`), Liberapay (`liberapay`), and PayPal (`paypal`), infers the platform from the URL when omitted or generic, omits `platform` for generic custom links, and deduplicates by canonical URL.
+
+The submission bot saves the issue title as `listing.name`. Maintainers can keep using the
 same overrides without changing existing records.
 
 The registry does not read `paseo-listing.json`. Move its metadata into the
@@ -182,25 +193,33 @@ what the plugin does, following [the review policy](REVIEW.md#content).
 
 ## Listing translations
 
-Add translated names and descriptions to `paseo-plugin.json`:
+Add translated names, descriptions, and media to `paseo-plugin.json`:
 
 ```json
 {
   "id": "example",
   "name": "Example",
   "description": "Keep notes alongside your workspace.",
+  "media": ["assets/screenshot.png"],
   "translations": {
-    "zh-CN": { "name": "示例", "description": "在工作区旁记录笔记。" }
+    "zh-CN": {
+      "name": "示例",
+      "description": "在工作区旁记录笔记。",
+      "media": ["assets/screenshot.zh-CN.png"]
+    }
   }
 }
 ```
 
-Each locale accepts optional, nonempty `name` and `description` strings. Missing
-fields fall back individually to the default fields. Use canonical language tags
-such as `zh-CN`, `fr`, or `pt-BR`; `zh-cn`, invalid tags, `en`, and unknown fields
-are rejected. English belongs in the default fields. For npm, keep the package
-`description` aligned with the manifest description, since the registry uses the
-package description for npm and the manifest description for Git.
+Each locale accepts optional, nonempty `name` and `description` strings, and an
+optional `media` array. Missing fields fall back individually to the default fields.
+Localized `media` entries follow the same relative path, HTTPS URL, and format rules
+as default `media`, and require non-empty default `media` so English listings never
+appear empty. Use canonical language tags such as `zh-CN`, `fr`, or `pt-BR`;
+`zh-cn`, invalid tags, `en`, and unknown fields are rejected. English belongs in the
+default fields. For npm, keep the package `description` aligned with the manifest
+description, since the registry uses the package description for npm and the
+manifest description for Git.
 
 Ship `OVERVIEW.zh-CN.md` beside `OVERVIEW.md` and the manifest. For npm, include
 these files at the package root in the package's `files` list. For Git monorepos,
@@ -216,20 +235,29 @@ Reviewers override individual fields through the registry record:
 ```json
 {
   "listing": {
-    "translations": { "zh-CN": { "name": "审阅名称" } }
+    "translations": {
+      "zh-CN": {
+        "name": "审阅名称",
+        "media": ["https://example.com/zh-CN.png"]
+      }
+    }
   }
 }
 ```
 
-This replaces the Chinese name and keeps the author's Chinese description.
+This replaces the Chinese name and media while keeping the author's Chinese description.
+Setting `"media": []` in `translations.<locale>` or `listing.translations.<locale>` preserves
+an explicit empty override so that locale uses default `media` directly instead of falling
+back to a base language tag.
 `plugins/<owner>/<slug>.zh-CN.md` supplies the reviewer overview when the artifact
 has no overview for that language. Author content wins per language. Remove
 redundant reviewer translations when the author ships them; automatic bump cleanup
 currently removes only the English fallback.
 
-Translations are optional. Newly listed plugins require English defaults under
+Translations are optional. Newly listed plugins require English defaults (including
+English default screenshots for visual plugins) under
 [the review policy](REVIEW.md#translated-listings). Reviewers check the language;
-existing non-English listings keep their default text.
+existing non-English listings keep their default text and screenshots.
 See [the published fields and JSON examples](PROTOCOL.md#listing-translations)
 for the client contract.
 
@@ -245,6 +273,7 @@ npm run add -- https://github.com/acme/plugins --plugin-path plugins/example --c
 npm run add -- acme/plugins:plugins/example --categories utils
 npm run add -- https://github.com/acme/plugin --commit "$COMMIT" --categories utils
 npm run add -- acme/plugins:plugins/example --commit "$COMMIT" --categories utils
+npm run add -- https://github.com/acme/plugin#v1.1.0 --update
 npm run validate -- --online
 npm run bump -- --dry-run
 npm run build
@@ -252,15 +281,16 @@ npm run build
 
 `COMMIT` in these examples is the full 40-character SHA. `--commit` is supported
 by the maintainer add command for GitHub sources. It pins
-that exact reachable commit and records no tag. Without it, the reviewer command resolves the supplied source ref, or `main` when omitted. The manifest and author overview belong at
+that exact reachable commit and records no tag. Without it, the reviewer command resolves the supplied source ref, or the repository's default branch (`HEAD`) when omitted. Pass `--update` to repin an existing record while keeping its `submittedAt`, `publishedAt`, and `listing` overrides. The manifest and author overview belong at
 the pin, under `--plugin-path` (or the shorthand path) for a monorepo.
 
 Online validation checks records against their pinned artifacts. Registry-wide online
 validation and publication warn and skip broken plugins, including malformed records
 and unreadable overviews. If every plugin is skipped, the workflow skips upload and deployment,
 preserving the live directory. Shared registry configuration errors still fail the run.
-`--changed` limits online checks to committed record and overview changes since
-the merge base of `origin/main` and `HEAD`; `--base <ref>` selects another base:
+`--changed` limits online checks to record and overview changes since the merge
+base of `origin/main` and `HEAD`, including staged, unstaged, and untracked
+working-tree changes; `--base <ref>` selects another base:
 
 ```sh
 node scripts/validate.ts --online --changed

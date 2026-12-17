@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-gas-city",
-    "version": "2.1.3",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-gas-city/-/paseo-gas-city-2.1.3.tgz",
-    "integrity": "sha512-Gx6iW9y2P5j5IJlmKustu6wRbJmjohkdQePxzxthJZ+SbSul+O7iIvLC6NAt4QpzobfNuZNnuCFToyUJ4lcJDg=="
+    "version": "3.0.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-gas-city/-/paseo-gas-city-3.0.0.tgz",
+    "integrity": "sha512-kTGzkEF3NzGQ3wBY0JgYzsKstnQX9Ie/dn8+I2fc9WpYp5HKNB+O8jh70qznNxTrxXrM6xzsqoJKRCQct1zpYw=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-gas-city",
-    "commit": "8d44c2de3f8ce734736f90c542c828bbc53dd739"
+    "commit": "62afa24e8195389811dcd39d1af34fed83d7dc4d"
   },
   "categories": [
     "orchestration",
@@ -18,12 +18,56 @@
   "submittedAt": "2026-09-11",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-11",
-  "reviewedAt": "2026-11-10T22:28:04Z",
+  "reviewedAt": "2026-12-11T22:11:41Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-wide-overview.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-wide-events.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-gas-city/docs/images/paseo-gas-city-compact-overview.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5376",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 3.0.0 matches the pinned SHA-512 integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 2.1.6, only client UI files, docs and the Paseo version range changed. The server and shared code are byte-identical."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Gas City supervisor API",
+        "summary": "The daemon calls the configured Gas City supervisor HTTP API, which is on the local machine unless you allow a remote endpoint.",
+        "details": "server/gas-city-client.ts uses fetch with manual redirect handling; unchanged from 2.1.6."
+      },
+      {
+        "id": "cap.agent-control",
+        "label": "Gas City actions",
+        "summary": "Can dispatch work, control sessions and answer permission and input requests in Gas City after you turn on mutations and confirm each action.",
+        "details": "Mutations are off by default and each one needs confirmation in the interface."
+      }
     ]
   }
 }

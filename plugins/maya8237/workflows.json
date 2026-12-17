@@ -1,0 +1,97 @@
+{
+  "id": "maya8237/workflows",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maya8237/paseo-workflows.git",
+    "commit": "b102ef28b09eba57090d3264c078ff20227f8e29",
+    "tag": "0.0.6"
+  },
+  "repository": {
+    "url": "https://github.com/maya8237/paseo-workflows",
+    "commit": "b102ef28b09eba57090d3264c078ff20227f8e29"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T08:01:12Z",
+  "submittedBy": "maya8237",
+  "publishedAt": "2026-12-13T08:01:12Z",
+  "reviewedAt": "2026-12-15T06:03:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5678",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit b102ef2 is what tag 0.0.6 resolves to on the source repository, and the tree has no submodules."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The build runs npm ci --omit=dev --ignore-scripts; every lockfile entry resolves from registry.npmjs.org with an integrity hash, and the resolved sources are identical to 0.0.5."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or encoded code."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds project settings, workflow share/import, custom command nodes, a configurable worktree folder and reviewer-verdict requests; no new network destinations or credential reads.",
+        "details": "Compared 0.0.5 and 0.0.6. New or changed server code: server/runs.ts (worktree folder, project variables), server/agent-reply-needed.ts, shared/share.ts and shared/project-config.ts (data transforms), server/agent-tools.ts (export_workflow/import_workflow tools). No new fetch, process or credential code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git and the workflow's own check, hook and custom-node commands on the daemon host without a shell.",
+        "details": "server/git.ts and server/steps.ts spawn executables with argument arrays; custom node commands in server/runs.ts run through the same helper and are the ones the user configures in the workflow."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Forge credentials",
+        "summary": "Reads GitHub or GitLab tokens from the daemon environment or the gh and glab CLI to open pull requests and read CI results.",
+        "details": "server/forge.ts reads GH_TOKEN, GITHUB_TOKEN, GITLAB_TOKEN and related variables, or runs gh auth token or glab auth status --show-token; server/github.ts and server/gitlab.ts send the token only to api.github.com or the host matching GITLAB_HOST."
+      },
+      {
+        "id": "cap.network",
+        "label": "Forge API",
+        "summary": "Calls the GitHub or GitLab API to create pull requests or merge requests and download failing CI job logs.",
+        "details": "server/github.ts, server/gitlab.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files",
+        "summary": "Stores workflows, run history and schedules under the Paseo data directory, creates temporary Git worktrees in a user-chosen folder, and reads Claude and Codex definition files.",
+        "details": "server/runs.ts creates worktrees under the configured folder (default PASEO_HOME/plugin-data/paseo-workflows/worktrees) and appends that folder to the repository's .git info/exclude when it lies inside the repository; server/provider-library.ts reads skills, agents and hooks from ~/.claude, ~/.codex and project directories without executing them."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agents",
+        "summary": "Starts coding agents for workflow steps and sends them prompts and check output.",
+        "details": "server/agents.ts and server/graph-runner.ts; pushes wait for explicit approval unless a run is started with automatic=true."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Schedules",
+        "summary": "Runs saved workflows on one-time, daily or weekly schedules while the daemon is running.",
+        "details": "server/schedules.ts."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Management tools",
+        "summary": "Exposes plugin tools to agents so they can read and edit workflows, import shared bundles and start runs.",
+        "details": "server/agent-tools.ts."
+      }
+    ]
+  }
+}

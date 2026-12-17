@@ -1,0 +1,61 @@
+{
+  "id": "framatsch/openspec-viewer",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/framatsch/paseo-openspec.git",
+    "commit": "021f3c240dc4c6d2c8a1ef8be258a9ce18d9511f",
+    "tag": "v0.8.1"
+  },
+  "repository": {
+    "url": "https://github.com/framatsch/paseo-openspec",
+    "commit": "021f3c240dc4c6d2c8a1ef8be258a9ce18d9511f"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-11-28T21:52:37Z",
+  "submittedBy": "framatsch",
+  "publishedAt": "2026-11-28T22:01:56Z",
+  "reviewedAt": "2026-12-15T08:00:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5699",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.8.1 tag resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The release declares no production dependencies or preparation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "The release stops following symbolic links when scanning, reading and watching openspec/ files."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Reads OpenSpec documents in the workspace and its sibling git worktrees and watches for file changes while subscribed.",
+        "details": "server/scan.ts reads only real files under openspec/ with lstat checks and O_NOFOLLOW; server/watch.ts fingerprints real entries and polls. Nothing is written."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git worktree list to find sibling worktrees of the open workspace.",
+        "details": "server/worktrees.ts calls execFile(\"git\", [\"worktree\",\"list\",\"--porcelain\",\"-z\"]) without a shell."
+      }
+    ]
+  }
+}

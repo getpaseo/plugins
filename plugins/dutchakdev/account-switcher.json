@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-account-switcher",
-    "version": "0.10.2",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.10.2.tgz",
-    "integrity": "sha512-adFO9Hwr5c6QDqKKCUfVtEfilDwYe5nF1i3vKwR65Yl3zlVpnwphG6mJCqC9OEu5TY+ek5R5FYE5+92kKBGEQA=="
+    "version": "0.14.0",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-account-switcher/-/paseo-plugin-account-switcher-0.14.0.tgz",
+    "integrity": "sha512-ZxNUAGD8SY6VUErvcCWw5BByMAWQPtoEXNdkbGDABaoOYqTjs6PsGdO5I/p2MwCI5el4CbpOL8HBDUQLJB+TXQ=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-account-switcher",
-    "commit": "d1b9667cd9f1ca58a12b85a3d96d91734ffe4e30"
+    "commit": "db771f30e3dac981d7d5ff0d11b78a0acbaa6960"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-05",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-05",
-  "reviewedAt": "2026-11-06T22:50:53Z",
+  "reviewedAt": "2026-12-14T00:12:37Z",
   "listing": {
     "name": "Account Switcher",
     "icon": "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/56583a986d6592fcc53d814b6382839ba8eb8c7e/docs/assets/icon.png",
@@ -25,6 +25,63 @@
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/b0f20f7f0a4aceab6d62c95c90b12ad026562532/docs/preview.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/1ad84192c6d4ffcbbd59a4c3e0d59025b0801c97/docs/assets/accounts.png",
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-account-switcher/1ad84192c6d4ffcbbd59a4c3e0d59025b0801c97/docs/assets/account-dialog.png"
+    ],
+    "description": "Switch between Claude and Codex accounts and view their usage limits in Paseo."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5585",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for 0.14.0 matches its pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds a per-chat starting-account picker and a check of the local Claude transcript tail to confirm a rate-limit stop, with no new network or execution paths."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One runtime dependency (@iarna/toml) pinned by the shipped shrinkwrap, unchanged, with no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Account credentials",
+        "summary": "Keeps separate Claude and Codex sign-ins in their own profiles and reads them to check each account's limits.",
+        "details": "server/auth.ts and server/usage/; on macOS uses Keychain entries owned by Claude Code."
+      },
+      {
+        "id": "cap.network",
+        "label": "Usage limits",
+        "summary": "Requests each signed-in account's usage limits from Anthropic and OpenAI.",
+        "details": "api.anthropic.com and api.openai.com in server/usage/."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "CLI launcher",
+        "summary": "Replaces the Claude and Codex commands in Paseo's provider settings with its own launcher that starts the CLI on the chosen account.",
+        "details": "server/integration.ts patches provider commands; server/launcher-main.ts and login-process.ts start the CLIs without a shell. Disabling integration restores the original commands."
+      },
+      {
+        "id": "cap.api-keys",
+        "label": "API keys",
+        "summary": "Optionally stores an Anthropic or OpenAI API key you add and uses it only as a paid fallback you turn on.",
+        "details": "server/api-keys.ts writes Claude keys to <plugin data>/keys/<account id> with mode 0600 and pipes Codex keys to `codex login --with-api-key` on stdin. server/launcher-main.ts passes a Claude key to the CLI as ANTHROPIC_API_KEY at launch. Keys are checked with GET https://api.anthropic.com/v1/models or https://api.openai.com/v1/models with redirects refused."
+      },
+      {
+        "id": "cap.files",
+        "label": "Claude transcript",
+        "summary": "Reads the last 512 KiB of the bound Claude session transcript to confirm a rate-limit stop.",
+        "details": "server/claude-quota.ts opens one regular, non-symlink JSONL under the account profile's projects directory with O_NOFOLLOW; nothing from it is stored or sent."
+      }
     ]
   }
 }

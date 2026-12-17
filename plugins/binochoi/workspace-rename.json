@@ -1,0 +1,58 @@
+{
+  "id": "binochoi/workspace-rename",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-workspace-rename",
+    "version": "0.1.1",
+    "resolved": "https://registry.npmjs.org/paseo-workspace-rename/-/paseo-workspace-rename-0.1.1.tgz",
+    "integrity": "sha512-r8W6nGNfi2H7chLtvRoCQ2twc6lkG1iyRgTBwITlRXvs9J1T2xOXGQnXI3DArMKzd070KSSvYMzH1I6aGbhopA=="
+  },
+  "repository": {
+    "url": "https://github.com/binochoi/paseo-workspace-rename",
+    "commit": "af3d751d52250ffc0ac8304dd1fb1212a9a19492"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-07T04:02:27Z",
+  "submittedBy": "binochoi",
+  "publishedAt": "2026-12-07T04:02:27Z",
+  "reviewedAt": "2026-12-15T16:02:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5800",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Published npm tarball 0.1.1 matches the pinned SHA-512 integrity hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the client code is readable source."
+      },
+      {
+        "id": "behavior",
+        "summary": "Ctrl+R opens a dialog that renames the open workspace."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-title",
+        "label": "Workspace title",
+        "summary": "Changes the title of the open workspace when you save the dialog.",
+        "details": "client/rename.tsx calls paseo.workspaces.ref(id).setTitle(name) after the user presses Save; client/web.ts only reads the workspace id from the URL on Ctrl+R."
+      }
+    ]
+  }
+}

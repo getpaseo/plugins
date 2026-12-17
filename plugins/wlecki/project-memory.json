@@ -1,0 +1,71 @@
+{
+  "id": "wlecki/project-memory",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/paseo-project-memory.git",
+    "commit": "e4dd699f888de45873ab9498f3aca321712f84f2",
+    "tag": "v1.5.0"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/paseo-project-memory",
+    "commit": "e4dd699f888de45873ab9498f3aca321712f84f2"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ],
+  "submittedAt": "2026-11-30T18:08:07Z",
+  "submittedBy": "wlecki",
+  "publishedAt": "2026-11-30T22:03:40Z",
+  "reviewedAt": "2026-12-16T22:01:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6062",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v1.5.0 resolves to the pinned commit e4dd699, and the diff from the previous pin e322724 was read."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies are installed; all packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "remote-code",
+        "summary": "No network requests, eval, or remote code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Reads and writes Markdown memory files in the plugin's data folder inside the Paseo home on the daemon machine.",
+        "details": "server/store.ts writes under PASEO_HOME (default ~/.paseo)/plugin-data/project-memory; server/rollout.ts reads an optional rollout.json there. server/split.ts also reads the Paseo home server-id file and the plugin data folder of the project's earlier host key to report notes left behind after a git remote was added; it only reads and counts them."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent instructions",
+        "summary": "Adds project memory to agent system prompts, gives agents tools to read and save memories, and can disable Claude Code or Codex native memory when you turn that on.",
+        "details": "server/hook.ts, server/prompt.ts and server/tools.ts; prompts tell agents to create AGENTS.md and a CLAUDE.md importing it when missing. Two optional settings, both off by default, disable native memory: for Claude agents it sets CLAUDE_CODE_DISABLE_AUTO_MEMORY, for Codex agents it launches app-server through a fixed /bin/sh wrapper that adds --disable memories and memories.* config flags."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Opens the memory folder in the system file manager when you press Open folder.",
+        "details": "server/handlers.ts:169 spawns open (macOS) or xdg-open with the folder path as an argument, without a shell."
+      }
+    ]
+  }
+}

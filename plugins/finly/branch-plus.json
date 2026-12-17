@@ -1,0 +1,53 @@
+{
+  "id": "finly/branch-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/finly/paseo-branch-plus.git",
+    "commit": "21e71efb6b138d0514bb9c11cd74f5acdc495b65",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/finly/paseo-branch-plus",
+    "commit": "21e71efb6b138d0514bb9c11cd74f5acdc495b65"
+  },
+  "categories": [
+    "git"
+  ],
+  "submittedAt": "2026-12-01T08:28:49Z",
+  "submittedBy": "finly",
+  "publishedAt": "2026-12-01T10:04:14Z",
+  "reviewedAt": "2026-12-01T10:04:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3918",
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Reviewed tree is pinned to commit 21e71efb, which tag v0.1.0 identifies." },
+      { "id": "dependencies", "summary": "No runtime dependencies; all packages are development-only and fixed by package-lock.json." },
+      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code." },
+      { "id": "network", "summary": "Makes no network requests outside Paseo." },
+      { "id": "execution", "summary": "Runs only fixed git commands with argument arrays and no shell." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git in each Git project's folder on the host to list remote and local branches.",
+        "details": "execCommand(\"git\", [\"for-each-ref\", ...]) and [\"rev-list\", \"--count\", ...] with a 10 s timeout in server/branches.ts and server/cleanup.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Deletes local branches",
+        "summary": "Deletes the local Git branches you select and confirm, including unpushed commits on them.",
+        "details": "server/cleanup.ts deleteBranches runs git branch -D -- <name> only for branches the server re-checks as having no live upstream and no worktree; client/branch-cleanup.tsx preselects nothing and shows a confirmation dialog."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "New workspace base",
+        "summary": "Sets the base branch in New workspace and saves your remote branch picks per project in host plugin settings.",
+        "details": "client/apply-default-base.tsx calls useNewWorkspace().setBaseRef; shared/settings.ts defines host-scoped settings keyed by project id."
+      }
+    ]
+  }
+}

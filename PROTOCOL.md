@@ -287,7 +287,18 @@ a directory client is that same entry with `readme` (Markdown).
 }
 ```
 
-Optional fields: `license` (string), `author.name`, `author.npm`,
+Optional fields on `registry`: `reviewPolicyUrl` (HTTPS link to the registry's review policy).
+
+Optional fields on each listing: `license` (string), `requirements` (`{ "paseo": ">=0.8.0" }`),
+`author.name`, `author.npm`, `author.bio`, `author.website`, `links` (`[{ "label", "url", "icon?" }]`),
+`funding` (`[{ "url", "platform?", "label?" }]`), `scorecardSummary` (`{ "health"?: { "grade" }, "review"?: { "status", "score", "noteCount?" } }`).
+Each `funding` entry carries an HTTPS `url`, an optional canonical `platform` identifier (`github`, `kofi`, `buymeacoffee`, `opencollective`, `patreon`, `polar`, `liberapay`, `paypal`, or omitted/custom), and an optional display `label`. Clients accept unknown `platform` values and render them as generic sponsor links.
+
+Detail documents (`plugins/<owner>/<slug>.json`) may also include `health` (`{ "grade", "summary", "signals": [{ "id", "label?", "summary" }] }`),
+`review` (`{ "status", "score", "reviewedAt?", "reviewUrl?", "policyUrl?", "platforms?", "notes", "passed", "capabilities" }`),
+and `history` (`[{ "label", "kind", "version?", "commit?", "tag?", "publishedAt", "url?", "reviewUrl?" }]`).
+
+Other optional fields:
 `repository.commit` (full commit SHA), `icon` (HTTPS PNG URL), and `installs`
 (nonnegative integer). Media are HTTPS URLs whose paths end in the extensions
 `png`, `jpg`, `jpeg`, `webp`, `gif`, `mp4`, or
@@ -300,13 +311,15 @@ Both translation fields are optional additions to schema v1:
 
 | Field | Documents | Value |
 | --- | --- | --- |
-| `translations` | Index entries and detail | `Record<locale, { name?: string; description?: string }>` |
+| `translations` | Index entries and detail | `Record<locale, { name?: string; description?: string; media?: string[] }>` |
 | `overviewTranslations` | Detail only | `Record<locale, string>` with Markdown bodies |
 
-Use canonical language tags such as `zh-CN`; English uses the default fields.
-A missing name or description falls back individually to `name` or `description`.
+Use canonical language tags such as `zh-CN`. English uses the default fields.
+A missing `name`, `description`, or `media` falls back individually (through a matching base language tag, then to the default field); an explicit empty `media` array (`[]`) clears localized media back to default `media` without falling back to a base tag.
+Localized `media` entries use the same HTTPS URL, extension, and display order rules as default `media`.
+Registries emit non-empty localized `media` only when default `media` is non-empty, so default listings are never empty.
 A missing overview falls back to the whole `readme` document. Existing listings
-keep their original default text.
+keep their original default text and media.
 
 Index excerpt, with unchanged fields omitted:
 
@@ -317,8 +330,13 @@ Index excerpt, with unchanged fields omitted:
     "id": "acme/example",
     "name": "Example",
     "description": "Keep notes alongside your workspace.",
+    "media": ["https://cdn.example.com/en.png"],
     "translations": {
-      "zh-CN": { "name": "示例", "description": "在工作区旁记录笔记。" }
+      "zh-CN": {
+        "name": "示例",
+        "description": "在工作区旁记录笔记。",
+        "media": ["https://cdn.example.com/zh-CN.png"]
+      }
     }
   }]
 }
@@ -331,17 +349,22 @@ Detail excerpt:
   "id": "acme/example",
   "name": "Example",
   "description": "Keep notes alongside your workspace.",
+  "media": ["https://cdn.example.com/en.png"],
   "translations": {
-    "zh-CN": { "name": "示例", "description": "在工作区旁记录笔记。" }
+    "zh-CN": {
+      "name": "示例",
+      "description": "在工作区旁记录笔记。",
+      "media": ["https://cdn.example.com/zh-CN.png"]
+    }
   },
   "readme": "Keep notes alongside your workspace.\n",
   "overviewTranslations": { "zh-CN": "在工作区旁记录笔记。\n" }
 }
 ```
 
-Clients that ignore unknown fields continue to read the default text. Clients
-supporting translations must accept entries without either map. The existing
-fields, schema version, plugin ID, categories and artifact pin are unchanged.
+Clients that ignore unknown fields continue to read the default text and media. Clients
+supporting translations must accept entries without either map and entries without localized `media`.
+The existing fields, schema version, plugin ID, categories, and artifact pin are unchanged.
 
 ## Artifact pins
 

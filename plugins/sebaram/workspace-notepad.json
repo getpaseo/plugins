@@ -1,0 +1,58 @@
+{
+  "id": "sebaram/workspace-notepad",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/sebaram/workspace-notepad.git",
+    "commit": "b8a5d39feb7f80c89ebe2d6b4c1aedf89d891c76"
+  },
+  "repository": {
+    "url": "https://github.com/sebaram/workspace-notepad",
+    "commit": "b8a5d39feb7f80c89ebe2d6b4c1aedf89d891c76"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-11-28T13:05:20Z",
+  "submittedBy": "sebaram",
+  "publishedAt": "2026-11-28T14:03:05Z",
+  "reviewedAt": "2026-12-15T08:00:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5707",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit b8a5d39f exists on the source repository and the reviewed tree matches it."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step and no runtime dependencies."
+      },
+      {
+        "id": "changes",
+        "summary": "Changes since the previous release only fix first-save waiting on idle or failed hosts, plus a test."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-metadata",
+        "label": "Workspace metadata",
+        "summary": "Stores your note in the metadata of workspaces that share a git remote, on every connected host.",
+        "details": "client/use-project-note.ts lists workspaces per online host and writes a note with workspaces.ref(id).setMetadata under paseo-notepad.note; can be turned off in settings."
+      }
+    ]
+  }
+}

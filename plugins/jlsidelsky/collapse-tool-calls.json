@@ -1,0 +1,63 @@
+{
+  "id": "jlsidelsky/collapse-tool-calls",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jlsidelsky/paseo-collapse-tool-calls.git",
+    "commit": "a31b49120bcafa2281f2012cf113721f7f0bbfdb"
+  },
+  "repository": {
+    "url": "https://github.com/jlsidelsky/paseo-collapse-tool-calls",
+    "commit": "a31b49120bcafa2281f2012cf113721f7f0bbfdb"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-03T02:04:32Z",
+  "submittedBy": "jlsidelsky",
+  "publishedAt": "2026-12-03T04:01:31Z",
+  "reviewedAt": "2026-12-03T04:01:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4170",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit a31b491 is the head of main on the submitted repository, owned by the submitting account."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and React Native."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests and runs no commands; it stores only its on/off setting."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-timelines",
+        "label": "Reads agent timelines",
+        "summary": "Reads the timelines of running and recently active agents on the host to group each turn's tool calls and thinking.",
+        "details": "client/store.ts lists up to 30 active agents and calls paseo.agents.ref(id).timeline.refetch and subscribe; data stays in the app."
+      },
+      {
+        "id": "cap.timeline-transform",
+        "label": "Changes timeline display",
+        "summary": "Replaces tool call and thinking rows with one expandable summary row per turn; a sidebar row turns this off.",
+        "details": "index.client.tsx registers timeline transformers for reasoning and tool_call items and a host-scoped setting in shared/settings.ts."
+      }
+    ]
+  }
+}

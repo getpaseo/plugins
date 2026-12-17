@@ -1,0 +1,21 @@
+{
+  "id": "george-bobby/bridge",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/george-bobby/bridge.git",
+    "commit": "1ab0b5e01de3108297f14d866f51ac33cf31b626",
+    "pluginPath": "paseo"
+  },
+  "repository": {
+    "url": "https://github.com/george-bobby/bridge",
+    "commit": "1ab0b5e01de3108297f14d866f51ac33cf31b626"
+  },
+  "categories": [
+    "providers",
+    "orchestration"
+  ],
+  "submittedAt": "2026-11-30T06:14:35Z",
+  "submittedBy": "george-bobby",
+  "publishedAt": "2026-11-30T08:05:09Z",
+  "reviewedAt": "2026-11-30T08:05:09Z"
+}

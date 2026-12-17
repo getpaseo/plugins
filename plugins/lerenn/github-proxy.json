@@ -1,0 +1,82 @@
+{
+  "id": "lerenn/github-proxy",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lerenn/paseo-github-proxy.git",
+    "commit": "5c3bc1c8a6e0b3d2c144d9eb3177eecf053de8a9"
+  },
+  "repository": {
+    "url": "https://github.com/lerenn/paseo-github-proxy",
+    "commit": "5c3bc1c8a6e0b3d2c144d9eb3177eecf053de8a9"
+  },
+  "categories": [
+    "git",
+    "utils"
+  ],
+  "submittedAt": "2026-11-24T18:40:04Z",
+  "submittedBy": "lerenn",
+  "publishedAt": "2026-11-26T18:02:30Z",
+  "reviewedAt": "2026-12-15T20:10:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5843",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 5c3bc1c is the commit behind the v0.12.16 tag the author submitted."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v0.12.2 (2bfde5f), changes add workflow-write credentials behind a repository filter, a loopback-only read route for Playbooks, search pacing and Policy UI updates; the lockfile and dependencies are unchanged and no new external hosts appear."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency changes; the package lockfile differs only in the version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "GitHub API",
+        "summary": "Sends the agent's GitHub requests to GitHub using the GitHub App or token credentials you configure, subject to your policy.",
+        "details": "server/proxy.ts and server/appcheck.ts call the GitHub REST and GraphQL endpoints; policy decides which actions agents may run."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Git credentials",
+        "summary": "Hands agents short-lived, repository-scoped GitHub App tokens through a git credential helper.",
+        "details": "server/gitcred.ts and server/git-credential-helper.mjs return tokens from the local client API."
+      },
+      {
+        "id": "cap.workflow-write",
+        "label": "Workflow file pushes",
+        "summary": "Git credentials can now request a repository-scoped token with workflow write access, only when a command asks for it and the repository filter and write policy allow it.",
+        "details": "server/gitcred.ts adds a workflow-write access level checked against workflowWriteMode and workflowWriteRepositories (default denylist) and the write policy; the helper requests it only when GH_PROXY_WORKFLOW_WRITE=1."
+      },
+      {
+        "id": "cap.deferred-start",
+        "label": "Playbooks read route",
+        "summary": "A separate read-only loopback route lets the Playbooks plugin read pull request, file and workflow-run data using a credential file you provision.",
+        "details": "server/deferred-start.ts accepts a fixed set of GET paths with validated parameters; server/clientapi.ts requires a loopback address, no Origin header and a bearer token read from a private deferred-start-broker.json."
+      },
+      {
+        "id": "cap.webhooks",
+        "label": "Webhook listener",
+        "summary": "Optionally listens for signed GitHub webhooks to refresh its cache and wake agents.",
+        "details": "Off by default; every delivery needs a valid signature."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "matchy233/better-alerts",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/matchy233/paseo-better-alerts.git",
+    "commit": "95b8c7424db67f722582ca83ccd04847fc7a097f",
+    "tag": "v0.3.2"
+  },
+  "repository": {
+    "url": "https://github.com/matchy233/paseo-better-alerts",
+    "commit": "95b8c7424db67f722582ca83ccd04847fc7a097f"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-11-30T16:37:34Z",
+  "submittedBy": "matchy233",
+  "publishedAt": "2026-11-30T18:02:40Z",
+  "reviewedAt": "2026-12-06T08:05:17Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5641",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.3.2 Git tag resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no production dependencies or manifest preparation command."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript, C# and PowerShell source with no bundled or obfuscated code.",
+        "details": "All four generated helper strings match their readable source files."
+      },
+      {
+        "id": "changes",
+        "summary": "On macOS, the helper claims a window only when the claiming Paseo Desktop's daemon ID matches its own; on Windows it removes only empty leftover helper directories.",
+        "details": "server/floating/mac-driver.ts compares desktopDaemonId with readDaemonServerId(); server/floating/helper-driver.ts rmdirSync only removes empty paseo-better-alerts-* directories older than a minute in the temp folder."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts a local PowerShell helper on Windows or an osascript helper on macOS to draw floating cards.",
+        "details": "The drivers start fixed executables with bundled helper files. Card text travels as JSON on standard input."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads the custom sound files you choose in settings and sends them to the window that plays them.",
+        "details": "The sound loader checks the type and caps reads at 1 MiB. On macOS, the daemon ID check also reads the server-id file when the environment override is absent."
+      },
+      {
+        "id": "cap.settings",
+        "label": "System settings",
+        "summary": "On Windows, reads your preferred display languages so Chinese, Japanese and Korean text uses the right script.",
+        "details": "server/floating/helper/view.cs reads HKCU\\Control Panel\\International\\User Profile\\Languages; nothing is written."
+      }
+    ]
+  }
+}

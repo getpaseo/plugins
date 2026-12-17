@@ -1,0 +1,75 @@
+{
+  "id": "siberiacancode/pets",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/siberiacancode/siberia-pets.git",
+    "commit": "2b9146fd6fff70ef573083b9a2b9753ff4738ca4",
+    "tag": "paseo-v0.8.0"
+  },
+  "repository": {
+    "url": "https://github.com/siberiacancode/siberia-pets",
+    "commit": "2b9146fd6fff70ef573083b9a2b9753ff4738ca4"
+  },
+  "categories": [
+    "sidebar",
+    "extras"
+  ],
+  "submittedAt": "2026-12-03T06:11:07Z",
+  "submittedBy": "debabin",
+  "publishedAt": "2026-12-03T10:02:33Z",
+  "reviewedAt": "2026-12-10T20:06:21Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5244",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The paseo-v0.8.0 tag matches the pinned Git commit and the bundle matches the release checksum."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step; the plugin imports only libraries Paseo provides."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client bundle is readable, unminified JavaScript; its size comes from embedded pixel-art images."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests, remote code or downloads; all images ship with the plugin."
+      },
+      {
+        "id": "update-scope",
+        "summary": "The update adds an anime catalog and spawn pool, new sprites and the throw and pet-on-click settings; the bundle makes no network requests and uses the same Paseo APIs as before."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar scene",
+        "summary": "Adds an animated pet scene to the top or bottom of the sidebar and a settings screen.",
+        "details": "client/bundle.js contribute(): addSidebarHeaderItem, addSidebarFooterItem, addSettingsScreen."
+      },
+      {
+        "id": "cap.agent-status",
+        "label": "Agent status",
+        "summary": "When \"React to agent activity\" is on, reads the status of agents on the host to change how pets move.",
+        "details": "useAgentActivity in client/bundle.js calls paseo.agents.list with a subscription, falling back to a 2-second poll; it reads only status and attention reason."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Host settings",
+        "summary": "Saves its preferences and your pets in Paseo settings on the selected host.",
+        "details": "shared/preferences.ts defineSettings scope host."
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "oliverwalker1122/team",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/OliverWalker1122/paseo-team.git",
+    "commit": "c67848aaa31a6172b7945b712653b859f7d51b2d",
+    "tag": "v0.7.2"
+  },
+  "repository": {
+    "url": "https://github.com/OliverWalker1122/paseo-team",
+    "commit": "c67848aaa31a6172b7945b712653b859f7d51b2d"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T04:01:14Z",
+  "submittedBy": "OliverWalker1122",
+  "publishedAt": "2026-12-15T14:02:13Z",
+  "reviewedAt": "2026-12-16T08:07:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5972",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Tag v0.7.2 resolves to the pinned commit c67848aaa31a6172b7945b712653b859f7d51b2d."
+      },
+      {
+        "id": "install",
+        "summary": "No runtime dependencies, install or build command; package-lock.json changes only the version."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds a paseo_team_answer tool that lets the Coordinator answer or dismiss its own team's pending question cards, and turns Focus entries into longer multiline role instructions.",
+        "details": "Compared v0.7.1 with v0.7.2: server/handlers.ts createTeamAnswerTool, index.server.ts, server/prompts.ts, shared/contracts.ts. The tool refuses callers that are team subagents, refuses the coordinator's own cards, only targets live non-background subagents of the caller's team group, and refuses any pending request whose kind is not question (permission approvals stay with the user). No fetch, process or eval use added."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Creates and messages Paseo agent sessions for the team roles and can approve team dispatch automatically, and can answer or dismiss question cards raised by its own team's subagents (never tool permission approvals).",
+        "details": "server/handlers.ts and server/failover.ts call paseo.agents.create and ref(...).send; members can start in another active workspace of the same project via workspaceId. server/handlers.ts createTeamAnswerTool (paseo_team_answer) checks request kind === question before responding."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git rev-parse to find the main repository root.",
+        "details": "server/config-store.ts resolveProjectKey uses spawnSync(\"git\", [...]) with fixed arguments and no shell."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin config files",
+        "summary": "Stores settings, pending deliveries and long reports in a paseo-team folder under the user config directory.",
+        "details": "server/config-store.ts and server/delivery.ts write under $XDG_CONFIG_HOME or ~/.config/paseo-team with mode 0600/0700 and delete reports older than seven days."
+      },
+      {
+        "id": "cap.system-prompt",
+        "label": "Agent instructions",
+        "summary": "Adds team-workflow instructions to chats that use team mode.",
+        "details": "server/prompts.ts builds the Coordinator and role instructions."
+      }
+    ]
+  }
+}

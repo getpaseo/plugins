@@ -1,0 +1,59 @@
+{
+  "id": "eros-h/paseo-pr-reviewers",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Eros-H/PR-Reviewers.git",
+    "commit": "402e4d86b6b810de157720a9e0e535fa7e56e4c2"
+  },
+  "repository": {
+    "url": "https://github.com/Eros-H/PR-Reviewers",
+    "commit": "402e4d86b6b810de157720a9e0e535fa7e56e4c2"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-11-26T18:27:27Z",
+  "submittedBy": "Eros-H",
+  "publishedAt": "2026-11-26T20:01:48Z",
+  "reviewedAt": "2026-12-14T10:02:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4996",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The record pins the exact submitted Git commit, and the tree has no submodules."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has a lockfile, only development dependencies, and no install or preparation scripts."
+      },
+      {
+        "id": "changes",
+        "summary": "The update only widens the declared Paseo compatibility range to 0.21.x in the manifest, README and overview."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Git and GitHub CLI",
+        "summary": "Reads workspace Git metadata and uses your authenticated GitHub CLI on the daemon host.",
+        "details": "server/github.ts calls execFile(\"gh\", ...) without a shell, with a 30 second timeout."
+      },
+      {
+        "id": "cap.network",
+        "label": "GitHub reviews",
+        "summary": "Reads GitHub review status and requests reviews from selected users and teams when you submit."
+      }
+    ]
+  }
+}

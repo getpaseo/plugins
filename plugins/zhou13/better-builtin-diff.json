@@ -1,0 +1,63 @@
+{
+  "id": "zhou13/better-builtin-diff",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zhou13/better-builtin-diff.git",
+    "commit": "aaef673e4f210398a9d976cfe81d7c9f79e5bf5a"
+  },
+  "repository": {
+    "url": "https://github.com/zhou13/better-builtin-diff",
+    "commit": "aaef673e4f210398a9d976cfe81d7c9f79e5bf5a"
+  },
+  "categories": [
+    "git"
+  ],
+  "submittedAt": "2026-12-03T08:26:14Z",
+  "submittedBy": "zhou13",
+  "publishedAt": "2026-12-03T12:02:14Z",
+  "reviewedAt": "2026-12-03T12:02:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4244",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit aaef673e on zhou13/better-builtin-diff, the commit named in the submission."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs one runtime package, Paseo's own @getpaseo/highlight, from a lockfile that resolves every package from registry.npmjs.org with integrity hashes and runs no install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Extends the Changes panel",
+        "summary": "Adds find-in-diff and buttons that show more surrounding code in Paseo's built-in Changes panel on desktop and web.",
+        "details": "client/web.ts and client/expand.ts overlay the viewer and read its layout and checkout diff cache through React internals (client/surface.ts, client/checkout.ts); a Paseo update can require a plugin update."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands on the daemon machine to load the unchanged lines you ask to expand.",
+        "details": "execFile(\"git\", ...) without a shell for rev-parse, merge-base and cat-file in server/source.ts."
+      },
+      {
+        "id": "cap.files",
+        "label": "Reads workspace files",
+        "summary": "Reads the changed file from the workspace when you expand context, up to 16 MiB and only inside the workspace.",
+        "details": "server/source.ts rejects absolute paths, '..' and .git segments, and symbolic links before reading."
+      }
+    ]
+  }
+}

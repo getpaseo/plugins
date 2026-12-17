@@ -1,0 +1,69 @@
+{
+  "id": "iolmoapp/pills",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/pills.git",
+    "commit": "3703b8efeb5c0795409cc08d027e6a49d6a84586"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/pills",
+    "commit": "3703b8efeb5c0795409cc08d027e6a49d6a84586"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "submittedAt": "2026-12-16T00:02:58Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-16T00:02:58Z",
+  "reviewedAt": "2026-12-17T02:04:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6078",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Record pins the exact reviewed Git commit 3703b8efeb5c."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source; no obfuscation or minified code."
+      },
+      {
+        "id": "install",
+        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile is unchanged apart from the version."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v1.1.0, changes add New tab menu (+) visibility and ordering, a settings section, a screenshot and docs; no network, process or eval use."
+      },
+      {
+        "id": "changes",
+        "summary": "v1.2.0 to v1.2.1 only restyles the Settings toggle and row opacity; no dependency, network, subprocess or eval changes.",
+        "details": "Diffed both trees. client/toggle-switch.tsx now sizes the switch by platform and derives an off-track colour from theme colours; client/settings-screen.tsx restructures row layout; package.json, lockfile and server/assets.ts change only the version string."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Own plugin files",
+        "summary": "Reads its own bundled images, overview and manifest, and Paseo's config.json to locate its install folder, for the in-app preview.",
+        "details": "server/assets.ts findPluginRoot/readFile under $PASEO_HOME/config.json (plugins.pills entry only) and the plugin directory; nothing is sent anywhere."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Composer bar and New tab menu changes",
+        "summary": "Wraps react/jsx-runtime and edits composer pill and New tab menu styles on web to hide and reorder entries.",
+        "details": "client/pill-controller.ts intercepts ComposerTrackBar and the workspace new-tab menu; client/web.ts sets display/order on matching [data-testid] elements via DOM and a MutationObserver, only when Platform.OS is web."
+      }
+    ]
+  }
+}

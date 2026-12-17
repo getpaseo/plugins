@@ -1,0 +1,64 @@
+{
+  "id": "eros-h/grouped-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Eros-H/Grouped-Sidebar.git",
+    "commit": "ad02844454e06d5ae7ebcd726e19dd7c160c1f6d"
+  },
+  "repository": {
+    "url": "https://github.com/Eros-H/Grouped-Sidebar",
+    "commit": "ad02844454e06d5ae7ebcd726e19dd7c160c1f6d"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces"
+  ],
+  "submittedAt": "2026-11-28T08:40:13Z",
+  "submittedBy": "Eros-H",
+  "publishedAt": "2026-11-28T12:07:50Z",
+  "reviewedAt": "2026-12-09T09:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5060",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit ad02844 is on the repository's main branch and descends from the previous pin 12fcf61."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.9.3 stops the group and project filters from listing projects that were deleted; it adds no network requests, commands or file access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar view",
+        "summary": "Replaces the project list with collapsible groups, shows workspace details on hover and archives the workspaces you select.",
+        "details": "client/grouped-sidebar.tsx, client/workspace-hover-card.tsx, client/workspace-selection.tsx; archives go through paseo.workspaces.ref(...).archive() only when you press Archive."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Project icons",
+        "summary": "Reads Paseo's cached custom project icons from the Paseo home directory.",
+        "details": "server/project-icons.ts."
+      }
+    ]
+  }
+}

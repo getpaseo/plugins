@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-continuity",
-    "version": "0.2.1",
-    "resolved": "https://registry.npmjs.org/paseo-continuity/-/paseo-continuity-0.2.1.tgz",
-    "integrity": "sha512-mEjqBAkGiyuPLEknrx8/IJlBdVakVTNleqEUExYthNZS/jzL7nr1jMUJebLXGkc7xT73zaIqnVBMf94EvtJ1HA=="
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/paseo-continuity/-/paseo-continuity-0.3.0.tgz",
+    "integrity": "sha512-D3t0ZdoyTAF022y4svNTp+VIcf3RImxt02N8uTQV6cvy9rPmy84iYJpfLBT1ldFe9Tn1weXtywBXbddo5IA5Aw=="
   },
   "repository": {
     "url": "https://github.com/keefeere/paseo-continuity",
-    "commit": "063b7e272ee1946f05e9a4845d239821aa02a049"
+    "commit": "ec2382771271d97bfcc3bc148144d08be23c122d"
   },
   "categories": [
     "providers",
@@ -18,8 +18,58 @@
   "submittedAt": "2026-09-30",
   "submittedBy": "keefeere",
   "publishedAt": "2026-09-30",
-  "reviewedAt": "2026-09-30",
+  "reviewedAt": "2026-12-02T18:04:00Z",
   "listing": {
     "media": []
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4101",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for paseo-continuity 0.3.0 matches the pinned SHA-512 integrity and npm's published metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts; Paseo packages are development-only and provided by the host."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 0.3.0 adds switching to another model of the same provider inside the same chat, and optional /compact ahead of a switch; it adds no network, subprocess or new file access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Reads agent timelines, sends continue and /compact messages to agents, and creates new agents in the same workspace after a quota or rate-limit failure.",
+        "details": "index.server.ts agent.turn_ended hook; server/failover.ts runFailover and buildContinuePrompt."
+      },
+      {
+        "id": "cap.model-switch",
+        "label": "Model switching",
+        "summary": "Asks a connected Paseo app to change a running agent's model to the next model in the fallback chain.",
+        "details": "server/switch-broker.ts streams requests over a plugin subscription; client/switch-listener.ts calls composer.setModel only after checking the agent's provider."
+      },
+      {
+        "id": "cap.data-transfer",
+        "label": "Conversation handoff",
+        "summary": "Gives the next provider, and an optional summary model, a bounded and redacted copy of the recent conversation.",
+        "details": "server/serialize.ts redacts common credential patterns within configured character budgets."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Handoff files",
+        "summary": "Can write handoff files to .paseo/continuity/ in the project when Compact & move or a manual switch asks for it.",
+        "details": "server/handoff-file.ts uses mkdir and writeFile; the plugin does not delete these files."
+      }
+    ]
   }
 }

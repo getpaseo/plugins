@@ -1,0 +1,58 @@
+{
+  "id": "ctrixin/clawd-glass",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/CtriXin/paseo-clawd-glass.git",
+    "commit": "008c449b350c978d31c7a84f04ca061a89efd784",
+    "tag": "v1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/CtriXin/paseo-clawd-glass",
+    "commit": "008c449b350c978d31c7a84f04ca061a89efd784"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-03T05:04:39Z",
+  "submittedBy": "CtriXin",
+  "publishedAt": "2026-12-03T08:01:36Z",
+  "reviewedAt": "2026-12-03T08:01:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4208",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 008c449b (tag v1.1.0) on CtriXin/paseo-clawd-glass."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies, install scripts or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests and loads no remote fonts or stylesheets."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Restyles the app",
+        "summary": "Adds light, dark and automatic themes, and restyles headers, the composer, messages and Thinking blocks on desktop and web.",
+        "details": "client.addTheme in index.client.ts; a scoped <style> element and a MutationObserver that re-renders Thinking text as Markdown with textContent in client/web.ts."
+      }
+    ]
+  }
+}

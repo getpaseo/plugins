@@ -1,0 +1,76 @@
+{
+  "id": "nightwatcher314/tree-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
+    "commit": "72bb990704ac5e3b0668869ae9439228455a3a77",
+    "tag": "v0.18.2"
+  },
+  "repository": {
+    "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
+    "commit": "72bb990704ac5e3b0668869ae9439228455a3a77"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces",
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-11-27T19:22:34Z",
+  "submittedBy": "NightWatcher314",
+  "publishedAt": "2026-11-28T00:01:18Z",
+  "reviewedAt": "2026-12-15T04:02:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5628",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.18.2 resolves to the reviewed commit 72bb990, a descendant of the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies or preparation commands; the lockfile only moves development dependencies."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds branch focus, pin groups, closed-session grouping and terminal rows; server changes narrow access.",
+        "details": "server/agent.ts now reads agent info through the plugin SDK (paseo.agents.ref().refresh) and only inspects background work when the requested host is the plugin's own; server/retitle.ts reads config through paseo.config.get instead of reading ~/.paseo/config.json; server/sidebar-state.ts gains a state-change action. No network, subprocess or eval code was added in client/ or shared/."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar view",
+        "summary": "Replaces the sidebar with an agent tree and can archive, rename, clean up worktrees and mark sessions read when you ask.",
+        "details": "client/nested-sidebar.tsx, client/tree/*, client/background-work-panel.tsx; archive and Clean up worktree open a confirmation dialog first. Stop in the background-work tab uses the plugin SDK's backgroundWork.stop."
+      },
+      {
+        "id": "cap.daemon",
+        "label": "Local daemon connection",
+        "summary": "Opens one connection to the Paseo daemon it runs in for unread marks, renames, project removal, sub-agent lists and heartbeat details.",
+        "details": "server/core/local-daemon.ts loads Paseo's own daemon client from the host installation and its local credential; server/agent.ts and server/project.ts call clearAgentAttention, updateAgent, removeProject, listProviderSubagents, fetchAgent and scheduleInspect only when the requested host ID matches this daemon."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands for worktree badges.",
+        "details": "server/core/worktree.ts, server/core/exec.ts; git rev-parse, worktree list, symbolic-ref, for-each-ref without a shell. The Paseo CLI is no longer run."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads Claude Code background task output when you open that task's tab.",
+        "details": "server/core/background-work-log.ts reads .output files only inside claude-<uid> temp folders, with ID patterns, realpath containment and an owner check; reads are capped slices. Paseo config is now read through the plugin SDK."
+      }
+    ]
+  }
+}

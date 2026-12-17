@@ -1,0 +1,83 @@
+{
+  "id": "donghakang/panel-split",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/donghakang/paseo-panel-split.git",
+    "commit": "ac3e3574edf1ea31a9b88624b4d652fd7c97dc3f",
+    "pluginPath": "plugin",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/donghakang/paseo-panel-split",
+    "commit": "ac3e3574edf1ea31a9b88624b4d652fd7c97dc3f"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-04T02:27:01Z",
+  "submittedBy": "donghakang",
+  "publishedAt": "2026-12-04T04:01:27Z",
+  "reviewedAt": "2026-12-04T04:01:27Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4352",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [
+      {
+        "id": "paseo-internals",
+        "summary": "Embeds Paseo's own panels by loading internal app modules, so a Paseo update can break the Panel screen until the plugin is updated.",
+        "details": "client/native/bridge.ts fetches the app's already-loaded /_expo/static/js/web/index-*.js bundle, finds module ids by export name (shared/metro.ts) and loads them with window.__r. The overview discloses this and the plugin shows a compatibility message when exports are missing."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit ac3e357 (tag v0.1.1) on donghakang/paseo-panel-split, under plugin/."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies and no install or build step; package.json lists only development dependencies."
+      },
+      {
+        "id": "network",
+        "summary": "Its only request re-fetches the Paseo app's own script bundle from the app's address; nothing is sent outside Paseo.",
+        "details": "fetch(url) in client/native/bridge.ts, where url is the app's own index bundle script src."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Panel screen",
+        "summary": "Adds a Panel screen, a sidebar entry, a workspace row marker, a settings screen and Command Center items on desktop and web.",
+        "details": "addScreen, addSidebarHeaderItem, addWorkspaceRowBadgeItem, addSettingsScreen and addCommandCenterItem in index.client.tsx and client/commands.ts."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Creates agents, terminals and worktrees",
+        "summary": "Creates agents, terminals and new worktrees when you choose them in the Add to Panel window.",
+        "details": "paseo.workspaces.create (branch-off worktree) and paseo.terminals.create in client/add-dialog.tsx; agents are created through Paseo's own new-agent panel."
+      },
+      {
+        "id": "cap.app-internals",
+        "label": "Paseo app internals",
+        "summary": "Loads internal Paseo app modules to show native agent, terminal, file, Changes and pull request panels.",
+        "details": "Required exports are listed in client/native/contract.ts, including useSessionStore and the app queryClient."
+      },
+      {
+        "id": "cap.keyboard",
+        "label": "Keyboard shortcuts",
+        "summary": "Listens for its configurable shortcuts, such as Ctrl+1 to Ctrl+9 for switching Panels.",
+        "details": "window keydown listeners in client/native/keys.ts and shared/shortcuts.ts."
+      }
+    ]
+  }
+}

@@ -2,13 +2,14 @@
   "id": "asherlc/cheapskate",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/Asherlc/cheapskate.git",
-    "commit": "95bff7c64626b9b7a3f6e803b09eb86a35d58612",
-    "tag": "v0.1.7"
+    "remote": "https://github.com/Asherlc/paseo-plugins.git",
+    "commit": "b1da993342ea0315fdb251f7f02ae6bb58e009de",
+    "tag": "v0.1.20",
+    "pluginPath": "plugins/cheapskate"
   },
   "repository": {
-    "url": "https://github.com/Asherlc/cheapskate",
-    "commit": "95bff7c64626b9b7a3f6e803b09eb86a35d58612"
+    "url": "https://github.com/Asherlc/paseo-plugins",
+    "commit": "b1da993342ea0315fdb251f7f02ae6bb58e009de"
   },
   "categories": [
     "providers"
@@ -16,5 +17,5 @@
   "submittedAt": "2026-11-18T00:31:02Z",
   "submittedBy": "Asherlc",
   "publishedAt": "2026-11-18T01:00:49Z",
-  "reviewedAt": "2026-11-18T17:08:00Z"
+  "reviewedAt": "2026-12-01T04:03:30Z"
 }

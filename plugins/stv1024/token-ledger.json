@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-ledger",
-    "version": "0.9.0",
-    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.9.0.tgz",
-    "integrity": "sha512-UFkKtYk6BGw/3ukFZktgyarSXn6Z77CBhLW06pgjdOX61gaTy4Jym25lnWt/JU/SqR+ZiLGolmG6dsS+ZeHP6g=="
+    "version": "0.11.1",
+    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.11.1.tgz",
+    "integrity": "sha512-XMYe6EpLceDRtMmQQHW0XnkgFBbOIeKtm4o8KUNupls2WBDMWuocjeQxfKrPn4DS7DYn4sr6ujRotbaW+iVChw=="
   },
   "repository": {
     "url": "https://github.com/stv1024/token-ledger",
-    "commit": "2e5e8d4f0176255f38b89a07f49604d0d141d807"
+    "commit": "e898cc4f7158e97e8ea7449c3530c8c7d388df68"
   },
   "categories": [
     "sidebar"
@@ -17,5 +17,26 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stv1024",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-11-18T14:16:36Z"
+  "reviewedAt": "2026-12-09T19:08:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5143",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "0.11.1 changes how the ledger panel is opened (workspace layout API with a fallback); no network, execution or dependency changes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": []
+  }
 }

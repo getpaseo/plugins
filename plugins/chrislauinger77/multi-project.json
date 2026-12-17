@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "f3c41af0a33c890a9722a564e28e5b1b5a467188",
-    "tag": "v0.1.6"
+    "commit": "15144507eb0ed8435b97cbffe1a1470e9608ec84",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "f3c41af0a33c890a9722a564e28e5b1b5a467188"
+    "commit": "15144507eb0ed8435b97cbffe1a1470e9608ec84"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,49 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-11-16T08:01:28Z"
+  "reviewedAt": "2026-12-15T08:02:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5703",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 1514450 exists and tag v0.2.0 resolves to it."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step; development dependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.2.0 only changes the coordinator prompt to rely on Paseo's default completion notifications (shared/prompt.ts), plus docs, tests and dev dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Creates a coordinator agent and one child agent per selected project.",
+        "details": "Uses the Paseo SDK to open workspaces and start agents in the projects you pick."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspaces",
+        "summary": "Prepares Local or Worktree workspaces for the selected projects.",
+        "details": "Worktrees are created only for Git projects when you choose Worktree."
+      }
+    ]
+  }
 }

@@ -1,0 +1,77 @@
+{
+  "id": "rico0319/freehand-for-paseo",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Rico0319/FreeHand-for-Paseo.git",
+    "commit": "8ac7b2f0d06c21574e09b29ec1407d4f2ca70234"
+  },
+  "repository": {
+    "url": "https://github.com/Rico0319/FreeHand-for-Paseo",
+    "commit": "8ac7b2f0d06c21574e09b29ec1407d4f2ca70234"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-15T14:14:08Z",
+  "submittedBy": "Rico0319",
+  "publishedAt": "2026-12-15T20:22:05Z",
+  "reviewedAt": "2026-12-16T00:03:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5906",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 8ac7b2f is the commit the author asked to be reviewed."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only host-provided and development-only npm packages; no install or build step runs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript with a readable embedded Python entry point."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the FreeHand CLI and its Python interpreter on the daemon host to start, import and list sessions.",
+        "details": "server/provider.ts and server/catalog.ts launch the freehand command; server/bridge.ts is a static Python script run in FreeHand's own environment that extends its ACP server with model and effort controls."
+      },
+      {
+        "id": "cap.install",
+        "label": "CLI updates",
+        "summary": "Only when you press Update in Settings, installs a newer FreeHand CLI from PyPI or Microsoft's GitHub main branch.",
+        "details": "server/installation.ts runs `freehand update` for uv, pipx and Git installs or `python -I -m pip install --upgrade freehand-ai` for pip, then verifies the new version."
+      },
+      {
+        "id": "cap.network",
+        "label": "Update checks",
+        "summary": "Checks PyPI or the GitHub API for a newer FreeHand release and sends no prompts or session data.",
+        "details": "server/installation.ts fetches https://pypi.org/pypi/freehand-ai/json or https://api.github.com/repos/microsoft/FreeHand/git/ref/heads/main with redirects disabled."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "FreeHand session files",
+        "summary": "Reads FreeHand session metadata and messages from FREEHAND_HOME (default ~/.freehand) to import sessions.",
+        "details": "server/sessions.ts reads files with a schema check and requires an absolute FREEHAND_HOME."
+      },
+      {
+        "id": "cap.history",
+        "label": "Paseo history",
+        "summary": "Reads the local Paseo timeline of a FreeHand chat to recover message IDs after an upgrade.",
+        "details": "server/history.ts calls timeline.refetch on the agent's own timeline and keeps only hashes and IDs."
+      }
+    ]
+  }
+}

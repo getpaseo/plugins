@@ -1,0 +1,55 @@
+{
+  "id": "imchiennb/git-graph-modern",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/imchiennb/paseo-git-graph-modern.git",
+    "commit": "7e26001524ad3cdfa8d31cf99cb251ae2a17f16c",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/imchiennb/paseo-git-graph-modern",
+    "commit": "7e26001524ad3cdfa8d31cf99cb251ae2a17f16c"
+  },
+  "categories": [
+    "git",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-01T10:23:45Z",
+  "submittedBy": "imchiennb",
+  "publishedAt": "2026-12-01T12:02:43Z",
+  "reviewedAt": "2026-12-01T12:02:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3939",
+    "platforms": ["desktop", "web", "ios", "android"],
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Reviewed tree is pinned to commit 7e260015, which tag v0.1.0 identifies." },
+      { "id": "dependencies", "summary": "No runtime dependencies; all packages are development-only and fixed by package-lock.json." },
+      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code." },
+      { "id": "network", "summary": "Makes no network requests of its own; Git does the fetch, pull and push you start." },
+      { "id": "execution", "summary": "Runs git with argument arrays and no shell, and rejects user-supplied names that start with a dash." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git in the selected repository on the daemon host to read history and to carry out the actions you choose.",
+        "details": "server/git.ts git() calls execFile(\"git\", args) with GIT_TERMINAL_PROMPT=0 and a 60 s default timeout; arg() and hash() validate refs, paths and hashes."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Changes the repository",
+        "summary": "Can reset, discard, clean untracked files, delete branches and tags, and push or delete remote branches when you choose those actions.",
+        "details": "runAction in server/git.ts maps each GitAction to git commands (reset --hard, clean -fd, branch -D, push --delete, push --force-with-lease); the client asks for confirmation before destructive ones."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Background agents",
+        "summary": "Starts hidden background agents with your chosen model to explain commits and suggest commit messages, sending them the relevant diff.",
+        "details": "client/ai.tsx creates agents via workspace.agents.create({ background: true }) with up to 60 KB of git output from aiContextRpc in the prompt."
+      }
+    ]
+  }
+}

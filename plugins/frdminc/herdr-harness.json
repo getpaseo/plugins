@@ -1,0 +1,21 @@
+{
+  "id": "frdminc/herdr-harness",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/frdminc/paseo4herdr.git",
+    "commit": "30af770c9dff1baf229d526e7b40130835506b4e",
+    "pluginPath": "plugin",
+    "tag": "v0.2.0-alpha.1"
+  },
+  "repository": {
+    "url": "https://github.com/frdminc/paseo4herdr",
+    "commit": "30af770c9dff1baf229d526e7b40130835506b4e"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-11-29T06:02:28Z",
+  "submittedBy": "djbclark",
+  "publishedAt": "2026-11-29T06:05:08Z",
+  "reviewedAt": "2026-11-29T06:05:08Z"
+}

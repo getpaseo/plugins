@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-progress",
-    "version": "1.14.7",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.14.7.tgz",
-    "integrity": "sha512-EqeHjmLVJ5zqlZxH3Q+V8DHk0EioDDz4/5OSvH9cr+uTVZ7GoBPODhY86cPu5uzhYnPnhawdjNqySOP4YqaOeg=="
+    "version": "1.22.5",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.5.tgz",
+    "integrity": "sha512-27Ouoh6609uXKQBVHqxGLCRVuGYYmtK2p4g+cnVumsqpE9yV2aWk744LbPwXOHmEMwsQMIbhz4mMYQ0rX+3Iqw=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/progress"
@@ -16,5 +16,62 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-11-14T08:03:42Z"
+  "reviewedAt": "2026-12-16T02:10:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5925",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash, and npm reports the same value for 1.22.5."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The update adds no dependencies, install commands or lifecycle scripts, and package.json differs only in the version."
+      },
+      {
+        "id": "changes",
+        "summary": "The release stops the Progress panel from polling while hidden and stops the pills from checking while the app is in the background.",
+        "details": "client/panel-visibility.ts, client/dashboard-query.ts and client/panel.tsx gate the dashboard query on panel visibility. client/pills.tsx adds a watchForeground helper using document visibilitychange or AppState. dist, server and shared files are unchanged. No new network, file, subprocess or credential use."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source ships with an unminified CLI bundle, and the bundle is unchanged from 1.22.4."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Workspace panel and pill",
+        "summary": "Adds a Progress panel in Explorer, a pill above the message box and a settings screen.",
+        "details": "client/panel.tsx, client/pills.tsx, client/pill-popover.tsx, client/settings.tsx."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tools and messages",
+        "summary": "Gives agents Progress tools and sends your answers to the agent that asked a question.",
+        "details": "server/tool.ts and server/answers.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files on the daemon host",
+        "summary": "Stores progress data under ~/.local/state/paseo-progress and, when you press the setup buttons, writes the paseo-progress command and copies its skill into agent skill folders.",
+        "details": "server/system.ts refuses names with .. and folders that are links; server/launcher.ts writes ~/.local/bin/paseo-progress; server/skill.ts writes ~/.agents, ~/.claude and ~/.gemini/config skills folders. Files the agent attached can be sent whole (up to 200 MB) to another computer connected through Paseo, from server/open.ts, only after realpath checks keep them inside the worktree. Unchanged in 1.22.4."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git to find and remember the repo folder, the paseo CLI to locate the plugin, and the system opener for files you open.",
+        "details": "execFile without a shell in server/system.ts (runProgram); a cmd.exe line only for Windows .cmd programs; callers are server/store.ts, server/skill.ts and server/open.ts. Unchanged in 1.22.4."
+      }
+    ]
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "id": "syfu96/docs-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
+    "commit": "51869542b4da6a4a8e8b781aaf4280624b9ff4a0",
+    "tag": "v1.6.20"
+  },
+  "repository": {
+    "url": "https://github.com/SyFu96/paseo-docs-sidebar",
+    "commit": "51869542b4da6a4a8e8b781aaf4280624b9ff4a0"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces"
+  ],
+  "submittedAt": "2026-11-25T09:25:34Z",
+  "submittedBy": "SyFu96",
+  "publishedAt": "2026-11-25T16:02:32Z",
+  "reviewedAt": "2026-12-06T01:50:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4617",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Annotated tag v1.6.20 resolves to the pinned commit 5186954, which descends from the previous published pin 18ea2df (v1.6.18) through v1.6.19 (7ab7d58)."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Dependencies are unchanged and fixed by package-lock.json; the build installs them with scripts disabled."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 1.6.20 adds path copying from document tabs: right-click any tab for Copy relative path or Copy absolute path, or click the active tab again to copy its relative path directly. The tab strip is lifted above the toolbar so the menu is not covered. Runtime code only; server code and dependencies are unchanged.",
+        "details": "Compared 18ea2df..5186954: 11 files changed, 174 insertions, 58 deletions. client/docs-panel.tsx adds a web-only contextmenu handler on document tabs, a two-item path menu, copies the relative path when the active tab is clicked again, and raises the tab strip's z-index so the menu paints above the toolbar. client/i18n.ts adds the active-tab hint. The path menu and DOM types move into client/context-menu-item.tsx, client/dom-context.ts and client/path-utils.ts and are shared with the existing file-tree menu. README, OVERVIEW and version-only package changes. server/ and shared/ are unchanged; no network or file-writing changes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-files",
+        "label": "Workspace files",
+        "summary": "Lists, searches and reads files in the current workspace to show the file tree and document previews.",
+        "details": "server/docs.ts resolves every path against the workspace root and refuses to read paths, including symlink targets, outside it; reads are capped at 2 MB for text and 30 MB for binary files. The plugin does not write or delete files."
+      },
+      {
+        "id": "cap.html-scripts",
+        "label": "HTML scripts",
+        "summary": "Runs inline scripts in HTML previews by default; Stop scripts switches to a static preview.",
+        "details": "client/preview.tsx starts script mode for HTML containing <script> and resets it to on when you open another file. The frame uses sandbox=\"allow-scripts\" without allow-same-origin, so scripts cannot reach Paseo or other files. client/web.ts sets a content security policy that allows inline scripts and eval but blocks fetch, XHR, WebSocket, remote resources, frames, objects and form submission."
+      },
+      {
+        "id": "cap.document-quote",
+        "label": "Document quotes",
+        "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
+        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
+      }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/demo.mp4",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/overview.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-quote.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-quote-model.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-quote-table.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-md.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-search.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-documents.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-html.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-html-interactive.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-html-select.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-word.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-file-tree.png",
+      "https://cdn.jsdelivr.net/gh/SyFu96/paseo-docs-sidebar@18ea2df628f66110cd553be41d3e719615ee3b20/assets/screenshot-copy-path.png"
+    ]
+  }
+}

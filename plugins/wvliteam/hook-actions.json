@@ -1,0 +1,81 @@
+{
+  "id": "wvliteam/hook-actions",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wvliteam/paseo-hook-actions.git",
+    "commit": "0865aea190ed3a315b05e568f37628fddc684dd4"
+  },
+  "repository": {
+    "url": "https://github.com/wvliteam/paseo-hook-actions",
+    "commit": "0865aea190ed3a315b05e568f37628fddc684dd4"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-11-30T08:56:25Z",
+  "submittedBy": "wvliteam",
+  "publishedAt": "2026-11-30T10:03:24Z",
+  "reviewedAt": "2026-12-16T18:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6041",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 0865aea matches the submitted v0.3.2 reference; the update was compared against the previously listed commit 35bd3ca."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or lifecycle scripts; the lockfile change is a version bump for development-only packages."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The changes are readable TypeScript."
+      },
+      {
+        "id": "update-diff",
+        "summary": "The update refines recovery journaling, lock cleanup, webhook request validation, rule matching and settings saves without new network destinations, subprocesses or credential reads."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent automation",
+        "summary": "Applies configured hook rules to interactive sessions, including optional tool permission responses.",
+        "details": "server/event-runtime.ts checks the current request, session and rule before submitting the configured response."
+      },
+      {
+        "id": "cap.network",
+        "label": "Webhook delivery",
+        "summary": "Sends configured messages and headers to the webhook URL you choose.",
+        "details": "server/feedback.ts uses one request builder for notification and test delivery and refuses redirects."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Daemon environment values",
+        "summary": "Resolves named daemon environment variables for configured webhook and MCP targets.",
+        "details": "server/targets.ts reads process.env[name] only for variables you reference in a target."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Configured MCP commands",
+        "summary": "Lets Paseo launch user-configured stdio MCP servers for selected workspaces.",
+        "details": "server/store.ts also runs ps -p <pid> via execFile (no shell) to check a lock owner."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Execution history",
+        "summary": "Stores workflow journals, replay-prevention records and history in the plugin data folder, and removes expired records there.",
+        "details": "server/history-maintenance.ts removes only expired records under the plugin data directory."
+      }
+    ]
+  }
+}

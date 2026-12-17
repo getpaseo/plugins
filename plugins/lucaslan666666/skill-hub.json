@@ -1,0 +1,48 @@
+{
+  "id": "lucaslan666666/skill-hub",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/LucasLan666666/paseo-skill-hub.git",
+    "commit": "0301645422dd3623969c9d55fcd1d36105443072"
+  },
+  "repository": {
+    "url": "https://github.com/LucasLan666666/paseo-skill-hub",
+    "commit": "0301645422dd3623969c9d55fcd1d36105443072"
+  },
+  "categories": [
+    "utils",
+    "sidebar"
+  ],
+  "submittedAt": "2026-11-26T02:06:52Z",
+  "submittedBy": "LucasLan666666",
+  "publishedAt": "2026-11-26T06:01:43Z",
+  "reviewedAt": "2026-12-14T10:02:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5005",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Record pins the reviewed Git commit 0301645, which descends from the previous pin b1985eb."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step, the lockfile change is a version bump only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Scans skill source folders, links them into agent skill directories, and suggests directory names while you type a path.",
+        "details": "server/skills.ts: scan, apply, prune, pull and completePath (readdir of the typed directory, names only, at most 50)."
+      }
+    ]
+  }
+}

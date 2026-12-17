@@ -1,0 +1,71 @@
+{
+  "id": "wimrhei/graphite-desk",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/WimRhei/graphite-desk.git",
+    "commit": "893a83318ffa49367e5d2b70ef887c5bdbcffad1",
+    "tag": "v0.1.4"
+  },
+  "repository": {
+    "url": "https://github.com/WimRhei/graphite-desk",
+    "commit": "893a83318ffa49367e5d2b70ef887c5bdbcffad1"
+  },
+  "categories": [
+    "themes",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-03T13:01:12Z",
+  "submittedBy": "WimRhei",
+  "publishedAt": "2026-12-03T16:02:12Z",
+  "reviewedAt": "2026-12-15T08:02:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5696",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed tree is pinned to commit 893a8331 (tag v0.1.4) on WimRhei/graphite-desk."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Has no runtime dependencies, install scripts or build step; all packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "attribution",
+        "summary": "Derived from the MIT-licensed Tree Sidebar with the original copyright notice kept."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Sidebar and theme",
+        "summary": "Adds a host-grouped session sidebar, the Graphite Blue theme and typography settings; extra appearance styling applies on desktop and web.",
+        "details": "index.client.tsx, client/nested-sidebar.tsx and client/appearance/; web styling is a stylesheet injected in client/appearance/web.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands for worktree badges and the Paseo CLI to rename agents and to remove a project after you confirm.",
+        "details": "spawn without a shell in server/core/exec.ts; git in server/core/worktree.ts; paseo agent update and paseo project delete in server/agent.ts and server/project.ts, limited to this daemon's own host.; v0.1.4 also registers an agent.create.before hook in server/title-follow.ts that only adds a metadata flag to agents created with an explicit title."
+      },
+      {
+        "id": "cap.files",
+        "label": "Stores sidebar state",
+        "summary": "Keeps sidebar order, pins and hidden projects in its own folder under the Paseo home and reads the daemon configuration to see if Custom Title is enabled.",
+        "details": "$PASEO_HOME/graphite-desk/ (copies earlier paseo-local-ui or Tree Sidebar state once); reads $PASEO_HOME/config.json in server/retitle.ts; creates ~/.paseo-chat for chats outside a project in server/chat.ts."
+      }
+    ]
+  }
+}

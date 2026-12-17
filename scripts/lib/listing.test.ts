@@ -40,7 +40,7 @@ const record: PluginRecord = {
 test("publication preserves author, overview, and review dates", async () => {
   const client: NpmClient = {
     async packument() { return { name: doc.name, "dist-tags": { latest: doc.version }, versions: { [doc.version]: doc }, time: {} }; },
-    async file(_name, _version, path) { return path === "paseo-plugin.json" ? '{"name":"Dracula"}' : null; },
+    async file(_name, _version, path) { return path === "paseo-plugin.json" ? '{"id":"dracula","name":"Dracula"}' : null; },
     async files() { return []; },
     async provenance() { return null; },
     async tarball() { throw new Error("Not needed"); },
@@ -58,7 +58,7 @@ test("publication preserves author, overview, and review dates", async () => {
 test("publication keeps the first listing time when a later review updates the plugin", async () => {
   const client: NpmClient = {
     async packument() { return { name: doc.name, "dist-tags": { latest: doc.version }, versions: { [doc.version]: doc }, time: {} }; },
-    async file(_name, _version, path) { return path === "paseo-plugin.json" ? "{}" : null; },
+    async file(_name, _version, path) { return path === "paseo-plugin.json" ? '{"id":"dracula"}' : null; },
     async files() { return []; },
     async provenance() { return null; },
     async tarball() { throw new Error("Not needed"); },
@@ -188,7 +188,10 @@ test("a tagged monorepo artifact is pinned, validated and built through both sub
       assert.equal(detail.icon, `${base}assets/icon.png`);
       assert.deepEqual(detail.media, [`${base}assets/demo.mp4`, `${base}assets/screen.png`]);
       const summary = index.plugins.find((item: { id: string }) => item.id === detail.id);
-      const { readme, ...expectedSummary } = detail;
+      const { readme, health, review, history, ...expectedSummary } = detail;
+      assert.equal(health.grade, "excellent");
+      assert.equal(history.length, 1);
+      assert.equal(review, undefined);
       assert.deepEqual(summary, expectedSummary);
     }
     const overview = join(registry, "plugins/acme/example.md");

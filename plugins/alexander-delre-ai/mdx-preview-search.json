@@ -1,0 +1,65 @@
+{
+  "id": "alexander-delre-ai/mdx-preview-search",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/alexander-delre-ai/paseo-md-mdx-plugin.git",
+    "commit": "a4fa29d5717f64ccb2b968ab7079dd2d8801835f"
+  },
+  "repository": {
+    "url": "https://github.com/alexander-delre-ai/paseo-md-mdx-plugin",
+    "commit": "a4fa29d5717f64ccb2b968ab7079dd2d8801835f"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-03T21:02:42Z",
+  "submittedBy": "alexander-delre-ai",
+  "publishedAt": "2026-12-03T22:01:06Z",
+  "reviewedAt": "2026-12-03T22:01:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4335",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit a4fa29d is the exact commit named in the submission."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Editor dependencies install from a committed lockfile with scripts disabled; all 22 production packages are CodeMirror and Lezer packages from the npm registry with integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no bundled, minified or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests and runs no daemon-side code."
+      },
+      {
+        "id": "execution",
+        "summary": "MDX is converted to Markdown as text; code and components in the file are never evaluated."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "File editing",
+        "summary": "Reads the Markdown or MDX file you open and saves your edits to it after a short pause.",
+        "details": "client/file-draft.ts uses the Paseo file API readText, writeText and watch for the open file only; external changes stop autosave and show a conflict."
+      },
+      {
+        "id": "cap.keyboard",
+        "label": "Keyboard shortcut",
+        "summary": "Handles Ctrl+F or Cmd+F, Enter and Escape while focus is inside the panel to drive the find bar.",
+        "details": "client/web.ts adds a capture-phase keydown listener on web that ignores keys outside the panel."
+      }
+    ]
+  }
+}

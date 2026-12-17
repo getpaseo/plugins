@@ -1,0 +1,49 @@
+{
+  "id": "younesbenallal/ctrl-tab",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/younesbenallal/paseo-ctrl-tab.git",
+    "commit": "d9d09bca4c62f67417b32888e26370359d9ff06f",
+    "tag": "v1.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/younesbenallal/paseo-ctrl-tab",
+    "commit": "d9d09bca4c62f67417b32888e26370359d9ff06f"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-11-28T11:31:01Z",
+  "submittedBy": "younesbenallal",
+  "publishedAt": "2026-11-28T12:03:07Z",
+  "reviewedAt": "2026-12-01T12:02:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3935",
+    "platforms": ["desktop", "web"],
+    "notes": [],
+    "passed": [
+      { "id": "integrity", "summary": "Reviewed tree is pinned to commit d9d09bca, which tag v1.2.0 identifies." },
+      { "id": "update-diff", "summary": "Changes since v1.1.0 hide sub-agents and background agents from the list until you open them, and update the overview to match." },
+      { "id": "dependencies", "summary": "No runtime dependencies and no build step; all packages are development-only and fixed by package-lock.json." },
+      { "id": "obfuscation", "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code." },
+      { "id": "execution", "summary": "Client only; makes no network requests, runs no subprocesses, and evaluates no generated or remote code." }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent list",
+        "summary": "Reads your agents' titles, projects, workspaces, and status to show the recent-agents list and open the one you pick.",
+        "details": "index.client.tsx calls client.paseo.agents.list(...) and listens for Ctrl+Tab keydown/keyup on window."
+      },
+      {
+        "id": "cap.local-storage",
+        "label": "Local storage",
+        "summary": "Keeps the history of agents you viewed in the app's local storage on this device.",
+        "details": "index.client.tsx reads and writes localStorage under one plugin key."
+      }
+    ]
+  }
+}

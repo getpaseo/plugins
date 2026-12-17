@@ -1,0 +1,92 @@
+{
+  "id": "codevai-cc/team-collab",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
+    "commit": "7dc17a9bb32d3fc4196204a3a92e39132aa2821f",
+    "tag": "v0.6.3"
+  },
+  "repository": {
+    "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
+    "commit": "7dc17a9bb32d3fc4196204a3a92e39132aa2821f"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-11-30T23:36:13Z",
+  "submittedBy": "goodideal",
+  "publishedAt": "2026-12-01T02:03:09Z",
+  "reviewedAt": "2026-12-15T10:10:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5723",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.6.3 tag resolves to the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "This release adds no runtime dependencies or preparation commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Sidebar dropdowns and the filter sheet now size to the sidebar bounds and scroll; layout only, with no new access, dependencies or scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Git credentials",
+        "summary": "Reads gh, tea and glab CLI logins on the daemon host, stores per-member tokens in a local secrets file, and injects the workspace owner's Git identity and tokens into agents.",
+        "details": "server/host-discovery.ts and server/secret-store.ts (<PASEO_HOME>/plugin-data/team-collab/secrets.json, mode 0600); env injection on agent.open.before in index.server.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git, related CLI commands and the Paseo CLI on the daemon host to configure worktrees, move workspaces between hosts and rename agents.",
+        "details": "execFile without a shell in server/git-configurator.ts, server/cross-host-git.ts, server/host-discovery.ts and server/triage-monitor.ts; paseo agent update in server/naming-manager.ts. Handoff summaries use git rev-parse, merge-base and diff to read committed file names."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network requests",
+        "summary": "Calls each discovered Gitea login's own server to look up the account, and downloads the public models.dev price catalog once a day to estimate usage costs.",
+        "details": "GET <tea login URL>/api/v1/user with the login's token in server/host-discovery.ts; cross-host handoff may git clone from the repository remote. server/models-dev-pricing.ts: GET https://models.dev/api.json (no credentials, no data sent, 10 s timeout, 24 h cache in plugin-data/team-collab/models-dev-cache.json) on daemon start and from the Refresh action; on by default, can be turned off or pointed at another URL in settings."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace and plugin files",
+        "summary": "Writes worktree Git config, credential helper scripts, a usage database and handoff files on the daemon host.",
+        "details": "server/git-configurator.ts, server/usage-ledger.ts (usage.sqlite), server/handoff-file-mirror.ts (.paseo/HANDOFF.md), server/cross-host-git.ts."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent and workspace control",
+        "summary": "Attributes workspaces and agents to team members (sub-agents inherit their parent agent's owner), blocks unclaimed Git commit and push approvals, and plays local sound alerts for agent events across connected hosts.",
+        "details": "server/attribution-guard.ts (parent-agent owner lookup in agent.create.before), server/triage-monitor.ts, server/sound-alert-hub.ts; tones are synthesized locally in client/sound-engine.ts."
+      },
+      {
+        "id": "cap.naming",
+        "label": "Automatic naming",
+        "summary": "When naming is turned on in settings (off by default), sends the task prompt, project, branch and owner to a background agent on your configured model and renames the workspace or agent from its answer; titles the user typed are kept, but a title that only repeats the prompt is renamed.",
+        "details": "server/naming-manager.ts launches a background naming agent and retries with JSON text for providers that reject structured output. It archives the naming agent and its transient workspace when applicable. Manual rename commands and the batch rename bar run on request."
+      }
+    ]
+  }
+}

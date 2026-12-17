@@ -1,0 +1,42 @@
+{
+  "id": "jjayjackie/session-manager",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jjayjackie/SessionManager.git",
+    "commit": "c15d68d1f12eadda2a60ee3cf6ee97cc4ad5007b"
+  },
+  "repository": {
+    "url": "https://github.com/jjayjackie/SessionManager",
+    "commit": "c15d68d1f12eadda2a60ee3cf6ee97cc4ad5007b"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-11-16T16:01:27Z",
+  "submittedBy": "jjayjackie",
+  "publishedAt": "2026-11-18T08:04:32Z",
+  "reviewedAt": "2026-12-06T00:10:34Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4604",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the exact reviewed source commit."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Session data",
+        "summary": "Reads local provider sessions and usage, and writes session trash and extension configuration on the host."
+      },
+      {
+        "id": "cap.session-management",
+        "label": "Archived agents",
+        "summary": "Uses Paseo’s daemon to delete selected archived agents and optionally moves their linked provider sessions to recoverable trash."
+      }
+    ]
+  }
+}

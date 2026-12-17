@@ -1,0 +1,16 @@
+{
+  "issue": 5121,
+  "title": "Context Slicer (sync-ctx)",
+  "submittedBy": "altiaki257-hue",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/altiaki257-hue/sync-ctx",
+    "ref": "main",
+    "pluginPath": "plugin"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "utils"
+  ]
+}

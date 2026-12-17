@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/edynasty/paseo-agy-auto-compact.git",
-    "commit": "4f966416a396fd40b58981adb20fa6452f06239d",
-    "tag": "v0.1.1"
+    "commit": "c49ab24f89ddc3dc9418fd679b88bcf07d9884c7",
+    "tag": "v0.1.2"
   },
   "repository": {
     "url": "https://github.com/edynasty/paseo-agy-auto-compact",
-    "commit": "4f966416a396fd40b58981adb20fa6452f06239d"
+    "commit": "c49ab24f89ddc3dc9418fd679b88bcf07d9884c7"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-03T15:37:42Z",
   "submittedBy": "edynasty",
   "publishedAt": "2026-12-03T18:01:16Z",
-  "reviewedAt": "2026-12-05T14:09:41Z",
+  "reviewedAt": "2026-12-17T16:03:39Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4511",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6195",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both release tags resolve to the compared registry pins."
+        "summary": "The v0.1.2 tag resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "There are no runtime dependencies or manifest preparation commands."
+        "summary": "There are no runtime dependencies or preparation commands; the lockfile only changes the package version."
       },
       {
-        "id": "scope",
-        "summary": "The brake checks the owning session and skips AGY internal subagent transcripts."
+        "id": "changes",
+        "summary": "Adds a native AGY compaction threshold, separate brake and compaction cooldowns, stale-file cleanup, log rotation and hooks.json symlink handling.",
+        "details": "Compared v0.1.1 and v0.1.2: server/auto-compact.ts, server/config.ts, server/status.ts and scripts/agy-pre-invocation-brake.mjs. File writes stay inside the plugin data folder, apart from the existing opt-in hooks.json install."
       }
     ],
     "capabilities": [
@@ -49,6 +50,12 @@
         "label": "Settings and composer",
         "summary": "Adds a Context limits settings screen, a Command Center item and a threshold picker in the composer.",
         "details": "index.client.tsx registers addSettingsScreen, addComposerItem and addCommandCenterItem."
+      },
+      {
+        "id": "cap.env",
+        "label": "Launch environment",
+        "summary": "Sets AGY_CLI_AUTO_COMPACT_OVERRIDE on Antigravity agents when they open so AGY compacts natively at your threshold.",
+        "details": "server/auto-compact.ts handleAgentOpenBefore (agent.open.before) adds only that env var for provider \"antigravity\", after server/status.ts detectAgyVersion runs `agy --version` (execFileSync, 1.5 s timeout, no shell) to check for AGY 1.5.32 or newer."
       },
       {
         "id": "cap.agents",

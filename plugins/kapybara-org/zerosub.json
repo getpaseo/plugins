@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.36.0",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.36.0.tgz",
-    "integrity": "sha512-Tnx2PW/+m8uSxPD2nZucH0KEt7FpEVgwwdfcUTI0KsAX0FgPq6S2+aCg0LBaKkaosWdcQz7RfZ7jUNaQnqnuPg=="
+    "version": "1.38.1",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.38.1.tgz",
+    "integrity": "sha512-zkwdNddIAdQMdQ9UFlASZszRp5pcq0g8Lo0UQPEbsrWQFMbYzZ4WIQXdMaIu8ZcBX+jk6RMvs9GAUeHniJFIAA=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-16T18:06:41Z",
+  "reviewedAt": "2026-12-17T00:50:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6043",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6068",
     "platforms": [
       "desktop",
       "web",
@@ -38,7 +38,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash for 1.36.0 and npm's published value."
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash for 1.38.1 and npm's published value."
       },
       {
         "id": "dependencies",
@@ -46,7 +46,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.36.0 skips account routing for sandboxed provider sessions, stops using a Codex API-key login to take over from a ChatGPT account, and refines fork permission modes, without new network destinations or process access."
+        "summary": "Versions 1.37 to 1.38.1 add an optional Antigravity gateway API key, an account order setting and clearer sign-in and removal flows, using the same local files, CLI processes and endpoints the plugin already disclosed."
       }
     ],
     "capabilities": []

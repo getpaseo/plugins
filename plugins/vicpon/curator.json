@@ -1,0 +1,66 @@
+{
+  "id": "vicpon/curator",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/vicpon/paseo-curator.git",
+    "commit": "5068622f0b3a20256e65b2b6322c6dd641a88b34"
+  },
+  "repository": {
+    "url": "https://github.com/vicpon/paseo-curator",
+    "commit": "5068622f0b3a20256e65b2b6322c6dd641a88b34"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-17T02:07:53Z",
+  "submittedBy": "vicpon",
+  "publishedAt": "2026-12-17T02:07:53Z",
+  "reviewedAt": "2026-12-17T02:07:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/2805",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the exact reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Build runs npm ci --omit=dev --ignore-scripts; lockfile resolves only to registry.npmjs.org (735 entries)."
+      },
+      {
+        "id": "network",
+        "summary": "No direct network requests, subprocesses, eval or dynamic code in the plugin source."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation."
+      },
+      {
+        "id": "reviewer-confinement",
+        "summary": "The background reviewer is launched with a native submission-only tool allowlist and skipped if that policy cannot be verified."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.provider-data",
+        "label": "Sends completed turns to an agent provider",
+        "summary": "Sends a bounded excerpt of completed agent turns and skill text to the Claude provider for background review.",
+        "details": "server/paseo-adapter.ts creates a background child agent through the Paseo SDK; the overview discloses that excerpts can contain sensitive content."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Skill files",
+        "summary": "Creates, patches and archives skills under ~/.agents/skills and keeps a local SQLite queue.",
+        "details": "server/skill-files.ts and server/skill-manager.ts confine writes to the skill root with path and symlink-escape checks; state is in ~/.paseo/plugins/curator/curator.sqlite."
+      }
+    ]
+  }
+}

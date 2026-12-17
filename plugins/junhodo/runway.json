@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/junhodo/paseo-runway.git",
-    "commit": "78a2a55a75ea8f6f9b0e054388e81bf67204bc3a"
+    "commit": "fbc8c570f6bff7e784b4172c584a5fb8fc58e9b2"
   },
   "repository": {
     "url": "https://github.com/junhodo/paseo-runway",
-    "commit": "78a2a55a75ea8f6f9b0e054388e81bf67204bc3a"
+    "commit": "fbc8c570f6bff7e784b4172c584a5fb8fc58e9b2"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-16T10:01:37Z",
   "submittedBy": "junhodo",
   "publishedAt": "2026-12-16T10:01:37Z",
-  "reviewedAt": "2026-12-16T10:01:37Z",
+  "reviewedAt": "2026-12-17T06:02:35Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5995",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6109",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +36,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 78a2a55 exists in junhodo/paseo-runway and the tree was read at that commit."
+        "summary": "Pinned commit fbc8c57 (tag v0.2.0) exists in junhodo/paseo-runway and the tree was read at that commit."
       },
       {
         "id": "dependencies",
@@ -69,6 +69,12 @@
         "label": "Sidebar selection",
         "summary": "On first load on desktop and web, makes Runway the sidebar unless another plugin's view is chosen.",
         "details": "index.client.tsx sets localStorage sidebar.view once, guarded by a marker key, then reloads the app."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Optional Claude summaries",
+        "summary": "When the user turns on task summaries, runs the local claude CLI to write a one-line summary of a session.",
+        "details": "server/task-summary.ts spawns claude -p --model haiku with no shell, tools disabled, --strict-mcp-config and --no-session-persistence; it reads only apiKeyHelper and env from ~/.claude/settings.json, sends the first request and last 8 messages clipped, and stores summaries in $PASEO_HOME/plugin-data/paseo-runway/task-summaries.json. Off by default."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "72bb990704ac5e3b0668869ae9439228455a3a77",
-    "tag": "v0.18.2"
+    "commit": "26f1cba5112829d0c0e5e21be50c4e462cc6d1b7",
+    "tag": "v0.19.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "72bb990704ac5e3b0668869ae9439228455a3a77"
+    "commit": "26f1cba5112829d0c0e5e21be50c4e462cc6d1b7"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
-  "reviewedAt": "2026-12-15T04:02:35Z",
+  "reviewedAt": "2026-12-17T16:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5628",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6200",
     "platforms": [
       "desktop",
       "web",
@@ -34,16 +34,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.18.2 resolves to the reviewed commit 72bb990, a descendant of the previous pin."
+        "summary": "Tag v0.19.0 resolves to the reviewed commit 26f1cba, a descendant of the previous pin."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no runtime dependencies or preparation commands; the lockfile only moves development dependencies."
+        "summary": "No runtime dependencies or preparation commands; the lockfile diff touches development dependencies only."
       },
       {
         "id": "changes",
-        "summary": "The update adds branch focus, pin groups, closed-session grouping and terminal rows; server changes narrow access.",
-        "details": "server/agent.ts now reads agent info through the plugin SDK (paseo.agents.ref().refresh) and only inspects background work when the requested host is the plugin's own; server/retitle.ts reads config through paseo.config.get instead of reading ~/.paseo/config.json; server/sidebar-state.ts gains a state-change action. No network, subprocess or eval code was added in client/ or shared/."
+        "summary": "Adds a Mark workspace as unread action and a setting to stop grouping closed children; visibility-based polling pause.",
+        "details": "server/agent.ts adds a workspace.mark-unread RPC that calls the local daemon client markWorkspaceUnread for the plugin host only; client changes are UI, settings and polling pause. No network, subprocess or eval code was added."
       }
     ],
     "capabilities": [
@@ -56,8 +56,8 @@
       {
         "id": "cap.daemon",
         "label": "Local daemon connection",
-        "summary": "Opens one connection to the Paseo daemon it runs in for unread marks, renames, project removal, sub-agent lists and heartbeat details.",
-        "details": "server/core/local-daemon.ts loads Paseo's own daemon client from the host installation and its local credential; server/agent.ts and server/project.ts call clearAgentAttention, updateAgent, removeProject, listProviderSubagents, fetchAgent and scheduleInspect only when the requested host ID matches this daemon."
+        "summary": "Opens one connection to the Paseo daemon it runs in for read and unread marks, renames, project removal, sub-agent lists and heartbeat details.",
+        "details": "server/core/local-daemon.ts loads Paseo's own daemon client from the host installation and its local credential; server/agent.ts and server/project.ts call clearAgentAttention, markWorkspaceUnread, updateAgent, removeProject, listProviderSubagents, fetchAgent and scheduleInspect only when the requested host ID matches this daemon."
       },
       {
         "id": "cap.subprocesses",

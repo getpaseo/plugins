@@ -1,0 +1,66 @@
+{
+  "id": "hansnow/visual-replies",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-visual-replies",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/paseo-visual-replies/-/paseo-visual-replies-0.1.0.tgz",
+    "integrity": "sha512-Fqp0pGif66ZixhRHCcX2wwxfi37KtDNUJG6dpyWeUpBvTBb1rULQVnsfggw+NQaLyOyUdo7Uni0fyzYJ2LImQQ=="
+  },
+  "repository": {
+    "url": "https://github.com/hansnow/paseo-visual-replies"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-17T04:00:59Z",
+  "submittedBy": "hansnow",
+  "publishedAt": "2026-12-17T04:00:59Z",
+  "reviewedAt": "2026-12-17T04:00:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6084",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Published tarball matches the pinned npm SHA-512 integrity hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install scripts; devDependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source, no obfuscation or bundled code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Launches a local headless Chrome/Chromium to check and screenshot rendered HTML.",
+        "details": "server/headless-chrome.ts spawns the configured or detected browser executable with a temporary profile, no shell, routed through a local SOCKS5 proxy (server/public-proxy.ts) that blocks private and loopback addresses."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores rendered documents and previews under ~/.paseo-visual-replies and inlines local images referenced by rendered HTML.",
+        "details": "server/render-store.ts writes under ~/.paseo-visual-replies, prunes stale entries there, and reads referenced image files only after a magic-byte check and size limits."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local server",
+        "summary": "Runs a loopback-only MCP server protected by a random bearer token; rendered HTML may load scripts from a short list of HTTPS CDNs.",
+        "details": "server/mcp-http.ts listens on 127.0.0.1 with a secret token and rejects requests carrying an Origin header; shared/theme.ts lists the allowed CDN origins."
+      }
+    ]
+  }
+}

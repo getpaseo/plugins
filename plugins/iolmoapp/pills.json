@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/pills.git",
-    "commit": "3703b8efeb5c0795409cc08d027e6a49d6a84586"
+    "commit": "e97788c38cabd5aae1285315b565af5259c9318f"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/pills",
-    "commit": "3703b8efeb5c0795409cc08d027e6a49d6a84586"
+    "commit": "e97788c38cabd5aae1285315b565af5259c9318f"
   },
   "categories": [
     "utils",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-16T00:02:58Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T00:02:58Z",
-  "reviewedAt": "2026-12-17T02:04:43Z",
+  "reviewedAt": "2026-12-17T10:02:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6078",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6147",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins the exact reviewed Git commit 3703b8efeb5c."
+        "summary": "Record pins the exact reviewed Git commit e97788c38cab (tag v1.2.2)."
       },
       {
         "id": "obfuscation",
@@ -39,16 +39,12 @@
       },
       {
         "id": "install",
-        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile is unchanged apart from the version."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with v1.1.0, changes add New tab menu (+) visibility and ordering, a settings section, a screenshot and docs; no network, process or eval use."
+        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile changes only the version."
       },
       {
         "id": "changes",
-        "summary": "v1.2.0 to v1.2.1 only restyles the Settings toggle and row opacity; no dependency, network, subprocess or eval changes.",
-        "details": "Diffed both trees. client/toggle-switch.tsx now sizes the switch by platform and derives an off-track colour from theme colours; client/settings-screen.tsx restructures row layout; package.json, lockfile and server/assets.ts change only the version string."
+        "summary": "v1.2.1 to v1.2.2 extends New tab visibility and ordering to the blank New tab page; no dependency, network, subprocess or eval changes.",
+        "details": "Diffed both trees. client/pill-controller.ts adds controllers for workspace-new-tab-launchers and workspace-new-tab-archived-group; client/web.ts adds applyWebNewTabPanels (display/order styles on matching data-testid elements); the rest is docs, hint copy and version strings."
       }
     ],
     "capabilities": [

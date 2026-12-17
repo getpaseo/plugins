@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0",
-    "tag": "discord-rich-presence-v0.4.1",
+    "commit": "998ac06787b392ee42066ea0940b21550d54a58b",
+    "tag": "discord-rich-presence-v0.5.0",
     "pluginPath": "plugins/discord-rich-presence"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0"
+    "commit": "998ac06787b392ee42066ea0940b21550d54a58b"
   },
   "categories": [
     "extras"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-11",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-09-11",
-  "reviewedAt": "2026-12-03T18:01:49Z",
+  "reviewedAt": "2026-12-15T02:03:59Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/sleeyax/paseo-plugins/41ff25de85931953ace4daa1a7923e20823514c5/plugins/discord-rich-presence/docs/screenshots/presence2.png",
@@ -28,16 +28,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4318",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5605",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 11762f85, which tag discord-rich-presence-v0.4.1 identifies."
+        "summary": "Reviewed tree is pinned to commit 998ac067, which tag discord-rich-presence-v0.5.0 identifies."
       },
       {
         "id": "update-diff",
-        "summary": "Compared with v0.4.0: the daemon connection now uses a small built-in websocket client instead of @getpaseo/client; Discord behavior is unchanged."
+        "summary": "Compared with v0.4.1: the daemon connection can now sign in with the daemon's local credential, per-project levels are keyed by project key, and a listing icon was added."
       },
       {
         "id": "dependencies",
@@ -62,8 +62,8 @@
       {
         "id": "cap.credentials",
         "label": "Daemon connection",
-        "summary": "Opens its own connection to the Paseo daemon, using the daemon password from the environment when set.",
-        "details": "server/daemon.ts reads PASEO_HOST/PASEO_LISTEN, $PASEO_HOME/paseo.pid and the daemon config to find the address, and PASEO_PASSWORD for the password, then server/paseo-socket.ts sends it in the hello of its own WebSocket connection to that daemon address only."
+        "summary": "Opens its own connection to the Paseo daemon, signing in with the daemon's local credential file or the daemon password from the environment.",
+        "details": "server/daemon.ts resolveAuth reads $PASEO_HOME/paseo.pid and, only when the selected daemon address equals the pid-file address (shared/daemon-url.ts isPidFileDaemon), reads $PASEO_HOME/local-credential (43-char base64url token); otherwise it falls back to PASEO_PASSWORD. The token or password goes only in the hello of its WebSocket connection to that daemon address (server/paseo-socket.ts)."
       },
       {
         "id": "cap.workspaces",
@@ -75,7 +75,7 @@
         "id": "cap.settings",
         "label": "Plugin settings",
         "summary": "Saves the on/off switch, detail levels, per-project levels and Discord application ID in host plugin settings.",
-        "details": "shared/settings.ts defines the settings document; per-project levels are keyed by project path."
+        "details": "shared/settings.ts defines the settings document (version 2); per-project levels are keyed by project key, with root-path entries from version 1 moved to keys by the settings screen."
       }
     ]
   }

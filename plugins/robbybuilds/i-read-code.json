@@ -1,0 +1,58 @@
+{
+  "id": "robbybuilds/i-read-code",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/robbybuilds/i-read-code.git",
+    "commit": "950176844ea671585f7ae53c2fe16bdbc2d3e75e"
+  },
+  "repository": {
+    "url": "https://github.com/robbybuilds/i-read-code",
+    "commit": "950176844ea671585f7ae53c2fe16bdbc2d3e75e"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-04T12:40:28Z",
+  "submittedBy": "robbybuilds",
+  "publishedAt": "2026-12-06T02:04:43Z",
+  "reviewedAt": "2026-12-06T02:04:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4458",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The artifact is pinned to the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installation needs no runtime dependencies or preparation commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The Paseo runtime is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Assistant replies",
+        "summary": "Formats assistant replies on your device and lets you switch back to the original text.",
+        "details": "index.client.tsx registers an assistant_message timeline transformer. client/message-view.tsx renders the result with local styles and the host Markdown component."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies the original reply when you select Copy."
+      },
+      {
+        "id": "cap.links",
+        "label": "External links",
+        "summary": "Opens an HTTP or HTTPS link in your browser when you select it."
+      }
+    ]
+  }
+}

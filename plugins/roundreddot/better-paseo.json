@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/RoundRedDot/better-paseo.git",
-    "commit": "f0b9e27467cde184cc67ecfa31747f6250eaf6d3"
+    "commit": "e67ea3fd403801cae20b6fe844edae0707ef8762",
+    "tag": "1.9.0"
   },
   "repository": {
     "url": "https://github.com/RoundRedDot/better-paseo",
-    "commit": "f0b9e27467cde184cc67ecfa31747f6250eaf6d3"
+    "commit": "e67ea3fd403801cae20b6fe844edae0707ef8762"
   },
   "categories": [
     "utils"
@@ -15,7 +16,7 @@
   "submittedAt": "2026-10-19T08:37:12Z",
   "submittedBy": "RRD-dev",
   "publishedAt": "2026-10-19T08:39:57Z",
-  "reviewedAt": "2026-12-03T04:10:26Z",
+  "reviewedAt": "2026-12-14T02:00:52Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@632b2cc8d520e2bd77ef9b5694eb68e5316bb297/promo-v18/promo-v18-cover-en.png",
@@ -30,7 +31,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4201",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5595",
     "platforms": [
       "desktop",
       "web",
@@ -41,11 +42,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag 1.8.1 resolves to the pinned commit f0b9e27, which descends from the previous pin e1c0c35 (tag 1.8.0)."
+        "summary": "Tag 1.9.0 resolves to the pinned commit e67ea3f, which descends from the previous pin 6ce8e6b."
       },
       {
         "id": "dependencies",
-        "summary": "The build still runs npm ci --omit=dev and the bundled client build script; the lockfile changes only the plugin's own version."
+        "summary": "The build still runs npm ci --omit=dev and the bundled client build script; the lockfile changes only the plugin’s own version."
       },
       {
         "id": "obfuscation",
@@ -53,7 +54,11 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.8.1 adds linked-file previews and workspace restore in Tasks, more translation and copy actions, and new Antigravity, Codex and Oh My Pi cards, with no new network destinations."
+        "summary": "Version 1.9.0 adds a multi-host Tasks board with synced host colors, conversation preview, a sidebar lane shortcut, more editors (Vim/Neovim in a terminal), Windows path handling and Windows agent-update checks, with no new dependencies."
+      },
+      {
+        "id": "locked-install",
+        "summary": "Preparation installs locked production packages with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -66,7 +71,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs the Paseo CLI to stop and unarchive agents and opens files in the system app, browser or chosen editor without a shell.",
+        "summary": "Runs the Paseo CLI to stop and unarchive agents and opens files in the system app, browser or chosen editor, including a terminal editor, without a shell.",
         "details": "server/open-process.ts (on macOS, a file with no default app is revealed with open -R), server/editor-target.ts, server/open-terminal.ts, server/tasks/codex-thread-reader.ts, server/tasks/register.ts."
       },
       {
@@ -85,13 +90,19 @@
         "id": "cap.filesystem",
         "label": "Files on the daemon host",
         "summary": "Reads files you preview or open and agent session files for token counts, and stores its state under plugin-data/better-paseo.",
-        "details": "Image previews up to 3 MB and text up to 1 MB; network shares and device paths are refused."
+        "details": "Automatic image previews and file-size checks use workspace-contained paths. Explicit file actions can look in nearby directories and registered projects."
       },
       {
         "id": "cap.agents",
         "label": "Helper agents",
         "summary": "Generates task titles with a short-lived helper agent when you ask or turn on automatic titles.",
         "details": "The helper runs in a background workspace in the plugin data folder and is deleted afterward."
+      },
+      {
+        "id": "cap.session-files",
+        "label": "Reads agent session files",
+        "summary": "Reads Claude Code, Codex, Oh My Pi and Pi session files on the daemon host to show which model and thinking level a past reply used.",
+        "details": "server/session-turn-models.ts reads only the session file matching the displayed agent and returns the matching metadata to the connected client; also allows previewing Paseo's own paseo-attachments images in index.server.ts."
       }
     ]
   }

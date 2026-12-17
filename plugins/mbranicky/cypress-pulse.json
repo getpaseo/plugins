@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-cypress-pulse",
-    "version": "1.4.4",
-    "resolved": "https://registry.npmjs.org/paseo-cypress-pulse/-/paseo-cypress-pulse-1.4.4.tgz",
-    "integrity": "sha512-scBUFcJvw1cP6j3Y/Va3ozzyj0lkGJFhBCrzQEkdX438c3hi82YpzebaxEelKh6jB6Gg0q1Y0eC+AbFNeNXCSg=="
+    "version": "1.5.0",
+    "resolved": "https://registry.npmjs.org/paseo-cypress-pulse/-/paseo-cypress-pulse-1.5.0.tgz",
+    "integrity": "sha512-/k/wBMdxgN7AyJ7iJafLys9zaReMxtwjwYppEyGnSURccCv8GWYyFSzF3NTk0zqQAAs4s9ez2hUDJl/ycSuGbQ=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/cypress-pulse",
-    "commit": "bfb1ac0b4a98f7102531da1a787f72c821494936"
+    "commit": "6ade2224ff4fee03c67ef12218ffb7af5fa8fa95"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-10-16T13:58:05Z",
   "submittedBy": "mbranicky-doxee",
   "publishedAt": "2026-10-16T16:17:37Z",
-  "reviewedAt": "2026-12-05T22:06:22Z",
+  "reviewedAt": "2026-12-15T16:01:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4471",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5809",
     "platforms": [
       "desktop",
       "web",
@@ -37,7 +37,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.4.4 limits compatibility to Paseo 0.18.x and 0.19.x and updates documentation and version stamps."
+        "summary": "Version 1.5.0 adds failed-spec rerun, run comparison, failure reports, syntax highlighting and batch plans; the dependency tree and install scripts are unchanged."
       },
       {
         "id": "dependencies",
@@ -52,14 +52,14 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs Cypress for agent-launched batch runs and queries local Cypress sessions, the paseo CLI and ps.",
-        "details": "spawn(node, [cypress cli, \"run\", ...]) in server/cli.mjs; Cypress tap via execFile in server/tap.mjs; paseo plugin ls in server/runtime.ts; ps -o lstart in server/store.mjs. No shell."
+        "summary": "Runs Cypress for agent-launched batch runs and for failed-spec reruns you confirm, and queries local Cypress sessions, the paseo CLI and ps.",
+        "details": "spawn(node, [cypress cli, \"run\", ...]) in server/cli.mjs; confirmed rerun via spawn(\"node\", [helper, ...]) without a shell in server/rerun.mjs; Cypress tap via execFile in server/tap.mjs; paseo plugin ls in server/runtime.ts; ps -o lstart in server/store.mjs."
       },
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Keeps run history in its own state folder and reads spec files, screenshots and videos inside the workspace for previews.",
-        "details": "State directory and helper copies in server/environment.mjs and server/runtime.ts; workspace reads in server/test-source.mjs and server/handlers.ts."
+        "summary": "Keeps run history and batch plans in its own state folder and reads spec files, screenshots and videos inside the workspace for previews.",
+        "details": "State directory and helper copies in server/environment.mjs and server/runtime.ts; batch plan files in server/batch.mjs; workspace reads in server/test-source.mjs and server/handlers.ts."
       },
       {
         "id": "cap.skills",

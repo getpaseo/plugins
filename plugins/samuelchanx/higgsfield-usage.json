@@ -1,0 +1,49 @@
+{
+  "id": "samuelchanx/higgsfield-usage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/samuelchanx/paseo-higgsfield-usage.git",
+    "commit": "1e059e0e064cd82297f606d4eeb36ffe5f362093"
+  },
+  "repository": {
+    "url": "https://github.com/samuelchanx/paseo-higgsfield-usage",
+    "commit": "1e059e0e064cd82297f606d4eeb36ffe5f362093"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "submittedAt": "2026-12-07T14:01:14Z",
+  "submittedBy": "samuelchanx",
+  "publishedAt": "2026-12-07T14:01:14Z",
+  "reviewedAt": "2026-12-07T14:01:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4821",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the exact Git commit pinned in the listing."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin declares no preparation commands or installed runtime dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Higgsfield CLI",
+        "summary": "Runs the installed Higgsfield CLI to get the signed-in account’s credits and plan.",
+        "details": "server/usage.ts uses execFile with fixed arguments and a 15-second timeout."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Higgsfield sign-in",
+        "summary": "Checks for a local Higgsfield login and displays the account email returned by the CLI."
+      }
+    ]
+  }
+}

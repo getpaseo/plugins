@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "11a9042ea5ea22c88008a2a6fb04607787d43e8a",
-    "tag": "v0.13.0"
+    "commit": "f44eb0b61283b0598bb6b95917708f4a8bd2953a"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "11a9042ea5ea22c88008a2a6fb04607787d43e8a"
+    "commit": "f44eb0b61283b0598bb6b95917708f4a8bd2953a"
   },
   "categories": [
     "sidebar",
@@ -19,10 +18,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-05T06:05:28Z",
+  "reviewedAt": "2026-12-16T14:08:49Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6018",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,20 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.13.0 matches the reviewed commit."
+        "summary": "Pinned commit f44eb0b is the commit behind the v0.40.0 release the author submitted; it descends from the previous pin f26216f."
       },
       {
         "id": "dependencies",
-        "summary": "This release requires no installed dependencies or preparation commands."
+        "summary": "This release requires no installed dependencies or preparation commands, and the lockfile changes only the version."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.39.0 to v0.40.0 reworks the Agent Teams map cards, creation stages and proposal-review scrolling; it adds no network access, dependencies, environment or credential reads.",
+        "details": "Compared v0.29.0 and v0.34.0 (359 files, mostly tests, docs screenshots and client UI). The manifest is unchanged. New server code is server/team/attachments.ts, ledger.ts and compaction.ts plus changes to operations.ts, store.ts and tools.ts; a search of the changed client, server and shared code found no fetch, child process, eval, environment or credential access."
+      },
+      {
+        "id": "update-scope",
+        "summary": "The full v0.39.0..v0.40.0 diff is client UI, strings, tests and docs; package.json and the lockfile differ only in the version and the diff adds no network, subprocess, eval or storage calls."
       }
     ],
     "capabilities": [
@@ -54,19 +63,40 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs provider CLIs for the toolbox, Git for badges and worktree checks, and Paseo for confirmed deletes."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Account data",
-        "summary": "Reads credentials for additional accounts and sends Claude OAuth tokens to Anthropic’s usage endpoint."
+        "summary": "Runs Git for badges and worktree checks and the Paseo CLI for confirmed deletes and stopping team agents."
       },
       {
         "id": "cap.agents",
         "label": "Agent conversations",
         "summary": "Reads agent timelines and sends messages or permission decisions you choose in Panes."
+      },
+      {
+        "id": "cap.restore",
+        "label": "Archived sessions",
+        "summary": "Lists archived sessions on connected hosts and reloads a session when you choose Restore."
+      },
+      {
+        "id": "cap.session-groups",
+        "label": "Session groups",
+        "summary": "Stores group names and session references with sidebar preferences on the daemon."
+      },
+      {
+        "id": "cap.row-preferences",
+        "label": "Sidebar preferences",
+        "summary": "Stores folded and manually opened row keys in browser or desktop local storage."
+      },
+      {
+        "id": "cap.teams",
+        "label": "Agent teams",
+        "summary": "After you approve a team, creates agent sessions and Git worktrees for its roles, archives sessions when the team closes or you archive it from the sidebar, and can clean up its own clean, merged worktrees when you ask.",
+        "details": "server/team/operations.ts and sessions.ts call the Paseo SDK; sessions.ts runs the paseo CLI (inspect, stop) by argv with no shell; cleanup.ts runs read-only git commands and fails closed on unknown state."
+      },
+      {
+        "id": "cap.goal-images",
+        "label": "Team goal images",
+        "summary": "Stores images you attach to a team goal in a private folder beside the host team records and shows them to the team agents.",
+        "details": "server/team/attachments.ts writes validated png/jpeg/webp/gif files with mode 0600 under <team store dir>/attachments/<teamId>, rejects paths outside that directory, and deletes only that directory when the team is deleted."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4530"
+    ]
   }
 }

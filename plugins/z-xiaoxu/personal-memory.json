@@ -1,0 +1,67 @@
+{
+  "id": "z-xiaoxu/personal-memory",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/z-xiaoxu/paseo-personal-memory.git",
+    "commit": "913c9d3b2f738f47771884f0f2f272ecb77528db"
+  },
+  "repository": {
+    "url": "https://github.com/z-xiaoxu/paseo-personal-memory",
+    "commit": "913c9d3b2f738f47771884f0f2f272ecb77528db"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T04:02:31Z",
+  "submittedBy": "z-xiaoxu",
+  "publishedAt": "2026-12-15T04:02:31Z",
+  "reviewedAt": "2026-12-15T04:02:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5638",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Listing pins the exact reviewed Git commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step; no runtime dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores memory as private files under ~/.personal-memory (or PMEM_HOME).",
+        "details": "server/core/private-files.ts and store.ts write 0600 files in a 0700 directory and delete only plugin-owned files."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local network",
+        "summary": "Optional extractor requests go only to a loopback address you configure.",
+        "details": "server/core/safety.ts parseLocalLoopbackEndpoint rejects non-loopback hosts; server/service/extractor.ts posts with node:http(s) to that pinned address."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Runs scheduled compaction prompts through the Paseo agent provider you select.",
+        "details": "server/service/scheduler.ts uses paseo agent APIs with cwd os.homedir()."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "andsens/pinboard",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/andsens/pinboard.git",
+    "commit": "e2eb1cbd53351f65e1e8cd195721e0566494405b",
+    "pluginPath": "paseo"
+  },
+  "repository": {
+    "url": "https://github.com/andsens/pinboard",
+    "commit": "e2eb1cbd53351f65e1e8cd195721e0566494405b"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-06T12:09:09Z",
+  "submittedBy": "andsens",
+  "publishedAt": "2026-12-06T12:09:09Z",
+  "reviewedAt": "2026-12-06T12:09:09Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/andsens/pinboard/e2eb1cbd53351f65e1e8cd195721e0566494405b/docs/images/paseo-dark.png",
+      "https://raw.githubusercontent.com/andsens/pinboard/e2eb1cbd53351f65e1e8cd195721e0566494405b/docs/images/paseo-light.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4634",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The registry pins the exact Git tree and plugin directory inspected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has development dependencies only and declares no installation or build command."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Board files and images",
+        "summary": "Stores pins and answers locally and copies image attachments from paths provided by the agent."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Queued answers",
+        "summary": "Sends your queued answers to the owning agent and its configured provider when the agent is idle."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Paseo CLI",
+        "summary": "Runs the local Paseo CLI to keep the board ownership label in sync."
+      }
+    ]
+  }
+}

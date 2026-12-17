@@ -1,0 +1,55 @@
+{
+  "id": "kueronya/frost-and-snow-dust",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust.git",
+    "commit": "acc506117b2bed1c2662946855200e2b6255c110"
+  },
+  "repository": {
+    "url": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust",
+    "commit": "acc506117b2bed1c2662946855200e2b6255c110"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-09T14:08:43Z",
+  "submittedBy": "kueronya",
+  "publishedAt": "2026-12-09T14:08:43Z",
+  "reviewedAt": "2026-12-15T02:20:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5596",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit acc5061 exists on the remote and descends from the previous pin cb1e9c1."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The lockfile is unchanged and the packages are development-only; no install scripts run for users."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript."
+      },
+      {
+        "id": "changes",
+        "summary": "Only the manifest description and the first paragraph of OVERVIEW.md changed; no code, dependency or asset changes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.dom",
+        "label": "Composer styling",
+        "summary": "Adds a stylesheet and decorative elements around the inline composer in the web and desktop apps.",
+        "details": "client/web.ts creates a style element and snow layers and observes the page and workspace layout to find the composer. It reads the host ID and workspace layout through the Paseo client API. It makes no network requests and no filesystem calls."
+      }
+    ]
+  }
+}

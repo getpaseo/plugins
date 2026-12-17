@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@jozuas/better-diff",
-    "version": "1.0.1",
-    "resolved": "https://registry.npmjs.org/@jozuas/better-diff/-/better-diff-1.0.1.tgz",
-    "integrity": "sha512-DrYvkJ4ibElNny1ojvD+EegDSIvngRJZK5T5KMoGiY94W5ci+toUvMPn08e6vNXy4K50k4uMSu64Ct2pLz3EiQ=="
+    "version": "2.0.1",
+    "resolved": "https://registry.npmjs.org/@jozuas/better-diff/-/better-diff-2.0.1.tgz",
+    "integrity": "sha512-KfX4avxT4EikNXXMy9GKlv3tLUgK7EYJmwjXYx7bHFfw+/15ToB6MqtXv5SvrkHtpuDqWjcWAG97ljX1N77/Hw=="
   },
   "repository": {
     "url": "https://github.com/jozuas/better-diff"
@@ -16,5 +16,26 @@
   "submittedAt": "2026-11-20T20:37:38Z",
   "submittedBy": "jozuas",
   "publishedAt": "2026-11-21T12:02:41Z",
-  "reviewedAt": "2026-11-21T12:02:41Z"
+  "reviewedAt": "2026-12-10T21:03:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5262",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+      },
+      {
+        "id": "changes",
+        "summary": "2.0.1 changes only docs, screenshots, icon and listing text; the code is identical to 2.0.0."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected."
+      }
+    ],
+    "capabilities": []
+  }
 }

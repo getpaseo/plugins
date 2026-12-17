@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-todo.git",
-    "commit": "1246de8d34de606e730169a15ab09f386c4f86bc",
-    "tag": "v0.5.0"
+    "commit": "3607f374dc3f873d4843ccf5617602a89d6244fe",
+    "tag": "v0.6.1"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-todo",
-    "commit": "1246de8d34de606e730169a15ab09f386c4f86bc"
+    "commit": "3607f374dc3f873d4843ccf5617602a89d6244fe"
   },
   "categories": [
     "sidebar",
@@ -17,10 +17,11 @@
   "submittedAt": "2026-11-16T12:56:20Z",
   "submittedBy": "versun",
   "publishedAt": "2026-11-16T13:01:30Z",
-  "reviewedAt": "2026-12-05T06:08:53Z",
+  "reviewedAt": "2026-12-15T16:04:45Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5813",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.5.0 matches the reviewed Git commit."
+        "summary": "Tag v0.6.1 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or preparation commands were added."
+        "summary": "The plugin declares no installed runtime dependencies or preparation commands."
+      },
+      {
+        "id": "update",
+        "summary": "Starts the reminder scanner when the plugin loads and caches known project paths so reminders fire after a daemon restart.",
+        "details": "server/reminders.ts adds a targets.json cache written beside the reminder state; index.server.ts registers observation hooks only to capture the daemon API. No new network or process access."
       }
     ],
     "capabilities": [
@@ -49,7 +55,6 @@
         "label": "Reminders",
         "summary": "Sends scheduled task reminders through Paseo notifications."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4521"
+    ]
   }
 }

@@ -1,0 +1,102 @@
+{
+  "id": "iolmoapp/forkly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/forkly.git",
+    "commit": "3ce3ef074c1d581e63c926554031ae56cbb9c5f5"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/forkly",
+    "commit": "3ce3ef074c1d581e63c926554031ae56cbb9c5f5"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-10T12:36:31Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-10T14:02:06Z",
+  "reviewedAt": "2026-12-16T16:02:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6032",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 3ce3ef0 is the commit the author requested in the update issue and matches the reviewed tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The only production dependency is @getpaseo/client, pinned in a lockfile that is unchanged apart from the version, and installation runs with --ignore-scripts."
+      },
+      {
+        "id": "network",
+        "summary": "No external network requests; OpenCode calls go only to the local OpenCode service."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no minified or generated code."
+      },
+      {
+        "id": "execution",
+        "summary": "No eval, child processes or remote code."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with the previously listed dc756c1, changes add attachment preservation on fork and rewind, settings capture, multi-harness segment handling, and docs."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.session-files",
+        "label": "Reads and copies provider session files",
+        "summary": "Copies and truncates the saved session files of the Claude Code, Codex, Pi and Antigravity chat you fork, writing the copy next to the original.",
+        "details": "server/forkers.ts reads ~/.claude/projects, ~/.codex/sessions (and CODEX_HOME and Paseo account homes), ~/.pi/agent/sessions and ~/.gemini/antigravity-cli/conversations, and writes a new file with a random UUID (mode 0600); the session id comes from the agent's persistence data."
+      },
+      {
+        "id": "cap.daemon-credential",
+        "label": "Local daemon connection",
+        "summary": "Connects to the local Paseo daemon with its local credential to import the forked session and copy the model, mode and thinking settings.",
+        "details": "server/local-daemon.ts reads config.json and local-credential from $PASEO_HOME (default ~/.paseo) and calls importAgent, setAgentModel, setAgentMode, setAgentThinkingOption, setAgentOptions and updateAgent on the loopback or local-socket endpoint."
+      },
+      {
+        "id": "cap.ui-override",
+        "label": "Replaces the built-in fork button",
+        "summary": "Takes over the click on Paseo's fork icon, using a document-level capture handler on desktop and web and a wrapper around react/jsx-runtime on iOS and Android.",
+        "details": "client/web.ts registers capture-phase listeners on document and removes them on cleanup; client/native.ts patches jsx and jsxs and restores them on cleanup. Option/Alt-click or long-press opens the original menu."
+      },
+      {
+        "id": "cap.rewind",
+        "label": "Adds Rewind conversation",
+        "summary": "Adds a Rewind conversation action on your messages for supported providers, which stops a running turn and opens a truncated copy of the chat in its place.",
+        "details": "server/handlers.ts rewindToMessage cancels a running agent through the local daemon, forks the provider session at the chosen turn or creates a clean agent for the first message; client/native.ts wraps the user-message component to enable the action. server/assets.ts reads only the plugin's own OVERVIEW.md, manifest and PNG assets for the settings screen."
+      },
+      {
+        "id": "cap.opencode",
+        "label": "OpenCode sessions",
+        "summary": "Forks OpenCode chats through the local OpenCode service or by copying rows in the local OpenCode database.",
+        "details": "server/forkers.ts reads the service address and password from $XDG_STATE_HOME/opencode/service.json (loopback only) and calls /api/session/:id/fork; otherwise it opens $XDG_DATA_HOME/opencode/opencode.db with node:sqlite and inserts a truncated copy of the session in one transaction."
+      },
+      {
+        "id": "cap.delete-agent",
+        "label": "Deletes the replaced chat",
+        "summary": "After a rewind, deletes only the original chat that was just replaced instead of archiving it.",
+        "details": "server/handlers.ts finalizeRewind deletes the exact agent id registered by rewindToMessage, once, within 60 seconds."
+      },
+      {
+        "id": "cap.paseo-db",
+        "label": "Restores attachments in the Paseo database",
+        "summary": "After importing a forked chat, writes image and attachment metadata back onto that new chat's user messages in Paseo's local database.",
+        "details": "server/forkers.ts opens $PASEO_HOME/paseo.db with node:sqlite, and in one transaction updates timeline_rows for the new agent's scope only, filling empty images/attachments from the source chat. It also copies Antigravity .user_uploaded folders (paths matching brain/<session id>/.user_uploaded) to the new session id."
+      }
+    ]
+  }
+}

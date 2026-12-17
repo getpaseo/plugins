@@ -1,0 +1,62 @@
+{
+  "id": "azhc/focus-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Azhc/paseo-focus-sidebar.git",
+    "commit": "c307aaeae4a791b1511df927c7bd28e1da8f2af9"
+  },
+  "repository": {
+    "url": "https://github.com/Azhc/paseo-focus-sidebar",
+    "commit": "c307aaeae4a791b1511df927c7bd28e1da8f2af9"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-16T10:01:50Z",
+  "submittedBy": "Azhc",
+  "publishedAt": "2026-12-16T10:01:50Z",
+  "reviewedAt": "2026-12-16T12:01:58Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6006",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned commit c307aae matches tag v0.2.0 and the head of main on the declared remote; its tree contains the manifest and entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with the previous pin, v0.2.0 adds a By Project grouping mode, a project picker and updated screenshots; no new network, subprocess, file or credential access."
+      },
+      {
+        "id": "dependencies",
+        "summary": "package.json lists only development dependencies, so installing the plugin needs no dependency install."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscation, no bundled code and no network requests."
+      },
+      {
+        "id": "overview",
+        "summary": "The artifact ships OVERVIEW.md and OVERVIEW.zh-CN.md, and English screenshots are the default media."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace",
+        "label": "Workspace control",
+        "summary": "Pins, renames, labels and archives workspaces when the user asks, and opens Paseo's New Workspace screen for a chosen project.",
+        "details": "client/focus-sidebar.tsx calls paseo.workspaces.ref(ref).setPinned/setTitle/archive and navigation.openProject; row archive needs a second click and Clean up opens a confirmation modal before archiving in bulk."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "iolmoapp/attachly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/attachly.git",
+    "commit": "7cbf2207fc39d425d7e93c105909058631a49acd"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/attachly",
+    "commit": "7cbf2207fc39d425d7e93c105909058631a49acd"
+  },
+  "categories": [
+    "utils",
+    "workspaces",
+    "extras"
+  ],
+  "submittedAt": "2026-12-16T11:49:57Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-16T11:49:57Z",
+  "reviewedAt": "2026-12-17T02:04:33Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6077",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Record pins the exact reviewed Git commit 7cbf2207fc39."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build or install step; the lockfile lists development-only packages."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests, subprocesses, eval or dynamic imports in the plugin code."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.2.0 to v0.2.1 removes inline tag pills from the composer text when their attachment is deleted; no new dependencies, network, subprocess or eval.",
+        "details": "Diffed both trees. client/controller.tsx adds a layout effect that compares previous and next attachment lists and rewrites the composer text via shared/mentions.ts helpers; package.json, lockfile (version only) and server/assets.ts change only the version string."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ui",
+        "label": "Composer and Files tab changes",
+        "summary": "Replaces the composer @ suggestions with inline attachment pills, and adds Add to chat for selected message text and for folders in the Files tab.",
+        "details": "client/controller.tsx wraps react/jsx-runtime jsx/jsxs and swaps in its own components when it recognises the composer autocomplete, file explorer rows, context menu and attachment label props; unmatched elements pass through unchanged and the wrapper is removed on unload. shared/composer-fiber.ts walks React fiber props to find the live composer attachment setter; client/selection-quote.ts adds a floating button on text selection."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Session storage",
+        "summary": "Remembers up to 200 attached folders and 200 quoted messages in browser storage.",
+        "details": "client/folder-registry.ts uses attachly.attachedFolders.v1 and attachly.quotedMessages.v1 in localStorage with sessionStorage fallback."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Own plugin files",
+        "summary": "The daemon reads the plugin own manifest, overview and preview images to show its Settings page.",
+        "details": "server/assets.ts reads paseo-plugin.json, package.json, OVERVIEW.md and assets/*.png from the plugin directory and PASEO_HOME/config.json to locate it."
+      }
+    ]
+  }
+}

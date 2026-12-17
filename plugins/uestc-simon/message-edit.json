@@ -1,0 +1,66 @@
+{
+  "id": "uestc-simon/message-edit",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/UESTC-Simon/paseo-message-edit.git",
+    "commit": "838b4dde78b94215e775bbbc9ef598e3a9521774"
+  },
+  "repository": {
+    "url": "https://github.com/UESTC-Simon/paseo-message-edit",
+    "commit": "838b4dde78b94215e775bbbc9ef598e3a9521774"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "submittedAt": "2026-12-15T10:02:05Z",
+  "submittedBy": "UESTC-Simon",
+  "publishedAt": "2026-12-15T10:02:05Z",
+  "reviewedAt": "2026-12-15T10:02:05Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5729",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit 838b4dde78b94215e775bbbc9ef598e3a9521774, which exists in the source repository and holds paseo-plugin.json and both entry files."
+      },
+      {
+        "id": "install",
+        "summary": "The only build step is npm ci --omit=dev --ignore-scripts; package-lock.json fixes the tree with registry resolved URLs and integrity hashes, and the one runtime dependency is @getpaseo/client."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local daemon connection",
+        "summary": "Connects to the Paseo daemon on 127.0.0.1 to read agent timelines, rewind agents and create forked agents.",
+        "details": "server/daemon.ts reads paseo.pid under PASEO_HOME or ~/.paseo, then createHostClient to the loopback port. No external network requests."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Stores canceled messages",
+        "summary": "Saves canceled message text in a plaintext file on the daemon host, capped at 2 MiB.",
+        "details": "server/store.ts writes ~/.paseo/plugin-data/message-edit/canceled-turns.json through a temp file and rename."
+      },
+      {
+        "id": "cap.prompt",
+        "label": "Adds fork history to prompts",
+        "summary": "Appends earlier conversation to the system prompt of forked agents, labelled as untrusted history.",
+        "details": "index.server.ts agent.open.before hook appends metadata[message-edit/forkContext] to appendSystemPrompt when the agent was created by a fork."
+      }
+    ]
+  }
+}

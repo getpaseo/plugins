@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "a87252b7371755e5e9290b9fe8d9d5280b772d17",
-    "tag": "v0.6.1"
+    "commit": "7dc17a9bb32d3fc4196204a3a92e39132aa2821f",
+    "tag": "v0.6.3"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "a87252b7371755e5e9290b9fe8d9d5280b772d17"
+    "commit": "7dc17a9bb32d3fc4196204a3a92e39132aa2821f"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-05T04:02:35Z",
+  "reviewedAt": "2026-12-15T10:10:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4425",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5723",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.6.1 tag resolves to the pinned Git commit."
+        "summary": "The v0.6.3 tag resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Handoff summaries include committed branch changes, and automatic naming supports providers that return plain JSON."
+        "summary": "Sidebar dropdowns and the filter sheet now size to the sidebar bounds and scroll; layout only, with no new access, dependencies or scripts."
       }
     ],
     "capabilities": [

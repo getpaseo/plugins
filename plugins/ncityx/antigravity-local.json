@@ -1,0 +1,74 @@
+{
+  "id": "ncityx/antigravity-local",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NcityX/paseo-antigravity-local.git",
+    "commit": "86301d32a95fcb504173f55fcddc173e3c183f8b"
+  },
+  "repository": {
+    "url": "https://github.com/NcityX/paseo-antigravity-local",
+    "commit": "86301d32a95fcb504173f55fcddc173e3c183f8b"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-15T12:04:38Z",
+  "submittedBy": "NcityX",
+  "publishedAt": "2026-12-15T12:04:38Z",
+  "reviewedAt": "2026-12-15T12:04:38Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/NcityX/paseo-antigravity-local/86301d32a95fcb504173f55fcddc173e3c183f8b/docs/demo.gif"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5766",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 86301d3 is the head of the author's main branch and matches the commit named in the submission."
+      },
+      {
+        "id": "dependencies",
+        "summary": "There is no install or build step, package-lock.json is present, and every dependency is a development dependency or host-provided."
+      },
+      {
+        "id": "permissions",
+        "summary": "The registered provider refuses to start when launch arguments contain the permission-bypass flag."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the agy CLI on the Paseo host for each conversation, model listing, version check and quota read.",
+        "details": "server/internal/process.ts calls spawnProcess(command, args) from @getpaseo/plugin without a shell, with the command resolved from ~/.local/bin/agy or PATH."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Filesystem",
+        "summary": "Writes temporary files for prompt images and quota reads, and reads extra sign-in folders under ~/.agy-accounts.",
+        "details": "server/internal/prompt.ts and server/usage.ts create mode 0600 temp directories under os.tmpdir() and delete them afterward. server/usage.ts reads the signed-in email from a temporary agy log. server/accounts.ts lists ~/.agy-accounts/*."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Account sign-in",
+        "summary": "Reuses the CLI sign-in on the host and can run extra CLI accounts with their own HOME, and does not read tokens.",
+        "details": "server/accounts.ts passes the host environment to agy with HOME set to a folder under ~/.agy-accounts for each extra account."
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "kogekiplay/billion-context",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
+    "commit": "6c7e9194f0c63b02f0cb9affa638633f69a7ed74",
+    "tag": "v0.2.5"
+  },
+  "repository": {
+    "url": "https://github.com/kogekiplay/paseo-billion-context",
+    "commit": "6c7e9194f0c63b02f0cb9affa638633f69a7ed74"
+  },
+  "categories": [
+    "providers",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T04:03:50Z",
+  "submittedBy": "kogekiplay",
+  "publishedAt": "2026-12-15T04:03:50Z",
+  "reviewedAt": "2026-12-16T14:02:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6010",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Record pins commit 6c7e919, the commit behind tag v0.2.5, which descends from the previous pin 871dc61."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step; dependencies are development-only."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.2.4 to v0.2.5 is a client-only change: recognized standalone expired-reference errors are folded into one collapsed notice. The diff touches no server code and adds no network, subprocess or file access; the lockfile changes only the version."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the separately installed bili proxy and wraps Codex and Claude Code launches when enabled.",
+        "details": "server/proxy.ts spawns the configured bili binary with argument arrays; server/launch.ts wraps provider commands with /bin/sh or node execve, passing the endpoint as data."
+      },
+      {
+        "id": "cap.config",
+        "label": "Config reads",
+        "summary": "Reads Codex config.toml and Claude settings.json for the API base URL only.",
+        "details": "server/launch.ts reads only model_provider/openai_base_url and env.ANTHROPIC_BASE_URL; auth data is not copied."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local proxy",
+        "summary": "Routes interactive model requests through a loopback proxy that forwards them to your chosen upstream.",
+        "details": "server/proxy.ts binds 127.0.0.1; shared/settings.ts restricts the external URL to loopback and upstream to HTTPS."
+      }
+    ]
+  }
+}

@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-goal",
-    "version": "0.1.11",
-    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.1.11.tgz",
-    "integrity": "sha512-nQzTP+V95f5ZCWJKw/P3hRLuTRdKKsI4Zv0ly/a5QYmiKxpAiHUuYMvlCpgkKVikkEId+sFg1UQaqz3jZARsXg=="
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/codex-goal/-/codex-goal-0.2.0.tgz",
+    "integrity": "sha512-SMQ1EIf9qAN0qwBr+zlM4O1LnJzpIhKXfvcAMBrOkaW81H55TY8jOMDF0pC6j9KXqSUUcBCPg+91Z+OOjzImrg=="
   },
   "repository": {
-    "url": "https://github.com/Fu021/paseo-codex-goal"
+    "url": "https://github.com/Fu021/paseo-codex-goal",
+    "commit": "b5eef05a133d62348045f4b4c71c0dd0db81570f"
   },
   "categories": [
     "utils"
@@ -16,55 +17,47 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-05T14:30:20Z",
+  "reviewedAt": "2026-12-13T08:30:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4583",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5496",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 0.1.10 and 0.1.11 npm tarballs match both pins and npm metadata."
+        "summary": "The 0.2.0 tarball matches the pinned SHA-512 hash and npm metadata, and npm's gitHead matches the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "One runtime dependency, @iarna/toml 2.2.5, fixed by the shipped npm-shrinkwrap.json; no install scripts."
+        "summary": "The shipped shrinkwrap differs from 0.1.20 only in the version, and there is no install-time script."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "id": "changes",
+        "summary": "The update shows interrupted Antigravity goals, clears one on a cancel marker, and stops reporting resolved failed changes as unconfirmed.",
+        "details": "Compared the 0.1.20 and 0.2.0 tarballs: changes are in index.server.ts, server/antigravity.ts, shared/goal.ts, client/goal.tsx, client/messages.ts, docs and version files. They add no network, subprocess, credential or file access."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.agents",
-        "label": "Codex goals",
-        "summary": "Adds a Paseo tool that lets Codex read and change its active goal, and shows goal time in a panel.",
-        "details": "index.server.ts registers codex_goal_manage and adds goal instructions to Codex sessions; client/goal.tsx."
-      },
-      {
         "id": "cap.filesystem",
-        "label": "Codex state files",
-        "summary": "Reads Codex's config and goal databases on the daemon host to show the goal and its elapsed time.",
-        "details": "server/store.ts reads config.toml and goals_1.sqlite or state_5.sqlite under CODEX_HOME (default ~/.codex) with node:sqlite."
+        "label": "Codex goal data",
+        "summary": "Reads the local Codex goal database, current Claude Code transcript, and Antigravity conversation timeline."
       },
       {
-        "id": "cap.opencode",
-        "label": "OpenCode connection",
-        "summary": "Reads goals and sends goal actions to the OpenCode server configured for the host.",
-        "details": "server/opencode.ts uses the configured URL and optional Basic authentication and refuses redirects."
+        "id": "cap.network",
+        "label": "OpenCode server",
+        "summary": "Reads and applies goal changes through the explicitly configured OpenCode server."
       },
       {
-        "id": "cap.goal-progress",
-        "label": "Goal progress",
-        "summary": "Stores Codex task and blocker notes in the selected agent\u2019s metadata."
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Offers a Paseo MCP tool to manage the current session’s goal and stores unfinished objectives for provider handoff."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Codex app server",
+        "summary": "Starts the configured Codex executable to transfer a paused or blocked goal into an empty Codex session.",
+        "details": "server/codex-handoff.ts starts the app server with configured provider arguments and environment and passes goal text as JSON over stdin."
       }
     ]
   }

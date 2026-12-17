@@ -1,0 +1,80 @@
+{
+  "id": "haoyuqi/notify",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/haoyuqi/paseo-notify.git",
+    "commit": "d451125544a984375d508bea704687c7e1170452",
+    "tag": "v0.2.1"
+  },
+  "repository": {
+    "url": "https://github.com/haoyuqi/paseo-notify",
+    "commit": "d451125544a984375d508bea704687c7e1170452"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-13T20:01:05Z",
+  "submittedBy": "haoyuqi",
+  "publishedAt": "2026-12-13T20:01:05Z",
+  "reviewedAt": "2026-12-16T04:13:16Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5947",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Pinned commit d451125 is the commit behind the v0.2.1 tag of the author repository."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The plugin has no runtime dependencies, no install or build step and a lockfile that is only used for development."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Source is plain TypeScript with no obfuscation, minification or remote code loading."
+      },
+      {
+        "id": "network",
+        "summary": "The plugin makes no outbound network requests and sends nothing except through the Paseo notification API."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with v0.2.0 (23ca96e), changes add an automatic migration of legacy config tokens and a legacy-token auth path; it writes only inside the plugin's config directory; package.json differs only in the version and no install or build step runs."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-api",
+        "label": "Local notification API",
+        "summary": "Listens on a private Unix socket and accepts notifications from callers that present a configured token.",
+        "details": "server/submit-server.ts creates an HTTP server on a socket with mode 0600, checks a bearer token from config.json, and removes only a stale socket it can prove is its own."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "State files",
+        "summary": "Stores events and attachments in its own state directory and deletes them after the retention period.",
+        "details": "server/runtime.ts and server/retention.ts write events.sqlite and attachments/ under PASEO_HOME with owner-only modes, and delete expired entries (30 days by default)."
+      },
+      {
+        "id": "cap.agent-start",
+        "label": "Starts agent conversations",
+        "summary": "Starts an Agent conversation with the event text when a notification is opened and the user confirms.",
+        "details": "server/conversations.ts creates an agent in a configured working directory and provider from config.json, restricted to allowlisted overrides."
+      },
+      {
+        "id": "cap.local-listener",
+        "label": "Local HTTP listener",
+        "summary": "Listens on 127.0.0.1:6766 by default, or a private IP you configure, and accepts notifications only with a valid per-caller bearer token.",
+        "details": "server/submit-server.ts and server/listen-address.ts accept only loopback, RFC 1918, CGNAT or IPv6 ULA addresses and reject wildcards and public IPs; server/auth.ts compares SHA-256 digests of tokens in constant time and applies per-caller policies."
+      }
+    ]
+  }
+}

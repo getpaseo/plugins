@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-thinking-translate.git",
-    "commit": "359a63680ebec8dc85884d122bb68da3b01161b5",
-    "tag": "v0.1.5"
+    "commit": "bccc2360320b14ee131b9dcb3594fd02f40b35c1",
+    "tag": "v0.1.7"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-thinking-translate",
-    "commit": "359a63680ebec8dc85884d122bb68da3b01161b5"
+    "commit": "bccc2360320b14ee131b9dcb3594fd02f40b35c1"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-23T04:03:16Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:03:16Z",
-  "reviewedAt": "2026-12-03T02:20:00Z",
+  "reviewedAt": "2026-12-14T16:20:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4163",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5178",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 359a636 matches tag v0.1.5 and descends from the previously listed v0.1.4."
+        "summary": "The pinned commit matches tag v0.1.7."
       },
       {
         "id": "dependencies",
@@ -58,8 +58,8 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Writes a translation cache and reads Paseo and Vivid Activity display settings.",
-        "details": "server/cache.ts writes cache.json (0600); server/compat.ts reads ~/.paseo/config.json and plugin-settings/vivid-activity/display.json read-only."
+        "summary": "Writes a translation cache and reads Paseo, Vivid Activity and Better Paseo display settings.",
+        "details": "server/cache.ts writes cache.json (0600); server/compat.ts reads ~/.paseo/config.json, plugin-settings/vivid-activity/display.json and plugin-settings/better-paseo/presentation.json read-only."
       }
     ]
   }

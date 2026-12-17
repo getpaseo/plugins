@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/john-lo7798/paseo-mcp-switchboard.git",
-    "commit": "436637fe97a34b131c5c67eff35dddbefa88e7f7",
-    "tag": "v0.8.2"
+    "commit": "a771ae1714ef259669552d8d1da64d7f7190da07",
+    "tag": "v0.11.2"
   },
   "repository": {
     "url": "https://github.com/john-lo7798/paseo-mcp-switchboard",
-    "commit": "436637fe97a34b131c5c67eff35dddbefa88e7f7"
+    "commit": "a771ae1714ef259669552d8d1da64d7f7190da07"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:18:27Z",
   "submittedBy": "john-lo7798",
   "publishedAt": "2026-12-02T10:02:22Z",
-  "reviewedAt": "2026-12-05T14:07:55Z",
+  "reviewedAt": "2026-12-10T08:02:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4572",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5189",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both release tags resolve to the compared registry pins."
+        "summary": "Tag v0.11.2 resolves to the pinned commit a771ae1, which descends from the previous pin."
       },
       {
         "id": "dependencies",
-        "summary": "Three unchanged runtime dependencies install from a lock with lifecycle scripts disabled."
+        "summary": "Three runtime dependencies are unchanged and install from the lock with lifecycle scripts disabled (npm ci --omit=dev --ignore-scripts)."
       },
       {
         "id": "native",
@@ -44,6 +44,14 @@
       {
         "id": "gateway",
         "summary": "Local OAuth gateway passcodes are scoped to a server and an agent."
+      },
+      {
+        "id": "provider-defaults",
+        "summary": "A provider default applies only when you have enabled injection for that provider and left the draft selection unset."
+      },
+      {
+        "id": "changes",
+        "summary": "The update makes OAuth client registration accept servers that answer 200 instead of 201; it adds no new network, subprocess or credential access."
       }
     ],
     "capabilities": [
@@ -85,7 +93,7 @@
       {
         "id": "cap.session-profiles",
         "label": "Session MCP profiles",
-        "summary": "Stores reusable server selections and saves the disabled server IDs for each new session."
+        "summary": "Applies a selected provider’s default profile to new agents and saves their disabled server IDs."
       }
     ]
   }

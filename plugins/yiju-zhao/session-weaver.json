@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yiju-zhao/paseo-session-weaver.git",
-    "commit": "cbc5bbfeecb35e0131960d878c25dd8a9bc5ee45",
-    "tag": "v0.2.2",
+    "commit": "3f537db719fb725be1c7bc4c760702027a4a29e6",
+    "tag": "v0.3.2",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/yiju-zhao/paseo-session-weaver",
-    "commit": "cbc5bbfeecb35e0131960d878c25dd8a9bc5ee45"
+    "commit": "3f537db719fb725be1c7bc4c760702027a4a29e6"
   },
   "categories": [
     "orchestration",
@@ -19,26 +19,36 @@
   "submittedAt": "2026-12-02T23:02:26Z",
   "submittedBy": "yiju-zhao",
   "publishedAt": "2026-12-03T00:03:31Z",
-  "reviewedAt": "2026-12-04T04:30:00Z",
+  "reviewedAt": "2026-12-16T02:03:10Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4350",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5929",
     "notes": [
       {
-        "id": "inspection-scope",
-        "summary": "Every server, shared and packaging file changed in v0.2.2 was read; client UI changes were searched for network, storage and execution calls, and the unchanged source was reviewed for earlier versions."
+        "id": "remote-loopback-http",
+        "summary": "Loopback listening stays plain HTTP; remote centers now require HTTPS with a pinned certificate or a CA-verified endpoint."
       },
       {
         "id": "non-claude-isolation",
-        "summary": "Analysis workers and Ask Steward on non-Claude Paseo providers rely on that provider's own permission mode, so the overview's Steward safeguards fully apply only to Claude models.",
-        "details": "plugin/server/analysis-agent.ts: Codex workers use a read-only sandbox and the plugin denies every permission request except its own analysis tools; OpenCode workers deny all built-in tools; Antigravity workers start in full-access mode and custom providers in their unattended mode, limited only by instructions. plugin/server/steward.ts: the per-call confirmation hooks for send_agent_prompt and create_agent and the disabled shell and edit tools are set only for Claude. The default analysis and Steward models are Claude."
+        "summary": "Ask Steward and analysis workers rely on each provider's own permission handling; per-action confirmation hooks and disabled shell and edit tools apply on Claude only.",
+        "details": "plugin/server/permission-policy.ts and plugin/server/steward.ts: on non-Claude providers the plugin auto-allows only its own read-only board tools and analysis tools, denies shell, file edits, mode switches and other MCP servers, and leaves agent messages and default-mode agent creation for user confirmation. plugin/server/analysis-agent.ts: Codex workers use a read-only sandbox, OpenCode workers deny built-in tools, Antigravity workers now run in default mode instead of full access, and custom providers use the safest listed non-unattended mode."
+      },
+      {
+        "id": "overview-gap",
+        "summary": "The shipped OVERVIEW.md does not mention the new automatic local repository indexing, the context API routes or the Agent Skills installer.",
+        "details": "Indexing is in src/context/coordinator.ts (enabled by default in src/server/center.ts), the routes in src/server/context-v2.ts, and the installer in plugin/server/skills-installer.ts. Each is local and token-gated or button-triggered, so this does not block listing."
+      },
+      {
+        "id": "overview-paired-host",
+        "summary": "The shipped OVERVIEW.md describes Client Mode only over HTTPS with a pairing code and does not mention the new paired-Paseo-host connection.",
+        "details": "Listing text is plugin/OVERVIEW.md; the new option is in plugin/server/paseo-host-transport.ts and plugin/server/remote-center.ts. It is a local, user-initiated setting, so this does not block listing."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit cbc5bbf is the commit tagged v0.2.2, as requested in the submission, and descends from the reviewed v0.2.1."
+        "summary": "Tag v0.3.2 resolves to the pinned commit 3f537db, which descends from the previous pin c8891c7 and was inspected against it."
       },
       {
         "id": "dependencies",
@@ -46,7 +56,7 @@
       },
       {
         "id": "build",
-        "summary": "The build commands are unchanged and only bundle the reviewed repository source with esbuild."
+        "summary": "The build commands are unchanged and bundle the checked-out source."
       },
       {
         "id": "obfuscation",
@@ -55,6 +65,15 @@
       {
         "id": "execution",
         "summary": "No eval, remote code or shell commands built from external input."
+      },
+      {
+        "id": "remote-token",
+        "summary": "The saved remote token is reused only for the same normalized center URL."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.3.1 to v0.3.2 makes the plugin's connections to the local Paseo daemon authenticate with the daemon's own local credential file, with no other behavior change.",
+        "details": "Both lockfiles change only the version. New localDaemonAuthOptions in plugin/server/config.ts reads <PASEO_HOME>/local-credential (validated as a 43-character token) and the optional PASEO_PASSWORD, and passes them only to DaemonClient connections opened to the local daemon URL in plugin.ts, paseo-host-transport.ts, paseo-tools.ts, route.ts and collector-manager.ts. No new subprocess, eval, network destination or file write."
       }
     ],
     "capabilities": [
@@ -79,8 +98,8 @@
       {
         "id": "cap.remote-center",
         "label": "Remote center",
-        "summary": "Optionally connects a secondary host to another host's Session Weaver center with a pairing code or URL and token, forwards board requests there, and pushes that host's own Paseo sessions to it unless the primary already collects them.",
-        "details": "plugin/server/remote-center.ts: /plugin-rpc/ping, /invoke, /events and /collector/* require the center's user token. A sw-pair:// code is the center URL and user token encoded in base64url, shown only when the user reveals it in Settings → System; the suggested URL is http:// on a Tailscale or LAN address. Secondary hosts enroll through /plugin-rpc/collector/enroll and push sessions with the same token; the remote URL and token are saved in remote-center.json with mode 0600."
+        "summary": "Optionally connects a secondary host to another host's Session Weaver center over HTTPS with a pairing code or URL and token, forwards board requests there, and pushes that host's own Paseo sessions to it unless the primary already collects them.",
+        "details": "plugin/server/remote-center.ts: non-loopback centers must use https://; a sw-pair:// code carries the URL, user token and certificate SHA-256 fingerprint, which is checked in the TLS handshake before any request is sent. src/server/tls.ts generates a self-signed ECDSA certificate with Node crypto under ~/.config/paseo-task-manager/<server-id>/tls (0600). The remote URL, token and pin are saved in remote-center.json with mode 0600."
       },
       {
         "id": "cap.agents",
@@ -93,6 +112,42 @@
         "label": "Local commands",
         "summary": "Runs read-only git commands (rev-parse, status, log) in workspaces and ps to check its own lock owner, and the Claude Agent SDK starts Claude Code for Anthropic login models.",
         "details": "src/shared/workspace.ts uses execFile('git') without a shell; server/collector/state-store.ts runs ps -p <pid>."
+      },
+      {
+        "id": "cap.daemon-config",
+        "label": "Paseo host settings",
+        "summary": "Can turn on Paseo's agent-tools setting on the local host when you leave the Host Mode setup switch on or click Enable in Settings → Models.",
+        "details": "plugin/server/paseo-tools.ts calls patchDaemonConfig({ mcp: { injectIntoAgents: true } }) on the local daemon connection only when status is disabled; plugin/client/onboarding.tsx shows the switch (on by default) and the OVERVIEW.md describes it."
+      },
+      {
+        "id": "cap.repo-index",
+        "label": "Indexes local repositories",
+        "summary": "Reads Git history and non-ignored text files of workspaces seen in your sessions into the local database and watches them for changes.",
+        "details": "src/context/coordinator.ts, repo-indexer.ts and file-indexer.ts: git is run with execFile (rev-parse, status, log, diff-tree, show), symlinks are not followed, .env, key files and large or binary data are skipped or metadata-only, and a .contextignore is honored."
+      },
+      {
+        "id": "cap.skills-install",
+        "label": "Installs agent skills",
+        "summary": "When you press Install skills in Settings, writes two bundled SKILL.md files into ~/.agents, ~/.claude and ~/.gemini skill folders.",
+        "details": "plugin/server/skills-installer.ts writes fixed names under the home directory, triggered only by the settings.context-skills RPC with action install from client/settings-screen.tsx."
+      },
+      {
+        "id": "cap.context-api",
+        "label": "Context API",
+        "summary": "Serves read-only context routes and an event stream on the existing local center, requiring an mcp or admin bearer token.",
+        "details": "src/server/context-v2.ts uses requireScope(isContextReader) on every /api/v2/context route; plugin/server/context-hooks.ts records agent turn and permission events from Paseo hooks."
+      },
+      {
+        "id": "cap.paseo-host-link",
+        "label": "Paired host link",
+        "summary": "When you pick a paired Paseo host as the remote center, forwards board requests and pushes this host's own session data to that host's Session Weaver through Paseo's host channel.",
+        "details": "plugin/server/paseo-host-transport.ts uses DaemonClient with createHostChannelTransport from the local daemon to the chosen paired host's serverId, checks the reported server id and plugin id, and calls remote.ping, remote.collector.enroll and remote.collector.ingest. In Host Mode the same RPCs accept pushes from other Paseo clients that can reach this daemon's plugin RPC; there is no separate Session Weaver token on that path."
+      },
+      {
+        "id": "cap.daemon-credential",
+        "label": "Local daemon credential",
+        "summary": "Reads the local Paseo daemon's credential file, and PASEO_PASSWORD when set, to sign in to the local daemon.",
+        "details": "plugin/server/config.ts readLocalDaemonCredential and localDaemonAuthOptions; the value is passed only to DaemonClient connections to the local daemon URL, not to the center, remote hosts or any model provider."
       }
     ]
   }

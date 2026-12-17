@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matheusAle/paseo-workspace-relations.git",
-    "commit": "03ecd4f8b689757a1a08d6e51c717f80c271bcf6"
+    "commit": "ba687609eaa9c857d53c5731cd087835ad6ef9aa"
   },
   "repository": {
     "url": "https://github.com/matheusAle/paseo-workspace-relations",
-    "commit": "03ecd4f8b689757a1a08d6e51c717f80c271bcf6"
+    "commit": "ba687609eaa9c857d53c5731cd087835ad6ef9aa"
   },
   "categories": [
     "sidebar"
@@ -15,20 +15,20 @@
   "submittedAt": "2026-11-23T16:15:14Z",
   "submittedBy": "matheusAle",
   "publishedAt": "2026-11-23T18:02:48Z",
-  "reviewedAt": "2026-12-02T12:15:00Z",
+  "reviewedAt": "2026-12-06T18:00:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4081",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4688",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 03ecd4f8, which tag v0.2.2 identifies."
+        "summary": "The reviewed Git tree matches the commit pinned for version 0.3.0."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; all packages are development-only and the lockfile is unchanged from 0.2.1."
+        "summary": "The package has only development dependencies, and the lockfile is unchanged."
       },
       {
         "id": "obfuscation",

@@ -1,0 +1,56 @@
+{
+  "id": "pamxy/opencode-go-console",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/pamxy/paseo-opencode-go-console.git",
+    "commit": "d91ef33b9d16b491d192896071744ea08f1315c6"
+  },
+  "repository": {
+    "url": "https://github.com/pamxy/paseo-opencode-go-console",
+    "commit": "d91ef33b9d16b491d192896071744ea08f1315c6"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-16T10:01:58Z",
+  "submittedBy": "pamxy",
+  "publishedAt": "2026-12-16T10:01:58Z",
+  "reviewedAt": "2026-12-16T10:01:58Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5966",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "artifact",
+        "summary": "Pinned Git commit d91ef33 (tag v1.1.0) inspected; it has no runtime dependencies or build step."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; all source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "External API",
+        "summary": "Requests your usage export from opencode.ai with your OpenCode API key.",
+        "details": "server/usage.ts: GET https://opencode.ai/console/api/v2/usage/export with Bearer key, redirect error, 25 s timeout, 60 s cache."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credential read",
+        "summary": "Reads OPENCODE_API_KEY, or the opencode-go key from OpenCode's auth.json.",
+        "details": "server/usage.ts readApiKey(): read-only access to $XDG_DATA_HOME/opencode/auth.json; the key is only sent to opencode.ai."
+      }
+    ]
+  }
+}

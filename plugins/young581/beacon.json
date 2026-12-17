@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Young581/paseo-beacon.git",
-    "commit": "ccb03975e5d9297f25bebd90242c27ecbc479d61",
-    "tag": "v1.0.0"
+    "commit": "8bb3f5c18ee7d1fad96700dcb0ec0e70ca925aaa",
+    "tag": "v1.0.3"
   },
   "repository": {
     "url": "https://github.com/Young581/paseo-beacon",
-    "commit": "ccb03975e5d9297f25bebd90242c27ecbc479d61"
+    "commit": "8bb3f5c18ee7d1fad96700dcb0ec0e70ca925aaa"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-16T19:55:55Z",
   "submittedBy": "Young581",
   "publishedAt": "2026-12-16T20:03:08Z",
-  "reviewedAt": "2026-12-16T20:03:08Z",
+  "reviewedAt": "2026-12-17T06:01:34Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6059",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6117",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to commit ccb03975e5d9297f25bebd90242c27ecbc479d61, which tag v1.0.0 on the author repository identifies."
+        "summary": "Pinned to commit 8bb3f5c18ee7d1fad96700dcb0ec0e70ca925aaa, which tag v1.0.3 on the author repository identifies."
       },
       {
         "id": "dependencies",

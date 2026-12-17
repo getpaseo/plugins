@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lthieu96/paseo-chat-polish.git",
-    "commit": "34dabcfe87f26f61cd221f1cf675a736d2717223",
-    "tag": "v0.21.0"
+    "commit": "ba5e09acdda2f0e9be0f39b28f5242b6735d3f94"
   },
   "repository": {
     "url": "https://github.com/lthieu96/paseo-chat-polish",
-    "commit": "34dabcfe87f26f61cd221f1cf675a736d2717223"
+    "commit": "ba5e09acdda2f0e9be0f39b28f5242b6735d3f94"
   },
   "categories": [
     "themes",
@@ -19,7 +18,7 @@
   "submittedAt": "2026-10-15T09:56:56Z",
   "submittedBy": "lthieu96",
   "publishedAt": "2026-10-15T10:09:22Z",
-  "reviewedAt": "2026-12-08T14:30:00Z",
+  "reviewedAt": "2026-12-17T06:06:22Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/chat.png",
@@ -34,17 +33,17 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4961",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6104",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.21.0 tag matches the pinned Git commit."
+        "summary": "The v0.21.3 tag resolves to the pinned Git commit ba5e09a."
       },
       {
         "id": "update-diff",
-        "summary": "This update adjusts chat step grouping, window chrome styling and Paseo 0.20 diagram integration; the server code and dependency tree are unchanged.",
-        "details": "Compared v0.20.2 with v0.21.0: only client files, tests, docs and the Paseo >=0.20.0 requirement changed. The one new network call is a same-origin fetch of the app's own diagram script chunk in client/web/mermaid.ts."
+        "summary": "This update fixes the window layout for Paseo 0.21, adds a message-fill color to themes, fixes @-mention list redraws and adds Korean; the server code and dependency tree are unchanged.",
+        "details": "Compared v0.21.0 with v0.21.3: only client files, tests and docs changed (restyle CSS, window.ts, composer-mentions.ts, theme.ts, i18n); package.json and package-lock.json differ only in the version. No new network call, subprocess, eval or dependency."
       },
       {
         "id": "dependencies",

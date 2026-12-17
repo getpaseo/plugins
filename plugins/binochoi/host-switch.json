@@ -3,13 +3,12 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-host-switch",
-    "version": "0.1.1",
-    "resolved": "https://registry.npmjs.org/paseo-host-switch/-/paseo-host-switch-0.1.1.tgz",
-    "integrity": "sha512-NCNi/DHAM+5ILxJs3kVIUw/KX26VHWoFXQ5poTtB6EF8962okNE0t8VbaIPUsgmxx/yT5nDJlcDuMsv4Rx+OQg=="
+    "version": "0.1.2",
+    "resolved": "https://registry.npmjs.org/paseo-host-switch/-/paseo-host-switch-0.1.2.tgz",
+    "integrity": "sha512-PtalJBz5j7rwnn45cJs/A5qWPidUs3MnYpkhcFVlOnKcTxpDLDzr1WDAK/nh9Z1zo2o2lAwSyRtTtwNquc0ycw=="
   },
   "repository": {
-    "url": "https://github.com/binochoi/paseo-host-switch",
-    "commit": "eed09c50289712d8389da193a1076a7071390ef5"
+    "url": "https://github.com/binochoi/paseo-host-switch"
   },
   "categories": [
     "workspaces",
@@ -18,50 +17,5 @@
   "submittedAt": "2026-12-07T02:02:21Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T02:02:21Z",
-  "reviewedAt": "2026-12-15T16:02:53Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5797",
-    "platforms": [
-      "desktop",
-      "web"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Artifact matches pinned npm SHA-512 integrity hash."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install scripts; only devDependencies are declared."
-      },
-      {
-        "id": "parity",
-        "summary": "Contents match the previously listed Git commit apart from packaging metadata."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable source; no obfuscation."
-      },
-      {
-        "id": "network",
-        "summary": "No network requests, subprocesses or dynamic code execution."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.host-picker",
-        "label": "Host selection",
-        "summary": "Selects the next connected host when you press the shortcut on the New workspace screen."
-      },
-      {
-        "id": "cap.settings",
-        "label": "Shortcut settings",
-        "summary": "Saves the shortcut you choose in this host’s plugin settings.",
-        "details": "index.server.ts registers the settings schema. client/settings.tsx captures one key combination after Change and saves it through Paseo."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-17T11:47:44Z"
 }

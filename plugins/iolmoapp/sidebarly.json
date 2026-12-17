@@ -1,0 +1,61 @@
+{
+  "id": "iolmoapp/sidebarly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/sidebarly.git",
+    "commit": "841b2ab47a5ebd4678fdc95b728d223d4465dda9"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/sidebarly",
+    "commit": "841b2ab47a5ebd4678fdc95b728d223d4465dda9"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-17T02:02:06Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-17T02:02:06Z",
+  "reviewedAt": "2026-12-17T02:02:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6072",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the exact reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Build runs npm ci --omit=dev --ignore-scripts against a lockfile resolving only to registry.npmjs.org."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Local daemon access",
+        "summary": "Reads the local daemon address and credential from the Paseo home directory to connect to the local daemon.",
+        "details": "server/local-daemon.ts reads $PASEO_HOME/config.json and local-credential and connects to the loopback endpoint."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Chat database read",
+        "summary": "Opens the local Paseo database read-only for full-text chat search.",
+        "details": "server/handlers.ts opens $PASEO_HOME/paseo.db with node:sqlite readOnly when Title + chat & terminals search is on."
+      }
+    ]
+  }
+}

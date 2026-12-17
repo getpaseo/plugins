@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.38.1",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.38.1.tgz",
-    "integrity": "sha512-zkwdNddIAdQMdQ9UFlASZszRp5pcq0g8Lo0UQPEbsrWQFMbYzZ4WIQXdMaIu8ZcBX+jk6RMvs9GAUeHniJFIAA=="
+    "version": "1.40.0",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.40.0.tgz",
+    "integrity": "sha512-An28XiFSTufjqiT52FlOWOiWv2gxBfyAemxJ1F/gd4kysxaAIIYqAw+Epp/FdYMBY1TtsAKqa2cZJuikaQOgPQ=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,39 +16,12 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-17T00:50:00Z",
+  "reviewedAt": "2026-12-17T11:51:29Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/2.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/3.png"
     ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6068",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash for 1.38.1 and npm's published value."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts were added."
-      },
-      {
-        "id": "changes",
-        "summary": "Versions 1.37 to 1.38.1 add an optional Antigravity gateway API key, an account order setting and clearer sign-in and removal flows, using the same local files, CLI processes and endpoints the plugin already disclosed."
-      }
-    ],
-    "capabilities": []
   }
 }

@@ -17,5 +17,41 @@
   "submittedAt": "2026-12-07T04:03:22Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T04:03:22Z",
-  "reviewedAt": "2026-12-17T11:49:16Z"
+  "reviewedAt": "2026-12-17T11:49:16Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6165",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The published npm tarball matches its pinned SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the client code is readable source."
+      },
+      {
+        "id": "behavior",
+        "summary": "Cmd+Left and Cmd+Right reopen workspaces from the current window's visit history."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace",
+        "label": "Workspace access",
+        "summary": "Keeps up to 100 visited workspace locations in memory for keyboard navigation.",
+        "details": "client/web.ts reads host and workspace IDs from the page URL and listens for keydown in the capture phase; client/go.tsx calls navigation.openWorkspace with the chosen entry."
+      }
+    ]
+  }
 }

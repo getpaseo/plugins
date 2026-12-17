@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/mcpsly.git",
-    "commit": "ec5df2af81a885866f0d719af35f2353ff531955",
-    "tag": "v1.5.1"
+    "commit": "77277113e3ec55a96b2ea49d394cf3262b7c7c38"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/mcpsly",
-    "commit": "ec5df2af81a885866f0d719af35f2353ff531955"
+    "commit": "77277113e3ec55a96b2ea49d394cf3262b7c7c38"
   },
   "categories": [
     "orchestration",
@@ -17,11 +16,11 @@
   "submittedAt": "2026-12-14T16:07:40Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-14T16:07:40Z",
-  "reviewedAt": "2026-12-16T02:02:39Z",
+  "reviewedAt": "2026-12-17T02:04:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5910",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6081",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit, which is the commit behind tag v1.5.1."
+        "summary": "Record pins the exact reviewed Git commit 77277113e3ec."
       },
       {
         "id": "obfuscation",
@@ -46,6 +45,11 @@
         "id": "update-scope",
         "summary": "Compared with v1.3.1, changes add an Add MCP form, a delete-everywhere action, a sidebar item and an Antigravity directory environment variable.",
         "details": "package.json and package-lock.json differ from v1.3.1 only in version and description."
+      },
+      {
+        "id": "changes",
+        "summary": "v1.5.1 to v1.5.2 only restyles the toggle switch and disabled-row opacity; no dependency, network, subprocess or eval changes.",
+        "details": "Diffed both trees. client/toggle-switch.tsx, client/draft-pill.tsx and client/mcpsly-pill.tsx change layout and colour only; package.json, lockfile and server/assets.ts change only the version string."
       }
     ],
     "capabilities": [

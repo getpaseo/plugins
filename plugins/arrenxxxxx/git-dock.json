@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-git-dock",
-    "version": "0.2.1",
-    "resolved": "https://registry.npmjs.org/paseo-git-dock/-/paseo-git-dock-0.2.1.tgz",
-    "integrity": "sha512-kxUD4bp0bbfh2kFEOsbzJfITWaL8H+H/Bd7huFonOSFeslCstVuJL/WMylx3v3dWRDXz36E5QT649J2yGlKtow=="
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/paseo-git-dock/-/paseo-git-dock-0.3.0.tgz",
+    "integrity": "sha512-EHL8tEtuB3pfyU1rDOb/iR69MnGPo50DbMJyzgWS/chpgSt2l+sjHOOR67by4ytFH/n2IxWy/+EEmAeLWZvTkQ=="
   },
   "repository": {
     "url": "https://github.com/arrenxxxxx/paseo-git-dock",
-    "commit": "7b95f089c8a9175f6bea30bb7696781a86a3c402"
+    "commit": "5f7ea78afe59ecb620fa25d7fe1dd139aeeda00f"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T08:09:34Z",
   "submittedBy": "arrenxxxxx",
   "publishedAt": "2026-12-15T14:02:14Z",
-  "reviewedAt": "2026-12-15T14:02:14Z",
+  "reviewedAt": "2026-12-17T12:25:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5787",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6161",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Published tarball matches the pinned npm SHA-512 integrity and version 0.2.1."
+        "summary": "Published tarball matches the pinned npm SHA-512 integrity and version 0.3.0."
       },
       {
         "id": "dependencies",
@@ -49,7 +49,7 @@
         "id": "cap.subprocesses",
         "label": "Local Git commands",
         "summary": "Runs git commands on the daemon host for the user's chosen repository actions.",
-        "details": "server/git.ts calls execCommand(\"git\", args, {shell: false}) with a 120 second timeout; interactive rebase sets GIT_SEQUENCE_EDITOR to cp of a plugin-written todo file in server/edit.ts."
+        "details": "server/git.ts calls git without a shell with a timeout; interactive rebase sets GIT_SEQUENCE_EDITOR to cp of a plugin-written todo file in server/edit.ts."
       },
       {
         "id": "cap.filesystem",
@@ -62,6 +62,12 @@
         "label": "Git remotes",
         "summary": "Contacts Git remotes only when the user runs fetch, pull, push or clone.",
         "details": "No fetch or HTTP calls in the plugin code; network use is through git with credentials the host already has, and URLs are redacted in errors (server/git.ts)."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Chat diff card",
+        "summary": "When the off-by-default AI diffs setting is on, gives interactive agents a read-only tool that shows a diff card in chat.",
+        "details": "index.server.ts adds show_git_diff on agent.open.before only if enabled; input is limited by zod to uncommitted/staged, hex commit IDs or a .patch/.diff path with relative paths (shared/chat.ts); server/chat.ts reads git diff output or a patch file (max 8 MiB, symlinks rejected) inside the workspace."
       }
     ]
   }

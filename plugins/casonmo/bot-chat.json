@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "2667e66fd2aba0120f2b7d77c9f31dda882309d1"
+    "commit": "dd6188e147f57f356c079614769966c7cfaca191"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "2667e66fd2aba0120f2b7d77c9f31dda882309d1"
+    "commit": "dd6188e147f57f356c079614769966c7cfaca191"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-16T06:08:56Z",
+  "reviewedAt": "2026-12-17T10:20:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5953",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6144",
     "platforms": [
       "desktop",
       "web",
@@ -34,17 +34,17 @@
       },
       {
         "id": "inspection-scope",
-        "summary": "The review read the new channel storage, tool and scheduler code and pattern-scanned the rest of the server diff; channel-manager.ts (about 1,200 lines) and the client interface code were not read line by line."
+        "summary": "The 0.9.1 diff was read in full; the unchanged 0.9.0 code keeps the earlier review's inspection limits (channel-manager.ts and client interface code were not read line by line)."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins commit 2667e66, Bot Chat 0.9.0, which exists on the author's repository and descends from the previous pin 555cbba."
+        "summary": "The registry pins commit dd6188e, Bot Chat 0.9.1, which exists on the author's repository and directly follows the previous pin 2667e66."
       },
       {
         "id": "dependencies",
-        "summary": "Adds the WeCom and Feishu SDKs; every new package in npm-shrinkwrap.json resolves from registry.npmjs.org, and preparation installs with npm ci --omit=dev --ignore-scripts, so the one install script (protobufjs) does not run."
+        "summary": "Dependencies and npm-shrinkwrap.json are unchanged apart from the version; preparation still installs with npm ci --omit=dev --ignore-scripts."
       },
       {
         "id": "obfuscation",
@@ -52,8 +52,8 @@
       },
       {
         "id": "changes",
-        "summary": "Adds external chat through a WeCom robot and a Feishu app, an agent tool for sending messages and buttons to those chats, and new routine run-chat modes.",
-        "details": "Compared 555cbba (0.8.11) with 2667e66 (0.9.0). Read server/channel-store.ts, channel-inbound.ts, tools/channels.ts and the scheduler diff, and pattern-scanned wecom-channel.ts, feishu-channel.ts and channel-manager.ts for network, process, eval and file access; no subprocess, eval or fetch was added. Connections are made by the two official SDKs with credentials the user enters."
+        "summary": "Removes the agent-update subscription that refetched every bot's chat list, and polls the chat directory every 15 seconds instead.",
+        "details": "Compared 2667e66 (0.9.0) with dd6188e (0.9.1): five files changed (client/data.ts, client/unread.ts, version bumps in package.json, npm-shrinkwrap.json, shared/version.ts). Read the full diff; no network, process, eval or file access was added."
       }
     ],
     "capabilities": [

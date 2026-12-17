@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-17T06:03:50Z",
+  "reviewedAt": "2026-12-17T14:09:51Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6101",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6177",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.188.0 resolves to the pinned commit fc074f8f4d82c17e477265af6e8331f8bf3ae0d4, which exists on the author repository."
+        "summary": "Record pins commit 0bc9fe0 and tag v0.189.0 resolves to it."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency changes; package.json and package-lock.json differ from v0.186.4 only in the version number."
+        "summary": "package.json and the lockfile differ from v0.188.0 only in the version string; the lockfile resolves only from registry.npmjs.org."
       },
       {
         "id": "changes",
-        "summary": "Compared v0.187.1 (a1db17f) with v0.188.0 (fc074f8): on iPhone and Android, HTML pages drawn in chat now run in Paseo's sandboxed HtmlFrame instead of showing only the source.",
-        "details": "client/polish/pages/html-item.tsx passes the same themed document used on web to Paseo's HtmlFrame; page messages are accepted only through the existing frameReport, frameLink (http/https only, no credentials) and frameAsk checks. No new network destination, subprocess, credential read or eval."
+        "summary": "Compared with v0.188.0: a type-scale check in the page layout script, text sizes passed from app settings to pages, three more layout checks, and an opt-in setting that turns on Claude Code's claude.ai Artifacts tools.",
+        "details": "server/claude-artifacts.ts, shared/claude-artifacts.ts, server/polish/pages/page-check.ts, client/polish/pages/web/html-frame.ts, shared/polish/page*.ts, index.server.ts and client/forms/* diffed."
       }
     ],
     "capabilities": [
@@ -122,6 +122,12 @@
         "label": "Administrator command on a Mac",
         "summary": "When you turn on Cocaine in Keep awake, runs one fixed guard script as root after macOS asks for your administrator password, to keep the Mac awake with the lid closed.",
         "details": "server/keep-awake.ts: osascript \"do shell script ... with administrator privileges\" starts a detached guard that runs pmset -a disablesleep 1, loops every 5 seconds while the plugin process and a 0600 token file under $PASEO_HOME/plugin-data/morphise/keep-awake/ exist and the battery is not below 10%, then runs pmset -a disablesleep 0 (and pmset sleepnow if the lid is closed). Caffeine runs /usr/bin/caffeinate -d -i -m -w <pid> without privileges."
+      },
+      {
+        "id": "cap.claude-artifacts",
+        "label": "Claude Artifacts (off by default)",
+        "summary": "When you turn on its setting, Claude agents start with Claude Code's claude.ai Artifacts tools, which publish what the agent creates to claude.ai under your signed-in account.",
+        "details": "server/claude-artifacts.ts adds CLAUDE_CODE_ARTIFACT=1 to the env of agents whose provider id starts with claude in an agent.open.before hook, only while the host setting claude-artifacts.enabled is true. It never overwrites an existing value and skips history opens. Morphise itself sends nothing; the connection is Claude Code's own."
       }
     ]
   }

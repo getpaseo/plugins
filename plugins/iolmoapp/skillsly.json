@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/skillsly.git",
-    "commit": "8e67f79e8ebf6eb693f6fce90e5dae012d1b6a6e",
-    "tag": "v1.2.2"
+    "commit": "3cacd22d30864a6ce11824d7151626169f47071b"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/skillsly",
-    "commit": "8e67f79e8ebf6eb693f6fce90e5dae012d1b6a6e"
+    "commit": "3cacd22d30864a6ce11824d7151626169f47071b"
   },
   "categories": [
     "orchestration",
@@ -17,11 +16,11 @@
   "submittedAt": "2026-12-16T00:02:27Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T00:02:27Z",
-  "reviewedAt": "2026-12-16T18:11:28Z",
+  "reviewedAt": "2026-12-17T02:04:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6047",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6082",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit (tag v1.2.2) and compared it with v1.2.1."
+        "summary": "Record pins the exact reviewed Git commit 3cacd22d3086."
       },
       {
         "id": "obfuscation",
@@ -44,7 +43,8 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.2.2 replaces skill symlinks with marked real copies, and only replaces or removes copies it created itself; no new network access or subprocesses."
+        "summary": "v1.2.2 to v1.2.3 only restyles the toggle switch and disabled-row opacity; no dependency, network, subprocess or eval changes.",
+        "details": "Diffed both trees. client/toggle-switch.tsx, client/draft-pill.tsx and client/skillsly-pill.tsx change layout and colour only; package.json, lockfile and server/assets.ts change only the version string."
       }
     ],
     "capabilities": [

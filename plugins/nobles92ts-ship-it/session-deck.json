@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nobles92ts-ship-it/session-deck.git",
-    "commit": "4ea04011086cd5ba204e3e9ad295eb7929832c3c",
-    "tag": "v0.1.0"
+    "commit": "4629bf44a8cdb51ddbc64788c12a812e6bce06ef",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/nobles92ts-ship-it/session-deck",
-    "commit": "4ea04011086cd5ba204e3e9ad295eb7929832c3c"
+    "commit": "4629bf44a8cdb51ddbc64788c12a812e6bce06ef"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T12:23:09Z",
   "submittedBy": "nobles92ts-ship-it",
   "publishedAt": "2026-12-15T18:03:01Z",
-  "reviewedAt": "2026-12-15T18:03:01Z",
+  "reviewedAt": "2026-12-17T06:01:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5831",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6111",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.1.0 resolves to the pinned commit 4ea0401 on the author repository."
+        "summary": "Tag v0.2.0 resolves to the pinned commit 4629bf4 on the author repository."
       },
       {
         "id": "dependencies",
@@ -38,7 +38,7 @@
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source (about 1,500 lines); no obfuscation detected."
+        "summary": "Readable TypeScript source; no obfuscation detected."
       }
     ],
     "capabilities": [
@@ -53,6 +53,12 @@
         "label": "Connected hosts",
         "summary": "Shows chats from every connected host using the Paseo AgentChat component.",
         "details": "client/screen.tsx renders AgentChat with the item hostId; no direct network calls in plugin code."
+      },
+      {
+        "id": "cap.media",
+        "label": "Linked videos",
+        "summary": "Opens video files linked in chats by asking a separate Paseo Chat Media plugin to load them.",
+        "details": "client/video.tsx dispatches a window CustomEvent session-deck:read-video; the plugin itself reads no files or network."
       }
     ]
   }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "3ce3ef074c1d581e63c926554031ae56cbb9c5f5"
+    "commit": "b03b117155672c0790c5f80f6459755da0d1b987"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "3ce3ef074c1d581e63c926554031ae56cbb9c5f5"
+    "commit": "b03b117155672c0790c5f80f6459755da0d1b987"
   },
   "categories": [
     "orchestration",
@@ -16,30 +16,36 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-16T16:02:13Z",
+  "reviewedAt": "2026-12-17T12:02:47Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6032",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6157",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "opencode-no-backup",
+        "summary": "Context Start on an OpenCode chat deletes its stored messages in OpenCode's local database without the one-time backup that the other providers get.",
+        "details": "server/forkers.ts resetProviderSessionToEmpty deletes session_part/session_message rows (or part/message on v1) for the session; findPreResetBackup returns undefined for opencode. It only runs after the user selects Context Start."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 3ce3ef0 is the commit the author requested in the update issue and matches the reviewed tree."
+        "summary": "Pinned commit b03b117 (v1.4.0 plus two follow-up fixes) is the commit the author named in the update issue and matches the reviewed tree."
       },
       {
         "id": "dependencies",
-        "summary": "The only production dependency is @getpaseo/client, pinned in a lockfile that is unchanged apart from the version, and installation runs with --ignore-scripts."
+        "summary": "The only production dependency is @getpaseo/client; the lockfile changes only the version and installation runs with --ignore-scripts."
       },
       {
         "id": "network",
-        "summary": "No external network requests; OpenCode calls go only to the local OpenCode service."
+        "summary": "No external network requests; OpenCode calls go only to the loopback OpenCode service."
       },
       {
         "id": "obfuscation",
@@ -51,7 +57,7 @@
       },
       {
         "id": "update-scope",
-        "summary": "Compared with the previously listed dc756c1, changes add attachment preservation on fork and rewind, settings capture, multi-harness segment handling, and docs."
+        "summary": "Compared with the previously listed 3ce3ef0, changes add Context Start, multi-harness fork fixes, a rewind race fix, timestamp inheritance, one new image and docs."
       }
     ],
     "capabilities": [
@@ -96,6 +102,18 @@
         "label": "Restores attachments in the Paseo database",
         "summary": "After importing a forked chat, writes image and attachment metadata back onto that new chat's user messages in Paseo's local database.",
         "details": "server/forkers.ts opens $PASEO_HOME/paseo.db with node:sqlite, and in one transaction updates timeline_rows for the new agent's scope only, filling empty images/attachments from the source chat. It also copies Antigravity .user_uploaded folders (paths matching brain/<session id>/.user_uploaded) to the new session id."
+      },
+      {
+        "id": "cap.context-start",
+        "label": "Pinned Context Start",
+        "summary": "When you pick Context Start on a message, it backs up and then empties the chat's saved provider session so the model sees only context from that message on.",
+        "details": "server/context-window.ts applyContextWindow cancels a running agent, calls resetProviderSessionToEmpty (server/forkers.ts: Antigravity DELETE from conversation tables, Pi/Codex truncate JSONL, Claude empties transcript, OpenCode deletes message rows), then daemon.refreshAgent. A one-time copy goes to $PASEO_HOME/plugin-data/forkly/backups/ for all but OpenCode; state is in plugin-data/forkly/context-state.json. An agent.open.before hook appends the scoped transcript to appendSystemPrompt and agent.turn.after strips the switch summary."
+      },
+      {
+        "id": "cap.agent-metadata",
+        "label": "Edits agent timestamps",
+        "summary": "Rewrites createdAt, updatedAt and lastUserMessageAt in the forked or rewound agent's own record so it does not jump to the top of sidebars.",
+        "details": "server/forkers.ts patchStoredAgentTimestamps edits $PASEO_HOME/agents/**/<agentId>.json for the new agent only; loadStoredAgentPreviousSessions reads previousSessions from the source agent record."
       }
     ]
   }

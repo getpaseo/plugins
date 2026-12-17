@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nobles92ts-ship-it/session-deck.git",
-    "commit": "1efd0ce03874be435afdeba4d2ceec0afccdd42f",
-    "tag": "v0.2.1"
+    "commit": "bb7136f23acd0f4796a129435afc1bf18ec6c306",
+    "tag": "v0.2.2"
   },
   "repository": {
     "url": "https://github.com/nobles92ts-ship-it/session-deck",
-    "commit": "1efd0ce03874be435afdeba4d2ceec0afccdd42f"
+    "commit": "bb7136f23acd0f4796a129435afc1bf18ec6c306"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T12:23:09Z",
   "submittedBy": "nobles92ts-ship-it",
   "publishedAt": "2026-12-15T18:03:01Z",
-  "reviewedAt": "2026-12-17T10:02:27Z",
+  "reviewedAt": "2026-12-17T12:01:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6135",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6159",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.1 resolves to the pinned commit 1efd0ce on the author repository."
+        "summary": "Tag v0.2.2 resolves to the pinned commit bb7136f on the author repository."
       },
       {
         "id": "dependencies",
@@ -42,7 +42,7 @@
       },
       {
         "id": "bump-diff",
-        "summary": "Compared with v0.2.0: only the running-status check in client/activity.tsx and version strings changed."
+        "summary": "Compared with v0.2.1: renaming a session now changes only the deck label, and the call that renamed the Paseo workspace was removed."
       }
     ],
     "capabilities": [

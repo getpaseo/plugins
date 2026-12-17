@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jannisbuecking/paseo-vector-studio.git",
-    "commit": "d81eb2c847b5adf31594ead9131f8e508c0df2f5"
+    "commit": "886e904e757070154948787e4dea921c1537d1f4"
   },
   "repository": {
     "url": "https://github.com/jannisbuecking/paseo-vector-studio",
-    "commit": "d81eb2c847b5adf31594ead9131f8e508c0df2f5"
+    "commit": "886e904e757070154948787e4dea921c1537d1f4"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-16T00:02:26Z",
   "submittedBy": "jannisbuecking",
   "publishedAt": "2026-12-16T00:02:26Z",
-  "reviewedAt": "2026-12-16T00:02:26Z",
+  "reviewedAt": "2026-12-17T00:10:00Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5872",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6064",
     "platforms": [
       "desktop",
       "web"
@@ -29,7 +29,7 @@
     "notes": [
       {
         "id": "external-tools",
-        "summary": "The Python worker's PyMuPDF packages (fetched by uv at run time) and any LaTeX or Chrome binaries on the host were outside this static review."
+        "summary": "The Python worker's PyMuPDF packages (fetched by uv at run time) and any LaTeX binaries on the host were outside this static review."
       }
     ],
     "passed": [
@@ -39,7 +39,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "The build installs one locked type-only package from the npm registry with scripts disabled."
+        "summary": "No install or build step runs; the only dependency change moves a type-only package to devDependencies."
       },
       {
         "id": "obfuscation",
@@ -55,7 +55,7 @@
         "id": "cap.subprocesses",
         "label": "Local Python worker",
         "summary": "Starts a Python worker through uv or python3 to read and patch PDF, SVG, Markdown and LaTeX files in the workspace.",
-        "details": "server/worker-client.ts spawns `uv run --with pymupdf --with pymupdf-fonts python <worker>` (or system python3 with pymupdf) using argument arrays; uv downloads PyMuPDF from PyPI on first use. server/fig_worker.py also runs an installed tectonic, xelatex, pdflatex or lualatex for .tex files and a headless Chrome for HTML-to-PDF rendering, with 25 s timeouts."
+        "details": "server/worker-client.ts spawns `uv run --with pymupdf --with pymupdf-fonts python <worker>` (or system python3 with pymupdf) using argument arrays; uv downloads PyMuPDF from PyPI on first use. server/fig_worker.py also runs an installed tectonic, xelatex, pdflatex or lualatex for .tex files, with 25 s timeouts."
       },
       {
         "id": "cap.filesystem",

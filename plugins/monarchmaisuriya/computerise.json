@@ -16,7 +16,7 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-12T14:30:00Z",
+  "reviewedAt": "2026-12-17T16:10:00Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
@@ -25,7 +25,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5414",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6188",
     "platforms": [
       "desktop"
     ],
@@ -33,16 +33,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.19.0 resolves to the pinned commit 6858f35, which exists on the author repository."
+        "summary": "Tag v0.20.0 resolves to the pinned commit 1f20175, which exists on the author repository."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+        "summary": "Production dependencies unchanged; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
       },
       {
         "id": "changes",
-        "summary": "Adds display-aware capture, a window lifecycle action (restore, minimize or focus), shortcut resolution against the current keyboard layout, and capability-aware tool and prompt delivery.",
-        "details": "server/engine-scripts.ts and server/background-scripts.ts add fixed JXA programs only; the window lifecycle action refuses to run when the selected window changed or the user is active in that app. Build still uses npm ci --omit=dev --ignore-scripts with a registry-only lockfile."
+        "summary": "Adds a guard that refuses input while a macOS password or consent prompt is on screen, input outcome reporting, an act_control tool and optional web-content accessibility wake.",
+        "details": "server/background-scripts.ts adds fixed JXA programs only (CGWindowListCopyWindowInfo read of owner bundle ids; opt-in AXManualAccessibility set). No new network, dependency or subprocess. Build still uses npm ci --omit=dev --ignore-scripts with a registry-only lockfile."
       }
     ],
     "capabilities": [
@@ -50,7 +50,7 @@
         "id": "cap.desktop-control",
         "label": "Desktop control",
         "summary": "Lets agents see and control this Mac's main display with screenshots, accessibility reads, clicks, typing and key presses, asking first unless you set the agent to Automatic or Bypass.",
-        "details": "Fixed JXA programs run through osascript (server/script-host.ts, server/engine.ts); Bypass ignores app blocks and saved scopes."
+        "details": "Fixed JXA programs run through osascript (server/script-host.ts, server/engine.ts); Bypass ignores app blocks and saved scopes, but input is refused while a macOS system prompt is on screen."
       },
       {
         "id": "cap.screen-data",

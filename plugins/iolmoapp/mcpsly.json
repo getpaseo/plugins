@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/mcpsly.git",
-    "commit": "77277113e3ec55a96b2ea49d394cf3262b7c7c38"
+    "commit": "a69ce5b8de93c496df101a8329be29227e01cf75"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/mcpsly",
-    "commit": "77277113e3ec55a96b2ea49d394cf3262b7c7c38"
+    "commit": "a69ce5b8de93c496df101a8329be29227e01cf75"
   },
   "categories": [
     "orchestration",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-14T16:07:40Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-14T16:07:40Z",
-  "reviewedAt": "2026-12-17T02:04:47Z",
+  "reviewedAt": "2026-12-17T20:02:46Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6081",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6216",
     "platforms": [
       "desktop",
       "web",
@@ -31,25 +31,20 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins the exact reviewed Git commit 77277113e3ec."
+        "summary": "Record pins the exact reviewed Git commit a69ce5b8de93."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source; no obfuscation or minified code."
+        "summary": "Plain TypeScript and JavaScript source; no obfuscation or minified code."
       },
       {
         "id": "install",
         "summary": "No install, build or lifecycle scripts; dependencies are development-only."
       },
       {
-        "id": "update-scope",
-        "summary": "Compared with v1.3.1, changes add an Add MCP form, a delete-everywhere action, a sidebar item and an Antigravity directory environment variable.",
-        "details": "package.json and package-lock.json differ from v1.3.1 only in version and description."
-      },
-      {
         "id": "changes",
-        "summary": "v1.5.1 to v1.5.2 only restyles the toggle switch and disabled-row opacity; no dependency, network, subprocess or eval changes.",
-        "details": "Diffed both trees. client/toggle-switch.tsx, client/draft-pill.tsx and client/mcpsly-pill.tsx change layout and colour only; package.json, lockfile and server/assets.ts change only the version string."
+        "summary": "v1.5.2 to v1.5.3 moves OpenCode and Pi MCP delivery to per-session config files and hardens the auth bridge; no new dependencies, network destinations or eval.",
+        "details": "Diffed both trees. server/isolation.ts writes per-session opencode.json and mcp.json under $PASEO_HOME/plugin-data/mcpsly/sessions/<agentId>/ and index.server.ts removes that directory when the agent is archived; server/mcp-bridge.mjs resolves symlinks before writing refreshed tokens, drains stdout before exit and waits for initialize; package.json and the lockfile change only the version."
       }
     ],
     "capabilities": [
@@ -80,8 +75,8 @@
       {
         "id": "cap.launch",
         "label": "Session launch changes",
-        "summary": "Gives Paseo sessions shadow config directories and, for Antigravity, a launcher wrapper.",
-        "details": "server/isolation.ts sets PI_CODING_AGENT_DIR, CODEX_HOME, OPENCODE_CONFIG_DIR, CLAUDE_CONFIG_DIR under plugin-data/mcpsly/shadow; server/wrap-launcher.mjs spawns the requested agent command unchanged apart from --gemini-dir."
+        "summary": "Gives Paseo sessions per-session config directories and, for Antigravity, a launcher wrapper.",
+        "details": "server/isolation.ts sets PI_CODING_AGENT_DIR, CODEX_HOME, OPENCODE_CONFIG_DIR, CLAUDE_CONFIG_DIR under plugin-data/mcpsly/sessions/<agentId> (removed on archive); server/wrap-launcher.mjs spawns the requested agent command unchanged apart from --gemini-dir."
       },
       {
         "id": "cap.filesystem.create",

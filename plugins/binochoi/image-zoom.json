@@ -16,5 +16,41 @@
   "submittedAt": "2026-12-07T02:01:32Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T02:01:32Z",
-  "reviewedAt": "2026-12-17T11:48:14Z"
+  "reviewedAt": "2026-12-17T11:48:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6163",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Published npm tarball 0.1.4 matches the pinned SHA-512 integrity hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies or install scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the client code is readable source."
+      },
+      {
+        "id": "behavior",
+        "summary": "Clicking a chat image opens a full-screen zoom viewer, with an optional download button."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat-images",
+        "label": "Chat image access",
+        "summary": "Reads images already shown in the chat and can save the current one when you press Download.",
+        "details": "client/web.ts listens for clicks on img elements; client/viewer.ts fetch(url) of the displayed image only runs when the Download button is pressed."
+      }
+    ]
+  }
 }

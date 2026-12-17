@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nobles92ts-ship-it/session-deck.git",
-    "commit": "4629bf44a8cdb51ddbc64788c12a812e6bce06ef",
-    "tag": "v0.2.0"
+    "commit": "1efd0ce03874be435afdeba4d2ceec0afccdd42f",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/nobles92ts-ship-it/session-deck",
-    "commit": "4629bf44a8cdb51ddbc64788c12a812e6bce06ef"
+    "commit": "1efd0ce03874be435afdeba4d2ceec0afccdd42f"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T12:23:09Z",
   "submittedBy": "nobles92ts-ship-it",
   "publishedAt": "2026-12-15T18:03:01Z",
-  "reviewedAt": "2026-12-17T06:01:31Z",
+  "reviewedAt": "2026-12-17T10:02:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6111",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6135",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.0 resolves to the pinned commit 4629bf4 on the author repository."
+        "summary": "Tag v0.2.1 resolves to the pinned commit 1efd0ce on the author repository."
       },
       {
         "id": "dependencies",
@@ -39,6 +39,10 @@
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source; no obfuscation detected."
+      },
+      {
+        "id": "bump-diff",
+        "summary": "Compared with v0.2.0: only the running-status check in client/activity.tsx and version strings changed."
       }
     ],
     "capabilities": [

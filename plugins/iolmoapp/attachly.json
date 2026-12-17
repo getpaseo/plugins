@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "4754713c6683a4a2f329b02b99825d73f5f61d9e"
+    "commit": "7cbf2207fc39d425d7e93c105909058631a49acd"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "4754713c6683a4a2f329b02b99825d73f5f61d9e"
+    "commit": "7cbf2207fc39d425d7e93c105909058631a49acd"
   },
   "categories": [
     "utils",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-16T20:04:03Z",
+  "reviewedAt": "2026-12-17T02:04:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6060",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6077",
     "platforms": [
       "desktop",
       "web"
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Git tag v0.2.0 resolves to the pinned commit 4754713c6683."
+        "summary": "Record pins the exact reviewed Git commit 7cbf2207fc39."
       },
       {
         "id": "dependencies",
@@ -46,8 +46,8 @@
       },
       {
         "id": "changes",
-        "summary": "v0.1.0 to v0.2.0 adds inline mention pills and an Add to chat action for selected message text; no dependencies, network, subprocess or eval additions.",
-        "details": "Diffed both trees. New client/rich-editor.tsx, client/selection-quote.ts and shared/composer-fiber.ts read the composer through React fiber props to attach quote chips; the quote button markup comes from a static SVG constant. Quoted text is kept in localStorage/sessionStorage (attachly.quotedMessages.v1, 200 entries)."
+        "summary": "v0.2.0 to v0.2.1 removes inline tag pills from the composer text when their attachment is deleted; no new dependencies, network, subprocess or eval.",
+        "details": "Diffed both trees. client/controller.tsx adds a layout effect that compares previous and next attachment lists and rewrites the composer text via shared/mentions.ts helpers; package.json, lockfile (version only) and server/assets.ts change only the version string."
       }
     ],
     "capabilities": [

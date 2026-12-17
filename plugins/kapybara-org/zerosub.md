@@ -16,7 +16,7 @@ A Claude conversation moves in place and keeps its history. A Codex thread canno
 
 Automatic switches and resets follow the task’s most recently used tab. Switching is refused while another tab in the task is working or awaiting permission, and the source tab must have stopped. If a handoff cannot be confirmed, the switch stops and identifies the tab to check. Disabling an account leaves its existing ChatGPT threads on it.
 
-With **Spread new agents across accounts** enabled, new ChatGPT agents prefer a weekly reset within one day when every usable account has complete usage less than 30 minutes old and the selected account has at least 20% left in each window. Otherwise the plugin chooses the account with the most room. Existing agents stay on their accounts.
+With **Spread new agents across accounts** enabled, new ChatGPT agents prefer a weekly reset within one day when every usable account has complete usage less than 30 minutes old and the selected account has at least 20% left in each window. Otherwise the plugin chooses the account with the most room. For new Claude agents, an account whose week would otherwise reset mostly unused can win, and the agent's account list says "Week would reset unused". Existing agents stay on their accounts.
 
 **Use ChatGPT credits when a limit is reached** is off by default. Enabling it keeps accounts with prepaid credits eligible after their usage windows fill, so new agents can spend paid credits even while another account has room. A limit actually reported by a stopped turn still applies. The account cards and agent menus show available credits.
 

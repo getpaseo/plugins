@@ -23,5 +23,32 @@
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/2.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/3.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6169",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash for 1.40.0 and npm's published value."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies or install scripts were added since 1.38.1."
+      },
+      {
+        "id": "changes",
+        "summary": "Versions 1.39 to 1.40.0 add weekly-room placement for new Claude agents and Antigravity binary lookup from Paseo's provider config, using the same local files and CLI processes the plugin already disclosed."
+      }
+    ],
+    "capabilities": []
   }
 }

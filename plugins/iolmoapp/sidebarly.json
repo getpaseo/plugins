@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/sidebarly.git",
-    "commit": "38fa0641669b3369aaca6400881ae5dd52ee297c"
+    "commit": "8540c0d4175bcb9ae9128afd219fea565ffa84e7"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/sidebarly",
-    "commit": "38fa0641669b3369aaca6400881ae5dd52ee297c"
+    "commit": "8540c0d4175bcb9ae9128afd219fea565ffa84e7"
   },
   "categories": [
     "sidebar",
@@ -17,26 +17,32 @@
   "submittedAt": "2026-12-17T02:02:06Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-17T02:02:06Z",
-  "reviewedAt": "2026-12-17T04:10:04Z",
+  "reviewedAt": "2026-12-17T12:02:36Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6098",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6153",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "auto-cleanup",
+        "summary": "Empty workspaces and projects are cleaned up automatically without a confirmation prompt, and the shipped OVERVIEW.md does not describe this."
+      }
+    ],
     "passed": [
       {
         "id": "pin",
-        "summary": "Record pins the exact reviewed Git commit 38fa064; tag v1.3.0 resolves to it."
+        "summary": "Record pins the exact reviewed Git commit 8540c0d; tag v1.3.3 resolves to it."
       },
       {
         "id": "dependencies",
-        "summary": "Build runs npm ci --omit=dev --ignore-scripts against a lockfile resolving only to registry.npmjs.org."
+        "summary": "Build runs npm ci --omit=dev --ignore-scripts against a lockfile resolving only to registry.npmjs.org.",
+        "details": "package.json and package-lock.json differ from the listed 38fa064 only in the version string."
       },
       {
         "id": "obfuscation",
@@ -44,8 +50,8 @@
       },
       {
         "id": "changes",
-        "summary": "Compared with the listed 841b2ab: adds a filter popover, a new-tab menu, session and workspace unarchiving, and confirmed permanent deletion of sessions, workspaces and projects; no new dependencies.",
-        "details": "client/*, server/handlers.ts, shared/rpc.ts and index.server.ts diffed; package-lock.json changes only the version string. Delete actions in client/sidebar-view.tsx use a Delete permanently confirmation; server/handlers.ts verifies the host and calls the local daemon client."
+        "summary": "Compared with the listed 38fa064: adds Temporal/Alphabetical ordering, Forkly timestamp labels, a fuller status strip and automatic empty workspace and project cleanup; no new dependencies, network calls or subprocesses.",
+        "details": "client/*, server/handlers.ts, shared/rpc.ts, shared/settings.ts and index.server.ts diffed."
       }
     ],
     "capabilities": [
@@ -72,6 +78,12 @@
         "label": "Terminal launch",
         "summary": "Opens a terminal in a workspace when you pick a terminal profile from the new-tab menu.",
         "details": "server/handlers.ts handleGetNewTabMenu reads /home/paseo/.paseo/config.json terminal profiles and Pills settings; handleLaunchTerminal calls createTerminal with the chosen command and arguments."
+      },
+      {
+        "id": "cap.agents.autoprune",
+        "label": "Automatic empty-workspace cleanup",
+        "summary": "Archives or removes workspaces and projects that have no sessions or terminals left, without asking each time; files on disk are not touched.",
+        "details": "server/handlers.ts pruneActiveWorkspaceIfEmpty, pruneProjectIfEmpty and the pruneEmptyActive path of handleListArchived call archiveWorkspace(force), removeProject and record tombstones in deleted-workspaces.json. Skips workspaces the client lists as protected (open non-session tabs), those with live sessions or terminals, background items, and recently created or restored ones."
       }
     ]
   }

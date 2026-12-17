@@ -17,5 +17,45 @@
   "submittedAt": "2026-12-07T04:02:27Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T04:02:27Z",
-  "reviewedAt": "2026-12-17T11:49:47Z"
+  "reviewedAt": "2026-12-17T11:49:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6166",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Published npm tarball 0.1.2 matches the pinned SHA-512 integrity hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no runtime dependencies or install scripts."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with 0.1.1, only the version number in package.json changed; all shipped files are otherwise identical."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the client code is readable source."
+      },
+      {
+        "id": "behavior",
+        "summary": "Ctrl+R opens a dialog that renames the open workspace."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-title",
+        "label": "Workspace title",
+        "summary": "Changes the title of the open workspace when you save the dialog.",
+        "details": "client/rename.tsx calls paseo.workspaces.ref(id).setTitle(name) after the user presses Save; client/web.ts only reads the workspace id from the URL on Ctrl+R."
+      }
+    ]
+  }
 }

@@ -16,5 +16,39 @@
   "submittedAt": "2026-12-07T04:09:42Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T04:09:42Z",
-  "reviewedAt": "2026-12-17T11:48:45Z"
+  "reviewedAt": "2026-12-17T11:48:45Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6164",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The published npm tarball matches its pinned SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package declares no production dependencies or preparation commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The published package ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.history",
+        "label": "Conversation history",
+        "summary": "Reads the messages you sent in the current conversation and caches them in memory to show previous questions.",
+        "details": "index.server.ts pages through the Paseo user-message timeline and returns text and message IDs to the plugin client."
+      }
+    ]
+  }
 }

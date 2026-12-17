@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-unit-test-pulse",
-    "version": "1.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.2.0.tgz",
-    "integrity": "sha512-nxqBOd0iDUMQHPUu0V2qG32cAIJujpxXili58z7yutB8B7CgV87yt2sWPDEuyR1Cb4bXJXmOaK/0TwCZ+5RDDw=="
+    "version": "1.2.1",
+    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.2.1.tgz",
+    "integrity": "sha512-UEzJL8RrAs5fR+4DQO2Kx10QysvxmgPN6qAqazTke8VbVdE0nvVV0PO2ssHiOVE4lTBL04qNtDOkER1C4oYPiA=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/unit-test-pulse",
-    "commit": "c125eba9d54a64cbb7d5bbdbe7c173075664d6af"
+    "commit": "edd3cd5ce958a5efc944c4c424e0f922f56c405d"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-10-20T09:33:21Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-10-20T09:40:04Z",
-  "reviewedAt": "2026-12-16T16:10:00Z",
+  "reviewedAt": "2026-12-17T11:56:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6036",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6170",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tarball downloaded and its SHA-512 matches the pinned integrity and npm's published value for 1.2.0."
+        "summary": "Tarball downloaded and its SHA-512 matches the pinned integrity and npm's published value for 1.2.1."
       },
       {
         "id": "changes",
-        "summary": "Added and changed server and client files compared with 1.1.6 were read for network, process, filesystem and eval use."
+        "summary": "Changes since 1.2.0 add TypeScript-parser source highlighting and UI fixes; added and changed server, client and RPC files were read for network, process, filesystem and eval use."
       },
       {
         "id": "dependencies",
-        "summary": "Runtime dependencies (typescript, ws) are fixed by the shipped npm-shrinkwrap.json with registry sources and no new resolved origins."
+        "summary": "Runtime dependencies (typescript, ws) remain fixed by the shipped npm-shrinkwrap.json, which resolves only from registry.npmjs.org; a vite override was added for development."
       },
       {
         "id": "obfuscation",

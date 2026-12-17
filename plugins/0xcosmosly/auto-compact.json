@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/0xCosmosly/paseo-auto-compact.git",
-    "commit": "cfb4734d6af5eb68ccc8b66b5aa95bd7166f2493",
-    "tag": "v0.1.1"
+    "commit": "a7d180b242298ad39e52bf1a1f4442868f4475e9",
+    "tag": "v0.1.2"
   },
   "repository": {
     "url": "https://github.com/0xCosmosly/paseo-auto-compact",
-    "commit": "cfb4734d6af5eb68ccc8b66b5aa95bd7166f2493"
+    "commit": "a7d180b242298ad39e52bf1a1f4442868f4475e9"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-15T21:18:35Z",
   "submittedBy": "0xCosmosly",
   "publishedAt": "2026-12-16T00:04:10Z",
-  "reviewedAt": "2026-12-16T04:03:31Z",
+  "reviewedAt": "2026-12-17T10:02:10Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5933",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6125",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to the exact reviewed Git commit (tag v0.1.1)."
+        "summary": "Pinned to the exact reviewed Git commit (tag v0.1.2)."
       },
       {
         "id": "dependencies",
@@ -52,14 +52,14 @@
       {
         "id": "cap.filesystem",
         "label": "Local state file",
-        "summary": "Stores per-chat compaction timestamps in its own plugin-data folder.",
+        "summary": "Stores per-chat compaction timestamps and recent auto-compaction windows in its own plugin-data folder.",
         "details": "server/state.ts writes ~/.paseo/plugin-data/paseo-auto-compact/state.json."
       },
       {
         "id": "cap.ui",
-        "label": "Settings and timeline notice",
-        "summary": "Adds a settings screen, an optional one-line timeline notice, and an option to hide the plugin's own /compact message row.",
-        "details": "index.client.tsx registers client/SettingsScreen.tsx and client/NoticeRow.tsx; client/compact-message-hider.ts adds a timeline transformer that hides only user messages whose id carries the plugin's auto-compact: prefix."
+        "label": "Settings and timeline display",
+        "summary": "Adds a settings screen, a combined compaction divider in the timeline, and an option to show the plugin's own /compact message row.",
+        "details": "index.client.tsx registers client/SettingsScreen.tsx, client/NoticeRow.tsx and a timeline transformer/renderer (client/compaction-marker.tsx) that replaces native compaction markers falling inside the plugin's own auto-compaction windows."
       }
     ]
   }

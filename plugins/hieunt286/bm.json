@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-bm-plugin",
-    "version": "0.9.0",
-    "resolved": "https://registry.npmjs.org/paseo-bm-plugin/-/paseo-bm-plugin-0.9.0.tgz",
-    "integrity": "sha512-DXHuS6LLiZmqiBMwFyYGgR1U5Fv9UyT5PFuYxnU3t+NeyoSXkVFmvBxHIyj9J/4XO3lZ9FAUJ1rpFlpba6WrnQ=="
+    "version": "0.9.1",
+    "resolved": "https://registry.npmjs.org/paseo-bm-plugin/-/paseo-bm-plugin-0.9.1.tgz",
+    "integrity": "sha512-HGtxIaOVqLmjsM7NfWOYD6enB2ce4RBueh8Cj2FVFcPd8wzY/Q4abYoiBP+Oepr/q2T55PKEDqacUnJKo6XVZQ=="
   },
   "repository": {
     "url": "https://github.com/hieunt286/paseo-bm/tree/HEAD/plugin-package",
-    "commit": "ad1ba086c018e1ca6b83f134b25ad6aea3624506"
+    "commit": "18948dd20487c9fc1399ee9d4366762a73c3f9d2"
   },
   "categories": [
     "orchestration",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-25",
   "submittedBy": "hieunt286",
   "publishedAt": "2026-09-25",
-  "reviewedAt": "2026-11-22T13:27:50Z",
+  "reviewedAt": "2026-12-04T14:02:51Z",
   "listing": {
     "name": "Beads Management",
     "media": [

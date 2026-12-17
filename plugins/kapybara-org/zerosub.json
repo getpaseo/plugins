@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.40.0",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.40.0.tgz",
-    "integrity": "sha512-An28XiFSTufjqiT52FlOWOiWv2gxBfyAemxJ1F/gd4kysxaAIIYqAw+Epp/FdYMBY1TtsAKqa2cZJuikaQOgPQ=="
+    "version": "1.41.0",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.41.0.tgz",
+    "integrity": "sha512-9OuozJ5uFpKDNbxKbg15w/pE48froORK69jaC96IbpI81WpL4LZx/nBmjd3J6kt9rGBZdWCjSS9z/IM5DDzE7g=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,39 +16,12 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-17T11:51:29Z",
+  "reviewedAt": "2026-12-17T21:20:16Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/2.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/3.png"
     ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6169",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash for 1.40.0 and npm's published value."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts were added since 1.38.1."
-      },
-      {
-        "id": "changes",
-        "summary": "Versions 1.39 to 1.40.0 add weekly-room placement for new Claude agents and Antigravity binary lookup from Paseo's provider config, using the same local files and CLI processes the plugin already disclosed."
-      }
-    ],
-    "capabilities": []
   }
 }

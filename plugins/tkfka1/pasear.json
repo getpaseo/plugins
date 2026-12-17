@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/tkfka1/pasear.git",
-    "commit": "5c5006703c446682f7319d0c196c1bcd7bf32fbe"
+    "commit": "3938eed25127a40dc72778ac94e290dda9938dc7"
   },
   "repository": {
     "url": "https://github.com/tkfka1/pasear",
-    "commit": "5c5006703c446682f7319d0c196c1bcd7bf32fbe"
+    "commit": "3938eed25127a40dc72778ac94e290dda9938dc7"
   },
   "categories": [
     "orchestration",
@@ -17,5 +17,55 @@
   "submittedAt": "2026-11-05T12:20:41Z",
   "submittedBy": "tkfka1",
   "publishedAt": "2026-11-06T02:03:40Z",
-  "reviewedAt": "2026-11-06T04:01:59Z"
+  "reviewedAt": "2026-12-17T10:02:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6137",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 3938eed is the author's v0.15.0 tag and the current main commit."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with the previous pin, the update adds saved agent profile support, a new server/profiles.js, docs and the version number; the lockfile and install step are unchanged."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The install step is npm ci --omit=dev --ignore-scripts with a lockfile whose entries all resolve to registry.npmjs.org."
+      },
+      {
+        "id": "profile-data",
+        "summary": "Only profile id, name, provider, model, mode, thinking level and notes are returned to the chat; credentials and other daemon config are not."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local MCP server",
+        "summary": "Runs an OAuth-protected MCP server on the Paseo host so web chats can control agents you approve.",
+        "details": "server/manager.ts listens on the configured port; access is limited by per-connection rules."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the paseo CLI to stop, delete and import agents on request.",
+        "details": "server/stop-agent.ts, delete-agent.ts and import-agent.ts use execFile without a shell."
+      },
+      {
+        "id": "cap.profiles",
+        "label": "Agent profiles",
+        "summary": "Lets an approved chat start tasks using profiles saved on the host, including modes that skip approval prompts.",
+        "details": "server/tools.js create_agent resolves a profile by exact ID or name via api.config.get() and applies its saved launch config; the overview discloses this."
+      }
+    ]
+  }
 }

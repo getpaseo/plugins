@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "a1db17fb5266e179ffefbe574d4811966ff7fae2",
-    "tag": "v0.187.1"
+    "commit": "fc074f8f4d82c17e477265af6e8331f8bf3ae0d4",
+    "tag": "v0.188.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "a1db17fb5266e179ffefbe574d4811966ff7fae2"
+    "commit": "fc074f8f4d82c17e477265af6e8331f8bf3ae0d4"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-16T12:01:53Z",
+  "reviewedAt": "2026-12-17T06:03:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6022",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6101",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.187.1 resolves to the pinned commit a1db17fb5266e179ffefbe574d4811966ff7fae2, which exists on the author repository."
+        "summary": "Tag v0.188.0 resolves to the pinned commit fc074f8f4d82c17e477265af6e8331f8bf3ae0d4, which exists on the author repository."
       },
       {
         "id": "dependencies",
@@ -40,8 +40,8 @@
       },
       {
         "id": "changes",
-        "summary": "Compared v0.186.4 (396caa7) with v0.187.1 (a1db17f): Keep awake remembers its mode across a plugin restart, the Keep awake menu and status bar are reworked, and a CSS rule gives the composer pill bar a background.",
-        "details": "server/keep-awake.ts saves the mode to a file in the plugin's data folder (0600) and at start-up only restores Caffeine (caffeinate); Cocaine is never restored and needs a new password. client/polish/web/restyle-css.ts adds one CSS rule. No new network destination, subprocess, credential read or eval."
+        "summary": "Compared v0.187.1 (a1db17f) with v0.188.0 (fc074f8): on iPhone and Android, HTML pages drawn in chat now run in Paseo's sandboxed HtmlFrame instead of showing only the source.",
+        "details": "client/polish/pages/html-item.tsx passes the same themed document used on web to Paseo's HtmlFrame; page messages are accepted only through the existing frameReport, frameLink (http/https only, no credentials) and frameAsk checks. No new network destination, subprocess, credential read or eval."
       }
     ],
     "capabilities": [

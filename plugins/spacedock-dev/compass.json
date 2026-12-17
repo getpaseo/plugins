@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/spacedock-dev/paseo-plugins.git",
-    "commit": "401639f688a990a9e656fb086d6e439e18d6fe62",
-    "tag": "compass-v0.1.2",
+    "commit": "b1341cc49745a9cfdd2e21f8ed73ad1b68e11cab",
+    "tag": "compass-v0.1.3",
     "pluginPath": "compass"
   },
   "repository": {
     "url": "https://github.com/spacedock-dev/paseo-plugins",
-    "commit": "401639f688a990a9e656fb086d6e439e18d6fe62"
+    "commit": "b1341cc49745a9cfdd2e21f8ed73ad1b68e11cab"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T02:01:36Z",
   "submittedBy": "gcko",
   "publishedAt": "2026-12-14T02:01:36Z",
-  "reviewedAt": "2026-12-15T18:02:30Z",
+  "reviewedAt": "2026-12-17T06:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5821",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6113",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to Git commit 401639f688a990a9e656fb086d6e439e18d6fe62, which the tag compass-v0.1.2 resolves to."
+        "summary": "Pinned to Git commit b1341cc49745a9cfdd2e21f8ed73ad1b68e11cab, which the tag compass-v0.1.3 resolves to."
       },
       {
         "id": "obfuscation",

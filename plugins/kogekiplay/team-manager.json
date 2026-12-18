@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "112b349c85f1af66fbea038c1029a9b991866c28",
-    "tag": "v0.8.2"
+    "commit": "d8e31d68905a7afbdb1f2bb180bce539cd42fb13",
+    "tag": "v0.9.0"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "112b349c85f1af66fbea038c1029a9b991866c28"
+    "commit": "d8e31d68905a7afbdb1f2bb180bce539cd42fb13"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-16T06:03:28Z",
+  "reviewedAt": "2026-12-18T06:11:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5957",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6263",
     "platforms": [
       "desktop",
       "web",
@@ -34,20 +34,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.8.2 resolves to the pinned commit 112b349; the update was compared against the previously listed v0.7.0 commit."
+        "summary": "The v0.9.0 tag matches the reviewed commit."
       },
       {
         "id": "dependencies",
-        "summary": "Only the package version changed in package.json; no runtime dependencies, install scripts or build step, and the lockfile resolved sources are unchanged."
+        "summary": "The package and lock changes only update the version."
       },
       {
-        "id": "obfuscation",
-        "summary": "Source is readable TypeScript with no bundled code."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Adds optional desktop QA automation settings, cross-OS QA lanes and a Reload All Idle Sessions button; all desktop QA features are off by default.",
-        "details": "Compared v0.7.0 with v0.8.2 (about 40 files, mostly tests, locales and docs). package.json changed only in version; no runtime dependencies, install scripts or build step. The one new filesystem use is server/workflow-store.ts (opt-in); no new network, subprocess or eval."
+        "id": "changes",
+        "summary": "Automatic cleanup checks status again before archiving subagents."
       }
     ],
     "capabilities": [
@@ -91,6 +86,12 @@
         "label": "Saved QA workflows",
         "summary": "When you turn on both the desktop QA and workflow reuse options, saves sanitized QA step outlines in the plugin data folder on the Paseo host.",
         "details": "server/workflow-store.ts writes plugin-data/paseo-team-manager/workflows.v1.json (directory 0700, file 0600) only when desktopQA.enabled and reuseWorkflows are both true (both default off); shared/freefall-workflow.ts strips element numbers, coordinates, screenshots and secrets before saving, and the store keeps at most 100 entries. No network access."
+      },
+      {
+        "id": "cap.archive",
+        "label": "Automatic archiving",
+        "summary": "By default, the plugin archives stale closed and surplus idle subagents.",
+        "details": "Triggered on commander open or child turn completion. Disable automatic archiving in settings."
       }
     ]
   }

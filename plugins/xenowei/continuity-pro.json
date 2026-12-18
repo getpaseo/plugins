@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xenowei/paseo-continuity-pro.git",
-    "commit": "5f52d53e05b978bbae6a024a652862f6d19a2b8a",
-    "tag": "v1.0.1"
+    "commit": "d249207cdb1c57a87a9895f4b468cb2468502649",
+    "tag": "v1.0.2"
   },
   "repository": {
     "url": "https://github.com/xenowei/paseo-continuity-pro",
-    "commit": "5f52d53e05b978bbae6a024a652862f6d19a2b8a"
+    "commit": "d249207cdb1c57a87a9895f4b468cb2468502649"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-14T04:45:06Z",
   "submittedBy": "xenowei",
   "publishedAt": "2026-12-15T02:04:37Z",
-  "reviewedAt": "2026-12-15T12:08:11Z",
+  "reviewedAt": "2026-12-18T06:13:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5759",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6272",
     "platforms": [
       "desktop",
       "web",
@@ -32,27 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.0.1 resolves to the pinned commit 5f52d53."
+        "summary": "Tag v1.0.2 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "The only runtime dependency is still @getpaseo/client 0.21.1, fixed by package-lock.json with npm registry sources and integrity hashes, and the update changes only the version fields in package.json and package-lock.json."
+        "summary": "Production npm ci uses the unchanged locked dependency tree with lifecycle scripts disabled."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs no subprocesses and evaluates no generated or remote code."
-      },
-      {
-        "id": "network",
-        "summary": "Makes no requests of its own, it connects only to the local Paseo daemon."
-      },
-      {
-        "id": "update-diff",
-        "summary": "The v1.0.0 to v1.0.1 diff maps opencode-go/* models to Paseo's opencode-go usage report in shared/usage.ts, adds tests, and updates documentation and translations, with no new network, filesystem or execution code."
+        "id": "changes",
+        "summary": "Recovery can count toward automatic switch limits and background chats now show continuity controls."
       }
     ],
     "capabilities": [

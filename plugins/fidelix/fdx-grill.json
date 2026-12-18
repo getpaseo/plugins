@@ -1,0 +1,21 @@
+{
+  "id": "fidelix/fdx-grill",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/fidelix/paseo-plugins.git",
+    "commit": "7757664e7209a7d118baef967c5f70edf7e3d408",
+    "pluginPath": "plugins/fdx-grill"
+  },
+  "repository": {
+    "url": "https://github.com/fidelix/paseo-plugins",
+    "commit": "7757664e7209a7d118baef967c5f70edf7e3d408"
+  },
+  "categories": [
+    "orchestration",
+    "extras"
+  ],
+  "submittedAt": "2026-12-17T21:39:02Z",
+  "submittedBy": "fidelix",
+  "publishedAt": "2026-12-18T04:06:08Z",
+  "reviewedAt": "2026-12-18T04:06:08Z"
+}

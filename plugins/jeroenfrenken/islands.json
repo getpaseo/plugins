@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-16T00:03:18Z",
   "submittedBy": "jeroenfrenken",
   "publishedAt": "2026-12-16T00:03:18Z",
-  "reviewedAt": "2026-12-16T10:20:00Z",
+  "reviewedAt": "2026-12-18T22:00:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5988",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6288",
     "platforms": [
       "desktop",
       "web"
@@ -29,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit; tag v0.1.2 resolves to it."
+        "summary": "Reviewed the exact Git tree at the pinned commit; tag v0.1.3 resolves to it."
       },
       {
         "id": "obfuscation",
@@ -62,7 +62,7 @@
       {
         "id": "cap.storage",
         "label": "Browser storage",
-        "summary": "Reads Paseo's last-used provider, model and mode choices and remembers your mode choice per provider.",
+        "summary": "Reads Paseo's last-used provider, model and mode choices and remembers your mode per provider and last project per host.",
         "details": "client/composer.tsx reads localStorage \"@paseo:create-agent-preferences\" (read only) and writes its own key \"@paseo-floating-islands:modes\"."
       }
     ]

@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "9279440942c06c8e27c6463b536624762a952c72",
-    "pluginPath": "plugin"
+    "commit": "d4a4aa57b719e8a4a530ae457d6880f28da2a9d5",
+    "pluginPath": "plugin",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "9279440942c06c8e27c6463b536624762a952c72"
+    "commit": "d4a4aa57b719e8a4a530ae457d6880f28da2a9d5"
   },
   "categories": [
     "workspaces",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-12T08:14:45Z",
   "submittedBy": "semisemil",
   "publishedAt": "2026-12-12T08:14:45Z",
-  "reviewedAt": "2026-12-16T12:01:59Z",
+  "reviewedAt": "2026-12-18T04:14:59Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6000",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6245",
     "platforms": [
       "desktop",
       "web",
@@ -32,23 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to commit 9279440 (tag v0.4.1) of the author repository, plugin path plugin, the exact commit the author asked for; the commit exists."
-      },
-      {
-        "id": "update-diff",
-        "summary": "Compared with the previously listed commit 3343266: adds a shared submit bar for multiple questions across tabs and blocks; no subprocesses, eval or network requests were added, and dependencies are unchanged."
+        "summary": "The listing pins the reviewed Git tree at d4a4aa57b7."
       },
       {
         "id": "dependencies",
-        "summary": "Build command npm ci --omit=dev --ignore-scripts is unchanged; the lockfile differs only in the version string, and runtime dependencies are unchanged."
+        "summary": "The npm build installs locked runtime dependencies with install scripts disabled."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source and an unminified vendored library with no obfuscation."
-      },
-      {
-        "id": "overview",
-        "summary": "The author ships OVERVIEW.md and OVERVIEW.ko.md beside paseo-plugin.json."
+        "id": "changes",
+        "summary": "Image loading checks workspace boundaries, file type and size before returning a preview."
       }
     ],
     "capabilities": [
@@ -69,6 +62,12 @@
         "label": "Workspace data files",
         "summary": "Reads a CSV or JSON file from the agent's workspace when a data view asks for it, up to a size limit set in settings (default 2 MiB, at most 10 MiB).",
         "details": "server/data.ts readDataset resolves the path with realpath, rejects anything outside the workspace, refuses non-regular files, applies the maxFileMiB setting (shared/dataset.ts fileLimitMiB) and a 100,000-cell cap."
+      },
+      {
+        "id": "cap.images",
+        "label": "Workspace images",
+        "summary": "Reads a workspace PNG, JPEG or GIF when you load or refresh an annotated preview.",
+        "details": "server/annotated.ts checks the resolved path, file identity, 8 MiB size limit and dimensions. Image bytes return to the client."
       }
     ]
   }

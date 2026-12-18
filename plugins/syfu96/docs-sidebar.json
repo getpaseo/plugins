@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "d3649a7312716178308d59c0dd92d6c2b2fa41fa",
-    "tag": "v1.6.26"
+    "commit": "831071612028b4df704f7cf3aae2a1bc251995d6",
+    "tag": "v1.6.27"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "d3649a7312716178308d59c0dd92d6c2b2fa41fa"
+    "commit": "831071612028b4df704f7cf3aae2a1bc251995d6"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-18T03:51:30Z",
+  "reviewedAt": "2026-12-18T15:21:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6261",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6361",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.26 resolves to the pinned commit d3649a7, which descends from the previous published pin 5186954 (v1.6.20) through v1.6.21 (4fad473), v1.6.22 (5db8ba4), v1.6.23 (be344cc), v1.6.24 (1bc36c8), and v1.6.25 (26bfafb)."
+        "summary": "Annotated tag v1.6.27 resolves to the pinned commit 8310716, which descends from the previous published pin 5186954 (v1.6.20) through v1.6.21 (4fad473), v1.6.22 (5db8ba4), v1.6.23 (be344cc), v1.6.24 (1bc36c8), v1.6.25 (26bfafb), and v1.6.26 (d3649a7)."
       },
       {
         "id": "dependencies",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 1.6.21 through 1.6.26 improve quote chats, move the plugin to Paseo 0.19 APIs, harden quote-reply image reads, and make the quote model picker wait for cold provider catalogs. Quote replies render local images inline, including attachments in Paseo's own attachment folders; the side chat keeps the opening question and quoted passage above the conversation. Panel opening uses the workspaceLayout API instead of deprecated openPanel, the dev-only Paseo SDK moves to 0.21.6, lockfile dependencies refresh, and requirements.paseo rises from >=0.17.4 to >=0.19.0. A new daemon RPC resolves quote-reply images inside the workspace or the daemon's own Paseo attachment folders only, so a reply cannot choose the read root. The quote model picker now waits for enabled providers that are still loading instead of showing no models.",
-        "details": "Compared 5186954..d3649a7: 16 files changed, 714 insertions, 242 deletions. Quote replies: client/web.ts renders local Markdown images and the opening-question and quoted-passage cards, restoring them from saved chat state and title; client/state.ts, client/docs-panel.tsx and client/i18n.ts carry the state, RPC call and labels. Model picker: client/web.ts now polls providers.snapshot while an enabled provider reports status loading (a daemon with a cold per-workspace catalog returns zero models on the first snapshot), up to 12 seconds with 400 ms retries, shows the loading state instead of no models, and adds a still-loading message through client/i18n.ts; client/web.ts also keeps its existing provider-grouped searchable list and thinking options. Image reads: shared/quote-image-source.ts (new) parses local sources and shared/docs.ts adds readQuoteImageRpc; server/quote-images.ts (new) resolves relative and absolute workspace paths inside the real workspace root, and resolves attachments only inside the daemon's own $PASEO_HOME/paseo-attachments or $PASEO_HOME/desktop-attachments folders after realpath checks, caps reads at 12 MB, and returns empty bytes for other paths, symlink escapes, non-image files and remote URLs; index.server.ts registers the RPC. Paseo 0.19: index.client.tsx replaces openPanel with workspaceLayout.open for the two Command Center items and the agent document-link reveal path. Dependencies: package.json, package-lock.json and paseo-plugin.json move the dev-only @getpaseo/plugin SDK from 0.18.1 to 0.21.6, refresh lockfile-pinned dependencies (runtime: mdast-util-from-markdown 2.1.0 and parser transitives; dev: @getpaseo/plugin and peers), and raise requirements.paseo to >=0.19.0. README, OVERVIEW and OVERVIEW.zh-CN.md update the minimum version and image-read boundary; the plugin version moves from 1.6.20 to 1.6.26. No new network destinations or file writes."
+        "summary": "Versions 1.6.21 through 1.6.27 improve quote chats, move the plugin to Paseo 0.19 APIs, harden quote-reply image reads, and make the quote model picker wait for cold provider catalogs. Quote replies render local images inline, including attachments in Paseo's own attachment folders; the side chat keeps the opening question and quoted passage above the conversation, and renders blockquotes in assistant replies in full instead of clamping them to three lines. Panel opening uses the workspaceLayout API instead of deprecated openPanel, the dev-only Paseo SDK moves to 0.21.6, lockfile dependencies refresh, and requirements.paseo rises from >=0.17.4 to >=0.19.0. A new daemon RPC resolves quote-reply images inside the workspace or the daemon's own Paseo attachment folders only, so a reply cannot choose the read root. The quote model picker now waits for enabled providers that are still loading instead of showing no models.",
+        "details": "Compared 5186954..8310716: 16 files changed, 716 insertions, 244 deletions. Quote replies: client/web.ts renders local Markdown images and the opening-question and quoted-passage cards, restoring them from saved chat state and title; client/state.ts, client/docs-panel.tsx and client/i18n.ts carry the state, RPC call and labels. Blockquotes in quote-chat assistant replies (class block quote) no longer inherit the ask-card quote rule's 60px max-height, three-line clamp and hidden overflow: version 1.6.27 scopes that rule to .card .quote and points the quote-preview lookup at .card .quote, so long blockquotes show their full text. Model picker: client/web.ts polls providers.snapshot while an enabled provider reports status loading (a daemon with a cold per-workspace catalog returns zero models on the first snapshot), up to 12 seconds with 400 ms retries, shows the loading state instead of no models, and adds a still-loading message through client/i18n.ts; it keeps the existing provider-grouped searchable list and thinking options. Image reads: shared/quote-image-source.ts (new) parses local sources and shared/docs.ts adds readQuoteImageRpc; server/quote-images.ts (new) resolves relative and absolute workspace paths inside the real workspace root, and resolves attachments only inside the daemon's own $PASEO_HOME/paseo-attachments or $PASEO_HOME/desktop-attachments folders after realpath checks, caps reads at 12 MB, and returns empty bytes for other paths, symlink escapes, non-image files and remote URLs; index.server.ts registers the RPC. Paseo 0.19: index.client.tsx replaces openPanel with workspaceLayout.open for the two Command Center items and the agent document-link reveal path. Dependencies: package.json, package-lock.json and paseo-plugin.json move the dev-only @getpaseo/plugin SDK from 0.18.1 to 0.21.6, refresh lockfile-pinned dependencies (runtime: mdast-util-from-markdown 2.1.0 and parser transitives; dev: @getpaseo/plugin and peers), and raise requirements.paseo to >=0.19.0. README, OVERVIEW and OVERVIEW.zh-CN.md update the minimum version and image-read boundary; the plugin version moves from 1.6.20 to 1.6.27. No new network destinations or file writes."
       }
     ],
     "capabilities": [

@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-17T20:15:00Z",
+  "reviewedAt": "2026-12-18T06:10:02Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6212",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6260",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.26.0 resolves to the pinned commit e23e495 on the author repository."
+        "summary": "Tag v2.27.0 matches the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "package.json and the lockfile change only the version; dependencies, install scripts and resolved sources are unchanged from v2.23.0."
+        "summary": "Only the version changed in the package manifest and lockfile."
       },
       {
         "id": "changes",
-        "summary": "Adds worker modes, remembered shell approvals, follow-ups, interval schedules, local webhooks, memory files, per-bot MCP tools, question cards and chat pin/rename; each is disclosed and owner-controlled.",
-        "details": "Compared v2.23.0 and v2.26.0 (git trees). New server files read: webhooks.ts (127.0.0.1:47821 only, started only when a webhook exists, POST /hooks/<id>/<48-hex secret>, constant-time compare, 10 calls/min, 256 KB limit, body wrapped as data, not for Home Chat runs), approvals.ts (rules match exact command, tool, whole input and folder; owner-started app chats only; secret-looking commands refused), mcp-servers.ts (mcp.json mode 0600, servers attached only to owner-started chats and their workers, imports from ~/.claude.json, Claude Desktop and ~/.cursor/mcp.json are read-only and start disabled, credentials redacted in the UI), providers.ts (worker Fast mode picks the provider's auto mode if the host lists it). No new child_process, fetch, eval or environment reads were added."
+        "summary": "The redesigned bot cards show active automation counts from existing bot files.",
+        "details": "server/rpc.ts reads each listed bot’s automations through AutomationStore.read. No new network or execution path."
       }
     ],
     "capabilities": [

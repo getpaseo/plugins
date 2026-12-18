@@ -29,7 +29,10 @@
       "android"
     ],
     "notes": [
-      "On Linux, PDF export launches the installed Chromium browser without its sandbox."
+      {
+        "id": "sandbox",
+        "summary": "On Linux, PDF export launches the installed Chromium browser without its sandbox."
+      }
     ],
     "passed": [
       {

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-deepseek-harness",
-    "version": "0.1.0-beta.25",
-    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.25.tgz",
-    "integrity": "sha512-cgmZpq4SZUGVKdkw8kJYv+K4hwO7dsls2pBurxBETgPW4fKJmsSGD7JwbgtTFdevGapvny+rOl8Mu3AbaJOAAA=="
+    "version": "0.1.0-beta.26",
+    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.26.tgz",
+    "integrity": "sha512-wrTzM+hWOKCuMwrIZ6TvjBN7aJC9CJyxHvRdrVYeTMUHpqzYfAxixDZMGsa1w7u8krPTaL5SODwZ+0zM7oYr3w=="
   },
   "repository": {
     "url": "https://github.com/geoqiao/paseo-stuff/tree/HEAD/plugins/deepseek-harness",
-    "commit": "46d77140525a8c8bb3364979fde985c52eb04cd3"
+    "commit": "736c3413b6825ffb52d755ef1cc3a9c4d8bee188"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-12",
   "submittedBy": "geoqiao",
   "publishedAt": "2026-09-12",
-  "reviewedAt": "2026-12-13T20:02:09Z",
+  "reviewedAt": "2026-12-18T04:03:09Z",
   "listing": {
     "name": "DeepSeek Harness",
     "media": [
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5561",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6223",
     "platforms": [
       "desktop"
     ],
@@ -35,19 +35,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tarball for 0.1.0-beta.25 matches the pinned SHA-512 and npm lists the same integrity."
+        "summary": "Both tarballs match the pinned SHA-512 hashes and npm metadata."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies are unchanged from beta.23 and pinned with an npm-shrinkwrap.json that points at registry.npmjs.org with integrity hashes; no install lifecycle scripts."
+        "summary": "The npm shrinkwrap pins registry packages with integrity hashes and no installation hooks."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source, no obfuscation detected."
-      },
-      {
-        "id": "remote-code",
-        "summary": "The changes add no network requests, eval or remote code."
+        "id": "changes",
+        "summary": "Tool details format existing session data without executing commands or fetching links."
       }
     ],
     "capabilities": [
@@ -68,6 +64,12 @@
         "label": "Agent instructions",
         "summary": "Passes Paseo's system prompt to DSH by appending it to the persona suffix of the system-prompt row.",
         "details": "server/system-prompt.ts builds a --patch file from the --dump-config output and only changes personaSuffix."
+      },
+      {
+        "id": "cap.network",
+        "label": "DeepSeek balance",
+        "summary": "Uses the configured DeepSeek API key to retrieve the account balance from DeepSeek.",
+        "details": "server/usage.ts sends the key in the Authorization header to https://api.deepseek.com/user/balance."
       }
     ]
   }

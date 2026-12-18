@@ -6,6 +6,8 @@ The `claude` and/or `codex` CLI must be installed where the daemon runs. Grok, C
 
 ChatGPT Team or Business members can be added separately when Codex returns their email; an unknown member cannot replace an existing managed member or add a duplicate workspace account.
 
+On Linux, **Route Claude providers with their own config folder** lets providers with a separate `CLAUDE_CONFIG_DIR` use account switching. It is off by default. Choose **Sign in for this folder** for each subscription you want to use there. ZeroSub links the provider’s settings and history into separate account folders and keeps each login separate. Removing an account deletes its managed folders and attempts to sign out first. ZeroSub also cleans up those copies if the original folder disappears or no provider uses it for seven days.
+
 ## Switching
 
 Each Claude or Codex agent gets an account button in its message box once a provider has two or more accounts, and `/account <name>` does the same from the keyboard. Automatic switching is on by default: when the CLI reports a usage limit, an idle agent moves to the account with the most room left and a timeline note says so, and a busy agent moves after its turn.

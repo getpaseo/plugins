@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-secure-input",
-    "version": "0.5.1",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-secure-input/-/paseo-plugin-secure-input-0.5.1.tgz",
-    "integrity": "sha512-XsjJwSgQcSqywxiN0p4LeXj5CYfbBPa8ZC/JqXOf+HEaUkTpIH8/Ct05lcb1Gw+WOz7fXR40HBJ3YM+F/LcTDg=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-secure-input/-/paseo-plugin-secure-input-0.6.0.tgz",
+    "integrity": "sha512-H3ppBtBQiqKrhKZHVcb8ShWuRNatz/bqIbktU65IxgTDsjZ0xfm7ID3ovxTwTpAkHRhwZ5no2LHRcHcv7UM/Jw=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-secure-input",
-    "commit": "5abaea5bc4c58fe20df5ace23a45146c761e2ba4"
+    "commit": "fb276f5e1e7939d2647fcc17576fd8dca7f45b03"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-28T12:01:16Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-10-28T12:01:16Z",
-  "reviewedAt": "2026-12-16T10:27:10Z",
+  "reviewedAt": "2026-12-18T04:10:37Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/dutchakdev/paseo-plugin-secure-input/c14fba0a86cdee422902009ecae4ae6d0b9b63d5/docs/preview.png"
@@ -26,24 +26,20 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6001",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6235",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 0.5.1 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "changes",
-        "summary": "Compared with 0.5.0, the only code change is in client/form-state.ts, which keeps each key and value pair as data instead of a loop-bound closure; no new network, subprocess or file access."
+        "summary": "Both tarballs match the pinned SHA-512 hashes and npm metadata."
       },
       {
         "id": "dependencies",
-        "summary": "The shipped shrinkwrap is unchanged apart from the version string, and the only scripts are prepack and postpack, which do not run on install."
+        "summary": "The npm shrinkwrap pins three Noble packages at 2.5.0 with SHA-512 hashes and no installation hooks."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
+        "id": "changes",
+        "summary": "Windows uses a fixed PowerShell script to verify private directory permissions and rejects reserved device names."
       }
     ],
     "capabilities": [
@@ -58,7 +54,19 @@
         "label": "Notifications",
         "summary": "Sends a Paseo notification that opens the requesting chat when a new form is waiting, with fixed text and no form details.",
         "details": "server/paseo/tools.ts calls context.notifications.send with title \"Secure Input\" and body \"Open the chat to complete a form.\"."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Windows permissions",
+        "summary": "On Windows, runs PowerShell to restrict the secret directory to the daemon account before writing files.",
+        "details": "server/io/windows.ts passes the path through SI_DIRECTORY and verifies the owner and protected access list."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "5aeca200d820d774a21f87c716d1f737a980fc26",
-    "tag": "v1.9.1"
+    "commit": "2c5b2d19a679e885207038df102ed885eb82a140",
+    "tag": "v1.10.0"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "5aeca200d820d774a21f87c716d1f737a980fc26"
+    "commit": "2c5b2d19a679e885207038df102ed885eb82a140"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-17T16:20:00Z",
+  "reviewedAt": "2026-12-18T04:13:45Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6187",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6243",
     "platforms": [
       "desktop",
       "web",
@@ -33,23 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v1.9.1 tag resolves to the pinned commit 5aeca20 on the declared remote."
+        "summary": "The listing pins the reviewed Git tree at 2c5b2d19a6."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no install or build step; all dependencies are development-only and fixed by package-lock.json."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "No build step or runtime dependencies are required."
       },
       {
         "id": "changes",
-        "summary": "v1.9.0 to v1.9.1 adds an optional GitHub pull request link and check status under workspace rows, read from the Paseo workspace list; no new network destinations, subprocesses or dependencies."
-      },
-      {
-        "id": "execution",
-        "summary": "No subprocesses, eval or remote code."
+        "summary": "Folder creation requires a second confirmation if the requested path is missing."
       }
     ],
     "capabilities": [
@@ -82,6 +74,12 @@
         "label": "Pull request status",
         "summary": "Reads the pull request and check status Paseo already found for each branch from the workspace list and shows it under workspace rows, on by default.",
         "details": "client/pull-requests.ts calls client.workspaces.list() for each connected host once a minute and accepts only canonical https://github.com/<owner>/<repo>/pull/<n> links; it makes no GitHub requests and needs no token. Turn off in Show → Pull requests."
+      },
+      {
+        "id": "cap.folders",
+        "label": "Project folders",
+        "summary": "Searches for folders on the plugin host and adds or creates a project folder on request.",
+        "details": "server/remove-project.ts lists directories for typed paths and uses the local daemon for folder suggestions, project addition and confirmed creation."
       }
     ]
   }

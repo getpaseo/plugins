@@ -1,0 +1,15 @@
+{
+  "issue": 6448,
+  "title": "GitHub PR & Issue Preview",
+  "submittedBy": "andreialecu",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/andreialecu/paseo-toolkit",
+    "ref": "github-pr-preview-v1.0.0",
+    "pluginPath": "plugins/github-pr-preview"
+  },
+  "categories": [
+    "git",
+    "sidebar"
+  ]
+}

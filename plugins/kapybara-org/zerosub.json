@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.41.0",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.41.0.tgz",
-    "integrity": "sha512-9OuozJ5uFpKDNbxKbg15w/pE48froORK69jaC96IbpI81WpL4LZx/nBmjd3J6kt9rGBZdWCjSS9z/IM5DDzE7g=="
+    "version": "1.42.0",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.42.0.tgz",
+    "integrity": "sha512-5wXN8vfpilLlyrGrLSPkgbJG+LOoVfcEak3cgJyF6NHzOpfr75gqdcLioN6ifTP6OVWjYjXcmC5+g7CNcpqE+g=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,61 +16,12 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-18T04:04:32Z",
+  "reviewedAt": "2026-12-19T10:53:11Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/2.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/3.png"
-    ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6224",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both tarballs match the pinned SHA-512 hashes and npm metadata."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The package has no runtime dependencies or installation hooks."
-      },
-      {
-        "id": "changes",
-        "summary": "Optional Linux routing keeps a separate Claude sign-in for each account and provider configuration folder."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.credentials",
-        "label": "Account access",
-        "summary": "Reads provider credentials and manages separate sign-ins, API keys and proxy settings on the daemon host."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Account folders",
-        "summary": "Creates linked account folders and cleans up managed copies when accounts are removed or provider folders expire.",
-        "details": "server/homes.ts manages per-provider homes under the ZeroSub data directory."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Provider commands",
-        "summary": "Runs local provider commands for sign-in and logout and can reload agents when switching accounts."
-      },
-      {
-        "id": "cap.network",
-        "label": "Provider requests",
-        "summary": "Checks usage and account information through provider APIs and configured proxies."
-      }
     ]
   }
 }

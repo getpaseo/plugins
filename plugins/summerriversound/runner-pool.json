@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/awesome-claude-harness.git",
-    "commit": "2b568d953bb5e11a05c3805e1152d49f9cae5c33",
-    "tag": "runner-pool-paseo-v0.11.2",
+    "commit": "fd2b6bf2cb0705aa3578f13b6f9cee10805c9c21",
+    "tag": "runner-pool-paseo-v0.13.0",
     "pluginPath": "plugins/runner-pool/paseo"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/awesome-claude-harness",
-    "commit": "2b568d953bb5e11a05c3805e1152d49f9cae5c33"
+    "commit": "fd2b6bf2cb0705aa3578f13b6f9cee10805c9c21"
   },
   "categories": [
     "utils"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-04T05:27:15Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-12-04T08:01:43Z",
-  "reviewedAt": "2026-12-07T06:07:39Z",
+  "reviewedAt": "2026-12-19T10:01:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4755",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6306",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +36,7 @@
       },
       {
         "id": "install",
-        "summary": "No install step: the lockfile has only development dependencies."
+        "summary": "Only development dependencies are declared and no install or build step runs."
       },
       {
         "id": "obfuscation",
@@ -44,7 +44,7 @@
       },
       {
         "id": "network",
-        "summary": "Sends no data to any web service; it only opens ssh to hosts in the runner-pool node file."
+        "summary": "Remote monitoring uses SSH to configured nodes."
       },
       {
         "id": "destructive-actions",
@@ -53,7 +53,7 @@
       },
       {
         "id": "changes",
-        "summary": "This release adds listing images and a Korean overview without changing runtime behavior."
+        "summary": "Status reads locate an existing runner-pool wrapper and run it with --status --json."
       }
     ],
     "capabilities": [
@@ -61,7 +61,7 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs runner-pool, ps, lsof, ss, git, df and docker on the daemon host to read its state.",
-        "details": "execFile without a shell, except a fixed /bin/sh script for Docker in server/docker.ts."
+        "details": "server/status.ts checks RUNNER_POOL_BIN, Claude plugin caches across marketplaces (highest version in the first matching cache), then PATH. Docker queries use shell scripts with validated arguments."
       },
       {
         "id": "cap.remote-hosts",
@@ -89,7 +89,7 @@
         "id": "cap.agents",
         "label": "Agent list",
         "summary": "Lists Paseo agents to label which agent each process belongs to.",
-        "details": "Reads only PASEO_AGENT_ID from process environments."
+        "details": "Process environment listings are scanned for PASEO_AGENT_ID."
       },
       {
         "id": "cap.ui",

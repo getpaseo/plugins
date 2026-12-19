@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/edynasty/paseo-plugin-devin.git",
-    "commit": "91f033c2d43c62260a54eab25d460aa18cac287f",
-    "tag": "v0.1.0"
+    "commit": "b5b6566f0b70eeafc33e37f608e9ddf0b2c385b7",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/edynasty/paseo-plugin-devin",
-    "commit": "91f033c2d43c62260a54eab25d460aa18cac287f"
+    "commit": "b5b6566f0b70eeafc33e37f608e9ddf0b2c385b7"
   },
   "categories": [
     "providers"
@@ -16,5 +16,40 @@
   "submittedAt": "2026-11-29T02:18:56Z",
   "submittedBy": "edynasty",
   "publishedAt": "2026-11-29T04:01:05Z",
-  "reviewedAt": "2026-11-29T04:01:05Z"
+  "reviewedAt": "2026-12-18T12:01:09Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6279",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the pinned Git commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The provider and model picker ship as readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Devin CLI",
+        "summary": "Runs the signed-in Devin CLI on the daemon host to list models and send prompts, workspace content and tool results to Devin."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local session history",
+        "summary": "Reads Devin session messages to calculate costs from token usage.",
+        "details": "server/cost.ts opens ~/.local/share/devin/cli/sessions.db read-only and queries by session ID."
+      }
+    ]
+  }
 }

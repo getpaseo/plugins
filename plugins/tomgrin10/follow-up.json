@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.8.1",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.8.1.tgz",
-    "integrity": "sha512-/TFap8pudVxMqvCVpCm1MVT8fMyF4rn/9BMofAVcXwZmFTYGAosukNjsn883JEd4Srx4VSHYJmQBOCPHdYX+UA=="
+    "version": "2.9.0",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.9.0.tgz",
+    "integrity": "sha512-SzzYm2Y6aW7v/hK+jLT08BNGRkTOmGe4w8T9N1TmlfXL5/SmxU/M837WWJGqATKVtTjFNvvcxAIv/bs9PTeJrQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "73de1bed3b72792134816ff263b7048786204502"
+    "commit": "00a233c5429087313e586f8229efdc15fcbf0324"
   },
   "categories": [
     "workspaces",
@@ -20,13 +20,13 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-15T22:04:32Z",
+  "reviewedAt": "2026-12-20T10:06:17Z",
   "listing": {
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/0f32c213f8071a5b8d7e4dc5171140fc4c772717/assets/tomgrin10/follow-up/icon.png"
   },
   "review": {
-    "status": "passed",
-    "score": 4,
+    "status": "passed_with_notes",
+    "score": 3,
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/5859",
     "platforms": [
       "desktop",
@@ -34,16 +34,27 @@
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "lockfile",
+        "summary": "The package now has one runtime dependency, opus-decoder, and ships no npm-shrinkwrap.json, so its four-package tree resolves at install time; three are exact versions and simple-yenc is ^1.0.4 (1.0.4 is the only release).",
+        "details": "Paseo's installer runs npm install --ignore-scripts --omit=dev, so the tree is resolved then; shipping npm-shrinkwrap.json would fix it."
+      },
+      {
+        "id": "catalog-self-update",
+        "summary": "A catalog install now updates itself from npm: Follow-up replaces the registry install with npm:paseo-follow-up@<newer> under the same id, so it can run versions the registry has not reviewed. It is on by default (auto) for fresh installs and asks first (notify) for existing ones; Settings can turn it off.",
+        "details": "server/updater.ts selfUpdates covers installKind registry; server/update-watchdog.mjs switchInstall; the default mode comes from index.server.ts (auto when the onboarding install is fresh)."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.8.1 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.9.0 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no runtime dependencies, and nothing runs at install from the npm registry.",
-        "details": "Only devDependencies are declared. The prepare script (node scripts/build.mjs) does not run for registry installs; it regenerates the *-source.ts string modules from server/*.mjs."
+        "summary": "One runtime dependency, opus-decoder 0.7.12 (MIT, libopus compiled to WebAssembly, no native code), used only to decode Telegram voice notes; install scripts are skipped by Paseo's installer.",
+        "details": "Tree: opus-decoder 0.7.12 -> @wasm-audio-decoders/common 9.0.7 -> @eshaz/web-worker 1.2.2 and simple-yenc ^1.0.4, all from registry.npmjs.org. server/telegram-voice.ts imports it lazily on the first voice note. No lockfile or shrinkwrap is shipped. The prepare and prepack scripts (node scripts/build.mjs) do not run for registry installs."
       },
       {
         "id": "obfuscation",
@@ -51,27 +62,27 @@
       },
       {
         "id": "user-control",
-        "summary": "An agent request to install Send to Paseo waits for user approval in Needs you.",
-        "details": "The agent confirms a plan to file an approval request. The approval handler accepts the developer actor and then calls the setup handler."
+        "summary": "Telegram stays off until you connect your own bot and pair it with a one-time code; installs of recommended plugins, Paseo tool switches and Send to Paseo wait for your click or your approval of an agent's request.",
+        "details": "server/telegram.ts accepts only paired user ids in a private chat (code valid 10 minutes, five wrong tries); everything else is dropped. server/tools-turn-on.ts and server/works-well.ts run only for a person (shared/approvals.ts)."
       },
       {
         "id": "changes",
-        "summary": "Patch release: stops Pull requests rows moving under the pointer and words an unconfirmed Graphite merge as unconfirmed; no new access.",
-        "details": "Compared 2.8.0 and 2.8.1 tarballs: new client/steady-rows.ts and shared/steady-rows.ts (row-layout hold and click guard), server/graphite.ts (merge timeout 8 s to 30 s, new message), server/pr-inbox.ts (marks an unconfirmed merge as submitted when the PR reads as merged). package.json differs only in version. No new network destinations, subprocesses or dependencies."
+        "summary": "Minor release: adds a Telegram channel to the Assistant, voice-note transcription through the Dictation plugin, secret requests and agent-made secrets, an optional HTTP MCP endpoint for Sources, issue triage, PR stacks, multi-host settings sync and self-updates for catalog installs.",
+        "details": "Compared 2.8.1 and 2.9.0 tarballs (diff -ruN, about 130 new files). New network destination: api.telegram.org (server/telegram-api.ts, outbound long polling only, no port or webhook). New local sockets: the Dictation plugin's engine socket under PASEO_HOME (server/dictation-engine.ts) and the shared secret guard socket (server/secret-core/guard-service.ts, mode 0600). New runtime dependency opus-decoder. server/update-watchdog.mjs can switch a registry install to npm. No new subprocess binaries."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Reads and acts on GitHub pull requests and checks and GitLab merge requests, and optionally Graphite merge status and Google Cloud Run deployments.",
-        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation. GitLab calls go through your glab CLI (server/gitlab.ts, argument arrays, no shell) to gitlab.com or your own host; merges need your confirmation."
+        "summary": "Reads and acts on GitHub pull requests and checks and GitLab merge requests, optionally Graphite merge status, Google Cloud Run deployments and an MCP endpoint you set, and talks to the Telegram Bot API when you connect a bot.",
+        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation. GitLab calls go through your glab CLI (server/gitlab.ts, argument arrays, no shell) to gitlab.com or your own host; merges need your confirmation. server/telegram-api.ts calls api.telegram.org with your bot token (getUpdates long polling, sendMessage, setMessageReaction, getFile to download voice notes); the Assistant's and agents' messages, voice-note transcripts and pairing hints go to the paired chat through your redaction rules, and Telegram bot chats are not end-to-end encrypted. server/http-mcp.ts sends read-only MCP calls (initialize, tools/list, tools/call) to the Streamable HTTP endpoint you configure, never follows a redirect, and skips tools that are not read-only."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
-        "summary": "Uses your GitHub CLI, GitLab CLI, Graphite CLI and gcloud sign-ins and the Paseo daemon password or local credential, only for those services and the local daemon.",
-        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts). The local credential is read from <PASEO_HOME>/local-credential only while paseo.pid shows that daemon listening at the address the plugin dials (server/daemon-url.mjs). glab uses its own sign-in (or GITLAB_TOKEN) per host; the plugin never reads the token."
+        "summary": "Uses your GitHub CLI, GitLab CLI, Graphite CLI and gcloud sign-ins, the Paseo daemon password or local credential, a Telegram bot token and an MCP endpoint key you supply, and keeps secrets you write for agents in Paseo's shared secrets folder.",
+        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts). The local credential is read from <PASEO_HOME>/local-credential only while paseo.pid shows that daemon listening at the address the plugin dials (server/daemon-url.mjs). glab uses its own sign-in (or GITLAB_TOKEN) per host; the plugin never reads the token. Connecting Telegram copies the attached token once to telegram/token (mode 0600) in the plugin data folder; it is never returned, logged or synced. The MCP endpoint key is read from a file you name (regular file, mode 0600 or 0400) and sent only to that endpoint. Secret requests and agent-made secrets (server/secret-requests.ts, server/secret-gives.ts) use the store at <PASEO_HOME>/secrets shared with Attach Secrets; a value is shown only when you press reveal or Copy."
       },
       {
         "id": "cap.subprocesses",
@@ -82,32 +93,32 @@
       {
         "id": "cap.agent-config",
         "label": "Agent hooks",
-        "summary": "Adds Follow-up hooks to your Claude Code settings and Codex hooks file, and removes them when the plugin stops.",
-        "details": "server/agent-hooks.ts edits $CLAUDE_CONFIG_DIR or ~/.claude/settings.json and $CODEX_HOME or ~/.codex/hooks.json (plus Codex homes from provider settings), with a one-time .follow-up.bak backup. Each hook runs node on agent-hook.mjs in the plugin data folder."
+        "summary": "Adds Follow-up hooks to your Claude Code settings and Codex hooks file, and while a secret is live adds a secret guard hook to Claude Code settings; it removes them when the plugin stops.",
+        "details": "server/agent-hooks.ts edits $CLAUDE_CONFIG_DIR or ~/.claude/settings.json and $CODEX_HOME or ~/.codex/hooks.json (plus Codex homes from provider settings), with a one-time .follow-up.bak backup. Each hook runs node on agent-hook.mjs in the plugin data folder. The secret guard (server/secret-core/guard-service.ts, shared with Attach Secrets, one holder per store by lease) installs a PreToolUse hook into the Claude config folders Paseo's agents use and answers it over a unix socket (mode 0600); it stays only while a live secret exists. Turn on (server/tools-turn-on.ts) flips Paseo's own tool switches through Paseo's config API after your click."
       },
       {
         "id": "cap.agents",
         "label": "Agents and workspaces",
-        "summary": "Gives agents Follow-up tools, sends them follow-ups such as failed checks and your answers, and creates workspaces and agents when you dispatch work.",
-        "details": "The stdio MCP bridge server/mcp.mjs is attached per agent session. The Overseer is created in bypassPermissions mode (server/overseer.ts). For agents already in bypassPermissions or full-access mode, server/trust-bypass.ts allows plain tool-permission prompts and logs them."
+        "summary": "Gives agents Follow-up tools, sends them follow-ups such as failed checks and your answers, passes your paired Telegram messages to the Assistant or a chosen workspace agent, and creates workspaces and agents when you dispatch work.",
+        "details": "The stdio MCP bridge server/mcp.mjs is attached per agent session. The Overseer is created in bypassPermissions mode (server/overseer.ts). For agents already in bypassPermissions or full-access mode, server/trust-bypass.ts allows plain tool-permission prompts and logs them. server/telegram-inbound.ts batches a paired person's messages and delivers them to the Assistant by default, or to the agent a reply or /to names; the Assistant and other agents can message the paired chat with telegram_send, and a reply goes back to the agent that asked. Reports can become tasks for a workspace you choose (server/report-local.ts)."
       },
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads Claude Code and Codex transcripts for titles and activity, the MCP servers in Claude Code's .claude.json, and copies image or video files that an agent shows from inside its workspace.",
-        "details": "server/transcript.ts and server/transcript-titles.ts read transcripts; server/cards.ts resolves card paths through symlinks and refuses paths outside the workspace. Progress plugin state is read from ~/.local/state/paseo-progress (server/outside-runs/progress.ts). server/source-hosts.ts reads the named user-scope entries of $CLAUDE_CONFIG_DIR/.claude.json (or ~/.claude.json) and passes only the sources you chose to read-only headless Claude jobs via --mcp-config."
+        "summary": "Reads Claude Code and Codex transcripts for titles and activity and the MCP servers in Claude Code's .claude.json, copies image or video files an agent shows from its workspace, and reads a secret file an agent names from its workspace or the temp folder.",
+        "details": "server/transcript.ts and server/transcript-titles.ts read transcripts; server/cards.ts resolves card paths through symlinks and refuses paths outside the workspace. Progress plugin state is read from ~/.local/state/paseo-progress (server/outside-runs/progress.ts). server/source-hosts.ts reads the named user-scope entries of $CLAUDE_CONFIG_DIR/.claude.json (or ~/.claude.json) and passes only the sources you chose to read-only headless Claude jobs via --mcp-config. server/secret-gives.ts reads an agent-named file once (regular file, no links, owned by you, 64 KiB or less, inside the workspace or temp folder) and stores it in the secrets folder. Telegram state is kept in the plugin data folder (telegram/inbound.json, inbox.json)."
       },
       {
         "id": "cap.runtime-install",
         "label": "Self-update",
-        "summary": "Offers self-updates for direct npm installs. Catalog installs follow the registry release.",
-        "details": "server/update-registry.ts reads registry.npmjs.org; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs calls the daemon's plugin update and rolls back on failure. Existing installs default to notify."
+        "summary": "Updates itself from npm, including catalog installs, which it switches to a direct npm install; fresh installs update automatically by default.",
+        "details": "server/update-registry.ts reads registry.npmjs.org every six hours unless updates are Off; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs installs through the daemon and rolls back on failure. For a registry install it saves the plugin settings, removes the install, installs npm:paseo-follow-up@<version> under the same id and, on rollback, reinstalls from the same registry. Fresh installs default to auto, existing installs to notify."
       },
       {
         "id": "cap.companion-install",
         "label": "Optional companion install",
-        "summary": "Installs and starts Send to Paseo from npm when you click Install or approve an agent request.",
-        "details": "The daemon resolves the companion package at install time. Pairing with Chrome remains a separate user action."
+        "summary": "Installs Send to Paseo, Navigator or Smart Session from npm when you click Install or approve an agent's request.",
+        "details": "server/works-well.ts and server/send-to-paseo.ts use Paseo's own plugin install (npm:paseo-switcher, npm:paseo-smart-session, npm:send-to-paseo). Pairing Send to Paseo with Chrome remains a separate user action."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/bearyjd/paseo-multi-profile.git",
-    "commit": "082c30c4450ae6cca3859f5de1ad6de61be987ed",
-    "tag": "v0.2.1"
+    "commit": "8fe246951f2a82e54c87bff2d8fe15a1b4f70837",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/bearyjd/paseo-multi-profile",
-    "commit": "082c30c4450ae6cca3859f5de1ad6de61be987ed"
+    "commit": "8fe246951f2a82e54c87bff2d8fe15a1b4f70837"
   },
   "categories": [
     "workspaces",
@@ -60,6 +60,13 @@
         "summary": "Adds and removes profile labels on workspaces when you assign or remove a profile.",
         "details": "workspace.create.after hook and client/assign.ts call setLabel for profile:<id> labels."
       }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/bearyjd/paseo-multi-profile/8fe246951f2a82e54c87bff2d8fe15a1b4f70837/assets/screenshots/sidebar-tree.png",
+      "https://raw.githubusercontent.com/bearyjd/paseo-multi-profile/8fe246951f2a82e54c87bff2d8fe15a1b4f70837/assets/screenshots/workspace-menu.png",
+      "https://raw.githubusercontent.com/bearyjd/paseo-multi-profile/8fe246951f2a82e54c87bff2d8fe15a1b4f70837/assets/screenshots/profiles-screen.png"
     ]
   }
 }

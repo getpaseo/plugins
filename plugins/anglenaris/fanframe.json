@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-fanframe.git",
-    "commit": "19f677281bbfd7193f92436b18c62c098723d8e0",
-    "tag": "v0.3.7"
+    "commit": "13aa552ec63676711362be255dbf1d811a254c5f",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-fanframe",
-    "commit": "19f677281bbfd7193f92436b18c62c098723d8e0"
+    "commit": "13aa552ec63676711362be255dbf1d811a254c5f"
   },
   "categories": [
     "themes",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-25T02:25:51Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-11-25T02:25:51Z",
-  "reviewedAt": "2026-12-15T04:02:56Z",
+  "reviewedAt": "2026-12-19T06:01:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5648",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6298",
     "platforms": [
       "desktop",
       "web",
@@ -33,20 +33,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.3.7 resolves to pinned commit 19f6772, a direct child of the previous pin 1c50a62."
+        "summary": "The release tag matches the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency changes; only the version string changed in package.json and the lockfile."
+        "summary": "The reader is bundled and Playwright is for development only."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source; no bundled or obfuscated code."
+        "summary": "Reader logic is readable JavaScript."
       },
       {
         "id": "changes",
-        "summary": "Sidebar hotfix: handles waiting and unrecognized workspace states in the status-by-project view; adds a test file.",
-        "details": "Diff is limited to client/sidebar-status-projects.tsx, tests/sidebar-status.test.mjs and version strings; no network, process, or filesystem calls added."
+        "summary": "Chart resize messages must come from the chart frame."
       }
     ],
     "capabilities": [
@@ -59,8 +58,19 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads files inside the workspace to show media and stores transferred files under the Paseo home directory.",
+        "summary": "Reads permitted media and saves transfers and sent images on the host.",
         "details": "server/cross-file.ts, server/cross-image.ts and index.server.ts read and write under PASEO_HOME or the workspace."
+      },
+      {
+        "id": "cap.attachments",
+        "label": "Agent attachments",
+        "summary": "Sends selected attachments to the agent provider.",
+        "details": "server/native-images.ts stages image copies in private upload directories on compatible hosts."
+      },
+      {
+        "id": "cap.charts",
+        "label": "Interactive charts",
+        "summary": "Runs generated chart scripts in a sandboxed frame."
       }
     ]
   }

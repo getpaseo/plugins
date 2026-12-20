@@ -17,11 +17,75 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-18T11:29:30Z",
+  "reviewedAt": "2026-12-20T08:01:22Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-shared-browser/docs/images/shared-browser-wide.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-shared-browser/docs/images/shared-browser-compact.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6339",
+    "notes": [
+      {
+        "id": "inspection-scope",
+        "summary": "The review covered changes since 5.0.0 and installation paths, without auditing compiled dependencies."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned SHA-512 hashes."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All 145 locked dependencies have npm registry URLs and SHA-512 hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript and JavaScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "execution",
+        "summary": "Setup runs a fixed npm command with lifecycle scripts disabled and uses agent-browser to install Chromium."
+      },
+      {
+        "id": "changes",
+        "summary": "Version 5.0.2 adjusts toolbar sizing and touch targets and updates dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local browser process",
+        "summary": "Runs a Chromium browser and a supervisor process on the daemon host.",
+        "details": "server/browser.ts starts the supervisor with process.execPath; server/agent-browser-runtime.ts runs the pinned agent-browser 0.45.1 binary with execFile; server/virtual-display.ts can start a virtual display on Linux."
+      },
+      {
+        "id": "cap.network",
+        "label": "Web browsing",
+        "summary": "The browser can open any address the daemon host can reach, including local development servers.",
+        "details": "Navigation goes through server/browser-policy.ts; the plugin itself sends no data to outside services."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Browser profiles",
+        "summary": "Keeps one private browser profile per workspace in the Paseo data directory, which survives workspace archiving.",
+        "details": "Runtime, Chromium and profiles live under <PASEO_HOME>/plugin-data/shared-browser with 0700 directories and 0600 files."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent browser tool",
+        "summary": "Gives new agents an MCP tool to view, control and navigate the shared browser, and a setting chooses which agents get it.",
+        "details": "index.server.ts adds a stdio MCP server through agent.create (or agent.session_open for agents chosen by label) with a per-agent ticket; the Shared Browser settings screen limits it to listed providers, workspaces, projects or labels. The default is every new agent."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Settings",
+        "summary": "Stores display preferences and the agent-access lists as host settings."
+      }
     ]
   }
 }

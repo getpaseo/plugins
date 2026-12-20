@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-unit-test-pulse",
-    "version": "1.2.1",
-    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.2.1.tgz",
-    "integrity": "sha512-UEzJL8RrAs5fR+4DQO2Kx10QysvxmgPN6qAqazTke8VbVdE0nvVV0PO2ssHiOVE4lTBL04qNtDOkER1C4oYPiA=="
+    "version": "1.2.2",
+    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.2.2.tgz",
+    "integrity": "sha512-Ia4F3C+6kNZGs1osWfyLCCxqbk03tJ9rDdIygwKSOUdlAUoZkWxd88HVWq1Nd4xi0slDk5DpS/FUTBgwzI020w=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/unit-test-pulse",
-    "commit": "edd3cd5ce958a5efc944c4c424e0f922f56c405d"
+    "commit": "eedcf4f023c5219ca579bf8c35d7a7f267643b67"
   },
   "categories": [
     "sidebar",
@@ -18,60 +18,5 @@
   "submittedAt": "2026-10-20T09:33:21Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-10-20T09:40:04Z",
-  "reviewedAt": "2026-12-17T11:56:30Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6170",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Tarball downloaded and its SHA-512 matches the pinned integrity and npm's published value for 1.2.1."
-      },
-      {
-        "id": "changes",
-        "summary": "Changes since 1.2.0 add TypeScript-parser source highlighting and UI fixes; added and changed server, client and RPC files were read for network, process, filesystem and eval use."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Runtime dependencies (typescript, ws) remain fixed by the shipped npm-shrinkwrap.json, which resolves only from registry.npmjs.org; a vite override was added for development."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected; the package ships readable source."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs the project's installed test runners, git status commands and the Paseo CLI on the daemon host when tests are launched or rerun.",
-        "details": "spawn/fork in server/*-runner.mjs and server/cli.mjs without a shell; execFile(paseo, [\"plugin\",\"ls\",...]) in server/runtime.ts to locate the installed plugin. New in 1.2.0: execFileSync(\"git\", [\"-C\", project, ...]) in server/context.mjs reads branch, commit and dirty state with a 2s timeout; reviewed reruns in server/rerun.mjs replay a previous run's command via spawn without a shell after user action."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Files on the daemon host",
-        "summary": "Copies its helper to a local directory, stores test results and logs locally, and can link its agent skill into agent skill folders.",
-        "details": "Helper in ~/.local/share/unit-test-pulse (or UNIT_TEST_PULSE_HELPER_DIR); results in ~/.local/state/unit-test-pulse; Install skill links into ~/.agents, ~/.claude and ~/.codex skills folders (server/skill.mjs). New in 1.2.0: report export writes unit-test-pulse-*.md/json into a workspace-relative folder, refusing symlinks and absolute paths (server/batch-report.mjs)."
-      },
-      {
-        "id": "cap.vitest-patch",
-        "label": "Vitest progress repair",
-        "summary": "Patches a known Vitest throttle function in memory while a Vitest run is active so progress updates arrive.",
-        "details": "server/vitest-progress.mjs only rewrites source that matches the exact known Vitest implementation and leaves other modules unchanged; nothing is written to disk."
-      },
-      {
-        "id": "cap.ui",
-        "label": "Interface",
-        "summary": "Adds a workspace test panel, a composer pill and a settings screen."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-20T20:38:32Z"
 }

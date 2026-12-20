@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.9.0",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.9.0.tgz",
-    "integrity": "sha512-SzzYm2Y6aW7v/hK+jLT08BNGRkTOmGe4w8T9N1TmlfXL5/SmxU/M837WWJGqATKVtTjFNvvcxAIv/bs9PTeJrQ=="
+    "version": "2.9.1",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.9.1.tgz",
+    "integrity": "sha512-2pqQPVPxETdgwX0W+y7JksFr/WfUCqv0CP1rhMKgjHsYJrIyWQ4z0cPTRGV16MhZ36m0SWDXfJh67WCDr2Y/1w=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "00a233c5429087313e586f8229efdc15fcbf0324"
+    "commit": "8f47b5cadbb22d587b1f77d2b353bc66bbc5c823"
   },
   "categories": [
     "workspaces",
@@ -20,7 +20,7 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-20T10:06:17Z",
+  "reviewedAt": "2026-12-20T23:16:16Z",
   "listing": {
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/0f32c213f8071a5b8d7e4dc5171140fc4c772717/assets/tomgrin10/follow-up/icon.png"
   },
@@ -36,11 +36,6 @@
     ],
     "notes": [
       {
-        "id": "lockfile",
-        "summary": "The package now has one runtime dependency, opus-decoder, and ships no npm-shrinkwrap.json, so its four-package tree resolves at install time; three are exact versions and simple-yenc is ^1.0.4 (1.0.4 is the only release).",
-        "details": "Paseo's installer runs npm install --ignore-scripts --omit=dev, so the tree is resolved then; shipping npm-shrinkwrap.json would fix it."
-      },
-      {
         "id": "catalog-self-update",
         "summary": "A catalog install now updates itself from npm: Follow-up replaces the registry install with npm:paseo-follow-up@<newer> under the same id, so it can run versions the registry has not reviewed. It is on by default (auto) for fresh installs and asks first (notify) for existing ones; Settings can turn it off.",
         "details": "server/updater.ts selfUpdates covers installKind registry; server/update-watchdog.mjs switchInstall; the default mode comes from index.server.ts (auto when the onboarding install is fresh)."
@@ -49,12 +44,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.9.0 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.9.1 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
-        "summary": "One runtime dependency, opus-decoder 0.7.12 (MIT, libopus compiled to WebAssembly, no native code), used only to decode Telegram voice notes; install scripts are skipped by Paseo's installer.",
-        "details": "Tree: opus-decoder 0.7.12 -> @wasm-audio-decoders/common 9.0.7 -> @eshaz/web-worker 1.2.2 and simple-yenc ^1.0.4, all from registry.npmjs.org. server/telegram-voice.ts imports it lazily on the first voice note. No lockfile or shrinkwrap is shipped. The prepare and prepack scripts (node scripts/build.mjs) do not run for registry installs."
+        "summary": "One runtime dependency, opus-decoder 0.7.12 (MIT, libopus compiled to WebAssembly, no native code), used only to decode Telegram voice notes; the shipped npm-shrinkwrap.json pins its whole tree.",
+        "details": "npm-shrinkwrap.json (lockfile v3) pins opus-decoder 0.7.12, @wasm-audio-decoders/common 9.0.7, @eshaz/web-worker 1.2.2 and simple-yenc 1.0.4 to registry.npmjs.org tarballs with SHA-512 integrity, each matching npm; none has an install script, and Paseo's installer skips scripts. server/telegram-voice.ts imports it lazily on the first voice note. The prepare and prepack scripts do not run for registry installs."
       },
       {
         "id": "obfuscation",
@@ -67,8 +62,8 @@
       },
       {
         "id": "changes",
-        "summary": "Minor release: adds a Telegram channel to the Assistant, voice-note transcription through the Dictation plugin, secret requests and agent-made secrets, an optional HTTP MCP endpoint for Sources, issue triage, PR stacks, multi-host settings sync and self-updates for catalog installs.",
-        "details": "Compared 2.8.1 and 2.9.0 tarballs (diff -ruN, about 130 new files). New network destination: api.telegram.org (server/telegram-api.ts, outbound long polling only, no port or webhook). New local sockets: the Dictation plugin's engine socket under PASEO_HOME (server/dictation-engine.ts) and the shared secret guard socket (server/secret-core/guard-service.ts, mode 0600). New runtime dependency opus-decoder. server/update-watchdog.mjs can switch a registry install to npm. No new subprocess binaries."
+        "summary": "2.9.1 is a patch on 2.9.0's minor release: it ships a shrinkwrap for the voice-note decoder and fixes sidebar, PR link preview and Open in terminal behavior, with no new access. 2.9.0 added a Telegram channel to the Assistant, voice notes through the Dictation plugin, secret requests and agent-made secrets, an optional HTTP MCP endpoint for Sources, issue triage, PR stacks, multi-host settings sync and self-updates for catalog installs.",
+        "details": "Compared 2.8.1, 2.9.0 and 2.9.1 tarballs (diff -ruN). 2.9.0: about 130 new files; new network destination api.telegram.org (server/telegram-api.ts, outbound long polling only, no port or webhook); new local sockets for the Dictation plugin's engine under PASEO_HOME (server/dictation-engine.ts) and the shared secret guard (server/secret-core/guard-service.ts, mode 0600); new runtime dependency opus-decoder; server/update-watchdog.mjs can switch a registry install to npm. 2.9.1: adds npm-shrinkwrap.json and changes client UI files, shared/terminal-command.ts, server/agent-actions.ts, server/mcp-source.ts and server/mcp.mjs; no new hosts, subprocess binaries, env vars or file paths."
       }
     ],
     "capabilities": [

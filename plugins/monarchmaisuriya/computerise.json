@@ -16,7 +16,7 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-17T16:10:00Z",
+  "reviewedAt": "2026-12-20T02:01:18Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
@@ -25,7 +25,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6188",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6333",
     "platforms": [
       "desktop"
     ],
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.20.0 resolves to the pinned commit 1f20175, which exists on the author repository."
+        "summary": "Tag v0.24.0 matches the pinned Git commit 10a73bf."
       },
       {
         "id": "dependencies",
@@ -41,21 +41,21 @@
       },
       {
         "id": "changes",
-        "summary": "Adds a guard that refuses input while a macOS password or consent prompt is on screen, input outcome reporting, an act_control tool and optional web-content accessibility wake.",
-        "details": "server/background-scripts.ts adds fixed JXA programs only (CGWindowListCopyWindowInfo read of owner bundle ids; opt-in AXManualAccessibility set). No new network, dependency or subprocess. Build still uses npm ci --omit=dev --ignore-scripts with a registry-only lockfile."
+        "summary": "Background typing checks the focused control and background clicks require an explicit setting.",
+        "details": "server/background-scripts.ts checks for Escape and system prompts before posting events to the target process."
       }
     ],
     "capabilities": [
       {
         "id": "cap.desktop-control",
         "label": "Desktop control",
-        "summary": "Lets agents see and control this Mac's main display with screenshots, accessibility reads, clicks, typing and key presses, asking first unless you set the agent to Automatic or Bypass.",
-        "details": "Fixed JXA programs run through osascript (server/script-host.ts, server/engine.ts); Bypass ignores app blocks and saved scopes, but input is refused while a macOS system prompt is on screen."
+        "summary": "Agents can see and control the Mac, including typing into background windows and, if enabled, clicking in them.",
+        "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls."
       },
       {
         "id": "cap.screen-data",
         "label": "Screen content",
-        "summary": "Screenshots and accessibility snapshots go to the agent's model provider; password-field values are redacted.",
+        "summary": "Screenshots, recognized text and accessibility snapshots can reach the agent model provider.",
         "details": "Captures are written to a private temporary file and deleted once read."
       },
       {

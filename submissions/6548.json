@@ -1,0 +1,15 @@
+{
+  "issue": 6548,
+  "title": "Update AGY Auto Compact to v0.2.0",
+  "submittedBy": "edynasty",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/edynasty/paseo-plugin-agy-telemetry",
+    "ref": "fd7556b614f94a205ec5d012dfe9068fc8c939ae",
+    "pluginPath": "plugins/agy-auto-compact"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ]
+}

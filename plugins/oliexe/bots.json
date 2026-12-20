@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@oliexe/paseo-bots",
-    "version": "0.6.2",
-    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.6.2.tgz",
-    "integrity": "sha512-xWBMjAk0sqFtzSVwUhkkddr/7PujEf4IFfCsCjfvUQ3yrqK9Lr3yYPfQr9MfzIt14yRTeYZi9wMiqdEF7sZS+w=="
+    "version": "0.9.0",
+    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.9.0.tgz",
+    "integrity": "sha512-cQ3uqjxEIN4JJwSKw3E2Hw6wJwyl4FoH+R2qhJVxAMbppKbMyKmrcJ/rKvMRJr+xW/jOZGG/A2i+nr9FnOXj0A=="
   },
   "repository": {
     "url": "https://github.com/oliexe/paseo-bots",
-    "commit": "8abf1d46e1870cda2972c6d7bbce77eb374ed8a9"
+    "commit": "00cbca22558c0b5f8a494037d656f2ab162f30f1"
   },
   "categories": [
     "orchestration",
@@ -19,63 +19,5 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-16T18:15:28Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6051",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball for 0.6.2 matches the pinned SHA-512 integrity and npm's published value."
-      },
-      {
-        "id": "dependencies",
-        "summary": "npm-shrinkwrap.json differs from 0.6.1 only in the version string; no install scripts were added."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.6.2 makes long selects scrollable and removes a blank flash when switching bot chats, using client code only and no new network, process or credential access."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.network",
-        "label": "Local relay and Composio",
-        "summary": "Runs a 127.0.0.1 HTTP MCP relay for per-bot tools and forwards allowed app calls to Composio.",
-        "details": "server/relay.ts binds 127.0.0.1 with HMAC-signed bearer tokens; server/composio.ts calls the Composio API with redirect: \"error\"."
-      },
-      {
-        "id": "cap.notifications",
-        "label": "Reply notifications",
-        "summary": "Sends Paseo notifications when a bot replies in an unwatched background chat.",
-        "details": "server/chat-controls.ts and shared/notify.ts skip silent replies and visible-workspace chats."
-      },
-      {
-        "id": "cap.daemon",
-        "label": "Local daemon control",
-        "summary": "Connects to the local Paseo daemon to rename bot chats, clear attention dots, and keep schedules active.",
-        "details": "server/daemon-control.ts resolves the daemon address via execFile(\"paseo\", [\"daemon\", \"status\", \"--json\", \"--home\", ...]) without a shell."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Host state and memory",
-        "summary": "Reads and writes bot memory, daily logs, interaction cards, and Composio relay state on the host.",
-        "details": "server/composio.ts and server/interactions.ts write state files with mode 0o600."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Auto-rename can run the claude, codex or gemini CLI on the daemon host to title a chat.",
-        "details": "server/chat-title.ts runTitleCli uses execFile with a validated model name, a temp working directory and a 45 second timeout; it runs only when the user picks Auto-rename."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-20T08:16:31Z"
 }

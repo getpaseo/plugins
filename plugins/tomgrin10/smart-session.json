@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.9.6",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.9.6.tgz",
-    "integrity": "sha512-BUixSZJdwqybkgn3rSrSAwDsSffZbgRKDprzKo/hlhU7J1fjFaDP4dlqtq1R3/SMyRcvJorpcUMHfEnmyjT50A=="
+    "version": "3.10.0",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.10.0.tgz",
+    "integrity": "sha512-OCm/5Ahhl7JQgEAvFyL3F3t8zzuCrwFrwRv/vCE1pXRjDP4aso43CFdWFuB/XGePANsoA5epz72455GcW8W08A=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "fafe5d9dd5352cf7436fd292fe83cfa193dfd7af"
+    "commit": "3a9b751b46793c9bc262123491a7c7516c4f7778"
   },
   "categories": [
     "utils"
@@ -17,10 +17,9 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-16T00:22:00Z",
+  "reviewedAt": "2026-12-21T09:32:33Z",
   "listing": {
-    "name": "Smart Session",
-    "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
+    "name": "Smart Session"
   },
   "review": {
     "status": "passed",
@@ -29,23 +28,29 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.9.6 tarball matches the npm registry metadata and the pinned hash."
+        "summary": "The 3.10.0 tarball matches the npm registry metadata and the pinned hash."
       },
       {
         "id": "dependencies",
         "summary": "The npm package ships readable code with no production dependencies or manifest build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Minor release: Smart Session now launches the Claude sessions it manages with Claude Code's auto-compact off and compacts them itself, sends one continue note to agents whose work was cut off, and reads an agent's open tasks from Follow-up around a compaction. No new dependencies, network hosts or install steps.",
+        "details": "Compared the 3.9.6 and 3.10.0 tarballs: 21 files added (OVERVIEW.md, server/last-resort.ts, server/silent-jobs.ts, server/guard/background-restart.ts, server/unmapped-items.ts, server/window-usage.ts, server/hooklib/open-work.mjs, server/hooklib/compact-event.mjs, server/hooklib/summary-items.mjs, server/context-push.ts, server/feed.ts, client/host-agents.ts and their shared/ contracts), 40 changed. server/session-mcp.ts adds DISABLE_AUTO_COMPACT=1 to the launch env of enrolled Claude sessions. New plugin RPC reads: follow.agent-open-work and follow.agent-status on Follow-up. New files under the plugin's own data folder: window-usage.json, summary-items/, compaction markers. package.json adds OVERVIEW.md to files; no dependency or script changes."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Local session data",
-        "summary": "Reads Claude session and usage data and writes per-session checkpoints and hook settings."
+        "summary": "Reads Claude session and usage data and writes per-session checkpoints, hook settings and its own usage records, including window-usage.json for other plugins to read."
       },
       {
         "id": "cap.agents",
         "label": "Session actions",
-        "summary": "Uses the Paseo daemon to compact sessions and carry out configured Session Guard actions."
+        "summary": "Uses the Paseo daemon to compact sessions, carry out configured Session Guard actions, and send one continue note to an idle agent whose background job, account move or daemon restart cut off its work.",
+        "details": "server/last-resort.ts, server/silent-jobs.ts (wakeOnSilentJobs, wakeAfterMoves), server/guard/background-restart.ts."
       },
       {
         "id": "cap.network",
@@ -54,8 +59,15 @@
       },
       {
         "id": "cap.plugin-rpc",
-        "label": "Follow-up alerts",
-        "summary": "Shares the IDs of sessions that need manual attention with Follow-up through the daemon."
+        "label": "Follow-up",
+        "summary": "Shares the IDs of sessions that need manual attention with Follow-up, and reads an agent's open Follow-up tasks and unrecorded requests around a compaction (compactionTasks turns this off).",
+        "details": "follow.agent-open-work, follow.agent-status (server/hooklib/open-work.mjs, server/unmapped-items.ts)."
+      },
+      {
+        "id": "cap.agent-config",
+        "label": "Claude launch settings",
+        "summary": "Launches the Claude sessions it manages with Claude Code's auto-compact turned off, so only the agent or Smart Session compacts them.",
+        "details": "DISABLE_AUTO_COMPACT=1 added to the session launch env through agent.session_open (server/session-mcp.ts); sessions it does not manage are unchanged."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "2c5b2d19a679e885207038df102ed885eb82a140",
-    "tag": "v1.10.0"
+    "commit": "288ce399933e90e0e1556da09d502efb53436194",
+    "tag": "v1.11.0"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "2c5b2d19a679e885207038df102ed885eb82a140"
+    "commit": "288ce399933e90e0e1556da09d502efb53436194"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-18T04:13:45Z",
+  "reviewedAt": "2026-12-20T18:01:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6243",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6348",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The listing pins the reviewed Git tree at 2c5b2d19a6."
+        "summary": "The pinned commit matches the v1.11.0 Git tag."
       },
       {
         "id": "dependencies",
@@ -41,7 +41,7 @@
       },
       {
         "id": "changes",
-        "summary": "Folder creation requires a second confirmation if the requested path is missing."
+        "summary": "Dragging a workspace changes its order within the project and leaves its project assignment intact."
       }
     ],
     "capabilities": [
@@ -54,8 +54,8 @@
       {
         "id": "cap.plugin-settings",
         "label": "Plugin settings",
-        "summary": "Stores your groups, colors and icons in its own plugin settings on the daemon.",
-        "details": "shared/settings.ts registers the groups and decorations settings documents; appearance and folding are stored per device."
+        "summary": "Stores groups, workspace order, colors and icons in plugin settings on the host.",
+        "details": "shared/settings.ts defines a separate workspace-order document keyed by project. Appearance and folding are stored per device."
       },
       {
         "id": "cap.codex-state",

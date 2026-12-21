@@ -1,14 +1,14 @@
 {
   "id": "matchy233/token-tally",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/matchy233/paseo-token-tally.git",
-    "commit": "c364ba46d6ddd4a31e7f0255d6d9c33777ec766f",
-    "tag": "v0.3.0"
+    "kind": "npm",
+    "package": "paseo-token-tally",
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.4.0.tgz",
+    "integrity": "sha512-wf8BT94wQwUTF9z1hEqXiXHGzo3k7Bl5DrgW9CgAzBKkSQOvftgeh5ST5WWiSxGe0zWXOVL/urp6P9Sb9SoD3Q=="
   },
   "repository": {
-    "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "c364ba46d6ddd4a31e7f0255d6d9c33777ec766f"
+    "url": "https://github.com/matchy233/paseo-token-tally"
   },
   "categories": [
     "sidebar",

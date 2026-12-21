@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/paseo-streams.git",
-    "commit": "90d14edeb16730b21cf980a54d289b7ad0a98993",
-    "tag": "v0.1.1"
+    "commit": "8afb70d1d141d19d0c039cea460402b1c3a85315",
+    "tag": "v0.6.0"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/paseo-streams",
-    "commit": "90d14edeb16730b21cf980a54d289b7ad0a98993"
+    "commit": "8afb70d1d141d19d0c039cea460402b1c3a85315"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-07T10:10:58Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-12-07T10:10:58Z",
-  "reviewedAt": "2026-12-07T10:10:59Z",
+  "reviewedAt": "2026-12-19T14:01:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4766",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6308",
     "platforms": [
       "desktop",
       "web"
@@ -42,12 +42,12 @@
       {
         "id": "cap.agents",
         "label": "Agent coordination",
-        "summary": "Creates a Claude coordinator in auto mode and adds stream instructions and memory to labelled agents."
+        "summary": "Uses Claude to draft plans, runs a coordinator in auto mode and forwards your inbox answers and permission decisions to agents."
       },
       {
         "id": "cap.filesystem",
         "label": "Stream files",
-        "summary": "Keeps stream instructions and notes on the daemon host and links folders you select as context."
+        "summary": "Stores stream files under ~/Streams, links selected context and removes archived stream files when you delete a stream."
       },
       {
         "id": "cap.notifications",

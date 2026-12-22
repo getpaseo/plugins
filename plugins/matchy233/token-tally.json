@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-tally",
-    "version": "0.4.3",
-    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.4.3.tgz",
-    "integrity": "sha512-YyQy1vAoiP3bz9kNtvAcYAf7DhAAqZa0pKEF7Jwm45swyDUYl28YiyQQaX/N6hqCKvxYcYMM2EhbRl7e7LFzOw=="
+    "version": "0.4.6",
+    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.4.6.tgz",
+    "integrity": "sha512-sUhiB8Vyg2aeoQ4tbPKf5Eq9GpZMIEIwcPWxUU56jQonL28eDGJRZ4C1wTgU5KvhsLUZkVBrjgJdNbtiCPIKGA=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "76f4d7f0dbcf96f88cdbaba1f46e729ad12b7f63"
+    "commit": "774bcfe838a5eb79c674a632989f2a31c56e6ccc"
   },
   "categories": [
     "sidebar",

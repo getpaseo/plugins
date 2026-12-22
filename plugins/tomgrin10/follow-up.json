@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.9.2",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.9.2.tgz",
-    "integrity": "sha512-dL6Zs7+buwtcwU8kfikYcR1T4PdK08kNVFHLOBownWD59mDrzH3eI6y888eEA/+nzfhgiK1nZYUcESdOoHCqlQ=="
+    "version": "2.10.0",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.10.0.tgz",
+    "integrity": "sha512-soUgt/O5GECqFqPsJLkQRvR5rh9ov3gal32el3PMDPH52dgqT5jxIPsBEe78D8K/f/xMpbIKFpHspCRXEXhkkA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "f212e7b2f599c276fefe3bc6cf810519e9a2de78"
+    "commit": "1103cb36bea72845ce6264ca5a5303c87adfb521"
   },
   "categories": [
     "workspaces",
@@ -20,7 +20,7 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-22T00:51:46Z",
+  "reviewedAt": "2026-12-22T15:22:25Z",
   "listing": {
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/0f32c213f8071a5b8d7e4dc5171140fc4c772717/assets/tomgrin10/follow-up/icon.png"
   },
@@ -44,12 +44,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.9.2 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.10.0 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
-        "summary": "One runtime dependency, opus-decoder 0.7.12 (MIT, libopus compiled to WebAssembly, no native code), used only to decode Telegram voice notes; the shipped npm-shrinkwrap.json pins its whole tree.",
-        "details": "npm-shrinkwrap.json (lockfile v3) pins opus-decoder 0.7.12, @wasm-audio-decoders/common 9.0.7, @eshaz/web-worker 1.2.2 and simple-yenc 1.0.4 to registry.npmjs.org tarballs with SHA-512 integrity, each matching npm; none has an install script, and Paseo's installer skips scripts. server/telegram-voice.ts imports it lazily on the first voice note. The prepare and prepack scripts do not run for registry installs."
+        "summary": "One runtime dependency, opus-decoder 0.7.12 (MIT, libopus compiled to WebAssembly, no native code), used only to decode Telegram voice notes and Slack voice clips; the shipped npm-shrinkwrap.json pins its whole tree.",
+        "details": "npm-shrinkwrap.json (lockfile v3) pins opus-decoder 0.7.12, @wasm-audio-decoders/common 9.0.7, @eshaz/web-worker 1.2.2 and simple-yenc 1.0.4 to registry.npmjs.org tarballs with SHA-512 integrity, each matching npm; none has an install script, and Paseo's installer skips scripts. server/telegram-voice.ts imports it lazily on the first voice note or clip. The prepare and prepack scripts do not run for registry installs."
       },
       {
         "id": "obfuscation",
@@ -57,33 +57,33 @@
       },
       {
         "id": "user-control",
-        "summary": "Telegram stays off until you connect your own bot and pair it with a one-time code; installs of recommended plugins, Paseo tool switches and Send to Paseo wait for your click or your approval of an agent's request.",
-        "details": "server/telegram.ts accepts only paired user ids in a private chat (code valid 10 minutes, five wrong tries); everything else is dropped. server/tools-turn-on.ts and server/works-well.ts run only for a person (shared/approvals.ts)."
+        "summary": "Telegram and Slack stay off until you connect your own bot or app and say who it answers; installs of recommended plugins, Paseo tool switches and Send to Paseo wait for your click or your approval of an agent's request.",
+        "details": "server/telegram.ts accepts only paired user ids in a private chat (code valid 10 minutes, five wrong tries); everything else is dropped. The Slack line (beta, off by default) answers one member of one workspace in a DM; anything else is only counted (server/slack.ts, server/slack-inbound.ts). server/tools-turn-on.ts and server/works-well.ts run only for a person (shared/approvals.ts)."
       },
       {
         "id": "changes",
-        "summary": "2.9.2 is a patch with two fixes: the plugin reaches a password-protected Paseo on the same machine through Paseo's own owner socket, and a flickering row chip settles; no new access. 2.9.1 was a patch too: it ships a shrinkwrap for the voice-note decoder and fixes sidebar, PR link preview and Open in terminal behavior, with no new access. 2.9.0 added a Telegram channel to the Assistant, voice notes through the Dictation plugin, secret requests and agent-made secrets, an optional HTTP MCP endpoint for Sources, issue triage, PR stacks, multi-host settings sync and self-updates for catalog installs.",
-        "details": "Compared 2.8.1, 2.9.0, 2.9.1 and 2.9.2 tarballs (diff -ruN). 2.9.2: server/daemon-url.mjs dials the owner socket or pipe that <PASEO_HOME>/paseo.pid (or worker-owner-endpoint.json beside it) names, only while that daemon runs, and sends no credential to it. 2.9.0: about 130 new files; new network destination api.telegram.org (server/telegram-api.ts, outbound long polling only, no port or webhook); new local sockets for the Dictation plugin's engine under PASEO_HOME (server/dictation-engine.ts) and the shared secret guard (server/secret-core/guard-service.ts, mode 0600); new runtime dependency opus-decoder; server/update-watchdog.mjs can switch a registry install to npm. 2.9.1: adds npm-shrinkwrap.json and changes client UI files, shared/terminal-command.ts, server/agent-actions.ts, server/mcp-source.ts and server/mcp.mjs; no new hosts, subprocess binaries, env vars or file paths."
+        "summary": "2.10.0 adds a Slack DM line to the Assistant (beta, off by default), pictures and option buttons in Telegram, archiving of finished workspaces that you start from Home, and closing tasks once their release is out, along with many speed and display fixes. New access: Slack's API and socket when you connect an app, and ffmpeg for some Slack voice clips. Since 2.8.1, 2.9.0 also added a Telegram channel, voice notes, secret requests, an optional HTTP MCP endpoint, issue triage and self-updates for catalog installs; 2.9.1 and 2.9.2 were fixes with no new access.",
+        "details": "Compared the 2.8.1, 2.9.0, 2.9.1, 2.9.2 and 2.10.0 tarballs (diff -ruN). New in 2.10.0: slack.com/api and the Socket Mode WebSocket Slack returns (server/slack-api.ts, server/slack-socket.ts), outbound only, with no port or webhook. app.paseo.sh appears only in a link to a workspace (shared/handoff.ts). New subprocess use: ffmpeg from PATH for AAC clips (server/slack-voice.ts) and read-only git status, log and stash list (server/finish-git.ts). server/finish-archive.ts sends Paseo's own archive request, never forced. server/forgejo.ts reads pull requests through the paseo-forgejo plugin when it is installed. server/task-wakes.ts plans reminders to agents whose task stopped and ships in dry run, which only logs. The runtime dependency is the same as in 2.9.2. Since 2.8.1, from 2.9.0: api.telegram.org (server/telegram-api.ts, outbound long polling only), local sockets for the Dictation plugin's engine and the shared secret guard (server/dictation-engine.ts, server/secret-core/guard-service.ts, mode 0600), the runtime dependency opus-decoder, and server/update-watchdog.mjs switching a registry install to npm. 2.9.1 added npm-shrinkwrap.json. 2.9.2 reaches a password-protected Paseo on the same machine through Paseo's own owner socket (server/daemon-url.mjs) and sends no credential to it."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Reads and acts on GitHub pull requests and checks and GitLab merge requests, optionally Graphite merge status, Google Cloud Run deployments and an MCP endpoint you set, and talks to the Telegram Bot API when you connect a bot.",
-        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation. GitLab calls go through your glab CLI (server/gitlab.ts, argument arrays, no shell) to gitlab.com or your own host; merges need your confirmation. server/telegram-api.ts calls api.telegram.org with your bot token (getUpdates long polling, sendMessage, setMessageReaction, getFile to download voice notes); the Assistant's and agents' messages, voice-note transcripts and pairing hints go to the paired chat through your redaction rules, and Telegram bot chats are not end-to-end encrypted. server/http-mcp.ts sends read-only MCP calls (initialize, tools/list, tools/call) to the Streamable HTTP endpoint you configure, never follows a redirect, and skips tools that are not read-only."
+        "summary": "Reads and acts on GitHub pull requests and checks and GitLab merge requests, optionally Graphite merge status, Google Cloud Run deployments and an MCP endpoint you set, and talks to the Telegram Bot API or Slack when you connect a bot or app.",
+        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation. GitLab calls go through your glab CLI (server/gitlab.ts, argument arrays, no shell) to gitlab.com or your own host; merges need your confirmation. server/telegram-api.ts calls api.telegram.org with your bot token (getUpdates long polling, sendMessage, setMessageReaction, getFile to download voice notes); the Assistant's and agents' messages, voice-note transcripts and pairing hints go to the paired chat through your redaction rules, and Telegram bot chats are not end-to-end encrypted. When you connect a Slack app, server/slack-api.ts calls slack.com/api and server/slack-socket.ts keeps one outbound Socket Mode WebSocket; answers, pictures and transcripts go to your DM with the app. server/http-mcp.ts sends read-only MCP calls (initialize, tools/list, tools/call) to the Streamable HTTP endpoint you configure, never follows a redirect, and skips tools that are not read-only."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
-        "summary": "Uses your GitHub CLI, GitLab CLI, Graphite CLI and gcloud sign-ins, the Paseo daemon password or local credential, a Telegram bot token and an MCP endpoint key you supply, and keeps secrets you write for agents in Paseo's shared secrets folder.",
-        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts). When the running daemon publishes an owner socket, the plugin connects through it and reads no password or credential. Otherwise the local credential is read from <PASEO_HOME>/local-credential only while paseo.pid shows that daemon listening at the address the plugin dials (server/daemon-url.mjs). glab uses its own sign-in (or GITLAB_TOKEN) per host; the plugin never reads the token. Connecting Telegram copies the attached token once to telegram/token (mode 0600) in the plugin data folder; it is never returned, logged or synced. The MCP endpoint key is read from a file you name (regular file, mode 0600 or 0400) and sent only to that endpoint. Secret requests and agent-made secrets (server/secret-requests.ts, server/secret-gives.ts) use the store at <PASEO_HOME>/secrets shared with Attach Secrets; a value is shown only when you press reveal or Copy."
+        "summary": "Uses your GitHub CLI, GitLab CLI, Graphite CLI and gcloud sign-ins, the Paseo daemon password or local credential, a Telegram bot token, a Slack app and bot token and an MCP endpoint key you supply, and keeps secrets you write for agents in Paseo's shared secrets folder.",
+        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts). When the running daemon publishes an owner socket, the plugin connects through it and reads no password or credential. Otherwise the local credential is read from <PASEO_HOME>/local-credential only while paseo.pid shows that daemon listening at the address the plugin dials (server/daemon-url.mjs). glab uses its own sign-in (or GITLAB_TOKEN) per host; the plugin never reads the token. Connecting Telegram copies the attached token once to telegram/token (mode 0600) in the plugin data folder; it is never returned, logged or synced. Connecting Slack copies the two attached tokens the same way to slack/app-token and slack/bot-token (mode 0600); Disconnect deletes them. The MCP endpoint key is read from a file you name (regular file, mode 0600 or 0400) and sent only to that endpoint. Secret requests and agent-made secrets (server/secret-requests.ts, server/secret-gives.ts) use the store at <PASEO_HOME>/secrets shared with Attach Secrets; a value is shown only when you press reveal or Copy."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs gh, glab, git, gcloud and mcpproxy, and starts headless Claude Code, Codex or Pi jobs to rank and summarize work.",
-        "details": "execFile/spawn with argument arrays (server/github.ts, server/daemon.ts, server/source-tools.ts, server/ai-jobs.ts). Claude jobs get a PreToolUse guard that denies tools outside the job's grant (server/job-guard.ts). Wait jobs run a command the agent supplies through sh server/wait-runner.sh."
+        "summary": "Runs gh, glab, git, gcloud, mcpproxy and, for some Slack voice clips, ffmpeg, and starts headless Claude Code, Codex or Pi jobs to rank and summarize work.",
+        "details": "execFile/spawn with argument arrays (server/github.ts, server/daemon.ts, server/source-tools.ts, server/ai-jobs.ts). Claude jobs get a PreToolUse guard that denies tools outside the job's grant (server/job-guard.ts). Wait jobs run a command the agent supplies through sh server/wait-runner.sh. ffmpeg gets an argument array and a size-capped temp file, is killed past its timeout, and is used only for AAC clips (server/slack-voice.ts)."
       },
       {
         "id": "cap.agent-config",
@@ -94,14 +94,14 @@
       {
         "id": "cap.agents",
         "label": "Agents and workspaces",
-        "summary": "Gives agents Follow-up tools, sends them follow-ups such as failed checks and your answers, passes your paired Telegram messages to the Assistant or a chosen workspace agent, and creates workspaces and agents when you dispatch work.",
-        "details": "The stdio MCP bridge server/mcp.mjs is attached per agent session. The Overseer is created in bypassPermissions mode (server/overseer.ts). For agents already in bypassPermissions or full-access mode, server/trust-bypass.ts allows plain tool-permission prompts and logs them. server/telegram-inbound.ts batches a paired person's messages and delivers them to the Assistant by default, or to the agent a reply or /to names; the Assistant and other agents can message the paired chat with telegram_send, and a reply goes back to the agent that asked. Reports can become tasks for a workspace you choose (server/report-local.ts)."
+        "summary": "Gives agents Follow-up tools, sends them follow-ups such as failed checks and your answers, passes your paired Telegram or Slack messages to the Assistant or a chosen workspace agent, and creates workspaces and agents when you dispatch work.",
+        "details": "The stdio MCP bridge server/mcp.mjs is attached per agent session. The Overseer is created in bypassPermissions mode (server/overseer.ts). For agents already in bypassPermissions or full-access mode, server/trust-bypass.ts allows plain tool-permission prompts and logs them. server/telegram-inbound.ts batches a paired person's messages and delivers them to the Assistant by default, or to the agent a reply or /to names; the Assistant and other agents can message the paired chat with telegram_send, and a reply goes back to the agent that asked. Reports can become tasks for a workspace you choose (server/report-local.ts). server/slack-inbound.ts does the same for the one Slack member you set."
       },
       {
         "id": "cap.filesystem",
         "label": "Local files",
         "summary": "Reads Claude Code and Codex transcripts for titles and activity and the MCP servers in Claude Code's .claude.json, copies image or video files an agent shows from its workspace, and reads a secret file an agent names from its workspace or the temp folder.",
-        "details": "server/transcript.ts and server/transcript-titles.ts read transcripts; server/cards.ts resolves card paths through symlinks and refuses paths outside the workspace. Progress plugin state is read from ~/.local/state/paseo-progress (server/outside-runs/progress.ts). server/source-hosts.ts reads the named user-scope entries of $CLAUDE_CONFIG_DIR/.claude.json (or ~/.claude.json) and passes only the sources you chose to read-only headless Claude jobs via --mcp-config. server/secret-gives.ts reads an agent-named file once (regular file, no links, owned by you, 64 KiB or less, inside the workspace or temp folder) and stores it in the secrets folder. Telegram state is kept in the plugin data folder (telegram/inbound.json, inbox.json)."
+        "details": "server/transcript.ts and server/transcript-titles.ts read transcripts; server/cards.ts resolves card paths through symlinks and refuses paths outside the workspace. Progress plugin state is read from ~/.local/state/paseo-progress (server/outside-runs/progress.ts). server/source-hosts.ts reads the named user-scope entries of $CLAUDE_CONFIG_DIR/.claude.json (or ~/.claude.json) and passes only the sources you chose to read-only headless Claude jobs via --mcp-config. server/secret-gives.ts reads an agent-named file once (regular file, no links, owned by you, 64 KiB or less, inside the workspace or temp folder) and stores it in the secrets folder. Telegram state is kept in the plugin data folder (telegram/inbound.json, inbox.json). Slack messages wait in the plugin data folder until handled, and a voice clip that needs ffmpeg is written to a temp folder that is removed afterwards (server/slack-voice.ts)."
       },
       {
         "id": "cap.runtime-install",

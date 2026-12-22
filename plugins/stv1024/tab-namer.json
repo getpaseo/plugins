@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-tab-namer",
-    "version": "0.3.1",
-    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.3.1.tgz",
-    "integrity": "sha512-sP9L1vjLd3m1OfUF9/ONKeVePMC8XtT6ppE5FWY9WdLFW+kphL1NANjdT0WWp6o9tzI3k5wMlgetRfAHhAmv9w=="
+    "version": "0.5.0",
+    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.5.0.tgz",
+    "integrity": "sha512-nFS71IDrPgu8pmb6qbN9YvPwi0jjS+jY97PWEymgngUvn7CLHvIAtcD14ZdH8TpHOyP/OHlVDmQTGnw/uA4RyQ=="
   },
   "repository": {
     "url": "https://github.com/stv1024/paseo-tab-namer",
-    "commit": "52567d95ac44df8897f088c1d7409871d6bb1ba1"
+    "commit": "c116800ca634f9f8c026137409daf5c9bb709da9"
   },
   "categories": [
     "workspaces"
@@ -17,26 +17,5 @@
   "submittedAt": "2026-10-28T13:00:59Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:00:59Z",
-  "reviewedAt": "2026-12-09T19:07:50Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5142",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
-      },
-      {
-        "id": "changes",
-        "summary": "0.3.1 changes the rename popover to use a scrollable view; no behavior or dependency changes."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected."
-      }
-    ],
-    "capabilities": []
-  }
+  "reviewedAt": "2026-12-22T12:51:16Z"
 }

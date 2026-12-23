@@ -17,5 +17,34 @@
   "submittedAt": "2026-10-28T13:00:59Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:00:59Z",
-  "reviewedAt": "2026-12-22T12:51:16Z"
+  "reviewedAt": "2026-12-23T04:33:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6818",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Conversation access",
+        "summary": "Sends selected conversation text to your chosen model and applies the generated agent or workspace name."
+      }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ]
+  }
 }

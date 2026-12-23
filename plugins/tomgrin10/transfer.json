@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transfer",
-    "version": "3.2.3",
-    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.3.tgz",
-    "integrity": "sha512-bGREACr7/630XdHHtxyULNGciX3ox5ylB7DnQ2SkyKshAZ7S0sPIexD6frZscDgmjOyyhlv6dufaTrWi5jiGQg=="
+    "version": "3.2.4",
+    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.4.tgz",
+    "integrity": "sha512-S0KqsbEIrydLNU5I3vFDE3Kl4hycrlhxMcQGbXreIijXfjIsUcf7dCz6nSmcoCE0XHnH0afZJZUQt6SEi/SJGQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transfer",
-    "commit": "0fe2e5f80f52bdfdd3f2cb44ff6ba789c953cec2"
+    "commit": "5381847f1438e66d750d817b48bf2186e7090413"
   },
   "categories": [
     "orchestration"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-17T00:40:00Z",
+  "reviewedAt": "2026-12-23T11:50:00Z",
   "listing": {
     "name": "Transfer"
   },
@@ -28,12 +28,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.2.3 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 3.2.4 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "changes",
-        "summary": "Patch release: only the icon, a new OVERVIEW.md and package.json packaging fields changed; no code, dependency or access changes.",
-        "details": "Compared 3.2.2 and 3.2.3 tarballs: differences are assets/icon.png and icon.svg, the new OVERVIEW.md, and package.json (version, OVERVIEW.md in files and format:check)."
+        "summary": "Patch release: the header buttons list workspaces once and then follow each change; no dependency or access changes.",
+        "details": "Compared the previous and 3.2.4 tarballs: only client/workspaces.ts and the version in package.json changed. It reads the same workspace list and the same update messages from the daemon as before, and lists again only after a reconnect or an update it cannot read."
       }
     ],
     "capabilities": [

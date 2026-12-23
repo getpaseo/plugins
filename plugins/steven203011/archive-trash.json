@@ -1,0 +1,50 @@
+{
+  "id": "steven203011/archive-trash",
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedBy": "steven203011",
+  "submittedAt": "2026-12-23T13:53:09Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/steven203011/paseo-archive-trash.git",
+    "commit": "5429211f658bee9501bb988e7729c0ced9dfc146",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/steven203011/paseo-archive-trash",
+    "commit": "5429211f658bee9501bb988e7729c0ced9dfc146"
+  },
+  "reviewedAt": "2026-12-23T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6951",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.deletion",
+        "label": "Permanent deletion",
+        "summary": "Deletes archived agents and workspaces after confirmation and restarts the daemon worker for workspace changes."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T16:03:11Z"
+}

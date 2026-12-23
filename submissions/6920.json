@@ -1,0 +1,14 @@
+{
+  "issue": 6920,
+  "title": "Update Agent Memory to 2.1.0",
+  "submittedBy": "wlecki",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/wlecki/paseo-project-memory",
+    "ref": "v2.1.0"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ]
+}

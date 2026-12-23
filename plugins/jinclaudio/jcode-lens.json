@@ -1,0 +1,51 @@
+{
+  "id": "jinclaudio/jcode-lens",
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-22T09:11:23Z",
+  "submittedBy": "jinclaudio",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jinclaudio/paseo-jcode-lens.git",
+    "commit": "a8aacfb6c7dcfefd21bb24f9ca69fc7b4db01d7f"
+  },
+  "repository": {
+    "url": "https://github.com/jinclaudio/paseo-jcode-lens",
+    "commit": "a8aacfb6c7dcfefd21bb24f9ca69fc7b4db01d7f"
+  },
+  "listing": {
+    "name": "Jcode Lens"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Jcode",
+        "summary": "Runs jcode acp and passes prompts, attachments and tool results to the configured provider."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6788",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T04:22:49Z",
+  "publishedAt": "2026-12-23T04:22:49Z"
+}

@@ -3,23 +3,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/plaza.git",
-    "commit": "2b946ddcd3ec682fc9311c99ed49d04ce7002bbf"
+    "commit": "552b2b3146c39a90970826b3a385149aa7a69236"
   },
   "repository": {
     "url": "https://github.com/mrdastt/plaza",
-    "commit": "2b946ddcd3ec682fc9311c99ed49d04ce7002bbf"
+    "commit": "552b2b3146c39a90970826b3a385149aa7a69236"
   },
   "categories": [
     "utils"
   ],
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
-  "reviewedAt": "2026-12-23T06:05:24Z",
+  "reviewedAt": "2026-12-23T08:03:19Z",
   "publishedAt": "2026-12-23T04:58:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6894",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6900",
     "platforms": [
       "desktop",
       "web",
@@ -30,15 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry points."
+        "summary": "Verified the manifest and entry files at the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "The locked npm install disables lifecycle scripts."
-      },
-      {
-        "id": "changes",
-        "summary": "The overview and gallery changed without changes to runtime code."
+        "summary": "Uses a locked npm install with lifecycle scripts disabled."
       }
     ],
     "capabilities": [

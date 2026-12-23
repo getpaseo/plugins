@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
-    "commit": "fbed67b7a332488ed1caf891cf57155960c91e4e"
+    "commit": "ad1b747a5d672b698ee57632bb3e97a8ff4b7c8c"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-split-view",
-    "commit": "fbed67b7a332488ed1caf891cf57155960c91e4e"
+    "commit": "ad1b747a5d672b698ee57632bb3e97a8ff4b7c8c"
   },
   "categories": [
     "utils",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-18T19:24:22Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-21T20:00:55Z",
-  "reviewedAt": "2026-12-21T20:00:55Z",
+  "reviewedAt": "2026-12-23T04:43:37Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6381",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6834",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and client entry point."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
-        "id": "obfuscation",
-        "summary": "The client ships readable TypeScript."
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Uses workspace layout controls and session filters to place panes beside each other."
       }
     ],
     "capabilities": [

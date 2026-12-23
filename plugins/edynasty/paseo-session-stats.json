@@ -1,0 +1,50 @@
+{
+  "id": "edynasty/paseo-session-stats",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/edynasty/paseo-plugin-agy-telemetry.git",
+    "commit": "d24367b952b7f09e47848e081cc7ab36a2381892",
+    "pluginPath": "plugins/session-stats",
+    "tag": "session-stats-v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/edynasty/paseo-plugin-agy-telemetry",
+    "commit": "d24367b952b7f09e47848e081cc7ab36a2381892"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-20T14:55:08Z",
+  "submittedBy": "edynasty",
+  "reviewedAt": "2026-12-23T04:58:52Z",
+  "publishedAt": "2026-12-23T04:58:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6550",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.usage-history",
+        "label": "Usage history",
+        "summary": "Reads local transcripts and provider usage databases and stores coordination state on the host."
+      }
+    ]
+  }
+}

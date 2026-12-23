@@ -1,0 +1,65 @@
+{
+  "id": "rounakdatta/ink",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/rounakdatta/paseo-ink.git",
+    "commit": "a22a9ffe83989da3c30f7509fabb2fe8d8ecf372"
+  },
+  "repository": {
+    "url": "https://github.com/rounakdatta/paseo-ink",
+    "commit": "a22a9ffe83989da3c30f7509fabb2fe8d8ecf372"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-21T14:01:28Z",
+  "submittedBy": "rounakdatta",
+  "publishedAt": "2026-12-21T14:01:28Z",
+  "reviewedAt": "2026-12-23T04:08:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6751",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Ink boards",
+        "summary": "Shares drawings with Ink and sends pinned questions to the chat."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Board tokens",
+        "summary": "Stores each board token in the plugin data folder on the host."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "GitHub CLI",
+        "summary": "Reads linked pull request status using your signed-in GitHub CLI."
+      }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/rounakdatta/paseo-ink/a59195a0cdd981a586e9e9aed6bdd2c28c569b74/assets/02-chat.png",
+      "https://raw.githubusercontent.com/rounakdatta/paseo-ink/a59195a0cdd981a586e9e9aed6bdd2c28c569b74/assets/01-board.png"
+    ]
+  }
+}

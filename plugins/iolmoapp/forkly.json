@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "3ce3ef074c1d581e63c926554031ae56cbb9c5f5"
+    "commit": "8d7596f4f118b7c7d2d6bf74a0c1916c8edf67b3"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "3ce3ef074c1d581e63c926554031ae56cbb9c5f5"
+    "commit": "8d7596f4f118b7c7d2d6bf74a0c1916c8edf67b3"
   },
   "categories": [
     "orchestration",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-16T16:02:13Z",
+  "reviewedAt": "2026-12-23T04:43:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6032",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6830",
     "platforms": [
       "desktop",
       "web",
@@ -31,27 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 3ce3ef0 is the commit the author requested in the update issue and matches the reviewed tree."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
         "id": "dependencies",
-        "summary": "The only production dependency is @getpaseo/client, pinned in a lockfile that is unchanged apart from the version, and installation runs with --ignore-scripts."
+        "summary": "The locked npm install omits development packages and disables lifecycle scripts."
       },
       {
-        "id": "network",
-        "summary": "No external network requests; OpenCode calls go only to the local OpenCode service."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no minified or generated code."
-      },
-      {
-        "id": "execution",
-        "summary": "No eval, child processes or remote code."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with the previously listed dc756c1, changes add attachment preservation on fork and rewind, settings capture, multi-harness segment handling, and docs."
+        "id": "changes",
+        "summary": "Reads archived turn metrics and updates local session settings to restore context and display cache timing."
       }
     ],
     "capabilities": [
@@ -94,8 +82,26 @@
       {
         "id": "cap.paseo-db",
         "label": "Restores attachments in the Paseo database",
-        "summary": "After importing a forked chat, writes image and attachment metadata back onto that new chat's user messages in Paseo's local database.",
-        "details": "server/forkers.ts opens $PASEO_HOME/paseo.db with node:sqlite, and in one transaction updates timeline_rows for the new agent's scope only, filling empty images/attachments from the source chat. It also copies Antigravity .user_uploaded folders (paths matching brain/<session id>/.user_uploaded) to the new session id."
+        "summary": "After importing a forked chat, writes history, image and attachment metadata onto that new chat's messages in Paseo's local database.",
+        "details": "server/forkers.ts opens $PASEO_HOME/paseo.db with node:sqlite and, in one BEGIN IMMEDIATE transaction, writes timeline rows, text and source ranges for the new agent's scope only: prepends the source chat's pre-switch rows, moves the <chat-history-summary> prefix into providerPromptText and fills images and attachments from the source chat. Source metadata is read through a read-only handle. It also copies Antigravity .user_uploaded folders (paths matching brain/<session id>/.user_uploaded) to the new session id."
+      },
+      {
+        "id": "cap.context-start",
+        "label": "Pinned Context Start",
+        "summary": "When you pick Context Start on a message, it backs up and then empties the chat's saved provider session so the model sees only context from that message on.",
+        "details": "server/forkers.ts saves a one-time backup under the plugin data directory for all five providers. For OpenCode it writes and renames a private JSON snapshot before deleting session rows."
+      },
+      {
+        "id": "cap.agent-metadata",
+        "label": "Edits agent timestamps",
+        "summary": "Rewrites createdAt, updatedAt and lastUserMessageAt in the forked or rewound agent's own record so it does not jump to the top of sidebars.",
+        "details": "server/forkers.ts patchStoredAgentTimestamps edits $PASEO_HOME/agents/**/<agentId>.json for the new agent only; loadStoredAgentPreviousSessions reads previousSessions from the source agent record. As of 1.4.1 it also copies prior-segment previousSessions into the new agent's own record."
+      },
+      {
+        "id": "cap.turn-stats",
+        "label": "Reads provider history for Turn stats",
+        "summary": "Reads the saved history of Antigravity, Codex, Claude Code, OpenCode and Pi chats, read-only, to show per-turn stats and a Context Window and usage card.",
+        "details": "server/turn-metrics.ts reads provider histories and backups, local model settings including Codex config.toml and usage reports from the local daemon."
       }
     ]
   }

@@ -1,0 +1,60 @@
+{
+  "id": "berbere2gaule/split-view",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
+    "commit": "ad1b747a5d672b698ee57632bb3e97a8ff4b7c8c"
+  },
+  "repository": {
+    "url": "https://github.com/Berbere2Gaule/paseo-split-view",
+    "commit": "ad1b747a5d672b698ee57632bb3e97a8ff4b7c8c"
+  },
+  "categories": [
+    "utils",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-18T19:24:22Z",
+  "submittedBy": "Berbere2Gaule",
+  "publishedAt": "2026-12-21T20:00:55Z",
+  "reviewedAt": "2026-12-23T04:43:37Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6834",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit against the submitted source."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Uses workspace layout controls and session filters to place panes beside each other."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Lists conversations and previews across connected hosts so you can choose two chats.",
+        "details": "client/picker.tsx uses useAgents and client/slot-header.tsx embeds AgentChat."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Device settings",
+        "summary": "Saves conversation and host IDs, layout and display preferences on this device.",
+        "details": "shared/settings.ts uses device scope."
+      }
+    ]
+  }
+}

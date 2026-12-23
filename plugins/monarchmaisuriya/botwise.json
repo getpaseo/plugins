@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "c661214f1eb7ef458bfdfb1ffcdddbfc947759bc",
-    "tag": "v2.23.0"
+    "commit": "2a49390b44cbb245514f19fe4ac53b0200ef9507",
+    "tag": "v0.29.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "c661214f1eb7ef458bfdfb1ffcdddbfc947759bc"
+    "commit": "2a49390b44cbb245514f19fe4ac53b0200ef9507"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-15T04:04:21Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5646",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6870",
     "platforms": [
       "desktop",
       "web",
@@ -32,23 +32,22 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.23.0 resolves to the pinned commit c661214, which exists on the author repository."
+        "summary": "The submitted Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies and install commands were checked; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+        "summary": "The manifest requests no install or build commands."
       },
       {
-        "id": "changes",
-        "summary": "Moves a bot chat's status spinner onto the corner of the bot picture and fixes the spinner size. Adds no network, subprocess or credential access.",
-        "details": "Compared v2.22.0 and v2.23.0 (11 files): client drawing code in avatar.tsx, bot-chats.tsx and status-indicator.tsx, tests and docs. package.json and the lockfile change only the version; dependencies are unchanged."
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "Slack, GitHub and Jira",
-        "summary": "Connects to Slack, GitHub and Jira when you connect them in a bot's Connectors tab, and downloads a SKILL.md text file from GitHub only when you preview a Skill import.",
+        "summary": "Connects to Slack, GitHub and Jira when you connect them, to MCP server URLs you add or import, and downloads a SKILL.md text file from GitHub only when you preview a Skill import.",
         "details": "Slack Web API and Socket Mode, GitHub API polling, Jira Basic auth to *.atlassian.net (unchanged since v2.2.0). server/skills.ts previewSkill fetches raw.githubusercontent.com with redirects refused, a 15 s timeout and a 128 KB limit; the text is stored, never run."
       },
       {
@@ -98,6 +97,29 @@
         "label": "Workflow agents",
         "summary": "Sends frozen bot instructions and workflow reports to the selected agent provider.",
         "details": "Agent attempts use the configured worktree or Claude plan mode. Run and attempt records are stored in the plugin data folder."
+      },
+      {
+        "id": "cap.local-listener",
+        "label": "Local webhooks",
+        "summary": "Listens on 127.0.0.1 port 47821, only once you create a webhook, to start an automation run when something on this computer posts to its private address.",
+        "details": "server/webhooks.ts: loopback only, no fallback port, secret in the URL compared in constant time, 10 calls a minute, 256 KB body, body passed to the bot as data."
+      },
+      {
+        "id": "cap.mcp-tools",
+        "label": "MCP tools",
+        "summary": "Starts or connects to MCP servers you add or import for a bot, and reads Claude Code, Claude Desktop and Cursor MCP settings on this computer when you open the Tools screen.",
+        "details": "server/mcp-servers.ts and server/rpc.ts: imported servers start disabled; servers are given only to chats you started and their workers; header and env values are never sent to the UI."
+      },
+      {
+        "id": "cap.remembered-approvals",
+        "label": "Remembered approvals",
+        "summary": "Auto-allows a shell command you chose Always allow for, only when the command, tool input and folder are identical, in chats you started.",
+        "details": "server/approvals.ts; stored in approvals.json mode 0600."
+      },
+      {
+        "id": "cap.slack-controls",
+        "label": "Slack controls",
+        "summary": "Sends private replies and checks Slack owner identity for interactive permission decisions."
       }
     ]
   }

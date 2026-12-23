@@ -1,0 +1,59 @@
+{
+  "id": "roderai/roder",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/RoderAI/paseo-plugin-roder.git",
+    "commit": "e41ddcc9d93453cac57686e090a2f4380fe929fe",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/RoderAI/paseo-plugin-roder",
+    "commit": "e41ddcc9d93453cac57686e090a2f4380fe929fe"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-18T00:23:12Z",
+  "submittedBy": "PandelisZ",
+  "publishedAt": "2026-12-18T04:16:15Z",
+  "reviewedAt": "2026-12-18T04:16:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6247",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The reviewed commit matches the v0.1.0 tag."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime npm packages or build steps are required."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Both provider source files are readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Roder command",
+        "summary": "Starts the installed Roder agent on the daemon host for a workspace.",
+        "details": "server/provider.ts registers roder acp with workspace-only catalog discovery."
+      },
+      {
+        "id": "cap.provider",
+        "label": "Model provider",
+        "summary": "Roder can send prompts, workspace context and tool results to the model provider you configure."
+      }
+    ]
+  }
+}

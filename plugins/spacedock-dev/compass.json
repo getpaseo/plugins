@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/spacedock-dev/paseo-plugins.git",
-    "commit": "401639f688a990a9e656fb086d6e439e18d6fe62",
-    "tag": "compass-v0.1.2",
+    "commit": "f6052df7a9ef6e4c7641272c81517df7a238529c",
+    "tag": "compass-v0.1.6",
     "pluginPath": "compass"
   },
   "repository": {
     "url": "https://github.com/spacedock-dev/paseo-plugins",
-    "commit": "401639f688a990a9e656fb086d6e439e18d6fe62"
+    "commit": "f6052df7a9ef6e4c7641272c81517df7a238529c"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T02:01:36Z",
   "submittedBy": "gcko",
   "publishedAt": "2026-12-14T02:01:36Z",
-  "reviewedAt": "2026-12-15T18:02:30Z",
+  "reviewedAt": "2026-12-23T03:28:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5821",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6598",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to Git commit 401639f688a990a9e656fb086d6e439e18d6fe62, which the tag compass-v0.1.2 resolves to."
+        "summary": "The pinned Git tree contains the manifest and entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source, no bundled or obfuscated code."
+        "id": "dependencies",
+        "summary": "No plugin install or build command is required."
       },
       {
-        "id": "install",
-        "summary": "No install or build step, and the lockfile resolves only to the npm registry with integrity hashes."
+        "id": "changes",
+        "summary": "Compass checks the session binding and evidence revision before applying a correction."
       }
     ],
     "capabilities": [
@@ -61,7 +61,7 @@
         "id": "cap.agents",
         "label": "Agent sessions",
         "summary": "Reads each agent workspace, provider and session ID, and offers a correction the user edits and sends.",
-        "details": "server/session.ts uses paseo.agents refresh and list. Checks send session content to a model only when the user presses Check progress."
+        "details": "server/session.ts uses paseo.agents refresh and list. Check progress requires a named destination and passes the board’s consent token when supplied."
       }
     ]
   }

@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jjayjackie/Folder.git",
-    "commit": "498a788fda945838d83d2a17a6ee0910a0ea0748",
-    "tag": "v0.1.0"
+    "commit": "d5ef6fd05c77f30a179f75edc5242e72eab63dd5"
   },
   "repository": {
     "url": "https://github.com/jjayjackie/Folder",
-    "commit": "498a788fda945838d83d2a17a6ee0910a0ea0748"
+    "commit": "d5ef6fd05c77f30a179f75edc5242e72eab63dd5"
   },
   "categories": [
     "utils"
@@ -16,11 +15,11 @@
   "submittedAt": "2026-11-30T16:41:49Z",
   "submittedBy": "jjayjackie",
   "publishedAt": "2026-11-30T20:02:39Z",
-  "reviewedAt": "2026-12-02T22:04:08Z",
+  "reviewedAt": "2026-12-17T02:09:38Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4143",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4608",
     "notes": [
       {
         "id": "review-scope",
@@ -30,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 498a788 is the author's v0.1.0 release tag and descends from the previously reviewed commit 207441e."
+        "summary": "Record pins the exact reviewed Git commit d5ef6fd05c77 (main HEAD at review)."
       },
       {
         "id": "dependencies",
@@ -39,6 +38,11 @@
       {
         "id": "network",
         "summary": "No requests to external services were found; file transfers go between your connected Paseo hosts."
+      },
+      {
+        "id": "changes",
+        "summary": "Update since 498a788 adds directory change watching and regex/whole-word filename matching; no new dependencies, network requests or subprocesses.",
+        "details": "Diffed both trees. server/filesystem.ts adds bounded fs.watch watchers (64 max, closed on root revocation) and dirWatchPoll; shared/frames.ts adds createNameMatcher with a 256-character limit, backreference and lookbehind rejection and a quantifier-nesting check. Regex matching is the user's own filename filter on their own daemon."
       }
     ],
     "capabilities": [

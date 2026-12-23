@@ -1,0 +1,64 @@
+{
+  "id": "timemof/transfer",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/TiMeMof/paseo-transfer.git",
+    "commit": "3060f8533da2d6952b414311b692e02b4ed75039"
+  },
+  "repository": {
+    "url": "https://github.com/TiMeMof/paseo-transfer",
+    "commit": "3060f8533da2d6952b414311b692e02b4ed75039"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T10:41:41Z",
+  "submittedBy": "TiMeMof",
+  "publishedAt": "2026-12-19T22:03:05Z",
+  "reviewedAt": "2026-12-19T22:03:05Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6330",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pin matches the submitted repository’s main commit at review."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime package installation or build is requested."
+      },
+      {
+        "id": "access",
+        "summary": "Shares start empty and phone links are single use."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Tailscale transfers",
+        "summary": "Apps on unblocked computers on the same Tailscale account can access shared folders.",
+        "details": "server/service.ts listens on Tailscale IPv4 port 24821 and checks peer identity. A manually staged Windows archive is available to its designated computer for 24 hours."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "File transfers",
+        "summary": "Users and agents can copy shared files into writable folders, replacing matching files by default.",
+        "details": "server/files.ts checks resolved paths and links. The daemon stores grants and job history locally and notifications can contain paths."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Tailscale CLI",
+        "summary": "Runs Tailscale status, whois and ping to identify devices and check connections."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "72bb990704ac5e3b0668869ae9439228455a3a77",
-    "tag": "v0.18.2"
+    "commit": "4b7fda0dea97004a30c01b0f3b68181323e7c5f1",
+    "tag": "v0.21.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "72bb990704ac5e3b0668869ae9439228455a3a77"
+    "commit": "4b7fda0dea97004a30c01b0f3b68181323e7c5f1"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
-  "reviewedAt": "2026-12-15T04:02:35Z",
+  "reviewedAt": "2026-12-19T22:01:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5628",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6328",
     "platforms": [
       "desktop",
       "web",
@@ -34,16 +34,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.18.2 resolves to the reviewed commit 72bb990, a descendant of the previous pin."
+        "summary": "Tag v0.21.0 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no runtime dependencies or preparation commands; the lockfile only moves development dependencies."
+        "summary": "Only development dependencies are declared and no install or build step is requested."
       },
       {
         "id": "changes",
-        "summary": "The update adds branch focus, pin groups, closed-session grouping and terminal rows; server changes narrow access.",
-        "details": "server/agent.ts now reads agent info through the plugin SDK (paseo.agents.ref().refresh) and only inspects background work when the requested host is the plugin's own; server/retitle.ts reads config through paseo.config.get instead of reading ~/.paseo/config.json; server/sidebar-state.ts gains a state-change action. No network, subprocess or eval code was added in client/ or shared/."
+        "summary": "Connected host operations check the destination server identity."
       }
     ],
     "capabilities": [
@@ -55,9 +54,9 @@
       },
       {
         "id": "cap.daemon",
-        "label": "Local daemon connection",
-        "summary": "Opens one connection to the Paseo daemon it runs in for unread marks, renames, project removal, sub-agent lists and heartbeat details.",
-        "details": "server/core/local-daemon.ts loads Paseo's own daemon client from the host installation and its local credential; server/agent.ts and server/project.ts call clearAgentAttention, updateAgent, removeProject, listProviderSubagents, fetchAgent and scheduleInspect only when the requested host ID matches this daemon."
+        "label": "Connected hosts",
+        "summary": "Uses Paseo connections for chat activity, schedule information and archive undo, and checks Live Browser activity before bulk archiving.",
+        "details": "server/core/local-daemon.ts uses host-provided modules and checks online hosts and server IDs. server/live-workspaces.ts requests browser.active_workspaces. server/archive-undo.ts checks undo support."
       },
       {
         "id": "cap.subprocesses",
@@ -68,7 +67,7 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads Claude Code background task output when you open that task's tab.",
+        "summary": "Saves sidebar preferences and project order and reads Claude Code task output when you open the task tab.",
         "details": "server/core/background-work-log.ts reads .output files only inside claude-<uid> temp folders, with ID patterns, realpath containment and an owner check; reads are capped slices. Paseo config is now read through the plugin SDK."
       }
     ]

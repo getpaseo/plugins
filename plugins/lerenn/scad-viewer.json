@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lerenn/paseo-scad-viewer.git",
-    "commit": "52dcb3c2693576bdaafb6d982960f47ba3c4249a",
-    "tag": "v0.1.0"
+    "commit": "2ef7ad60355f476d183f87683865be30d00a6a60",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/lerenn/paseo-scad-viewer",
-    "commit": "52dcb3c2693576bdaafb6d982960f47ba3c4249a"
+    "commit": "2ef7ad60355f476d183f87683865be30d00a6a60"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,52 @@
   "submittedAt": "2026-11-30T15:13:11Z",
   "submittedBy": "lerenn",
   "publishedAt": "2026-11-30T16:01:47Z",
-  "reviewedAt": "2026-11-30T16:01:47Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/lerenn/paseo-scad-viewer/52dcb3c2693576bdaafb6d982960f47ba3c4249a/website/screenshot-preview.png",
-      "https://raw.githubusercontent.com/lerenn/paseo-scad-viewer/52dcb3c2693576bdaafb6d982960f47ba3c4249a/website/screenshot-render.png"
+  "reviewedAt": "2026-12-17T14:04:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6172",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Inspected the exact pinned commit and confirmed tag v0.2.0 resolves to it."
+      },
+      {
+        "id": "changes",
+        "summary": "Changes since v0.1.0 add a drawing overlay and a screenshot share that saves a private PNG in the daemon temp directory; all changed files were read."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The lockfile fixes the dependency tree from registry.npmjs.org; the build is npm ci and a local esbuild script, unchanged since v0.1.0."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; the bundled OpenSCAD WebAssembly under vendor/ is unchanged."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Files on the daemon host",
+        "summary": "Reads .scad files inside the workspace and saves shared screenshots as private PNGs in the daemon's temporary directory.",
+        "details": "server/screenshot.ts writes scad-viewer-<uuid>.png with mode 0600 and flag wx, up to 16 MiB, PNG signature checked."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs an installed openscad when one exists on the daemon host.",
+        "details": "server/native.ts, unchanged since v0.1.0."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Interface",
+        "summary": "Adds a workspace panel for viewing OpenSCAD models, with a drawing mode and a share-to-conversation action that inserts a file path without sending."
+      }
     ]
   }
 }

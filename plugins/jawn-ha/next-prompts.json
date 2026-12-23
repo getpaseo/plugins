@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jawn-ha/paseo-next-prompts.git",
-    "commit": "4dfb5f5f58d5a7c5bec286e56b964e8a9ae723c3"
+    "commit": "9e6fe286799c5bbfcf478805dee0250ef47622cc",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/jawn-ha/paseo-next-prompts",
-    "commit": "4dfb5f5f58d5a7c5bec286e56b964e8a9ae723c3"
+    "commit": "9e6fe286799c5bbfcf478805dee0250ef47622cc"
   },
   "categories": [
     "extras",
@@ -16,5 +17,39 @@
   "submittedAt": "2026-11-20T03:48:18Z",
   "submittedBy": "jawn-ha",
   "publishedAt": "2026-11-26T18:03:31Z",
-  "reviewedAt": "2026-11-26T18:03:31Z"
+  "reviewedAt": "2026-12-23T04:33:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Prompt suggestions",
+        "summary": "Optional model modes send conversation excerpts to a provider or tool context and filenames to a configured API."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Reads Git status and uses the Paseo CLI to clean up helper sessions and workspaces."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6813",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
 }

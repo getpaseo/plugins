@@ -3,25 +3,24 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/rapidhere121345/paseo-companion.git",
-    "commit": "00991c57be999cadb5d23ec490b558fa2fbe7e06",
-    "tag": "v1.0.1"
+    "commit": "5962f3eb8e4e89fec62b1a5ffe0aabaed8cf69b2",
+    "tag": "v2.3.0"
   },
   "repository": {
     "url": "https://github.com/rapidhere121345/paseo-companion",
-    "commit": "00991c57be999cadb5d23ec490b558fa2fbe7e06"
+    "commit": "5962f3eb8e4e89fec62b1a5ffe0aabaed8cf69b2"
   },
   "categories": [
-    "sidebar",
     "extras"
   ],
   "submittedAt": "2026-12-02T04:20:27Z",
   "submittedBy": "rapidhere121345",
   "publishedAt": "2026-12-02T06:02:23Z",
-  "reviewedAt": "2026-12-02T06:02:23Z",
+  "reviewedAt": "2026-12-23T02:51:09Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4025",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6499",
     "platforms": [
       "desktop",
       "web",
@@ -32,37 +31,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 00991c5 is tag v1.0.1 in the author's repository."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No install step is needed: the plugin uses only host-provided modules, and the lockfile covers development tools from the npm registry."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; the generated asset files contain only embedded PNG images."
-      },
-      {
-        "id": "network",
-        "summary": "Makes no network requests outside the existing Paseo connection."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs no subprocesses, eval or remote code, and does not read or write files."
+        "id": "installation",
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.agents",
-        "label": "Agent status",
-        "summary": "Reads the status of your foreground agents and, on the host, listens for finished turns to drive the character's pose.",
-        "details": "client/companion-sidebar.tsx uses useHosts and useAgents and reads only status, background, backgroundWork, requiresAttention and attentionReason. index.server.ts registers an agent.turn.after hook; server/completions.ts pushes only { eventId, timestamp } for completed foreground turns over the companion.completions subscription."
-      },
-      {
-        "id": "cap.settings",
-        "label": "Device settings",
-        "summary": "Stores the chosen character and two animation toggles on this device.",
-        "details": "shared/settings.ts defines device-scoped settings: character, animations, celebrateCompletions."
+        "id": "cap.chat-activity",
+        "label": "Chat activity",
+        "summary": "Uses turn completion and approval state to animate a companion.",
+        "details": "index.server.ts listens for completed turns and client/companion-sidebar.tsx displays chat activity."
       }
     ]
   }

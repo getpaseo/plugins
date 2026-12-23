@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "16d32a5a380bdfb156b563d55cb3816f32c97393",
-    "tag": "v0.1.0"
+    "commit": "0c5f6ef51a84b4ee0ce58fd205b6e7604b042a82",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "16d32a5a380bdfb156b563d55cb3816f32c97393"
+    "commit": "0c5f6ef51a84b4ee0ce58fd205b6e7604b042a82"
   },
   "categories": [
     "utils",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-16T12:02:18Z",
+  "reviewedAt": "2026-12-23T04:08:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6008",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6744",
     "platforms": [
       "desktop",
       "web"
@@ -31,39 +31,37 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Git tag v0.1.0 resolves to the pinned commit 16d32a5a380b."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no build or install step; the lockfile lists development-only packages."
-      },
-      {
-        "id": "network",
-        "summary": "No network requests, subprocesses, eval or dynamic imports in the plugin code."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.ui",
         "label": "Composer and Files tab changes",
-        "summary": "Replaces the composer @ suggestions with a list of the current draft attachments and adds an Add to chat action for folders in the Files tab.",
-        "details": "client/controller.tsx wraps react/jsx-runtime jsx/jsxs and swaps in its own components when it recognises the composer autocomplete, file explorer rows, context menu and attachment label props; unmatched elements pass through unchanged and the wrapper is removed on unload."
+        "summary": "Adds attachment suggestions and lets you drag file links from assistant messages into the composer.",
+        "details": "client/controller.tsx wraps react/jsx-runtime jsx/jsxs and swaps in its own components when it recognises the composer autocomplete, file explorer rows, context menu and attachment label props; unmatched elements pass through unchanged and the wrapper is removed on unload. shared/composer-fiber.ts walks React fiber props to find the live composer attachment setter; client/selection-quote.ts adds a floating button on text selection."
       },
       {
         "id": "cap.storage",
         "label": "Session storage",
-        "summary": "Remembers up to 200 attached folder paths in the browser session so folder chips keep their icon.",
-        "details": "client/folder-registry.ts uses sessionStorage key attachly.attachedFolders.v1; workspace roots come from client.paseo.workspaces.list()."
+        "summary": "Remembers up to 200 attached folders and 200 quoted messages in browser storage.",
+        "details": "client/folder-registry.ts uses attachly.attachedFolders.v1 and attachly.quotedMessages.v1 in localStorage with sessionStorage fallback."
       },
       {
         "id": "cap.filesystem",
         "label": "Own plugin files",
         "summary": "The daemon reads the plugin own manifest, overview and preview images to show its Settings page.",
         "details": "server/assets.ts reads paseo-plugin.json, package.json, OVERVIEW.md and assets/*.png from the plugin directory and PASEO_HOME/config.json to locate it."
+      },
+      {
+        "id": "cap.paseo-db",
+        "label": "Reads Paseo's timeline database",
+        "summary": "Reads the saved user messages of one chat from Paseo's local database, read-only, to show folder and quote chips again after reload or fork.",
+        "details": "server/message-attachments.ts getAgentMessageAttachments: new DatabaseSync($PASEO_HOME/paseo.db, { readOnly: true }) with a parameterized query on timeline_scopes and timeline_rows for the given agent id; statSync checks whether extracted attachment paths are directories. Results go to the plugin's own client only."
       }
     ]
   }

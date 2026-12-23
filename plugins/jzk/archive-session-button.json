@@ -1,0 +1,48 @@
+{
+  "id": "jzk/archive-session-button",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jzk/paseo-archive-session-button.git",
+    "commit": "aaf6bdff4b057dc6c8cbd50f74c1d68d3af35f38"
+  },
+  "repository": {
+    "url": "https://github.com/jzk/paseo-archive-session-button",
+    "commit": "aaf6bdff4b057dc6c8cbd50f74c1d68d3af35f38"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T06:05:19Z",
+  "submittedBy": "jzk",
+  "publishedAt": "2026-12-18T06:05:19Z",
+  "reviewedAt": "2026-12-18T06:05:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6249",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the inspected tree."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client ships readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.session",
+        "label": "Session access",
+        "summary": "Reads session status and archives the current session when you press Archive."
+      }
+    ]
+  }
+}

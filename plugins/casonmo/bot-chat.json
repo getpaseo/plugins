@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "2667e66fd2aba0120f2b7d77c9f31dda882309d1"
+    "commit": "62426ee137905bbee75b84361eb907e8e2986057"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "2667e66fd2aba0120f2b7d77c9f31dda882309d1"
+    "commit": "62426ee137905bbee75b84361eb907e8e2986057"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-16T06:08:56Z",
+  "reviewedAt": "2026-12-23T04:04:09Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5953",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6723",
     "platforms": [
       "desktop",
       "web",
@@ -34,33 +34,24 @@
       },
       {
         "id": "inspection-scope",
-        "summary": "The review read the new channel storage, tool and scheduler code and pattern-scanned the rest of the server diff; channel-manager.ts (about 1,200 lines) and the client interface code were not read line by line."
+        "summary": "The review covered queue, steering and channel changes without tracing every translated interface."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins commit 2667e66, Bot Chat 0.9.0, which exists on the author's repository and descends from the previous pin 555cbba."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Adds the WeCom and Feishu SDKs; every new package in npm-shrinkwrap.json resolves from registry.npmjs.org, and preparation installs with npm ci --omit=dev --ignore-scripts, so the one install script (protobufjs) does not run."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Adds external chat through a WeCom robot and a Feishu app, an agent tool for sending messages and buttons to those chats, and new routine run-chat modes.",
-        "details": "Compared 555cbba (0.8.11) with 2667e66 (0.9.0). Read server/channel-store.ts, channel-inbound.ts, tools/channels.ts and the scheduler diff, and pattern-scanned wecom-channel.ts, feishu-channel.ts and channel-manager.ts for network, process, eval and file access; no subprocess, eval or fetch was added. Connections are made by the two official SDKs with credentials the user enters."
+        "summary": "npm ci uses a locked npm tree with integrity hashes and disables lifecycle scripts."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Runs bot agents",
-        "summary": "Starts and manages Paseo agents for each bot, room topic and routine, and archives a bot's or room's chats when you delete it.",
+        "summary": "Runs bots, routines and room tasks in the background and can relay results between room members.",
         "details": "index.server.ts and server/; room task tools in server/tools/tasks.ts; chat archiving on delete in client/bots/bot-actions.ts and useRoomActions.ts. server/handoff-notifications.ts queues room handoff results for the requesting bot and checks bot and topic membership before delivery. The accepted room deletion path in client/chat/stream/ProposalCard.tsx clears that room’s tasks and attempts to archive its member agents."
       },
       {
@@ -90,8 +81,8 @@
       {
         "id": "cap.daemon-credential",
         "label": "Local daemon access",
-        "summary": "When you change a bot's model or thinking, it uses Paseo's local credential to update that bot's existing chats on this computer.",
-        "details": "server/agent-config.ts reads paseo.pid and local-credential from PASEO_HOME, connects to the local daemon with @getpaseo/client, lists agents labelled with the bot's id and calls applyAgentConfig on same-provider chats. The credential is not sent anywhere else."
+        "summary": "Uses the local daemon credential for background work, room tasks and chat configuration.",
+        "details": "server/connection.ts supplies the credential only for local sockets or loopback targets. server/agent-config.ts updates existing chats."
       },
       {
         "id": "cap.drafts",
@@ -104,6 +95,12 @@
         "label": "WeCom and Feishu chat",
         "summary": "If you bind a WeCom robot or Feishu app, messages sent to it become prompts to your bots, and bot replies and agent messages go back to those chats. Anyone who can message that robot can use your bots.",
         "details": "server/wecom-channel.ts and server/feishu-channel.ts open long connections to WeCom and Feishu through @wecom/aibot-node-sdk and @larksuiteoapi/node-sdk; server/channel-manager.ts routes inbound text and images (WeCom images are downloaded and forwarded) to the selected bot or room topic. There is no sender allowlist in the plugin, so access is controlled by who the WeCom or Feishu admin lets message the robot. Credentials are stored in plugin-data/paseo-bot-chat/channels.json (mode 0600) and never returned by the settings RPC. The send_external_message tool only targets conversations that already used that chat. Nothing connects until you bind a robot."
+      },
+      {
+        "id": "cap.message",
+        "label": "Message steering",
+        "summary": "Lets users steer an active bot turn with a queued message.",
+        "details": "The queue separates normal delivery from explicit steering and handles replacement turns during handoffs."
       }
     ]
   }

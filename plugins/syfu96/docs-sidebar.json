@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "51869542b4da6a4a8e8b781aaf4280624b9ff4a0",
-    "tag": "v1.6.20"
+    "commit": "62396beca424ead2913420a2df078b0fd9360631",
+    "tag": "v1.7.1"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "51869542b4da6a4a8e8b781aaf4280624b9ff4a0"
+    "commit": "62396beca424ead2913420a2df078b0fd9360631"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-06T01:50:57Z",
+  "reviewedAt": "2026-12-20T06:55:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4617",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6361",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.6.20 resolves to the pinned commit 5186954, which descends from the previous published pin 18ea2df (v1.6.18) through v1.6.19 (7ab7d58)."
+        "summary": "Annotated tag v1.7.1 resolves to the pinned commit 62396be, which descends from the previous published pin d3649a7 (v1.6.26) through 46a2a6f, 373e721, 3a0ce9f, 9df622f, e79dee1, and 7ff3792."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies are unchanged and fixed by package-lock.json; the build installs them with scripts disabled."
+        "summary": "No dependency versions change from the previous published pin v1.6.26; runtime and dev ranges and lockfile-pinned packages, including mdast-util-from-markdown 2.1.0 and dev-only @getpaseo/plugin 0.21.6, stay the same, and the build still installs production dependencies from package-lock.json with scripts disabled."
       },
       {
         "id": "obfuscation",
@@ -44,16 +44,28 @@
       },
       {
         "id": "changes",
-        "summary": "Version 1.6.20 adds path copying from document tabs: right-click any tab for Copy relative path or Copy absolute path, or click the active tab again to copy its relative path directly. The tab strip is lifted above the toolbar so the menu is not covered. Runtime code only; server code and dependencies are unchanged.",
-        "details": "Compared 18ea2df..5186954: 11 files changed, 174 insertions, 58 deletions. client/docs-panel.tsx adds a web-only contextmenu handler on document tabs, a two-item path menu, copies the relative path when the active tab is clicked again, and raises the tab strip's z-index so the menu paints above the toolbar. client/i18n.ts adds the active-tab hint. The path menu and DOM types move into client/context-menu-item.tsx, client/dom-context.ts and client/path-utils.ts and are shared with the existing file-tree menu. README, OVERVIEW and version-only package changes. server/ and shared/ are unchanged; no network or file-writing changes."
+        "summary": "Versions 1.7.0 and 1.7.1 fix blockquotes in quote-chat replies, add in-panel editing for Markdown, HTML and plain text files, remember each document's reading position across edits, refreshes and view switches, add a host-scoped default quote model setting, and validate document workspace roots on the daemon.",
+        "details": "Compared d3649a7..62396be: 17 files changed, 1066 insertions, 74 deletions. Editing: shared/docs.ts adds writeTextRpc and a version field on readTextRpc; server/docs.ts adds writeTextFile, which accepts only existing regular Markdown, HTML or plain text files up to 2 MB, requires the loaded SHA-256 version to match the current bytes, preserves file permissions and existing CRLF or LF line endings, writes a same-folder temporary file and atomically renames it over the target, and never creates or deletes documents. client/docs-panel.tsx adds the pencil edit mode with Save and Cancel plus conflict handling, and client/i18n.ts adds the labels. Workspace root validation: server/workspace.ts and index.server.ts make every root-taking document RPC (list, search, read text, write text, read bytes, quote images, Word read/find, path resolve) confirm via paseo.workspaces.list that the root real-path is an active workspace directory registered on the daemon, paging through background workspaces, before any path is touched. Reading position: client/preview.tsx adds PersistentScrollView and SourceEditor scroll memory kept in a module-level Map keyed by host, workspace root and path; same-view refreshes restore the offset, preview/source/editor switches map relative document progress, and client/web.ts restores editor DOM scroll; state lives only for the current app session. Default quote model: shared/quote-settings.ts and index.server.ts register a host-scoped settings document holding an optional defaultModel (provider, model, optional thinking option ID and display labels); client/settings.tsx adds the settings screen with provider-grouped model and thinking pickers and resets, index.client.tsx registers the quote settings screen and Command Center entry, and client/docs-panel.tsx passes the default model to quote chats, where a per-quote picker choice still overrides it and Follow the most recent agent's model remains available. Blockquotes: client/web.ts scopes the ask-card 60px max-height and three-line clamp rule to .card .quote and queries .card .quote, so long blockquotes in quote-chat assistant replies display in full. Docs and metadata: README, OVERVIEW.md, OVERVIEW.zh-CN.md, paseo-plugin.json (name, descriptions and zh-CN translations) and package.json (version 1.7.1 and description) document editing limits, scroll memory, the default quote model, and daemon workspace-root validation. No new dependencies, network destinations, subprocesses or credential access; file contents still travel only between daemon and client, and Quote & ask sends only the selected passage and document path to the chosen agent provider."
       }
     ],
     "capabilities": [
       {
         "id": "cap.workspace-files",
         "label": "Workspace files",
-        "summary": "Lists, searches and reads files in the current workspace to show the file tree and document previews.",
-        "details": "server/docs.ts resolves every path against the workspace root and refuses to read paths, including symlink targets, outside it; reads are capped at 2 MB for text and 30 MB for binary files. The plugin does not write or delete files."
+        "summary": "Lists, searches, reads and edits files in the current registered workspace to show the file tree and document previews and to save text edits.",
+        "details": "server/workspace.ts and index.server.ts confirm every root-taking document RPC is for an active workspace directory registered on the daemon before handling it. server/docs.ts resolves every path against that workspace root and its real path and refuses paths, including symlink targets, outside it; reads are capped at 2 MB for text and 30 MB for binary files. server/quote-images.ts resolves quote-reply images only inside the active workspace or the daemon's own paseo-attachments and desktop-attachments folders under its Paseo home, checks real paths after resolving symlinks, caps quote images at 12 MB, and ignores other paths and non-image files. Edits can replace existing regular Markdown, HTML or plain text files up to 2 MB inside the workspace only when the expected SHA-256 version matches; saves preserve permissions and the existing CRLF or LF line endings, write a temporary file in the same folder and atomically rename it over the target, and never create or delete documents. Directories, binary, Word, PDF and image files cannot be edited; rendered previews and scripts do not write files."
+      },
+      {
+        "id": "cap.reading-position",
+        "label": "Reading positions",
+        "summary": "Remembers the reading position of each open document while the Paseo app session is running.",
+        "details": "client/preview.tsx keeps a module-level in-memory Map keyed by host, workspace root and document path; same-view refreshes restore the scroll offset, preview, source and editor switches map relative document progress, and client/web.ts restores editor DOM scroll. Positions are not written to disk or sent to the daemon and reset when the app fully restarts."
+      },
+      {
+        "id": "cap.quote-settings",
+        "label": "Quote settings",
+        "summary": "Stores an optional host-scoped default quote model on the daemon and shares it with connected clients.",
+        "details": "shared/quote-settings.ts and index.server.ts register a host-scoped settings document whose defaultModel holds provider and model IDs, an optional thinking option ID and display labels. client/settings.tsx registers the settings screen under Settings > Plugins > Docs sidebar and index.client.tsx adds a Command Center entry; clients read and update the document through the plugin settings RPC, and Quote & ask uses it when set unless the quote card overrides the model."
       },
       {
         "id": "cap.html-scripts",
@@ -65,7 +77,7 @@
         "id": "cap.document-quote",
         "label": "Document quotes",
         "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
-        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
+        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the configured host-scoped default quote model (provider, model and optional thinking level) when set, otherwise the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card; selecting Follow the most recent agent's model uses the most recent agent instead. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
     ]
   },

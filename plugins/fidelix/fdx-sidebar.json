@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "ef2b62b2345af6daa7d3fe1aa108ee02b7ad0d26",
+    "commit": "738e5e6ff809cacdf47d0be77e21e7b8658d98b8",
     "pluginPath": "plugins/fdx-sidebar"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "ef2b62b2345af6daa7d3fe1aa108ee02b7ad0d26"
+    "commit": "738e5e6ff809cacdf47d0be77e21e7b8658d98b8"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-08T16:12:00Z",
   "submittedBy": "fidelix",
   "publishedAt": "2026-12-14T10:02:35Z",
-  "reviewedAt": "2026-12-14T10:02:35Z",
+  "reviewedAt": "2026-12-22T02:01:50Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4992",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6387",
     "platforms": [
       "desktop",
       "web",
@@ -37,24 +37,16 @@
     ],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Record pins the exact commit ef2b62b under plugins/fdx-sidebar, with no submodules."
+        "id": "integrity",
+        "summary": "The listing pins the reviewed Git tree at 738e5e6ff8."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies, package-lock.json lists only development tools and no install step is needed."
+        "summary": "Development dependencies are unchanged and installation needs no build step."
       },
       {
-        "id": "network",
-        "summary": "No network requests, remote code, eval or subprocesses in the plugin source."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source, no obfuscation or bundled code."
-      },
-      {
-        "id": "listing",
-        "summary": "Manifest supplies description, icon, four screenshots and an OVERVIEW.md, and the screenshots show the sidebar."
+        "id": "changes",
+        "summary": "Cross-host grouping uses host and workspace IDs, and unpinning removes only the shortcut."
       }
     ],
     "capabilities": [

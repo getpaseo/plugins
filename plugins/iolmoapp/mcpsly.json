@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/mcpsly.git",
-    "commit": "ec5df2af81a885866f0d719af35f2353ff531955",
-    "tag": "v1.5.1"
+    "commit": "c011a559a4c5607fac49b17af125cbc49a06989d"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/mcpsly",
-    "commit": "ec5df2af81a885866f0d719af35f2353ff531955"
+    "commit": "c011a559a4c5607fac49b17af125cbc49a06989d"
   },
   "categories": [
     "orchestration",
@@ -17,11 +16,11 @@
   "submittedAt": "2026-12-14T16:07:40Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-14T16:07:40Z",
-  "reviewedAt": "2026-12-16T02:02:39Z",
+  "reviewedAt": "2026-12-23T04:43:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5910",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6826",
     "platforms": [
       "desktop",
       "web",
@@ -32,20 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit, which is the commit behind tag v1.5.1."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source; no obfuscation or minified code."
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
       },
       {
-        "id": "install",
-        "summary": "No install, build or lifecycle scripts; dependencies are development-only."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with v1.3.1, changes add an Add MCP form, a delete-everywhere action, a sidebar item and an Antigravity directory environment variable.",
-        "details": "package.json and package-lock.json differ from v1.3.1 only in version and description."
+        "id": "changes",
+        "summary": "Writes the selected MCP server configuration for Gemini sessions and reads the global configuration for defaults."
       }
     ],
     "capabilities": [
@@ -76,14 +70,19 @@
       {
         "id": "cap.launch",
         "label": "Session launch changes",
-        "summary": "Gives Paseo sessions shadow config directories and, for Antigravity, a launcher wrapper.",
-        "details": "server/isolation.ts sets PI_CODING_AGENT_DIR, CODEX_HOME, OPENCODE_CONFIG_DIR, CLAUDE_CONFIG_DIR under plugin-data/mcpsly/shadow; server/wrap-launcher.mjs spawns the requested agent command unchanged apart from --gemini-dir."
+        "summary": "Gives Paseo sessions per-session config directories and, for Antigravity, a launcher wrapper.",
+        "details": "server/isolation.ts sets PI_CODING_AGENT_DIR, CODEX_HOME, OPENCODE_CONFIG_DIR, CLAUDE_CONFIG_DIR under plugin-data/mcpsly/sessions/<agentId> (removed on archive); server/wrap-launcher.mjs spawns the requested agent command unchanged apart from --gemini-dir."
       },
       {
         "id": "cap.filesystem.create",
         "label": "Creates MCP servers",
         "summary": "The Add MCP form writes a new server entry to the user's mcp.json and syncs it to enabled CLIs.",
         "details": "server/config.ts createServer validates name and http(s) URL, writes atomically with mode 0600; triggered by the mcpsly.server.create RPC from the settings screen."
+      },
+      {
+        "id": "cap.gemini",
+        "label": "Gemini sessions",
+        "summary": "Writes the selected MCP server configuration for Gemini sessions and reads the global configuration for defaults."
       }
     ]
   }

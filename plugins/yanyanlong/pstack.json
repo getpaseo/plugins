@@ -1,0 +1,58 @@
+{
+  "id": "yanyanlong/pstack",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/yanyanlong/paseo-pstack.git",
+    "commit": "aa2bd2871b5dc15cf5862e913693cf34d51e186d"
+  },
+  "repository": {
+    "url": "https://github.com/yanyanlong/paseo-pstack",
+    "commit": "aa2bd2871b5dc15cf5862e913693cf34d51e186d"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-17T10:02:05Z",
+  "submittedBy": "yanyanlong",
+  "publishedAt": "2026-12-17T10:02:05Z",
+  "reviewedAt": "2026-12-17T10:02:05Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6139",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit aa2bd28 is the current main of the author repository; the tree was fetched at that exact commit and inspected."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step; package.json lists only development dependencies and has no lifecycle scripts."
+      },
+      {
+        "id": "network",
+        "summary": "The server code makes no network requests; model calls go through Paseo providers."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source and Markdown; no obfuscated or generated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Adds pstack tools to agents, injects Poteto Mode instructions into their prompts, and can spawn Paseo worker agents in the workspace or a Git worktree.",
+        "details": "index.server.ts hooks agent.open.before; server/tools.ts defines pstack_catalog, pstack_read, pstack_config, pstack_spawn_worker and pstack_check_workers."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Skill sync",
+        "summary": "When you click sync in Settings, links bundled skills into ~/.agents/skills and removes only entries it created.",
+        "details": "server/global-skills.ts creates pstack-* symlinks (copy fallback on Windows) and removes entries only if they point into the plugin or carry its marker file."
+      }
+    ]
+  }
+}

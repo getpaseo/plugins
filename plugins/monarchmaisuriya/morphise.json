@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "396caa7449c0d9d0868aaae87d250801fa96dbcd",
-    "tag": "v0.186.4"
+    "commit": "1da64e5cb4c6ab948e29ff9365b18d7227f33206",
+    "tag": "v0.191.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "396caa7449c0d9d0868aaae87d250801fa96dbcd"
+    "commit": "1da64e5cb4c6ab948e29ff9365b18d7227f33206"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-16T12:01:53Z",
+  "reviewedAt": "2026-12-17T16:25:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6002",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6198",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,16 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.186.4 resolves to the pinned commit 396caa7449c0d9d0868aaae87d250801fa96dbcd, which exists on the author repository."
+        "summary": "Record pins commit 1da64e5 and tag v0.191.0 resolves to it."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency changes; package.json and package-lock.json differ from v0.185.0 only in the version number, and the build command is still npm ci --omit=dev --ignore-scripts."
+        "summary": "The lockfile differs from v0.189.0 only in the version string; no dependency changes."
       },
       {
         "id": "changes",
-        "summary": "Compared v0.185.0 (162f885) with v0.186.4 (396caa7): Send now passes up to 1,000 lines whole, sidebar row layout is adjusted, and the project icon menu also reads GitHub owners from an independent project's manifest.",
-        "details": "shared/run/limits.ts raises inlineLines to 1,000 and inlineChars to 256 KiB. server/project-icons.ts reads morphise-project.json in the project folder and runs the existing git remote lookup on listed member paths; URL members are parsed without any request. client/sidebar-view.tsx is layout only. No new network destination, subprocess, credential read or eval."
+        "summary": "Compared with v0.189.0: a Repositories page in the independent-project menu, and add/remove now also update open task folders with local git commands.",
+        "details": "client/independent-members-menu.tsx and sidebar-view.tsx (UI over existing RPCs); server/independent-projects.ts addToTasks/removeFromTasks run git branch, clone --local, fetch from the task clone, status and rm of the task member folder recorded in the plugin's own task files; removal is refused when git status shows uncommitted changes. No new network destination, dependency or privilege."
       }
     ],
     "capabilities": [
@@ -96,8 +96,8 @@
       {
         "id": "cap.independent-projects",
         "label": "Independent projects",
-        "summary": "Clones Git repositories you add by URL and creates one local clone per member repository inside the task workspace for multi-repository tasks; converts older linked-worktree tasks at daemon start.",
-        "details": "server/independent-projects.ts runs git clone --bare --local, git fetch, git update-ref and git branch commands, and the paseo project command, when the user creates a project or task; migrateTask rewrites an old task's member folder in place and keeps uncommitted files. Archiving hands the task branch back to the source repository."
+        "summary": "Clones Git repositories you add by URL and keeps one local clone per member repository inside each task workspace; adding or removing a repository in a project updates its open task folders too, and removal skips folders with uncommitted changes.",
+        "details": "server/independent-projects.ts runs git clone --bare --local, git fetch, git update-ref, git branch and git status, and the paseo project command, when the user creates a project or task or adds or removes a member; addToTasks/removeFromTasks act on the plugin's own task folders, handing the task branch back to the source repository before deleting a clean member folder. migrateTask rewrites an old task's member folder in place and keeps uncommitted files; daemon start also adds missing members to open tasks."
       },
       {
         "id": "cap.ports",
@@ -122,6 +122,12 @@
         "label": "Administrator command on a Mac",
         "summary": "When you turn on Cocaine in Keep awake, runs one fixed guard script as root after macOS asks for your administrator password, to keep the Mac awake with the lid closed.",
         "details": "server/keep-awake.ts: osascript \"do shell script ... with administrator privileges\" starts a detached guard that runs pmset -a disablesleep 1, loops every 5 seconds while the plugin process and a 0600 token file under $PASEO_HOME/plugin-data/morphise/keep-awake/ exist and the battery is not below 10%, then runs pmset -a disablesleep 0 (and pmset sleepnow if the lid is closed). Caffeine runs /usr/bin/caffeinate -d -i -m -w <pid> without privileges."
+      },
+      {
+        "id": "cap.claude-artifacts",
+        "label": "Claude Artifacts (off by default)",
+        "summary": "When you turn on its setting, Claude agents start with Claude Code's claude.ai Artifacts tools, which publish what the agent creates to claude.ai under your signed-in account.",
+        "details": "server/claude-artifacts.ts adds CLAUDE_CODE_ARTIFACT=1 to the env of agents whose provider id starts with claude in an agent.open.before hook, only while the host setting claude-artifacts.enabled is true. It never overwrites an existing value and skips history opens. Morphise itself sends nothing; the connection is Claude Code's own."
       }
     ]
   }

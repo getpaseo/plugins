@@ -1,0 +1,54 @@
+{
+  "id": "edynasty/agy-telemetry",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/edynasty/paseo-plugin-agy-telemetry.git",
+    "commit": "d24367b952b7f09e47848e081cc7ab36a2381892",
+    "tag": "v0.2.2"
+  },
+  "repository": {
+    "url": "https://github.com/edynasty/paseo-plugin-agy-telemetry",
+    "commit": "d24367b952b7f09e47848e081cc7ab36a2381892"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T06:14:30Z",
+  "submittedBy": "edynasty",
+  "publishedAt": "2026-12-18T06:14:30Z",
+  "reviewedAt": "2026-12-23T04:58:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6197",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.account-access",
+        "label": "Account access",
+        "summary": "Reads the active account email from local credentials and runs agy or omp for sign-in and quota checks."
+      },
+      {
+        "id": "cap.context-management",
+        "label": "Context management",
+        "summary": "Reads transcripts and can register a local AGY hook to pause for compaction."
+      }
+    ]
+  }
+}

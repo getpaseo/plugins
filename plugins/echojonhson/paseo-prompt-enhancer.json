@@ -1,0 +1,56 @@
+{
+  "id": "echojonhson/paseo-prompt-enhancer",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/EchoJonhson/Paseo-prompt-enhancer.git",
+    "commit": "285ad4caa3246bef75e10e2841ab11dbecf12dcf"
+  },
+  "repository": {
+    "url": "https://github.com/EchoJonhson/Paseo-prompt-enhancer",
+    "commit": "285ad4caa3246bef75e10e2841ab11dbecf12dcf"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-17T03:19:33Z",
+  "submittedBy": "EchoJonhson",
+  "reviewedAt": "2026-12-23T04:58:43Z",
+  "publishedAt": "2026-12-23T04:58:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6094",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The locked npm install disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.prompt-rewriting",
+        "label": "Prompt rewriting",
+        "summary": "Sends draft and chat context through configured Codex or Claude credentials and checks public package versions on npm."
+      },
+      {
+        "id": "cap.bot-tools",
+        "label": "Bot tools",
+        "summary": "Can run scheduled tasks, invoke local tools and connect to external apps through Composio."
+      }
+    ]
+  }
+}

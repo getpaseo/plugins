@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/eliottcrancee/paseo-plugin-gen-ui-plus.git",
-    "commit": "f54d7252e2c8312a67f169fe3d5a9a84c6d5bdd8"
+    "commit": "47d9a026e60ff8b70a04b8a3ff7f05b7d2f845f5"
   },
   "repository": {
     "url": "https://github.com/eliottcrancee/paseo-plugin-gen-ui-plus",
-    "commit": "f54d7252e2c8312a67f169fe3d5a9a84c6d5bdd8"
+    "commit": "47d9a026e60ff8b70a04b8a3ff7f05b7d2f845f5"
   },
   "categories": [
     "extras",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-04T17:15:28Z",
   "submittedBy": "eliottcrancee",
   "publishedAt": "2026-12-16T12:02:36Z",
-  "reviewedAt": "2026-12-16T12:02:36Z",
+  "reviewedAt": "2026-12-16T14:06:45Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4498",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6014",
     "platforms": [
       "desktop",
       "web"
@@ -29,7 +29,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Pinned to the exact Git commit f54d725 (v0.5.2) of the author repository; manifest, entry files, assets and lockfile are present."
+        "summary": "Pinned to the exact Git commit 47d9a02 (v0.5.3) of the author repository; manifest, entry files, assets and lockfile are present."
       },
       {
         "id": "dependencies",
@@ -46,6 +46,10 @@
       {
         "id": "obfuscation",
         "summary": "Plain TypeScript source with no minified or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.5.2 to v0.5.3 adds a DataFrame explorer, iframe sizing and audio permission, new screenshots and a local settings backup. The diff adds no new dependencies, subprocesses or network destinations."
       }
     ],
     "capabilities": [
@@ -78,6 +82,12 @@
         "label": "Local MCP bridge",
         "summary": "Runs a localhost-only MCP server that gives each agent a per-agent bearer token scoped to its workspace.",
         "details": "server/mcp-bridge.ts listens on 127.0.0.1, stores only token hashes and never trusts scope headers."
+      },
+      {
+        "id": "cap.settingsbackup",
+        "label": "Settings backup",
+        "summary": "Mirrors the plugin settings, including custom MCP server definitions, to a private file on the daemon host.",
+        "details": "server/settings-backup.ts writes ~/.paseo/genui-settings-backup.json with mode 0600 on settings changes and restores only when you click Restore or Import; the overview discloses it."
       }
     ]
   }

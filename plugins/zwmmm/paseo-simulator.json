@@ -1,0 +1,66 @@
+{
+  "id": "zwmmm/paseo-simulator",
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-22T10:23:37Z",
+  "submittedBy": "zwmmm",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zwmmm/paseo-simulator.git",
+    "commit": "4b2cf1838fbe93c8d9731531f7fe70f82e0cbe92",
+    "tag": "v0.1.3"
+  },
+  "repository": {
+    "url": "https://github.com/zwmmm/paseo-simulator",
+    "commit": "4b2cf1838fbe93c8d9731531f7fe70f82e0cbe92"
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/zwmmm/paseo-simulator/4b2cf1838fbe93c8d9731531f7fe70f82e0cbe92/assets/android-preview.png"
+    ],
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/zwmmm/paseo-simulator/4b2cf1838fbe93c8d9731531f7fe70f82e0cbe92/assets/simulator.png",
+          "https://raw.githubusercontent.com/zwmmm/paseo-simulator/4b2cf1838fbe93c8d9731531f7fe70f82e0cbe92/assets/android-preview.png"
+        ]
+      }
+    }
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Device access",
+        "summary": "Runs local device tools to stream screens, send input, transfer files and manage apps on selected devices."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Foreground agents can control a verified Android emulator during preview and physical phones require explicit access."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6798",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T04:33:20Z",
+  "publishedAt": "2026-12-23T04:33:20Z"
+}

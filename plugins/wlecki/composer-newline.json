@@ -1,0 +1,49 @@
+{
+  "id": "wlecki/composer-newline",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/paseo-composer-newline.git",
+    "commit": "3f0a53e7dc3fad7a84d844819f5deda51f9cd5dd",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/paseo-composer-newline",
+    "commit": "3f0a53e7dc3fad7a84d844819f5deda51f9cd5dd"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-21T02:00:56Z",
+  "submittedBy": "wlecki",
+  "publishedAt": "2026-12-21T02:00:56Z",
+  "reviewedAt": "2026-12-21T02:00:56Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6356",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v1.0.0 tag matches the pinned Git commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client source is readable and contains no obfuscated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.keyboard",
+        "label": "Keyboard shortcuts",
+        "summary": "Listens for key presses on the page and inserts a newline only in the message box.",
+        "details": "client/web.ts filters Ctrl+J and Ctrl+Shift+J by the composer marker. Browsers can intercept the shortcut."
+      }
+    ]
+  }
+}

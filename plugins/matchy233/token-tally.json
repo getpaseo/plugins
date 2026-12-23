@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-tally",
-    "version": "0.4.6",
-    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.4.6.tgz",
-    "integrity": "sha512-sUhiB8Vyg2aeoQ4tbPKf5Eq9GpZMIEIwcPWxUU56jQonL28eDGJRZ4C1wTgU5KvhsLUZkVBrjgJdNbtiCPIKGA=="
+    "version": "0.5.0",
+    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.5.0.tgz",
+    "integrity": "sha512-0WWiJvr0OL0aNVrsBoDuZWRMzBz+ALy9Inb1ZSjEmv4Qw9uEo6m21ujlb7Z/3AlOgUln6zqf33UyqO9NlrJONw=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "774bcfe838a5eb79c674a632989f2a31c56e6ccc"
+    "commit": "dfa62b70a198367e307f9d65916e6f12e2cefc75"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-23T03:28:49Z",
+  "reviewedAt": "2026-12-23T22:00:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6620",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7003",
     "platforms": [
       "desktop",
       "web"
@@ -31,15 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball matches its published SHA-512 digest."
+        "summary": "Both published tarballs match the pinned npm SHA-512 digests."
       },
       {
         "id": "dependencies",
-        "summary": "No plugin install or build command is required."
+        "summary": "No dependency installation or build is required."
       },
       {
         "id": "changes",
-        "summary": "Pi balance checks default to off and use fixed DeepSeek and Moonshot endpoints."
+        "summary": "Copilot usage comes from local event logs and Claude quota requests use Anthropic’s API."
       }
     ],
     "capabilities": [
@@ -51,7 +51,7 @@
       {
         "id": "cap.credentials",
         "label": "Account access",
-        "summary": "Reads Claude, Cursor and Antigravity account data and optionally Pi API keys for balance checks."
+        "summary": "Reads Claude credentials including macOS Keychain entries for nondefault homes, Cursor and Antigravity account data and optional Pi keys."
       },
       {
         "id": "cap.network",

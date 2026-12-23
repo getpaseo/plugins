@@ -17,6 +17,58 @@
     "url": "https://github.com/ysydhc/multi-repo-diff",
     "commit": "46d216726012e140027568f34078af305bfd227f"
   },
-  "reviewedAt": "2026-12-23T03:58:46Z",
-  "publishedAt": "2026-12-23T03:58:46Z"
+  "reviewedAt": "2026-12-23T10:04:30Z",
+  "publishedAt": "2026-12-23T03:58:46Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/01-overview-unified-en.png",
+      "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/02-split-mobile-device-en.png",
+      "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/03-worktree-filter-popover-en.png",
+      "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/04-batch-dispatch-en.png"
+    ],
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/05-overview-unified-zh-CN.png"
+        ]
+      }
+    }
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6694",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.git",
+        "label": "Local Git changes",
+        "summary": "Runs Git across linked repositories and can stage, unstage or discard files and hunks you select."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local review data",
+        "summary": "Reads files, session logs and test reports and saves review drafts locally."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent feedback",
+        "summary": "Sends your selected comments to a Paseo agent on request."
+      }
+    ]
+  }
 }

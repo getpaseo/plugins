@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-13T06:22:58Z",
   "submittedBy": "zhaoxinbeizhucele",
   "publishedAt": "2026-12-13T08:01:29Z",
-  "reviewedAt": "2026-12-16T14:13:20Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6021",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6768",
     "platforms": [
       "desktop",
       "web",
@@ -29,24 +29,12 @@
     "notes": [],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Pinned commit 435f4f0 exists on the declared remote, is the head of its main branch, and descends from the previous pin dc2fb3b."
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "package.json lists only development dependencies, so installing the plugin needs no dependency install."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no obfuscation, no bundled code and no network requests."
-      },
-      {
-        "id": "overview",
-        "summary": "The artifact ships OVERVIEW.md and OVERVIEW.zh-CN.md, and English screenshots are in media."
-      },
-      {
-        "id": "changes",
-        "summary": "dc2fb3b to 435f4f0 is a client-only change that treats workspaces with the waiting indicator as live; four files changed and no network, subprocess, storage or dependency changes."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

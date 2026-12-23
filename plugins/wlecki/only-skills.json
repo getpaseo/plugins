@@ -1,0 +1,51 @@
+{
+  "id": "wlecki/only-skills",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/paseo-only-skills.git",
+    "commit": "b4a81ca608d0289d73586babb86c4ba626c3e57f",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/paseo-only-skills",
+    "commit": "b4a81ca608d0289d73586babb86c4ba626c3e57f"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T15:37:39Z",
+  "submittedBy": "wlecki",
+  "publishedAt": "2026-12-21T10:03:05Z",
+  "reviewedAt": "2026-12-21T10:03:05Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6367",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the pinned Git commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The server hook and file readers ship as readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local instructions",
+        "summary": "Reads instructions and skill metadata from the configured folder and adds them to interactive agent prompts.",
+        "details": "The hook reads instructions.md, follows skill directory symlinks and includes skill names, descriptions and paths in the prompt sent to supporting providers. An optional rollout.json limits workspaces."
+      }
+    ]
+  }
+}

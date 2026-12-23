@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-23T11:49:41Z",
+  "reviewedAt": "2026-12-23T12:03:32Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
@@ -36,16 +36,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published tarball against the npm SHA-512 digest."
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
       },
       {
-        "id": "dependencies",
-        "summary": "The manifest requests no dependency installation or build command."
-      },
-      {
-        "id": "changes",
-        "summary": "Patch release: sends the app smaller replies and repairs publishing pages from another account; no new hosts, dependencies or files.",
-        "details": "Compared the previous and 3.10.4 tarballs: 25 files changed, none added or removed. index.server.ts, server/subscriptions.ts and server/guard/index.ts leave out what the app does not draw. shared/publish-as.ts and server/publish-as.ts rebuild a claude-artifacts call from the original one, and tell the helper it may replace a page's extra files only when the caller read the live version."
+        "id": "installation",
+        "summary": "No plugin build command is declared."
       }
     ],
     "capabilities": [
@@ -72,7 +67,7 @@
       {
         "id": "cap.publish-as",
         "label": "Publishing from another account",
-        "summary": "With several Claude accounts, publishes an agent's pages from your main account through a short-lived helper agent; you can turn it off.",
+        "summary": "Routes Claude artifact publishing to the main account by default when multiple ZeroSub accounts are configured.",
         "details": "server/publish-as.ts and server/hooklib/publish-as.mjs; on by default, does nothing with one Claude account. Not new in 3.10.4."
       }
     ]

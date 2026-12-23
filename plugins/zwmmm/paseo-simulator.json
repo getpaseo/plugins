@@ -68,7 +68,7 @@
         "summary": "Foreground agents can control a verified Android emulator during preview and physical phones require explicit access."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6798",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6884",
     "passed": [
       {
         "id": "integrity",
@@ -77,9 +77,13 @@
       {
         "id": "dependencies",
         "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "The release adds English and Chinese listing media without changing runtime code."
       }
     ]
   },
-  "reviewedAt": "2026-12-23T04:33:20Z",
+  "reviewedAt": "2026-12-23T06:02:09Z",
   "publishedAt": "2026-12-23T04:33:20Z"
 }

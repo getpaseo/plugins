@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "fc3f58713508da00feece8d561e2165f06701c0e",
+    "commit": "1ed928ea3a14361024df74931a1449bfbaffcd0d",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "fc3f58713508da00feece8d561e2165f06701c0e"
+    "commit": "1ed928ea3a14361024df74931a1449bfbaffcd0d"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-21T16:02:31Z",
+  "reviewedAt": "2026-12-23T04:08:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6378",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6748",
     "platforms": [
       "desktop",
       "web",
@@ -32,23 +32,18 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the submitted Git commit and compared the plugin directory with version 1.0.2."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install commands are required."
-      },
-      {
-        "id": "permissions",
-        "summary": "Antigravity uses an approval prompt when Auto-review is unavailable.",
-        "details": "shared/controls.ts selects default or plan for Ask and rejects a catalog without either mode."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Starts delegate agents",
-        "summary": "Starts a delegate agent on the chosen provider model in the chat's workspace for each Auto chat, and archives the previous delegate when a chat moves.",
+        "summary": "Starts a replacement agent when you approve a switch or enable automatic switches for harder tasks or exhausted quotas.",
         "details": "server/auto-provider.ts calls paseo.agents.create with the Auto chat as parent and archive() on replaced or unused delegates."
       },
       {
@@ -60,7 +55,7 @@
       {
         "id": "cap.permissions",
         "label": "Relays permission requests",
-        "summary": "Shows delegate permission requests on the Auto chat and passes only your answer back; the permission mode is the one you pick, Ask by default.",
+        "summary": "Asks you to confirm suggested model switches and relays delegate permission requests.",
         "details": "server/auto-provider.ts forwards permission_requested events and calls respondToPermission only from the user's answer."
       },
       {
@@ -72,7 +67,7 @@
       {
         "id": "cap.classifier",
         "label": "Optional classifier agent",
-        "summary": "When you turn the classifier on, a hidden background agent on the model you choose receives up to 2,000 characters of a new chat's first message that matched no keywords; each message gets its own session.",
+        "summary": "The optional classifier sends up to 2,000 characters each of the current task, previous request and latest request to a background agent for routing.",
         "details": "server/classifier.ts creates background agents labelled auto-router.classifier in Plan mode with the home directory as cwd. Each answers one question and is archived; one waiting helper first answers the fixed prompt \"Reply with only the word ready.\", which contains no chat text. Leftover helpers are archived on start. Off by default."
       },
       {

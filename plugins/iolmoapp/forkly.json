@@ -1,0 +1,108 @@
+{
+  "id": "iolmoapp/forkly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/forkly.git",
+    "commit": "8d7596f4f118b7c7d2d6bf74a0c1916c8edf67b3"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/forkly",
+    "commit": "8d7596f4f118b7c7d2d6bf74a0c1916c8edf67b3"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-10T12:36:31Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-10T14:02:06Z",
+  "reviewedAt": "2026-12-23T04:43:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6830",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit against the submitted source."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The locked npm install omits development packages and disables lifecycle scripts."
+      },
+      {
+        "id": "changes",
+        "summary": "Reads archived turn metrics and updates local session settings to restore context and display cache timing."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.session-files",
+        "label": "Reads and copies provider session files",
+        "summary": "Copies and truncates the saved session files of the Claude Code, Codex, Pi and Antigravity chat you fork, writing the copy next to the original.",
+        "details": "server/forkers.ts reads ~/.claude/projects, ~/.codex/sessions (and CODEX_HOME and Paseo account homes), ~/.pi/agent/sessions and ~/.gemini/antigravity-cli/conversations, and writes a new file with a random UUID (mode 0600); the session id comes from the agent's persistence data."
+      },
+      {
+        "id": "cap.daemon-credential",
+        "label": "Local daemon connection",
+        "summary": "Connects to the local Paseo daemon with its local credential to import the forked session and copy the model, mode and thinking settings.",
+        "details": "server/local-daemon.ts reads config.json and local-credential from $PASEO_HOME (default ~/.paseo) and calls importAgent, setAgentModel, setAgentMode, setAgentThinkingOption, setAgentOptions and updateAgent on the loopback or local-socket endpoint."
+      },
+      {
+        "id": "cap.ui-override",
+        "label": "Replaces the built-in fork button",
+        "summary": "Takes over the click on Paseo's fork icon, using a document-level capture handler on desktop and web and a wrapper around react/jsx-runtime on iOS and Android.",
+        "details": "client/web.ts registers capture-phase listeners on document and removes them on cleanup; client/native.ts patches jsx and jsxs and restores them on cleanup. Option/Alt-click or long-press opens the original menu."
+      },
+      {
+        "id": "cap.rewind",
+        "label": "Adds Rewind conversation",
+        "summary": "Adds a Rewind conversation action on your messages for supported providers, which stops a running turn and opens a truncated copy of the chat in its place.",
+        "details": "server/handlers.ts rewindToMessage cancels a running agent through the local daemon, forks the provider session at the chosen turn or creates a clean agent for the first message; client/native.ts wraps the user-message component to enable the action. server/assets.ts reads only the plugin's own OVERVIEW.md, manifest and PNG assets for the settings screen."
+      },
+      {
+        "id": "cap.opencode",
+        "label": "OpenCode sessions",
+        "summary": "Forks OpenCode chats through the local OpenCode service or by copying rows in the local OpenCode database.",
+        "details": "server/forkers.ts reads the service address and password from $XDG_STATE_HOME/opencode/service.json (loopback only) and calls /api/session/:id/fork; otherwise it opens $XDG_DATA_HOME/opencode/opencode.db with node:sqlite and inserts a truncated copy of the session in one transaction."
+      },
+      {
+        "id": "cap.delete-agent",
+        "label": "Deletes the replaced chat",
+        "summary": "After a rewind, deletes only the original chat that was just replaced instead of archiving it.",
+        "details": "server/handlers.ts finalizeRewind deletes the exact agent id registered by rewindToMessage, once, within 60 seconds."
+      },
+      {
+        "id": "cap.paseo-db",
+        "label": "Restores attachments in the Paseo database",
+        "summary": "After importing a forked chat, writes history, image and attachment metadata onto that new chat's messages in Paseo's local database.",
+        "details": "server/forkers.ts opens $PASEO_HOME/paseo.db with node:sqlite and, in one BEGIN IMMEDIATE transaction, writes timeline rows, text and source ranges for the new agent's scope only: prepends the source chat's pre-switch rows, moves the <chat-history-summary> prefix into providerPromptText and fills images and attachments from the source chat. Source metadata is read through a read-only handle. It also copies Antigravity .user_uploaded folders (paths matching brain/<session id>/.user_uploaded) to the new session id."
+      },
+      {
+        "id": "cap.context-start",
+        "label": "Pinned Context Start",
+        "summary": "When you pick Context Start on a message, it backs up and then empties the chat's saved provider session so the model sees only context from that message on.",
+        "details": "server/forkers.ts saves a one-time backup under the plugin data directory for all five providers. For OpenCode it writes and renames a private JSON snapshot before deleting session rows."
+      },
+      {
+        "id": "cap.agent-metadata",
+        "label": "Edits agent timestamps",
+        "summary": "Rewrites createdAt, updatedAt and lastUserMessageAt in the forked or rewound agent's own record so it does not jump to the top of sidebars.",
+        "details": "server/forkers.ts patchStoredAgentTimestamps edits $PASEO_HOME/agents/**/<agentId>.json for the new agent only; loadStoredAgentPreviousSessions reads previousSessions from the source agent record. As of 1.4.1 it also copies prior-segment previousSessions into the new agent's own record."
+      },
+      {
+        "id": "cap.turn-stats",
+        "label": "Reads provider history for Turn stats",
+        "summary": "Reads the saved history of Antigravity, Codex, Claude Code, OpenCode and Pi chats, read-only, to show per-turn stats and a Context Window and usage card.",
+        "details": "server/turn-metrics.ts reads provider histories and backups, local model settings including Codex config.toml and usage reports from the local daemon."
+      }
+    ]
+  }
+}

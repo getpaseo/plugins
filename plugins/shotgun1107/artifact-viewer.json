@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-artifact-viewer",
-    "version": "0.9.5",
-    "resolved": "https://registry.npmjs.org/paseo-artifact-viewer/-/paseo-artifact-viewer-0.9.5.tgz",
-    "integrity": "sha512-TAThGmQcn4O+ZwaH/6uGKU2il8YtbDSfxkaOaFJiDcuFub8DUK+hbW5ZskMXkqiXNSlxK4oQTlfVh6JC0c+IDg=="
+    "version": "0.9.7",
+    "resolved": "https://registry.npmjs.org/paseo-artifact-viewer/-/paseo-artifact-viewer-0.9.7.tgz",
+    "integrity": "sha512-0xknfy48Tvh3Ie1F560Dz7nAYdIVmC+4BmiXaVRM0gZSmeL9v1XTulg53e85t8N3hF0OPe2kiwcwpXe6rhu5Fg=="
   },
   "repository": {
     "url": "https://github.com/shotgun1107/paseo-artifact-viewer"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-26T03:13:11Z",
   "submittedBy": "shotgun1107",
   "publishedAt": "2026-11-26T06:02:05Z",
-  "reviewedAt": "2026-12-05T14:03:55Z",
+  "reviewedAt": "2026-12-17T16:03:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4577",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6193",
     "platforms": [
       "desktop",
       "web"
@@ -30,11 +30,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm archives match their SHA-512 pins."
+        "summary": "Artifact matches the pinned npm SHA-512 integrity hash, and npm reports the same value for 0.9.7."
       },
       {
         "id": "changes",
-        "summary": "The new release extends declared Paseo compatibility through 0.19 and keeps the runtime files byte for byte."
+        "summary": "Version 0.9.7 removes the consent step for external HTTPS resources in HTML and SVG previews; the packaged overviews describe the change.",
+        "details": "Compared 0.9.6 and 0.9.7: index.client.ts and index.server.ts drop the offline markup filter and htmlPolicy(allowExternal); the preview iframe stays sandboxed with allow-scripts only, connect-src none and no forms. React previews still ask before loading esm.sh."
       },
       {
         "id": "dependencies",
@@ -45,7 +46,13 @@
       {
         "id": "cap.preview",
         "label": "Artifact preview",
-        "summary": "Reads selected conversation and workspace artifacts and renders HTML and React previews."
+        "summary": "Reads selected conversation and workspace artifacts and renders HTML, SVG and React previews."
+      },
+      {
+        "id": "cap.network",
+        "label": "External preview resources",
+        "summary": "HTML and SVG previews load external HTTPS scripts, styles, images and fonts without asking, so those servers receive the request when a preview opens.",
+        "details": "src/shared/html-policy.ts CSP always includes https: for script, style, img and font; connect-src stays none inside a sandboxed iframe."
       },
       {
         "id": "cap.storage",

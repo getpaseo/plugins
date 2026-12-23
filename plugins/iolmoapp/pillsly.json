@@ -1,0 +1,65 @@
+{
+  "id": "iolmoapp/pillsly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/pillsly.git",
+    "commit": "d659abb407134d552223f566b6bc86b5c342f2fd"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/pillsly",
+    "commit": "d659abb407134d552223f566b6bc86b5c342f2fd"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "submittedAt": "2026-12-17T16:23:25Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-17T20:02:28Z",
+  "reviewedAt": "2026-12-17T20:02:28Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6207",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Record pins the exact reviewed Git commit d659abb407134d552223f566b6bc86b5c342f2fd (tag v1.2.4)."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source; no obfuscation or minified code."
+      },
+      {
+        "id": "install",
+        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile only changes name and version."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared with the previously reviewed iolmoapp/pills v1.2.3, this is a rename to Pillsly plus refreshed images; no dependency, network, subprocess or eval changes.",
+        "details": "Diffed both trees. Identifiers, settings id (pillsly), RPC names and UI labels were renamed; server/assets.ts additionally looks for the plugins.pillsly and legacy plugins.pills config entries."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Own plugin files",
+        "summary": "Reads its own bundled images, overview and manifest, and Paseo's config.json to locate its install folder, for the in-app preview.",
+        "details": "server/assets.ts reads $PASEO_HOME/config.json (plugins.pillsly or plugins.pills entry only) and the plugin directory; nothing is sent anywhere."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Composer bar and New tab menu changes",
+        "summary": "Wraps react/jsx-runtime and edits composer pill and New tab menu styles on web to hide and reorder entries.",
+        "details": "client/pill-controller.ts intercepts ComposerTrackBar and the workspace new-tab menu; client/web.ts sets display/order on matching [data-testid] elements, only when Platform.OS is web."
+      }
+    ]
+  }
+}

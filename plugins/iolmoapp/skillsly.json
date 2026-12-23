@@ -1,0 +1,77 @@
+{
+  "id": "iolmoapp/skillsly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/skillsly.git",
+    "commit": "a055fff88ea8029228d7de7752e72a84d0c6b5a9"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/skillsly",
+    "commit": "a055fff88ea8029228d7de7752e72a84d0c6b5a9"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-16T00:02:27Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-16T00:02:27Z",
+  "reviewedAt": "2026-12-23T04:43:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6825",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit against the submitted source."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds Gemini skill links and builds a separate folder of enabled skills for each session."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Skill folders and CLI config",
+        "summary": "Reads and writes your shared skills folder and links or copies skills into Pi, OpenCode, Antigravity, Codex, Claude Code and Paseo Bot skill folders and settings.",
+        "details": "server/sync.ts and server/skills.ts create symlinks (copies tagged .skillsly-copy.json for Antigravity and Paseo Bots) and write marked blocks in ~/.pi/agent/settings.json, ~/.config/opencode/opencode.json, ~/.codex/config.toml and ~/.claude/settings.json; on by default with per-platform switches. User-owned skill folders are left alone."
+      },
+      {
+        "id": "cap.filesystem.delete",
+        "label": "Skill deletion",
+        "summary": "The trash button permanently deletes a skill from the shared folder and every synced CLI folder after a confirmation.",
+        "details": "deleteSkillFromVault in server/skills.ts checks strict containment inside the skills folder before rmSync; sync.ts removes only matching skill entries in each platform folder."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Launch wrapper",
+        "summary": "Ships a small launcher that starts the provider command, adding the per-session Antigravity directory flag.",
+        "details": "server/wrap-launcher.mjs spawn(command, args) with the command and arguments Paseo passes to it; no shell."
+      },
+      {
+        "id": "cap.sessions",
+        "label": "Per-session shadow folders",
+        "summary": "Gives each Paseo session its own config folder with links to enabled skills so skills can be switched per session.",
+        "details": "server/isolation.ts sets PI_CODING_AGENT_DIR, CODEX_HOME, OPENCODE_CONFIG_DIR, CLAUDE_CONFIG_DIR and PASEO_AGY_GEMINI_DIR under $PASEO_HOME/plugin-data/skillsly/sessions/<agentId> and removes them on archive."
+      },
+      {
+        "id": "cap.gemini",
+        "label": "Gemini sessions",
+        "summary": "Adds Gemini skill links and builds a separate folder of enabled skills for each session."
+      }
+    ]
+  }
+}

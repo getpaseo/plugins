@@ -1,0 +1,61 @@
+{
+  "id": "jcooky/html-frame",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jcooky/paseo-html-frame.git",
+    "commit": "b8cacb9cd32371fc0d9ddfe2781c47042da3f5be",
+    "tag": "v0.1.4"
+  },
+  "repository": {
+    "url": "https://github.com/jcooky/paseo-html-frame",
+    "commit": "b8cacb9cd32371fc0d9ddfe2781c47042da3f5be"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T07:16:51Z",
+  "submittedBy": "jcooky",
+  "publishedAt": "2026-12-15T14:03:59Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6776",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.system-prompt",
+        "label": "Agent instructions and tool",
+        "summary": "Adds short instructions and, where the provider supports it, a show_widget or show_html tool to foreground agents unless turned off per agent.",
+        "details": "index.server.ts registers an agent.open.before hook that appends the guide and tool; the label html-frame/enabled=false disables it."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Read HTML views",
+        "summary": "Reads an .html or .htm file an agent references, only inside that agent's working directory and up to 32 MB."
+      },
+      {
+        "id": "cap.sandboxed-code",
+        "label": "Agent-written pages in a frame",
+        "summary": "Renders agent-written HTML in Paseo's sandboxed frame, which loads only pinned three.js and d3 from cdn.jsdelivr.net.",
+        "details": "shared/frame-document.ts sets the library origin to https://cdn.jsdelivr.net/npm/; the plugin itself sends nothing to any service."
+      }
+    ]
+  }
+}

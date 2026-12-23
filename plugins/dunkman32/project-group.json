@@ -1,0 +1,60 @@
+{
+  "id": "dunkman32/project-group",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/dunkman32/paseo-project-group.git",
+    "commit": "05e6e818c5620bf8f09cd03b94c0906f7556fb51"
+  },
+  "repository": {
+    "url": "https://github.com/dunkman32/paseo-project-group",
+    "commit": "05e6e818c5620bf8f09cd03b94c0906f7556fb51"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-16T10:01:39Z",
+  "submittedBy": "dunkman32",
+  "publishedAt": "2026-12-16T10:01:39Z",
+  "reviewedAt": "2026-12-16T10:01:39Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5986",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Reviewed the exact pinned Git commit; no build or install step runs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; plugin source is readable TypeScript."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only host-provided and development-only dependencies; lockfile present."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.audio",
+        "label": "Sound playback",
+        "summary": "Plays a short built-in sound when a project is dropped on a group.",
+        "details": "client.playAudio(DROP_SOUND) in index.client.tsx with an embedded WAV."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local file picker",
+        "summary": "On web and desktop, reads an image file you choose as a group logo.",
+        "details": "client/web.ts uses an input[type=file] and FileReader, max 512 KB; stored as a data URL in plugin settings."
+      }
+    ]
+  }
+}

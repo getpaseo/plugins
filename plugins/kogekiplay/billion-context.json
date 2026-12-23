@@ -1,0 +1,69 @@
+{
+  "id": "kogekiplay/billion-context",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
+    "commit": "95449d023ede7d51a2b37853aefbfa7c3575c882",
+    "tag": "v0.2.16"
+  },
+  "repository": {
+    "url": "https://github.com/kogekiplay/paseo-billion-context",
+    "commit": "95449d023ede7d51a2b37853aefbfa7c3575c882"
+  },
+  "categories": [
+    "providers",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T04:03:50Z",
+  "submittedBy": "kogekiplay",
+  "publishedAt": "2026-12-15T04:03:50Z",
+  "reviewedAt": "2026-12-23T04:33:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6811",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the separately installed bili proxy and wraps Codex and Claude Code launches when enabled.",
+        "details": "server/proxy.ts spawns the configured bili binary with argument arrays; server/launch.ts wraps provider commands with /bin/sh or node execve, passing the endpoint as data."
+      },
+      {
+        "id": "cap.config",
+        "label": "Config reads",
+        "summary": "Reads Codex config.toml and Claude settings.json for the API base URL only.",
+        "details": "server/launch.ts reads only model_provider/openai_base_url and env.ANTHROPIC_BASE_URL; auth data is not copied."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local proxy",
+        "summary": "Routes interactive model requests through a loopback proxy that forwards them to your chosen upstream.",
+        "details": "server/proxy.ts binds 127.0.0.1; shared/settings.ts restricts the external URL to loopback and upstream to HTTPS."
+      },
+      {
+        "id": "cap.provider",
+        "label": "Antigravity",
+        "summary": "Routes Antigravity traffic through the local proxy to Google Cloud Code or a configured origin."
+      }
+    ]
+  }
+}

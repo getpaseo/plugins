@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/spacedock-dev/paseo-safehouse.git",
-    "commit": "d7217b5691171b8e8d2e715e35073f05f0511e17",
-    "tag": "v0.5.2"
+    "commit": "814ef5b8fdd913be0cea2b39987172cb624605fd",
+    "tag": "v0.7.0"
   },
   "repository": {
     "url": "https://github.com/spacedock-dev/paseo-safehouse",
-    "commit": "d7217b5691171b8e8d2e715e35073f05f0511e17"
+    "commit": "814ef5b8fdd913be0cea2b39987172cb624605fd"
   },
   "categories": [
     "providers",
@@ -16,5 +16,46 @@
   ],
   "submittedAt": "2026-11-11T08:01:35Z",
   "publishedAt": "2026-11-11T08:01:35Z",
-  "reviewedAt": "2026-12-01T00:04:47Z"
+  "reviewedAt": "2026-12-19T08:01:23Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6300",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified that v0.7.0 resolves to the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only development dependencies are listed and installation requires no build."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or encoded code."
+      },
+      {
+        "id": "changes",
+        "summary": "The first sandboxed launch prepares local profiles using the existing Safehouse executable.",
+        "details": "server/service.ts checks the Required setting before automatic setup and rejects legacy generated providers."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Launches the user's coding agent under the agent-safehouse sandbox binary on the daemon Mac.",
+        "details": "server/launch.ts renders a /bin/sh launcher that runs the safehouse binary found on PATH with a generated sandbox profile; the harness command is the one Paseo supplies."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files",
+        "summary": "Writes sandbox profiles, launchers and per-agent route records under its own Safehouse state directory."
+      }
+    ]
+  }
 }

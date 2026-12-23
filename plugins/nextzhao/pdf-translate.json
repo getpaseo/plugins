@@ -1,0 +1,70 @@
+{
+  "id": "nextzhao/pdf-translate",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NeXTzhao/paseo-pdf-translate.git",
+    "commit": "277f69feeb6209ce15e40222c269f5cab5f3a1cb",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/NeXTzhao/paseo-pdf-translate",
+    "commit": "277f69feeb6209ce15e40222c269f5cab5f3a1cb"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T12:03:55Z",
+  "submittedBy": "NeXTzhao",
+  "publishedAt": "2026-12-14T12:03:55Z",
+  "reviewedAt": "2026-12-15T08:00:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5688",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.2.0 resolves to the pinned commit 277f69f."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Dependencies are unchanged from v0.1.0: pdfjs-dist 6.4.299 from package-lock.json; only the version string changed in the lockfile."
+      },
+      {
+        "id": "build",
+        "summary": "Build commands are unchanged and only embed pdfjs-dist files into server/generated."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Translation requests",
+        "summary": "Sends text you submit in the sidebar box, or selected PDF text when selection translation is on, to Google Translate.",
+        "details": "server/translate.ts fetches https://translate.google.com.hk/translate_a/t with the text only (max 800 characters), redirect: error, 8s timeout; sidebar text is sent only on submit."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies or pastes text in the translation input when you use its right-click menu or copy button.",
+        "details": "client/web/translation-input.tsx calls navigator.clipboard.writeText/readText from user-initiated menu actions."
+      },
+      {
+        "id": "cap.dynamic-import",
+        "label": "Embedded PDF.js runtime",
+        "summary": "Loads the bundled PDF.js modules from blob URLs in the web viewer.",
+        "details": "client/web/runtime.ts imports blob URLs built from pdfjs-dist sources served by server/generated/pdfjs-assets.js; no remote code is fetched."
+      }
+    ]
+  }
+}

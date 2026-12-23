@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-agent-crew",
-    "version": "4.1.7",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-crew/-/paseo-agent-crew-4.1.7.tgz",
-    "integrity": "sha512-FeuB+UOaSceI2xvq78jCBbH/KCSCndeRLICQ30lrRcbY8Oqby++nTPqJLfsrOedoBFATlBtIlmwbdzMbhRivpg=="
+    "version": "5.0.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-agent-crew/-/paseo-agent-crew-5.0.1.tgz",
+    "integrity": "sha512-HrKQ/npVqTB5ROif3phd6JZoH3+apka3IItVKZsmO/oI7wp0Jutq9g7Dgys9BKSQ+Gx1huTA2EaQZk3jBo+1WA=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/agent-crew",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "c5195682c128b87c49148bb157c365bfaad88332"
   },
   "categories": [
     "orchestration",
@@ -19,7 +19,7 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-02T18:06:00Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-crew/docs/images/agent-crew-overview.png",
@@ -29,24 +29,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4104",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6576",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for version 4.1.7 matches the pinned SHA-512 integrity and npm's published metadata."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 4.1.7 changes no code; it only widens the supported Paseo versions to 0.13.0 and later."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

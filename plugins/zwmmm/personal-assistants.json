@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "4f9a3a41055fd899aaef1f2e0f6ffa1168e05c1a",
-    "tag": "v0.4.0"
+    "commit": "4f388824d0bd20462fe41ac959eae2b40a51ba79",
+    "tag": "v0.10.1"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "4f9a3a41055fd899aaef1f2e0f6ffa1168e05c1a"
+    "commit": "4f388824d0bd20462fe41ac959eae2b40a51ba79"
   },
   "categories": [
     "sidebar",
@@ -17,24 +17,11 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-08T14:20:00Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/paseo-bots-promo.png",
-      "https://cdn.jsdelivr.net/gh/zwmmm/plugins@284ad80b278247086a08bb7947feb12d06bf5413/assets/zwmmm/personal-assistants/paseo-bots-demo.mp4",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/sidebar-and-chat.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-delegation.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-advanced.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-profile.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-memory.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-skills.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/7f17f4fcdc7e19bea1b2d105ffb6744772cf4946/assets/screenshots/bot-schedules.png"
-    ]
-  },
+  "reviewedAt": "2026-12-23T03:01:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4971",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6536",
     "platforms": [
       "desktop",
       "web",
@@ -45,19 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.4.0 Git tag resolves to the pinned commit."
+        "summary": "Verified that v0.10.1 resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "The npm lockfile pins every dependency to registry.npmjs.org with integrity hashes, and the install runs with scripts disabled and dev dependencies omitted."
+        "summary": "The npm lockfile pins registry packages with integrity hashes and preparation disables lifecycle scripts."
       },
       {
         "id": "obfuscation",
-        "summary": "The runtime changes are readable TypeScript."
-      },
-      {
-        "id": "mail-review",
-        "summary": "Sending mail needs a review confirmation unless the user grants an exemption."
+        "summary": "The changed runtime code is readable TypeScript."
       }
     ],
     "capabilities": [
@@ -77,7 +60,37 @@
         "id": "cap.mail",
         "label": "Mailbox access for bots",
         "summary": "Lets Bots you authorise search, read, draft and send mail from your connected mailboxes and start event tasks on incoming mail.",
-        "details": "Per-bot, per-folder grants in server/mail-connections.ts; sends in server/mail-send.ts wait for your confirmation unless an exemption is granted."
+        "details": "Bots can download attachments from authorized mailboxes and send workspace files, chat uploads or mail attachments after confirmation. server/mail-send.ts checks the confirmed draft revision before SMTP or Graph delivery."
+      },
+      {
+        "id": "cap.private-mcp",
+        "label": "Private MCP servers",
+        "summary": "Lets Bots call MCP servers you add, sending the HTTP headers and environment variables you store for them, and running a stdio server command you enter.",
+        "details": "Secrets are stored on the host; HTTP servers are reached through a loopback gateway (server/private-mcp-http.ts) and stdio servers are launched by node through a socket handoff (server/private-mcp-stdio.ts)."
+      },
+      {
+        "id": "cap.connected-apps",
+        "label": "Connected apps",
+        "summary": "Lets Bots you authorise read from Notion over OAuth, Feishu Docs through your lark-cli, Obsidian through its command line, and Apple apps on macOS; Obsidian edits wait for your review.",
+        "details": "Endpoints are fixed in shared/connect.ts (https://mcp.notion.com/mcp); OAuth tokens are stored on the host by server/connect.ts. Obsidian runs the installed obsidian CLI with a fixed script and base64-encoded input (server/connect-obsidian.ts). Apple apps run the bundled mcp-icloud package in local mode as a stdio subprocess (server/connect-apple.ts); Feishu runs the installed lark-cli with a filtered environment (server/connect-lark.ts)."
+      },
+      {
+        "id": "cap.composio",
+        "label": "Composio connected apps",
+        "summary": "When you sign in to Composio, lets Bots you authorise read from your Composio-connected apps (such as GitHub, Notion, Google Drive, Docs, Sheets, Gmail and Calendar) through a read-only tool list.",
+        "details": "server/connect-composio.ts and shared/connect.ts; the Composio credential is stored on the host and you manage app access in the Composio dashboard."
+      },
+      {
+        "id": "cap.meetings",
+        "label": "Meeting recording (macOS)",
+        "summary": "When you connect Minutes and confirm a meeting, records your microphone (and call audio for online meetings) through the Minutes app and lets the Bot read the live transcript.",
+        "details": "server/minutes-cli.ts spawns /Applications/Minutes.app/Contents/MacOS/minutes with fixed arguments; transcripts are read from the local Minutes data directory (server/minutes-original.ts)."
+      },
+      {
+        "id": "cap.events",
+        "label": "Event tasks",
+        "summary": "Runs bot tasks from configured webhooks and dispatch requests.",
+        "details": "The event receiver verifies GitHub signatures or bearer secrets before queuing tasks."
       }
     ]
   }

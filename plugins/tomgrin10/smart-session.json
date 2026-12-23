@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.9.2",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.9.2.tgz",
-    "integrity": "sha512-g/Y6dadYRvcUMCn6KFUM+9PZ1u58U80EcXDjbmA36aRmu6IS0ePsJJ/U9kCEXRJlLERk1qaqecLmNxWJtrXzaQ=="
+    "version": "3.10.3",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.10.3.tgz",
+    "integrity": "sha512-GOZutMhV6WO3AYqK+CxPDEiGRAELNqYp0HZ3c5cTfPJ9qdGEnTRI//W5ZhUolqaM58lHFaJYiPweFZ+jMZuqew=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "59ea1bcbd3efd19b6fa1c4b9b4274f47ba5a075a"
+    "commit": "0eb61b5513e197f961977411ae0fcf6d8169a134"
   },
   "categories": [
     "utils"
@@ -17,23 +17,34 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-08T20:07:22Z",
+  "reviewedAt": "2026-12-23T04:43:47Z",
   "listing": {
     "name": "Smart Session",
-    "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/accb0d7d67c793fa05b71b49078bdcb07d766a3b/assets/tomgrin10/smart-session/icon.png"
+    "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4939",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6841",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.9.2 tarball matches the npm registry metadata and the pinned hash."
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
       },
       {
         "id": "dependencies",
-        "summary": "The npm package ships readable code with no production dependencies or manifest build command."
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Reads session usage and saves the selected workspace for session management."
       }
     ],
     "capabilities": [

@@ -1,0 +1,69 @@
+{
+  "id": "djchen/slash-commands",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/djchen/paseo-slash-commands.git",
+    "commit": "4f2f010f27ac9743df52b10d16308aa0e159b1d8",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/djchen/paseo-slash-commands",
+    "commit": "4f2f010f27ac9743df52b10d16308aa0e159b1d8"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-12T08:04:14Z",
+  "submittedBy": "djchen",
+  "publishedAt": "2026-12-13T20:30:00Z",
+  "reviewedAt": "2026-12-16T08:05:39Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5968",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.2.0 resolves to the pinned commit 4f2f010f27ac9743df52b10d16308aa0e159b1d8."
+      },
+      {
+        "id": "dependencies",
+        "summary": "One runtime dependency, yaml 2.9.1, is fixed in package-lock.json with its npmjs.org URL and SHA-512 integrity; the build is npm ci --omit=dev --ignore-scripts.",
+        "details": "yaml declares no dependencies in the lockfile; other changes are dev-only version bumps."
+      },
+      {
+        "id": "changes",
+        "summary": "Adds an agent-profile import, provider checks, a sample preview and a rewritten command list and front-matter parser; no new network, subprocess or eval use.",
+        "details": "Compared v0.1.0 (0d020b4) with v0.2.0 (4f2f010). Searched server/, client/ and index files for fetch, child_process, eval and env use: none added. server/store.ts and frontmatter.ts keep operating on ~/.config/paseo-commands. client/settings/profiles.ts reads the host's agentProfiles once through config.get. Tests, e2e and screenshot scripts are not part of the installed package."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Command files",
+        "summary": "Reads, creates, renames and deletes Markdown command files in ~/.config/paseo-commands/ on the daemon host.",
+        "details": "server/store.ts uses node:fs under os.homedir()/.config/paseo-commands, limits files to 256 KB, and removes only the file or symlink named in a Settings delete. server/watch.ts watches that folder for changes."
+      },
+      {
+        "id": "cap.agent-control",
+        "label": "Agent settings and messages",
+        "summary": "Registers slash commands in the composer and can switch an agent's provider, model, mode and thinking level when a command has a preset.",
+        "details": "client/register.ts calls addSlashCommand through the Paseo client; client/preset.ts applies paseo-provider, paseo-model, paseo-mode and paseo-thinking from a command file's header."
+      },
+      {
+        "id": "cap.host-config",
+        "label": "Agent profiles",
+        "summary": "Reads the host's saved agent profiles when you choose Fill from agent profiles, to copy a profile's provider, model and mode into a command preset.",
+        "details": "client/settings/profiles.ts calls the Paseo client's config.get and keeps only the preset fields."
+      }
+    ]
+  }
+}

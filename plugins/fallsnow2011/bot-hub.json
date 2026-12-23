@@ -1,0 +1,65 @@
+{
+  "id": "fallsnow2011/bot-hub",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/fallsnow2011/Paseo-bot-hub.git",
+    "commit": "16467aa5d10c3837117570d73ee5493b009e9fd9"
+  },
+  "repository": {
+    "url": "https://github.com/fallsnow2011/Paseo-bot-hub",
+    "commit": "16467aa5d10c3837117570d73ee5493b009e9fd9"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-14T08:10:43Z",
+  "publishedAt": "2026-12-14T08:10:43Z",
+  "reviewedAt": "2026-12-14T08:10:43Z",
+  "submittedBy": "fallsnow2011",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5091",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "client-ui",
+        "summary": "The UI client code was sampled, not read line by line."
+      }
+    ],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the reviewed Git commit on the submitted repository."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step, and no lifecycle scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source, no obfuscation detected."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores Bot data under the Paseo home folder and deletes a Bot's own folder when the user deletes that Bot.",
+        "details": "server/storage.ts resolves PASEO_HOME or ~/.paseo, writes atomically, and calls rm(getBotDir(safeId), { recursive: true }) on Bot removal."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Lists and dispatches agents across the Paseo hosts the user has connected.",
+        "details": "server/host-pool.ts and server/bot-tools.ts use Paseo's host connections; no direct HTTP, subprocess or eval in the plugin source."
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "yunxee/flow",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-flow",
+    "version": "1.8.0",
+    "resolved": "https://registry.npmjs.org/paseo-flow/-/paseo-flow-1.8.0.tgz",
+    "integrity": "sha512-/4Q/m7c5hDbl2EQ2firpy9dbqCLmKQHOROgS3QJPFWeLnM9KbjeraLrgEMENt+xofjw0NFfzhHly8f+INvXu6Q=="
+  },
+  "repository": {
+    "url": "https://github.com/YunXEE/paseo-flow",
+    "commit": "3f4dc4db98e16044f0aa69a637d811d4940b0060"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T08:01:12Z",
+  "submittedBy": "YunXEE",
+  "publishedAt": "2026-12-13T08:01:12Z",
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6710",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The shrinkwrap pins js-base64 with npm integrity and no install hook."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Cross-host workflows",
+        "summary": "Coordinates agents across connected hosts and transfers selected files between them.",
+        "details": "server/flow-exchange.ts checks grants and flow-inputs.ts reads Git blobs with argument arrays."
+      }
+    ]
+  }
+}

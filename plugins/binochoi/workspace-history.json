@@ -1,13 +1,14 @@
 {
   "id": "binochoi/workspace-history",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/binochoi/paseo-workspace-history.git",
-    "commit": "392e12f12fbc091e823def128b746988dda2f69d"
+    "kind": "npm",
+    "package": "paseo-workspace-history",
+    "version": "0.1.2",
+    "resolved": "https://registry.npmjs.org/paseo-workspace-history/-/paseo-workspace-history-0.1.2.tgz",
+    "integrity": "sha512-dVh2FSwg8XlLpRxjp9Jy5LUy1FZSYcDl//GfQ5gIOVpDFg0c3g9v3wIl3g+UfcHjyjzTyCsWkQvSofkxoifDpg=="
   },
   "repository": {
-    "url": "https://github.com/binochoi/paseo-workspace-history",
-    "commit": "392e12f12fbc091e823def128b746988dda2f69d"
+    "url": "https://github.com/binochoi/paseo-workspace-history"
   },
   "categories": [
     "workspaces",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-07T04:03:22Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T04:03:22Z",
-  "reviewedAt": "2026-12-07T04:03:23Z",
+  "reviewedAt": "2026-12-17T11:49:16Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4738",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6165",
     "platforms": [
       "desktop",
       "web"
@@ -29,19 +30,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The registry pins the submitted Git commit."
+        "summary": "The published npm tarball matches its pinned SHA-512 hash."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin requires no preparation or installed dependencies."
+        "summary": "The package has no runtime dependencies or install scripts."
       },
       {
         "id": "obfuscation",
-        "summary": "The client entry and implementation are readable source."
+        "summary": "No obfuscation detected; the client code is readable source."
       },
       {
         "id": "behavior",
-        "summary": "Command and arrow shortcuts reopen workspaces from the current window’s visit history."
+        "summary": "Cmd+Left and Cmd+Right reopen workspaces from the current window's visit history."
       }
     ],
     "capabilities": [
@@ -49,7 +50,7 @@
         "id": "cap.workspace",
         "label": "Workspace access",
         "summary": "Keeps up to 100 visited workspace locations in memory for keyboard navigation.",
-        "details": "client/web.ts reads host and workspace IDs from the current route. client/go.tsx calls navigation.openWorkspace with the selected history entry."
+        "details": "client/web.ts reads host and workspace IDs from the page URL and listens for keydown in the capture phase; client/go.tsx calls navigation.openWorkspace with the chosen entry."
       }
     ]
   }

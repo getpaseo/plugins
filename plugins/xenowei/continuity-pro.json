@@ -1,0 +1,67 @@
+{
+  "id": "xenowei/continuity-pro",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/xenowei/paseo-continuity-pro.git",
+    "commit": "90ecc90ef130a41c531ef089dd19f1722cd32a4d",
+    "tag": "v1.0.3"
+  },
+  "repository": {
+    "url": "https://github.com/xenowei/paseo-continuity-pro",
+    "commit": "90ecc90ef130a41c531ef089dd19f1722cd32a4d"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-14T04:45:06Z",
+  "submittedBy": "xenowei",
+  "publishedAt": "2026-12-15T02:04:37Z",
+  "reviewedAt": "2026-12-23T03:28:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6602",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree contains the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Uses npm ci with a package lock and lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "The composer now uses a shared popover to avoid duplicate controls across panes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.daemon-client",
+        "label": "Local daemon connection",
+        "summary": "Connects to the local Paseo daemon with its local credential to switch an agent's provider or model in place.",
+        "details": "server/native-switch.ts reads paseo.pid and local-credential under PASEO_HOME (default ~/.paseo), optionally PASEO_PASSWORD, and calls switchAgentProvider, setAgentModel, setAgentMode, setAgentThinkingOption and sendAgentMessage on the loopback endpoint."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Writes redacted handoffs and checkpoints under .paseo/continuity-pro/ in the workspace and prunes its own checkpoints older than 7 days.",
+        "details": "server/checkpoint.ts, server/handoff-file.ts and server/storage-guard.ts write inside <cwd>/.paseo/continuity-pro/, refuse symlinked directories, and only delete files starting with '# Checkpoint:'."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent actions",
+        "summary": "Creates new agents for same-model handoffs and optional summaries, and sends /compact to idle sessions when auto-compact is enabled.",
+        "details": "server/failover.ts and server/summarize.ts call workspace.agents.create; auto-compact is off by default."
+      }
+    ]
+  }
+}

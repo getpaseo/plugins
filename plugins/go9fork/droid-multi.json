@@ -1,0 +1,87 @@
+{
+  "id": "go9fork/droid-multi",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/go9fork/paseo-droid-multi.git",
+    "commit": "cea5188343e45af51f7363b6b086a103bced17df",
+    "tag": "v1.2.2"
+  },
+  "repository": {
+    "url": "https://github.com/go9fork/paseo-droid-multi",
+    "commit": "cea5188343e45af51f7363b6b086a103bced17df"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-10T16:15:04Z",
+  "submittedBy": "go9sky",
+  "publishedAt": "2026-12-10T20:16:00Z",
+  "reviewedAt": "2026-12-19T18:04:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6316",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The annotated v1.2.2 tag matches the pinned commit."
+      },
+      {
+        "id": "update-diff",
+        "summary": "The update handles compaction and translates Droid warnings locally."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Locked npm dependencies are unchanged and installation disables lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The build bundles the Droid SDK from locked inputs."
+      },
+      {
+        "id": "network",
+        "summary": "Quota retries use the same Factory endpoint and reject redirects."
+      },
+      {
+        "id": "execution",
+        "summary": "This update adds no subprocesses."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Factory API keys",
+        "summary": "Reads each account's Factory API key from the macOS Keychain, an environment variable, a file, a command you configure, or config.json.",
+        "details": "server/secrets.ts resolves keychain: (/usr/bin/security find-generic-password), env:, file: and cmd: references from your own configuration; keys are sent only to api.factory.ai and to the Droid daemon."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Droid daemons",
+        "summary": "Starts one Droid CLI daemon per API key and stops only the daemons it recorded itself.",
+        "details": "server/provider.ts uses the SDK startDaemon(); server/daemon.ts records PIDs in a 0600 file and lists processes with ps."
+      },
+      {
+        "id": "cap.network",
+        "label": "Factory API",
+        "summary": "Fetches account quota and the email of the account a key belongs to from api.factory.ai.",
+        "details": "server/usage.ts calls /api/billing/limits and server/account-profile.ts calls /api/internal/prem/me with a Bearer token, skipped for custom backends and air-gapped mode."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Paseo config",
+        "summary": "Reads and writes Droid account providers in Paseo's config.json from the settings page.",
+        "details": "server/accounts.ts and server/account-admin.ts read the providers section of config.json under the Paseo home."
+      },
+      {
+        "id": "cap.sessions",
+        "label": "Droid sessions",
+        "summary": "Lists, imports, rewinds and archives the Droid sessions of an account in the current directory.",
+        "details": "server/native-sessions.ts and server/provider.ts call the Droid SDK; a rewind restores or deletes only the files Droid reports through getRewindInfo for that message."
+      }
+    ]
+  }
+}

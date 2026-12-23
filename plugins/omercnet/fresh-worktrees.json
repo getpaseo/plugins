@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-fresh-worktrees",
-    "version": "4.0.2",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-fresh-worktrees/-/paseo-fresh-worktrees-4.0.2.tgz",
-    "integrity": "sha512-Eo+lEeXI647yGzWnaLoThDbo8yAG+FK+ZbcpI64CWl/IOCNHvDsipkDZzavtDjqWs2NTnJCmofQkEW479nSuMQ=="
+    "version": "5.0.2",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-fresh-worktrees/-/paseo-fresh-worktrees-5.0.2.tgz",
+    "integrity": "sha512-MlJTpooDV6DBeT1JKSYTVMFsW/zgICzd3dNqWyUBOloc68jjKiiFH1XFXm35SVzNt+uaB1hWia/dxRmE0WMhWA=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/fresh-worktrees",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "a972b87614cdafe86ae10aa5bb52a21ce34fa397"
   },
   "categories": [
     "git"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-02T20:02:29Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/fresh-worktrees/docs/images/fresh-worktrees-behind.png",
@@ -27,32 +27,29 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4110",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 4.0.2 matches the pinned SHA-512 integrity and the version npm reports."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build scripts."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs only git with argument arrays and no shell; no eval or remote code."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subprocesses",
         "label": "Local git commands",
-        "summary": "Runs git on the daemon host to fetch and fast-forward clean source checkouts before worktrees are created.",
-        "details": "server/fresh-worktrees.ts calls execFile(\"git\", [\"-C\", cwd, ...]) with GIT_TERMINAL_PROMPT=0; it never modifies worktree branches."
+        "summary": "Runs git on the daemon host to fetch, count commits and fast-forward clean source checkouts.",
+        "details": "server/fresh-worktrees.ts calls execFile(\"git\", [\"-C\", cwd, ...args]) with GIT_TERMINAL_PROMPT=0 and no shell; commands are fetch --prune, merge --ff-only, rev-list, config, remote, status and symbolic-ref. It never modifies worktree branches."
       },
       {
         "id": "cap.network",
@@ -60,6 +57,7 @@
         "summary": "Contacts each repository's configured git remote when it fetches.",
         "details": "Network access happens only through git fetch against the repository's own remote."
       }
-    ]
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6580"
   }
 }

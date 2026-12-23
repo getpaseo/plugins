@@ -3,13 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-watch.git",
-    "commit": "bb137e66cd6287cda56a905f8bc3da654efd8b33",
-    "tag": "v0.1.11-store",
+    "commit": "c07a04a699c597b325b13a5ec8407a70a18ad980",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-watch",
-    "commit": "bb137e66cd6287cda56a905f8bc3da654efd8b33"
+    "commit": "c07a04a699c597b325b13a5ec8407a70a18ad980"
   },
   "categories": [
     "orchestration",
@@ -18,11 +17,17 @@
   "submittedAt": "2026-12-06T04:06:46Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-12-06T04:06:46Z",
-  "reviewedAt": "2026-12-07T16:05:21.450Z",
+  "reviewedAt": "2026-12-19T02:01:09Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-queue.png",
+      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-patrol.png"
+    ]
+  },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4825",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6294",
     "platforms": [
       "desktop",
       "web"
@@ -36,7 +41,7 @@
     "passed": [
       {
         "id": "dependencies",
-        "summary": "No runtime packages or preparation commands are declared."
+        "summary": "No runtime packages or preparation commands are declared; the lockfile resolves only to registry.npmjs.org and lists development-only packages."
       },
       {
         "id": "permissions",
@@ -44,11 +49,11 @@
       },
       {
         "id": "integrity",
-        "summary": "The store tag matches the reviewed Git commit and plugin directory."
+        "summary": "Tag v0.1.17-store matches the pinned plugin tree."
       },
       {
         "id": "changes",
-        "summary": "Updates sidebar hiding for the Bot workspace and restores rows when they no longer match."
+        "summary": "Remote permission decisions recheck the pending request before sending."
       }
     ],
     "capabilities": [
@@ -69,17 +74,23 @@
         "details": "plugin/server/media.ts checks allowed paths and attachment identity. Forwarded media requires a user load action."
       },
       {
+        "id": "cap.history",
+        "label": "Bot history files",
+        "summary": "Writes summarized Bot conversation history blocks to a private plugin directory when trimming.",
+        "details": "plugin/server/bot-history.ts creates 0600 files under the plugin history directory with symlink and link-count checks and removes only its own blocks."
+      },
+      {
         "id": "cap.daemon-credential",
         "label": "Local daemon access",
         "summary": "Authenticates to the local daemon before opening a media route to a connected host.",
         "details": "plugin/server/peer-rpc.ts sends the local credential to loopback only. The peer handshake omits it."
+      },
+      {
+        "id": "cap.context",
+        "label": "Conversation recovery",
+        "summary": "Shares retained conversation context with DSH through a token-protected local server.",
+        "details": "server/dsh-instructions.ts binds to 127.0.0.1 and checks the bearer token for each section."
       }
-    ]
-  },
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-queue.png",
-      "https://raw.githubusercontent.com/AngleNaris/paseo-watch/872a7a6500a1a13536b3a7c778bda5cfc4de8243/plugin/assets/preview-patrol.png"
     ]
   }
 }

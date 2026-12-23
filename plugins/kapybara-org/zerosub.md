@@ -6,6 +6,8 @@ The `claude` and/or `codex` CLI must be installed where the daemon runs. Grok, C
 
 ChatGPT Team or Business members can be added separately when Codex returns their email; an unknown member cannot replace an existing managed member or add a duplicate workspace account.
 
+On Linux, **Route Claude providers with their own config folder** lets providers with a separate `CLAUDE_CONFIG_DIR` use account switching. It is off by default. Choose **Sign in for this folder** for each subscription you want to use there. ZeroSub links the provider’s settings and history into separate account folders and keeps each login separate. Removing an account deletes its managed folders and attempts to sign out first. ZeroSub also cleans up those copies if the original folder disappears or no provider uses it for seven days.
+
 ## Switching
 
 Each Claude or Codex agent gets an account button in its message box once a provider has two or more accounts, and `/account <name>` does the same from the keyboard. Automatic switching is on by default: when the CLI reports a usage limit, an idle agent moves to the account with the most room left and a timeline note says so, and a busy agent moves after its turn.
@@ -16,7 +18,7 @@ A Claude conversation moves in place and keeps its history. A Codex thread canno
 
 Automatic switches and resets follow the task’s most recently used tab. Switching is refused while another tab in the task is working or awaiting permission, and the source tab must have stopped. If a handoff cannot be confirmed, the switch stops and identifies the tab to check. Disabling an account leaves its existing ChatGPT threads on it.
 
-With **Spread new agents across accounts** enabled, new ChatGPT agents prefer a weekly reset within one day when every usable account has complete usage less than 30 minutes old and the selected account has at least 20% left in each window. Otherwise the plugin chooses the account with the most room. Existing agents stay on their accounts.
+With **Spread new agents across accounts** enabled, new ChatGPT agents prefer a weekly reset within one day when every usable account has complete usage less than 30 minutes old and the selected account has at least 20% left in each window. Otherwise the plugin chooses the account with the most room. For new Claude agents, an account whose week would otherwise reset mostly unused can win, and the agent's account list says "Week would reset unused". Existing agents stay on their accounts.
 
 **Use ChatGPT credits when a limit is reached** is off by default. Enabling it keeps accounts with prepaid credits eligible after their usage windows fill, so new agents can spend paid credits even while another account has room. A limit actually reported by a stopped turn still applies. The account cards and agent menus show available credits.
 
@@ -30,11 +32,11 @@ In **Accounts**, set a quota maximum for individual usage windows on an account.
 
 ## Other providers and paid accounts
 
-- **Antigravity.** On Linux, install Antigravity CLI 1.5 or newer on the daemon host. Add a sign-in in Accounts through Google's authorization page. Each added account uses a separate home directory and a file-backed sign-in. Tools launched by the agent inherit that home, and existing conversations stay with their original account. ZeroSub reads your personal Google email from the CLI's local sign-in to detect duplicate accounts. For the desktop CLI sign-in, this lookup uses Linux Secret Service via `secret-tool`. Usage is shown for reference and does not switch accounts.
+- **Antigravity.** On Linux, install Antigravity CLI 1.5 or newer on the daemon host. Add a sign-in in Accounts through Google's authorization page. Each added account uses a separate home directory and a file-backed sign-in. Tools launched by the agent inherit that home, and existing conversations stay with their original account. ZeroSub reads your personal Google email from the CLI's local sign-in to detect duplicate accounts. For the desktop CLI sign-in, this lookup uses Linux Secret Service via `secret-tool`. Usage is shown for reference and does not switch accounts. An Antigravity account can instead use a Gemini-compatible gateway: you enter its base URL, an API key and an optional proxy, and ZeroSub passes them to `agy` as environment variables for that account only. The key is stored in the account's own folder and sent only to that gateway; use `https://` for a gateway outside your machine.
 
 - **Grok and Cursor.** Add several Grok or Cursor sign-ins and pick the account each new agent starts on. A conversation stays on the account it started on. ZeroSub does not switch these agents on a limit and does not read Grok or Cursor usage. Cursor accounts work on Linux only.
 - **Pi.** Add Anthropic API keys for Pi agents, each with an optional base URL and an optional proxy. Pi accounts have no usage bars and never switch automatically. Each added Pi account also gets a launcher script, and each added Claude account gets one too, in `~/.pi-config` and `~/.claude-config` (or the folder named by `ZEROSUB_LAUNCHER_DIR` or `ZEROSUB_PI_DIR`), so you can start the CLI on that account in a terminal.
-- **Azure OpenAI and AWS Bedrock.** An Azure OpenAI resource with its API key can be a ChatGPT (Codex) account, and Claude Code on Bedrock can be a Claude account. Bedrock can use the host's AWS credentials, a named profile, or an access key. You are billed per use by Azure or AWS. Turn on **Use paid API accounts when every subscription is out** to let ZeroSub use a paid account instead. Claude can use Bedrock or a key or token for Anthropic’s own endpoint. Custom Claude endpoints are used only when selected. Claude moves back to a subscription when one has room. ZeroSub keeps monthly token counts for paid accounts and uses a price table you can edit.
+- **Azure OpenAI and AWS Bedrock.** An Azure OpenAI resource with its API key can be a ChatGPT (Codex) account, and Claude Code on Bedrock can be a Claude account. Bedrock can use the host's AWS credentials, a named profile, or an access key. You are billed per use by Azure or AWS. Turn on **Use paid API accounts when every subscription is out** to let ZeroSub use a paid account instead. Claude can use Bedrock or a key or token for Anthropic’s own endpoint. Custom Claude endpoints are used only when selected. Claude moves back to a subscription when one has room. A Codex CLI login that is signed in with an OpenAI API key rather than a ChatGPT plan is billed per use, so it is used only as the default or when you pick it. Sessions of a custom provider that runs through `sandbox-run` are not routed to accounts and show no account button. ZeroSub keeps monthly token counts for paid accounts and uses a price table you can edit.
 - **Proxies.** Claude, Pi and API accounts can have their own proxy. To set one for your own CLI login, ZeroSub can edit `~/.claude/settings.json` or Pi's `settings.json`, `auth.json` and `models.json`. It keeps copies of the old files in its backups folder first. A proxy set on Pi's own login is also given to Pi agents as proxy environment variables, and to added Pi accounts that have no proxy of their own, unless a key would cross it over plain `http://`.
 
 ## Access and limits
@@ -58,3 +60,7 @@ API keys and AWS access keys that you enter are stored in the account's own fold
 - Claude usage for an idle account retains its last reading between refreshes; background sign-in renewal covers stale resets and limited accounts, and Anthropic rate-limits the usage endpoint.
 
 *This plugin entry was imported from [paseo.cafe](https://paseo.cafe/plugins/zerosub).*
+
+## API accounts
+
+You can also use an OpenAI API key with Codex. API usage is billed separately from your subscription. For Antigravity API accounts, choose a Gemini-compatible gateway you trust. It receives your key and requests. Use HTTPS to protect them in transit.

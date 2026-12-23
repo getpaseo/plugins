@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-fanframe.git",
-    "commit": "7c24c9164eba63238e7b15ce655691ffe7d5d693"
+    "commit": "13aa552ec63676711362be255dbf1d811a254c5f",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-fanframe",
-    "commit": "7c24c9164eba63238e7b15ce655691ffe7d5d693"
+    "commit": "13aa552ec63676711362be255dbf1d811a254c5f"
   },
   "categories": [
     "themes",
@@ -17,5 +18,60 @@
   "submittedAt": "2026-11-25T02:25:51Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-11-25T02:25:51Z",
-  "reviewedAt": "2026-11-25T02:25:51Z"
+  "reviewedAt": "2026-12-19T06:01:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6298",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The reader is bundled and Playwright is for development only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reader logic is readable JavaScript."
+      },
+      {
+        "id": "changes",
+        "summary": "Chart resize messages must come from the chart frame."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Opens a clicked file or folder with the operating system's default app.",
+        "details": "server/open-file.ts launchDetached() runs xdg-open, open or explorer.exe with the resolved path as a single argument."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads permitted media and saves transfers and sent images on the host.",
+        "details": "server/cross-file.ts, server/cross-image.ts and index.server.ts read and write under PASEO_HOME or the workspace."
+      },
+      {
+        "id": "cap.attachments",
+        "label": "Agent attachments",
+        "summary": "Sends selected attachments to the agent provider.",
+        "details": "server/native-images.ts stages image copies in private upload directories on compatible hosts."
+      },
+      {
+        "id": "cap.charts",
+        "label": "Interactive charts",
+        "summary": "Runs generated chart scripts in a sandboxed frame."
+      }
+    ]
+  }
 }

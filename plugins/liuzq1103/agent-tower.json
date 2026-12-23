@@ -1,0 +1,83 @@
+{
+  "id": "liuzq1103/agent-tower",
+  "artifact": {
+    "kind": "npm",
+    "package": "@liuzq1103/agent-tower",
+    "version": "0.0.7",
+    "resolved": "https://registry.npmjs.org/@liuzq1103/agent-tower/-/agent-tower-0.0.7.tgz",
+    "integrity": "sha512-5hhOSMp/wf0o+FOrKSTwvtpILT3PtylZbRzI+5+syASxDBb1NMjgll4LiCXB8JVrluh6wScoyQKtT842P5Tt9w=="
+  },
+  "repository": {
+    "url": "https://github.com/liuzq1103/agent-tower"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-11T14:08:17Z",
+  "submittedBy": "liuzq1103",
+  "publishedAt": "2026-12-11T14:08:17Z",
+  "reviewedAt": "2026-12-16T18:08:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6044",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm tarball for @liuzq1103/agent-tower 0.0.7 matches the pinned SHA-512 and npm's published integrity."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or lifecycle scripts; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Versions 0.0.4 to 0.0.7 add an inline tool-request review queue and an opt-in auto-resume scheduler for quota-paused agents; both act only on a user click or per-task opt-in and are described in the plugin's overview."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Local and quota-feed requests",
+        "summary": "Reads the Magpie gateway on 127.0.0.1 when enabled and an optional user-configured quota feed URL.",
+        "details": "server/tower-usage.ts getQuotaJson uses GET without credentials or redirects; Magpie is off by default."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Reads agent data",
+        "summary": "Reads projects, agents, permission requests and short timeline excerpts from the Paseo host to draw the dashboard.",
+        "details": "client/ProjectActivity.tsx and client/AgentDashboard.tsx call timeline.refetch for reply previews."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Answers tool requests",
+        "summary": "Lets you allow once or deny a pending tool request from the dashboard.",
+        "details": "shared/tower-review.ts respondOnce rechecks the live request, refuses always-allow options, and calls respondToPermission only after you click Allow or Deny in client/ReviewQueue.tsx."
+      },
+      {
+        "id": "cap.agent-prompts",
+        "label": "Sends a continue message",
+        "summary": "After you opt in for a quota-paused task, sends one continue message to its original session once its quota resets.",
+        "details": "server/tower-resume.ts tick() re-verifies the stopped session and quota before handle.send(prompt); reservations expire after eight days."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Resume reservations",
+        "summary": "Stores reservations in its own plugin data folder and reads agent IDs from the Usage Auto Resume plugin's jobs file to avoid sending a second message.",
+        "details": "server/tower-resume.ts writes plugin-data/agent-tower/resumes.json and reads plugin-data/usage-auto-resume/jobs.json (agentId and state only)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "altiaki257-hue/sync-ctx",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/altiaki257-hue/sync-ctx.git",
+    "commit": "fac9fb5335a22939243c6ab1c39ec63d848de2af",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/altiaki257-hue/sync-ctx",
+    "commit": "fac9fb5335a22939243c6ab1c39ec63d848de2af"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T05:09:16Z",
+  "submittedBy": "altiaki257-hue",
+  "publishedAt": "2026-12-23T05:09:16Z",
+  "reviewedAt": "2026-12-23T05:09:16Z"
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "7757664e7209a7d118baef967c5f70edf7e3d408",
+    "commit": "7c6cbfcdfd02c39eb385e427c223275e4fa31a5b",
     "pluginPath": "plugins/cursor-sdk"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "7757664e7209a7d118baef967c5f70edf7e3d408"
+    "commit": "7c6cbfcdfd02c39eb385e427c223275e4fa31a5b"
   },
   "categories": [
     "providers"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-27T12:01:22Z",
   "submittedBy": "fidelix",
   "publishedAt": "2026-11-27T14:01:42Z",
-  "reviewedAt": "2026-12-18T04:06:56Z",
+  "reviewedAt": "2026-12-23T04:33:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6230",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6809",
     "platforms": [
       "desktop",
       "web",
@@ -31,15 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The listing pins the reviewed Git tree at 7757664e72."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "Locked npm packages install with lifecycle scripts disabled before esbuild bundles the local worker."
-      },
-      {
-        "id": "changes",
-        "summary": "Paseo instructions accompany the first message and the provider now handles cancellation of replayed turns."
+        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled. The worker build bundles local TypeScript with esbuild."
       }
     ],
     "capabilities": [
@@ -66,6 +62,11 @@
         "label": "Local commands",
         "summary": "On macOS Desktop, runs the Cursor SDK in a separate Node worker process.",
         "details": "fork of dist/provider-worker.cjs in server/provider-worker-client.ts."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Code mode",
+        "summary": "Runs model scripts in a QuickJS worker with access to connected MCP tools."
       }
     ]
   }

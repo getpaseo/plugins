@@ -1,0 +1,29 @@
+{
+  "id": "z-xiaoxu/paseo-host-monitor",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/z-xiaoxu/paseo-host-monitor.git",
+    "commit": "10ed3f45e3f243183e5a155a100af0c337348f8d"
+  },
+  "repository": {
+    "url": "https://github.com/z-xiaoxu/paseo-host-monitor",
+    "commit": "10ed3f45e3f243183e5a155a100af0c337348f8d"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T08:26:59Z",
+  "submittedBy": "z-xiaoxu",
+  "publishedAt": "2026-12-23T10:04:30Z",
+  "listing": {
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/z-xiaoxu/paseo-host-monitor/10ed3f45e3f243183e5a155a100af0c337348f8d/assets/dashboard.png"
+        ]
+      }
+    }
+  },
+  "reviewedAt": "2026-12-23T10:04:30Z"
+}

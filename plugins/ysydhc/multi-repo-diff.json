@@ -1,0 +1,21 @@
+{
+  "id": "ysydhc/multi-repo-diff",
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-21T11:55:40Z",
+  "submittedBy": "ysydhc",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ysydhc/multi-repo-diff.git",
+    "commit": "46d216726012e140027568f34078af305bfd227f",
+    "tag": "v0.1.0",
+    "pluginPath": "adapters/paseo"
+  },
+  "repository": {
+    "url": "https://github.com/ysydhc/multi-repo-diff",
+    "commit": "46d216726012e140027568f34078af305bfd227f"
+  },
+  "reviewedAt": "2026-12-23T03:58:46Z"
+}

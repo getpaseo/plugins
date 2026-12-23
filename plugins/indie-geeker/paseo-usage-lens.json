@@ -1,0 +1,55 @@
+{
+  "id": "indie-geeker/paseo-usage-lens",
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-22T08:15:16Z",
+  "submittedBy": "indie-geeker",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/indie-geeker/paseo-usage-lens.git",
+    "commit": "d4044bbc8f482d7fdb2bd5277a6b72874b8474ed",
+    "tag": "v0.2.2"
+  },
+  "repository": {
+    "url": "https://github.com/indie-geeker/paseo-usage-lens",
+    "commit": "d4044bbc8f482d7fdb2bd5277a6b72874b8474ed"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Usage data",
+        "summary": "Reads local provider logs and Paseo data and runs Paseo usage commands for quotas."
+      },
+      {
+        "id": "cap.network",
+        "label": "Model prices",
+        "summary": "Optionally downloads public LiteLLM pricing from GitHub."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6782",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T04:22:49Z"
+}

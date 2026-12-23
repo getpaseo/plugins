@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-project-memory.git",
-    "commit": "8045bebc2173baaa9aa6ca32284c911b41b8141f",
-    "tag": "v2.0.0"
+    "commit": "c5c5573799f69152425a8a4cc25099ccfd0cbd86",
+    "tag": "v2.1.0"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-project-memory",
-    "commit": "8045bebc2173baaa9aa6ca32284c911b41b8141f"
+    "commit": "c5c5573799f69152425a8a4cc25099ccfd0cbd86"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-30T18:08:07Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-11-30T22:03:40Z",
-  "reviewedAt": "2026-12-23T03:00:30Z",
+  "reviewedAt": "2026-12-23T12:03:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6546",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6921",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,18 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "The reviewed source is readable."
+        "id": "installation",
+        "summary": "No plugin build command is declared."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.files",
+        "id": "cap.memory",
         "label": "Project memory",
-        "summary": "Reads and writes project notes and shares selected context with new agent sessions.",
-        "details": "The server stores notes, watches group changes and reads session history for refreshes."
+        "summary": "Reads and updates project notes and can disable native Claude or Codex memory for new sessions."
       }
     ]
   }

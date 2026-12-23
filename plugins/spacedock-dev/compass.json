@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/spacedock-dev/paseo-plugins.git",
-    "commit": "61adef8fb388f85930cf833c78e827d3a947fc4b",
-    "tag": "compass-v0.1.4",
+    "commit": "f6052df7a9ef6e4c7641272c81517df7a238529c",
+    "tag": "compass-v0.1.6",
     "pluginPath": "compass"
   },
   "repository": {
     "url": "https://github.com/spacedock-dev/paseo-plugins",
-    "commit": "61adef8fb388f85930cf833c78e827d3a947fc4b"
+    "commit": "f6052df7a9ef6e4c7641272c81517df7a238529c"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T02:01:36Z",
   "submittedBy": "gcko",
   "publishedAt": "2026-12-14T02:01:36Z",
-  "reviewedAt": "2026-12-19T16:01:13Z",
+  "reviewedAt": "2026-12-23T03:28:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6310",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6598",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to Git commit 61adef8fb388f85930cf833c78e827d3a947fc4b, which the tag compass-v0.1.4 resolves to."
+        "summary": "The pinned Git tree contains the manifest and entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source, no bundled or obfuscated code."
+        "id": "dependencies",
+        "summary": "No plugin install or build command is required."
       },
       {
-        "id": "install",
-        "summary": "No install or build step, and the lockfile resolves only to the npm registry with integrity hashes."
+        "id": "changes",
+        "summary": "Compass checks the session binding and evidence revision before applying a correction."
       }
     ],
     "capabilities": [

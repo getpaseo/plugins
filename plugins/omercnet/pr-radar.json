@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-pr-radar",
-    "version": "4.0.1",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-pr-radar/-/paseo-pr-radar-4.0.1.tgz",
-    "integrity": "sha512-hdW6zeJTA+2B2Z1MHihJqF00j2AW9K6vXAYi3DeLaP8UlwE6sPkTwhLQTcM+OuZIa7JnOKK2pXSdRUKToHx8dQ=="
+    "version": "4.1.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-pr-radar/-/paseo-pr-radar-4.1.0.tgz",
+    "integrity": "sha512-pUjCKDxxK/CLBqHh8RmbS+TAK/Q7qqAT/ckCFHp9L+0imkRN+Vi5+2uzZh0moEFHoDJZ4pkJTZFFOHmaRMv3fA=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/pr-radar",
-    "commit": "c5195682c128b87c49148bb157c365bfaad88332"
+    "commit": "7dba2d6e1742811a62e0ef3124fc86d9cd3e5471"
   },
   "categories": [
     "git"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-23T03:18:47Z",
+  "reviewedAt": "2026-12-23T14:03:58Z",
   "listing": {
     "name": "PR Radar",
     "media": [
@@ -26,29 +26,24 @@
     ]
   },
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6581",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6939",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "inspection-scope",
-        "summary": "Compared with the previous release, the changed files were read and the rest was checked with targeted searches, not line by line."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm archive against its published SHA-512 digest."
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
       },
       {
-        "id": "obfuscation",
-        "summary": "The reviewed source is readable."
+        "id": "changes",
+        "summary": "The optional Paseo checkout mode verifies repository and PR head before marking new workspaces for reuse."
       }
     ],
     "capabilities": [
@@ -73,6 +68,11 @@
         "id": "cap.filesystem",
         "label": "Seen state",
         "summary": "Remembers each pull request's last-seen state in a private file on the daemon host."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace creation",
+        "summary": "The optional Paseo checkout mode verifies repository and PR head before marking new workspaces for reuse."
       }
     ]
   }

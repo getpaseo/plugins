@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-project-artifacts.git",
-    "commit": "26035e19cf53f7039edb474a382ba341d16cc967"
+    "commit": "8257d7b0cc58ebfcfe4717ab01e9d9d5a1642bc0"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-project-artifacts",
-    "commit": "26035e19cf53f7039edb474a382ba341d16cc967"
+    "commit": "8257d7b0cc58ebfcfe4717ab01e9d9d5a1642bc0"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-30T18:08:23Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-12-01T00:02:11Z",
-  "reviewedAt": "2026-12-23T03:08:43Z",
+  "reviewedAt": "2026-12-23T14:03:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6566",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6930",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the pinned Git commit."
       },
       {
-        "id": "obfuscation",
-        "summary": "The reviewed source is readable."
+        "id": "changes",
+        "summary": "Agent removal requests require approval and move project artifacts into recoverable storage for 30 days."
       }
     ],
     "capabilities": [
@@ -48,6 +48,11 @@
         "id": "cap.chat",
         "label": "Chat attachments",
         "summary": "Adds a reference or a text snapshot to your draft, which goes to the selected provider when you send the message."
+      },
+      {
+        "id": "cap.removal",
+        "label": "Recently removed",
+        "summary": "Agent removal requests require approval and move project artifacts into recoverable storage for 30 days."
       }
     ]
   }

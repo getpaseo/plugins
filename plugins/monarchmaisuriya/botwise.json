@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/botwise-paseo-plugin.git",
-    "commit": "e23e495c48bc61f36cea880236dcf890a7862ae9",
-    "tag": "v2.26.0"
+    "commit": "2a49390b44cbb245514f19fe4ac53b0200ef9507",
+    "tag": "v0.29.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/botwise-paseo-plugin",
-    "commit": "e23e495c48bc61f36cea880236dcf890a7862ae9"
+    "commit": "2a49390b44cbb245514f19fe4ac53b0200ef9507"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-17T20:15:00Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6212",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6870",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.26.0 resolves to the pinned commit e23e495 on the author repository."
+        "summary": "The submitted Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "package.json and the lockfile change only the version; dependencies, install scripts and resolved sources are unchanged from v2.23.0."
+        "summary": "The manifest requests no install or build commands."
       },
       {
-        "id": "changes",
-        "summary": "Adds worker modes, remembered shell approvals, follow-ups, interval schedules, local webhooks, memory files, per-bot MCP tools, question cards and chat pin/rename; each is disclosed and owner-controlled.",
-        "details": "Compared v2.23.0 and v2.26.0 (git trees). New server files read: webhooks.ts (127.0.0.1:47821 only, started only when a webhook exists, POST /hooks/<id>/<48-hex secret>, constant-time compare, 10 calls/min, 256 KB limit, body wrapped as data, not for Home Chat runs), approvals.ts (rules match exact command, tool, whole input and folder; owner-started app chats only; secret-looking commands refused), mcp-servers.ts (mcp.json mode 0600, servers attached only to owner-started chats and their workers, imports from ~/.claude.json, Claude Desktop and ~/.cursor/mcp.json are read-only and start disabled, credentials redacted in the UI), providers.ts (worker Fast mode picks the provider's auto mode if the host lists it). No new child_process, fetch, eval or environment reads were added."
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
       }
     ],
     "capabilities": [
@@ -116,6 +115,11 @@
         "label": "Remembered approvals",
         "summary": "Auto-allows a shell command you chose Always allow for, only when the command, tool input and folder are identical, in chats you started.",
         "details": "server/approvals.ts; stored in approvals.json mode 0600."
+      },
+      {
+        "id": "cap.slack-controls",
+        "label": "Slack controls",
+        "summary": "Sends private replies and checks Slack owner identity for interactive permission decisions."
       }
     ]
   }

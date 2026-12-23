@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xenowei/paseo-continuity-pro.git",
-    "commit": "5f52d53e05b978bbae6a024a652862f6d19a2b8a",
-    "tag": "v1.0.1"
+    "commit": "90ecc90ef130a41c531ef089dd19f1722cd32a4d",
+    "tag": "v1.0.3"
   },
   "repository": {
     "url": "https://github.com/xenowei/paseo-continuity-pro",
-    "commit": "5f52d53e05b978bbae6a024a652862f6d19a2b8a"
+    "commit": "90ecc90ef130a41c531ef089dd19f1722cd32a4d"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-14T04:45:06Z",
   "submittedBy": "xenowei",
   "publishedAt": "2026-12-15T02:04:37Z",
-  "reviewedAt": "2026-12-15T12:08:11Z",
+  "reviewedAt": "2026-12-23T03:28:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5759",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6602",
     "platforms": [
       "desktop",
       "web",
@@ -32,27 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.0.1 resolves to the pinned commit 5f52d53."
+        "summary": "The pinned Git tree contains the manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The only runtime dependency is still @getpaseo/client 0.21.1, fixed by package-lock.json with npm registry sources and integrity hashes, and the update changes only the version fields in package.json and package-lock.json."
+        "summary": "Uses npm ci with a package lock and lifecycle scripts disabled."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs no subprocesses and evaluates no generated or remote code."
-      },
-      {
-        "id": "network",
-        "summary": "Makes no requests of its own, it connects only to the local Paseo daemon."
-      },
-      {
-        "id": "update-diff",
-        "summary": "The v1.0.0 to v1.0.1 diff maps opencode-go/* models to Paseo's opencode-go usage report in shared/usage.ts, adds tests, and updates documentation and translations, with no new network, filesystem or execution code."
+        "id": "changes",
+        "summary": "The composer now uses a shared popover to avoid duplicate controls across panes."
       }
     ],
     "capabilities": [

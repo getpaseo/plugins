@@ -1,0 +1,71 @@
+{
+  "id": "iolmoapp/vocally",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/vocally.git",
+    "commit": "459273404a418bad461a40e8e081d7e821079e54",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/vocally",
+    "commit": "459273404a418bad461a40e8e081d7e821079e54"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "submittedAt": "2026-12-17T23:23:26Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-18T04:12:37Z",
+  "reviewedAt": "2026-12-18T04:12:37Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6241",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pin matches the v1.0.0 tag."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Uses installed speech tools without downloading models or installing packages."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The speech and interface code is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.microphone",
+        "label": "Microphone",
+        "summary": "Captures speech for dictation when you activate the composer microphone."
+      },
+      {
+        "id": "cap.network",
+        "label": "Speech services",
+        "summary": "With a remote voice provider, sends dictated audio or reply text to the configured endpoint using your API key.",
+        "details": "server/stt.ts and server/tts.ts use bearer authentication. Pressing Read Aloud starts processing the first chunk. Hover prefetch is local only."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Voice settings and audio",
+        "summary": "Reads voice configuration and local speech models and uses temporary files to decode mobile recordings."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Audio conversion",
+        "summary": "Runs afconvert or ffmpeg for local decoding of mobile audio.",
+        "details": "server/stt.ts uses execFile with separate arguments and generated temporary paths."
+      }
+    ]
+  }
+}

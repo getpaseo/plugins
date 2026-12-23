@@ -20,7 +20,10 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Never cancel an in-progress build/deploy: during merge bursts, cancelling
+  # ~14-minute builds back-to-back starves Pages deploys, whereas `false` lets
+  # the active run finish while GitHub Actions coalesces queued runs to the latest.
+  cancel-in-progress: false
 
 jobs:
   build:

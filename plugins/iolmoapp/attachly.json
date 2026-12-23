@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "72e4fce7e1f6025d1633439215297722c0102b8f",
-    "tag": "v0.3.0"
+    "commit": "0c5f6ef51a84b4ee0ce58fd205b6e7604b042a82",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "72e4fce7e1f6025d1633439215297722c0102b8f"
+    "commit": "0c5f6ef51a84b4ee0ce58fd205b6e7604b042a82"
   },
   "categories": [
     "utils",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-17T14:08:18Z",
+  "reviewedAt": "2026-12-23T04:08:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6185",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6744",
     "platforms": [
       "desktop",
       "web"
@@ -31,31 +31,18 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins the exact reviewed Git commit 72e4fce7e1f6; tag v0.3.0 resolves to it."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no build or install step; the lockfile lists development-only packages from registry.npmjs.org."
-      },
-      {
-        "id": "network",
-        "summary": "No network requests, subprocesses, eval or dynamic imports in the plugin code."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "v0.2.1 to v0.3.0 adds numbered @quote-N references, reversed @ list order and recovery of folder and quote chips for sent and forked messages through a read-only read of Paseo's timeline database.",
-        "details": "Diffed both trees. server/message-attachments.ts opens $PASEO_HOME/paseo.db with node:sqlite readOnly, selects one agent's user_message rows, and calls statSync on folder paths; client files, shared/mentions.ts, contracts and docs otherwise change local UI logic."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.ui",
         "label": "Composer and Files tab changes",
-        "summary": "Replaces the composer @ suggestions with inline attachment pills, and adds Add to chat for selected message text and for folders in the Files tab.",
+        "summary": "Adds attachment suggestions and lets you drag file links from assistant messages into the composer.",
         "details": "client/controller.tsx wraps react/jsx-runtime jsx/jsxs and swaps in its own components when it recognises the composer autocomplete, file explorer rows, context menu and attachment label props; unmatched elements pass through unchanged and the wrapper is removed on unload. shared/composer-fiber.ts walks React fiber props to find the live composer attachment setter; client/selection-quote.ts adds a floating button on text selection."
       },
       {

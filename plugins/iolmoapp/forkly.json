@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "3d104d5652bb8fa18abc4c9756b7be2c746738d8"
+    "commit": "8d7596f4f118b7c7d2d6bf74a0c1916c8edf67b3"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "3d104d5652bb8fa18abc4c9756b7be2c746738d8"
+    "commit": "8d7596f4f118b7c7d2d6bf74a0c1916c8edf67b3"
   },
   "categories": [
     "orchestration",
@@ -16,48 +16,30 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-17T20:02:38Z",
+  "reviewedAt": "2026-12-23T04:43:35Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6204",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6830",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "opencode-no-backup",
-        "summary": "Context Start on an OpenCode chat deletes its stored messages in OpenCode's local database without the one-time backup that the other providers get.",
-        "details": "server/forkers.ts resetProviderSessionToEmpty deletes session_part/session_message rows (or part/message on v1) for the session; findPreResetBackup returns undefined for opencode. It only runs after the user selects Context Start."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 3d104d5 is the commit the author named in the update issue, is the current main of the declared remote and is the commit tag v1.4.4 points to."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
         "id": "dependencies",
-        "summary": "The only production dependency is @getpaseo/client; the lockfile changes only the version and installation runs with --ignore-scripts."
+        "summary": "The locked npm install omits development packages and disables lifecycle scripts."
       },
       {
-        "id": "network",
-        "summary": "No external network requests; usage cards read the local Paseo daemon and OpenCode calls go only to the loopback OpenCode service."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no minified or generated code."
-      },
-      {
-        "id": "execution",
-        "summary": "No eval, child processes or remote code."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with the listed 808559b (v1.4.3), the changes add the fork.context_window and fork.refresh_usage RPCs, a read-only Context Window and usage card, zero-padded clock times and version and docs; the lockfile changes only the version."
+        "id": "changes",
+        "summary": "Reads archived turn metrics and updates local session settings to restore context and display cache timing."
       }
     ],
     "capabilities": [
@@ -107,7 +89,7 @@
         "id": "cap.context-start",
         "label": "Pinned Context Start",
         "summary": "When you pick Context Start on a message, it backs up and then empties the chat's saved provider session so the model sees only context from that message on.",
-        "details": "server/context-window.ts applyContextWindow cancels a running agent, calls resetProviderSessionToEmpty (server/forkers.ts: Antigravity DELETE from conversation tables, Pi/Codex truncate JSONL, Claude empties transcript, OpenCode deletes message rows), then daemon.refreshAgent. A one-time copy goes to $PASEO_HOME/plugin-data/forkly/backups/ for all but OpenCode; state is in plugin-data/forkly/context-state.json. An agent.open.before hook appends the scoped transcript to appendSystemPrompt and agent.turn.after strips the switch summary."
+        "details": "server/forkers.ts saves a one-time backup under the plugin data directory for all five providers. For OpenCode it writes and renames a private JSON snapshot before deleting session rows."
       },
       {
         "id": "cap.agent-metadata",
@@ -119,7 +101,7 @@
         "id": "cap.turn-stats",
         "label": "Reads provider history for Turn stats",
         "summary": "Reads the saved history of Antigravity, Codex, Claude Code, OpenCode and Pi chats, read-only, to show per-turn stats and a Context Window and usage card.",
-        "details": "server/turn-metrics.ts opens ~/.gemini/antigravity-cli/conversations/<session>.db and the OpenCode database (XDG_DATA_HOME or ~/.local/share/opencode/opencode.db) with node:sqlite readOnly, and reads Codex, Claude Code and Pi session JSONL files and Context Start backups with readFile. It makes no network requests and writes nothing. As of 1.4.4 it also reads ~/.pi/agent/models.json and ~/.config/opencode/opencode.json (read-only) for model context limits, and asks the local Paseo daemon (listUsageReports) for subscription usage to display."
+        "details": "server/turn-metrics.ts reads provider histories and backups, local model settings including Codex config.toml and usage reports from the local daemon."
       }
     ]
   }

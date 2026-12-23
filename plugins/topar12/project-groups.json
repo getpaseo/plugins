@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "5aeca200d820d774a21f87c716d1f737a980fc26",
-    "tag": "v1.9.1"
+    "commit": "89076821bde877dbcb61da396e33b435bfcb087f",
+    "tag": "v1.11.2"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "5aeca200d820d774a21f87c716d1f737a980fc26"
+    "commit": "89076821bde877dbcb61da396e33b435bfcb087f"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-17T16:20:00Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6187",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6586",
     "platforms": [
       "desktop",
       "web",
@@ -33,23 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v1.9.1 tag resolves to the pinned commit 5aeca20 on the declared remote."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The plugin has no install or build step; all dependencies are development-only and fixed by package-lock.json."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "v1.9.0 to v1.9.1 adds an optional GitHub pull request link and check status under workspace rows, read from the Paseo workspace list; no new network destinations, subprocesses or dependencies."
-      },
-      {
-        "id": "execution",
-        "summary": "No subprocesses, eval or remote code."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [
@@ -62,8 +50,8 @@
       {
         "id": "cap.plugin-settings",
         "label": "Plugin settings",
-        "summary": "Stores your groups, colors and icons in its own plugin settings on the daemon.",
-        "details": "shared/settings.ts registers the groups and decorations settings documents; appearance and folding are stored per device."
+        "summary": "Stores groups, workspace order, colors and icons in plugin settings on the host.",
+        "details": "shared/settings.ts defines a separate workspace-order document keyed by project. Appearance and folding are stored per device."
       },
       {
         "id": "cap.codex-state",
@@ -82,6 +70,12 @@
         "label": "Pull request status",
         "summary": "Reads the pull request and check status Paseo already found for each branch from the workspace list and shows it under workspace rows, on by default.",
         "details": "client/pull-requests.ts calls client.workspaces.list() for each connected host once a minute and accepts only canonical https://github.com/<owner>/<repo>/pull/<n> links; it makes no GitHub requests and needs no token. Turn off in Show → Pull requests."
+      },
+      {
+        "id": "cap.folders",
+        "label": "Project folders",
+        "summary": "Searches for folders on the plugin host and adds or creates a project folder on request.",
+        "details": "server/remove-project.ts lists directories for typed paths and uses the local daemon for folder suggestions, project addition and confirmed creation."
       }
     ]
   }

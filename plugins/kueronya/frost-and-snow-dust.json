@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-09T14:08:43Z",
   "submittedBy": "kueronya",
   "publishedAt": "2026-12-09T14:08:43Z",
-  "reviewedAt": "2026-12-15T02:20:00Z",
+  "reviewedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5596",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6486",
     "platforms": [
       "desktop",
       "web"
@@ -28,19 +28,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit acc5061 exists on the remote and descends from the previous pin cb1e9c1."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The lockfile is unchanged and the packages are development-only; no install scripts run for users."
+        "summary": "No dependency installation or build step is required."
       },
       {
-        "id": "obfuscation",
-        "summary": "The plugin ships readable TypeScript."
-      },
-      {
-        "id": "changes",
-        "summary": "Only the manifest description and the first paragraph of OVERVIEW.md changed; no code, dependency or asset changes."
+        "id": "scope",
+        "summary": "Only the gallery cover and media order changed."
       }
     ],
     "capabilities": [

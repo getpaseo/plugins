@@ -1,0 +1,54 @@
+{
+  "id": "fidelix/fdx-noter",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-22T11:37:21Z",
+  "submittedBy": "fidelix",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/fidelix/paseo-plugins.git",
+    "commit": "9671f56d11c3ef47c5c2ff5217d15e22f518e395",
+    "pluginPath": "plugins/fdx-noter"
+  },
+  "repository": {
+    "url": "https://github.com/fidelix/paseo-plugins",
+    "commit": "9671f56d11c3ef47c5c2ff5217d15e22f518e395"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Voice notes",
+        "summary": "Sends dictated audio with the configured speech service credentials to its transcription endpoint."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Notes and images",
+        "summary": "Reads conversation history for selection and saves pasted images in temporary host files."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6806",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T04:33:20Z"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "akikuno/hueframe",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-hueframe",
+    "version": "0.3.2",
+    "resolved": "https://registry.npmjs.org/paseo-hueframe/-/paseo-hueframe-0.3.2.tgz",
+    "integrity": "sha512-nsYW0AneMWJxIpZobNABlNOj6aHBwDgmzTWZZHpe30+wkDDIHaNB0QxLvqXC4hxM5NMWvzgCbsNs7CLqm28hBA=="
+  },
+  "repository": {
+    "url": "https://github.com/akikuno/paseo-hueframe",
+    "commit": "91674df354b8b5a6af58d34e58c94de11e6f6501"
+  },
+  "categories": [
+    "themes",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-23T02:53:28Z",
+  "submittedBy": "akikuno",
+  "publishedAt": "2026-12-23T02:53:28Z",
+  "reviewedAt": "2026-12-23T02:53:28Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6505",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm SHA-512."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.window-colors",
+        "label": "Window colors",
+        "summary": "Stores color preferences in the browser and imports existing Paseo Peacock colors once.",
+        "details": "client/hueframe.js reads matching localStorage keys and draws a border or stripe."
+      }
+    ]
+  }
+}

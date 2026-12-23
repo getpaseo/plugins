@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wxblue/paseo-workspace-sidebar.git",
-    "commit": "f89ea5ad1d0d15b40673b00075ef6c6fdcee6451",
-    "tag": "v0.2.0"
+    "commit": "ab9a8d7c20d80c10beb69347646e77f7ba10d275",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/wxblue/paseo-workspace-sidebar",
-    "commit": "f89ea5ad1d0d15b40673b00075ef6c6fdcee6451"
+    "commit": "ab9a8d7c20d80c10beb69347646e77f7ba10d275"
   },
   "categories": [
     "sidebar"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-15T11:26:20Z",
   "submittedBy": "wxblue",
   "publishedAt": "2026-12-15T16:04:06Z",
-  "reviewedAt": "2026-12-17T04:02:49Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6086",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6863",
     "platforms": [
       "desktop",
       "web",
@@ -31,19 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.0 resolves to the pinned commit f89ea5a."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with v0.1.1: adds label management, multi-select archiving, project removal and background AI rename; install steps gain one runtime dependency."
+        "summary": "The submitted Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "The install step is npm ci --omit=dev --ignore-scripts with a lockfile; the one runtime dependency @getpaseo/client 0.20.0 and its transitive packages resolve from registry.npmjs.org with integrity hashes, and the packages with install scripts are development-only."
+        "summary": "Production dependencies use npm registry URLs and SHA-512 pins with lifecycle scripts disabled."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain readable TypeScript source; no obfuscation detected."
+        "summary": "The reviewed TypeScript is readable."
       }
     ],
     "capabilities": [
@@ -64,6 +60,11 @@
         "label": "Local commands",
         "summary": "Runs the Paseo CLI on the daemon host to save session titles and to remove a project after you confirm.",
         "details": "server/titles.ts and server/projects.ts call execCommand(\"paseo\", [...]) without a shell; project removal rechecks project identity, workspace and session membership first."
+      },
+      {
+        "id": "cap.daemon-access",
+        "label": "Daemon access",
+        "summary": "Reads labels over local daemon connections and sorts workspace activity on the device."
       }
     ]
   }

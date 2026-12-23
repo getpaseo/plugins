@@ -1,0 +1,52 @@
+{
+  "id": "6c696e68/pin-tabs",
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T04:13:19Z",
+  "submittedBy": "6c696e68",
+  "publishedAt": "2026-12-23T04:52:29Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/6c696e68/paseo-pin-tabs.git",
+    "commit": "1971f3f5ff907350c20beb874a0fe29dcfb84422",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/6c696e68/paseo-pin-tabs",
+    "commit": "1971f3f5ff907350c20beb874a0fe29dcfb84422"
+  },
+  "reviewedAt": "2026-12-23T04:52:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6874",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The submitted Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-tabs",
+        "label": "Workspace tabs",
+        "summary": "Stores pins in workspace metadata and lets users close other tabs in a pane."
+      }
+    ]
+  }
+}

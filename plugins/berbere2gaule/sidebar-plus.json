@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "bf41b2e3e177d91e87ef62bbace0e052e0a50cab"
+    "commit": "1a6140e882577e1421431ed8a6c802219d03ba2f"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "bf41b2e3e177d91e87ef62bbace0e052e0a50cab"
+    "commit": "1a6140e882577e1421431ed8a6c802219d03ba2f"
   },
   "categories": [
     "sidebar"
@@ -32,6 +32,10 @@
       {
         "id": "dependencies",
         "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Session filters and sorting use workspace data already available in the client."
       }
     ],
     "capabilities": [
@@ -47,8 +51,8 @@
         "summary": "Stores sidebar preferences on this device and shares host colors and icons with other client plugins."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6992"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7000"
   },
-  "reviewedAt": "2026-12-23T20:02:32Z",
+  "reviewedAt": "2026-12-23T22:01:57Z",
   "publishedAt": "2026-12-23T20:02:32Z"
 }

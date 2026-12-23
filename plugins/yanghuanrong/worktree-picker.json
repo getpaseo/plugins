@@ -1,0 +1,50 @@
+{
+  "id": "yanghuanrong/worktree-picker",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/yanghuanrong/worktree-picker.git",
+    "commit": "7ccf3e9c99e38b65ada044998744ce81173f0f31"
+  },
+  "repository": {
+    "url": "https://github.com/yanghuanrong/worktree-picker",
+    "commit": "7ccf3e9c99e38b65ada044998744ce81173f0f31"
+  },
+  "categories": [
+    "workspaces",
+    "git"
+  ],
+  "submittedAt": "2026-12-18T10:01:46Z",
+  "submittedBy": "yanghuanrong",
+  "publishedAt": "2026-12-19T20:03:08Z",
+  "reviewedAt": "2026-12-19T20:03:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6326",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and both plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Only development dependencies are declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local Git commands",
+        "summary": "Reads recent branch names on the selected host to warn about name conflicts.",
+        "details": "server/git.ts uses git for-each-ref and symbolic-ref with separate arguments and returns up to 300 names. Paseo handles worktree creation."
+      }
+    ]
+  }
+}

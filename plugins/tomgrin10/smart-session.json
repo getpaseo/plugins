@@ -17,9 +17,57 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-22T22:11:58Z",
+  "reviewedAt": "2026-12-23T04:43:47Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6841",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Reads session usage and saves the selected workspace for session management."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local session data",
+        "summary": "Reads Claude session and usage data and writes per-session checkpoints and hook settings."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Session actions",
+        "summary": "Uses the Paseo daemon to compact sessions and carry out configured Session Guard actions."
+      },
+      {
+        "id": "cap.network",
+        "label": "Provider usage",
+        "summary": "Uses the configured Claude credentials to check plan usage with Anthropic."
+      },
+      {
+        "id": "cap.plugin-rpc",
+        "label": "Follow-up alerts",
+        "summary": "Shares the IDs of sessions that need manual attention with Follow-up through the daemon."
+      }
+    ]
   }
 }

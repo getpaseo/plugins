@@ -17,5 +17,55 @@
   "submittedAt": "2026-11-25T14:05:07Z",
   "submittedBy": "Fu021",
   "publishedAt": "2026-11-25T16:02:43Z",
-  "reviewedAt": "2026-12-23T12:28:49Z"
+  "reviewedAt": "2026-12-23T14:03:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6932",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Claude goal tracking reads stop hook summaries from the transcript to show blocked goals and elapsed time."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Codex goal data",
+        "summary": "Reads the local Codex goal database, current Claude Code transcript, and Antigravity conversation timeline."
+      },
+      {
+        "id": "cap.network",
+        "label": "OpenCode server",
+        "summary": "Reads and applies goal changes through the explicitly configured OpenCode server."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Offers a Paseo MCP tool to manage the current session’s goal and stores unfinished objectives for provider handoff."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Codex app server",
+        "summary": "Starts the configured Codex executable to transfer a paused or blocked goal into an empty Codex session.",
+        "details": "server/codex-handoff.ts starts the app server with configured provider arguments and environment and passes goal text as JSON over stdin."
+      },
+      {
+        "id": "cap.transcripts",
+        "label": "Claude transcripts",
+        "summary": "Claude goal tracking reads stop hook summaries from the transcript to show blocked goals and elapsed time."
+      }
+    ]
+  }
 }

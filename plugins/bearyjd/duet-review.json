@@ -1,0 +1,55 @@
+{
+  "id": "bearyjd/duet-review",
+  "categories": [
+    "orchestration"
+  ],
+  "submittedBy": "bearyjd",
+  "submittedAt": "2026-12-21T04:20:57Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/bearyjd/duet-approvals.git",
+    "commit": "a2dd518cafd4a1056d41b38b9b9eded7fcc39b20"
+  },
+  "repository": {
+    "url": "https://github.com/bearyjd/duet-approvals",
+    "commit": "a2dd518cafd4a1056d41b38b9b9eded7fcc39b20"
+  },
+  "reviewedAt": "2026-12-23T03:28:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6619",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree contains the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No plugin install or build command is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Approval checks the request digest, expiry and target before sending or creating an agent."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local requests",
+        "summary": "Reads pending Duet proposals and writes decisions and an audit log."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent prompts",
+        "summary": "After approval, sends the reviewed prompt to an agent or creates a Claude Sonnet agent."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:28:49Z"
+}

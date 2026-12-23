@@ -4,7 +4,7 @@
     "workspaces",
     "extras"
   ],
-  "submittedAt": "2026-12-22T10:15:47Z",
+  "submittedAt": "2026-12-12T08:14:45Z",
   "submittedBy": "semisemil",
   "artifact": {
     "kind": "git",
@@ -28,9 +28,22 @@
     "notes": [],
     "capabilities": [
       {
-        "id": "cap.filesystem",
-        "label": "Interactive content",
-        "summary": "Reads chat turns and saves interactive panels and their state under Paseo’s home directory."
+        "id": "cap.files",
+        "label": "Pane data",
+        "summary": "Stores its work panes and form drafts as JSON files in its own folder under the Paseo home.",
+        "details": "server/repository.ts and server/projection.ts write atomically to PASEO_HOME/interactive-ui-data."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tools",
+        "summary": "Gives agents render and read tools, and delivers form answers to the agent.",
+        "details": "server/session.ts and index.server.ts use Paseo agent and timeline APIs only."
+      },
+      {
+        "id": "cap.files.read",
+        "label": "Workspace data files",
+        "summary": "Reads a CSV or JSON file from the agent's workspace when a data view asks for it, up to a size limit set in settings (default 2 MiB, at most 10 MiB).",
+        "details": "server/data.ts readDataset resolves the path with realpath, rejects anything outside the workspace, refuses non-regular files, applies the maxFileMiB setting (shared/dataset.ts fileLimitMiB) and a 100,000-cell cap."
       }
     ],
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/6796",
@@ -45,5 +58,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-23T04:33:20Z"
+  "reviewedAt": "2026-12-23T04:33:20Z",
+  "publishedAt": "2026-12-12T08:14:45Z"
 }

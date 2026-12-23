@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/ryugi-paseo-plugin.git",
-    "commit": "f347cca84a02e51f0c6082258dc9777d51e6bd9d"
+    "commit": "a7f409fe0b87e885e5c6b6a8710cdcc7cfa6af5f"
   },
   "repository": {
     "url": "https://github.com/zwmmm/ryugi-paseo-plugin",
-    "commit": "f347cca84a02e51f0c6082258dc9777d51e6bd9d"
+    "commit": "a7f409fe0b87e885e5c6b6a8710cdcc7cfa6af5f"
   },
   "categories": [
     "orchestration",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-25T14:04:28Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-25T14:04:28Z",
-  "reviewedAt": "2026-12-03T08:15:00Z",
+  "reviewedAt": "2026-12-23T02:27:50Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4211",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6436",
     "notes": [
       {
         "id": "dependency-scope",
@@ -30,23 +30,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit f347cca is the author's v0.2.9 release tag."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with v0.2.8, only the client session subscription, its test and the version number changed; install steps, runtime dependencies and server code are unchanged."
+        "summary": "The pinned Git commit matches the reviewed tree."
       },
       {
         "id": "dependencies",
-        "summary": "The install step uses a lockfile to install artideck 1.122.0, which matches the npm SHA-512 integrity and has no dependencies, with install scripts disabled."
+        "summary": "Setup installs the locked runtime without npm scripts and checks the cloudflared download against SHA-256."
       },
       {
-        "id": "workflow-pin",
-        "summary": "Workflow skills are fetched at a fixed, checked commit that matches the artideck v1.122.0 tag."
-      },
-      {
-        "id": "cloudflared",
-        "summary": "cloudflared is downloaded from a pinned GitHub release and checked against a SHA-256 per platform."
+        "id": "scope",
+        "summary": "Agents can pass CLI flags and input to Artideck in the shared project directory without a shell."
       }
     ],
     "capabilities": [
@@ -71,8 +63,14 @@
       {
         "id": "cap.agent-tools",
         "label": "Agent tools",
-        "summary": "Gives agents an artideck tool and adds the Artideck workflow skills to the agent's system prompt."
+        "summary": "Agents can pass CLI flags and input to Artideck in the shared project directory without a shell."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

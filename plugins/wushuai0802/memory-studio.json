@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wushuai0802/paseo-memory-studio.git",
-    "commit": "1b2c2959b19df1532db5447d9a87427b8a25d157",
-    "tag": "v1.1.1"
+    "commit": "3569e2e7597b7971987d14d2684c4d72364e3185",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/wushuai0802/paseo-memory-studio",
-    "commit": "1b2c2959b19df1532db5447d9a87427b8a25d157"
+    "commit": "3569e2e7597b7971987d14d2684c4d72364e3185"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-18T15:35:13Z",
   "submittedBy": "wushuai0802",
   "publishedAt": "2026-12-21T10:01:04Z",
-  "reviewedAt": "2026-12-23T06:02:11Z",
+  "reviewedAt": "2026-12-23T10:04:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6892",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6917",
     "platforms": [
       "desktop",
       "web",
@@ -38,10 +38,6 @@
       {
         "id": "dependencies",
         "summary": "No dependency installation or build is required."
-      },
-      {
-        "id": "changes",
-        "summary": "Mobile console links now omit loopback and unspecified addresses."
       }
     ],
     "capabilities": [
@@ -59,6 +55,11 @@
         "id": "cap.session-relay",
         "label": "Session handoff",
         "summary": "Reads session history and Git branch information to start a successor session and archive the original, automatically if enabled."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Memory tools",
+        "summary": "Agents can search shared memories, read workspace context, save notes and request guard status by default."
       }
     ]
   }

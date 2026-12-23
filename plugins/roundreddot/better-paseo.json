@@ -16,7 +16,7 @@
   "submittedAt": "2026-10-19T08:37:12Z",
   "submittedBy": "RRD-dev",
   "publishedAt": "2026-10-19T08:39:57Z",
-  "reviewedAt": "2026-12-19T18:53:48Z",
+  "reviewedAt": "2026-12-23T02:39:12Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@632b2cc8d520e2bd77ef9b5694eb68e5316bb297/promo-v18/promo-v18-cover-en.png",
@@ -31,7 +31,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5595",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6489",
     "platforms": [
       "desktop",
       "web",
@@ -42,23 +42,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag 1.9.0 resolves to the pinned commit e67ea3f, which descends from the previous pin 6ce8e6b."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The build still runs npm ci --omit=dev and the bundled client build script; the lockfile changes only the plugin’s own version."
+        "summary": "Installs locked npm dependencies with lifecycle scripts disabled. The staging script bundles the client and worker with esbuild and prunes build inputs."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 1.9.0 adds a multi-host Tasks board with synced host colors, conversation preview, a sidebar lane shortcut, more editors (Vim/Neovim in a terminal), Windows path handling and Windows agent-update checks, with no new dependencies."
-      },
-      {
-        "id": "locked-install",
-        "summary": "Preparation installs locked production packages with lifecycle scripts disabled."
+        "id": "scope",
+        "summary": "Lists workspace files with Git and reads selected files for previews."
       }
     ],
     "capabilities": [
@@ -103,6 +95,11 @@
         "label": "Reads agent session files",
         "summary": "Reads Claude Code, Codex, Oh My Pi and Pi session files on the daemon host to show which model and thinking level a past reply used.",
         "details": "server/session-turn-models.ts reads only the session file matching the displayed agent and returns the matching metadata to the connected client; also allows previewing Paseo's own paseo-attachments images in index.server.ts."
+      },
+      {
+        "id": "cap.file-previews",
+        "label": "File previews",
+        "summary": "Lists workspace files with Git and reads selected files for previews."
       }
     ]
   }

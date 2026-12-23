@@ -1,0 +1,51 @@
+{
+  "id": "openaegis/goals",
+  "categories": [
+    "orchestration"
+  ],
+  "submittedBy": "Open-Aegis",
+  "submittedAt": "2026-12-23T07:50:42Z",
+  "publishedAt": "2026-12-23T08:03:46Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/OpenAegis/paseo-goals.git",
+    "commit": "30641d9c4f4e174d28bf2ba5d9ee950ee804edeb"
+  },
+  "repository": {
+    "url": "https://github.com/OpenAegis/paseo-goals",
+    "commit": "30641d9c4f4e174d28bf2ba5d9ee950ee804edeb"
+  },
+  "reviewedAt": "2026-12-23T08:03:46Z",
+  "review": {
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Automatic continuation",
+        "summary": "Reads agent output, stores goals locally and sends follow-up prompts until completion, a block or a configured limit."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI to create recurring schedules on request."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6906",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the manifest and entry files at the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
+}

@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-progress",
-    "version": "1.22.5",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.22.5.tgz",
-    "integrity": "sha512-27Ouoh6609uXKQBVHqxGLCRVuGYYmtK2p4g+cnVumsqpE9yV2aWk744LbPwXOHmEMwsQMIbhz4mMYQ0rX+3Iqw=="
+    "version": "1.23.0",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.23.0.tgz",
+    "integrity": "sha512-bizDMyFCOMBV3bsr9t5s7dtOHIfLRyGF+Nw2W44NLpBqGRn52XYeX4VPWuWHrEDIU/DKI5ZeBFZGICXYTtqHsg=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/progress"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-16T02:10:00Z",
+  "reviewedAt": "2026-12-23T02:27:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5925",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6458",
     "platforms": [
       "desktop",
       "web",
@@ -31,20 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash, and npm reports the same value for 1.22.5."
+        "summary": "The published tarball matches the pinned npm SHA-512 digest."
       },
       {
         "id": "dependencies",
-        "summary": "The update adds no dependencies, install commands or lifecycle scripts, and package.json differs only in the version."
+        "summary": "The manifest requires no dependency installation or build command."
       },
       {
-        "id": "changes",
-        "summary": "The release stops the Progress panel from polling while hidden and stops the pills from checking while the app is in the background.",
-        "details": "client/panel-visibility.ts, client/dashboard-query.ts and client/panel.tsx gate the dashboard query on panel visibility. client/pills.tsx adds a watchForeground helper using document visibilitychange or AppState. dist, server and shared files are unchanged. No new network, file, subprocess or credential use."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source ships with an unminified CLI bundle, and the bundle is unchanged from 1.22.4."
+        "id": "scope",
+        "summary": "Traditional Chinese localization and language settings changed without changing the server or command code."
       }
     ],
     "capabilities": [

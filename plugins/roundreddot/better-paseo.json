@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/RoundRedDot/better-paseo.git",
-    "commit": "ebab67f1b2031d642a9cbc0616a3daa2fd027dfd",
-    "tag": "1.10.0"
+    "commit": "3df55d6945aadc08146c0481cf17399538f63ffe",
+    "tag": "1.10.1"
   },
   "repository": {
     "url": "https://github.com/RoundRedDot/better-paseo",
-    "commit": "ebab67f1b2031d642a9cbc0616a3daa2fd027dfd"
+    "commit": "3df55d6945aadc08146c0481cf17399538f63ffe"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-10-19T08:37:12Z",
   "submittedBy": "RRD-dev",
   "publishedAt": "2026-10-19T08:39:57Z",
-  "reviewedAt": "2026-12-23T02:39:12Z",
+  "reviewedAt": "2026-12-23T16:03:11Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@632b2cc8d520e2bd77ef9b5694eb68e5316bb297/promo-v18/promo-v18-cover-en.png",
@@ -31,7 +31,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6489",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6962",
     "platforms": [
       "desktop",
       "web",
@@ -42,15 +42,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "Installs locked npm dependencies with lifecycle scripts disabled. The staging script bundles the client and worker with esbuild and prunes build inputs."
-      },
-      {
-        "id": "scope",
-        "summary": "Lists workspace files with Git and reads selected files for previews."
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
       }
     ],
     "capabilities": [
@@ -100,6 +96,11 @@
         "id": "cap.file-previews",
         "label": "File previews",
         "summary": "Lists workspace files with Git and reads selected files for previews."
+      },
+      {
+        "id": "cap.icons",
+        "label": "Site icons",
+        "summary": "Requests site homepages for icons and can use Google for fallback icons."
       }
     ]
   }

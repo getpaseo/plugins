@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
-    "commit": "a986b566e87e00ccec587689fdcc1c792400a476",
-    "tag": "v0.44.1"
+    "commit": "1146a2e5573ec6a61f01418189f11eb7a7773906",
+    "tag": "v0.44.2"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
-    "commit": "a986b566e87e00ccec587689fdcc1c792400a476"
+    "commit": "1146a2e5573ec6a61f01418189f11eb7a7773906"
   },
   "categories": [
     "extras",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-10-27T19:31:16Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-27T19:31:16Z",
-  "reviewedAt": "2026-12-13T14:01:08Z",
+  "reviewedAt": "2026-12-23T02:01:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5541",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6425",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.44.1 resolves to the pinned commit a986b56 on the author repository."
+        "summary": "Both release tags match the reviewed Git commits."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies remain; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+        "summary": "The locked install skips scripts and omits all development dependencies."
       },
       {
         "id": "changes",
-        "summary": "Removes tags, Jira/Sentry/Slack/Notion fetching and the local knowledge MCP server; adds no network destinations or new capabilities.",
-        "details": "Compared v0.43.0 and v0.44.1. Removed the knowledge server, indexer, tree-sitter grammars, vendor fetching and the two runtime dependencies. New server files (attached-files.ts, background-runs.ts, directory.ts, git.ts, grants.ts) only read and write plugin-data files and run git with fsmonitor and optional locks disabled."
+        "summary": "Workspace labels and summary workers now handle missing project folders without expanding access."
       }
     ],
     "capabilities": [

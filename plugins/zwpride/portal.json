@@ -1,0 +1,61 @@
+{
+  "id": "zwpride/portal",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zwpride/paseo-portal.git",
+    "commit": "968c6c3bd7a6954b9eede5cd42e9c425d7b20a90",
+    "tag": "v0.4.0"
+  },
+  "repository": {
+    "url": "https://github.com/zwpride/paseo-portal",
+    "commit": "968c6c3bd7a6954b9eede5cd42e9c425d7b20a90"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T17:10:53Z",
+  "submittedBy": "zwpride",
+  "publishedAt": "2026-12-23T18:03:42Z",
+  "reviewedAt": "2026-12-23T18:03:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Port forwarding",
+        "summary": "Proxies loopback HTTP and WebSocket traffic and can expose a forwarded port on your LAN."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Host tools",
+        "summary": "Uses system tools for port discovery and can start SSH for forwarding."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Serves selected static files and saves forwarding settings on the host."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6974",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Uses a locked npm tree with lifecycle scripts disabled."
+      }
+    ]
+  }
+}

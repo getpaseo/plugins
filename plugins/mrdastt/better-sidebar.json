@@ -3,23 +3,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/better-sidebar.git",
-    "commit": "e15e0e365d9a74ed3dd60fbf3682ce9915c40d18"
+    "commit": "e188e350dc7dbea49b0a23e16ee77e6b0dd57c7c"
   },
   "repository": {
     "url": "https://github.com/mrdastt/better-sidebar",
-    "commit": "e15e0e365d9a74ed3dd60fbf3682ce9915c40d18"
+    "commit": "e188e350dc7dbea49b0a23e16ee77e6b0dd57c7c"
   },
   "categories": [
     "sidebar"
   ],
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
-  "reviewedAt": "2026-12-23T08:03:08Z",
+  "reviewedAt": "2026-12-23T18:03:42Z",
   "publishedAt": "2026-12-23T04:58:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6898",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6987",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the manifest and entry files at the pinned Git commit."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Uses a locked npm install with lifecycle scripts disabled."
+        "summary": "Uses a locked npm tree with lifecycle scripts disabled."
       }
     ],
     "capabilities": [

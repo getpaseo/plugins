@@ -1,0 +1,56 @@
+{
+  "id": "kobeleehom/paseo-mnemon",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "kobeleehom",
+  "submittedAt": "2026-12-21T03:28:03Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kobeleehom/paseo-mnemon.git",
+    "commit": "a9c50e4ef5f5b9cb64a821e18022c0ca30829e92",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/kobeleehom/paseo-mnemon",
+    "commit": "a9c50e4ef5f5b9cb64a821e18022c0ca30829e92"
+  },
+  "reviewedAt": "2026-12-23T03:28:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6610",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree contains the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No plugin install or build command is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Session startup adds a local memory snapshot to agent instructions, and archive reads check the storage boundary."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Shared memory",
+        "summary": "Reads local Mnemon profiles and archives and saves facts through agent tools."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent instructions",
+        "summary": "Shares profile and project context with agents when their sessions open."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:28:49Z"
+}

@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-15T08:22:16Z",
   "submittedBy": "rainsmaster",
   "publishedAt": "2026-12-15T16:03:17Z",
-  "reviewedAt": "2026-12-23T03:18:47Z",
+  "reviewedAt": "2026-12-23T06:02:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6595",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6890",
     "platforms": [
       "desktop",
       "web"
@@ -34,6 +34,10 @@
       {
         "id": "obfuscation",
         "summary": "The reviewed source is readable."
+      },
+      {
+        "id": "changes",
+        "summary": "The English and Korean galleries changed without changes to runtime code."
       }
     ],
     "capabilities": [

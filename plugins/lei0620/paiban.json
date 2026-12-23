@@ -18,5 +18,62 @@
   "submittedAt": "2026-12-14T20:13:38Z",
   "submittedBy": "lei0620",
   "publishedAt": "2026-12-14T20:13:38Z",
-  "reviewedAt": "2026-12-19T20:20:53Z"
+  "reviewedAt": "2026-12-23T02:39:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6493",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm tarball against the pinned SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      },
+      {
+        "id": "scope",
+        "summary": "Lets you browse host folders and link a planning card to a workspace or request a new folder."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git, gh and the Paseo CLI on the daemon host for project snapshots, GitHub handoff and plugin updates.",
+        "details": "index.server.ts uses spawn and execFile without a shell on POSIX (the Paseo CLI update action runs through sh -c 'exec \"$@\"' with fixed arguments), and PowerShell on Windows. Updates run paseo plugin update only after the user confirms."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network requests",
+        "summary": "Contacts the npm registry for release notes, GitHub through gh for handoff, and a sync server or WebDAV address the user configures.",
+        "details": "fetchReleaseNotes requests registry.npmjs.org for the plugin's own versions. Card sync in index.server.ts sends cards and attachments only to the configured service or WebDAV address, with a token stored in a mode 0600 file or Windows credential protection."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data and project files",
+        "summary": "Stores cards and attachments in the plugin data directory, and restoring a project snapshot rewrites project files.",
+        "details": "Cards use SQLite in the plugin data directory. Snapshot restore is an explicit user action in the board."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent access",
+        "summary": "Creates and prompts Paseo agents with card content and attachments for the chosen provider and model.",
+        "details": "Execution lanes in index.server.ts use the Paseo agent API with the user's configured providers."
+      },
+      {
+        "id": "cap.project-folders",
+        "label": "Project folders",
+        "summary": "Lets you browse host folders and link a planning card to a workspace or request a new folder."
+      }
+    ]
+  }
 }

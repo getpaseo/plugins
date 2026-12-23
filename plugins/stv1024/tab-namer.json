@@ -44,6 +44,16 @@
         "id": "cap.agents",
         "label": "Conversation access",
         "summary": "Sends selected conversation text to your chosen model and applies the generated agent or workspace name."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Paseo CLI",
+        "summary": "Checks the configured CLI against the current daemon and uses it to save agent titles."
+      },
+      {
+        "id": "cap.helper",
+        "label": "Temporary agent",
+        "summary": "Generating a name starts a temporary agent that may use tools and retain input in archived history."
       }
     ]
   }

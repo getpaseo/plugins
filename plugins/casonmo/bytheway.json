@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bytheway.git",
-    "commit": "2f04b3deedf3051e3f5580a749fd98d3376b146d"
+    "commit": "69e0fbde23ee199efd6363cdd3c2e5bd272aa349"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bytheway",
-    "commit": "2f04b3deedf3051e3f5580a749fd98d3376b146d"
+    "commit": "69e0fbde23ee199efd6363cdd3c2e5bd272aa349"
   },
   "categories": [
     "sidebar",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-21T11:20:57Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-10-21T12:32:23Z",
-  "reviewedAt": "2026-12-23T04:22:49Z",
+  "reviewedAt": "2026-12-23T16:03:11Z",
   "listing": {
     "name": "ByTheWay",
     "media": [
@@ -29,7 +29,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6786",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6955",
     "platforms": [
       "desktop",
       "web",
@@ -40,11 +40,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
       }
     ],
     "capabilities": [

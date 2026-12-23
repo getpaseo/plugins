@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-hueframe",
-    "version": "0.3.2",
-    "resolved": "https://registry.npmjs.org/paseo-hueframe/-/paseo-hueframe-0.3.2.tgz",
-    "integrity": "sha512-nsYW0AneMWJxIpZobNABlNOj6aHBwDgmzTWZZHpe30+wkDDIHaNB0QxLvqXC4hxM5NMWvzgCbsNs7CLqm28hBA=="
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-hueframe/-/paseo-hueframe-0.4.0.tgz",
+    "integrity": "sha512-42AKs6h5y5X2D6z542lHGqBIQ+VXocKWRIl5bHCewzs57TKH88efxICG7cf1MuZ4WCTjkkzyxdrRjMVGnudBuw=="
   },
   "repository": {
     "url": "https://github.com/akikuno/paseo-hueframe",
-    "commit": "91674df354b8b5a6af58d34e58c94de11e6f6501"
+    "commit": "cdad3d9baa642140fe0d72872fb678fda15dae1b"
   },
   "categories": [
     "themes",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-23T02:53:28Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:53:28Z",
-  "reviewedAt": "2026-12-23T02:53:28Z",
+  "reviewedAt": "2026-12-23T12:03:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6505",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6923",
     "platforms": [
       "desktop",
       "web"
@@ -31,19 +31,18 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published npm SHA-512."
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
       },
       {
         "id": "installation",
-        "summary": "No dependency installation or build step is required."
+        "summary": "No plugin build command is declared."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.window-colors",
+        "id": "cap.settings",
         "label": "Window colors",
-        "summary": "Stores color preferences in the browser and imports existing Paseo Peacock colors once.",
-        "details": "client/hueframe.js reads matching localStorage keys and draws a border or stripe."
+        "summary": "Shares workspace colors through host settings and caches them in each browser."
       }
     ]
   }

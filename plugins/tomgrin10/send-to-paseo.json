@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.9.0",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.9.0.tgz",
-    "integrity": "sha512-kQ0YCUnMou+exacgdnXSOW/SfNotRJzvuTRQKWvDd/Sgew5B4/g3KIrc7sx1960OiAON9XKlP9ubJEQwQnK1CQ=="
+    "version": "2.9.1",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.9.1.tgz",
+    "integrity": "sha512-Bpm4iNgtCFrH8Gg6J0rPjYMaUng2JxkOen1fpG8IdrhRKl1nDRNlTC9Ps7/OTCMyq0DroDy0zDQeG3oD65A4Xw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "cd4d23bcb19ed05719ebb8fbf885a89f780ddd81"
+    "commit": "51c00837584d3558ca7a46417237c8b624040388"
   },
   "categories": [
     "git"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-23T14:03:48Z",
+  "reviewedAt": "2026-12-23T18:08:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6928",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6988",
     "platforms": [
       "desktop",
       "web",
@@ -32,42 +32,44 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+        "summary": "The 2.9.1 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "changes",
-        "summary": "Slack setup checks pasted tokens with Slack and workspace searches send matching agent, project, branch and linked item details to Slack."
+        "summary": "Patch release: git, the GitHub CLI and Tailscale are found on Windows, and the Slack setup words its messages correctly for a machine on an older version; access is unchanged.",
+        "details": "Compared with the previously listed 2.9.0 tarball: 1 file added (server/deps.test.mjs, a test), 8 changed and none removed. server/deps.ts now also looks for git.exe, gh.exe and tailscale.exe (or .com) on PATH and in the usual Windows install folders under Program Files, LocalAppData, ProgramData and the user's Scoop folder, checks that a match is a file, and shows winget install hints as text. It runs what it finds as before, without a shell. shared/slack.ts and client/slack*.tsx fill in fields an older version of the plugin on another machine doesn't send, and say to update it when it can't take a pasted token. No new hosts, commands, dependencies or install scripts."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "Local bridge and Slack",
-        "summary": "Runs a token-protected HTTP bridge on 127.0.0.1 for the browser extension, can forward to other Paseo machines you add over HTTPS, and, when you turn Slack on, keeps a connection to slack.com to receive your Slack shortcut.",
-        "details": "server/bridge.ts for the bridge; additional machines use connection codes stored in the plugin's settings file. server/slack/socket.ts calls https://slack.com/api/apps.connections.open with the app-level token and opens a WebSocket to the URL Slack returns (Socket Mode, no listener). server/slack/api.ts calls views.open, views.update and chat.getPermalink with the bot token; the views it sends quote the Slack message, list recent agent titles and project names. Nothing is sent to slack.com while Slack is off."
+        "summary": "Runs a token-protected HTTP bridge on 127.0.0.1 for the browser extension, can forward to other Paseo machines you add over HTTPS, and, once you set up Slack, checks your tokens with slack.com and keeps a connection to it to receive your Slack shortcut and answer its search.",
+        "details": "server/bridge.ts for the bridge; additional machines use connection codes stored in the plugin's settings file. server/slack/setup.ts sends a pasted token to https://slack.com/api/apps.connections.open or auth.test once, to check it. server/slack/socket.ts calls apps.connections.open with the app-level token and opens a WebSocket to the URL Slack returns (Socket Mode, no listener). server/slack/api.ts calls views.open, views.update and chat.getPermalink with the bot token. The pop-up quotes the Slack message, and its search answers contain names of workspaces, agents and projects and the matching branch, pull request title, linked item or goal. Apart from checking a pasted token, nothing is sent to slack.com while Slack is off."
       },
       {
         "id": "cap.agents",
         "label": "Agents and workspaces",
         "summary": "Creates workspaces and agents, or messages an existing agent, when the paired extension sends a pull request or, with Slack on, when the Slack user you allowed sends a message; a Slack-started agent is told to reply in that Slack thread as you unless you choose a draft or no reply.",
-        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, or steers an existing root agent. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint)."
+        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, messages an existing root agent, or starts an agent in a chosen workspace that has none. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint)."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs git and the GitHub CLI to read pull request details, tailscale serve when you choose Enable private access, and git config to suggest a name for your Slack app.",
-        "details": "server/git.ts readGitUserName runs git config --global user.name through execFile with no shell, read-only, only when the Slack settings are opened before a name is saved."
+        "details": "server/deps.ts finds git, gh and tailscale on PATH or in their usual install folders and they run through execFile with no shell. server/git.ts readGitUserName runs git config --global user.name through execFile with no shell, read-only, only when the Slack settings are opened before a name is saved."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
         "summary": "Reads the daemon password, when one is set, to open its own daemon connection, and stores pairing tokens and the Slack bot and app-level tokens you paste with owner-only permissions.",
-        "details": "server/settings.ts writes settings.json 0600 in a 0700 directory. The Slack tokens arrive through send-to-paseo.slack.update, are only sent to slack.com, are never logged, and the settings screen shows previews only."
+        "details": "server/settings.ts writes settings.json 0600 in a 0700 directory. The Slack tokens arrive through send-to-paseo.slack.paste and are saved only after Slack accepts them. They are only sent to slack.com, are never logged or returned, and the settings screen shows previews only."
       },
       {
         "id": "cap.plugin-rpc",
-        "label": "Follow-up alerts",
-        "summary": "Shares the latest failed send's label (a pull request, or a Slack channel) and error with Follow-up through the daemon."
+        "label": "Follow-up",
+        "summary": "Shares the latest failed send's label (a pull request, or a Slack channel) and error with Follow-up through the daemon, and, for the Slack pop-up's search, reads its workspaces' titles, goals, pull requests, linked items and main agents.",
+        "details": "server/slack/send.ts calls follow.list and follow.linked-index when the pop-up opens. Without Follow-up the search covers what Paseo itself knows."
       },
       {
         "id": "cap.slack",

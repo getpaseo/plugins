@@ -18,5 +18,41 @@
   "submittedAt": "2026-10-18T06:32:51Z",
   "submittedBy": "omercnet",
   "publishedAt": "2026-10-18T06:32:51Z",
-  "reviewedAt": "2026-12-23T12:33:58Z"
+  "reviewedAt": "2026-12-23T14:04:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6940",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Host usage labels refresh archived agent names less frequently."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Process and disk stats",
+        "summary": "Reads host CPU, memory, disk and process information to show usage and agent sessions.",
+        "details": "On Linux reads /proc stat, environ and diskstats in server/processes.ts and server/usage.ts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Process listing",
+        "summary": "On macOS and Windows, runs ps or one PowerShell command to list processes.",
+        "details": "server/platform.ts uses execFile without a shell; PASEO_TOP_SESSIONS=off disables process listing."
+      }
+    ]
+  }
 }

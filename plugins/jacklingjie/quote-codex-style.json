@@ -1,0 +1,48 @@
+{
+  "id": "jacklingjie/quote-codex-style",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JackLingjie/paseo-quote-codex-style.git",
+    "commit": "aefe61c68ffde5c3860621b3069e482002ccf433"
+  },
+  "repository": {
+    "url": "https://github.com/JackLingjie/paseo-quote-codex-style",
+    "commit": "aefe61c68ffde5c3860621b3069e482002ccf433"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T02:53:02Z",
+  "submittedBy": "JackLingjie",
+  "publishedAt": "2026-12-23T02:53:02Z",
+  "reviewedAt": "2026-12-23T02:53:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6522",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat-selection",
+        "label": "Chat selection",
+        "summary": "Reads selected text and chat context to prepare a quote or create a side chat.",
+        "details": "client/actions.ts uses Paseo agents and client/web.ts reads the app’s send preference."
+      }
+    ]
+  }
+}

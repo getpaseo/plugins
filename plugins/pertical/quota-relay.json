@@ -49,7 +49,7 @@
       {
         "id": "cap.agent-create",
         "label": "Account handoff",
-        "summary": "When you turn on account switching, starts a new agent on another provider with a brief of your recent requests.",
+        "summary": "Can hand work to a different provider and optionally return a summary to the original session after reset.",
         "details": "workspaces.ref(id).agents.create in server/engine.ts; key and token shapes are redacted, and the stopped agent's last message is included only if you enable it."
       },
       {
@@ -61,7 +61,7 @@
       {
         "id": "cap.filesystem",
         "label": "Plugin data files",
-        "summary": "Stores scheduled resumes, account cooldowns and 24 hours of outcomes in its own plugin data folder.",
+        "summary": "Keeps sent resumes for a day and handoff records for two weeks of inactivity in local plugin storage.",
         "details": "$PASEO_HOME/plugin-data/quota-relay/ with 0600 files and 0700 directories (server/jobs.ts, server/accounts-store.ts, server/history.ts)."
       }
     ]

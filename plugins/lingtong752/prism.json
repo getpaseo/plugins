@@ -40,7 +40,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Uses the Paseo CLI to locate the plugin and archive linked agents."
+        "summary": "Runs Git to read workspace changes for reviews and uses the Paseo CLI to locate the plugin and archive linked agents."
       }
     ],
     "status": "passed",

@@ -64,6 +64,11 @@
         "id": "cap.workspaces",
         "label": "Workspaces and agents",
         "summary": "Creates or reuses issue-named Paseo workspaces and agents when you press Play on an issue."
+      },
+      {
+        "id": "cap.daemon",
+        "label": "Local daemon",
+        "summary": "Uses the local owner socket or the older daemon credential to manage workspaces."
       }
     ]
   }

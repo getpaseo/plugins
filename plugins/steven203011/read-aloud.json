@@ -1,0 +1,50 @@
+{
+  "id": "steven203011/read-aloud",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "steven203011",
+  "submittedAt": "2026-12-23T13:53:14Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/steven203011/paseo-read-aloud.git",
+    "commit": "9c578299dafb9a0d84bd1dedfe27a05d4bc59f80",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/steven203011/paseo-read-aloud",
+    "commit": "9c578299dafb9a0d84bd1dedfe27a05d4bc59f80"
+  },
+  "reviewedAt": "2026-12-23T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6952",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.speech",
+        "label": "Speech synthesis",
+        "summary": "Runs a Python worker and sends selected passages to Microsoft or Google for online voices."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T16:03:11Z"
+}

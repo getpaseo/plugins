@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-prompt-kit",
-    "version": "0.8.0",
-    "resolved": "https://registry.npmjs.org/paseo-prompt-kit/-/paseo-prompt-kit-0.8.0.tgz",
-    "integrity": "sha512-CxJ1ST2VZnG304Faxm5e5wFrTLd5xdLzNU2b3LT97UhJ2FrTeqo21X+OJzYAfaWgh1RHRTMp0G7G14+0pnzcyA=="
+    "version": "0.8.2",
+    "resolved": "https://registry.npmjs.org/paseo-prompt-kit/-/paseo-prompt-kit-0.8.2.tgz",
+    "integrity": "sha512-j/Mucb4hnVLgmHLWOdmncrKAoFfbHvOIYcAnkxBnzKpw7Em0k/L4dSeKpQv+nz5rRWGoyvbRKTZvtlIZPr7q8w=="
   },
   "repository": {
     "url": "https://github.com/hungcuong9125/paseo-prompt-kit"
@@ -16,19 +16,19 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "hungcuong9125",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-23T14:03:55Z",
+  "reviewedAt": "2026-12-23T21:59:53Z",
   "listing": {
     "name": "PromptKit",
+    "description": "Rewrite a draft with a provider CLI or model API and review it in the composer before sending.",
     "media": [
       "https://raw.githubusercontent.com/hungcuong9125/paseo-prompt-kit/main/docs/images/settings-provider-cli.png",
       "https://raw.githubusercontent.com/hungcuong9125/paseo-prompt-kit/main/docs/images/settings-direct-api.png"
-    ],
-    "description": "Rewrite a draft with a provider CLI or model API and review it in the composer before sending."
+    ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6935",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7002",
     "platforms": [
       "desktop",
       "web",
@@ -39,11 +39,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+        "summary": "Both published tarballs match the pinned npm SHA-512 digests."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
       },
       {
         "id": "changes",
-        "summary": "Rewrite prompts preserve questions and handovers and use language detection to choose the response language."
+        "summary": "Only the rewrite settings presentation, README and package version changed."
       }
     ],
     "capabilities": [

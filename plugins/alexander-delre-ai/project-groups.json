@@ -1,0 +1,54 @@
+{
+  "id": "alexander-delre-ai/project-groups",
+  "categories": [
+    "sidebar",
+    "workspaces",
+    "git"
+  ],
+  "submittedBy": "alexander-delre-ai",
+  "submittedAt": "2026-12-22T22:06:34Z",
+  "publishedAt": "2026-12-23T04:43:40Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/alexander-delre-ai/paseo-project-tree.git",
+    "commit": "6c0361d6fbf8ce49f7fe6db40207d5ac357b45de"
+  },
+  "repository": {
+    "url": "https://github.com/alexander-delre-ai/paseo-project-tree",
+    "commit": "6c0361d6fbf8ce49f7fe6db40207d5ac357b45de"
+  },
+  "reviewedAt": "2026-12-23T04:43:40Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6836",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit against the submitted source."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Stores groups in workspace metadata and lets users archive selected workspaces together."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace controls",
+        "summary": "Stores groups in workspace metadata and lets users archive selected workspaces together."
+      }
+    ]
+  }
+}

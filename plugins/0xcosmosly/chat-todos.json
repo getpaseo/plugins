@@ -1,0 +1,53 @@
+{
+  "id": "0xcosmosly/chat-todos",
+  "categories": [
+    "sidebar"
+  ],
+  "submittedBy": "0xCosmosly",
+  "submittedAt": "2026-12-21T07:19:41Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/0xCosmosly/magic-to-do-list.git",
+    "commit": "bd0e3971e6a3ff1fbcb7afed73363d3b05a938f4"
+  },
+  "repository": {
+    "url": "https://github.com/0xCosmosly/magic-to-do-list",
+    "commit": "bd0e3971e6a3ff1fbcb7afed73363d3b05a938f4"
+  },
+  "reviewedAt": "2026-12-23T03:48:31Z",
+  "publishedAt": "2026-12-23T03:48:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Task summaries",
+        "summary": "Uses helper agents to summarize selected messages and score completed turns for automatic tasks."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Chat bookmarks",
+        "summary": "Stores task details and links to chat turns."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6668",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      }
+    ]
+  }
+}

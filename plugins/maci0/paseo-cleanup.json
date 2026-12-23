@@ -1,0 +1,58 @@
+{
+  "id": "maci0/paseo-cleanup",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-cleanup.git",
+    "commit": "9cb49dedf80d328c69bc45ad4b16ab4d3a0e9e87"
+  },
+  "repository": {
+    "url": "https://github.com/maci0/paseo-cleanup",
+    "commit": "9cb49dedf80d328c69bc45ad4b16ab4d3a0e9e87"
+  },
+  "categories": [
+    "daemon-management",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-09T01:53:34Z",
+  "submittedBy": "maci0",
+  "reviewedAt": "2026-12-23T04:59:13Z",
+  "publishedAt": "2026-12-23T04:59:13Z",
+  "listing": {
+    "description": "Find and archive stale agents and workspaces, remove unused projects and clear stuck Claude subagents."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5028",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.cleanup-actions",
+        "label": "Cleanup actions",
+        "summary": "Archives selected stale agents and workspaces and runs the Paseo CLI to remove project registrations."
+      },
+      {
+        "id": "cap.claude-transcripts",
+        "label": "Claude transcripts",
+        "summary": "Reads local transcripts and appends an interrupt record to selected subagents after checking they are still stuck."
+      }
+    ]
+  }
+}

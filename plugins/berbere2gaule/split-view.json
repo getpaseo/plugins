@@ -1,0 +1,56 @@
+{
+  "id": "berbere2gaule/split-view",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
+    "commit": "fbed67b7a332488ed1caf891cf57155960c91e4e"
+  },
+  "repository": {
+    "url": "https://github.com/Berbere2Gaule/paseo-split-view",
+    "commit": "fbed67b7a332488ed1caf891cf57155960c91e4e"
+  },
+  "categories": [
+    "utils",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-18T19:24:22Z",
+  "submittedBy": "Berbere2Gaule",
+  "publishedAt": "2026-12-21T20:00:55Z",
+  "reviewedAt": "2026-12-21T20:00:55Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6381",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and client entry point."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Lists conversations and previews across connected hosts so you can choose two chats.",
+        "details": "client/picker.tsx uses useAgents and client/slot-header.tsx embeds AgentChat."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Device settings",
+        "summary": "Saves conversation and host IDs, layout and display preferences on this device.",
+        "details": "shared/settings.ts uses device scope."
+      }
+    ]
+  }
+}

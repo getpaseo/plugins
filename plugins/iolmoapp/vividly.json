@@ -1,0 +1,50 @@
+{
+  "id": "iolmoapp/vividly",
+  "submittedAt": "2026-12-20T12:07:06Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-23T02:59:57Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/vividly.git",
+    "commit": "032b0f10df890e700805a1e5a5c35a95b6d5ac69"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/vividly",
+    "commit": "032b0f10df890e700805a1e5a5c35a95b6d5ac69"
+  },
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "reviewedAt": "2026-12-23T02:59:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6535",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Chat history and files",
+        "summary": "Reads agent timelines and local images to display tool activity.",
+        "details": "server/read-image.ts checks resolved paths against agent, temporary and worktree directories."
+      }
+    ]
+  }
+}

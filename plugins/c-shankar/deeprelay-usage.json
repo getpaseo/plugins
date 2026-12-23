@@ -1,0 +1,54 @@
+{
+  "id": "c-shankar/deeprelay-usage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/c-shankar/deeprelay-paseo-unofficial.git",
+    "commit": "049077d25fcaf92d2166f45043a8663c878a1258"
+  },
+  "repository": {
+    "url": "https://github.com/c-shankar/deeprelay-paseo-unofficial",
+    "commit": "049077d25fcaf92d2166f45043a8663c878a1258"
+  },
+  "categories": [
+    "providers",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-23T17:30:17Z",
+  "submittedBy": "c-shankar",
+  "publishedAt": "2026-12-23T18:03:42Z",
+  "reviewedAt": "2026-12-23T18:03:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Quota checks",
+        "summary": "Runs your configured DeepRelay CLI to fetch quota and subscription data."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Login identity",
+        "summary": "Reads local login metadata and lets the CLI use host credentials for DeepRelay requests."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6978",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Requires no dependency installation or build step."
+      }
+    ]
+  }
+}

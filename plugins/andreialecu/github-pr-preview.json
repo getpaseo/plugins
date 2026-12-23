@@ -1,0 +1,53 @@
+{
+  "id": "andreialecu/github-pr-preview",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/andreialecu/paseo-toolkit.git",
+    "commit": "c43c25fa3850eae92763291974ca48dc66ee860b",
+    "pluginPath": "plugins/github-pr-preview",
+    "tag": "github-pr-preview-v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/andreialecu/paseo-toolkit",
+    "commit": "c43c25fa3850eae92763291974ca48dc66ee860b"
+  },
+  "categories": [
+    "git",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-19T10:12:43Z",
+  "submittedBy": "andreialecu",
+  "publishedAt": "2026-12-23T02:26:38Z",
+  "reviewedAt": "2026-12-23T02:27:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "GitHub previews",
+        "summary": "Hovering or focusing a supported link queries GitHub through the daemon host’s authenticated GitHub CLI."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6449",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git commit matches the reviewed tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requires no dependency installation or build command."
+      },
+      {
+        "id": "scope",
+        "summary": "Hovering or focusing a supported link queries GitHub through the daemon host’s authenticated GitHub CLI."
+      }
+    ]
+  }
+}

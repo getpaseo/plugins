@@ -1,0 +1,50 @@
+{
+  "id": "bizneskind-droid/compact-notice",
+  "submittedAt": "2026-12-20T13:17:34Z",
+  "submittedBy": "bizneskind-droid",
+  "publishedAt": "2026-12-23T03:00:13Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/bizneskind-droid/paseo-compact-notice.git",
+    "commit": "c7e3d97def0cbc1c2b789a6ce9ce875550c9c878"
+  },
+  "repository": {
+    "url": "https://github.com/bizneskind-droid/paseo-compact-notice",
+    "commit": "c7e3d97def0cbc1c2b789a6ce9ce875550c9c878"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "reviewedAt": "2026-12-23T03:00:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6538",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent timeline",
+        "summary": "Reads turns and adds timeline notices and notifications when compaction finishes.",
+        "details": "index.server.ts subscribes to turn and close hooks."
+      }
+    ]
+  }
+}

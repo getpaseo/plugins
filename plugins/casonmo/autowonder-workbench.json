@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-autowonder.git",
-    "commit": "e10e98abc129139eae6412aa236db3f7aed15592"
+    "commit": "33f357876e599249ead8765d730f51c341c9a9dd"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-autowonder",
-    "commit": "e10e98abc129139eae6412aa236db3f7aed15592"
+    "commit": "33f357876e599249ead8765d730f51c341c9a9dd"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,35 @@
   "submittedAt": "2026-11-03T14:29:07Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-11-03T14:32:19Z",
-  "reviewedAt": "2026-11-14T07:10:34Z"
+  "reviewedAt": "2026-12-23T04:04:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6722",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.document",
+        "label": "Document downloads",
+        "summary": "Runs the AutoWonder CLI with permission to download workitem documents.",
+        "details": "server/documents.ts checks consent before npx runs @alicloud/autowonder at the runtime version. The external CLI was outside this review."
+      }
+    ]
+  }
 }

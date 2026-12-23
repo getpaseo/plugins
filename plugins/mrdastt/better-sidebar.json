@@ -1,0 +1,53 @@
+{
+  "id": "mrdastt/better-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mrdastt/better-sidebar.git",
+    "commit": "0241747bc0255eb69b8f768cf1437b626b36b345"
+  },
+  "repository": {
+    "url": "https://github.com/mrdastt/better-sidebar",
+    "commit": "0241747bc0255eb69b8f768cf1437b626b36b345"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-23T04:18:33Z",
+  "submittedBy": "mrdastt",
+  "reviewedAt": "2026-12-23T04:58:36Z",
+  "publishedAt": "2026-12-23T04:58:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6877",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The locked npm install disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sidebar-layout",
+        "label": "Sidebar layout",
+        "summary": "Stores layouts on the host and lets agent tools manage workspace labels and pins."
+      },
+      {
+        "id": "cap.local-daemon",
+        "label": "Local daemon",
+        "summary": "Reads the loopback daemon status to identify the local machine."
+      }
+    ]
+  }
+}

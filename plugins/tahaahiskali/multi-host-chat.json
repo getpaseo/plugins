@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/tahaahiskali/paseo-multi-host-chat.git",
-    "commit": "7f97299026ce654862c49c11f982216b0280920d",
-    "tag": "v1.2.1"
+    "commit": "d07317d801820f806e4aef0e268e353b7cfbbbe9"
   },
   "repository": {
     "url": "https://github.com/tahaahiskali/paseo-multi-host-chat",
-    "commit": "7f97299026ce654862c49c11f982216b0280920d"
+    "commit": "d07317d801820f806e4aef0e268e353b7cfbbbe9"
   },
   "categories": [
     "workspaces",
@@ -18,11 +17,11 @@
   "submittedAt": "2026-12-14T16:07:29Z",
   "submittedBy": "tahaahiskali",
   "publishedAt": "2026-12-14T16:07:29Z",
-  "reviewedAt": "2026-12-23T02:27:50Z",
+  "reviewedAt": "2026-12-23T18:03:42Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6454",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6976",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git commit matches the reviewed tree."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The manifest requires no dependency installation or build command."
-      },
-      {
-        "id": "scope",
-        "summary": "The board holds drafts in memory and clears readable drafts when a protected board closes."
+        "summary": "Requires no dependency installation or build step."
       }
     ],
     "capabilities": [

@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-design-canvas",
-    "version": "0.5.0",
-    "resolved": "https://registry.npmjs.org/paseo-design-canvas/-/paseo-design-canvas-0.5.0.tgz",
-    "integrity": "sha512-AKjI41NJ3Qh89GCU63MlrXfKAMty8XFue4MJ2HWxXgKfhwBsoqC8TVVlZvUq96KXuywD23nSsUtVOXvqEMRjGw=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/paseo-design-canvas/-/paseo-design-canvas-0.6.0.tgz",
+    "integrity": "sha512-uOs3k6LWGNgUk6f+D4eFazbmpisxyZ8nu91KMAyiHUaQXceVamgbMGHYSFqAUwRzm+Ne1ZWzs0caFwsI92VHQA=="
   },
   "repository": {
     "url": "https://github.com/961853266hyt/paseo-plugins/tree/HEAD/plugins/design-canvas"
@@ -17,5 +17,39 @@
   "submittedAt": "2026-11-04T09:01:43Z",
   "submittedBy": "961853266hyt",
   "publishedAt": "2026-11-04T09:10:52Z",
-  "reviewedAt": "2026-11-30T17:05:50Z"
+  "reviewedAt": "2026-12-23T04:33:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Design files",
+        "summary": "Reads workspace HTML and local assets and writes design edits back to the workspace."
+      },
+      {
+        "id": "cap.preview",
+        "label": "HTML previews",
+        "summary": "Runs local design scripts in sandboxed frames."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6814",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
 }

@@ -1,0 +1,50 @@
+{
+  "id": "mousebomb/launchpad",
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-21T10:52:41Z",
+  "submittedBy": "mousebomb",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mousebomb/paseo-launchpad.git",
+    "commit": "85dca4bb74fefbb820bb06a14fc69485a28258fb"
+  },
+  "repository": {
+    "url": "https://github.com/mousebomb/paseo-launchpad",
+    "commit": "85dca4bb74fefbb820bb06a14fc69485a28258fb"
+  },
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6687",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the submitted Git revision and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required for the plugin."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.projects",
+        "label": "Projects",
+        "summary": "Reads the project list and opens workspace creation for the selected project.",
+        "details": "index.client.tsx registers the launcher and its shortcuts."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:58:46Z"
+}

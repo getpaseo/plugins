@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/0xCosmosly/paseo-auto-compact.git",
-    "commit": "a7d180b242298ad39e52bf1a1f4442868f4475e9",
-    "tag": "v0.1.2"
+    "commit": "a9cd2c42b2e6414400180d36b7bc875166ca0f7a",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/0xCosmosly/paseo-auto-compact",
-    "commit": "a7d180b242298ad39e52bf1a1f4442868f4475e9"
+    "commit": "a9cd2c42b2e6414400180d36b7bc875166ca0f7a"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-15T21:18:35Z",
   "submittedBy": "0xCosmosly",
   "publishedAt": "2026-12-16T00:04:10Z",
-  "reviewedAt": "2026-12-17T10:02:10Z",
+  "reviewedAt": "2026-12-23T02:52:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6125",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6509",
     "platforms": [
       "desktop",
       "web",
@@ -31,35 +31,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to the exact reviewed Git commit (tag v0.1.2)."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "Only host-provided and development-only npm packages; no install or build step runs."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+        "id": "installation",
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.agents",
-        "label": "Sends /compact",
-        "summary": "After an idle turn above your token limit, sends /compact to that chat, optionally with your focus text.",
-        "details": "server/compactor.ts calls ref.send(\"/compact ...\") with activeTurnBehavior queue, only when the agent advertises /compact or the provider is in forceCompactProviders."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local state file",
-        "summary": "Stores per-chat compaction timestamps and recent auto-compaction windows in its own plugin-data folder.",
-        "details": "server/state.ts writes ~/.paseo/plugin-data/paseo-auto-compact/state.json."
-      },
-      {
-        "id": "cap.ui",
-        "label": "Settings and timeline display",
-        "summary": "Adds a settings screen, a combined compaction divider in the timeline, and an option to show the plugin's own /compact message row.",
-        "details": "index.client.tsx registers client/SettingsScreen.tsx, client/NoticeRow.tsx and a timeline transformer/renderer (client/compaction-marker.tsx) that replaces native compaction markers falling inside the plugin's own auto-compaction windows."
+        "id": "cap.automatic-messages",
+        "label": "Automatic messages",
+        "summary": "Sends /compact after an eligible turn reaches the configured context threshold.",
+        "details": "server/compactor.ts checks the timeline and sends the command with optional instructions. server/state.ts saves state locally."
       }
     ]
   }

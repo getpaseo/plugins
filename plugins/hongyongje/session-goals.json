@@ -9,18 +9,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/hongyongje/session-goals.git",
-    "commit": "e0ee6d48e395d75dc552acecb54f096da1a1a5c7",
-    "tag": "v1.0.0"
+    "commit": "0a10924c2d320208dde87ec2662745aca70b8371",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/hongyongje/session-goals",
-    "commit": "e0ee6d48e395d75dc552acecb54f096da1a1a5c7"
+    "commit": "0a10924c2d320208dde87ec2662745aca70b8371"
   },
-  "reviewedAt": "2026-12-23T04:52:29Z",
+  "reviewedAt": "2026-12-23T14:04:04Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6861",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6944",
     "platforms": [
       "desktop",
       "web"
@@ -29,15 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted Git revision resolves to the pinned commit."
+        "summary": "Verified the pinned Git commit."
       },
       {
-        "id": "dependencies",
-        "summary": "The manifest requests no install or build commands."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The reviewed TypeScript is readable."
+        "id": "changes",
+        "summary": "The goal display tracks parallel goals and respects reduced motion during progress updates."
       }
     ],
     "capabilities": [

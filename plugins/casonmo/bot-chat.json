@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "62426ee137905bbee75b84361eb907e8e2986057"
+    "commit": "fa2bc1478c1b3a461ae0d6c84856f954d5151f5b"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "62426ee137905bbee75b84361eb907e8e2986057"
+    "commit": "fa2bc1478c1b3a461ae0d6c84856f954d5151f5b"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-23T04:04:09Z",
+  "reviewedAt": "2026-12-23T18:03:42Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6723",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6972",
     "platforms": [
       "desktop",
       "web",
@@ -44,7 +44,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "npm ci uses a locked npm tree with integrity hashes and disables lifecycle scripts."
+        "summary": "Uses a locked npm tree with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -101,6 +101,11 @@
         "label": "Message steering",
         "summary": "Lets users steer an active bot turn with a queued message.",
         "details": "The queue separates normal delivery from explicit steering and handles replacement turns during handoffs."
+      },
+      {
+        "id": "cap.telegram",
+        "label": "Telegram",
+        "summary": "Polls Telegram for approved chats and senders and relays messages and replies through your configured bot."
       }
     ]
   }

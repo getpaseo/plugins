@@ -17,5 +17,38 @@
   "submittedAt": "2026-11-11T21:19:58Z",
   "submittedBy": "js2me",
   "publishedAt": "2026-11-11T21:30:41Z",
-  "reviewedAt": "2026-11-20T14:24:37Z"
+  "reviewedAt": "2026-12-23T03:48:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Session status",
+        "summary": "Reads session metadata across projects to group attention badges and exclude child sessions."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6675",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      },
+      {
+        "id": "changes",
+        "summary": "The inbox filters out sessions started by agents."
+      }
+    ]
+  }
 }

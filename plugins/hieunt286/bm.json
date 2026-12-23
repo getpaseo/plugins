@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-25",
   "submittedBy": "hieunt286",
   "publishedAt": "2026-09-25",
-  "reviewedAt": "2026-12-23T12:30:15Z",
+  "reviewedAt": "2026-12-23T14:03:53Z",
   "listing": {
     "name": "Beads Management",
     "media": [
@@ -27,6 +27,51 @@
       "https://raw.githubusercontent.com/hieunt286/paseo-bm/ab6c56a8561469fd8660780f063d7b03e2bd95b3/plugin-package/images/03-project-beads.jpg",
       "https://raw.githubusercontent.com/hieunt286/paseo-bm/ab6c56a8561469fd8660780f063d7b03e2bd95b3/plugin-package/images/04-settings-autonomy.jpg",
       "https://raw.githubusercontent.com/hieunt286/paseo-bm/ab6c56a8561469fd8660780f063d7b03e2bd95b3/plugin-package/images/05-chat-manager.jpg"
+    ],
+    "description": "Coordinate agents across repositories and track their work and approval requests in a mission dashboard."
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6934",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "bundled",
+        "summary": "Minified client and server bundles limit line-by-line comparison of this update."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "The bundled dashboard reorganizes mission and settings views and updates agent instructions."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent coordination",
+        "summary": "Starts and directs agents that can work without permission prompts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Manages Git worktrees and can install Beads tools and skills after confirmation."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Mission storage",
+        "summary": "Stores project memory, workflow records and preferences on the daemon host."
+      }
     ]
   }
 }

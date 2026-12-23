@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-projectgarden",
-    "version": "0.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.2.0.tgz",
-    "integrity": "sha512-vi+DWVNyEdoHixtRQqaQoqsGsKPy6eCvd29ildskntxPIQ01V6t29u3j8J6sJtBYOEOvJVFSFBXl2mftihXsXA=="
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.3.0.tgz",
+    "integrity": "sha512-7wOjBdpxkd3eVx9NKZMnfklcbfFah4swwxhSAAJPn9a+jt7GdlXZu5OWv3chm+nU29ZDtGv+fAqpV4FVvTJdfw=="
   },
   "repository": {
     "url": "https://github.com/je00/paseo-projectgarden/tree/HEAD/tools/paseo-plugin"
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-11T02:03:30Z",
   "submittedBy": "je00",
   "publishedAt": "2026-12-11T02:03:30Z",
-  "reviewedAt": "2026-12-16T02:20:00Z",
+  "reviewedAt": "2026-12-17T11:50:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5923",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6168",
     "platforms": [
       "desktop",
       "web",
@@ -33,12 +33,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Published tarball for 0.2.0 matches the pinned npm SHA-512 integrity hash."
+        "summary": "Published tarball for 0.3.0 matches the pinned npm SHA-512 integrity hash."
       },
       {
         "id": "changes",
-        "summary": "Compared with 0.1.1, the update fixes how questions and busy sessions are counted, adds a sidebar ideas view, handles a missing Python and git together, and cleans up empty leftover worktree folders.",
-        "details": "server/guard.ts, client/sidebar-ideas.tsx, server/pg.ts isPrereqMissing, bundled/pgtool/landfacts.py (reap_deferred_worktrees only rmdir empty directories whose receipt matches, never the current directory). No new network, credential or subprocess use beyond the existing pg and git calls."
+        "summary": "Compared with 0.2.0, the update adds a release workflow (release list, release sessions, an optional project-configured release command), step deletion from the board, three bundled skills, attachment lightbox and progress bars.",
+        "details": "bundled/pgtool/releaserun.py and release.py (release command runs only when a project sets release mode to auto with its own command; default is none), server/step-rm.ts and bundled/pgtool/stepremove.py (previews first, refuses started steps, writes only plan files), server/guard.ts (new release and configure-release session kinds started by a click). The only new network use is git ls-remote/fetch against the project's own origin."
       },
       {
         "id": "obfuscation",
@@ -46,15 +46,15 @@
       },
       {
         "id": "install",
-        "summary": "No dependencies added and no install-time scripts; prepack/postpack only run when publishing."
+        "summary": "No dependencies and no install-time scripts; prepack/postpack only run when publishing."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs the bundled pg tool, git and project-configured check, merge and deploy commands on the daemon host.",
-        "details": "server/pg.ts uses spawn/execFile without a shell; bundled/pgtool runs shell commands only from the project own configuration (land.py, deploy.py, checks.py)."
+        "summary": "Runs the bundled pg tool, git and project-configured check, merge, deploy and release commands on the daemon host.",
+        "details": "server/pg.ts uses spawn/execFile without a shell; bundled/pgtool runs shell commands only from the project's own configuration (land.py, deploy.py, checks.py, releaserun.py)."
       },
       {
         "id": "cap.filesystem",
@@ -65,7 +65,7 @@
       {
         "id": "cap.git-remote",
         "label": "Git remotes",
-        "summary": "Periodically runs git fetch against each registered project remote."
+        "summary": "Periodically runs git fetch against each registered project remote; release status also lists and fetches version tags from origin."
       }
     ]
   }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/OliverWalker1122/paseo-worktree-pool.git",
-    "commit": "0742d5c0b48a22e6ef7f24b26a29d4c3dbe21fd6"
+    "commit": "1b65035e754ea84e1873b7bbf0ac0db65d19beea"
   },
   "repository": {
     "url": "https://github.com/OliverWalker1122/paseo-worktree-pool",
-    "commit": "0742d5c0b48a22e6ef7f24b26a29d4c3dbe21fd6"
+    "commit": "1b65035e754ea84e1873b7bbf0ac0db65d19beea"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:01:16Z",
   "submittedBy": "OliverWalker1122",
   "publishedAt": "2026-12-15T14:03:03Z",
-  "reviewedAt": "2026-12-15T14:03:03Z",
+  "reviewedAt": "2026-12-17T20:02:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5747",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6211",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Commit 0742d5c exists in OliverWalker1122/paseo-worktree-pool, is tagged v0.1.0, and holds the manifest and entry files."
+        "summary": "Commit 1b65035 exists in OliverWalker1122/paseo-worktree-pool, is tagged v0.1.1, and holds the manifest and entry files."
       },
       {
         "id": "install",

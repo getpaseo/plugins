@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/akaready/paseo-thinking-zigzag.git",
-    "commit": "3848c295c427c7de5cf5c7be75233685392d5d4a"
+    "commit": "59fc2ac04d792fc04b37c7bfc84300eda1138b58"
   },
   "repository": {
     "url": "https://github.com/akaready/paseo-thinking-zigzag",
-    "commit": "3848c295c427c7de5cf5c7be75233685392d5d4a"
+    "commit": "59fc2ac04d792fc04b37c7bfc84300eda1138b58"
   },
   "categories": [
     "utils"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-11-06T01:15:40Z",
   "submittedBy": "akaready",
   "publishedAt": "2026-11-06T01:15:40Z",
-  "reviewedAt": "2026-12-11T20:07:17Z",
+  "reviewedAt": "2026-12-17T02:53:54Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5316",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6087",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Git tree at the pinned commit 3848c29 was inspected; the commit exists on the remote."
+        "summary": "Git tree at the pinned commit 59fc2ac was inspected; the commit exists on the remote and descends from the previously reviewed 3848c29."
       },
       {
         "id": "dependencies",
@@ -39,6 +39,10 @@
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source with no minified or generated code."
+      },
+      {
+        "id": "update-scope",
+        "summary": "Compared with 3848c29, only the image viewer (pan and zoom), a summary counter fix, a screenshot polling limit, home-directory (~) paths for screenshots and the version number changed."
       }
     ],
     "capabilities": [
@@ -46,7 +50,7 @@
         "id": "cap.filesystem",
         "label": "Reads screenshots",
         "summary": "Reads image files that an agent turn produced so they can be shown in the chat.",
-        "details": "server/screenshot.ts readScreenshotFile resolves the path against the agent directory, searches up to five folder levels beneath it, and returns images of at most 8 MB."
+        "details": "server/screenshot.ts readScreenshotFile resolves the path (absolute, ~/ or relative to the agent directory with a search up to five folder levels deep) and returns only png/jpg/gif/webp-type files; the 8 MB limit now applies to files sent unscaled."
       },
       {
         "id": "cap.subprocesses",

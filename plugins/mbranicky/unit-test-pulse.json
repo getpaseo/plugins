@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-unit-test-pulse",
-    "version": "1.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.2.0.tgz",
-    "integrity": "sha512-nxqBOd0iDUMQHPUu0V2qG32cAIJujpxXili58z7yutB8B7CgV87yt2sWPDEuyR1Cb4bXJXmOaK/0TwCZ+5RDDw=="
+    "version": "1.2.2",
+    "resolved": "https://registry.npmjs.org/paseo-unit-test-pulse/-/paseo-unit-test-pulse-1.2.2.tgz",
+    "integrity": "sha512-Ia4F3C+6kNZGs1osWfyLCCxqbk03tJ9rDdIygwKSOUdlAUoZkWxd88HVWq1Nd4xi0slDk5DpS/FUTBgwzI020w=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/unit-test-pulse",
-    "commit": "c125eba9d54a64cbb7d5bbdbe7c173075664d6af"
+    "commit": "eedcf4f023c5219ca579bf8c35d7a7f267643b67"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-10-20T09:33:21Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-10-20T09:40:04Z",
-  "reviewedAt": "2026-12-16T16:10:00Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6036",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6575",
     "platforms": [
       "desktop",
       "web",
@@ -33,19 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tarball downloaded and its SHA-512 matches the pinned integrity and npm's published value for 1.2.0."
-      },
-      {
-        "id": "changes",
-        "summary": "Added and changed server and client files compared with 1.1.6 were read for network, process, filesystem and eval use."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Runtime dependencies (typescript, ws) are fixed by the shipped npm-shrinkwrap.json with registry sources and no new resolved origins."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
         "id": "obfuscation",
-        "summary": "No obfuscation detected; the package ships readable source."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

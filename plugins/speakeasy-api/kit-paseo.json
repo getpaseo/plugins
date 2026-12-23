@@ -1,0 +1,62 @@
+{
+  "id": "speakeasy-api/kit-paseo",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/speakeasy-api/kit-paseo.git",
+    "commit": "9a109c212095671c1ef2df702e47cbe48235cfb9"
+  },
+  "repository": {
+    "url": "https://github.com/speakeasy-api/kit-paseo",
+    "commit": "9a109c212095671c1ef2df702e47cbe48235cfb9"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-17T22:06:38Z",
+  "submittedBy": "danielkov",
+  "publishedAt": "2026-12-18T04:08:04Z",
+  "reviewedAt": "2026-12-18T04:08:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6232",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pin matches the reviewed main commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "There are no runtime dependencies or build scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The server entry is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Kit command",
+        "summary": "Starts the installed Kit agent in the workspace with its own sign-in and model configuration.",
+        "details": "index.server.ts registers kit acp through runAcpProvider."
+      }
+    ]
+  },
+  "listing": {
+    "icon": "https://raw.githubusercontent.com/speakeasy-api/kit-paseo/ca39a7a17fc522e90e872eb42771928a9f4eb36b/assets/icon.png",
+    "description": "Run Kit in your workspace and answer its questions directly in the Paseo conversation.",
+    "media": [
+      "https://raw.githubusercontent.com/speakeasy-api/kit-paseo/f7ac96c67ae782e45a958af25cac49810b54fb42/assets/question.png",
+      "https://cdn.jsdelivr.net/gh/speakeasy-api/kit-paseo@f7ac96c67ae782e45a958af25cac49810b54fb42/assets/demo.mp4",
+      "https://raw.githubusercontent.com/speakeasy-api/kit-paseo/f7ac96c67ae782e45a958af25cac49810b54fb42/assets/changes.png"
+    ]
+  }
+}

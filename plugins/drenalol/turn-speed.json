@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-turn-speed",
-    "version": "1.5.1",
-    "resolved": "https://registry.npmjs.org/paseo-turn-speed/-/paseo-turn-speed-1.5.1.tgz",
-    "integrity": "sha512-ibj8xyEca4Z7ptYssGvqaj3mWujy4Of/7Z6ayusQt/zHjP1TJ2jZCsy5AnGwja2qBIp60uBAAGtIzslf57h0gg=="
+    "version": "1.5.2",
+    "resolved": "https://registry.npmjs.org/paseo-turn-speed/-/paseo-turn-speed-1.5.2.tgz",
+    "integrity": "sha512-Jh4PSoCXLw0t3VQiIO/qQ9dH8XX3OIcw1siOvsH0pMqG9aa3CfKRc+1H5DP4h5j5MUS/z5OdJcjxWQnhemVQ3w=="
   },
   "repository": {
     "url": "https://github.com/Drenalol/paseo-turn-speed"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-15T09:38:49Z",
   "submittedBy": "Drenalol",
   "publishedAt": "2026-10-15T09:47:11Z",
-  "reviewedAt": "2026-12-16T18:05:09Z",
+  "reviewedAt": "2026-12-17T11:50:18Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/Drenalol/paseo-turn-speed/f8dae365f6339caa14265d6399d3f30ebec5f26b/images/desktop-popover.png",
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6042",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6167",
     "platforms": [
       "desktop",
       "web",
@@ -39,15 +39,20 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published tarballs match the pinned hashes and npm metadata."
+        "summary": "Both published tarballs match the pinned hashes."
       },
       {
         "id": "dependencies",
-        "summary": "The release declares no installed dependencies or preparation commands; only development-only package ranges and the minimum Paseo version changed."
+        "summary": "The release declares no installed dependencies or preparation commands; only the version changed in package.json."
       },
       {
         "id": "changes",
-        "summary": "Version 1.5.1 adjusts the popover layout and settings screen for newer Paseo releases without new network, file or process access."
+        "summary": "Version 1.5.2 changes how the composer pill label is measured and shortened to fit, plus matching README and settings text, without new network, file or process access.",
+        "details": "client/format.ts (text-width tables), client/pill.tsx (fitPillLabel, pill icon per turn state), client/settings.tsx (hint text)."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation detected."
       }
     ],
     "capabilities": [

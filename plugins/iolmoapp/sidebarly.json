@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/sidebarly.git",
-    "commit": "841b2ab47a5ebd4678fdc95b728d223d4465dda9"
+    "commit": "799f65c91ed0e9b1f67cb188b3fbcad195364408",
+    "tag": "v1.4.9"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/sidebarly",
-    "commit": "841b2ab47a5ebd4678fdc95b728d223d4465dda9"
+    "commit": "799f65c91ed0e9b1f67cb188b3fbcad195364408"
   },
   "categories": [
     "sidebar",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-17T02:02:06Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-17T02:02:06Z",
-  "reviewedAt": "2026-12-17T02:02:06Z",
+  "reviewedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6072",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6478",
     "platforms": [
       "desktop",
       "web",
@@ -31,16 +32,16 @@
     "notes": [],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Record pins the exact reviewed Git commit."
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Build runs npm ci --omit=dev --ignore-scripts against a lockfile resolving only to registry.npmjs.org."
+        "summary": "Installs locked npm dependencies with lifecycle scripts disabled."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation."
+        "id": "scope",
+        "summary": "Reads enabled plugins’ client files to find workspace panels for the tab menu."
       }
     ],
     "capabilities": [
@@ -55,6 +56,29 @@
         "label": "Chat database read",
         "summary": "Opens the local Paseo database read-only for full-text chat search.",
         "details": "server/handlers.ts opens $PASEO_HOME/paseo.db with node:sqlite readOnly when Title + chat & terminals search is on."
+      },
+      {
+        "id": "cap.agents.delete",
+        "label": "Permanent deletion",
+        "summary": "After you confirm, permanently deletes sessions, workspaces or whole projects from Paseo; files on disk are not touched.",
+        "details": "server/handlers.ts handleDeleteAgent, handleDeleteWorkspace and handleDeleteProject call the local daemon client (deleteAgent, killTerminal, archiveWorkspace, removeProject) and record removed workspace ids in plugin-data/sidebarly/deleted-workspaces.json."
+      },
+      {
+        "id": "cap.terminals",
+        "label": "Terminal launch",
+        "summary": "Opens a terminal in a workspace when you pick a terminal profile from the new-tab menu.",
+        "details": "server/handlers.ts handleGetNewTabMenu reads $PASEO_HOME/config.json terminal profiles and Pills settings; handleLaunchTerminal calls createTerminal with the chosen command and arguments."
+      },
+      {
+        "id": "cap.agents.autoprune",
+        "label": "Automatic empty-workspace cleanup",
+        "summary": "Archives or removes workspaces and projects that have no sessions or terminals left, without asking each time; files on disk are not touched.",
+        "details": "server/handlers.ts pruneActiveWorkspaceIfEmpty, pruneProjectIfEmpty and the pruneEmptyActive path of handleListArchived call archiveWorkspace(force), removeProject and record tombstones in deleted-workspaces.json. Skips workspaces the client lists as protected (open non-session tabs), those with live sessions or terminals, background items, and recently created or restored ones."
+      },
+      {
+        "id": "cap.plugin-discovery",
+        "label": "Plugin discovery",
+        "summary": "Reads enabled plugins’ client files to find workspace panels for the tab menu."
       }
     ]
   }

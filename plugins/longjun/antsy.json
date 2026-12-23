@@ -1,0 +1,68 @@
+{
+  "id": "longjun/antsy",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/longjun/antsy.git",
+    "commit": "80c55ac3e56934cf84b4ce6c7221df0b58c17f45"
+  },
+  "repository": {
+    "url": "https://github.com/longjun/antsy",
+    "commit": "80c55ac3e56934cf84b4ce6c7221df0b58c17f45"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-17T12:50:11Z",
+  "submittedBy": "longjun",
+  "publishedAt": "2026-12-17T14:08:55Z",
+  "reviewedAt": "2026-12-17T14:08:55Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6176",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the main commit 80c55ac resolved during review; its tree was inspected without building."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build step; the lockfile lists development-only packages from registry.npmjs.org."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests, subprocesses, eval, dynamic imports or browser storage in the plugin code."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Plain TypeScript source; the only encoded blob is the bundled Geist Mono font, with its license."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-status",
+        "label": "Watches agent status",
+        "summary": "Listens to agent status updates in the app to start and end breaks, without reading message content.",
+        "details": "client/watcher.ts uses PluginClientContext agent snapshots (running, idle, error, permission, question and plan states) only."
+      },
+      {
+        "id": "cap.audio",
+        "label": "Plays a sound",
+        "summary": "Plays a short generated tone when a break ends, if sound alerts are on.",
+        "details": "client/chime.ts builds an 8-bit WAV in memory and passes it to client.playAudio."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Interface",
+        "summary": "Adds a composer button, a full-screen break overlay and a settings screen."
+      }
+    ]
+  }
+}

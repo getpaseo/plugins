@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/skillsly.git",
-    "commit": "3cacd22d30864a6ce11824d7151626169f47071b"
+    "commit": "a055fff88ea8029228d7de7752e72a84d0c6b5a9"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/skillsly",
-    "commit": "3cacd22d30864a6ce11824d7151626169f47071b"
+    "commit": "a055fff88ea8029228d7de7752e72a84d0c6b5a9"
   },
   "categories": [
     "orchestration",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-16T00:02:27Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T00:02:27Z",
-  "reviewedAt": "2026-12-17T02:04:50Z",
+  "reviewedAt": "2026-12-23T04:43:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6082",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6825",
     "platforms": [
       "desktop",
       "web",
@@ -31,28 +31,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins the exact reviewed Git commit 3cacd22d3086."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source; no obfuscation or minified code."
-      },
-      {
-        "id": "install",
-        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile change in 1.2.2 is a version string."
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
       },
       {
         "id": "changes",
-        "summary": "v1.2.2 to v1.2.3 only restyles the toggle switch and disabled-row opacity; no dependency, network, subprocess or eval changes.",
-        "details": "Diffed both trees. client/toggle-switch.tsx, client/draft-pill.tsx and client/skillsly-pill.tsx change layout and colour only; package.json, lockfile and server/assets.ts change only the version string."
+        "summary": "Adds Gemini skill links and builds a separate folder of enabled skills for each session."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Skill folders and CLI config",
-        "summary": "Reads and writes your shared skills folder and mirrors copies of skills into Pi, OpenCode, Antigravity, Codex, Claude Code and Paseo Bot skill folders and settings.",
-        "details": "server/sync.ts and server/skills.ts materializeSkillCopy write directories tagged with .skillsly-copy.json and write marked blocks in ~/.pi/agent/settings.json, ~/.config/opencode/opencode.json, ~/.codex/config.toml and ~/.claude/settings.json; on by default with per-platform switches. User-owned skill folders are left alone."
+        "summary": "Reads and writes your shared skills folder and links or copies skills into Pi, OpenCode, Antigravity, Codex, Claude Code and Paseo Bot skill folders and settings.",
+        "details": "server/sync.ts and server/skills.ts create symlinks (copies tagged .skillsly-copy.json for Antigravity and Paseo Bots) and write marked blocks in ~/.pi/agent/settings.json, ~/.config/opencode/opencode.json, ~/.codex/config.toml and ~/.claude/settings.json; on by default with per-platform switches. User-owned skill folders are left alone."
       },
       {
         "id": "cap.filesystem.delete",
@@ -69,8 +64,13 @@
       {
         "id": "cap.sessions",
         "label": "Per-session shadow folders",
-        "summary": "Gives each Paseo session its own config folder with copies of enabled skills so skills can be switched per session.",
+        "summary": "Gives each Paseo session its own config folder with links to enabled skills so skills can be switched per session.",
         "details": "server/isolation.ts sets PI_CODING_AGENT_DIR, CODEX_HOME, OPENCODE_CONFIG_DIR, CLAUDE_CONFIG_DIR and PASEO_AGY_GEMINI_DIR under $PASEO_HOME/plugin-data/skillsly/sessions/<agentId> and removes them on archive."
+      },
+      {
+        "id": "cap.gemini",
+        "label": "Gemini sessions",
+        "summary": "Adds Gemini skill links and builds a separate folder of enabled skills for each session."
       }
     ]
   }

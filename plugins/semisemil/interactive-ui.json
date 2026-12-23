@@ -1,27 +1,24 @@
 {
   "id": "semisemil/interactive-ui",
-  "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "9279440942c06c8e27c6463b536624762a952c72",
-    "pluginPath": "plugin"
-  },
-  "repository": {
-    "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "9279440942c06c8e27c6463b536624762a952c72"
-  },
   "categories": [
     "workspaces",
     "extras"
   ],
   "submittedAt": "2026-12-12T08:14:45Z",
   "submittedBy": "semisemil",
-  "publishedAt": "2026-12-12T08:14:45Z",
-  "reviewedAt": "2026-12-16T12:01:59Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/semisemil/interactive-ui.git",
+    "commit": "8cb0aeba307ca3af38f7a120f23791250d157b27",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/semisemil/interactive-ui",
+    "commit": "8cb0aeba307ca3af38f7a120f23791250d157b27"
+  },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6000",
     "platforms": [
       "desktop",
       "web",
@@ -29,28 +26,6 @@
       "android"
     ],
     "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Pinned to commit 9279440 (tag v0.4.1) of the author repository, plugin path plugin, the exact commit the author asked for; the commit exists."
-      },
-      {
-        "id": "update-diff",
-        "summary": "Compared with the previously listed commit 3343266: adds a shared submit bar for multiple questions across tabs and blocks; no subprocesses, eval or network requests were added, and dependencies are unchanged."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Build command npm ci --omit=dev --ignore-scripts is unchanged; the lockfile differs only in the version string, and runtime dependencies are unchanged."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source and an unminified vendored library with no obfuscation."
-      },
-      {
-        "id": "overview",
-        "summary": "The author ships OVERVIEW.md and OVERVIEW.ko.md beside paseo-plugin.json."
-      }
-    ],
     "capabilities": [
       {
         "id": "cap.files",
@@ -70,6 +45,19 @@
         "summary": "Reads a CSV or JSON file from the agent's workspace when a data view asks for it, up to a size limit set in settings (default 2 MiB, at most 10 MiB).",
         "details": "server/data.ts readDataset resolves the path with realpath, rejects anything outside the workspace, refuses non-regular files, applies the maxFileMiB setting (shared/dataset.ts fileLimitMiB) and a 100,000-cell cap."
       }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6796",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
+      }
     ]
-  }
+  },
+  "reviewedAt": "2026-12-23T04:33:20Z",
+  "publishedAt": "2026-12-12T08:14:45Z"
 }

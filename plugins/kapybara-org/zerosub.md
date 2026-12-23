@@ -6,6 +6,8 @@ The `claude` and/or `codex` CLI must be installed where the daemon runs. Grok, C
 
 ChatGPT Team or Business members can be added separately when Codex returns their email; an unknown member cannot replace an existing managed member or add a duplicate workspace account.
 
+On Linux, **Route Claude providers with their own config folder** lets providers with a separate `CLAUDE_CONFIG_DIR` use account switching. It is off by default. Choose **Sign in for this folder** for each subscription you want to use there. ZeroSub links the provider’s settings and history into separate account folders and keeps each login separate. Removing an account deletes its managed folders and attempts to sign out first. ZeroSub also cleans up those copies if the original folder disappears or no provider uses it for seven days.
+
 ## Switching
 
 Each Claude or Codex agent gets an account button in its message box once a provider has two or more accounts, and `/account <name>` does the same from the keyboard. Automatic switching is on by default: when the CLI reports a usage limit, an idle agent moves to the account with the most room left and a timeline note says so, and a busy agent moves after its turn.
@@ -16,7 +18,7 @@ A Claude conversation moves in place and keeps its history. A Codex thread canno
 
 Automatic switches and resets follow the task’s most recently used tab. Switching is refused while another tab in the task is working or awaiting permission, and the source tab must have stopped. If a handoff cannot be confirmed, the switch stops and identifies the tab to check. Disabling an account leaves its existing ChatGPT threads on it.
 
-With **Spread new agents across accounts** enabled, new ChatGPT agents prefer a weekly reset within one day when every usable account has complete usage less than 30 minutes old and the selected account has at least 20% left in each window. Otherwise the plugin chooses the account with the most room. Existing agents stay on their accounts.
+With **Spread new agents across accounts** enabled, new ChatGPT agents prefer a weekly reset within one day when every usable account has complete usage less than 30 minutes old and the selected account has at least 20% left in each window. Otherwise the plugin chooses the account with the most room. For new Claude agents, an account whose week would otherwise reset mostly unused can win, and the agent's account list says "Week would reset unused". Existing agents stay on their accounts.
 
 **Use ChatGPT credits when a limit is reached** is off by default. Enabling it keeps accounts with prepaid credits eligible after their usage windows fill, so new agents can spend paid credits even while another account has room. A limit actually reported by a stopped turn still applies. The account cards and agent menus show available credits.
 
@@ -58,3 +60,7 @@ API keys and AWS access keys that you enter are stored in the account's own fold
 - Claude usage for an idle account retains its last reading between refreshes; background sign-in renewal covers stale resets and limited accounts, and Anthropic rate-limits the usage endpoint.
 
 *This plugin entry was imported from [paseo.cafe](https://paseo.cafe/plugins/zerosub).*
+
+## API accounts
+
+You can also use an OpenAI API key with Codex. API usage is billed separately from your subscription. For Antigravity API accounts, choose a Gemini-compatible gateway you trust. It receives your key and requests. Use HTTPS to protect them in transit.

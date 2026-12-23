@@ -17,5 +17,34 @@
   "submittedAt": "2026-10-28T13:00:59Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:00:59Z",
-  "reviewedAt": "2026-12-23T12:34:47Z"
+  "reviewedAt": "2026-12-23T14:04:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6941",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "The rename helper previews conversation context and reads the temporary agent timeline for name suggestions."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Conversation access",
+        "summary": "Sends selected conversation text to your chosen model and applies the generated agent or workspace name."
+      }
+    ]
+  }
 }

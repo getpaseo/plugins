@@ -19,5 +19,35 @@
   "submittedAt": "2026-10-16T15:59:40Z",
   "submittedBy": "anh-chu",
   "publishedAt": "2026-10-17T21:08:46Z",
-  "reviewedAt": "2026-12-21T23:39:12Z"
+  "reviewedAt": "2026-12-23T04:04:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6736",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.interactive",
+        "label": "Interactive replies",
+        "summary": "Displays agent-generated content and can send a follow-up to repair broken blocks.",
+        "details": "The client sandboxes scripts in an iframe. Optional web lookups fetch maps and images. The repair hook reads recent timeline entries."
+      }
+    ]
+  }
 }

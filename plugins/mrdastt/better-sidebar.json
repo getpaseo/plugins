@@ -3,23 +3,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/better-sidebar.git",
-    "commit": "e188e350dc7dbea49b0a23e16ee77e6b0dd57c7c"
+    "commit": "4949020bb1367942f95d4ae8fe424b150d6c2625"
   },
   "repository": {
     "url": "https://github.com/mrdastt/better-sidebar",
-    "commit": "e188e350dc7dbea49b0a23e16ee77e6b0dd57c7c"
+    "commit": "4949020bb1367942f95d4ae8fe424b150d6c2625"
   },
   "categories": [
     "sidebar"
   ],
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
-  "reviewedAt": "2026-12-23T18:03:42Z",
+  "reviewedAt": "2026-12-23T20:02:32Z",
   "publishedAt": "2026-12-23T04:58:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6987",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6996",
     "platforms": [
       "desktop",
       "web",
@@ -35,6 +35,10 @@
       {
         "id": "dependencies",
         "summary": "Uses a locked npm tree with lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "Auto-pin checks session labels to skip automated chats."
       }
     ],
     "capabilities": [

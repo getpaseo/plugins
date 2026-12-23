@@ -17,5 +17,34 @@
   "submittedAt": "2026-12-19T11:33:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:26:41Z",
-  "reviewedAt": "2026-12-23T12:27:24Z"
+  "reviewedAt": "2026-12-23T14:03:51Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6931",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Find handles wrapped words and keyboard shortcuts in the local PDF reader."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local PDF rendering",
+        "summary": "Reads workspace PDFs after checking their real paths and renders pages locally in a PDFium worker."
+      }
+    ]
+  }
 }

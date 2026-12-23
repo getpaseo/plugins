@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-keep-awake",
-    "version": "0.1.5",
-    "resolved": "https://registry.npmjs.org/paseo-keep-awake/-/paseo-keep-awake-0.1.5.tgz",
-    "integrity": "sha512-hsTZPrRHW1ndBFescJTE741ppQrQ69SpvaR2o42/MO7fTMy756fn+BWVzYlz7OkPNvlVfF4LVTl/YuBf3VJGzw=="
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-keep-awake/-/paseo-keep-awake-0.2.0.tgz",
+    "integrity": "sha512-NC/7/UCX0d8OHoeBk1VULE1v/aJvhkIv7y7527A4w3u49YLG5pVUuAK4JjYMZAsaVziNWpV44usFXTkG16XhMg=="
   },
   "repository": {
     "url": "https://github.com/hichamboushaba/paseo-plugins/tree/HEAD/keep-awake",
-    "commit": "6d32713157c2351041023feafd37c3530d287990"
+    "commit": "1e69a8166e88d40b0a13a93d9b06ddc79b9245fc"
   },
   "categories": [
     "daemon-management"
@@ -17,17 +17,11 @@
   "submittedAt": "2026-09-28",
   "submittedBy": "hichamboushaba",
   "publishedAt": "2026-09-28",
-  "reviewedAt": "2026-12-17T00:20:00Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/hichamboushaba/paseo-plugins/d15242bc107b004e493f2e13cccb057ccd4cc296/keep-awake/images/settings.png",
-      "https://raw.githubusercontent.com/hichamboushaba/paseo-plugins/d15242bc107b004e493f2e13cccb057ccd4cc296/keep-awake/images/workspace-menu.png"
-    ]
-  },
+  "reviewedAt": "2026-12-23T04:43:41Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6067",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6837",
     "platforms": [
       "desktop"
     ],
@@ -35,19 +29,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches pinned npm SHA-512 integrity hash."
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; only development packages are listed."
+        "summary": "The manifest requests no dependency installation or build command."
       },
       {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected; all code is readable TypeScript."
-      },
-      {
-        "id": "overview",
-        "summary": "The author OVERVIEW.md explains behavior, host commands and limits."
+        "id": "changes",
+        "summary": "Runs local sleep inhibitors and watches the GNOME session owner to renew the lock."
       }
     ],
     "capabilities": [

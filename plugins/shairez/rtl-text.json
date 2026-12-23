@@ -1,0 +1,49 @@
+{
+  "id": "shairez/rtl-text",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "shairez",
+  "submittedAt": "2026-12-21T14:13:29Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/shairez/paseo-rtl-text.git",
+    "commit": "af5645cf9f5452d347bef8ca5b60734f7f19249d"
+  },
+  "repository": {
+    "url": "https://github.com/shairez/paseo-rtl-text",
+    "commit": "af5645cf9f5452d347bef8ca5b60734f7f19249d"
+  },
+  "reviewedAt": "2026-12-23T04:04:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6712",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.reply",
+        "label": "Reply direction",
+        "summary": "Reads agent replies locally to set text direction.",
+        "details": "The client applies right-to-left layout to Hebrew and Arabic text and preserves code direction."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T04:04:04Z"
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nobles92ts-ship-it/session-deck.git",
-    "commit": "bb7136f23acd0f4796a129435afc1bf18ec6c306",
-    "tag": "v0.2.2"
+    "commit": "253509f39096e53ba2599753dc8d347646685055",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/nobles92ts-ship-it/session-deck",
-    "commit": "bb7136f23acd0f4796a129435afc1bf18ec6c306"
+    "commit": "253509f39096e53ba2599753dc8d347646685055"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T12:23:09Z",
   "submittedBy": "nobles92ts-ship-it",
   "publishedAt": "2026-12-15T18:03:01Z",
-  "reviewedAt": "2026-12-17T12:01:47Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6159",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6856",
     "platforms": [
       "desktop",
       "web"
@@ -30,19 +30,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.2 resolves to the pinned commit bb7136f on the author repository."
+        "summary": "The submitted Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no build or install step; the lockfile covers development tooling only."
+        "summary": "The manifest requests no install or build commands."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation detected."
-      },
-      {
-        "id": "bump-diff",
-        "summary": "Compared with v0.2.1: renaming a session now changes only the deck label, and the call that renamed the Paseo workspace was removed."
+        "summary": "The reviewed TypeScript is readable."
       }
     ],
     "capabilities": [
@@ -63,6 +59,11 @@
         "label": "Linked videos",
         "summary": "Opens video files linked in chats by asking a separate Paseo Chat Media plugin to load them.",
         "details": "client/video.tsx dispatches a window CustomEvent session-deck:read-video; the plugin itself reads no files or network."
+      },
+      {
+        "id": "cap.session-controls",
+        "label": "Session controls",
+        "summary": "Groups chats across hosts and starts sessions in selected project folders."
       }
     ]
   }

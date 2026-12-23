@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/gianfrancodemarco/paseo-docker-explorer.git",
-    "commit": "06eab0f468b0df01a76ea45cf1cc09c8a004b439"
+    "commit": "107c62ee04500c299c31524858af0f5959af1aa5",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/gianfrancodemarco/paseo-docker-explorer",
-    "commit": "06eab0f468b0df01a76ea45cf1cc09c8a004b439"
+    "commit": "107c62ee04500c299c31524858af0f5959af1aa5"
   },
   "categories": [
     "workspaces",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-20T22:01:04Z",
   "submittedBy": "gianfrancodemarco",
   "publishedAt": "2026-12-20T22:01:04Z",
-  "reviewedAt": "2026-12-20T22:01:04Z",
+  "reviewedAt": "2026-12-23T03:48:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6352",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6671",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and both entry points."
+        "summary": "The pinned Git tree includes the manifest and both entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "The plugin ships readable TypeScript."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Only the icon and package version changed."
       }
     ],
     "capabilities": [

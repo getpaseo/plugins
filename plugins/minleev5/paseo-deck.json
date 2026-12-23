@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/MinLeeV5/paseo-deck.git",
-    "commit": "f632ce8ea37509d94f4fe7ea2e3863396bd9fffd",
-    "tag": "v1.3.1",
+    "commit": "3d4b666258590a059131e30ea2f717c37034fffa",
+    "tag": "v1.6.0",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/MinLeeV5/paseo-deck",
-    "commit": "f632ce8ea37509d94f4fe7ea2e3863396bd9fffd"
+    "commit": "3d4b666258590a059131e30ea2f717c37034fffa"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-12T06:30:58Z",
   "submittedBy": "MinLeeV5",
   "publishedAt": "2026-11-12T06:30:58Z",
-  "reviewedAt": "2026-12-08T20:05:10Z",
+  "reviewedAt": "2026-12-23T04:08:24Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4945",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6749",
     "platforms": [
       "desktop",
       "web",
@@ -38,11 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The release tag matches the exact reviewed Git pin."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin declares no installed runtime dependencies or preparation commands."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

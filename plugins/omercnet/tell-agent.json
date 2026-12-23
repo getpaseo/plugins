@@ -17,11 +17,35 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-20T20:42:22Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/tell-agent/docs/images/tell-agent-picker.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/tell-agent/docs/images/tell-agent-compose.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6583",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm archive against its published SHA-512 digest."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent messaging",
+        "summary": "Reads agent, workspace and project names on the connected host and asks the current agent to forward your message to another agent.",
+        "details": "client/agents.ts lists agents; client/messaging.ts sends the forward request over the existing host connection. No files or other services."
+      }
     ]
   }
 }

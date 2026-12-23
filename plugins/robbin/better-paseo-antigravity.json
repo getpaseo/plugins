@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "831d3943e58baa392112c3d70cb5d4d39f988d26",
-    "tag": "v0.13.0"
+    "commit": "aec97e55925d5e037ba3b5db4b5a137af3c76dc5",
+    "tag": "v0.16.1"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "831d3943e58baa392112c3d70cb5d4d39f988d26"
+    "commit": "aec97e55925d5e037ba3b5db4b5a137af3c76dc5"
   },
   "categories": [
     "providers"
@@ -16,29 +16,20 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-12T14:45:00Z",
+  "reviewedAt": "2026-12-23T04:33:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5439",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6801",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.13.0 (annotated) resolves to the pinned commit 831d394, which descends from the previous pin v0.11.0."
-      },
-      {
-        "id": "update-diff",
-        "summary": "Registers a provider for each custom Antigravity profile found in the Paseo config, scopes usage checks to the owning provider, and skips the system-prompt append when a session already has a native session id.",
-        "details": "Compared v0.11.0 and v0.13.0 (17 files, mostly docs and tests). The only new access is server/provider-config.ts reading config.json under PASEO_HOME and keeping only provider ids that start with better-paseo-antigravity-."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; package.json changes only the version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -72,6 +63,12 @@
         "summary": "Reads the Paseo config file to find your custom Antigravity provider profiles.",
         "details": "server/provider-config.ts reads config.json under PASEO_HOME once at startup and keeps only the ids of enabled agents.providers entries named better-paseo-antigravity-*; nothing else from the file is used or sent."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

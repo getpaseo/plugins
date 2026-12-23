@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-23T03:58:46Z",
+  "reviewedAt": "2026-12-23T12:03:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6703",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6922",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both npm tarballs against registry SHA-512 values."
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
       },
       {
-        "id": "dependencies",
-        "summary": "The shrinkwrap pins client, MCP and GenUI dependencies to npm with integrity hashes and no production install hooks."
+        "id": "installation",
+        "summary": "No plugin build command is declared."
       }
     ],
     "capabilities": [

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.8.0",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.8.0.tgz",
-    "integrity": "sha512-klml+foFmmrGtP0bPjv7zB3E8k+CfCkUjHDqhWqvMpk+VsaVY0UTMMtGpw4rlJz9nKmgpKBsg6qoyG46LWYfxA=="
+    "version": "2.9.0",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.9.0.tgz",
+    "integrity": "sha512-kQ0YCUnMou+exacgdnXSOW/SfNotRJzvuTRQKWvDd/Sgew5B4/g3KIrc7sx1960OiAON9XKlP9ubJEQwQnK1CQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "b34ba619380f49cc32827760dbee6fe5939decaa"
+    "commit": "cd4d23bcb19ed05719ebb8fbf885a89f780ddd81"
   },
   "categories": [
     "git"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-21T14:39:26Z",
+  "reviewedAt": "2026-12-23T14:03:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6713",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6928",
     "platforms": [
       "desktop",
       "web",
@@ -32,25 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.8.0 tarball matches the registry pin and npm SHA-512 metadata."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The package still has no production dependencies or install commands; the Slack client uses Node's built-in fetch and WebSocket."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "All shipped code is readable TypeScript or plain JavaScript."
-      },
-      {
-        "id": "user-control",
-        "summary": "Slack is off by default and connects only after the user turns it on and pastes tokens from a Slack app they created; only the Slack user they allow in Paseo can send.",
-        "details": "server/slack/index.ts starts the connection only when settings.slack.enabled is true and both tokens are set. A claim from Slack (server/slack/app.ts) only records a pending request; the owner is set by Allow in the Slack section of the settings screen (send-to-paseo.slack.update answerClaim). The owner check runs on the shortcut, block_actions and every submission."
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
       },
       {
         "id": "changes",
-        "summary": "Minor release: adds an optional Slack message shortcut that connects to slack.com and starts or messages agents, a pushed sidebar summary and a new icon; network, credential and agent access widen when Slack is turned on.",
-        "details": "Compared with the previously listed tarball: 12 files added (OVERVIEW.md, client/feed.ts, client/slack.tsx, server/feed.ts, server/slack/{api,app,index,send,socket,views}.ts, server/slack.test.mjs, shared/slack.ts) and 15 changed, including index.server.ts, server/settings.ts, server/git.ts, server/bridge.ts, server/attention.ts, shared/contracts.ts, shared/summary.ts, client chat/overview/settings/sidebar, assets/icon.svg, README.md and package.json. New destination: https://slack.com (apps.connections.open, a Socket Mode WebSocket to the URL it returns, views.open, views.update, chat.getPermalink). New surface RPCs send-to-paseo.slack.get and send-to-paseo.slack.update, and a send-to-paseo.summary-feed subscription for the sidebar. New subprocess call: git config --global user.name. No new dependencies or scripts beyond the test list."
+        "summary": "Slack setup checks pasted tokens with Slack and workspace searches send matching agent, project, branch and linked item details to Slack."
       }
     ],
     "capabilities": [
@@ -82,6 +68,11 @@
         "id": "cap.plugin-rpc",
         "label": "Follow-up alerts",
         "summary": "Shares the latest failed send's label (a pull request, or a Slack channel) and error with Follow-up through the daemon."
+      },
+      {
+        "id": "cap.slack",
+        "label": "Slack search",
+        "summary": "Slack setup checks pasted tokens with Slack and workspace searches send matching agent, project, branch and linked item details to Slack."
       }
     ]
   }

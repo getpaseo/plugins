@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xenowei/paseo-continuity-pro.git",
-    "commit": "90ecc90ef130a41c531ef089dd19f1722cd32a4d",
-    "tag": "v1.0.3"
+    "commit": "c19c984a069ea22cbe119efd38f0ee3f44a6ded4",
+    "tag": "v1.0.4"
   },
   "repository": {
     "url": "https://github.com/xenowei/paseo-continuity-pro",
-    "commit": "90ecc90ef130a41c531ef089dd19f1722cd32a4d"
+    "commit": "c19c984a069ea22cbe119efd38f0ee3f44a6ded4"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-14T04:45:06Z",
   "submittedBy": "xenowei",
   "publishedAt": "2026-12-15T02:04:37Z",
-  "reviewedAt": "2026-12-23T03:28:49Z",
+  "reviewedAt": "2026-12-23T06:02:09Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6602",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6886",
     "platforms": [
       "desktop",
       "web",
@@ -40,7 +40,7 @@
       },
       {
         "id": "changes",
-        "summary": "The composer now uses a shared popover to avoid duplicate controls across panes."
+        "summary": "Provider selection now reads compact snapshots when the full list is empty."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/weineel/paseo-channels.git",
-    "commit": "d5c803805f38b7b523af96ca7d93f187c9643013",
-    "tag": "v0.3.0"
+    "commit": "374e80a69331d6ac4840280fb9ba190e67059597",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/weineel/paseo-channels",
-    "commit": "d5c803805f38b7b523af96ca7d93f187c9643013"
+    "commit": "374e80a69331d6ac4840280fb9ba190e67059597"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-09T08:06:39Z",
   "submittedBy": "weineel",
   "publishedAt": "2026-12-09T08:50:00Z",
-  "reviewedAt": "2026-12-23T03:28:49Z",
+  "reviewedAt": "2026-12-23T08:03:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6606",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6902",
     "platforms": [
       "desktop",
       "web"
@@ -30,15 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git tree contains the manifest and entry files."
+        "summary": "Verified the manifest and entry files at the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "Uses npm ci with a shrinkwrap and lifecycle scripts disabled."
-      },
-      {
-        "id": "changes",
-        "summary": "Bot setup uses Feishu registration with an HTTPS domain check and generates QR codes locally."
+        "summary": "Uses a locked npm install with lifecycle scripts disabled."
       }
     ],
     "capabilities": [

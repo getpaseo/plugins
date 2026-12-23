@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-22T12:00:17Z",
+  "reviewedAt": "2026-12-23T04:33:20Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -26,36 +26,42 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 1.2.0 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
       },
       {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected; the package ships readable TypeScript source."
-      },
-      {
-        "id": "changes",
-        "summary": "Agent searches now answer from the local index, which also covers tool calls and their output; Chinese, Japanese and Korean search was added, and restoring uses the Paseo SDK instead of the CLI.",
-        "details": "Compared 1.1.1 and 1.2.0 tarballs: server/phrase-search.ts and OVERVIEW.md are new; server/index-db.ts, indexer.ts, native-tools.ts, fts-query.ts, restore-agent.ts and shared/highlight.ts changed; the vendored settings feed changed only its version comment. No new runtime dependencies, install scripts or network requests."
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs grep on the daemon host for literal and regular-expression searches, and for agent searches the index cannot answer.",
-        "details": "server/search.ts uses spawn without a shell. Restoring an archived session no longer runs the paseo CLI; server/restore-agent.ts calls the Paseo SDK."
+        "summary": "Runs grep for literal searches and the paseo CLI to restore archived sessions on the daemon host.",
+        "details": "server/search.ts uses spawn without a shell for grep; server/restore-agent.ts uses execFile for paseo."
       },
       {
         "id": "cap.filesystem",
         "label": "Transcript access",
         "summary": "Reads Paseo session records and Claude, Codex, Antigravity and OpenCode transcripts, and writes only its own search index and OpenCode export cache.",
-        "details": "The index covers what was said and, from 1.2.0, tool calls and their output; for tool output it stores search terms and file positions, not the text itself. An agent search or a ranked search starts building it in the background. OpenCode's database is opened read-only in server/opencode.ts; caches live under $PASEO_HOME/plugin-data/agents-history/."
+        "details": "OpenCode's database is opened read-only in server/opencode.ts; caches live under $PASEO_HOME/plugin-data/agents-history/."
       },
       {
         "id": "cap.agent-tools",
         "label": "Agent tools",
-        "summary": "Gives interactive Claude and Codex sessions tools that search and read past transcripts on their own host, tool output included."
+        "summary": "Gives interactive Claude and Codex sessions tools that search and read past transcripts on their own host."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Searches transcripts across connected hosts and restores sessions on their original host."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/spacedock-dev/paseo-plugins.git",
-    "commit": "b1341cc49745a9cfdd2e21f8ed73ad1b68e11cab",
-    "tag": "compass-v0.1.3",
+    "commit": "61adef8fb388f85930cf833c78e827d3a947fc4b",
+    "tag": "compass-v0.1.4",
     "pluginPath": "compass"
   },
   "repository": {
     "url": "https://github.com/spacedock-dev/paseo-plugins",
-    "commit": "b1341cc49745a9cfdd2e21f8ed73ad1b68e11cab"
+    "commit": "61adef8fb388f85930cf833c78e827d3a947fc4b"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T02:01:36Z",
   "submittedBy": "gcko",
   "publishedAt": "2026-12-14T02:01:36Z",
-  "reviewedAt": "2026-12-17T06:02:36Z",
+  "reviewedAt": "2026-12-19T16:01:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6113",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6310",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to Git commit b1341cc49745a9cfdd2e21f8ed73ad1b68e11cab, which the tag compass-v0.1.3 resolves to."
+        "summary": "Pinned to Git commit 61adef8fb388f85930cf833c78e827d3a947fc4b, which the tag compass-v0.1.4 resolves to."
       },
       {
         "id": "obfuscation",
@@ -61,7 +61,7 @@
         "id": "cap.agents",
         "label": "Agent sessions",
         "summary": "Reads each agent workspace, provider and session ID, and offers a correction the user edits and sends.",
-        "details": "server/session.ts uses paseo.agents refresh and list. Checks send session content to a model only when the user presses Check progress."
+        "details": "server/session.ts uses paseo.agents refresh and list. Check progress requires a named destination and passes the board’s consent token when supplied."
       }
     ]
   }

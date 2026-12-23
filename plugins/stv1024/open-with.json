@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-open-with",
-    "version": "0.2.5",
-    "resolved": "https://registry.npmjs.org/paseo-open-with/-/paseo-open-with-0.2.5.tgz",
-    "integrity": "sha512-/tKSDgrZ0kERmIhUkSPlyIAbfNJwI1b5zX9Wsvy2lfk/w4THWKVStkvAIkBzixlR730KXlRvnOAf9hMBbe2REQ=="
+    "version": "0.2.6",
+    "resolved": "https://registry.npmjs.org/paseo-open-with/-/paseo-open-with-0.2.6.tgz",
+    "integrity": "sha512-haVPwctAfDgNuaYz5LGbiYTB0fz1JSi4b//5/1WZgvQ1lxZXIBPWJLIh9XiVXNDW4oXTw3bNpTSsyvz9k33hjQ=="
   },
   "repository": {
     "url": "https://github.com/stv1024/paseo-open-with",
-    "commit": "0454ecd9ca98e7bad0c87efe7ff8b4a709efb3e5"
+    "commit": "1dd7ab01b26c3497c2b5cc9361c6216b18f6a700"
   },
   "categories": [
     "workspaces",
@@ -18,5 +18,35 @@
   "submittedAt": "2026-10-28T13:04:58Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:04:58Z",
-  "reviewedAt": "2026-11-30T17:16:22Z"
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6705",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required for the plugin."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local apps",
+        "summary": "Launches a selected app with a workspace or file path.",
+        "details": "server/apps.ts and file-links.ts spawn the configured executable with arguments."
+      }
+    ]
+  }
 }

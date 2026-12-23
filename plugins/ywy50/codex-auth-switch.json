@@ -1,0 +1,63 @@
+{
+  "id": "ywy50/codex-auth-switch",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ywy50/paseo-codex-auth-switch.git",
+    "commit": "6d6007ed4985d29803dc106b8b3d3a3d99840261"
+  },
+  "repository": {
+    "url": "https://github.com/ywy50/paseo-codex-auth-switch",
+    "commit": "6d6007ed4985d29803dc106b8b3d3a3d99840261"
+  },
+  "categories": [
+    "providers",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-20T00:01:14Z",
+  "submittedBy": "ywy50",
+  "publishedAt": "2026-12-20T00:01:14Z",
+  "reviewedAt": "2026-12-20T00:01:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6332",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the commit submitted by the author."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable source and has no install scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "API keys",
+        "summary": "Reads selected key files and writes a private plaintext copy for direct Codex sessions.",
+        "details": "server/home.ts links session history and writes auth.json with mode 0600. A crash can leave the copy on disk."
+      },
+      {
+        "id": "cap.network",
+        "label": "Provider requests",
+        "summary": "OpenCode sends conversation context to OpenAI and direct Codex uses the configured provider, which may receive the key.",
+        "details": "server/bridge.mjs uses bearer authentication on loopback and forwards review and compaction requests to OpenAI."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts provider processes on the daemon host and runs a local bridge for OpenCode.",
+        "details": "server/harness.ts passes the key path as a positional argument to a fixed shell wrapper for Pi and Oh My Pi."
+      }
+    ]
+  }
+}

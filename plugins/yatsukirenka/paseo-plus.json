@@ -1,0 +1,66 @@
+{
+  "id": "yatsukirenka/paseo-plus",
+  "categories": [
+    "sidebar",
+    "workspaces",
+    "utils",
+    "git"
+  ],
+  "submittedBy": "YatsukiRenka",
+  "submittedAt": "2026-12-21T10:30:23Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/YatsukiRenka/paseo-plus.git",
+    "commit": "a449baa8efd08ea534febc1ff39b9bbcfa682c70"
+  },
+  "repository": {
+    "url": "https://github.com/YatsukiRenka/paseo-plus",
+    "commit": "a449baa8efd08ea534febc1ff39b9bbcfa682c70"
+  },
+  "reviewedAt": "2026-12-23T03:48:31Z",
+  "publishedAt": "2026-12-23T03:48:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Session management",
+        "summary": "Reads sessions across hosts and applies configured profiles to agents."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads local provider usage logs and updates Git exclusions for optional worktree placement."
+      },
+      {
+        "id": "cap.network",
+        "label": "Model checks",
+        "summary": "Sends fingerprint challenges to a selected provider or configured API endpoint using its configured credentials."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Windows credential storage",
+        "summary": "Uses PowerShell to protect and retrieve configured API keys on Windows."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6683",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci installs the locked lmfpd-sdk from npm with SHA-512 integrity and scripts disabled."
+      }
+    ]
+  }
+}

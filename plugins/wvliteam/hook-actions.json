@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wvliteam/paseo-hook-actions.git",
-    "commit": "125d7406cee3912cd61b8a8e4ca99926370d7554"
+    "commit": "3abd555e41f0f6cebbee7f94669a8463b16fe0ac"
   },
   "repository": {
     "url": "https://github.com/wvliteam/paseo-hook-actions",
-    "commit": "125d7406cee3912cd61b8a8e4ca99926370d7554"
+    "commit": "3abd555e41f0f6cebbee7f94669a8463b16fe0ac"
   },
   "categories": [
     "utils"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-11-30T08:56:25Z",
   "submittedBy": "wvliteam",
   "publishedAt": "2026-11-30T10:03:24Z",
-  "reviewedAt": "2026-12-17T10:20:00Z",
+  "reviewedAt": "2026-12-23T03:48:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6145",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6672",
     "platforms": [
       "desktop",
       "web",
@@ -30,19 +30,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 125d740 matches the submitted v0.4.0 source commit; the update was compared against the previously listed commit 0865aea."
+        "summary": "The pinned Git tree includes the manifest and both entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or lifecycle scripts; package.json and package-lock.json change only the version number."
+        "summary": "No dependency installation or build step is required."
       },
       {
-        "id": "obfuscation",
-        "summary": "The changes are readable TypeScript."
-      },
-      {
-        "id": "update-diff",
-        "summary": "The update adds opt-in, in-memory rule observation for one session (five-minute window, bounded and redacted samples), a read-only setup check and a saved-versus-draft rule preview, with no new network destinations, subprocesses, filesystem writes or credential reads."
+        "id": "changes",
+        "summary": "The rule editor separates draft changes from remote revisions."
       }
     ],
     "capabilities": [

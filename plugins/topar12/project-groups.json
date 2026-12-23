@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "288ce399933e90e0e1556da09d502efb53436194",
-    "tag": "v1.11.0"
+    "commit": "89076821bde877dbcb61da396e33b435bfcb087f",
+    "tag": "v1.11.2"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "288ce399933e90e0e1556da09d502efb53436194"
+    "commit": "89076821bde877dbcb61da396e33b435bfcb087f"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-20T18:01:08Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6348",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6586",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit matches the v1.11.0 Git tag."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No build step or runtime dependencies are required."
-      },
-      {
-        "id": "changes",
-        "summary": "Dragging a workspace changes its order within the project and leaves its project assignment intact."
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

@@ -18,5 +18,35 @@
   "submittedAt": "2026-10-28T13:04:58Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:04:58Z",
-  "reviewedAt": "2026-12-21T13:17:22Z"
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6705",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required for the plugin."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local apps",
+        "summary": "Launches a selected app with a workspace or file path.",
+        "details": "server/apps.ts and file-links.ts spawn the configured executable with arguments."
+      }
+    ]
+  }
 }

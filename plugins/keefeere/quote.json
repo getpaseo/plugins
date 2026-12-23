@@ -17,13 +17,42 @@
   "submittedAt": "2026-09-30",
   "submittedBy": "keefeere",
   "publishedAt": "2026-09-30",
-  "reviewedAt": "2026-12-21T23:42:09Z",
+  "reviewedAt": "2026-12-23T04:08:24Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/keefeere/paseo-quote/f6484cb4047b7393d12e86b512d897ff548c4f76/images/01-selection-bar.png",
       "https://raw.githubusercontent.com/keefeere/paseo-quote/f6484cb4047b7393d12e86b512d897ff548c4f76/images/02-quote.png",
       "https://raw.githubusercontent.com/keefeere/paseo-quote/f6484cb4047b7393d12e86b512d897ff548c4f76/images/03-reply.png",
       "https://raw.githubusercontent.com/keefeere/paseo-quote/f6484cb4047b7393d12e86b512d897ff548c4f76/images/04-side-chat.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Selected text",
+        "summary": "Copies chat, terminal or file selections into a reply or sends them to a side agent."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6741",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
     ]
   }
 }

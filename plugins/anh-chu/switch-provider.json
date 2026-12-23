@@ -17,8 +17,34 @@
   "submittedAt": "2026-10-18T08:05:36.000Z",
   "submittedBy": "anh-chu",
   "publishedAt": "2026-10-18T09:01:47Z",
-  "reviewedAt": "2026-12-21T23:40:19Z",
-  "listing": {
-    "description": "Continue an agent session on another provider and model, compacting large histories with links to a saved transcript."
+  "reviewedAt": "2026-12-23T04:08:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Provider handoff",
+        "summary": "Saves transcripts locally and sends conversation context to the selected provider."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6738",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses the shrinkwrap with registry integrity hashes and lifecycle scripts disabled."
+      }
+    ]
   }
 }

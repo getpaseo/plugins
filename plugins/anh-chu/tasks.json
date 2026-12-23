@@ -18,5 +18,34 @@
   "submittedAt": "2026-10-17T20:23:08Z",
   "submittedBy": "anh-chu",
   "publishedAt": "2026-10-18T09:03:41Z",
-  "reviewedAt": "2026-12-21T23:40:51Z"
+  "reviewedAt": "2026-12-23T04:08:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.tasks",
+        "label": "Task automation",
+        "summary": "Stores tasks and attachments locally and exposes a CLI and MCP bridge for agent delegation."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6739",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
 }

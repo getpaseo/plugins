@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "a2a3c1bb48b26e24b65fc04ceb87b3af4d47036f",
-    "tag": "v0.46.0"
+    "commit": "595e959145d5c84f9372d0ccf00d7e0170b38401",
+    "tag": "v0.47.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "a2a3c1bb48b26e24b65fc04ceb87b3af4d47036f"
+    "commit": "595e959145d5c84f9372d0ccf00d7e0170b38401"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-23T10:04:30Z",
+  "reviewedAt": "2026-12-23T16:03:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6908",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6965",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry points."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
       }
     ],
     "capabilities": [

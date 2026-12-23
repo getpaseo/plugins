@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/review-inbox.git",
-    "commit": "84450575156c86035ed991e4c1a11d376b15299f",
-    "tag": "paseo-v0.13.0",
-    "pluginPath": "paseo"
+    "commit": "f0cc0e8ac306c4ced440f87db017b4cf27001da0",
+    "pluginPath": "paseo",
+    "tag": "paseo-v0.16.2"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/review-inbox",
-    "commit": "84450575156c86035ed991e4c1a11d376b15299f"
+    "commit": "f0cc0e8ac306c4ced440f87db017b4cf27001da0"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T01:11:34Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-29T02:01:33Z",
-  "reviewedAt": "2026-12-17T10:02:21Z",
+  "reviewedAt": "2026-12-23T04:08:25Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6143",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6761",
     "platforms": [
       "desktop",
       "web",
@@ -44,20 +44,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Commit 84450575156c is the reviewed tree under paseo/ and is the commit of tag paseo-v0.13.0."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "package.json changes only the version; the lockfile is unchanged."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.11.0 to 0.13.0 adds a Copy action for picked rows, a per-review time limit setting, and runs each auto review in its own background workspace.",
-        "details": "Compared 128f18e with 8445057 under paseo/: server/agent.ts (workspaces.create on the run folder under a single runs project, ToolSearch added to the reviewer tools to load only its own tool definitions, workspace archived at the end), server/review.ts (maxMinutes and lock duration), shared/select.ts pickedText, settings, prompts, locales, overviews and tests. No new network, process or credential code."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plugin source is plain TypeScript with no bundled or obfuscated code."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.8.1",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.8.1.tgz",
-    "integrity": "sha512-/TFap8pudVxMqvCVpCm1MVT8fMyF4rn/9BMofAVcXwZmFTYGAosukNjsn883JEd4Srx4VSHYJmQBOCPHdYX+UA=="
+    "version": "2.10.0",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.10.0.tgz",
+    "integrity": "sha512-soUgt/O5GECqFqPsJLkQRvR5rh9ov3gal32el3PMDPH52dgqT5jxIPsBEe78D8K/f/xMpbIKFpHspCRXEXhkkA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "73de1bed3b72792134816ff263b7048786204502"
+    "commit": "1103cb36bea72845ce6264ca5a5303c87adfb521"
   },
   "categories": [
     "workspaces",
@@ -20,44 +20,38 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-15T22:04:32Z",
+  "reviewedAt": "2026-12-23T04:43:46Z",
   "listing": {
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/0f32c213f8071a5b8d7e4dc5171140fc4c772717/assets/tomgrin10/follow-up/icon.png"
   },
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5859",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6840",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "inspection-scope",
+        "summary": "Review focused on the changed access and execution paths in this large update."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.8.1 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no runtime dependencies, and nothing runs at install from the npm registry.",
-        "details": "Only devDependencies are declared. The prepare script (node scripts/build.mjs) does not run for registry installs; it regenerates the *-source.ts string modules from server/*.mjs."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Ships readable TypeScript, JavaScript and generated modules."
-      },
-      {
-        "id": "user-control",
-        "summary": "An agent request to install Send to Paseo waits for user approval in Needs you.",
-        "details": "The agent confirms a plan to file an approval request. The approval handler accepts the developer actor and then calls the setup handler."
+        "summary": "The manifest requests no dependency installation or build command."
       },
       {
         "id": "changes",
-        "summary": "Patch release: stops Pull requests rows moving under the pointer and words an unconfirmed Graphite merge as unconfirmed; no new access.",
-        "details": "Compared 2.8.0 and 2.8.1 tarballs: new client/steady-rows.ts and shared/steady-rows.ts (row-layout hold and click guard), server/graphite.ts (merge timeout 8 s to 30 s, new message), server/pr-inbox.ts (marks an unconfirmed merge as submitted when the PR reads as merged). package.json differs only in version. No new network destinations, subprocesses or dependencies."
+        "summary": "Uses agent hooks and local CLI jobs to process inbox actions and review requests."
       }
     ],
     "capabilities": [

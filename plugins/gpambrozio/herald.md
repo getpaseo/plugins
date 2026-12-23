@@ -15,3 +15,5 @@ Setup and limits:
 Settings let you switch speech on or off per device, pick the voice and speed, choose which kinds of event are announced, and set the summary model and prompt. Agents started by another agent are off by default, so you hear the parent's announcement rather than two.
 
 *This plugin entry was imported from [paseo.cafe](https://paseo.cafe/plugins/herald).*
+
+With multiple hosts connected, Herald combines their waiting lists. Each card opens the agent on its original host. Install Herald on each host where you want summaries and speech replay.

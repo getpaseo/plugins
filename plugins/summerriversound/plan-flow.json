@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/plan-flow.git",
-    "commit": "90caac4841f11f662e71a5095d8991175067d876",
+    "commit": "38ee7c3797a4c942e8e48c5af9da240aa74c71ab",
     "pluginPath": "paseo",
-    "tag": "paseo-v0.3.0"
+    "tag": "paseo-v0.3.1"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/plan-flow",
-    "commit": "90caac4841f11f662e71a5095d8991175067d876"
+    "commit": "38ee7c3797a4c942e8e48c5af9da240aa74c71ab"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-28T08:35:44Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-28T08:36:07Z",
-  "reviewedAt": "2026-12-19T12:01:15Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6307",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6771",
     "platforms": [
       "desktop",
       "web",
@@ -33,23 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag paseo-v0.3.0 identifies the reviewed Git commit under paseo."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no runtime dependencies or install step; its lockfile lists only development tools from registry.npmjs.org."
-      },
-      {
-        "id": "network",
-        "summary": "The plugin makes no network requests itself; model calls go through the Claude Code command, as the overview explains."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "This release adds localized panels, a one-time introduction and guidance for Claude Code errors."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

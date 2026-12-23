@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-20T04:02:00Z",
+  "reviewedAt": "2026-12-23T04:04:09Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6335",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6723",
     "platforms": [
       "desktop",
       "web",
@@ -34,26 +34,17 @@
       },
       {
         "id": "inspection-scope",
-        "summary": "Review focused on task dispatch, handoffs and access changes since 0.9.3 and did not cover every UI or channel path."
+        "summary": "The review covered queue, steering and channel changes without tracing every translated interface."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified Bot Chat 0.9.4 at commit 1b856c4 on the author's repository."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies and npm-shrinkwrap.json are unchanged apart from the version; preparation still installs with npm ci --omit=dev --ignore-scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Task dispatch checks room membership and waits for pending permissions.",
-        "details": "server/task-dispatch.ts checks the assignee and agent labels before resuming a task."
+        "summary": "npm ci uses a locked npm tree with integrity hashes and disables lifecycle scripts."
       }
     ],
     "capabilities": [
@@ -104,6 +95,12 @@
         "label": "WeCom and Feishu chat",
         "summary": "If you bind a WeCom robot or Feishu app, messages sent to it become prompts to your bots, and bot replies and agent messages go back to those chats. Anyone who can message that robot can use your bots.",
         "details": "server/wecom-channel.ts and server/feishu-channel.ts open long connections to WeCom and Feishu through @wecom/aibot-node-sdk and @larksuiteoapi/node-sdk; server/channel-manager.ts routes inbound text and images (WeCom images are downloaded and forwarded) to the selected bot or room topic. There is no sender allowlist in the plugin, so access is controlled by who the WeCom or Feishu admin lets message the robot. Credentials are stored in plugin-data/paseo-bot-chat/channels.json (mode 0600) and never returned by the settings RPC. The send_external_message tool only targets conversations that already used that chat. Nothing connects until you bind a robot."
+      },
+      {
+        "id": "cap.message",
+        "label": "Message steering",
+        "summary": "Lets users steer an active bot turn with a queued message.",
+        "details": "The queue separates normal delivery from explicit steering and handles replacement turns during handoffs."
       }
     ]
   }

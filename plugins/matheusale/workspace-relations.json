@@ -49,6 +49,11 @@
         "label": "Reads workspaces",
         "summary": "Reads every connected host's workspace list to nest sub-agent workspaces and show live pull request and service details.",
         "details": "client/workspace-store.ts keeps one subscribed workspaces.list stream per online host; client/data.ts groups agents by parent."
+      },
+      {
+        "id": "cap.metadata",
+        "label": "Workspace metadata",
+        "summary": "Saves your choice of parent workspace so it appears on other devices."
       }
     ]
   }

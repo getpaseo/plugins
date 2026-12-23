@@ -1,0 +1,50 @@
+{
+  "id": "imxv/mergesignal",
+  "categories": [
+    "git",
+    "sidebar"
+  ],
+  "submittedBy": "imxv",
+  "submittedAt": "2026-12-23T14:44:34Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/imxv/paseo-mergesignal.git",
+    "commit": "4731e325282ff7f80bb9409fc2379f646cf89946",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/imxv/paseo-mergesignal",
+    "commit": "4731e325282ff7f80bb9409fc2379f646cf89946"
+  },
+  "reviewedAt": "2026-12-23T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6957",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.gitlab",
+        "label": "GitLab access",
+        "summary": "Runs the authenticated glab CLI to read merge requests and pipeline status."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T16:03:11Z"
+}

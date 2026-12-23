@@ -17,9 +17,49 @@
   "submittedAt": "2026-09-22",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-22",
-  "reviewedAt": "2026-12-23T12:35:28Z",
+  "reviewedAt": "2026-12-23T14:04:03Z",
   "listing": {
     "name": "Vitals",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/c33d4679b4f29a99578ce15ab4f2b9e4783392e5/assets/tomgrin10/vitals/icon.png"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6942",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Live feeds send the latest resource sample and stream agent process tree changes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Queries host process, memory and Docker statistics.",
+        "details": "server/collect.ts calls ps, memory_pressure, sysctl and docker through execFile."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Shares host metrics and process names with the calling agent and its model provider."
+      },
+      {
+        "id": "cap.plugin-rpc",
+        "label": "Follow-up alerts",
+        "summary": "Uses the configured Paseo daemon connection and its credentials to report critical RAM or disk pressure to Follow-up."
+      }
+    ]
   }
 }

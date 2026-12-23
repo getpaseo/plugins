@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-fresh-worktrees",
-    "version": "5.0.0",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-fresh-worktrees/-/paseo-fresh-worktrees-5.0.0.tgz",
-    "integrity": "sha512-CqaSBccNSLkB9OkO8wzx+7pOgpOswQjEsYpTTQSzMcgkBl5dZiqVYJqDE1AE3gRpEXBzOqRy8QWpKjB3NKRGmw=="
+    "version": "5.0.2",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-fresh-worktrees/-/paseo-fresh-worktrees-5.0.2.tgz",
+    "integrity": "sha512-MlJTpooDV6DBeT1JKSYTVMFsW/zgICzd3dNqWyUBOloc68jjKiiFH1XFXm35SVzNt+uaB1hWia/dxRmE0WMhWA=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/fresh-worktrees",
-    "commit": "62afa24e8195389811dcd39d1af34fed83d7dc4d"
+    "commit": "a972b87614cdafe86ae10aa5bb52a21ce34fa397"
   },
   "categories": [
     "git"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-11T22:11:09Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/fresh-worktrees/docs/images/fresh-worktrees-behind.png",
@@ -37,23 +37,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 5.0.0 matches the pinned SHA-512 integrity and the version npm reports."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build scripts."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs only git with argument arrays and no shell; no eval or remote code."
-      },
-      {
-        "id": "diff",
-        "summary": "Compared 4.0.2 and 5.0.0: adds behind-count surfaces and a Behind commits tab, with no new subprocess, network or credential access."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [
@@ -70,6 +58,6 @@
         "details": "Network access happens only through git fetch against the repository's own remote."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5375"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6580"
   }
 }

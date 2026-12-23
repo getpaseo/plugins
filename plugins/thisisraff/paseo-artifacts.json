@@ -1,0 +1,64 @@
+{
+  "id": "thisisraff/paseo-artifacts",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/thisisraff/paseo-artifacts.git",
+    "commit": "1f848b0fe27e4be2bcf70e3cb6b68592693dd381",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/thisisraff/paseo-artifacts",
+    "commit": "1f848b0fe27e4be2bcf70e3cb6b68592693dd381"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-19T12:46:41Z",
+  "submittedBy": "thisisraff",
+  "reviewedAt": "2026-12-23T02:39:12Z",
+  "publishedAt": "2026-12-23T02:39:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.workspace-files",
+        "label": "Workspace files",
+        "summary": "Reads and edits workspace artifacts and stores revisions on the host."
+      },
+      {
+        "id": "cap.interactive-previews",
+        "label": "Interactive previews",
+        "summary": "Opening a design can run sandboxed scripts and navigation can contact external sites."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Shares submitted briefs and requested artifact content with the chosen agent provider."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6468",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installs locked npm dependencies with lifecycle scripts disabled."
+      },
+      {
+        "id": "scope",
+        "summary": "Reads and edits workspace artifacts and stores revisions on the host."
+      }
+    ]
+  }
+}

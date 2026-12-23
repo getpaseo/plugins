@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-deepseek-harness",
-    "version": "0.1.0-beta.26",
-    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.26.tgz",
-    "integrity": "sha512-wrTzM+hWOKCuMwrIZ6TvjBN7aJC9CJyxHvRdrVYeTMUHpqzYfAxixDZMGsa1w7u8krPTaL5SODwZ+0zM7oYr3w=="
+    "version": "0.1.0-beta.28",
+    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.28.tgz",
+    "integrity": "sha512-ZNoLeESJ6sbRuNQsrSHcwXj46GM62Z56ZsphVjhSwjSof+8CSgxXDw/7b46dUjQgCeujWrAxYS5OkQsfRX5b7Q=="
   },
   "repository": {
     "url": "https://github.com/geoqiao/paseo-stuff/tree/HEAD/plugins/deepseek-harness",
-    "commit": "736c3413b6825ffb52d755ef1cc3a9c4d8bee188"
+    "commit": "dd95e8d276a7023ba5e0f487a124a6d2ebd0bddb"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-12",
   "submittedBy": "geoqiao",
   "publishedAt": "2026-09-12",
-  "reviewedAt": "2026-12-18T04:03:09Z",
+  "reviewedAt": "2026-12-23T04:08:24Z",
   "listing": {
     "name": "DeepSeek Harness",
     "media": [
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6223",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6740",
     "platforms": [
       "desktop"
     ],
@@ -35,15 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both tarballs match the pinned SHA-512 hashes and npm metadata."
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
       },
       {
         "id": "dependencies",
-        "summary": "The npm shrinkwrap pins registry packages with integrity hashes and no installation hooks."
-      },
-      {
-        "id": "changes",
-        "summary": "Tool details format existing session data without executing commands or fetching links."
+        "summary": "The shrinkwrap pins npm dependencies with integrity hashes and no production install hooks."
       }
     ],
     "capabilities": [

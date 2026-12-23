@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.10.4",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.10.4.tgz",
-    "integrity": "sha512-NkewqLHBmSXo4xlL47fjKndv2jg7kUX37NutGSqsCA4XVBl3KZLVj94s4cGKcH9jFPAolia1bHERDJB7dS3RIQ=="
+    "version": "3.10.5",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.10.5.tgz",
+    "integrity": "sha512-RaB+qQzwts6DjcjVMKWZcZhVl0xivYkVEtC824DbHvKQVrri4vVn0GidOhXJqxsPNKWYVgdnWpS5hN9fbr3vuQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "69bb37a63f1ccbe13b8c7e602f7dc2e3ec5be4f4"
+    "commit": "4b27d98e7b7a08e3bf32860cc1e6131bb1487e75"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-23T12:03:32Z",
+  "reviewedAt": "2026-12-23T17:49:29Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
@@ -41,6 +41,11 @@
       {
         "id": "installation",
         "summary": "No plugin build command is declared."
+      },
+      {
+        "id": "changes",
+        "summary": "Patch release: sidebar badges are worked out once for all rows; no new dependency, network or file access.",
+        "details": "Compared 3.10.4 and 3.10.5 tarballs: client/row-store.tsx is new, client/row-badges.tsx and client/host-agents.ts changed, and nothing changed under server/."
       }
     ],
     "capabilities": [

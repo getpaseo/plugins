@@ -1,0 +1,56 @@
+{
+  "id": "joonheeu/composer-keys",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "joonheeu",
+  "submittedAt": "2026-12-21T05:29:26Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/joonheeu/paseo-plugin-collection.git",
+    "commit": "19e125d56008244f835e59796c84c11108857af9",
+    "pluginPath": "composer-keys"
+  },
+  "repository": {
+    "url": "https://github.com/joonheeu/paseo-plugin-collection",
+    "commit": "19e125d56008244f835e59796c84c11108857af9"
+  },
+  "reviewedAt": "2026-12-23T03:38:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.composer",
+        "label": "Keyboard shortcuts",
+        "summary": "Handles Control-U and Control-W in the macOS composer to edit draft text locally."
+      },
+      {
+        "id": "cap.composer",
+        "label": "Keyboard shortcuts",
+        "summary": "Handles Control-U and Control-W in the macOS composer to edit draft text locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6630",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The editing shortcuts run in the client without a server component."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:31Z"
+}

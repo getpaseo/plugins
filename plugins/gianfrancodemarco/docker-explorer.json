@@ -1,0 +1,50 @@
+{
+  "id": "gianfrancodemarco/docker-explorer",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/gianfrancodemarco/paseo-docker-explorer.git",
+    "commit": "06eab0f468b0df01a76ea45cf1cc09c8a004b439"
+  },
+  "repository": {
+    "url": "https://github.com/gianfrancodemarco/paseo-docker-explorer",
+    "commit": "06eab0f468b0df01a76ea45cf1cc09c8a004b439"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-20T22:01:04Z",
+  "submittedBy": "gianfrancodemarco",
+  "publishedAt": "2026-12-20T22:01:04Z",
+  "reviewedAt": "2026-12-20T22:01:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6352",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and both entry points."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Docker commands",
+        "summary": "Runs Docker on the daemon host to inspect and manage resources, stream logs and open container shells.",
+        "details": "server/docker.ts uses the current Docker context. Removal and pruning prompt for confirmation. Inspection can show container environment values."
+      }
+    ]
+  }
+}

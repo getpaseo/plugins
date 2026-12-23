@@ -17,12 +17,63 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-23T12:33:18Z",
+  "reviewedAt": "2026-12-23T14:03:58Z",
   "listing": {
     "name": "PR Radar",
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/pr-radar/docs/images/pr-radar-github-inbox-wide.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/pr-radar/docs/images/pr-radar-github-inbox-compact.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6939",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "The optional Paseo checkout mode verifies repository and PR head before marking new workspaces for reuse."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs gh with your GitHub login to read pull request status, and git to check out pull requests for new agents.",
+        "details": "server/viewer-scope.ts and server/workspace-ops.ts use execFile without a shell."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent prompts",
+        "summary": "On request, sends a review or fix prompt to an agent in the linked workspace, or starts a new one."
+      },
+      {
+        "id": "cap.scripts",
+        "label": "Routing script",
+        "summary": "Can run a routing script you choose in settings to pick the agent profile for a pull request.",
+        "details": "server/routing-script.ts spawns the configured path with no arguments and a timeout; it is off until you set a path."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Seen state",
+        "summary": "Remembers each pull request's last-seen state in a private file on the daemon host."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace creation",
+        "summary": "The optional Paseo checkout mode verifies repository and PR head before marking new workspaces for reuse."
+      }
     ]
   }
 }

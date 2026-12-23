@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-shared-browser",
-    "version": "5.0.2",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-shared-browser/-/paseo-shared-browser-5.0.2.tgz",
-    "integrity": "sha512-t/r3ZxZiZiusNF3xCk8dt3DyR2JcxJ5E+KNyb87d8o2Pudu4fhOuf8/6rPfpscpm1EPCxYDYRCfUl5mD556i5w=="
+    "version": "5.0.3",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-shared-browser/-/paseo-shared-browser-5.0.3.tgz",
+    "integrity": "sha512-B92LWnD0YoHzBSP6VpZLd/JpKlPxbPkTopP+6tS41Raq+SMFEiawWo4qAmDbSstbxAzR3aqko3wTWY/bCez8FQ=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-shared-browser",
-    "commit": "073d40206414c18874779a70089e62066e312871"
+    "commit": "c5195682c128b87c49148bb157c365bfaad88332"
   },
   "categories": [
     "workspaces"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-20T08:01:22Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-shared-browser/docs/images/shared-browser-wide.png",
@@ -27,33 +27,21 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6339",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6582",
     "notes": [
       {
         "id": "inspection-scope",
-        "summary": "The review covered changes since 5.0.0 and installation paths, without auditing compiled dependencies."
+        "summary": "Compared the update with 5.0.2 and inspected preparation scripts without auditing compiled dependencies."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published tarballs match their pinned SHA-512 hashes."
-      },
-      {
-        "id": "dependencies",
-        "summary": "All 145 locked dependencies have npm registry URLs and SHA-512 hashes."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript and JavaScript source with no minified or obfuscated code."
-      },
-      {
-        "id": "execution",
-        "summary": "Setup runs a fixed npm command with lifecycle scripts disabled and uses agent-browser to install Chromium."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 5.0.2 adjusts toolbar sizing and touch targets and updates dependencies."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

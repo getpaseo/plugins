@@ -1,0 +1,60 @@
+{
+  "id": "joonheeu/side-chat",
+  "categories": [
+    "orchestration"
+  ],
+  "submittedBy": "joonheeu",
+  "submittedAt": "2026-12-21T06:09:59Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/joonheeu/paseo-plugin-collection.git",
+    "commit": "f3d1e9958c9a56ee02b33224c24d4c2642764db7",
+    "pluginPath": "side-chat"
+  },
+  "repository": {
+    "url": "https://github.com/joonheeu/paseo-plugin-collection",
+    "commit": "f3d1e9958c9a56ee02b33224c24d4c2642764db7"
+  },
+  "reviewedAt": "2026-12-23T03:38:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Helper chats",
+        "summary": "The side command passes recent messages to a child agent with the same provider and preapproves read tools in the shared workspace."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Helper chats",
+        "summary": "The side command passes recent messages to a child agent with the same provider and preapproves read tools in the shared workspace."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6636",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The command checks the provider permission mode before creating a helper."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:31Z"
+}

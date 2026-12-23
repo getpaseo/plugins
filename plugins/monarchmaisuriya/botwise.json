@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-29T05:46:21Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-29T06:01:51Z",
-  "reviewedAt": "2026-12-18T06:10:02Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6260",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6870",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v2.27.0 matches the pinned Git commit."
+        "summary": "The submitted Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "Only the version changed in the package manifest and lockfile."
+        "summary": "The manifest requests no install or build commands."
       },
       {
-        "id": "changes",
-        "summary": "The redesigned bot cards show active automation counts from existing bot files.",
-        "details": "server/rpc.ts reads each listed bot’s automations through AutomationStore.read. No new network or execution path."
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
       }
     ],
     "capabilities": [
@@ -116,6 +115,11 @@
         "label": "Remembered approvals",
         "summary": "Auto-allows a shell command you chose Always allow for, only when the command, tool input and folder are identical, in chats you started.",
         "details": "server/approvals.ts; stored in approvals.json mode 0600."
+      },
+      {
+        "id": "cap.slack-controls",
+        "label": "Slack controls",
+        "summary": "Sends private replies and checks Slack owner identity for interactive permission decisions."
       }
     ]
   }

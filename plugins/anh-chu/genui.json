@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-genui",
-    "version": "0.3.3",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-genui/-/paseo-plugin-genui-0.3.3.tgz",
-    "integrity": "sha512-PC6RjjVfViph+F/Cnn4oVpmRdOl3wG6p43Nt+6uLVTJYn1p0iIs1FgYj2g9WMerYnghTzfGuz/xslodvork8Jg=="
+    "version": "0.4.1",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-genui/-/paseo-plugin-genui-0.4.1.tgz",
+    "integrity": "sha512-EEoTSxMv4BvFA+FB1Qtz7vKPZ4lwGe0YsetsLIXHO2Od4+0Hc0kKG+sT1xyg6kC7so/2RsBSOi8SvFaoY/CAGg=="
   },
   "repository": {
     "url": "https://github.com/anh-chu/paseo-plugin-genui"
@@ -19,5 +19,35 @@
   "submittedAt": "2026-10-16T15:59:40Z",
   "submittedBy": "anh-chu",
   "publishedAt": "2026-10-17T21:08:46Z",
-  "reviewedAt": "2026-11-03T22:22:44Z"
+  "reviewedAt": "2026-12-23T04:04:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6736",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.interactive",
+        "label": "Interactive replies",
+        "summary": "Displays agent-generated content and can send a follow-up to repair broken blocks.",
+        "details": "The client sandboxes scripts in an iframe. Optional web lookups fetch maps and images. The repair hook reads recent timeline entries."
+      }
+    ]
+  }
 }

@@ -40,12 +40,6 @@
     ],
     "capabilities": [
       {
-        "id": "cap.local-api",
-        "label": "Local notification API",
-        "summary": "Listens on a private Unix socket and accepts notifications from callers that present a configured token.",
-        "details": "server/submit-server.ts creates an HTTP server on a socket with mode 0600, checks a bearer token from config.json, and removes only a stale socket it can prove is its own."
-      },
-      {
         "id": "cap.filesystem",
         "label": "State files",
         "summary": "Stores events and attachments in its own state directory and deletes them after the retention period.",

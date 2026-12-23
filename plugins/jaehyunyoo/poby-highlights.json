@@ -1,0 +1,48 @@
+{
+  "id": "jaehyunyoo/poby-highlights",
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-22T07:20:17Z",
+  "submittedBy": "JaehyunYoo",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JaehyunYoo/poby-highlights.git",
+    "commit": "37f04d8c5ec801651f7c54c0c49d7d0a144b56c0"
+  },
+  "repository": {
+    "url": "https://github.com/JaehyunYoo/poby-highlights",
+    "commit": "37f04d8c5ec801651f7c54c0c49d7d0a144b56c0"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.storage",
+        "label": "Highlights",
+        "summary": "Reads visible chat selections and saves highlighted excerpts and colors on the daemon."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6767",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T04:22:49Z",
+  "publishedAt": "2026-12-23T04:22:49Z"
+}

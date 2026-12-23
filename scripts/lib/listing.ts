@@ -5,7 +5,7 @@ import type { PluginRevision } from "./history.ts";
 import { requireOverview } from "./overview.ts";
 import type { Category } from "./categories.ts";
 import { authorOf, type NpmClient, resolveVersion } from "./npm.ts";
-import { resolveMetadata } from "./metadata.ts";
+import { resolveMetadata, type ResolveMetadataOptions } from "./metadata.ts";
 import type {
   PluginActionLink,
   PluginFundingLink,
@@ -94,6 +94,7 @@ export async function resolvePlugin(
   overview: string | null = null,
   registryOverviewTranslations: Record<string, string> = {},
   githubFunding?: readonly PluginFundingLink[],
+  options?: ResolveMetadataOptions,
 ): Promise<PublishedPluginDetail> {
   const files = await readArtifactFiles(client, record.artifact);
   const readme = requireOverview(files.overview, overview, record.id);
@@ -102,7 +103,7 @@ export async function resolvePlugin(
   const doc = artifact.kind === "npm"
     ? resolveVersion(await client.packument(artifact.package), artifact.version)
     : undefined;
-  const metadata = resolveMetadata(files, record, doc, githubFunding);
+  const metadata = resolveMetadata(files, record, doc, githubFunding, options);
   const reviewedAt = new Date(record.reviewedAt).toISOString();
   const review = record.review
     ? {

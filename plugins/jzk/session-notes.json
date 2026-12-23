@@ -1,0 +1,48 @@
+{
+  "id": "jzk/session-notes",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jzk/paseo-session-notes.git",
+    "commit": "ce461f394e51addcb7ae10064b9276c6fdf0eaac"
+  },
+  "repository": {
+    "url": "https://github.com/jzk/paseo-session-notes",
+    "commit": "ce461f394e51addcb7ae10064b9276c6fdf0eaac"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T06:06:06Z",
+  "submittedBy": "jzk",
+  "publishedAt": "2026-12-18T06:06:06Z",
+  "reviewedAt": "2026-12-18T06:06:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6251",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the inspected tree."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client ships readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.session",
+        "label": "Session access",
+        "summary": "Lists workspaces and saves a shared note and optional link in workspace metadata."
+      }
+    ]
+  }
+}

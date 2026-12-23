@@ -1,0 +1,62 @@
+{
+  "id": "haoyuqi/notify",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/haoyuqi/paseo-notify.git",
+    "commit": "0c06039db49e09d32abcf1697db15fc5e4412f6a",
+    "tag": "v0.3.1"
+  },
+  "repository": {
+    "url": "https://github.com/haoyuqi/paseo-notify",
+    "commit": "0c06039db49e09d32abcf1697db15fc5e4412f6a"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-13T20:01:05Z",
+  "submittedBy": "haoyuqi",
+  "publishedAt": "2026-12-13T20:01:05Z",
+  "reviewedAt": "2026-12-23T03:08:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6556",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "State files",
+        "summary": "Stores events and attachments in its own state directory and deletes them after the retention period.",
+        "details": "server/runtime.ts and server/retention.ts write events.sqlite and attachments/ under PASEO_HOME with owner-only modes, and delete expired entries (30 days by default)."
+      },
+      {
+        "id": "cap.agent-start",
+        "label": "Starts agent conversations",
+        "summary": "Starts an Agent conversation with the event text when a notification is opened and the user confirms.",
+        "details": "server/conversations.ts creates an agent in a configured working directory and provider from config.json, restricted to allowlisted overrides."
+      },
+      {
+        "id": "cap.local-listener",
+        "label": "Local HTTP listener",
+        "summary": "Listens on 127.0.0.1:6766 by default, or a private IP you configure, and accepts notifications only with a valid per-caller bearer token.",
+        "details": "server/submit-server.ts and server/listen-address.ts accept only loopback, RFC 1918, CGNAT or IPv6 ULA addresses and reject wildcards and public IPs; server/auth.ts compares SHA-256 digests of tokens in constant time and applies per-caller policies."
+      }
+    ]
+  }
+}

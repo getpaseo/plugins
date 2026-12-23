@@ -1,0 +1,53 @@
+{
+  "id": "alt3rn4t0r/claude-artifacts",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/alt3rn4t0r/paseo-claude-artifacts.git",
+    "commit": "f71ee35747e4a63c521305a37b6bf3a3bed57a42"
+  },
+  "repository": {
+    "url": "https://github.com/alt3rn4t0r/paseo-claude-artifacts",
+    "commit": "f71ee35747e4a63c521305a37b6bf3a3bed57a42"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-17T05:54:34Z",
+  "submittedBy": "alt3rn4t0r",
+  "publishedAt": "2026-12-17T06:04:43Z",
+  "reviewedAt": "2026-12-17T06:04:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6121",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to the reviewed Git commit f71ee35747e4a63c521305a37b6bf3a3bed57a42, the head of the author repository main branch."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts; package.json lists development dependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "A single readable 20-line TypeScript file, no obfuscation or generated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-env",
+        "label": "Agent environment",
+        "summary": "Sets CLAUDE_CODE_ARTIFACT=1 when a Claude agent starts so Claude Code turns on its claude.ai Artifacts tools.",
+        "details": "index.server.ts adds an agent.open.before hook that, for providers whose ID starts with \"claude\", adds the variable to request.env unless it is already set."
+      }
+    ]
+  }
+}

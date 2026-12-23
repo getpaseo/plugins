@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust.git",
-    "commit": "222217093576926b9d805e0cc9433096731cb92d"
+    "commit": "f961af3e0d7a0178209f29dd82bd967cd1153a3f"
   },
   "repository": {
     "url": "https://github.com/kueronya/paseo-plugin-frost-and-snow-dust",
-    "commit": "222217093576926b9d805e0cc9433096731cb92d"
+    "commit": "f961af3e0d7a0178209f29dd82bd967cd1153a3f"
   },
   "categories": [
     "extras"
@@ -15,16 +15,11 @@
   "submittedAt": "2026-12-09T14:08:43Z",
   "submittedBy": "kueronya",
   "publishedAt": "2026-12-09T14:08:43Z",
-  "reviewedAt": "2026-12-09T14:08:55Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/kueronya/paseo-plugin-frost-and-snow-dust/222217093576926b9d805e0cc9433096731cb92d/assets/composer-screenshot.png"
-    ]
-  },
+  "reviewedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5104",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6486",
     "platforms": [
       "desktop",
       "web"
@@ -33,15 +28,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git commit exists and the record pins it."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The lockfile resolves only to registry.npmjs.org with integrity hashes, and the packages are development-only."
+        "summary": "No dependency installation or build step is required."
       },
       {
-        "id": "obfuscation",
-        "summary": "The plugin ships readable TypeScript."
+        "id": "scope",
+        "summary": "Only the gallery cover and media order changed."
       }
     ],
     "capabilities": [
@@ -49,7 +44,7 @@
         "id": "cap.dom",
         "label": "Composer styling",
         "summary": "Adds a stylesheet and decorative elements around the inline composer in the web and desktop apps.",
-        "details": "client/web.ts creates a style element and snow layers, and observes the page to find the composer. It makes no network requests and no filesystem calls."
+        "details": "client/web.ts creates a style element and snow layers and observes the page and workspace layout to find the composer. It reads the host ID and workspace layout through the Paseo client API. It makes no network requests and no filesystem calls."
       }
     ]
   }

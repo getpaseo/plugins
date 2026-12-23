@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0",
-    "tag": "auto-archive-v0.2.1",
+    "commit": "aafaff3df0e6c3e96daede141c3bed31d89d966c",
+    "tag": "auto-archive-v0.4.0",
     "pluginPath": "plugins/auto-archive"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0"
+    "commit": "aafaff3df0e6c3e96daede141c3bed31d89d966c"
   },
   "categories": [
     "workspaces",
@@ -18,20 +18,26 @@
   "submittedAt": "2026-11-28T15:57:09Z",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-11-28T16:05:31Z",
-  "reviewedAt": "2026-12-03T18:30:00Z",
+  "reviewedAt": "2026-12-22T10:01:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4317",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6398",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit exists on the source repository and tag auto-archive-v0.2.1 resolves to it."
+        "summary": "The v0.4.0 tag matches the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "No install step; package.json has only development dependencies and the code imports Paseo host modules, zod, React and Node built-ins. Version 0.2.1 takes the Paseo API types from the plugin SDK instead of @getpaseo/client."
+        "summary": "Only development dependencies are declared and no install step is needed."
       },
       {
         "id": "obfuscation",
@@ -39,7 +45,11 @@
       },
       {
         "id": "network",
-        "summary": "No outbound network requests, eval or dynamic code loading."
+        "summary": "No outbound network requests, eval or dynamic code loading in the changes or the rest of the plugin."
+      },
+      {
+        "id": "changes",
+        "summary": "Settings, preview and buttons follow Paseo text sizes without changing archive behavior."
       }
     ],
     "capabilities": [
@@ -47,7 +57,7 @@
         "id": "cap.workspaces",
         "label": "Archives workspaces",
         "summary": "Archives idle workspaces that match your settings, after you confirm a Preview sweep or turn on Auto-sweep.",
-        "details": "server/sweeper.ts calls paseo.workspaces.archive (server/paseo-host.ts). Auto-sweep is off by default (shared/settings.ts); the timer in index.server.ts only runs while it is on. Before each archive it re-checks that no agent is busy and, for Paseo-created worktrees, that git shows no uncommitted or unpushed work. Archiving a Paseo worktree deletes its directory and keeps the branch. It can also write archive-time metadata to the workspace (stampMetadata, on by default)."
+        "details": "server/sweeper.ts calls paseo.workspaces.archive (server/paseo-host.ts). Auto-sweep is off by default (shared/settings.ts); the timer in index.server.ts only runs while it is on. Before each archive it re-checks that no agent is busy and, for Paseo-created worktrees, that git shows no uncommitted or unpushed work. It can also write archive-time metadata to the workspace (stampMetadata, on by default)."
       },
       {
         "id": "cap.subprocesses",
@@ -60,6 +70,12 @@
         "label": "Plugin data file",
         "summary": "Keeps the list of recently archived workspaces in a JSON file in the Paseo plugin data directory.",
         "details": "server/history-store.ts writes <PASEO_HOME>/plugin-data/auto-archive/archived.json via a temporary file and rename."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Sends one Paseo notification naming the workspaces an auto-sweep archived, on Paseo 0.18 or newer.",
+        "details": "server/sweep-announcer.ts calls notifications.send from the plugin server context when the notify setting (on by default) is enabled; it is skipped when the host has no notifications API."
       }
     ]
   }

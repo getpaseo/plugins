@@ -1,0 +1,51 @@
+{
+  "id": "profile1p/usage-hosts",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/profile1p/paseo-usage-hosts.git",
+    "commit": "ef6631f2ab54378c98da7f8e359ade94e672500b",
+    "tag": "v0.1.3"
+  },
+  "repository": {
+    "url": "https://github.com/profile1p/paseo-usage-hosts",
+    "commit": "ef6631f2ab54378c98da7f8e359ade94e672500b"
+  },
+  "categories": [
+    "sidebar",
+    "extras"
+  ],
+  "submittedAt": "2026-12-15T18:03:20Z",
+  "submittedBy": "profile1p",
+  "publishedAt": "2026-12-15T18:03:20Z",
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6698",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the submitted Git revision and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required for the plugin."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Reads balances and usage from connected hosts and saves display preferences.",
+        "details": "The client applies aliases and ordering to host usage data."
+      }
+    ]
+  }
+}

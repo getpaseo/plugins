@@ -1,0 +1,68 @@
+{
+  "id": "jannisbuecking/vector-studio",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jannisbuecking/paseo-vector-studio.git",
+    "commit": "886e904e757070154948787e4dea921c1537d1f4"
+  },
+  "repository": {
+    "url": "https://github.com/jannisbuecking/paseo-vector-studio",
+    "commit": "886e904e757070154948787e4dea921c1537d1f4"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "extras"
+  ],
+  "submittedAt": "2026-12-16T00:02:26Z",
+  "submittedBy": "jannisbuecking",
+  "publishedAt": "2026-12-16T00:02:26Z",
+  "reviewedAt": "2026-12-17T00:10:00Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6064",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [
+      {
+        "id": "external-tools",
+        "summary": "The Python worker's PyMuPDF packages (fetched by uv at run time) and any LaTeX binaries on the host were outside this static review."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The manifest, entries and icon exist at the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step runs; the only dependency change moves a type-only package to devDependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All code is readable TypeScript and Python."
+      },
+      {
+        "id": "overview",
+        "summary": "The author OVERVIEW.md explains setup, capabilities and the uv or Python requirement."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local Python worker",
+        "summary": "Starts a Python worker through uv or python3 to read and patch PDF, SVG, Markdown and LaTeX files in the workspace.",
+        "details": "server/worker-client.ts spawns `uv run --with pymupdf --with pymupdf-fonts python <worker>` (or system python3 with pymupdf) using argument arrays; uv downloads PyMuPDF from PyPI on first use. server/fig_worker.py also runs an installed tectonic, xelatex, pdflatex or lualatex for .tex files, with 25 s timeouts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Reads files in the open workspace and writes edited PDFs, .orig.pdf backups, .figedit.json sidecars and preview PNGs beside them.",
+        "details": "server/paths.ts resolves every path against the real workspace root and rejects paths outside it; index.server.ts and server/workspace.ts perform the writes."
+      }
+    ]
+  }
+}

@@ -3,29 +3,51 @@
   "artifact": {
     "kind": "npm",
     "package": "@oliexe/paseo-bots",
-    "version": "0.3.1",
-    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.3.1.tgz",
-    "integrity": "sha512-2V4eJ0sje2cJ8Bbog+5QBxikEb5P9nCUMD3RnrcrOq7SN3q3T+Y7T7T9Gu99aXlKE4maJS03850uM0wUDDw5Pg=="
+    "version": "0.10.0",
+    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.10.0.tgz",
+    "integrity": "sha512-/p4UDi2wLppYw0NMhz/Df8IcdX1FwmNlAJZACDNAxfaMXDfmeINPmJAkdElr9ywhHG9Y2dWg/jIvSAj4jqZzWg=="
   },
   "repository": {
-    "url": "https://github.com/oliexe/paseo-bots"
+    "url": "https://github.com/oliexe/paseo-bots",
+    "commit": "4df0c657c903301d906baca4895023598ef8355f"
   },
   "categories": [
     "orchestration",
+    "sidebar",
     "utils"
   ],
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-11-17T00:52:01Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/oliexe/paseo-bots/main/docs/splash.png",
-      "https://raw.githubusercontent.com/oliexe/paseo-bots/main/docs/bot.png",
-      "https://raw.githubusercontent.com/oliexe/paseo-bots/main/docs/skills.png",
-      "https://raw.githubusercontent.com/oliexe/paseo-bots/main/docs/mcp.png",
-      "https://raw.githubusercontent.com/oliexe/paseo-bots/main/docs/apps.png",
-      "https://raw.githubusercontent.com/oliexe/paseo-bots/main/docs/teams.png"
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6703",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The shrinkwrap pins client, MCP and GenUI dependencies to npm with integrity hashes and no production install hooks."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Bots and tools",
+        "summary": "Runs bot routines and agent handoffs with access to configured apps and local CLIs.",
+        "details": "server/chat-title.ts launches the selected CLI with arguments through execFile."
+      }
     ]
   }
 }

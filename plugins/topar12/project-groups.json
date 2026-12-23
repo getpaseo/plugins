@@ -3,24 +3,26 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "848c853efecf010ac171328ae96a975547c282eb",
-    "tag": "v1.7.1"
+    "commit": "89076821bde877dbcb61da396e33b435bfcb087f",
+    "tag": "v1.11.2"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "848c853efecf010ac171328ae96a975547c282eb"
+    "commit": "89076821bde877dbcb61da396e33b435bfcb087f"
   },
   "categories": [
-    "sidebar"
+    "sidebar",
+    "workspaces",
+    "git"
   ],
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-07T06:01:48Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4751",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6586",
     "platforms": [
       "desktop",
       "web",
@@ -31,19 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.7.1 matches the reviewed Git commit."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The plugin has no install or build step; all dependencies are development-only and fixed by package-lock.json."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Project rename sends the chosen name to the local daemon after checking the project host."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [
@@ -56,8 +50,32 @@
       {
         "id": "cap.plugin-settings",
         "label": "Plugin settings",
-        "summary": "Stores your groups, colors and icons in its own plugin settings on the daemon.",
-        "details": "shared/settings.ts registers the groups and decorations settings documents; appearance and folding are stored per device."
+        "summary": "Stores groups, workspace order, colors and icons in plugin settings on the host.",
+        "details": "shared/settings.ts defines a separate workspace-order document keyed by project. Appearance and folding are stored per device."
+      },
+      {
+        "id": "cap.codex-state",
+        "label": "Reads Codex state",
+        "summary": "Reads the model and reasoning effort of running Codex subagents from the local Codex database, read-only.",
+        "details": "server/codex-models.ts opens $CODEX_HOME/state_5.sqlite (default ~/.codex) with node:sqlite readOnly and runs SELECT model, reasoning_effort FROM threads WHERE id = ? for running subagent IDs only."
+      },
+      {
+        "id": "cap.archive",
+        "label": "Archive workspaces and agents",
+        "summary": "Archives a workspace or agent through Paseo when you press the Archive button, asking first for worktrees and running work.",
+        "details": "client/view.tsx calls paseo.workspaces.ref(ref).archive() and paseo.agents.ref(ref).archive() only from the row button; client/dialogs.tsx shows the confirmation."
+      },
+      {
+        "id": "cap.pull-requests",
+        "label": "Pull request status",
+        "summary": "Reads the pull request and check status Paseo already found for each branch from the workspace list and shows it under workspace rows, on by default.",
+        "details": "client/pull-requests.ts calls client.workspaces.list() for each connected host once a minute and accepts only canonical https://github.com/<owner>/<repo>/pull/<n> links; it makes no GitHub requests and needs no token. Turn off in Show → Pull requests."
+      },
+      {
+        "id": "cap.folders",
+        "label": "Project folders",
+        "summary": "Searches for folders on the plugin host and adds or creates a project folder on request.",
+        "details": "server/remove-project.ts lists directories for typed paths and uses the local daemon for folder suggestions, project addition and confirmed creation."
       }
     ]
   }

@@ -1,0 +1,88 @@
+{
+  "id": "maya8237/workflows",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maya8237/paseo-workflows.git",
+    "commit": "860c41badd8756efb0fabb116539c1e0284d011e",
+    "tag": "0.0.9"
+  },
+  "repository": {
+    "url": "https://github.com/maya8237/paseo-workflows",
+    "commit": "860c41badd8756efb0fabb116539c1e0284d011e"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-13T08:01:12Z",
+  "submittedBy": "maya8237",
+  "publishedAt": "2026-12-13T08:01:12Z",
+  "reviewedAt": "2026-12-23T03:08:44Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6570",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git and the workflow's own check, hook and custom-node commands on the daemon host without a shell.",
+        "details": "server/git.ts and server/steps.ts spawn executables with argument arrays; custom node commands in server/runs.ts run through the same helper and are the ones the user configures in the workflow."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Forge credentials",
+        "summary": "Reads GitHub or GitLab tokens from the daemon environment or the gh and glab CLI to open pull requests and read CI results.",
+        "details": "server/forge.ts reads GH_TOKEN, GITHUB_TOKEN, GITLAB_TOKEN and related variables, or runs gh auth token or glab auth status --show-token; server/github.ts and server/gitlab.ts send the token only to api.github.com or the host matching GITLAB_HOST."
+      },
+      {
+        "id": "cap.network",
+        "label": "Forge API",
+        "summary": "Calls the GitHub or GitLab API to create pull requests or merge requests and download failing CI job logs.",
+        "details": "server/github.ts, server/gitlab.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files",
+        "summary": "Stores workflows, run history and schedules under the Paseo data directory, creates temporary Git worktrees in a user-chosen folder, and reads Claude and Codex definition files.",
+        "details": "server/runs.ts creates worktrees under the configured folder (default PASEO_HOME/plugin-data/paseo-workflows/worktrees) and appends that folder to the repository's .git info/exclude when it lies inside the repository; server/provider-library.ts reads skills, agents and hooks from ~/.claude, ~/.codex and project directories without executing them."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agents",
+        "summary": "Starts coding agents for workflow steps and sends them prompts and check output.",
+        "details": "server/agents.ts and server/graph-runner.ts; pushes wait for explicit approval unless a run is started with automatic=true."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Schedules",
+        "summary": "Runs saved workflows on one-time, daily or weekly schedules while the daemon is running.",
+        "details": "server/schedules.ts."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Management tools",
+        "summary": "Exposes plugin tools to agents so they can read and edit workflows, import shared bundles and start runs.",
+        "details": "server/agent-tools.ts."
+      }
+    ]
+  }
+}

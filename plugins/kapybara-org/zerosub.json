@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.35.0",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.35.0.tgz",
-    "integrity": "sha512-W2wcnoE9180s2JP2Qf7VRl6A2p8/toKL/QWmlquNpIxDjTF8aRp0czmwEm1aF4SXH3uQW2e4F3C20hjr7DGMtQ=="
+    "version": "1.46.0",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.46.0.tgz",
+    "integrity": "sha512-73SG697kqhRAhAndHPYVqmNEhr+56XD96f0gHIxtBNDkNwWNVRjD16WzopgvsH61zAjmsuOfS6qT9DTDbsiARw=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,12 +16,66 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-11-26T15:27:48Z",
+  "reviewedAt": "2026-12-23T04:43:43Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/2.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/3.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6838",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Supports OpenAI API keys and routes Antigravity requests with credentials to the gateway the user selects."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Account access",
+        "summary": "Reads provider credentials and manages separate sign-ins, API keys and proxy settings on the daemon host."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Account folders",
+        "summary": "Creates linked account folders and cleans up managed copies when accounts are removed or provider folders expire.",
+        "details": "server/homes.ts manages per-provider homes under the ZeroSub data directory."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Provider commands",
+        "summary": "Runs local provider commands for sign-in and logout and can reload agents when switching accounts."
+      },
+      {
+        "id": "cap.network",
+        "label": "Provider requests",
+        "summary": "Checks usage and account information through provider APIs and configured proxies."
+      },
+      {
+        "id": "cap.gateway",
+        "label": "Gateway credentials",
+        "summary": "Supports OpenAI API keys and routes Antigravity requests with credentials to the gateway the user selects."
+      }
     ]
   }
 }

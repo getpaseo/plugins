@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Yaoluolong/Robots.git",
-    "commit": "27744e43ea022a03f2d8b50f3b454a7a92b78f50"
+    "commit": "1c818a61989e60460903cad8307f110d857d9b89"
   },
   "repository": {
     "url": "https://github.com/Yaoluolong/Robots",
-    "commit": "27744e43ea022a03f2d8b50f3b454a7a92b78f50"
+    "commit": "1c818a61989e60460903cad8307f110d857d9b89"
   },
   "categories": [
     "orchestration",
@@ -17,24 +17,42 @@
   "submittedAt": "2026-12-09T14:14:27Z",
   "submittedBy": "Yaoluolong",
   "publishedAt": "2026-12-09T14:14:27Z",
-  "reviewedAt": "2026-12-09T14:14:28Z",
+  "reviewedAt": "2026-12-17T06:01:58Z",
+  "listing": {
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots-cover.png",
+          "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots.zh-CN.png"
+        ]
+      }
+    },
+    "media": [
+      "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots-cover.png",
+      "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots.png"
+    ]
+  },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5098",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6100",
     "platforms": [
       "desktop"
     ],
     "notes": [
       {
         "id": "inspection-scope",
-        "summary": "The host-side Python launcher and configuration tools (about 3,600 lines) were reviewed for their access patterns and main flows, not line by line."
+        "summary": "The v1.10.0 changes were read in full; unchanged host-side launcher code relies on the earlier review."
+      },
+      {
+        "id": "native-roles",
+        "summary": "Roles on Claude Code, Copilot, OpenCode and Pi use each provider's own tools and approvals, not the Codex allowlist; this is disclosed in the overview."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v1.9.0 Git tag resolves to the pinned commit."
+        "summary": "The v1.10.0 Git tag resolves to the pinned commit 1c818a6."
       },
       {
         "id": "dependencies",
@@ -48,15 +66,21 @@
     "capabilities": [
       {
         "id": "cap.subprocesses",
-        "label": "Codex launcher",
-        "summary": "Runs your Codex CLI through a bundled launcher for managed role sessions.",
-        "details": "launcher/native.py starts the Codex app-server with create_subprocess_exec and fixed flags; launcher/main.py requires the tested Codex version."
+        "label": "Local helper programs",
+        "summary": "Runs bundled Python helpers and, for Codex roles, your Codex CLI through a launcher.",
+        "details": "server/editor.ts and server/health.ts call execFile on the role-allowlist editor-python with fixed script paths; launcher/native.py starts the Codex app-server with fixed flags."
       },
       {
         "id": "cap.host-config",
-        "label": "Codex and Paseo configuration",
-        "summary": "When you save a role, updates the host Codex provider and Paseo profile configuration, keeping a rollback copy.",
-        "details": "tools/configure.py copies the runtime into PASEO_HOME/role-allowlist, writes policy.json, and rewrites provider commands with a saved previous-commands.json backup. server/install.ts and server/editor.ts run these tools with python3."
+        "label": "Paseo and Codex configuration",
+        "summary": "Saving a Codex role updates host provider and profile configuration with a rollback copy; other roles are saved in role-allowlist/native-roles.json.",
+        "details": "tools/configure.py, tools/editor.py and tools/native_roles.py write under PASEO_HOME/role-allowlist and validate ownership and permissions of native-roles.json."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Creates agent sessions on Codex, Claude Code, Copilot, OpenCode and Pi and sends tasks and reports between lead and members.",
+        "details": "server/team.ts and server/dispatch.ts use paseo.agents/workspaces APIs; at most four tasks are dispatched per lead reply and only to listed members."
       },
       {
         "id": "cap.filesystem",

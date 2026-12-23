@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/breezjin/paseo-team-forge.git",
-    "commit": "30f5f8f7bed8789502eaae682f23ec01414e7366",
-    "tag": "v0.1.7"
+    "commit": "9749a7cbd33c09603a8c4fdbaf9d7092077efb7f",
+    "tag": "v0.1.13"
   },
   "repository": {
     "url": "https://github.com/breezjin/paseo-team-forge",
-    "commit": "30f5f8f7bed8789502eaae682f23ec01414e7366"
+    "commit": "9749a7cbd33c09603a8c4fdbaf9d7092077efb7f"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T17:07:40Z",
   "submittedBy": "breezjin",
   "publishedAt": "2026-11-29T16:01:34Z",
-  "reviewedAt": "2026-12-05T14:06:03Z",
+  "reviewedAt": "2026-12-23T02:27:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4574",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6429",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both release tags resolve to the compared registry pins."
+        "summary": "The pinned Git commit matches the reviewed tree."
       },
       {
         "id": "dependencies",
-        "summary": "Only host-provided and development dependencies; no lifecycle scripts, and the lockfile is unchanged from the previous version."
+        "summary": "The manifest requires no dependency installation or build command."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "The dashboard exposes opt-in cleanup and direct workspace handoff settings."
+        "id": "scope",
+        "summary": "Team generation reads project context and the handoff workflow can archive related sessions."
       }
     ],
     "capabilities": [
@@ -63,14 +59,14 @@
       {
         "id": "cap.agents",
         "label": "Agent control",
-        "summary": "Adds team instructions to new agents, runs background helper agents with your chosen provider, and can hand work off to a new agent when you enable handoff.",
-        "details": "agent.open.before prompt injection, Team Builder and handoff summarizer in server/team-generator.ts and server/handoff.ts; handoff is off by default."
+        "summary": "Adds team instructions to new agents, runs background helper agents with your chosen provider, and can hand work off or reset to a new orchestrator agent when you trigger it.",
+        "details": "agent.open.before prompt injection, Team Builder and handoff summarizer in server/team-generator.ts and server/handoff.ts; Force Reset (briefingMode \"reset\") builds a local briefing without calling a summarizer; handoff is off by default."
       },
       {
         "id": "cap.subsession-cleanup",
         "label": "Subsession archiving",
-        "summary": "Previews and archives stale child sessions across the daemon when you run cleanup or enable scheduled cleanup.",
-        "details": "server/subsession-cleanup.ts reads up to four pages, protects active sessions in the listing snapshot, and calls the daemon archive API for up to 50 eligible sessions."
+        "summary": "Previews and archives stale child sessions when you run cleanup, enable scheduled cleanup, or run a Force Reset handoff.",
+        "details": "server/subsession-cleanup.ts reads up to five pages of 200 and calls the daemon archive API for up to 50 eligible sessions; server/handoff.ts archives descendants of the source agent and idle workspace subsessions (reversible archive only) during reset."
       }
     ]
   }

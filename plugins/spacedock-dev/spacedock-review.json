@@ -1,0 +1,69 @@
+{
+  "id": "spacedock-dev/spacedock-review",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/spacedock-dev/paseo-plugins.git",
+    "commit": "55c96907c5e56c8524fa45e70538a788608c23f6",
+    "pluginPath": "spacedock-review",
+    "tag": "spacedock-review-v0.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/spacedock-dev/paseo-plugins",
+    "commit": "55c96907c5e56c8524fa45e70538a788608c23f6"
+  },
+  "categories": [
+    "workspaces",
+    "extras"
+  ],
+  "submittedAt": "2026-12-15T02:07:58Z",
+  "submittedBy": "iamcxa",
+  "publishedAt": "2026-12-15T02:07:58Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6792",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Spacedock Review service",
+        "summary": "Sends review requests, comments and published Markdown to review.spacedock.md or a Review server this computer is paired with.",
+        "details": "server/relay.ts request() refuses redirects so cookies and device credentials reach only the address they were issued for; server/review-api.ts sends the device credential as headers."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Spacedock device credential",
+        "summary": "Reads the device credential shared with the rr command and writes one when you pair this computer.",
+        "details": "server/credential.ts stores it in the rr credential directory with 0600 permissions."
+      },
+      {
+        "id": "cap.files",
+        "label": "Markdown publishing",
+        "summary": "Reads a Markdown file you or an agent name and uploads it to Spacedock Review, after the agent asks once for a first upload.",
+        "details": "server/publish.ts reads the file through realpath and size checks."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Adds tools and a system prompt instruction so agents show finished documents as a review card in the chat."
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "azhc/focus-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Azhc/paseo-focus-sidebar.git",
+    "commit": "27ea9db2e16386a534c4c788a2ef287d7189eb50"
+  },
+  "repository": {
+    "url": "https://github.com/Azhc/paseo-focus-sidebar",
+    "commit": "27ea9db2e16386a534c4c788a2ef287d7189eb50"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-16T10:01:50Z",
+  "submittedBy": "Azhc",
+  "publishedAt": "2026-12-16T10:01:50Z",
+  "reviewedAt": "2026-12-18T18:01:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6286",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Verified the requested Git commit and both plugin entry points."
+      },
+      {
+        "id": "changes",
+        "summary": "Compared the device settings, compact rows and host identity handler with version 0.2.0."
+      },
+      {
+        "id": "dependencies",
+        "summary": "package.json lists only development dependencies, so installing the plugin needs no dependency install."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscation, no bundled code and no network requests."
+      },
+      {
+        "id": "overview",
+        "summary": "The artifact ships OVERVIEW.md and OVERVIEW.zh-CN.md, and English screenshots are the default media."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace",
+        "label": "Workspace control",
+        "summary": "Pins, renames, labels and archives workspaces when the user asks, and opens Paseo's New Workspace screen for a chosen project.",
+        "details": "client/focus-sidebar.tsx calls paseo.workspaces.ref(ref).setPinned/setTitle/archive and navigation.openProject; row archive needs a second click and Clean up opens a confirmation modal before archiving in bulk."
+      },
+      {
+        "id": "cap.identity",
+        "label": "Host identity",
+        "summary": "Returns the host name and plugin version when a client requests the plugin identity.",
+        "details": "index.server.ts registers the identity RPC and reads os.hostname() on request."
+      }
+    ]
+  }
+}

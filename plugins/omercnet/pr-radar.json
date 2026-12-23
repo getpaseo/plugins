@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-pr-radar",
-    "version": "3.5.2",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-pr-radar/-/paseo-pr-radar-3.5.2.tgz",
-    "integrity": "sha512-loclhQrXlawcVYeDke82Rtv/BNASeALJ6kOqh1D4NDaIMYL4vcRpyTGnkwR0wyluGqbbr029onpK1Kl14bcnNQ=="
+    "version": "4.0.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-pr-radar/-/paseo-pr-radar-4.0.1.tgz",
+    "integrity": "sha512-hdW6zeJTA+2B2Z1MHihJqF00j2AW9K6vXAYi3DeLaP8UlwE6sPkTwhLQTcM+OuZIa7JnOKK2pXSdRUKToHx8dQ=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/pr-radar",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "c5195682c128b87c49148bb157c365bfaad88332"
   },
   "categories": [
     "git"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-02T20:02:52Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "listing": {
     "name": "PR Radar",
     "media": [
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4113",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6581",
     "platforms": [
       "desktop",
       "web",
@@ -38,25 +38,17 @@
     "notes": [
       {
         "id": "inspection-scope",
-        "summary": "This release changes only the supported Paseo range and version strings; the rest of the plugin was checked with targeted searches, not read line by line."
+        "summary": "Compared with the previous release, the changed files were read and the rest was checked with targeted searches, not line by line."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 3.5.2 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The package has no runtime dependencies, no build step and no lifecycle scripts."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
-      },
-      {
-        "id": "execution",
-        "summary": "No eval or dynamic code loading; gh and git run with argument arrays and no shell."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

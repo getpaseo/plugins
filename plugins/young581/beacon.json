@@ -1,0 +1,68 @@
+{
+  "id": "young581/beacon",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Young581/paseo-beacon.git",
+    "commit": "8bb3f5c18ee7d1fad96700dcb0ec0e70ca925aaa",
+    "tag": "v1.0.3"
+  },
+  "repository": {
+    "url": "https://github.com/Young581/paseo-beacon",
+    "commit": "8bb3f5c18ee7d1fad96700dcb0ec0e70ca925aaa"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-16T19:55:55Z",
+  "submittedBy": "Young581",
+  "publishedAt": "2026-12-16T20:03:08Z",
+  "reviewedAt": "2026-12-17T06:01:34Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6117",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned to commit 8bb3f5c18ee7d1fad96700dcb0ec0e70ca925aaa, which tag v1.0.3 on the author repository identifies."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build scripts; package.json lists development dependencies only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source, no obfuscation or generated code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs `paseo usage --json` on the daemon host to refresh account quotas.",
+        "details": "server/usage.ts calls execCommand(cli, [\"usage\", \"--refresh\", \"--json\", \"--host\", connection]) without a shell, with a 25s timeout."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores task history under the Paseo data folder and reads a WAV or MP3 file you choose for alert sounds.",
+        "details": "server/store.ts writes ~/.paseo/plugin-data/paseo-beacon/state-v1.json. server/audio.ts reads only an absolute .wav/.mp3 path set in settings, up to 10 MiB. server/usage.ts reads ~/.paseo/server-id and ~/.paseo/hosts.json to find remote hosts."
+      },
+      {
+        "id": "cap.multi-host",
+        "label": "Multiple hosts",
+        "summary": "Can ask other connected Paseo hosts for their quota usage when the setting is on.",
+        "details": "server/usage.ts passes --host <connection> from hosts.json entries to the paseo CLI."
+      }
+    ]
+  }
+}

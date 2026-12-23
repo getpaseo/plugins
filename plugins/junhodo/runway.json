@@ -1,0 +1,90 @@
+{
+  "id": "junhodo/runway",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/junhodo/paseo-runway.git",
+    "commit": "387f0636b51e4dec3ada1891f5fc4ea2cd5536e8",
+    "tag": "v0.6.0"
+  },
+  "repository": {
+    "url": "https://github.com/junhodo/paseo-runway",
+    "commit": "387f0636b51e4dec3ada1891f5fc4ea2cd5536e8"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-16T10:01:37Z",
+  "submittedBy": "junhodo",
+  "publishedAt": "2026-12-16T10:01:37Z",
+  "reviewedAt": "2026-12-23T03:38:31Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6628",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "media",
+        "summary": "The listing uses illustrative session data."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The Linear client sends its key only to the Linear GraphQL endpoint."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-metadata",
+        "label": "Session metadata",
+        "summary": "Stores each session's queue position and state in one agent metadata key, homeQueue.",
+        "details": "server/queue-index.ts writes the entry onto agent metadata; hooks on agent turn, permission, create, archive and close update it, with a 30-second resync."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Label file read",
+        "summary": "Reads workspace labels and saves optional summaries in plugin storage.",
+        "details": "index.server.ts reads $PASEO_HOME/projects/workspace-labels.json (default ~/.paseo) in the list-labels handler."
+      },
+      {
+        "id": "cap.sidebar-selection",
+        "label": "Sidebar selection",
+        "summary": "Selects Runway once per device, including supported phones.",
+        "details": "index.client.tsx sets localStorage sidebar.view once, guarded by a marker key, then reloads the app. Phones use sidebarView.select and store sidebarPicked."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Optional Claude summaries",
+        "summary": "When enabled, the Claude CLI sends conversation excerpts to Claude for Korean goal and activity summaries.",
+        "details": "server/task-summary.ts spawns claude -p --model haiku with no shell, tools disabled, --strict-mcp-config and --no-session-persistence; it reads only apiKeyHelper and env from ~/.claude/settings.json, sends the first request and last 8 messages clipped, and stores summaries in $PASEO_HOME/plugin-data/paseo-runway/task-summaries.json. Off by default."
+      },
+      {
+        "id": "cap.network",
+        "label": "Linear issues",
+        "summary": "Uses the configured Linear key to look up issue states and mark an issue complete when requested."
+      }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/junhodo/paseo-runway/387f0636b51e4dec3ada1891f5fc4ea2cd5536e8/assets/demo.gif",
+      "https://raw.githubusercontent.com/junhodo/paseo-runway/387f0636b51e4dec3ada1891f5fc4ea2cd5536e8/assets/queue.png",
+      "https://raw.githubusercontent.com/junhodo/paseo-runway/387f0636b51e4dec3ada1891f5fc4ea2cd5536e8/assets/display-menu.png"
+    ]
+  }
+}

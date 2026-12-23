@@ -1,0 +1,51 @@
+{
+  "id": "kueronya/mute-inactive-browsers",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kueronya/paseo-plugin-mute-inactive-browsers.git",
+    "commit": "b8c3da724a41e968d5fcd0d54b36ff8f26e062bd"
+  },
+  "repository": {
+    "url": "https://github.com/kueronya/paseo-plugin-mute-inactive-browsers",
+    "commit": "b8c3da724a41e968d5fcd0d54b36ff8f26e062bd"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-16T16:01:53Z",
+  "submittedBy": "kueronya",
+  "publishedAt": "2026-12-16T16:01:53Z",
+  "reviewedAt": "2026-12-16T16:01:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6038",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit b8c3da7 exists on the remote and is the current main HEAD."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All dependencies are development-only; no install or build step runs for users."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript and no bundled code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.dom",
+        "label": "Browser tab audio",
+        "summary": "Mutes and unmutes Paseo Desktop's built-in browser tabs based on which workspace and tab is active.",
+        "details": "client/web.ts observes the document and workspace layout, calls setAudioMuted on webview elements it recognises, and stores the chosen mode in localStorage per host. It makes no network requests and reads no page content."
+      }
+    ]
+  }
+}

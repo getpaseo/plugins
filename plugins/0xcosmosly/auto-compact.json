@@ -1,0 +1,50 @@
+{
+  "id": "0xcosmosly/auto-compact",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/0xCosmosly/paseo-auto-compact.git",
+    "commit": "a9cd2c42b2e6414400180d36b7bc875166ca0f7a",
+    "tag": "v0.2.1"
+  },
+  "repository": {
+    "url": "https://github.com/0xCosmosly/paseo-auto-compact",
+    "commit": "a9cd2c42b2e6414400180d36b7bc875166ca0f7a"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T21:18:35Z",
+  "submittedBy": "0xCosmosly",
+  "publishedAt": "2026-12-16T00:04:10Z",
+  "reviewedAt": "2026-12-23T02:52:05Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6509",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.automatic-messages",
+        "label": "Automatic messages",
+        "summary": "Sends /compact after an eligible turn reaches the configured context threshold.",
+        "details": "server/compactor.ts checks the timeline and sends the command with optional instructions. server/state.ts saves state locally."
+      }
+    ]
+  }
+}

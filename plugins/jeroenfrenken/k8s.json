@@ -3,21 +3,68 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jeroenfrenken/paseo-k8s.git",
-    "commit": "acb2d8184f9475721cb248b898b32c1ad97e4a80",
-    "tag": "v0.7-final"
+    "commit": "f1e2a9a122747c1b7e07f195b08b3fcd96f1c253",
+    "tag": "v1.0.0"
   },
   "repository": {
     "url": "https://github.com/jeroenfrenken/paseo-k8s",
-    "commit": "acb2d8184f9475721cb248b898b32c1ad97e4a80"
+    "commit": "f1e2a9a122747c1b7e07f195b08b3fcd96f1c253"
   },
   "categories": [
     "daemon-management"
   ],
   "submittedAt": "2026-09-10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-09-10",
-  "listing": {
-    "media": [],
-    "description": "Adds a Kubernetes sidebar panel for browsing clusters, reading pod logs, and sending resources to agents."
+  "reviewedAt": "2026-12-16T10:02:01Z",
+  "submittedBy": "jeroenfrenken",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5989",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit f1e2a9a122747c1b7e07f195b08b3fcd96f1c253, which exists in the source repository and is the commit the v1.0.0 tag points to; the manifest and entry files are at the repository root."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs; the package has only development dependencies, a lockfile, and no lifecycle scripts."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Kubernetes API requests",
+        "summary": "Connects to the API servers named in the kubeconfigs you configure and reads workloads, events, metrics and pod logs.",
+        "details": "server/k8s-api.ts uses node:http/https with the credential from the configured kubeconfig; browsing uses GET only. No other destinations."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs allowlisted kubectl, helm and kustomize commands, Flux kubectl actions and kubeconfig exec credential plugins on the daemon host.",
+        "details": "server/exec.ts uses execFile without a shell in allowlist mode (metacharacters refused); bash -lc only when the user enables Full bash. server/actions.ts runs user-defined templates from clusters.json with validated names. server/kubeconfig.ts runs the exec credential command declared in the user's kubeconfig. Commands run only on explicit user action or credential refresh."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Config and kubeconfig files",
+        "summary": "Reads configured kubeconfigs and credential files, and reads and writes its own config under ~/.config/paseo-k8s.",
+        "details": "server/kubeconfig.ts, server/config.ts and server/flux.ts (git -C on an optional local Flux checkout)."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent launch",
+        "summary": "Starts Paseo agents with a resource's status, events and logs as context, optionally in the provider's routine auto-approve mode.",
+        "details": "server/agent.ts maps providers to routine-approval modes and does not use blanket-skip modes."
+      }
+    ]
   }
 }

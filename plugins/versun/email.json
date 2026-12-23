@@ -1,0 +1,65 @@
+{
+  "id": "versun/email",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/versun/paseo-email.git",
+    "commit": "067aec4e50cef87233d428d72d970996d0cfc333",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/versun/paseo-email",
+    "commit": "067aec4e50cef87233d428d72d970996d0cfc333"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T06:08:04Z",
+  "submittedBy": "versun",
+  "publishedAt": "2026-12-18T06:08:04Z",
+  "reviewedAt": "2026-12-22T14:01:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6403",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the inspected Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The build uses locked npm dependencies with lifecycle scripts disabled."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Mail and images",
+        "summary": "Connects to configured mail servers and loads external images when enabled."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Mail cache",
+        "summary": "Stores encrypted passwords, their local key, messages and attachments on the daemon host."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent access to email",
+        "summary": "By default, foreground agents can read and organize mail and save drafts.",
+        "details": "Tool results and attached messages go to the agent’s AI provider. Sending requires full permission. Background access is off by default and cannot send mail. Email settings let you restrict accounts or disable the tools."
+      }
+    ]
+  }
+}

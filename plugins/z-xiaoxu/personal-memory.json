@@ -1,0 +1,67 @@
+{
+  "id": "z-xiaoxu/personal-memory",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/z-xiaoxu/paseo-personal-memory.git",
+    "commit": "4f45590604dee2b0c16ba41bc6d57a3ee4dbb570"
+  },
+  "repository": {
+    "url": "https://github.com/z-xiaoxu/paseo-personal-memory",
+    "commit": "4f45590604dee2b0c16ba41bc6d57a3ee4dbb570"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T04:02:31Z",
+  "submittedBy": "z-xiaoxu",
+  "publishedAt": "2026-12-15T04:02:31Z",
+  "reviewedAt": "2026-12-17T10:02:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6129",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Listing pins the exact reviewed Git commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; source is readable TypeScript."
+      },
+      {
+        "id": "install",
+        "summary": "No install or build step; no runtime dependencies."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Stores memory as private files under ~/.personal-memory (or PMEM_HOME).",
+        "details": "server/core/private-files.ts and store.ts write 0600 files in a 0700 directory and delete only plugin-owned files; sync.key is stored the same way."
+      },
+      {
+        "id": "cap.network",
+        "label": "Peer sync (optional)",
+        "summary": "When you enable Device sync, exchanges encrypted memory snapshots with the peer URL you configure; off by default.",
+        "details": "server/service/sync-exchange.ts POSTs AES-256-GCM envelopes (sync-crypto.ts) only to the configured peer URL and listens on a loopback or private-LAN address you choose (wildcard and public binds rejected). The extractor still posts only to a configured loopback address."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Runs scheduled compaction prompts through the Paseo agent provider you select.",
+        "details": "server/service/scheduler.ts uses paseo agent APIs with cwd os.homedir()."
+      }
+    ]
+  }
+}

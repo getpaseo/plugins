@@ -1,0 +1,65 @@
+{
+  "id": "rainsmaster/workspace-groups",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/rainsmaster/paseo-workspace-groups.git",
+    "commit": "5b24c76bdf87ef521f8540d7b2cae6bbcea2120d"
+  },
+  "repository": {
+    "url": "https://github.com/rainsmaster/paseo-workspace-groups",
+    "commit": "5b24c76bdf87ef521f8540d7b2cae6bbcea2120d"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-15T08:22:16Z",
+  "submittedBy": "rainsmaster",
+  "publishedAt": "2026-12-15T16:03:17Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6595",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Claude Code history",
+        "summary": "Reads Claude Code session and transcript files on the host, read-only, for status and hover previews.",
+        "details": "server/conversations.ts reads ~/.claude/sessions/*.json every 5 seconds and the tail of ~/.claude/projects/**/*.jsonl; server/transcript.ts extracts the last prompt and reply."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs ps to match Claude Code processes to Paseo terminals and open to show a workspace folder in Finder.",
+        "details": "execCommand(\"/bin/ps\", [\"-Eww\",\"-o\",\"command=\",\"-p\",pid]) keeps only PASEO_WORKSPACE_ID and PASEO_TERMINAL_ID; execCommand(\"/usr/bin/open\", [\"-a\",\"Finder\",folder]) with fixed arguments and no shell."
+      },
+      {
+        "id": "cap.terminal-input",
+        "label": "Terminal input",
+        "summary": "Types a one-line prompt you submit into a Claude Code terminal, only while Claude Code is in the foreground and not asking a question.",
+        "details": "typeInto in server/conversations.ts checks session state and ps foreground status, strips control characters and skips tmux, screen and Zellij."
+      },
+      {
+        "id": "cap.socket",
+        "label": "Tab popups",
+        "summary": "Exchanges tab details and popup requests over a local Unix socket."
+      }
+    ]
+  }
+}

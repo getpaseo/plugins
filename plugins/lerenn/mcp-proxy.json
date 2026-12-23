@@ -1,0 +1,82 @@
+{
+  "id": "lerenn/mcp-proxy",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lerenn/paseo-mcp-proxy.git",
+    "commit": "2d268bdca1f892200bf6bb5068cb754d0489b8b8"
+  },
+  "repository": {
+    "url": "https://github.com/lerenn/paseo-mcp-proxy",
+    "commit": "2d268bdca1f892200bf6bb5068cb754d0489b8b8"
+  },
+  "categories": [
+    "orchestration",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T15:33:51Z",
+  "submittedBy": "lerenn",
+  "publishedAt": "2026-12-15T20:28:49Z",
+  "reviewedAt": "2026-12-15T20:28:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5880",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Pinned commit 2d268bd is the commit behind the v0.2.0 tag the author submitted."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Runtime dependencies are the MCP SDK and zod from a lockfile whose entries all resolve to registry.npmjs.org with integrity hashes; install scripts exist only in development-only esbuild and optional fsevents."
+      },
+      {
+        "id": "project-trust",
+        "summary": "Project-level MCP definitions, including stdio commands, run only after the user approves them for that project path and exact definition."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no obfuscation."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Launches the stdio MCP servers you configure or approve as local commands on the daemon host.",
+        "details": "server/connection.ts uses the MCP SDK StdioClientTransport with the configured command, arguments and a minimal environment built only from the variables the definition names."
+      },
+      {
+        "id": "cap.network",
+        "label": "MCP and OAuth endpoints",
+        "summary": "Connects to the MCP servers you configure over HTTP or SSE and, for sign-in, to their OAuth endpoints.",
+        "details": "server/connection.ts and server/oauth.ts; OAuth uses PKCE with a temporary callback listener bound to 127.0.0.1 for five minutes."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials and .env files",
+        "summary": "Reads named variables from the daemon environment and .env files, and stores API keys, OAuth tokens and approvals in a private 0600 file.",
+        "details": "server/environment.ts reads only requested names; secrets are stored unencrypted in $PASEO_HOME/plugin-data/lerenn/paseo-mcp-proxy/private.json, which the overview states."
+      },
+      {
+        "id": "cap.config-files",
+        "label": "Config files",
+        "summary": "Reads and writes the global and per-project MCP config files for this plugin.",
+        "details": "~/.paseo/plugins/lerenn/mcp-proxy/config.json and <project>/.paseo/plugins/mcp-proxy/config.json."
+      }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/lerenn/paseo-mcp-proxy/2d268bdca1f892200bf6bb5068cb754d0489b8b8/website/card.png"
+    ]
+  }
+}

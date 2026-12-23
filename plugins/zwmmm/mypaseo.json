@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/my-paseo.git",
-    "commit": "4982789b0e39c3cd77a4137f0210570b181bdb59"
+    "commit": "a95fa0d0675d6dc2291079dccd321cd97bd1aadd",
+    "tag": "v0.1.9"
   },
   "repository": {
     "url": "https://github.com/zwmmm/my-paseo",
-    "commit": "4982789b0e39c3cd77a4137f0210570b181bdb59"
+    "commit": "a95fa0d0675d6dc2291079dccd321cd97bd1aadd"
   },
   "categories": [
     "extras",
@@ -17,8 +18,63 @@
   "submittedAt": "2026-11-29T12:03:29Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-29T12:11:59Z",
-  "reviewedAt": "2026-11-29T14:03:33Z",
-  "listing": {
-    "description": "Quote selected chat text into the composer and auto-generate workspace titles, in Simplified Chinese by default."
+  "reviewedAt": "2026-12-16T14:04:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6012",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Record pins commit a95fa0d, the commit behind tag v0.1.9, which descends from the previous pin e39e70f."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Installation runs npm ci --omit=dev --ignore-scripts against a committed lockfile whose only runtime dependency is marked 18.4.1 from the npm registry with an integrity hash."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no minified or generated code."
+      },
+      {
+        "id": "execution",
+        "summary": "No eval, subprocesses, remote code or network requests were added in the plugin source."
+      },
+      {
+        "id": "changes",
+        "summary": "v0.1.8 to v0.1.9 is a client-only change: the screenshot panel can select all messages from a chosen message to the end of the conversation, with translations and tests. No server, network, subprocess or dependency changes; the lockfile changes only the version."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.dom-styling",
+        "label": "Changes desktop layout",
+        "summary": "On the desktop app, injects CSS to compact sidebar items and pad the terminal, and resizes the window when the right sidebar opens.",
+        "details": "client/compact-sidebar.ts, client/desktop-settings.ts and client/explorer-overlay.ts add style elements and call window.resizeTo, only when window.paseoDesktop exists and the matching switch is on."
+      },
+      {
+        "id": "cap.chat-text",
+        "label": "Reads chat text",
+        "summary": "Reads selected chat text to attach it as a quote and reads the first user message to generate a workspace title.",
+        "details": "client/web.ts and server/namer.ts; title generation sends the first message and instructions to the chosen agent provider."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Runs title agents",
+        "summary": "Uses an agent on your configured provider to name new workspaces.",
+        "details": "index.server.ts listens to agent.created and calls nameWorkspace in server/namer.ts."
+      },
+      {
+        "id": "cap.chat-screenshot",
+        "label": "Renders chat screenshots",
+        "summary": "Reads the active conversation timeline and renders selected messages to a PNG that you copy or save.",
+        "details": "client/share-panel.tsx reads agents.ref(agentId).timeline.refetch; client/share-image.ts renders locally through an SVG foreignObject; clipboard write and file download in client/share-panel.tsx happen only on a button press."
+      }
+    ]
   }
 }

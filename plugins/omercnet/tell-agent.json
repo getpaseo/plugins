@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-tell-agent",
-    "version": "2.0.5",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-tell-agent/-/paseo-tell-agent-2.0.5.tgz",
-    "integrity": "sha512-S8eYpRoNow0HP0w+anQ7RxzTHGCC2PBHBAifqv1c/DIMYkJi3elHxu2trxOM61w3bNMSkaxwESl1F9mfx5LN+w=="
+    "version": "3.0.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-tell-agent/-/paseo-tell-agent-3.0.1.tgz",
+    "integrity": "sha512-dUzrpehX+VSdVPA19eeCx4VkSKnxGPEQzzBuCTwXJ+Fb/4L0urdAVocXqPZFNNbU0dUruoubYMMPGMFdOUcNRg=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/tell-agent",
-    "commit": "1e7c8b32af98a7f0eadd7b7e492c43d7edd3b5c2"
+    "commit": "c5195682c128b87c49148bb157c365bfaad88332"
   },
   "categories": [
     "orchestration"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-02T20:02:29Z",
+  "reviewedAt": "2026-12-23T03:18:47Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/main/tell-agent/docs/images/tell-agent-picker.png",
@@ -27,24 +27,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4116",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6583",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for 2.0.5 matches the pinned SHA-512 integrity and the version npm reports."
-      },
-      {
-        "id": "changes",
-        "summary": "2.0.5 only widens the supported Paseo range to 0.11.0 and later; no code changed from 2.0.4."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Client-only plugin with no runtime dependencies and no install or build step."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no minified or obfuscated code."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

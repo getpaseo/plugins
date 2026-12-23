@@ -18,5 +18,52 @@
   "submittedAt": "2026-10-20T09:33:21Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-10-20T09:40:04Z",
-  "reviewedAt": "2026-12-20T20:38:32Z"
+  "reviewedAt": "2026-12-23T03:18:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6575",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm archive against its published SHA-512 digest."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the project's installed test runners, git status commands and the Paseo CLI on the daemon host when tests are launched or rerun.",
+        "details": "spawn/fork in server/*-runner.mjs and server/cli.mjs without a shell; execFile(paseo, [\"plugin\",\"ls\",...]) in server/runtime.ts to locate the installed plugin. New in 1.2.0: execFileSync(\"git\", [\"-C\", project, ...]) in server/context.mjs reads branch, commit and dirty state with a 2s timeout; reviewed reruns in server/rerun.mjs replay a previous run's command via spawn without a shell after user action."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Files on the daemon host",
+        "summary": "Copies its helper to a local directory, stores test results and logs locally, and can link its agent skill into agent skill folders.",
+        "details": "Helper in ~/.local/share/unit-test-pulse (or UNIT_TEST_PULSE_HELPER_DIR); results in ~/.local/state/unit-test-pulse; Install skill links into ~/.agents, ~/.claude and ~/.codex skills folders (server/skill.mjs). New in 1.2.0: report export writes unit-test-pulse-*.md/json into a workspace-relative folder, refusing symlinks and absolute paths (server/batch-report.mjs)."
+      },
+      {
+        "id": "cap.vitest-patch",
+        "label": "Vitest progress repair",
+        "summary": "Patches a known Vitest throttle function in memory while a Vitest run is active so progress updates arrive.",
+        "details": "server/vitest-progress.mjs only rewrites source that matches the exact known Vitest implementation and leaves other modules unchanged; nothing is written to disk."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Interface",
+        "summary": "Adds a workspace test panel, a composer pill and a settings screen."
+      }
+    ]
+  }
 }

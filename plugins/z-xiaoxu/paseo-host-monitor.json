@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/z-xiaoxu/paseo-host-monitor.git",
-    "commit": "10ed3f45e3f243183e5a155a100af0c337348f8d"
+    "commit": "22048dfee05bdbf52bcae6e13e5a532f113eb47f"
   },
   "repository": {
     "url": "https://github.com/z-xiaoxu/paseo-host-monitor",
-    "commit": "10ed3f45e3f243183e5a155a100af0c337348f8d"
+    "commit": "22048dfee05bdbf52bcae6e13e5a532f113eb47f"
   },
   "categories": [
     "sidebar",
@@ -16,14 +16,34 @@
   "submittedAt": "2026-12-23T08:26:59Z",
   "submittedBy": "z-xiaoxu",
   "publishedAt": "2026-12-23T10:04:30Z",
-  "listing": {
-    "translations": {
-      "zh-CN": {
-        "media": [
-          "https://raw.githubusercontent.com/z-xiaoxu/paseo-host-monitor/10ed3f45e3f243183e5a155a100af0c337348f8d/assets/dashboard.png"
-        ]
+  "reviewedAt": "2026-12-23T12:03:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Host monitoring",
+        "summary": "Runs a Python probe locally and over SSH on configured hosts and stores resource and process history locally."
       }
-    }
-  },
-  "reviewedAt": "2026-12-23T10:04:30Z"
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6911",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No plugin build command is declared."
+      }
+    ]
+  }
 }

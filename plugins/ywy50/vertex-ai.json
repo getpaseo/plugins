@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ywy50/paseo-vertex-ai.git",
-    "commit": "9a35b92e89e05d5cb97088f4e1b9635cc7f96cbe"
+    "commit": "d7a7a6121493040d184e8063c3e76dc1bd61230e",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/ywy50/paseo-vertex-ai",
-    "commit": "9a35b92e89e05d5cb97088f4e1b9635cc7f96cbe"
+    "commit": "d7a7a6121493040d184e8063c3e76dc1bd61230e"
   },
   "categories": [
     "providers"
@@ -15,27 +16,27 @@
   "submittedAt": "2026-12-14T16:07:29Z",
   "submittedBy": "ywy50",
   "publishedAt": "2026-12-14T16:07:29Z",
-  "reviewedAt": "2026-12-14T16:07:29Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5668",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6858",
     "platforms": [
       "desktop"
     ],
     "notes": [],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Pinned Git commit 9a35b92 exists and matches the v0.1.5 tag."
+        "id": "integrity",
+        "summary": "The submitted Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no install or build commands."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation detected."
-      },
-      {
-        "id": "install",
-        "summary": "No install or build commands and no runtime dependencies."
+        "summary": "The reviewed TypeScript is readable."
       }
     ],
     "capabilities": [
@@ -62,6 +63,11 @@
         "label": "Provider configuration",
         "summary": "Adds and removes only the Claude (Vertex) and OpenCode (Vertex) providers in Paseo's configuration.",
         "details": "server/apply.ts config.patch limited to entries carrying the plugin's description marker."
+      },
+      {
+        "id": "cap.google-cloud-models",
+        "label": "Google Cloud models",
+        "summary": "Configures Claude model choices and uses Google Cloud credentials for model requests."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "d8e31d68905a7afbdb1f2bb180bce539cd42fb13",
-    "tag": "v0.9.0"
+    "commit": "7cb900886335d0e7bad98ad3f33f190ab993ff3c",
+    "tag": "v0.13.0"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "d8e31d68905a7afbdb1f2bb180bce539cd42fb13"
+    "commit": "7cb900886335d0e7bad98ad3f33f190ab993ff3c"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-18T06:11:23Z",
+  "reviewedAt": "2026-12-23T04:43:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6263",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6828",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.9.0 tag matches the reviewed commit."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
         "id": "dependencies",
-        "summary": "The package and lock changes only update the version."
+        "summary": "The manifest requests no dependency installation or build command."
       },
       {
         "id": "changes",
-        "summary": "Automatic cleanup checks status again before archiving subagents."
+        "summary": "Reads team timelines and local QA state to show activity and coordinate agent availability."
       }
     ],
     "capabilities": [

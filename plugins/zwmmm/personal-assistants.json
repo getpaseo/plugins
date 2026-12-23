@@ -17,5 +17,82 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-23T04:54:18Z"
+  "reviewedAt": "2026-12-23T04:58:39Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6881",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The locked npm install disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Mailbox connections",
+        "summary": "When you connect a mailbox, talks to your IMAP and SMTP servers, or to Microsoft sign-in and Microsoft Graph for Outlook and Microsoft 365, and honours the host's proxy settings.",
+        "details": "server/mail-imap.ts, server/mail-send.ts, server/mail-graph.ts and server/mail-http.ts. Microsoft sign-in uses the device code flow against login.microsoftonline.com."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Mailbox credentials",
+        "summary": "Keeps mailbox passwords or tokens, synced mail state and send reviews in the plugin data folder on the host.",
+        "details": "server/mail-connections.ts stores secrets through server/json-file.ts, which writes with owner-only 0600 permissions."
+      },
+      {
+        "id": "cap.mail",
+        "label": "Mailbox access for bots",
+        "summary": "Lets Bots you authorise search, read, draft and send mail from your connected mailboxes and start event tasks on incoming mail.",
+        "details": "Bots can download attachments from authorized mailboxes and send workspace files, chat uploads or mail attachments after confirmation. server/mail-send.ts checks the confirmed draft revision before SMTP or Graph delivery."
+      },
+      {
+        "id": "cap.private-mcp",
+        "label": "Private MCP servers",
+        "summary": "Lets Bots call MCP servers you add, sending the HTTP headers and environment variables you store for them, and running a stdio server command you enter.",
+        "details": "Secrets are stored on the host; HTTP servers are reached through a loopback gateway (server/private-mcp-http.ts) and stdio servers are launched by node through a socket handoff (server/private-mcp-stdio.ts)."
+      },
+      {
+        "id": "cap.connected-apps",
+        "label": "Connected apps",
+        "summary": "Lets Bots you authorise read from Notion over OAuth, Feishu Docs through your lark-cli, Obsidian through its command line, and Apple apps on macOS; Obsidian edits wait for your review.",
+        "details": "Endpoints are fixed in shared/connect.ts (https://mcp.notion.com/mcp); OAuth tokens are stored on the host by server/connect.ts. Obsidian runs the installed obsidian CLI with a fixed script and base64-encoded input (server/connect-obsidian.ts). Apple apps run the bundled mcp-icloud package in local mode as a stdio subprocess (server/connect-apple.ts); Feishu runs the installed lark-cli with a filtered environment (server/connect-lark.ts)."
+      },
+      {
+        "id": "cap.composio",
+        "label": "Composio connected apps",
+        "summary": "When you sign in to Composio, lets Bots you authorise read from your Composio-connected apps (such as GitHub, Notion, Google Drive, Docs, Sheets, Gmail and Calendar) through a read-only tool list.",
+        "details": "server/connect-composio.ts and shared/connect.ts; the Composio credential is stored on the host and you manage app access in the Composio dashboard."
+      },
+      {
+        "id": "cap.meetings",
+        "label": "Meeting recording (macOS)",
+        "summary": "When you connect Minutes and confirm a meeting, records your microphone (and call audio for online meetings) through the Minutes app and lets the Bot read the live transcript.",
+        "details": "server/minutes-cli.ts spawns /Applications/Minutes.app/Contents/MacOS/minutes with fixed arguments; transcripts are read from the local Minutes data directory (server/minutes-original.ts)."
+      },
+      {
+        "id": "cap.events",
+        "label": "Event tasks",
+        "summary": "Runs bot tasks from configured webhooks and dispatch requests.",
+        "details": "The event receiver verifies GitHub signatures or bearer secrets before queuing tasks."
+      },
+      {
+        "id": "cap.chat-shortcuts",
+        "label": "Chat shortcuts",
+        "summary": "Sends the visible composer draft and its attachments when you choose a shortcut."
+      }
+    ]
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "a87252b7371755e5e9290b9fe8d9d5280b772d17",
-    "tag": "v0.6.1"
+    "commit": "04a2a7caed3315d8db2fe733cdbebd97f5d68996",
+    "tag": "v0.7.0"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "a87252b7371755e5e9290b9fe8d9d5280b772d17"
+    "commit": "04a2a7caed3315d8db2fe733cdbebd97f5d68996"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-05T04:02:35Z",
+  "reviewedAt": "2026-12-17T16:02:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4425",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6191",
     "platforms": [
       "desktop",
       "web",
@@ -35,11 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.6.1 tag resolves to the pinned Git commit."
+        "summary": "The v0.7.0 tag resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "This release adds no runtime dependencies or preparation commands."
+        "summary": "No runtime dependencies or preparation commands; the lockfile is unchanged in registry-relevant terms."
       },
       {
         "id": "obfuscation",
@@ -47,7 +47,7 @@
       },
       {
         "id": "changes",
-        "summary": "Handoff summaries include committed branch changes, and automatic naming supports providers that return plain JSON."
+        "summary": "Adds Team Bots (bot workbench, delegation, memory, scheduler); the new access is disclosed in the capabilities below and the packaged overview."
       }
     ],
     "capabilities": [
@@ -56,18 +56,6 @@
         "label": "Git credentials",
         "summary": "Reads gh, tea and glab CLI logins on the daemon host, stores per-member tokens in a local secrets file, and injects the workspace owner's Git identity and tokens into agents.",
         "details": "server/host-discovery.ts and server/secret-store.ts (<PASEO_HOME>/plugin-data/team-collab/secrets.json, mode 0600); env injection on agent.open.before in index.server.ts."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs git, related CLI commands and the Paseo CLI on the daemon host to configure worktrees, move workspaces between hosts and rename agents.",
-        "details": "execFile without a shell in server/git-configurator.ts, server/cross-host-git.ts, server/host-discovery.ts and server/triage-monitor.ts; paseo agent update in server/naming-manager.ts. Handoff summaries use git rev-parse, merge-base and diff to read committed file names."
-      },
-      {
-        "id": "cap.network",
-        "label": "Network requests",
-        "summary": "Calls each discovered Gitea login's own server to look up the account, and downloads the public models.dev price catalog once a day to estimate usage costs.",
-        "details": "GET <tea login URL>/api/v1/user with the login's token in server/host-discovery.ts; cross-host handoff may git clone from the repository remote. server/models-dev-pricing.ts: GET https://models.dev/api.json (no credentials, no data sent, 10 s timeout, 24 h cache in plugin-data/team-collab/models-dev-cache.json) on daemon start and from the Refresh action; on by default, can be turned off or pointed at another URL in settings."
       },
       {
         "id": "cap.filesystem",
@@ -86,6 +74,24 @@
         "label": "Automatic naming",
         "summary": "When naming is turned on in settings (off by default), sends the task prompt, project, branch and owner to a background agent on your configured model and renames the workspace or agent from its answer; titles the user typed are kept, but a title that only repeats the prompt is renamed.",
         "details": "server/naming-manager.ts launches a background naming agent and retries with JSON text for providers that reject structured output. It archives the naming agent and its transient workspace when applicable. Manual rename commands and the batch rename bar run on request."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs git, related CLI commands and the Paseo CLI on the daemon host, and starts an MCP server command you configure when you press Test on a bot MCP template.",
+        "details": "execFile without a shell in server/git-configurator.ts, server/cross-host-git.ts, server/host-discovery.ts, server/triage-monitor.ts, server/naming-manager.ts; server/bot-mcp-probe.ts spawn(command, args, {shell:false}) for a user-entered MCP stdio template via the teamCollabMcpRegistryTest RPC."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network requests",
+        "summary": "Calls each discovered Gitea login own server, downloads the public models.dev price catalog daily, and posts bot notifications to webhook URLs you configure.",
+        "details": "host-discovery.ts GET <tea login>/api/v1/user with that login token; models-dev-pricing.ts GET https://models.dev/api.json (on by default, can be turned off). server/bot-notifier.ts dispatchBotWebhook: user-configured webhook URL stored in botSecrets, https only (http only for localhost in tests), loopback/link-local blocked, optional signing secret."
+      },
+      {
+        "id": "cap.bots",
+        "label": "Team Bots",
+        "summary": "Stores bot souls, memory and skills as files and in a local SQLite database, and lets bots create workspaces and send agent turns within their project allowlist.",
+        "details": "server/bot-store.ts (files mode 0600 under plugin-data/team-collab/bots, path normalisation rejects \"..\" and scripts/ edits), server/bot-memory.ts (bots.sqlite), server/bot-tools.ts, server/bot-delegation.ts, server/bot-scheduler.ts."
       }
     ]
   }

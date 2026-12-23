@@ -3,13 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "963078a31eaeda3239dae46757f3647c8e35638c",
-    "tag": "v1.0.2",
+    "commit": "1ed928ea3a14361024df74931a1449bfbaffcd0d",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "963078a31eaeda3239dae46757f3647c8e35638c"
+    "commit": "1ed928ea3a14361024df74931a1449bfbaffcd0d"
   },
   "categories": [
     "providers",
@@ -18,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-03T20:20:00Z",
+  "reviewedAt": "2026-12-23T04:08:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4321",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6748",
     "platforms": [
       "desktop",
       "web",
@@ -33,30 +32,18 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 963078a is the commit tagged v1.0.2, as requested in the submission issue, and descends from the previously reviewed v1.0.1."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Since v1.0.1 only listing media, the overview, the description and version numbers changed in the plugin; no code, dependency or capability changes."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; package.json has only development dependencies and the lockfile changes only the package version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or generated code."
-      },
-      {
-        "id": "network",
-        "summary": "Makes no network requests of its own; chats and the optional classifier go only to providers the user has already enabled."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Starts delegate agents",
-        "summary": "Starts a delegate agent on the chosen provider model in the chat's workspace for each Auto chat, and archives the previous delegate when a chat moves.",
+        "summary": "Starts a replacement agent when you approve a switch or enable automatic switches for harder tasks or exhausted quotas.",
         "details": "server/auto-provider.ts calls paseo.agents.create with the Auto chat as parent and archive() on replaced or unused delegates."
       },
       {
@@ -68,7 +55,7 @@
       {
         "id": "cap.permissions",
         "label": "Relays permission requests",
-        "summary": "Shows delegate permission requests on the Auto chat and passes only your answer back; the permission mode is the one you pick, Ask by default.",
+        "summary": "Asks you to confirm suggested model switches and relays delegate permission requests.",
         "details": "server/auto-provider.ts forwards permission_requested events and calls respondToPermission only from the user's answer."
       },
       {
@@ -80,7 +67,7 @@
       {
         "id": "cap.classifier",
         "label": "Optional classifier agent",
-        "summary": "When you turn the classifier on, a hidden background agent on the model you choose receives up to 2,000 characters of a new chat's first message that matched no keywords; each message gets its own session.",
+        "summary": "The optional classifier sends up to 2,000 characters each of the current task, previous request and latest request to a background agent for routing.",
         "details": "server/classifier.ts creates background agents labelled auto-router.classifier in Plan mode with the home directory as cwd. Each answers one question and is archived; one waiting helper first answers the fixed prompt \"Reply with only the word ready.\", which contains no chat text. Leftover helpers are archived on start. Off by default."
       },
       {

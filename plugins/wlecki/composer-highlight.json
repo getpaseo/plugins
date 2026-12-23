@@ -1,0 +1,52 @@
+{
+  "id": "wlecki/composer-highlight",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/paseo-composer-highlight.git",
+    "commit": "962b89abd544f6de6209d029bdf03c64a873f20f",
+    "tag": "v1.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/paseo-composer-highlight",
+    "commit": "962b89abd544f6de6209d029bdf03c64a873f20f"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-13T20:01:11Z",
+  "submittedBy": "wlecki",
+  "publishedAt": "2026-12-13T20:01:11Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6846",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The submitted Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.composer-text",
+        "label": "Composer text",
+        "summary": "Reads drafts and tracks input and selection changes to highlight code locally."
+      }
+    ]
+  }
+}

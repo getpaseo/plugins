@@ -1,0 +1,82 @@
+{
+  "id": "nightwatcher314/live-browser",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NightWatcher314/paseo-live-browser.git",
+    "commit": "a51de5fbb23df2203799d8577b51c4ce94669725"
+  },
+  "repository": {
+    "url": "https://github.com/NightWatcher314/paseo-live-browser",
+    "commit": "a51de5fbb23df2203799d8577b51c4ce94669725"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-10T17:19:02Z",
+  "submittedBy": "NightWatcher314",
+  "publishedAt": "2026-12-10T20:08:01Z",
+  "reviewedAt": "2026-12-19T20:01:35Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6322",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "generated-ui",
+        "summary": "The UI and agent bridge ship as generated bundles with source included. Review covered selected paths without rebuilding them."
+      },
+      {
+        "id": "sandbox-fallback",
+        "summary": "In automatic mode Chromium restarts without its sandbox when the host cannot provide one; diagnostics show this state."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified Live Browser 1.2.0 at the submitted Git commit.",
+        "details": "a51de5fbb23df2203799d8577b51c4ce94669725"
+      },
+      {
+        "id": "dependencies",
+        "summary": "Manual runtime setup uses the unchanged npm lockfile with install scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "Reviewed profile migration, local browser control, article parsing and download destinations."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local browser",
+        "summary": "Starts one headless Chromium per login profile on the daemon host (shared by workspaces on that profile, hibernated when idle) and a local Playwright MCP bridge for workspace agents.",
+        "details": "server/profile-runtimes.ts launches Chromium. The bridge starts Playwright MCP and contacts the daemon through a local socket or Windows named pipe."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Adds a tool to agents",
+        "summary": "Adds a live_browser MCP server to interactive workspace agents when the setting is on; the browser starts on the first tool call. When you set up a Paseo Agent profile named browser, the main agent can delegate a task to a temporary child agent that uses that profile and the browser; the child is archived afterwards.",
+        "details": "index.server.ts registers an agent.open.before hook that adds a stdio live_browser MCP server. server/browser-task.ts creates the child with parent, labels and a live_browser-only MCP server; the child can switch profiles only to list or read them."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Saved logins",
+        "summary": "Workspaces using the same profile share saved site logins. The first eligible daemon moves legacy browser data to its own data directory.",
+        "details": "server/runtime.ts defaults to $PASEO_HOME/plugin-data/live-browser/browser and leaves a link at the previous location."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Uploads files from the workspace folder to pages and copies downloads into the workspace when an agent asks.",
+        "details": "The bridge checks upload paths against the workspace. server/downloads.ts checks the resolved destination directory before copying."
+      }
+    ]
+  }
+}

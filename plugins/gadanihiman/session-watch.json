@@ -1,0 +1,67 @@
+{
+  "id": "gadanihiman/session-watch",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/gadanihiman/paseo-session-watch.git",
+    "commit": "adfb510f697615949c63f63778a51cf10c55c885"
+  },
+  "repository": {
+    "url": "https://github.com/gadanihiman/paseo-session-watch",
+    "commit": "adfb510f697615949c63f63778a51cf10c55c885"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-15T06:03:28Z",
+  "submittedBy": "gadanihiman",
+  "publishedAt": "2026-12-15T06:03:28Z",
+  "reviewedAt": "2026-12-15T06:03:28Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5656",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins commit adfb510f697615949c63f63778a51cf10c55c885 (main at review time), which exists in the source repository, and the manifest and entry files are at the repository root."
+      },
+      {
+        "id": "install",
+        "summary": "No build or install step runs; the plugin ships TypeScript sources and its lockfile covers only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, all source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Claude Code transcripts",
+        "summary": "Reads token counts and the last assistant reply from Claude Code session transcripts in the home directory.",
+        "details": "server/transcript.ts scans ~/.claude*/projects/*/<sessionId>.jsonl (session id validated as [\\w-]+), streams usage fields and reads the last 256 KB for the last assistant text. It also reads Paseo change-request-watches.json (server/collect.ts) and writes state under plugin-data/session-watch (server/store.ts)."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Archive sessions",
+        "summary": "Archives idle sessions only when you tap archive, after re-checking each is still safe.",
+        "details": "index.server.ts archiveRpc recomputes the archive list and skips anything no longer listed before calling handle.archive()."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Daily summary",
+        "summary": "Sends a daily notification summarising sessions that need attention.",
+        "details": "index.server.ts sendDigest uses server.notifications.send; it can be turned off in settings."
+      }
+    ]
+  }
+}

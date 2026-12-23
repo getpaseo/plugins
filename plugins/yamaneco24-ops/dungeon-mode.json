@@ -1,0 +1,74 @@
+{
+  "id": "yamaneco24-ops/dungeon-mode",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/yamaneco24-ops/paseo-dungeon-mode.git",
+    "commit": "8b689e5cfa7e3b452c9f3672bba8bd8bf1ce0b76"
+  },
+  "repository": {
+    "url": "https://github.com/yamaneco24-ops/paseo-dungeon-mode",
+    "commit": "8b689e5cfa7e3b452c9f3672bba8bd8bf1ce0b76"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-17T13:27:01Z",
+  "submittedBy": "yamaneco24-ops",
+  "publishedAt": "2026-12-17T14:10:23Z",
+  "reviewedAt": "2026-12-17T14:10:23Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6179",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "Record pins the main commit 8b689e5 resolved during review; its tree was inspected without building."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no build step; the lockfile lists development-only packages from registry.npmjs.org."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests, subprocesses, eval or dynamic imports in the plugin code."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript; the only encoded data is pixel art embedded in server/sprites.gen.ts and server/ui.gen.ts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Reads agents and workspaces",
+        "summary": "Lists workspaces and agents from the daemon about every ten seconds and listens to turn, permission and create events to score progress.",
+        "details": "index.server.ts addHook for agent.turn.before/after, agent.permission.before/after, agent.create.after and workspace.create.after; server/engine.ts polls paseo agent and workspace lists."
+      },
+      {
+        "id": "cap.reply-preview",
+        "label": "Last line of replies",
+        "summary": "Can show the last line of an agent's reply on the quest board; this setting is on by default and can be turned off.",
+        "details": "server/engine.ts preview() reads from the daemon and caches up to 100 lines in memory; nothing is written to disk."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Own data folder",
+        "summary": "Stores its game state, a monthly event log and daily backups under ~/.paseo-dungeon (or PASEO_DUNGEON_DIR).",
+        "details": "server/store.ts writes guild.json atomically, appends events-YYYY-MM.jsonl, keeps seven daily backups and deletes event logs older than six months, inside that folder only."
+      },
+      {
+        "id": "cap.ui",
+        "label": "Interface",
+        "summary": "Adds a battle strip in chats, a sidebar badge and a village screen."
+      }
+    ]
+  }
+}

@@ -2,13 +2,13 @@
   "id": "monarchmaisuriya/computerise",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/monarchmaisuriya/computerise.git",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0",
-    "tag": "v0.8.0"
+    "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
+    "commit": "10a73bf44fc5f571263b97f19a0927e5caca01e1",
+    "tag": "v0.24.0"
   },
   "repository": {
-    "url": "https://github.com/monarchmaisuriya/computerise",
-    "commit": "e9c8ef6c823b9639ec814d825e0144b2bddfa6b0"
+    "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
+    "commit": "10a73bf44fc5f571263b97f19a0927e5caca01e1"
   },
   "categories": [
     "extras"
@@ -16,10 +16,66 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-11-13T09:02:19Z",
+  "reviewedAt": "2026-12-20T02:01:18Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6333",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Tag v0.24.0 matches the pinned Git commit 10a73bf."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Production dependencies unchanged; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+      },
+      {
+        "id": "changes",
+        "summary": "Background typing checks the focused control and background clicks require an explicit setting.",
+        "details": "server/background-scripts.ts checks for Escape and system prompts before posting events to the target process."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.desktop-control",
+        "label": "Desktop control",
+        "summary": "Agents can see and control the Mac, including typing into background windows and, if enabled, clicking in them.",
+        "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls."
+      },
+      {
+        "id": "cap.screen-data",
+        "label": "Screen content",
+        "summary": "Screenshots, recognized text and accessibility snapshots can reach the agent model provider.",
+        "details": "Captures are written to a private temporary file and deleted once read."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs macOS osascript, screencapture, sips and open with fixed arguments to read and control the desktop.",
+        "details": "server/script-host.ts spawns osascript with plugin-owned program text and a JSON argument; server/engine.ts runs screencapture, sips and open with fixed argument lists. Model text is never placed in a script or shell."
+      },
+      {
+        "id": "cap.local-server",
+        "label": "Local MCP server",
+        "summary": "Serves the computer tools to agents from a loopback HTTP endpoint with a bearer token.",
+        "details": "server/mcp.ts binds 127.0.0.1 and checks the token on every request."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data",
+        "summary": "Stores agent modes, scopes, recipes and an activity log in the plugin's data folder.",
+        "details": "The log records time, agent, tool, target app and outcome; typed text is never logged."
+      }
     ]
   }
 }

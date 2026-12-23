@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/js2me/paseo-browser.git",
-    "commit": "73c5b945f0c657c15b8ec414c4af51f29e845274"
+    "commit": "80db63f4010aa08f29b417110356821c923cba35",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/js2me/paseo-browser",
-    "commit": "73c5b945f0c657c15b8ec414c4af51f29e845274"
+    "commit": "80db63f4010aa08f29b417110356821c923cba35"
   },
   "categories": [
     "workspaces",
@@ -16,5 +17,76 @@
   "submittedAt": "2026-11-10T09:11:02Z",
   "submittedBy": "js2me",
   "publishedAt": "2026-11-10T09:11:02Z",
-  "reviewedAt": "2026-11-10T15:01:10Z"
+  "reviewedAt": "2026-12-15T04:04:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5630",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v0.5.0 annotated Git tag resolves to the pinned commit 80db63f."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The shrinkwrap changes only the package version; locked dependencies are unchanged."
+      },
+      {
+        "id": "build",
+        "summary": "The build and install commands and the scripts they invoke are unchanged from the previously listed version."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no minified or generated code in the plugin."
+      },
+      {
+        "id": "execution",
+        "summary": "No eval or remote code download; browser tools run in the page only through the user's own Chromium or Desktop tab."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds WebMCP tools that let agents call tools a website registers; no new network, install or execution paths.",
+        "details": "server/native/mcp-entry.ts adds list_webmcp_tools and execute_webmcp_tool; client/workspace/webmcp.ts passes the tool name and input as data through the CDP WebMCP domain or the page API and never interpolates site text into code; browser launch flags enable the Chrome DevTools MCP webmcp and third-party tool categories (execute_3p_developer_tool); shared/agent-guidance.ts tells agents to treat site descriptions and results as untrusted."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.browser-control",
+        "label": "Browser control",
+        "summary": "Lets agents drive a shared browser: navigate, read pages, fill forms, run page JavaScript, read and edit cookies, storage and network settings, and call tools that a website registers through WebMCP.",
+        "details": "server/native/mcp-entry.ts forwards tool calls to the local relay; shared/browser-actions.ts and server/workspace/advanced-tools.ts expose cdp_send, browser_cookies, browser_storage, browser_network and DOM/CSS tools. Results go to the agent's model provider. client/workspace/webmcp.ts and server/native/mcp-entry.ts add list_webmcp_tools and execute_webmcp_tool; a site tool call can change site state."
+      },
+      {
+        "id": "cap.local-server",
+        "label": "Local relay",
+        "summary": "Runs a relay on 127.0.0.1 that accepts requests only with a per-agent bearer ticket.",
+        "details": "server/native/relay.ts listens on 127.0.0.1 with Authorization bearer tickets bound to a workspace and agent."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts its own browser supervisor, the agent-browser and DevTools MCP helpers, an optional virtual display, and can reopen the local Paseo Desktop on an explicit open request.",
+        "details": "server/workspace/browser.ts, virtual-display.ts, agent-browser-runtime.ts use spawn/execFile without a shell; server/native/desktop-launcher.ts (new in 0.4.11) spawns the Paseo Desktop executable on Linux only, at most once per 30 seconds and only for an explicit open."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Writes agent skill and runtime",
+        "summary": "Writes runtime assets under the Paseo plugin-data directory and a managed skill file under ~/.agents/skills/paseo-browser, adding a Codex skill link when absent.",
+        "details": "server/install-agent-skill.mjs refuses to overwrite a skill file lacking the managed marker; server/workspace/prepare-runtime.mjs stages the runtime and only downloads Chrome for Testing with the explicit --download-chromium flag."
+      },
+      {
+        "id": "cap.network",
+        "label": "Websites you browse",
+        "summary": "Loads whatever sites you or the agent open, with normal browser requests and cookies; the plugin sends no telemetry (DevTools usage statistics and CrUX are disabled).",
+        "details": "server/workspace/cdp.ts connects only to the local CDP endpoint over ws."
+      }
+    ]
+  }
 }

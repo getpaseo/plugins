@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/weineel/paseo-channels.git",
-    "commit": "ab4d4ac0cc5223d69f9919f6899701960aa1d2f2"
+    "commit": "d5c803805f38b7b523af96ca7d93f187c9643013",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/weineel/paseo-channels",
-    "commit": "ab4d4ac0cc5223d69f9919f6899701960aa1d2f2"
+    "commit": "d5c803805f38b7b523af96ca7d93f187c9643013"
   },
   "categories": [
     "orchestration",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-09T08:06:39Z",
   "submittedBy": "weineel",
   "publishedAt": "2026-12-09T08:50:00Z",
-  "reviewedAt": "2026-12-09T08:50:00Z",
+  "reviewedAt": "2026-12-23T03:28:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5065",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6606",
     "platforms": [
       "desktop",
       "web"
@@ -29,20 +30,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit ab4d4ac is the commit named in the submission."
+        "summary": "The pinned Git tree contains the manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Installs with npm ci --omit=dev --ignore-scripts against npm-shrinkwrap.json; all 83 runtime packages resolve from registry.npmjs.org with integrity hashes.",
-        "details": "protobufjs declares an install script; --ignore-scripts prevents it from running."
+        "summary": "Uses npm ci with a shrinkwrap and lifecycle scripts disabled."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no bundled or obfuscated code."
-      },
-      {
-        "id": "authorization",
-        "summary": "Messages reach agents only from the paired owner or allowed group members, and agent tool approvals stay in Paseo."
+        "id": "changes",
+        "summary": "Bot setup uses Feishu registration with an HTTPS domain check and generates QR codes locally."
       }
     ],
     "capabilities": [
@@ -69,6 +65,17 @@
         "label": "Stored bot credentials",
         "summary": "Stores bot tokens, routes and queued messages in a local SQLite database under the Paseo home.",
         "details": "server/store.ts. Credentials are not encrypted by the plugin, as the overview discloses."
+      },
+      {
+        "id": "cap.agent-tool",
+        "label": "Feishu history tool",
+        "summary": "Gives agents a read_feishu_history tool that reads earlier messages from the Feishu chat that started the current request.",
+        "details": "server/history-tool.ts and index.server.ts add the tool in agent.open.before for interactive agents; server/bridge.ts readFeishuHistory requires the per-turn requestKey, an active owned turn and an unshared agent. Reads follow Paseo tool approval settings."
+      },
+      {
+        "id": "cap.registration",
+        "label": "Bot registration",
+        "summary": "Requests Feishu app credentials when you authorize bot creation."
       }
     ]
   }

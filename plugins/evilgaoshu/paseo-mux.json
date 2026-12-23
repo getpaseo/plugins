@@ -1,0 +1,52 @@
+{
+  "id": "evilgaoshu/paseo-mux",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/evilgaoshu/paseo-mux.git",
+    "commit": "7e4d0efa8b35ca80edc722c8f61878b443fb9790",
+    "tag": "v0.6.0",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/evilgaoshu/paseo-mux",
+    "commit": "7e4d0efa8b35ca80edc722c8f61878b443fb9790"
+  },
+  "categories": [
+    "providers",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-14T14:09:00Z",
+  "submittedBy": "evilgaoshu",
+  "publishedAt": "2026-12-15T06:04:11Z",
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6692",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the submitted Git revision and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required for the plugin."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Terminal control",
+        "summary": "Reads local transcripts and sends prompts, answers and approval choices to CLI panes.",
+        "details": "Server backends check the foreground process before sending input and use local CLI probes."
+      }
+    ]
+  }
+}

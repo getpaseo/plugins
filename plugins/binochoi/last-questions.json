@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-last-questions",
-    "version": "0.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-last-questions/-/paseo-last-questions-0.1.0.tgz",
-    "integrity": "sha512-8y1Fc2Qz+r2SI+QkKnciA1N2mQLq77Ac8vL57vHAON1uFZXYapui3NzHZv6T3ojPBOzY8/GPUSY8Nv9DYu9m1A=="
+    "version": "0.1.3",
+    "resolved": "https://registry.npmjs.org/paseo-last-questions/-/paseo-last-questions-0.1.3.tgz",
+    "integrity": "sha512-r3s2YdZnL+2Al+AxCzLXUckAPODkfsXTdKlV/k9Alu2qpJ/Isskq+DYfvJ50Ydhl9sKpN9WyzOQtJpCrPp7tcQ=="
   },
   "repository": {
     "url": "https://github.com/binochoi/paseo-last-questions"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-07T04:09:42Z",
   "submittedBy": "binochoi",
   "publishedAt": "2026-12-07T04:09:42Z",
-  "reviewedAt": "2026-12-07T04:09:42Z",
+  "reviewedAt": "2026-12-17T11:48:45Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4717",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6164",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball matches its pinned SHA-512 hash."
+        "summary": "The published npm tarball matches its pinned SHA-512 hash."
       },
       {
         "id": "dependencies",

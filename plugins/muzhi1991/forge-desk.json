@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/muzhi1991/paseo-forge-desk.git",
-    "commit": "d52ccd56907de592048ec94aad3d5b3f003fbc92"
+    "commit": "d554bd2efb8bf70c76a788b217c57ee75c1ffdcb"
   },
   "repository": {
     "url": "https://github.com/muzhi1991/paseo-forge-desk",
-    "commit": "d52ccd56907de592048ec94aad3d5b3f003fbc92"
+    "commit": "d554bd2efb8bf70c76a788b217c57ee75c1ffdcb"
   },
   "categories": [
     "git",
@@ -17,32 +17,42 @@
   "submittedAt": "2026-12-07T08:04:11Z",
   "submittedBy": "muzhi1991",
   "publishedAt": "2026-12-07T08:04:11Z",
-  "reviewedAt": "2026-12-07T08:04:11Z",
+  "reviewedAt": "2026-12-15T10:02:07Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4781",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5722",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git pin matches the submitted revision."
+        "summary": "The Git pin d554bd2 is the commit the author requested, on main of the listed repository, and descends from the previously listed commit 9c99847."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin loads readable source and vendored libraries without an installation or build command."
+        "summary": "The plugin loads readable source without an installation or build command; package.json lists only development dependencies."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+      },
+      {
+        "id": "changes",
+        "summary": "The update adds an Actions tab (runs, jobs, logs, cancel, re-run, manual dispatch), WIP-prefix removal, issue creation from the list and Forgejo merge-when-checks-succeed."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "Git hosting",
-        "summary": "Uses the configured forge to read and update repositories with your account permissions."
+        "summary": "Uses the configured forge to read and update repositories, including your repository notifications and Actions runs, with your account permissions.",
+        "details": "server/forge.ts and server/github.ts call /notifications and /actions/* endpoints; GitHub job logs follow one https redirect to the download link GitHub returns, without the token attached."
       },
       {
         "id": "cap.credentials",

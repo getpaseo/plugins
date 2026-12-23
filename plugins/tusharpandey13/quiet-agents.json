@@ -1,0 +1,60 @@
+{
+  "id": "tusharpandey13/quiet-agents",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/tusharpandey13/quiet-agents.git",
+    "commit": "64dfee2e71583df3eff789617c2f53aea1b38f03"
+  },
+  "repository": {
+    "url": "https://github.com/tusharpandey13/quiet-agents",
+    "commit": "64dfee2e71583df3eff789617c2f53aea1b38f03"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-17T10:01:39Z",
+  "submittedBy": "tusharpandey13",
+  "publishedAt": "2026-12-17T10:01:39Z",
+  "reviewedAt": "2026-12-17T10:01:39Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6123",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit contains the manifest and the entry files the record installs."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies and no build step; the lockfile covers development dependencies only, all from registry.npmjs.org with integrity hashes."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected, the source is readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-prompt",
+        "label": "Agent system prompt",
+        "summary": "Adds one short rule to every new agent's system prompt asking it to start messages not meant for you with [agent].",
+        "details": "index.server.ts hooks agent.open.before and appends PEER_RULE from shared/quiet.ts to appendSystemPrompt."
+      },
+      {
+        "id": "cap.timeline",
+        "label": "Chat display",
+        "summary": "Collapses or hides agent-to-agent messages and notices in the chat timeline; nothing is sent or removed from the agent.",
+        "details": "index.client.tsx registers timeline transformers and a renderer for tool_call and assistant_message items."
+      }
+    ]
+  }
+}

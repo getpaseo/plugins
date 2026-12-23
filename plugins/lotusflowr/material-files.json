@@ -1,0 +1,52 @@
+{
+  "id": "lotusflowr/material-files",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-material-files",
+    "version": "0.1.4",
+    "resolved": "https://registry.npmjs.org/paseo-material-files/-/paseo-material-files-0.1.4.tgz",
+    "integrity": "sha512-FfAxDy4IrVSii2hBqSIXgXdR9+IcsFYSzIKnG6k85KEp7euTd94SdkJOQ60Yutr998U145vju1XUpOq6A8vfVg=="
+  },
+  "repository": {
+    "url": "https://github.com/lotusflowr/paseo-material-files",
+    "commit": "b351eae83639aa4b127085d2a940f06c72ca75ae"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-12T08:13:35Z",
+  "submittedBy": "lotusflowr",
+  "publishedAt": "2026-12-12T08:13:35Z",
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6702",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required for the plugin."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Reads and searches files and lets you rename, duplicate or permanently delete them.",
+        "details": "server/files.ts checks symlink targets outside the root."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "franchi-21/git-tree",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Franchi-21/paseo-git-tree.git",
+    "commit": "0b071edfaf9192d477abeed743b52907f3791cd5"
+  },
+  "repository": {
+    "url": "https://github.com/Franchi-21/paseo-git-tree",
+    "commit": "0b071edfaf9192d477abeed743b52907f3791cd5"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-17T04:12:33Z",
+  "submittedBy": "Franchi-21",
+  "publishedAt": "2026-12-17T04:12:33Z",
+  "reviewedAt": "2026-12-22T16:01:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6407",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit matches the author’s v1.1.1 tag."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies and no install or build commands; the lockfile covers development tooling only and is not used at install."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source; no obfuscation or generated code."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests in client or server code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands on the daemon host for the workspace you open.",
+        "details": "server/git.ts uses execFile and spawn without a shell for Git history, refs, status, reflogs and on-demand git fsck --dangling."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Repository metadata",
+        "summary": "Reads workspace Git history, status paths, reflogs and dangling commit metadata.",
+        "details": "Results go only to the Paseo client that asked; file contents are not read and nothing is stored apart from a small in-memory commit cache."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies a hash or recovery command when you press Copy."
+      }
+    ]
+  }
+}

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0",
-    "tag": "task-runner-v1.0.2",
+    "commit": "aafaff3df0e6c3e96daede141c3bed31d89d966c",
+    "tag": "task-runner-v1.2.0",
     "pluginPath": "plugins/task-runner"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "11762f85c9425199eacd82ac3c3d28642df4f7c0"
+    "commit": "aafaff3df0e6c3e96daede141c3bed31d89d966c"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-10T19:55:09Z",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-11-10T20:01:32Z",
-  "reviewedAt": "2026-12-03T18:30:00Z",
+  "reviewedAt": "2026-12-22T06:01:15Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4319",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6396",
     "platforms": [
       "desktop",
       "web",
@@ -33,19 +33,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag task-runner-v1.0.2 resolves to the pinned commit 11762f8, which descends from the previous pin 6e31a47 (task-runner-v1.0.1)."
+        "summary": "The v1.2.0 tag matches the pinned Git commit."
+      },
+      {
+        "id": "update-diff",
+        "summary": "The Tasks panel follows Paseo text sizes with no change to task discovery or execution."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies."
+        "summary": "Only development dependencies are declared and no installation is required."
       },
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 1.0.2 only replaces a type import from @getpaseo/client with a local type, so the plugin installs without that package; runtime behavior is unchanged."
       }
     ],
     "capabilities": [

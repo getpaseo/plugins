@@ -1,0 +1,50 @@
+{
+  "id": "fidelix/fdx-grill",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/fidelix/paseo-plugins.git",
+    "commit": "738e5e6ff809cacdf47d0be77e21e7b8658d98b8",
+    "pluginPath": "plugins/fdx-grill"
+  },
+  "repository": {
+    "url": "https://github.com/fidelix/paseo-plugins",
+    "commit": "738e5e6ff809cacdf47d0be77e21e7b8658d98b8"
+  },
+  "categories": [
+    "orchestration",
+    "extras"
+  ],
+  "submittedAt": "2026-12-17T21:39:02Z",
+  "submittedBy": "fidelix",
+  "publishedAt": "2026-12-18T04:06:08Z",
+  "reviewedAt": "2026-12-23T04:58:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6229",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat-decisions",
+        "label": "Chat decisions",
+        "summary": "Adds questions to interactive agents and records round state in chat metadata."
+      }
+    ]
+  }
+}

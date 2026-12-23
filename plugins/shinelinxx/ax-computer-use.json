@@ -1,0 +1,61 @@
+{
+  "id": "shinelinxx/ax-computer-use",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/shinelinxx/paseo-ax-computer-use.git",
+    "commit": "fea140a15ec805717f2a7c217269d0d1f7a2a368"
+  },
+  "repository": {
+    "url": "https://github.com/shinelinxx/paseo-ax-computer-use",
+    "commit": "fea140a15ec805717f2a7c217269d0d1f7a2a368"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-09T17:18:22Z",
+  "submittedBy": "shinelinxx",
+  "publishedAt": "2026-12-14T14:01:46Z",
+  "reviewedAt": "2026-12-17T10:01:51Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6127",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "commit",
+        "summary": "Pinned commit exists and matches the reviewed tree."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "No obfuscation detected; TypeScript, MJS and Swift sources are readable."
+      },
+      {
+        "id": "lockfile",
+        "summary": "package-lock.json fixes dependencies; all resolved sources are registry.npmjs.org."
+      },
+      {
+        "id": "network",
+        "summary": "No network requests in plugin code."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs its compiled Swift helper to read accessibility trees and post input events.",
+        "details": "execFile(binary, args) without a shell in server/agent-tools.ts and mcp/server.mjs; build runs swiftc via scripts/build-swift.sh."
+      },
+      {
+        "id": "cap.screen",
+        "label": "Screen and input control",
+        "summary": "Captures window screenshots and sends clicks and keystrokes to other macOS apps.",
+        "details": "ScreenCaptureKit and CGEvent.postToPid in native/ax-helper.swift; terminals, password managers and auth agents are blocked."
+      }
+    ]
+  }
+}

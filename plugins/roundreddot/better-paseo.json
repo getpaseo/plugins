@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/RoundRedDot/better-paseo.git",
-    "commit": "e98d089023e317dd5ead918c02d6fee210eb44eb"
+    "commit": "ebab67f1b2031d642a9cbc0616a3daa2fd027dfd",
+    "tag": "1.10.0"
   },
   "repository": {
     "url": "https://github.com/RoundRedDot/better-paseo",
-    "commit": "e98d089023e317dd5ead918c02d6fee210eb44eb"
+    "commit": "ebab67f1b2031d642a9cbc0616a3daa2fd027dfd"
   },
   "categories": [
     "utils"
@@ -15,7 +16,7 @@
   "submittedAt": "2026-10-19T08:37:12Z",
   "submittedBy": "RRD-dev",
   "publishedAt": "2026-10-19T08:39:57Z",
-  "reviewedAt": "2026-12-07T11:45:39Z",
+  "reviewedAt": "2026-12-23T02:39:12Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/RoundRedDot/better-paseo-assets@632b2cc8d520e2bd77ef9b5694eb68e5316bb297/promo-v18/promo-v18-cover-en.png",
@@ -30,7 +31,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4809",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6489",
     "platforms": [
       "desktop",
       "web",
@@ -41,23 +42,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag 1.8.1 resolves to the pinned commit f0b9e27, which descends from the previous pin e1c0c35 (tag 1.8.0)."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The build still runs npm ci --omit=dev and the bundled client build script; the lockfile changes only the plugin's own version."
+        "summary": "Installs locked npm dependencies with lifecycle scripts disabled. The staging script bundles the client and worker with esbuild and prunes build inputs."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 1.8.1 adds linked-file previews and workspace restore in Tasks, more translation and copy actions, and new Antigravity, Codex and Oh My Pi cards, with no new network destinations."
-      },
-      {
-        "id": "locked-install",
-        "summary": "Preparation installs locked production packages with lifecycle scripts disabled."
+        "id": "scope",
+        "summary": "Lists workspace files with Git and reads selected files for previews."
       }
     ],
     "capabilities": [
@@ -70,7 +63,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs the Paseo CLI to stop and unarchive agents and opens files in the system app, browser or chosen editor without a shell.",
+        "summary": "Runs the Paseo CLI to stop and unarchive agents and opens files in the system app, browser or chosen editor, including a terminal editor, without a shell.",
         "details": "server/open-process.ts (on macOS, a file with no default app is revealed with open -R), server/editor-target.ts, server/open-terminal.ts, server/tasks/codex-thread-reader.ts, server/tasks/register.ts."
       },
       {
@@ -96,6 +89,17 @@
         "label": "Helper agents",
         "summary": "Generates task titles with a short-lived helper agent when you ask or turn on automatic titles.",
         "details": "The helper runs in a background workspace in the plugin data folder and is deleted afterward."
+      },
+      {
+        "id": "cap.session-files",
+        "label": "Reads agent session files",
+        "summary": "Reads Claude Code, Codex, Oh My Pi and Pi session files on the daemon host to show which model and thinking level a past reply used.",
+        "details": "server/session-turn-models.ts reads only the session file matching the displayed agent and returns the matching metadata to the connected client; also allows previewing Paseo's own paseo-attachments images in index.server.ts."
+      },
+      {
+        "id": "cap.file-previews",
+        "label": "File previews",
+        "summary": "Lists workspace files with Git and reads selected files for previews."
       }
     ]
   }

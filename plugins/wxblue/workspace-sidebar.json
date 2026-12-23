@@ -1,0 +1,71 @@
+{
+  "id": "wxblue/workspace-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wxblue/paseo-workspace-sidebar.git",
+    "commit": "ab9a8d7c20d80c10beb69347646e77f7ba10d275",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/wxblue/paseo-workspace-sidebar",
+    "commit": "ab9a8d7c20d80c10beb69347646e77f7ba10d275"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T11:26:20Z",
+  "submittedBy": "wxblue",
+  "publishedAt": "2026-12-15T16:04:06Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6863",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The submitted Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Production dependencies use npm registry URLs and SHA-512 pins with lifecycle scripts disabled."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Local daemon credential",
+        "summary": "Reads the Paseo daemon's local credential on the host to manage the label catalog over loopback.",
+        "details": "server/labels.ts reads paseo.pid and local-credential under PASEO_HOME, accepts only 127.0.0.1/localhost/[::1] endpoints, validates the credential format, rechecks the daemon instance and server ID, and never exposes either to the client or RPC input."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Conversation excerpts",
+        "summary": "When you choose AI rename, sends up to 3,000 characters from the 10 most recent substantive user messages of the chosen conversation to the host's metadata generation provider.",
+        "details": "server/conversation.ts reads the timeline; server/generation.ts creates a background helper agent with an empty tool policy and archives it afterwards."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI on the daemon host to save session titles and to remove a project after you confirm.",
+        "details": "server/titles.ts and server/projects.ts call execCommand(\"paseo\", [...]) without a shell; project removal rechecks project identity, workspace and session membership first."
+      },
+      {
+        "id": "cap.daemon-access",
+        "label": "Daemon access",
+        "summary": "Reads labels over local daemon connections and sorts workspace activity on the device."
+      }
+    ]
+  }
+}

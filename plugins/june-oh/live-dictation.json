@@ -1,0 +1,51 @@
+{
+  "id": "june-oh/live-dictation",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/june-oh/paseo-live-dictation.git",
+    "commit": "d75328f271f3620873ef27fe40c9db8fde6264e7",
+    "tag": "v0.4.0"
+  },
+  "repository": {
+    "url": "https://github.com/june-oh/paseo-live-dictation",
+    "commit": "d75328f271f3620873ef27fe40c9db8fde6264e7"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-13T00:04:54Z",
+  "submittedBy": "june-oh",
+  "publishedAt": "2026-12-13T02:01:12Z",
+  "reviewedAt": "2026-12-23T02:59:41Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6533",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local speech recognition",
+        "summary": "Downloads speech models on request and processes microphone audio on the connected computer.",
+        "details": "Setup provisions the selected engine and the optional loopback endpoint decodes compressed audio with FFmpeg."
+      }
+    ]
+  }
+}

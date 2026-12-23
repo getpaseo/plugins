@@ -1,0 +1,70 @@
+{
+  "id": "nobles92ts-ship-it/session-deck",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/nobles92ts-ship-it/session-deck.git",
+    "commit": "253509f39096e53ba2599753dc8d347646685055",
+    "tag": "v0.3.1"
+  },
+  "repository": {
+    "url": "https://github.com/nobles92ts-ship-it/session-deck",
+    "commit": "253509f39096e53ba2599753dc8d347646685055"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-15T12:23:09Z",
+  "submittedBy": "nobles92ts-ship-it",
+  "publishedAt": "2026-12-15T18:03:01Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6856",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The submitted Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Saved layout",
+        "summary": "Stores your decks (session, workspace and host references, titles and resized custom images) in host-scoped plugin settings.",
+        "details": "index.server.ts registers shared/preferences.ts with defineSettings (scope host)."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Shows chats from every connected host using the Paseo AgentChat component.",
+        "details": "client/screen.tsx renders AgentChat with the item hostId; no direct network calls in plugin code."
+      },
+      {
+        "id": "cap.media",
+        "label": "Linked videos",
+        "summary": "Opens video files linked in chats by asking a separate Paseo Chat Media plugin to load them.",
+        "details": "client/video.tsx dispatches a window CustomEvent session-deck:read-video; the plugin itself reads no files or network."
+      },
+      {
+        "id": "cap.session-controls",
+        "label": "Session controls",
+        "summary": "Groups chats across hosts and starts sessions in selected project folders."
+      }
+    ]
+  }
+}

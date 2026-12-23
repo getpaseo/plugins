@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.7.0",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.7.0.tgz",
-    "integrity": "sha512-+PCnFL9Kh1ayTbdFhaOY5OcxXjkrRBDqB17sJXA7xFfhC4cBEvDWtY0JF43XTdoKSXy1dCk/R+h4QpPeTYcYBg=="
+    "version": "2.8.0",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.8.0.tgz",
+    "integrity": "sha512-klml+foFmmrGtP0bPjv7zB3E8k+CfCkUjHDqhWqvMpk+VsaVY0UTMMtGpw4rlJz9nKmgpKBsg6qoyG46LWYfxA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "f1781be906d6d1904058280f4213a4e98e03a2cf"
+    "commit": "b34ba619380f49cc32827760dbee6fe5939decaa"
   },
   "categories": [
     "git"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-03T14:20:00Z",
+  "reviewedAt": "2026-12-21T14:39:26Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4665",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6713",
     "platforms": [
       "desktop",
       "web",
@@ -32,47 +32,56 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.7.0 npm tarball matches the registry SHA-512 pin and npm metadata."
+        "summary": "The 2.8.0 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no production dependencies or install commands."
+        "summary": "The package still has no production dependencies or install commands; the Slack client uses Node's built-in fetch and WebSocket."
       },
       {
         "id": "obfuscation",
         "summary": "All shipped code is readable TypeScript or plain JavaScript."
       },
       {
+        "id": "user-control",
+        "summary": "Slack is off by default and connects only after the user turns it on and pastes tokens from a Slack app they created; only the Slack user they allow in Paseo can send.",
+        "details": "server/slack/index.ts starts the connection only when settings.slack.enabled is true and both tokens are set. A claim from Slack (server/slack/app.ts) only records a pending request; the owner is set by Allow in the Slack section of the settings screen (send-to-paseo.slack.update answerClaim). The owner check runs on the shortcut, block_actions and every submission."
+      },
+      {
         "id": "changes",
-        "summary": "Failed sends appear in Follow-up when the local daemon acknowledges the alert."
+        "summary": "Minor release: adds an optional Slack message shortcut that connects to slack.com and starts or messages agents, a pushed sidebar summary and a new icon; network, credential and agent access widen when Slack is turned on.",
+        "details": "Compared with the previously listed tarball: 12 files added (OVERVIEW.md, client/feed.ts, client/slack.tsx, server/feed.ts, server/slack/{api,app,index,send,socket,views}.ts, server/slack.test.mjs, shared/slack.ts) and 15 changed, including index.server.ts, server/settings.ts, server/git.ts, server/bridge.ts, server/attention.ts, shared/contracts.ts, shared/summary.ts, client chat/overview/settings/sidebar, assets/icon.svg, README.md and package.json. New destination: https://slack.com (apps.connections.open, a Socket Mode WebSocket to the URL it returns, views.open, views.update, chat.getPermalink). New surface RPCs send-to-paseo.slack.get and send-to-paseo.slack.update, and a send-to-paseo.summary-feed subscription for the sidebar. New subprocess call: git config --global user.name. No new dependencies or scripts beyond the test list."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
-        "label": "Local HTTP bridge",
-        "summary": "Runs a token-protected HTTP bridge on 127.0.0.1 for the browser extension, and can forward to other Paseo machines you add over HTTPS.",
-        "details": "server/bridge.ts; additional machines use connection codes stored in the plugin's settings file."
+        "label": "Local bridge and Slack",
+        "summary": "Runs a token-protected HTTP bridge on 127.0.0.1 for the browser extension, can forward to other Paseo machines you add over HTTPS, and, when you turn Slack on, keeps a connection to slack.com to receive your Slack shortcut.",
+        "details": "server/bridge.ts for the bridge; additional machines use connection codes stored in the plugin's settings file. server/slack/socket.ts calls https://slack.com/api/apps.connections.open with the app-level token and opens a WebSocket to the URL Slack returns (Socket Mode, no listener). server/slack/api.ts calls views.open, views.update and chat.getPermalink with the bot token; the views it sends quote the Slack message, list recent agent titles and project names. Nothing is sent to slack.com while Slack is off."
       },
       {
         "id": "cap.agents",
         "label": "Agents and workspaces",
-        "summary": "Creates workspaces and agents, or messages an existing agent, when the paired extension sends a pull request."
+        "summary": "Creates workspaces and agents, or messages an existing agent, when the paired extension sends a pull request or, with Slack on, when the Slack user you allowed sends a message; a Slack-started agent is told to reply in that Slack thread as you unless you choose a draft or no reply.",
+        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, or steers an existing root agent. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint)."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs git and the GitHub CLI to read pull request details, and tailscale serve when you choose Enable private access."
+        "summary": "Runs git and the GitHub CLI to read pull request details, tailscale serve when you choose Enable private access, and git config to suggest a name for your Slack app.",
+        "details": "server/git.ts readGitUserName runs git config --global user.name through execFile with no shell, read-only, only when the Slack settings are opened before a name is saved."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
-        "summary": "Reads the daemon password, when one is set, to open its own daemon connection, and stores pairing tokens with owner-only permissions."
+        "summary": "Reads the daemon password, when one is set, to open its own daemon connection, and stores pairing tokens and the Slack bot and app-level tokens you paste with owner-only permissions.",
+        "details": "server/settings.ts writes settings.json 0600 in a 0700 directory. The Slack tokens arrive through send-to-paseo.slack.update, are only sent to slack.com, are never logged, and the settings screen shows previews only."
       },
       {
         "id": "cap.plugin-rpc",
         "label": "Follow-up alerts",
-        "summary": "Shares the latest failed send’s pull request label and error with Follow-up through the daemon."
+        "summary": "Shares the latest failed send's label (a pull request, or a Slack channel) and error with Follow-up through the daemon."
       }
     ]
   }

@@ -1,0 +1,92 @@
+{
+  "id": "yaoluolong/robots",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Yaoluolong/Robots.git",
+    "commit": "1c818a61989e60460903cad8307f110d857d9b89"
+  },
+  "repository": {
+    "url": "https://github.com/Yaoluolong/Robots",
+    "commit": "1c818a61989e60460903cad8307f110d857d9b89"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-09T14:14:27Z",
+  "submittedBy": "Yaoluolong",
+  "publishedAt": "2026-12-09T14:14:27Z",
+  "reviewedAt": "2026-12-17T06:01:58Z",
+  "listing": {
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots-cover.png",
+          "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots.zh-CN.png"
+        ]
+      }
+    },
+    "media": [
+      "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots-cover.png",
+      "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6100",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [
+      {
+        "id": "inspection-scope",
+        "summary": "The v1.10.0 changes were read in full; unchanged host-side launcher code relies on the earlier review."
+      },
+      {
+        "id": "native-roles",
+        "summary": "Roles on Claude Code, Copilot, OpenCode and Pi use each provider's own tools and approvals, not the Codex allowlist; this is disclosed in the overview."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The v1.10.0 Git tag resolves to the pinned commit 1c818a6."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The lockfile resolves only to registry.npmjs.org and the packages are development-only."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript and Python."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local helper programs",
+        "summary": "Runs bundled Python helpers and, for Codex roles, your Codex CLI through a launcher.",
+        "details": "server/editor.ts and server/health.ts call execFile on the role-allowlist editor-python with fixed script paths; launcher/native.py starts the Codex app-server with fixed flags."
+      },
+      {
+        "id": "cap.host-config",
+        "label": "Paseo and Codex configuration",
+        "summary": "Saving a Codex role updates host provider and profile configuration with a rollback copy; other roles are saved in role-allowlist/native-roles.json.",
+        "details": "tools/configure.py, tools/editor.py and tools/native_roles.py write under PASEO_HOME/role-allowlist and validate ownership and permissions of native-roles.json."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Creates agent sessions on Codex, Claude Code, Copilot, OpenCode and Pi and sends tasks and reports between lead and members.",
+        "details": "server/team.ts and server/dispatch.ts use paseo.agents/workspaces APIs; at most four tasks are dispatched per lead reply and only to listed members."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Skill and MCP discovery",
+        "summary": "Reads local Skill and MCP configuration to list candidates for roles."
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "supermomonga/paseo-harness",
+  "artifact": {
+    "kind": "npm",
+    "package": "@supermomonga/paseo-harness-provider",
+    "version": "0.5.2",
+    "resolved": "https://registry.npmjs.org/@supermomonga/paseo-harness-provider/-/paseo-harness-provider-0.5.2.tgz",
+    "integrity": "sha512-JYYtcVhOCbeM3pi1XfP2eFtafVrmtx4tVU7S3cU7mE09bCTfNXqCRdjm1klkGS88WTEc0+VRsTco1C6xgkKu3w=="
+  },
+  "repository": {
+    "url": "https://github.com/supermomonga/paseo-harness/tree/HEAD/packages/provider",
+    "commit": "44eb4cb5eb6e4c5e7637a663b9873510c5da6470"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-15T14:33:14Z",
+  "submittedBy": "supermomonga",
+  "publishedAt": "2026-12-15T20:26:26Z",
+  "reviewedAt": "2026-12-23T03:58:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6708",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm tarballs against registry SHA-512 values."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Runtime setup pins dsh dependencies with integrity and allows four native setup or metadata hooks."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.runtime",
+        "label": "Managed runtime",
+        "summary": "Installs Node and dsh on request and runs local agent tools with configured model and search services.",
+        "details": "server/runtime/installer.ts verifies Node and runs npm ci with a pinned runtime lock."
+      }
+    ]
+  }
+}

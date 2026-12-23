@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Pertical/quota-relay.git",
-    "commit": "d5c532ae1d8e056b82b76a8939e2b69d6accece7",
-    "tag": "v0.2.0"
+    "commit": "3834cee5e5f633112c92d33a848c4be78f55b434",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/Pertical/quota-relay",
-    "commit": "d5c532ae1d8e056b82b76a8939e2b69d6accece7"
+    "commit": "3834cee5e5f633112c92d33a848c4be78f55b434"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T06:02:46Z",
   "submittedBy": "Pertical",
   "publishedAt": "2026-11-25T06:02:46Z",
-  "reviewedAt": "2026-12-02T06:02:25Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4034",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6784",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.0 points to the pinned commit d5c532a, which descends from the previous pin v0.1.0 (e6eda8b)."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or install scripts; package.json lists only development dependencies and the lockfile changes only the version."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "This update shows waiting sessions by live name and project and picks switch-account targets from Paseo's providers and models; it adds no network, process or credential access."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

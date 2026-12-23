@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-23T11:50:00Z",
+  "reviewedAt": "2026-12-23T12:03:32Z",
   "listing": {
     "name": "Transfer"
   },
@@ -28,12 +28,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.2.4 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
       },
       {
-        "id": "changes",
-        "summary": "Patch release: the header buttons list workspaces once and then follow each change; no dependency or access changes.",
-        "details": "Compared the previous and 3.2.4 tarballs: only client/workspaces.ts and the version in package.json changed. It reads the same workspace list and the same update messages from the daemon as before, and lists again only after a reconnect or an update it cannot read."
+        "id": "installation",
+        "summary": "No plugin build command is declared."
       }
     ],
     "capabilities": [
@@ -55,9 +54,10 @@
       {
         "id": "cap.credentials",
         "label": "Daemon authentication",
-        "summary": "Uses the host\u2019s Paseo credential for Follow-up calls through its daemon connection.",
+        "summary": "Uses the host’s Paseo credential for Follow-up calls through its daemon connection.",
         "details": "server/plugin-call.ts uses loopback by default or PASEO_DAEMON_URL when configured."
       }
-    ]
+    ],
+    "notes": []
   }
 }

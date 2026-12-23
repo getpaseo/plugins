@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "pdf-glide",
-    "version": "0.6.3",
-    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.6.3.tgz",
-    "integrity": "sha512-DTEFvxng8VBXXcZw32DFb3yKEOi8aQLjBcCUAexLe85+Yhdtpd3n2nj5zqW5RtfwRvOQiAXw+HE/DZb6xpbcqA=="
+    "version": "0.15.1",
+    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.15.1.tgz",
+    "integrity": "sha512-Fz+SDv6Uz8sq99k+bdysi8qzDTw142QcOIAsxMiNuAaNZN2SV1zL+FybU/MQ5iuHWeX9g0oyDd7eJspzVtemLA=="
   },
   "repository": {
-    "url": "https://github.com/akikuno/pdf-glide"
+    "url": "https://github.com/akikuno/pdf-glide",
+    "commit": "3cfeabbd5f399d95854feaf70a98845ef09694f3"
   },
   "categories": [
     "workspaces"
@@ -16,38 +17,5 @@
   "submittedAt": "2026-12-19T11:33:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:26:41Z",
-  "reviewedAt": "2026-12-23T02:27:50Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "notes": [],
-    "capabilities": [
-      {
-        "id": "cap.files",
-        "label": "Local PDF rendering",
-        "summary": "Reads workspace PDFs after checking their real paths and renders pages locally in a PDFium worker."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6462",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The published tarball matches the pinned npm SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "npm ci uses the shrinkwrap with lifecycle scripts disabled."
-      },
-      {
-        "id": "scope",
-        "summary": "Reads workspace PDFs after checking their real paths and renders pages locally in a PDFium worker."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-23T10:28:08Z"
 }

@@ -18,5 +18,35 @@
   "submittedAt": "2026-12-10T19:33:50Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-12-10T20:04:21Z",
-  "reviewedAt": "2026-12-21T15:07:59Z"
+  "reviewedAt": "2026-12-23T04:04:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6714",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.disk",
+        "label": "Disk cleanup",
+        "summary": "Scans local storage and cleans selected files and worktrees.",
+        "details": "The new capacity view separates space freed immediately from large files moved to Trash."
+      }
+    ]
+  }
 }

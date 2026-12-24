@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Azhc/paseo-session-status.git",
-    "commit": "65af994fc7b2023b096a8d4d57eae8cebb2f2197",
-    "tag": "v0.2.4"
+    "commit": "6a8abd0fa4d63abebec504b3d01727c91ef8b6c4"
   },
   "repository": {
     "url": "https://github.com/Azhc/paseo-session-status",
-    "commit": "65af994fc7b2023b096a8d4d57eae8cebb2f2197"
+    "commit": "6a8abd0fa4d63abebec504b3d01727c91ef8b6c4"
   },
   "categories": [
     "utils"
@@ -16,11 +15,11 @@
   "submittedAt": "2026-12-15T18:01:59Z",
   "submittedBy": "Azhc",
   "publishedAt": "2026-12-15T18:01:59Z",
-  "reviewedAt": "2026-12-20T10:01:29Z",
+  "reviewedAt": "2026-12-24T08:03:28Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6341",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7109",
     "platforms": [
       "desktop",
       "web",
@@ -31,15 +30,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.2.4 tag matches the submitted commit."
+        "summary": "The selected Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin requires no dependency installation or build."
+        "summary": "No production dependencies or installation step are required."
       },
       {
         "id": "changes",
-        "summary": "The new Context tab displays local session data without calling external services."
+        "summary": "The popover adjusts padding and scroll height without changing session file access."
       }
     ],
     "capabilities": [

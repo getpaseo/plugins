@@ -14,8 +14,8 @@
   ],
   "submittedAt": "2026-12-24T08:55:15Z",
   "submittedBy": "zwmmm",
-  "publishedAt": "2026-12-24T09:24:52Z",
-  "reviewedAt": "2026-12-24T09:24:52Z",
+  "publishedAt": "2026-12-24T10:06:16Z",
+  "reviewedAt": "2026-12-24T10:06:16Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/zwmmm/chathtml@a26abe9f6af9d3e34b99b9d74711b9768134185c/assets/promo/cover.en.png",
@@ -29,5 +29,37 @@
         ]
       }
     }
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7123",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The Git pin matches the submitted revision."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The build installs locked production packages with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.cards",
+        "label": "Interactive replies",
+        "summary": "Stores card values on the host and shares selected state with the agent."
+      },
+      {
+        "id": "cap.html",
+        "label": "HTML previews",
+        "summary": "Displays agent HTML in a restricted frame and asks before opening links or sending follow-ups."
+      }
+    ]
   }
 }

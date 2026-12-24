@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-ledger",
-    "version": "0.11.2",
-    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.11.2.tgz",
-    "integrity": "sha512-I9Vwynz7SMvAwZWT/3ersdGoOHDncFSuYgjpqmDAgHfp9fPeItlCne6zZqyroRFxwNZ+uRU/6G77o7xx84QpDw=="
+    "version": "0.12.0",
+    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.12.0.tgz",
+    "integrity": "sha512-tAMsMGy/PhDEaCy4r/48FLaYHo27BGevNbYVuqoE7rf4hBVn3P3rzr33SmazBKVIyQ6TYQNHG9yJTWcuRHzXZw=="
   },
   "repository": {
     "url": "https://github.com/stv1024/token-ledger",
-    "commit": "d0504aa78d7611b9dbe3e7f40c75368fb68c7cbd"
+    "commit": "ce968d2a09bd1d1e5b31a6fe192949c46e4a07d3"
   },
   "categories": [
     "sidebar"
@@ -17,35 +17,5 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stv1024",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-23T03:58:46Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6707",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified both npm tarballs against registry SHA-512 values."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required for the plugin."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.usage",
-        "label": "Usage ledger",
-        "summary": "Stores turn usage locally and requests public model prices from OpenRouter.",
-        "details": "server/pricing.ts fetches the models endpoint and handles Cursor pricing."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-24T12:41:51Z"
 }

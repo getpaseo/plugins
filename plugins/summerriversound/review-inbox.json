@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/review-inbox.git",
-    "commit": "e2df45bda37ba08b972c34555ab8d9d4cfe99292",
+    "commit": "0f0b38a43b615e3ab8cf884ce16ed813c726105d",
     "pluginPath": "paseo",
-    "tag": "paseo-v0.19.0"
+    "tag": "paseo-v0.20.1"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/review-inbox",
-    "commit": "e2df45bda37ba08b972c34555ab8d9d4cfe99292"
+    "commit": "0f0b38a43b615e3ab8cf884ce16ed813c726105d"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T01:11:34Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-29T02:01:33Z",
-  "reviewedAt": "2026-12-24T02:02:57Z",
+  "reviewedAt": "2026-12-24T04:02:35Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7040",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7059",
     "platforms": [
       "desktop",
       "web",
@@ -44,7 +44,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
@@ -85,6 +85,11 @@
         "label": "Run request tools for your agents",
         "summary": "Your own agents can list waiting run requests and grant or deny them for a pull request and commit.",
         "details": "server/tools.ts runRequestTools exposes auto_review_run_requests and decide_auto_review_run through the same decision the drawer takes; the head sha must match and the request must still be waiting. Registered for non-background agents only, and the tool description tells agents to grant only when the person asked or set a rule."
+      },
+      {
+        "id": "cap.worktrees",
+        "label": "Batch reviews",
+        "summary": "Can create a worktree and start an agent for each selected pull request."
       }
     ]
   }

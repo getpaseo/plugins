@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
-    "commit": "ef289adeb0664809ea87d0198549b60d341d3fe7"
+    "commit": "d5174d3d13eb38ca34e7a1101628d34e68958602",
+    "tag": "v0.6.1"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-split-view",
-    "commit": "ef289adeb0664809ea87d0198549b60d341d3fe7"
+    "commit": "d5174d3d13eb38ca34e7a1101628d34e68958602"
   },
   "categories": [
     "utils",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-18T19:24:22Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-21T20:00:55Z",
-  "reviewedAt": "2026-12-23T22:01:57Z",
+  "reviewedAt": "2026-12-24T14:03:38.200Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6999",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7147",
     "platforms": [
       "desktop",
       "web",
@@ -31,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit against the submitted source."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The manifest requests no dependency installation or build command."
+        "summary": "Verified the submitted Git tag, commit and entry files."
       },
       {
         "id": "changes",
-        "summary": "Project pins and collapsed groups stay in device settings."
+        "summary": "The translation changes leave conversation access and local preferences unchanged."
       }
     ],
     "capabilities": [

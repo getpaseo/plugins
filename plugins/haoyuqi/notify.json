@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-13T20:01:05Z",
   "submittedBy": "haoyuqi",
   "publishedAt": "2026-12-13T20:01:05Z",
-  "reviewedAt": "2026-12-23T03:08:42Z",
+  "reviewedAt": "2026-12-24T16:02:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6556",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7159",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the Git tag, pinned commit and both plugin entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "The reviewed source is readable."
+        "id": "changes",
+        "summary": "Notification taps open event details and starting a conversation still requires confirmation."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "1ed928ea3a14361024df74931a1449bfbaffcd0d",
+    "commit": "270654fc4927ca5f88811552401e9e656415b477",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "1ed928ea3a14361024df74931a1449bfbaffcd0d"
+    "commit": "270654fc4927ca5f88811552401e9e656415b477"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-23T04:08:24Z",
+  "reviewedAt": "2026-12-24T06:03:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6748",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7079",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -81,6 +81,11 @@
         "label": "Time-limited tier patterns",
         "summary": "Runs your tier patterns on the daemon with a 50 ms limit per message, so a slow pattern cannot stall other chats.",
         "details": "server/pattern.ts runs the fixed script pattern.test(text) in node:vm with a timeout; the only inputs are your own patterns and the message text. The settings screen's Try it calls the routing.match RPC to use the same check."
+      },
+      {
+        "id": "cap.routing-log",
+        "label": "Routing log",
+        "summary": "Stores chat IDs, model choices and timings locally on the daemon without message text."
       }
     ]
   }

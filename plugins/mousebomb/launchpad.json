@@ -9,17 +9,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mousebomb/paseo-launchpad.git",
-    "commit": "85dca4bb74fefbb820bb06a14fc69485a28258fb"
+    "commit": "c75b2628e7e8fe25724d5bcd5c6b801e58eb2b90",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/mousebomb/paseo-launchpad",
-    "commit": "85dca4bb74fefbb820bb06a14fc69485a28258fb"
+    "commit": "c75b2628e7e8fe25724d5bcd5c6b801e58eb2b90"
   },
-  "reviewedAt": "2026-12-23T03:58:46Z",
+  "reviewedAt": "2026-12-24T06:03:25Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6687",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7081",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the submitted Git revision and plugin directory."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required for the plugin."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -43,6 +44,11 @@
         "label": "Projects",
         "summary": "Reads the project list and opens workspace creation for the selected project.",
         "details": "index.client.tsx registers the launcher and its shortcuts."
+      },
+      {
+        "id": "cap.project-shortcuts",
+        "label": "Project shortcuts",
+        "summary": "Stores project order on the host and can open a local project folder in the desktop file manager."
       }
     ]
   },

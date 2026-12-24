@@ -9,18 +9,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/hongyongje/session-goals.git",
-    "commit": "0a10924c2d320208dde87ec2662745aca70b8371",
-    "tag": "v1.1.0"
+    "commit": "729a6f5636fda59815ac2fd3080a402ce5771daf",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/hongyongje/session-goals",
-    "commit": "0a10924c2d320208dde87ec2662745aca70b8371"
+    "commit": "729a6f5636fda59815ac2fd3080a402ce5771daf"
   },
-  "reviewedAt": "2026-12-23T14:04:04Z",
+  "reviewedAt": "2026-12-24T00:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6944",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7019",
     "platforms": [
       "desktop",
       "web"
@@ -29,11 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
-        "id": "changes",
-        "summary": "The goal display tracks parallel goals and respects reduced motion during progress updates."
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [

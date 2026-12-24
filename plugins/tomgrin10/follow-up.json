@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.10.1",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.10.1.tgz",
-    "integrity": "sha512-gZEbVGlvIbPGgldzAfhc9E+pypjm16yto7CW/dcmWj4KygkJJY8Oumg3tOBJlDPV4OZBrk4Kgj9wMMx/s3iiFQ=="
+    "version": "2.10.2",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.10.2.tgz",
+    "integrity": "sha512-TuOjJj0jeBnznrNW8T6x5Gwre+QClkYEQ/z9J6jpSos3JSv+pnxdYL2Tkr5D7ybOOBKR6UqWsLVSEM/444X79A=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "a0044c164aad2f4f970c225b81d47ed191e009d3"
+    "commit": "93b4692df39741ce5531afcb48b09ee2626c3da2"
   },
   "categories": [
     "workspaces",
@@ -20,7 +20,10 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-23T05:40:20Z",
+  "reviewedAt": "2026-12-24T08:41:53Z",
+  "listing": {
+    "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/0f32c213f8071a5b8d7e4dc5171140fc4c772717/assets/tomgrin10/follow-up/icon.png"
+  },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
@@ -34,14 +37,14 @@
     "notes": [
       {
         "id": "catalog-self-update",
-        "summary": "A catalog install now updates itself from npm: Follow-up replaces the registry install with npm:paseo-follow-up@<newer> under the same id, so it can run versions the registry has not reviewed. It is on by default (auto) for fresh installs and asks first (notify) for existing ones; Settings can turn it off.",
-        "details": "server/updater.ts selfUpdates covers installKind registry; server/update-watchdog.mjs switchInstall; the default mode comes from index.server.ts (auto when the onboarding install is fresh)."
+        "summary": "The first update of a catalog install switches Follow-up to npm, so later versions can run before the registry has reviewed them. Nothing installs on its own: Follow-up says a new version is out and waits for your click, unless you turn on Install automatically.",
+        "details": "server/updates.ts settingsOf starts every install at notify; only a mode you saved as auto installs by itself. server/updater.ts selfUpdates covers installKind registry; server/update-watchdog.mjs switchInstall does the switch. Settings and setup say so before you install, and OVERVIEW.md explains it."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.10.1 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.10.2 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -54,13 +57,13 @@
       },
       {
         "id": "user-control",
-        "summary": "Telegram and Slack stay off until you connect your own bot or app and say who it answers; installs of recommended plugins, Paseo tool switches and Send to Paseo wait for your click or your approval of an agent's request.",
+        "summary": "Updates wait for your click unless you turn on Install automatically. Telegram and Slack stay off until you connect your own bot or app and say who it answers; installs of recommended plugins, Paseo tool switches and Send to Paseo wait for your click or your approval of an agent's request.",
         "details": "server/telegram.ts accepts only paired user ids in a private chat (code valid 10 minutes, five wrong tries); everything else is dropped. The Slack line (beta, off by default) answers one member of one workspace in a DM; anything else is only counted (server/slack.ts, server/slack-inbound.ts). server/tools-turn-on.ts and server/works-well.ts run only for a person (shared/approvals.ts)."
       },
       {
         "id": "changes",
-        "summary": "Fixes only: open pull requests come first, merged ones stay merged, asks link what they are about, AI jobs run on any model you can pick, and Codex jobs get no tools. No new outside service. Jobs now read the model endpoint from your Claude Code or Codex settings, and may load the one Pi extension your chosen model comes from.",
-        "details": "Compared the 2.10.0 and 2.10.1 tarballs (diff -ruN): 12 files added, none removed, no dependency change. server/job-models.ts passes a job only the endpoint part of the Claude Code settings.json (model endpoint variables, credential helpers, model names) or the model provider Codex reports from config.toml, so a prompt goes to your own endpoint and not to a default one. server/codex-tools.ts starts Codex against a short-lived model server on 127.0.0.1 with a fixed prompt and invented logins, reads which tools it offers, and refuses the job when any is left; api.openai.com appears there only as a claim name inside the invented login. shared/launch-mode.ts starts helper agents on providers other than Claude Code and Codex in a mode that asks for permission, or with auto-accept off, unless you chose otherwise. developer.mozilla.org appears only in a comment of the bundled opus-decoder."
+        "summary": "Fixes only. Updates no longer install on their own by default, open pull requests come first, AI jobs run on any model you can pick, Codex jobs get no tools, and messages you forward on Slack or Telegram arrive whole and marked as someone else's words. No new outside service. Jobs now read the model endpoint from your Claude Code or Codex settings, and may load the one Pi extension your chosen model comes from.",
+        "details": "Compared the tarball with the listed version's (diff -ruN): 17 files added, none removed, no dependency change. server/updates.ts no longer has an automatic default for fresh installs. server/slack-content.ts and server/telegram-content.ts read who wrote a forwarded message; server/line-notes.ts tells you when a part couldn't be delivered. server/job-models.ts passes a job only the endpoint part of the Claude Code settings.json (model endpoint variables, credential helpers, model names) or the model provider Codex reports from config.toml, so a prompt goes to your own endpoint and not to a default one. server/codex-tools.ts starts Codex against a short-lived model server on 127.0.0.1 with a fixed prompt and invented logins, reads which tools it offers, and refuses the job when any is left; api.openai.com appears there only as a claim name inside the invented login. shared/launch-mode.ts starts helper agents on providers other than Claude Code and Codex in a mode that asks for permission, or with auto-accept off, unless you chose otherwise. developer.mozilla.org appears only in a comment of the bundled opus-decoder."
       }
     ],
     "capabilities": [
@@ -103,8 +106,8 @@
       {
         "id": "cap.runtime-install",
         "label": "Self-update",
-        "summary": "Updates itself from npm, including catalog installs, which it switches to a direct npm install; fresh installs update automatically by default.",
-        "details": "server/update-registry.ts reads registry.npmjs.org every six hours unless updates are Off; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs installs through the daemon and rolls back on failure. For a registry install it saves the plugin settings, removes the install, installs npm:paseo-follow-up@<version> under the same id and, on rollback, reinstalls from the same registry. Fresh installs default to auto, existing installs to notify."
+        "summary": "Updates itself from npm when you click Install, or on its own once you turn on Install automatically; the first update switches a catalog install to a direct npm install.",
+        "details": "server/update-registry.ts reads registry.npmjs.org every six hours unless updates are Off; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs installs through the daemon and rolls back on failure. For a registry install it saves the plugin settings, removes the install, installs npm:paseo-follow-up@<version> under the same id and, on rollback, reinstalls from the same registry. Every install starts at notify; only a saved choice installs on its own."
       },
       {
         "id": "cap.companion-install",

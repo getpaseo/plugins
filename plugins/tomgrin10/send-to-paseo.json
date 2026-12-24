@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.9.1",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.9.1.tgz",
-    "integrity": "sha512-Bpm4iNgtCFrH8Gg6J0rPjYMaUng2JxkOen1fpG8IdrhRKl1nDRNlTC9Ps7/OTCMyq0DroDy0zDQeG3oD65A4Xw=="
+    "version": "2.10.0",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.10.0.tgz",
+    "integrity": "sha512-3fvrZ9HsF1fGPXcdVKLLyFdubzqwHEVi2p5KWFf8F06vTC9LIKY8GdljbFyC8R882XoeJ8yiGZMjZ4vGutDLkg=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "51c00837584d3558ca7a46417237c8b624040388"
+    "commit": "89e00705c6bf6749c50a86f4375c5bc3a392590d"
   },
   "categories": [
     "git"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-23T18:08:48Z",
+  "reviewedAt": "2026-12-24T07:46:35Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,12 +32,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.9.1 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.10.0 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "changes",
-        "summary": "Patch release: git, the GitHub CLI and Tailscale are found on Windows, and the Slack setup words its messages correctly for a machine on an older version; access is unchanged.",
-        "details": "Compared with the previously listed 2.9.0 tarball: 1 file added (server/deps.test.mjs, a test), 8 changed and none removed. server/deps.ts now also looks for git.exe, gh.exe and tailscale.exe (or .com) on PATH and in the usual Windows install folders under Program Files, LocalAppData, ProgramData and the user's Scoop folder, checks that a match is a file, and shows winget install hints as text. It runs what it finds as before, without a shell. shared/slack.ts and client/slack*.tsx fill in fields an older version of the plugin on another machine doesn't send, and say to update it when it can't take a pasted token. No new hosts, commands, dependencies or install scripts."
+        "summary": "Minor release: an optional Slack setup step links to an icon for your Slack app, workspaces without a project can be listed and messaged, and a message to an agent that is just starting waits its turn. The plugin contacts no new hosts itself.",
+        "details": "Compared with the previously listed 2.9.1 tarball: 4 files added (client/slack-app-icon.ts, server/send-message.ts and two tests), 13 changed and none removed. server/daemon.ts tells Paseo that this client accepts workspaces without a project, so they and their agents now appear in its answers; server/resolve.ts offers one for a pull request only when Follow-up tracks the pull request there, and server/slack/targets.ts lists them in the Slack pop-up. server/send-message.ts reads the agent's state and its last 20 timeline rows to choose between steering a running turn and queueing behind it; the rows are only used for that choice. client/slack-setup.tsx adds a link to an image on raw.githubusercontent.com, which opens only when you press it. No new commands, runtime dependencies or install scripts."
       }
     ],
     "capabilities": [
@@ -45,13 +45,13 @@
         "id": "cap.network",
         "label": "Local bridge and Slack",
         "summary": "Runs a token-protected HTTP bridge on 127.0.0.1 for the browser extension, can forward to other Paseo machines you add over HTTPS, and, once you set up Slack, checks your tokens with slack.com and keeps a connection to it to receive your Slack shortcut and answer its search.",
-        "details": "server/bridge.ts for the bridge; additional machines use connection codes stored in the plugin's settings file. server/slack/setup.ts sends a pasted token to https://slack.com/api/apps.connections.open or auth.test once, to check it. server/slack/socket.ts calls apps.connections.open with the app-level token and opens a WebSocket to the URL Slack returns (Socket Mode, no listener). server/slack/api.ts calls views.open, views.update and chat.getPermalink with the bot token. The pop-up quotes the Slack message, and its search answers contain names of workspaces, agents and projects and the matching branch, pull request title, linked item or goal. Apart from checking a pasted token, nothing is sent to slack.com while Slack is off."
+        "details": "server/bridge.ts for the bridge; additional machines use connection codes stored in the plugin's settings file. server/slack/setup.ts sends a pasted token to https://slack.com/api/apps.connections.open or auth.test once, to check it. server/slack/socket.ts calls apps.connections.open with the app-level token and opens a WebSocket to the URL Slack returns (Socket Mode, no listener). server/slack/api.ts calls views.open, views.update and chat.getPermalink with the bot token. The pop-up quotes the Slack message, and its search answers contain names of workspaces, agents and projects and the matching branch, pull request title, linked item or goal. Apart from checking a pasted token, nothing is sent to slack.com while Slack is off. The optional icon step in the Slack setup links to an image on raw.githubusercontent.com; it opens in your browser when you press it, and the plugin doesn't fetch it."
       },
       {
         "id": "cap.agents",
         "label": "Agents and workspaces",
-        "summary": "Creates workspaces and agents, or messages an existing agent, when the paired extension sends a pull request or, with Slack on, when the Slack user you allowed sends a message; a Slack-started agent is told to reply in that Slack thread as you unless you choose a draft or no reply.",
-        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, messages an existing root agent, or starts an agent in a chosen workspace that has none. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint)."
+        "summary": "Creates workspaces and agents, or messages an existing agent (also in a workspace that has no project), when the paired extension sends a pull request or, with Slack on, when the Slack user you allowed sends a message; a Slack-started agent is told to reply in that Slack thread as you unless you choose a draft or no reply.",
+        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, messages an existing root agent, or starts an agent in a chosen workspace that has none. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint). server/send-message.ts sends every message to an existing agent: it reads the agent's state and recent timeline, steers a turn that is under way, and otherwise queues the message so it doesn't replace a turn that is still starting."
       },
       {
         "id": "cap.subprocesses",

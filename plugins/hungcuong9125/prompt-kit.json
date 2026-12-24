@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-prompt-kit",
-    "version": "0.8.2",
-    "resolved": "https://registry.npmjs.org/paseo-prompt-kit/-/paseo-prompt-kit-0.8.2.tgz",
-    "integrity": "sha512-j/Mucb4hnVLgmHLWOdmncrKAoFfbHvOIYcAnkxBnzKpw7Em0k/L4dSeKpQv+nz5rRWGoyvbRKTZvtlIZPr7q8w=="
+    "version": "0.9.1",
+    "resolved": "https://registry.npmjs.org/paseo-prompt-kit/-/paseo-prompt-kit-0.9.1.tgz",
+    "integrity": "sha512-/DBVhJj4S6iFeGcVO3FvTH+kUfcv1w4C+616mLbao7S0hmCJCOvfj2X2gzRzXu7wEJz1fr/eUNqMq/0hXpgI9w=="
   },
   "repository": {
     "url": "https://github.com/hungcuong9125/paseo-prompt-kit"
@@ -16,19 +16,11 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "hungcuong9125",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-23T21:59:53Z",
-  "listing": {
-    "name": "PromptKit",
-    "description": "Rewrite a draft with a provider CLI or model API and review it in the composer before sending.",
-    "media": [
-      "https://raw.githubusercontent.com/hungcuong9125/paseo-prompt-kit/main/docs/images/settings-provider-cli.png",
-      "https://raw.githubusercontent.com/hungcuong9125/paseo-prompt-kit/main/docs/images/settings-direct-api.png"
-    ]
-  },
+  "reviewedAt": "2026-12-24T22:02:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7002",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7193",
     "platforms": [
       "desktop",
       "web",
@@ -47,7 +39,7 @@
       },
       {
         "id": "changes",
-        "summary": "Only the rewrite settings presentation, README and package version changed."
+        "summary": "Checked composer rewrites, local history and completion notifications."
       }
     ],
     "capabilities": [
@@ -65,6 +57,16 @@
         "id": "cap.credentials",
         "label": "API keys",
         "summary": "Reads configured keys from the daemon environment or secret storage."
+      },
+      {
+        "id": "cap.history",
+        "label": "Draft history",
+        "summary": "Keeps recent drafts and rewrites on your device for up to a week."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Sends the agent title and rewrite status if no app acknowledges completion."
       }
     ]
   }

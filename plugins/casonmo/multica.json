@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-20T13:03:24Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-11-21T10:03:06Z",
-  "reviewedAt": "2026-12-09T09:10:00Z",
+  "reviewedAt": "2026-12-24T08:03:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5062",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7097",
     "platforms": [
       "desktop",
       "web",
@@ -33,20 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Commit 721d085 is the commit named in the update and descends from the previous pin c6b4cc2."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.5.0 adds a client-side Docs knowledge base (tree, Markdown editing, version history, anchored discussions); the server code is unchanged.",
-        "details": "New routes call the same configured Multica server through the existing request path in server/multica.ts. package.json and lockfile change only the version."
+        "summary": "The selected Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; dependencies are development-only and unchanged."
+        "summary": "No production dependencies or installation step are required."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "id": "changes",
+        "summary": "Fenced HTML renders in a sandboxed frame with an isolated origin and a nonce restricted script policy."
       }
     ],
     "capabilities": [

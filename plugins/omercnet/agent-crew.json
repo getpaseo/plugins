@@ -19,11 +19,41 @@
   "submittedAt": "2026-09-08",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-08",
-  "reviewedAt": "2026-12-24T12:39:22Z",
+  "reviewedAt": "2026-12-24T14:03:55.503Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-crew/docs/images/agent-crew-overview.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/agent-crew/docs/images/agent-crew-action.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7152",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "Closing the view cancels pending subscriptions to agent and workspace lists."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Shows a workspace's agents as a tree and, after confirmation, sends follow-ups, redirects, detaches or archives agents and answers permission requests.",
+        "details": "client/ actions use the plugin SDK; nothing is approved automatically."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data",
+        "summary": "With Auto open turned on, records opened workspaces in plugin-data/agent-crew/auto-open.json under the Paseo home folder.",
+        "details": "server/auto-open.ts."
+      }
     ]
   }
 }

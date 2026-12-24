@@ -3,7 +3,7 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/liuxing7954/paseo-dsh",
-    "commit": "823d09d6608e98bb8e66c81b74ce853f16ae3fe1",
+    "commit": "66a46aabea9086f221f0be5a2e911247fc5013ef",
     "pluginPath": "paseo-plugin"
   },
   "repository": {
@@ -20,7 +20,7 @@
     "name": "DeepSeek Harness (native)",
     "translations": {
       "zh-CN": {
-        "name": "DeepSeek Harness\uff08\u539f\u751f\uff09"
+        "name": "DeepSeek Harness（原生）"
       }
     },
     "media": [

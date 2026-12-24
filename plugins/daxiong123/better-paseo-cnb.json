@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/daxiong123/paseo-cnb.git",
-    "commit": "393593940cd36665613883f133b2ab34741d3b88",
-    "tag": "v0.3.0"
+    "commit": "b6f7120225e18ac42bc9658a081f3082bf9c0718",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/daxiong123/paseo-cnb",
-    "commit": "393593940cd36665613883f133b2ab34741d3b88"
+    "commit": "b6f7120225e18ac42bc9658a081f3082bf9c0718"
   },
   "categories": [
     "git"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-26T03:35:53Z",
   "submittedBy": "daxiong123",
   "publishedAt": "2026-11-26T18:02:56Z",
-  "reviewedAt": "2026-12-24T04:02:35Z",
+  "reviewedAt": "2026-12-24T08:03:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7057",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7095",
     "platforms": [
       "desktop",
       "web"
@@ -29,11 +29,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit, manifest and entry files."
+        "summary": "The selected Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "summary": "No production dependencies or installation step are required."
+      },
+      {
+        "id": "changes",
+        "summary": "Issue actions check the account and repository before changing assignments, labels or state."
       }
     ],
     "capabilities": [
@@ -41,6 +45,11 @@
         "id": "cap.cnb-integration",
         "label": "CNB integration",
         "summary": "Reads Git remotes and uses authenticated CNB requests for issues, pull reviews and optional repository activity sync."
+      },
+      {
+        "id": "cap.issue-changes",
+        "label": "Issue changes",
+        "summary": "Can edit issues and start an agent from an issue using the chosen provider."
       }
     ]
   }

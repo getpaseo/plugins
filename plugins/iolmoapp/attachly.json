@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "0c5f6ef51a84b4ee0ce58fd205b6e7604b042a82",
-    "tag": "v1.1.0"
+    "commit": "05b73fd6308dca6faad539b8aff865009170226c",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "0c5f6ef51a84b4ee0ce58fd205b6e7604b042a82"
+    "commit": "05b73fd6308dca6faad539b8aff865009170226c"
   },
   "categories": [
     "utils",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-23T04:08:24Z",
+  "reviewedAt": "2026-12-24T18:03:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6744",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7170",
     "platforms": [
       "desktop",
       "web"
@@ -62,6 +62,11 @@
         "label": "Reads Paseo's timeline database",
         "summary": "Reads the saved user messages of one chat from Paseo's local database, read-only, to show folder and quote chips again after reload or fork.",
         "details": "server/message-attachments.ts getAgentMessageAttachments: new DatabaseSync($PASEO_HOME/paseo.db, { readOnly: true }) with a parameterized query on timeline_scopes and timeline_rows for the given agent id; statSync checks whether extracted attachment paths are directories. Results go to the plugin's own client only."
+      },
+      {
+        "id": "cap.drag-drop",
+        "label": "Drag and drop",
+        "summary": "Dragged paths and Paseo tab IDs become composer references without uploading file contents through the new drop handler."
       }
     ]
   }

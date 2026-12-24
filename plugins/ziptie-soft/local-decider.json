@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@ziptie-soft/paseo-plugin-local-decider",
-    "version": "3.7.0",
-    "resolved": "https://registry.npmjs.org/@ziptie-soft/paseo-plugin-local-decider/-/paseo-plugin-local-decider-3.7.0.tgz",
-    "integrity": "sha512-l/9aybMfZ4O5JVj3k/3aVVn2mM/mp0MQ3GHrhkCr94cps3SDRRLMhzqyS/f8hYbDb+rj8PE/qfNcTB9bCS3lLg=="
+    "version": "3.8.1",
+    "resolved": "https://registry.npmjs.org/@ziptie-soft/paseo-plugin-local-decider/-/paseo-plugin-local-decider-3.8.1.tgz",
+    "integrity": "sha512-wie72qUN8bDhDvrN2zSNJW5pw7jkzzdUJr0Q/T9F1Pagt7K338DekU2yXDWsFVG+oK8xhfwKxoTH8WCiFM6izQ=="
   },
   "repository": {
     "url": "https://github.com/ziptie-soft/local-decider/tree/HEAD/packages/paseo-plugin",
-    "commit": "35803c33255caf933893bdc23163e55066a13d15"
+    "commit": "70dc8a0e540452d4abd340809fef6c6614daa72c"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T23:02:56Z",
   "submittedBy": "SkeLLLa",
   "publishedAt": "2026-11-16T04:06:51Z",
-  "reviewedAt": "2026-12-22T04:01:32Z",
+  "reviewedAt": "2026-12-23T22:01:34Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6391",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7004",
     "platforms": [
       "desktop",
       "web",
@@ -33,20 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published tarballs match the pinned SHA-512 digests."
-      },
-      {
-        "id": "changes",
-        "summary": "Only package metadata changed from 3.6.1 to 3.7.0.",
-        "details": "The gateway version moves to 3.8.0 and development dependencies change. All 110 other files match byte for byte."
+        "summary": "Both published tarballs match the pinned npm SHA-512 digests."
       },
       {
         "id": "dependencies",
-        "summary": "All dependencies are development-only and no install scripts run."
+        "summary": "No dependency installation or build is required."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+        "id": "changes",
+        "summary": "Only package metadata changed, including the gateway version and development dependencies."
       }
     ],
     "capabilities": [

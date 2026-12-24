@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.9.6",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.9.6.tgz",
-    "integrity": "sha512-BUixSZJdwqybkgn3rSrSAwDsSffZbgRKDprzKo/hlhU7J1fjFaDP4dlqtq1R3/SMyRcvJorpcUMHfEnmyjT50A=="
+    "version": "3.10.5",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.10.5.tgz",
+    "integrity": "sha512-RaB+qQzwts6DjcjVMKWZcZhVl0xivYkVEtC824DbHvKQVrri4vVn0GidOhXJqxsPNKWYVgdnWpS5hN9fbr3vuQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "fafe5d9dd5352cf7436fd292fe83cfa193dfd7af"
+    "commit": "4b27d98e7b7a08e3bf32860cc1e6131bb1487e75"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-16T00:22:00Z",
+  "reviewedAt": "2026-12-23T17:50:00Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
@@ -25,15 +25,27 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5896",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6985",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.9.6 tarball matches the npm registry metadata and the pinned hash."
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
       },
       {
-        "id": "dependencies",
-        "summary": "The npm package ships readable code with no production dependencies or manifest build command."
+        "id": "installation",
+        "summary": "No plugin build command is declared."
+      },
+      {
+        "id": "changes",
+        "summary": "Patch release: sidebar badges are worked out once for all rows; no new dependency, network or file access.",
+        "details": "Compared 3.10.4 and 3.10.5 tarballs: client/row-store.tsx is new, client/row-badges.tsx and client/host-agents.ts changed, and nothing changed under server/."
       }
     ],
     "capabilities": [
@@ -56,6 +68,12 @@
         "id": "cap.plugin-rpc",
         "label": "Follow-up alerts",
         "summary": "Shares the IDs of sessions that need manual attention with Follow-up through the daemon."
+      },
+      {
+        "id": "cap.publish-as",
+        "label": "Publishing from another account",
+        "summary": "Routes Claude artifact publishing to the main account by default when multiple ZeroSub accounts are configured.",
+        "details": "server/publish-as.ts and server/hooklib/publish-as.mjs; on by default, does nothing with one Claude account. Not new in 3.10.4."
       }
     ]
   }

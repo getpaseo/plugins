@@ -1,0 +1,58 @@
+{
+  "id": "berbere2gaule/sidebar-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
+    "commit": "1a6140e882577e1421431ed8a6c802219d03ba2f"
+  },
+  "repository": {
+    "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
+    "commit": "1a6140e882577e1421431ed8a6c802219d03ba2f"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedBy": "Berbere2Gaule",
+  "submittedAt": "2026-12-23T19:28:44Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and client entry point."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Session filters and sorting use workspace data already available in the client."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace management",
+        "summary": "Lists sessions across hosts and lets you pin, rename or archive selected workspaces.",
+        "details": "client/archive-dialog.tsx asks again before forcing an archive."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Device preferences",
+        "summary": "Stores sidebar preferences on this device and shares host colors and icons with other client plugins."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7000"
+  },
+  "reviewedAt": "2026-12-23T22:01:57Z",
+  "publishedAt": "2026-12-23T20:02:32Z"
+}

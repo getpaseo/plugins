@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "f44eb0b61283b0598bb6b95917708f4a8bd2953a"
+    "commit": "595e959145d5c84f9372d0ccf00d7e0170b38401",
+    "tag": "v0.47.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "f44eb0b61283b0598bb6b95917708f4a8bd2953a"
+    "commit": "595e959145d5c84f9372d0ccf00d7e0170b38401"
   },
   "categories": [
     "sidebar",
@@ -18,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-16T14:08:49Z",
+  "reviewedAt": "2026-12-23T16:03:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6018",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6965",
     "platforms": [
       "desktop",
       "web",
@@ -33,20 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit f44eb0b is the commit behind the v0.40.0 release the author submitted; it descends from the previous pin f26216f."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "This release requires no installed dependencies or preparation commands, and the lockfile changes only the version."
-      },
-      {
-        "id": "changes",
-        "summary": "v0.39.0 to v0.40.0 reworks the Agent Teams map cards, creation stages and proposal-review scrolling; it adds no network access, dependencies, environment or credential reads.",
-        "details": "Compared v0.29.0 and v0.34.0 (359 files, mostly tests, docs screenshots and client UI). The manifest is unchanged. New server code is server/team/attachments.ts, ledger.ts and compaction.ts plus changes to operations.ts, store.ts and tools.ts; a search of the changed client, server and shared code found no fetch, child process, eval, environment or credential access."
-      },
-      {
-        "id": "update-scope",
-        "summary": "The full v0.39.0..v0.40.0 diff is client UI, strings, tests and docs; package.json and the lockfile differ only in the version and the diff adds no network, subprocess, eval or storage calls."
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
       }
     ],
     "capabilities": [
@@ -96,6 +88,16 @@
         "label": "Team goal images",
         "summary": "Stores images you attach to a team goal in a private folder beside the host team records and shows them to the team agents.",
         "details": "server/team/attachments.ts writes validated png/jpeg/webp/gif files with mode 0600 under <team store dir>/attachments/<teamId>, rejects paths outside that directory, and deletes only that directory when the team is deleted."
+      },
+      {
+        "id": "cap.sidebar",
+        "label": "Sidebar selection",
+        "summary": "Selects Atrium as the sidebar once per device on supported clients."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "General chats",
+        "summary": "Creates or reuses a workspace without a project on the selected host when you start a General chat."
       }
     ]
   }

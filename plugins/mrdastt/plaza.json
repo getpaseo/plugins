@@ -1,0 +1,53 @@
+{
+  "id": "mrdastt/plaza",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mrdastt/plaza.git",
+    "commit": "552b2b3146c39a90970826b3a385149aa7a69236"
+  },
+  "repository": {
+    "url": "https://github.com/mrdastt/plaza",
+    "commit": "552b2b3146c39a90970826b3a385149aa7a69236"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T04:18:33Z",
+  "submittedBy": "mrdastt",
+  "reviewedAt": "2026-12-23T08:03:19Z",
+  "publishedAt": "2026-12-23T04:58:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6900",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the manifest and entry files at the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Uses a locked npm install with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat-tools",
+        "label": "Chat tools",
+        "summary": "Shares answers and selected ideas with the active agent and stores tasks by chat."
+      },
+      {
+        "id": "cap.project-pins",
+        "label": "Project pins",
+        "summary": "Reads project pin settings and imports existing Pins data locally."
+      }
+    ]
+  }
+}

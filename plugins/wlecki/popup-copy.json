@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-popup-copy.git",
-    "commit": "cbd02e8f48de08871bab9a31e571c942325dd564",
-    "tag": "v1.1.0"
+    "commit": "74950bcdeaefbe1896d10cb0bc42a6d8ee8579e9",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-popup-copy",
-    "commit": "cbd02e8f48de08871bab9a31e571c942325dd564"
+    "commit": "74950bcdeaefbe1896d10cb0bc42a6d8ee8579e9"
   },
   "categories": [
     "extras",
@@ -17,5 +17,32 @@
   "submittedAt": "2026-11-27T18:32:50Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-11-27T20:01:56Z",
-  "reviewedAt": "2026-11-29T14:05:40Z"
+  "reviewedAt": "2026-12-23T10:04:30Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6915",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard and drafts",
+        "summary": "Copies selected reply text or inserts a quote into your draft when you choose a popup action."
+      }
+    ]
+  }
 }

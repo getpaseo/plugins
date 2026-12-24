@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "5898ae409c16af15db97acd22699f245de936313",
-    "tag": "v0.8.0"
+    "commit": "d65296e482f0e0f500ab94409090bae169559052",
+    "tag": "v0.11.0"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "5898ae409c16af15db97acd22699f245de936313"
+    "commit": "d65296e482f0e0f500ab94409090bae169559052"
   },
   "categories": [
     "sidebar",
@@ -17,44 +17,11 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-17T10:04:00Z",
-  "listing": {
-    "description": "Delegate work from any Paseo chat to personal AI assistants with memory, private Skills, connected apps and scheduled tasks.",
-    "media": [
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/02-crew.png",
-      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-bots-plugin@b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/paseo-bots.mp4",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/01-friday.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/03-sidebar.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/04-review.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/05-copy.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/06-report.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/07-return.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/08-together.png",
-      "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/en/09-install.png"
-    ],
-    "translations": {
-      "zh-CN": {
-        "name": "Paseo Bots 个人助手",
-        "description": "在 Paseo 对话中把任务交给个人助手，让它记住偏好、复用专属技能、连接应用并定时执行任务。",
-        "media": [
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/02-crew.png",
-          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-bots-plugin@b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/paseo-bots.mp4",
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/01-friday.png",
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/03-sidebar.png",
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/04-review.png",
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/05-copy.png",
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/06-report.png",
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/07-return.png",
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/08-together.png",
-          "https://raw.githubusercontent.com/zwmmm/paseo-bots-plugin/b4ebf64083f63d78f2bb413ff6668d84e000fffc/assets/promo/zh-CN/09-install.png"
-        ]
-      }
-    }
-  },
+  "reviewedAt": "2026-12-23T10:04:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6277",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6912",
     "platforms": [
       "desktop",
       "web",
@@ -65,38 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.8.0 tag matches the pinned Git commit 5898ae4."
+        "summary": "Verified the pinned Git tree and plugin entry points."
       },
       {
         "id": "dependencies",
-        "summary": "The npm lockfile pins every dependency to registry.npmjs.org with integrity hashes, and the install runs with scripts disabled and dev dependencies omitted."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The runtime changes are readable TypeScript."
-      },
-      {
-        "id": "mail-review",
-        "summary": "Sending attachments always requires confirmation, even for exempt senders."
-      },
-      {
-        "id": "private-mcp",
-        "summary": "Private MCP servers you configure are reached through a loopback gateway protected by a per-route HMAC token."
-      },
-      {
-        "id": "connected-apps",
-        "summary": "App connections (Notion, Feishu Docs, Obsidian, Apple apps, Minutes) are user-initiated, read-oriented and limited to fixed endpoints or fixed local programs, with OAuth using PKCE, a random state and a loopback callback.",
-        "details": "server/connect-oauth.ts, server/connect-mcp.ts, server/connect-lark.ts, server/connect-obsidian.ts, server/connect-apple.ts. server/connect-obsidian.ts, server/minutes-cli.ts."
-      },
-      {
-        "id": "composio",
-        "summary": "Composio connections are user-initiated, use fixed Composio hosts, and expose only an allow-list of read-only tools; credentials stay on the host.",
-        "details": "server/connect-composio.ts: sign-in through backend.composio.dev and dashboard.composio.dev with a PKCE-style verifier, MCP endpoint checked against fixed Composio origins, tool-router session created with only the listed read tools and with connection management, workbench and proxy execution disabled."
-      },
-      {
-        "id": "minutes",
-        "summary": "Minutes recording runs only the fixed /Applications/Minutes.app binary on macOS after you confirm a start card; no new network destinations were added in v0.7.0.",
-        "details": "server/minutes-cli.ts runs execFile/spawn with fixed argument lists; microphone and screen permissions are checked first. Teams, starters and custom avatars add no outbound requests."
+        "summary": "The locked npm install disables lifecycle scripts."
       }
     ],
     "capabilities": [
@@ -141,6 +81,17 @@
         "label": "Meeting recording (macOS)",
         "summary": "When you connect Minutes and confirm a meeting, records your microphone (and call audio for online meetings) through the Minutes app and lets the Bot read the live transcript.",
         "details": "server/minutes-cli.ts spawns /Applications/Minutes.app/Contents/MacOS/minutes with fixed arguments; transcripts are read from the local Minutes data directory (server/minutes-original.ts)."
+      },
+      {
+        "id": "cap.events",
+        "label": "Event tasks",
+        "summary": "Runs bot tasks from configured webhooks and dispatch requests.",
+        "details": "The event receiver verifies GitHub signatures or bearer secrets before queuing tasks."
+      },
+      {
+        "id": "cap.chat-shortcuts",
+        "label": "Chat shortcuts",
+        "summary": "Sends the visible composer draft and its attachments when you choose a shortcut."
       }
     ]
   }

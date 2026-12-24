@@ -1,0 +1,50 @@
+{
+  "id": "akikuno/pdf-glide",
+  "artifact": {
+    "kind": "npm",
+    "package": "pdf-glide",
+    "version": "0.15.2",
+    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.15.2.tgz",
+    "integrity": "sha512-09gl1srZmujJl5wk4LVbbR50XKSwiDH1X4tPwVRailGa03Kx2rp54CX/+R6ru0NOXM6wjsWIk8gaDRZ/oGQDzw=="
+  },
+  "repository": {
+    "url": "https://github.com/akikuno/pdf-glide",
+    "commit": "8831642558c6e69ae9512da5450f56189a0dd2a3"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-19T11:33:01Z",
+  "submittedBy": "akikuno",
+  "publishedAt": "2026-12-23T02:26:41Z",
+  "reviewedAt": "2026-12-23T14:03:51Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6931",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Find handles wrapped words and keyboard shortcuts in the local PDF reader."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local PDF rendering",
+        "summary": "Reads workspace PDFs after checking their real paths and renders pages locally in a PDFium worker."
+      }
+    ]
+  }
+}

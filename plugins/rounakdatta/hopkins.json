@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/rounakdatta/hopkins.git",
-    "commit": "f7ada525c2982542c7d1a422f24752f455c5d06f"
+    "commit": "71d5ed2e5499f0a9d825210c7e1a07500b4c3976"
   },
   "repository": {
     "url": "https://github.com/rounakdatta/hopkins",
-    "commit": "f7ada525c2982542c7d1a422f24752f455c5d06f"
+    "commit": "71d5ed2e5499f0a9d825210c7e1a07500b4c3976"
   },
   "categories": [
     "utils",
@@ -17,29 +17,26 @@
   "submittedAt": "2026-11-17T21:01:08Z",
   "submittedBy": "rounakdatta",
   "publishedAt": "2026-11-17T21:01:08Z",
-  "reviewedAt": "2026-12-02T14:02:45Z",
+  "reviewedAt": "2026-12-23T03:08:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4091",
-    "platforms": ["desktop", "web", "ios", "android"],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6564",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit f7ada52 is the head of main and descends from the previous reviewed pin 85ba58f."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No install or build step; package.json has only development dependencies, and the lockfile change adds only a development peer entry for react."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or generated code."
-      },
-      {
-        "id": "network",
-        "summary": "Connects only to the Paseo daemon, its own localhost MCP server, an Anthropic-compatible model API when you add a key, and addresses that tasks name in net: checks."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

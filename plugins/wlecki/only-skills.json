@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-only-skills.git",
-    "commit": "b4a81ca608d0289d73586babb86c4ba626c3e57f",
-    "tag": "v1.0.0"
+    "commit": "a7b05fef6afcde6dd9ac24a7f0ea533e56007db8",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-only-skills",
-    "commit": "b4a81ca608d0289d73586babb86c4ba626c3e57f"
+    "commit": "a7b05fef6afcde6dd9ac24a7f0ea533e56007db8"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-18T15:37:39Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-12-21T10:03:05Z",
-  "reviewedAt": "2026-12-21T10:03:05Z",
+  "reviewedAt": "2026-12-23T04:43:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6367",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6844",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The release tag matches the pinned Git commit."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
-        "id": "obfuscation",
-        "summary": "The server hook and file readers ship as readable TypeScript."
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Reads local instructions for interactive sessions and handles unreadable files on subsequent opens."
       }
     ],
     "capabilities": [

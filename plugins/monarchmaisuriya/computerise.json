@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "10a73bf44fc5f571263b97f19a0927e5caca01e1",
-    "tag": "v0.24.0"
+    "commit": "cd1580dae656de5b7930271b5de32ed3f3e841b8",
+    "tag": "v0.25.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "10a73bf44fc5f571263b97f19a0927e5caca01e1"
+    "commit": "cd1580dae656de5b7930271b5de32ed3f3e841b8"
   },
   "categories": [
     "extras"
@@ -16,16 +16,11 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-20T02:01:18Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
-    ]
-  },
+  "reviewedAt": "2026-12-23T10:04:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6333",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6913",
     "platforms": [
       "desktop"
     ],
@@ -33,23 +28,18 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.24.0 matches the pinned Git commit 10a73bf."
+        "summary": "Verified the pinned Git tree and plugin entry points."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies unchanged; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
-      },
-      {
-        "id": "changes",
-        "summary": "Background typing checks the focused control and background clicks require an explicit setting.",
-        "details": "server/background-scripts.ts checks for Escape and system prompts before posting events to the target process."
+        "summary": "The locked npm install disables lifecycle scripts."
       }
     ],
     "capabilities": [
       {
         "id": "cap.desktop-control",
         "label": "Desktop control",
-        "summary": "Agents can see and control the Mac, including typing into background windows and, if enabled, clicking in them.",
+        "summary": "Agents can see and control the Mac, including typing in background windows and optionally clicking, scrolling, hovering or dragging in them.",
         "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls."
       },
       {

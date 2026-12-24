@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Apegurus/paseo-plugin-gpt-voice.git",
-    "commit": "2a142535a9c8aed48bc57872670a4f3cd4095e75"
+    "commit": "73962068eca51e2655e65ad9cb4b4d148757c8f9"
   },
   "repository": {
     "url": "https://github.com/Apegurus/paseo-plugin-gpt-voice",
-    "commit": "2a142535a9c8aed48bc57872670a4f3cd4095e75"
+    "commit": "73962068eca51e2655e65ad9cb4b4d148757c8f9"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-14T18:08:44Z",
   "submittedBy": "OrangutAI",
   "publishedAt": "2026-12-14T18:08:44Z",
-  "reviewedAt": "2026-12-20T20:01:52Z",
+  "reviewedAt": "2026-12-23T20:02:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6350",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6990",
     "platforms": [
       "desktop",
       "web"
@@ -29,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted commit matches the v0.1.0 release tag."
+        "summary": "Verified the pinned Git commit against the v0.1.1 release tag."
       },
       {
         "id": "dependencies",

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
-    "commit": "fbed67b7a332488ed1caf891cf57155960c91e4e"
+    "commit": "ef289adeb0664809ea87d0198549b60d341d3fe7"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-split-view",
-    "commit": "fbed67b7a332488ed1caf891cf57155960c91e4e"
+    "commit": "ef289adeb0664809ea87d0198549b60d341d3fe7"
   },
   "categories": [
     "utils",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-18T19:24:22Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-21T20:00:55Z",
-  "reviewedAt": "2026-12-21T20:00:55Z",
+  "reviewedAt": "2026-12-23T22:01:57Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6381",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6999",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and client entry point."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
-        "id": "obfuscation",
-        "summary": "The client ships readable TypeScript."
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Project pins and collapsed groups stay in device settings."
       }
     ],
     "capabilities": [
@@ -50,6 +54,17 @@
         "label": "Device settings",
         "summary": "Saves conversation and host IDs, layout and display preferences on this device.",
         "details": "shared/settings.ts uses device scope."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent conversations",
+        "summary": "Can send drafts or forward replies and create an agent with your chosen provider for a second opinion."
+      },
+      {
+        "id": "cap.bridge",
+        "label": "Sidebar integration",
+        "summary": "Other client plugins can see split session and host identifiers and change pane assignments.",
+        "details": "client/bridge.ts exposes state and controls through shared symbols."
       }
     ]
   }

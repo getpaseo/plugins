@@ -1,0 +1,49 @@
+{
+  "id": "fangzhou-code/network-gateway",
+  "categories": [
+    "daemon-management",
+    "sidebar"
+  ],
+  "submittedBy": "Fangzhou-Code",
+  "submittedAt": "2026-12-23T13:32:28Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Fangzhou-Code/paseo-network-gateway.git",
+    "commit": "088303f97dd10c5e3a8bf439422a85f7b517c9e1"
+  },
+  "repository": {
+    "url": "https://github.com/Fangzhou-Code/paseo-network-gateway",
+    "commit": "088303f97dd10c5e3a8bf439422a85f7b517c9e1"
+  },
+  "reviewedAt": "2026-12-23T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6946",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Network routing",
+        "summary": "Routes selected agents through configured HTTP, SSH and UDP gateways and runs local discovery commands."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T16:03:11Z"
+}

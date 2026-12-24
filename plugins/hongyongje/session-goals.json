@@ -1,0 +1,47 @@
+{
+  "id": "hongyongje/session-goals",
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T02:42:15Z",
+  "submittedBy": "hongyongje",
+  "publishedAt": "2026-12-23T04:52:29Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hongyongje/session-goals.git",
+    "commit": "0a10924c2d320208dde87ec2662745aca70b8371",
+    "tag": "v1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/hongyongje/session-goals",
+    "commit": "0a10924c2d320208dde87ec2662745aca70b8371"
+  },
+  "reviewedAt": "2026-12-23T14:04:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6944",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit."
+      },
+      {
+        "id": "changes",
+        "summary": "The goal display tracks parallel goals and respects reduced motion during progress updates."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-goals",
+        "label": "Agent goals",
+        "summary": "Adds prompt guidance and lets agents update their goals in session metadata."
+      }
+    ]
+  }
+}

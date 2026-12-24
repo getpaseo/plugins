@@ -1,0 +1,49 @@
+{
+  "id": "z-xiaoxu/paseo-host-monitor",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/z-xiaoxu/paseo-host-monitor.git",
+    "commit": "22048dfee05bdbf52bcae6e13e5a532f113eb47f"
+  },
+  "repository": {
+    "url": "https://github.com/z-xiaoxu/paseo-host-monitor",
+    "commit": "22048dfee05bdbf52bcae6e13e5a532f113eb47f"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T08:26:59Z",
+  "submittedBy": "z-xiaoxu",
+  "publishedAt": "2026-12-23T10:04:30Z",
+  "reviewedAt": "2026-12-23T12:03:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Host monitoring",
+        "summary": "Runs a Python probe locally and over SSH on configured hosts and stores resource and process history locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6911",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No plugin build command is declared."
+      }
+    ]
+  }
+}

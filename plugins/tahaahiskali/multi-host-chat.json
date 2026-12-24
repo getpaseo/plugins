@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/tahaahiskali/paseo-multi-host-chat.git",
-    "commit": "2416522fc124262a78c9b56025ee567fc8ef1333"
+    "commit": "d07317d801820f806e4aef0e268e353b7cfbbbe9"
   },
   "repository": {
     "url": "https://github.com/tahaahiskali/paseo-multi-host-chat",
-    "commit": "2416522fc124262a78c9b56025ee567fc8ef1333"
+    "commit": "d07317d801820f806e4aef0e268e353b7cfbbbe9"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-14T16:07:29Z",
   "submittedBy": "tahaahiskali",
   "publishedAt": "2026-12-14T16:07:29Z",
-  "reviewedAt": "2026-12-15T20:07:25Z",
+  "reviewedAt": "2026-12-23T18:03:42Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5839",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6976",
     "platforms": [
       "desktop",
       "web",
@@ -31,20 +31,12 @@
     "notes": [],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Pinned commit 2416522 matches the v0.10.2 tag and the commit the author asked for."
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no obfuscation."
-      },
-      {
-        "id": "install",
-        "summary": "No install or build step; devDependencies only, lockfile with integrity hashes."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with v0.9.0 (bf0812c), changes add an in-memory demo board, multi-select picker, pipeline reorder and recovery fixes, a PNG icon and media; the lockfile and install steps are unchanged, and no new network, storage or execution code was introduced."
+        "id": "dependencies",
+        "summary": "Requires no dependency installation or build step."
       }
     ],
     "capabilities": [

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-tab-namer",
-    "version": "0.3.1",
-    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.3.1.tgz",
-    "integrity": "sha512-sP9L1vjLd3m1OfUF9/ONKeVePMC8XtT6ppE5FWY9WdLFW+kphL1NANjdT0WWp6o9tzI3k5wMlgetRfAHhAmv9w=="
+    "version": "0.5.1",
+    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.5.1.tgz",
+    "integrity": "sha512-YctvFkJMfMbrkvoiUIEmerXwHc4zy6Cr+CVAtEjr2eVhN4+knyIpawqGMp1PFD8q0OVuDo9z6BKnStyWAs9oCg=="
   },
   "repository": {
     "url": "https://github.com/stv1024/paseo-tab-namer",
-    "commit": "52567d95ac44df8897f088c1d7409871d6bb1ba1"
+    "commit": "c46d65706a68094df057b207409ec0f77a50d0dc"
   },
   "categories": [
     "workspaces"
@@ -17,26 +17,44 @@
   "submittedAt": "2026-10-28T13:00:59Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:00:59Z",
-  "reviewedAt": "2026-12-09T19:07:50Z",
+  "reviewedAt": "2026-12-23T14:04:02Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5142",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6941",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
       },
       {
         "id": "changes",
-        "summary": "0.3.1 changes the rename popover to use a scrollable view; no behavior or dependency changes."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected."
+        "summary": "The rename helper previews conversation context and reads the temporary agent timeline for name suggestions."
       }
     ],
-    "capabilities": []
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Conversation access",
+        "summary": "Sends selected conversation text to your chosen model and applies the generated agent or workspace name."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Paseo CLI",
+        "summary": "Checks the configured CLI against the current daemon and uses it to save agent titles."
+      },
+      {
+        "id": "cap.helper",
+        "label": "Temporary agent",
+        "summary": "Generating a name starts a temporary agent that may use tools and retain input in archived history."
+      }
+    ]
   }
 }

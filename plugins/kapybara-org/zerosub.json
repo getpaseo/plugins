@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.46.0",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.46.0.tgz",
-    "integrity": "sha512-73SG697kqhRAhAndHPYVqmNEhr+56XD96f0gHIxtBNDkNwWNVRjD16WzopgvsH61zAjmsuOfS6qT9DTDbsiARw=="
+    "version": "1.46.1",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.46.1.tgz",
+    "integrity": "sha512-TeGUv8UvXeR2a2P+EIicIxhkyPAn3e9p/SXS7jvubEVi+Q5R7xfelJ7HkJGp0/ftfSoxT0fuvzYFUcbPSjL47A=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-23T04:43:43Z",
+  "reviewedAt": "2026-12-24T14:03:51.438Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6838",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7150",
     "platforms": [
       "desktop",
       "web",
@@ -38,15 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published tarball against the npm SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The manifest requests no dependency installation or build command."
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
       },
       {
         "id": "changes",
-        "summary": "Supports OpenAI API keys and routes Antigravity requests with credentials to the gateway the user selects."
+        "summary": "The limit parser distinguishes full usage windows from personal spending limits in Claude notices."
       }
     ],
     "capabilities": [

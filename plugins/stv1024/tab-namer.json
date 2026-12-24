@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-tab-namer",
-    "version": "0.5.1",
-    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.5.1.tgz",
-    "integrity": "sha512-YctvFkJMfMbrkvoiUIEmerXwHc4zy6Cr+CVAtEjr2eVhN4+knyIpawqGMp1PFD8q0OVuDo9z6BKnStyWAs9oCg=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.6.0.tgz",
+    "integrity": "sha512-ofJi1a16/NapfYPZYgM6Xc3dHWC9Zir04FryRS7C85D+bKH3aGl2Gd0JbWJgxN9X/F7Wm9YiXO+Ndigr1CLhAg=="
   },
   "repository": {
     "url": "https://github.com/stv1024/paseo-tab-namer",
-    "commit": "c46d65706a68094df057b207409ec0f77a50d0dc"
+    "commit": "b4a7c2c870160cd78f73b442147a17f2d0196487"
   },
   "categories": [
     "workspaces"
@@ -17,44 +17,5 @@
   "submittedAt": "2026-10-28T13:00:59Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:00:59Z",
-  "reviewedAt": "2026-12-23T14:04:02Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6941",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
-      },
-      {
-        "id": "changes",
-        "summary": "The rename helper previews conversation context and reads the temporary agent timeline for name suggestions."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.agents",
-        "label": "Conversation access",
-        "summary": "Sends selected conversation text to your chosen model and applies the generated agent or workspace name."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Paseo CLI",
-        "summary": "Checks the configured CLI against the current daemon and uses it to save agent titles."
-      },
-      {
-        "id": "cap.helper",
-        "label": "Temporary agent",
-        "summary": "Generating a name starts a temporary agent that may use tools and retain input in archived history."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-24T22:03:46Z"
 }

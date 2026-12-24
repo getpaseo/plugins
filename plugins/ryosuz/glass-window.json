@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ryosuz/paseo-glass-window.git",
-    "commit": "a9f7668933116113b3688b1d599b62866756f3e7"
+    "commit": "ccb1b48159b109f3e109f1342df0aefffc614e8d"
   },
   "repository": {
     "url": "https://github.com/ryosuz/paseo-glass-window",
-    "commit": "a9f7668933116113b3688b1d599b62866756f3e7"
+    "commit": "ccb1b48159b109f3e109f1342df0aefffc614e8d"
   },
   "categories": [
     "themes",
@@ -16,31 +16,35 @@
   "submittedAt": "2026-12-24T05:49:23Z",
   "submittedBy": "ryosuz",
   "publishedAt": "2026-12-24T06:03:29Z",
-  "reviewedAt": "2026-12-24T06:03:29Z",
+  "reviewedAt": "2026-12-24T08:03:28Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7111",
     "platforms": [
       "desktop",
       "web"
     ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The selected Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies or installation step are required."
+      },
+      {
+        "id": "changes",
+        "summary": "Window copies merge changes into local storage and refresh on a document event."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.wallpaper",
         "label": "Wallpaper",
         "summary": "Processes your chosen image locally and saves a blurred copy in browser storage."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7085",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build step is required."
       }
     ]
   }

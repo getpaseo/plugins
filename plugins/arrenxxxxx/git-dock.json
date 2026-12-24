@@ -18,5 +18,53 @@
   "submittedAt": "2026-12-15T08:09:34Z",
   "submittedBy": "arrenxxxxx",
   "publishedAt": "2026-12-15T14:02:14Z",
-  "reviewedAt": "2026-12-24T12:36:45Z"
+  "reviewedAt": "2026-12-24T14:03:36.144Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7146",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "Repository discovery reads directory entries at the configured scan depth and skips empty Git directories."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local Git commands",
+        "summary": "Runs git commands on the daemon host for the user's chosen repository actions.",
+        "details": "server/git.ts calls git without a shell with a timeout; interactive rebase sets GIT_SEQUENCE_EDITOR to cp of a plugin-written todo file in server/edit.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Repository file edits",
+        "summary": "Writes files only for explicit actions such as conflict resolution, patches and ignore-file edits inside the workspace's repositories.",
+        "details": "server/edit.ts and server/actions.ts write under validated repository paths after realpath and symlink checks."
+      },
+      {
+        "id": "cap.network",
+        "label": "Git remotes",
+        "summary": "Contacts Git remotes only when the user runs fetch, pull, push or clone.",
+        "details": "No fetch or HTTP calls in the plugin code; network use is through git with credentials the host already has, and URLs are redacted in errors (server/git.ts)."
+      },
+      {
+        "id": "cap.agent-tools",
+        "label": "Chat diff card",
+        "summary": "When the off-by-default AI diffs setting is on, gives interactive agents a read-only tool that shows a diff card in chat.",
+        "details": "index.server.ts adds show_git_diff on agent.open.before only if enabled; input is limited by zod to uncommitted/staged, hex commit IDs or a .patch/.diff path with relative paths (shared/chat.ts); server/chat.ts reads git diff output or a patch file (max 8 MiB, symlinks rejected) inside the workspace."
+      }
+    ]
+  }
 }

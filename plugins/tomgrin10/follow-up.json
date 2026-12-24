@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.10.2",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.10.2.tgz",
-    "integrity": "sha512-TuOjJj0jeBnznrNW8T6x5Gwre+QClkYEQ/z9J6jpSos3JSv+pnxdYL2Tkr5D7ybOOBKR6UqWsLVSEM/444X79A=="
+    "version": "2.10.3",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.10.3.tgz",
+    "integrity": "sha512-nAjbJp9BUWjCrC19RCAsWlaeqEHxMbQvWVp30JW7RSofVixbMDr0fKamdNdXeKTa0xFHtkWRAPhIapCqgJiY8A=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "93b4692df39741ce5531afcb48b09ee2626c3da2"
+    "commit": "22bb947ea22aade86ee99b1cb0e68b53f7200c75"
   },
   "categories": [
     "workspaces",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-24T08:41:53Z",
+  "reviewedAt": "2026-12-24T12:08:34Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6889",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7142",
     "platforms": [
       "desktop",
       "web",
@@ -41,7 +41,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.10.2 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.10.3 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -59,8 +59,8 @@
       },
       {
         "id": "changes",
-        "summary": "Fixes only. Updates no longer install on their own by default, open pull requests come first, AI jobs run on any model you can pick, Codex jobs get no tools, and messages you forward on Slack or Telegram arrive whole and marked as someone else's words. No new outside service. Jobs now read the model endpoint from your Claude Code or Codex settings, and may load the one Pi extension your chosen model comes from.",
-        "details": "Compared the tarball with the listed version's (diff -ruN): 17 files added, none removed, no dependency change. server/updates.ts no longer has an automatic default for fresh installs. server/slack-content.ts and server/telegram-content.ts read who wrote a forwarded message; server/line-notes.ts tells you when a part couldn't be delivered. server/job-models.ts passes a job only the endpoint part of the Claude Code settings.json (model endpoint variables, credential helpers, model names) or the model provider Codex reports from config.toml, so a prompt goes to your own endpoint and not to a default one. server/codex-tools.ts starts Codex against a short-lived model server on 127.0.0.1 with a fixed prompt and invented logins, reads which tools it offers, and refuses the job when any is left; api.openai.com appears there only as a claim name inside the invented login. shared/launch-mode.ts starts helper agents on providers other than Claude Code and Codex in a mode that asks for permission, or with auto-accept off, unless you chose otherwise. developer.mozilla.org appears only in a comment of the bundled opus-decoder."
+        "summary": "Two fixes. Linear issues show again after Linear renamed its MCP tools, and workspaces opened while Paseo is still starting are followed once it answers. Access is unchanged: no new service, credential, subprocess, dependency or install script.",
+        "details": "Compared the tarball with the listed version's (diff -ruN): 2 files added, 12 changed, none removed. server/linear-agent.ts turns Follow-up's existing Linear reads into the newer tool names (list, get, current user, teams; reads only) and their answers back, through the MCP connection you already set up; an answer it can't read is an error, never an empty list. server/missed-opens.ts asks Paseo again about a workspace whose agent opened before Paseo answered, up to 20 answered tries, and follows only what it would have followed then. server/daemon.ts retries the first connection to Paseo sooner."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-moonphase.git",
-    "commit": "51998b782471d91d83c96d79bc77a9bce6a65401",
-    "tag": "v0.3.1"
+    "commit": "b5142e49b0d0ef0bfc58972d42440c5973ac2818",
+    "tag": "v0.3.2"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-moonphase",
-    "commit": "51998b782471d91d83c96d79bc77a9bce6a65401"
+    "commit": "b5142e49b0d0ef0bfc58972d42440c5973ac2818"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-19T04:00:49Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-12-19T04:00:49Z",
-  "reviewedAt": "2026-12-19T04:00:49Z",
+  "reviewedAt": "2026-12-24T04:02:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6296",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7064",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted Git tag matches the pinned commit."
+        "summary": "Verified the pinned Git commit, manifest and entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Client, server and tool code are readable."
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [

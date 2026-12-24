@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/review-inbox.git",
-    "commit": "0f0b38a43b615e3ab8cf884ce16ed813c726105d",
+    "commit": "be7a783f95ed1731b337ebac294f595f0b3c23ef",
     "pluginPath": "paseo",
-    "tag": "paseo-v0.20.1"
+    "tag": "paseo-v0.20.3"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/review-inbox",
-    "commit": "0f0b38a43b615e3ab8cf884ce16ed813c726105d"
+    "commit": "be7a783f95ed1731b337ebac294f595f0b3c23ef"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T01:11:34Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-29T02:01:33Z",
-  "reviewedAt": "2026-12-24T04:02:35Z",
+  "reviewedAt": "2026-12-24T06:03:15Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7059",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7072",
     "platforms": [
       "desktop",
       "web",
@@ -44,11 +44,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -90,6 +90,11 @@
         "id": "cap.worktrees",
         "label": "Batch reviews",
         "summary": "Can create a worktree and start an agent for each selected pull request."
+      },
+      {
+        "id": "cap.agent-preferences",
+        "label": "Agent preferences",
+        "summary": "Reads recent agent settings to choose a model and thinking level in automatic mode."
       }
     ]
   }

@@ -1,0 +1,33 @@
+{
+  "id": "zwmmm/chathtml",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zwmmm/chathtml.git",
+    "commit": "a26abe9f6af9d3e34b99b9d74711b9768134185c"
+  },
+  "repository": {
+    "url": "https://github.com/zwmmm/chathtml",
+    "commit": "a26abe9f6af9d3e34b99b9d74711b9768134185c"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-24T08:55:15Z",
+  "submittedBy": "zwmmm",
+  "publishedAt": "2026-12-24T09:24:52Z",
+  "reviewedAt": "2026-12-24T09:24:52Z",
+  "listing": {
+    "media": [
+      "https://cdn.jsdelivr.net/gh/zwmmm/chathtml@a26abe9f6af9d3e34b99b9d74711b9768134185c/assets/promo/cover.en.png",
+      "https://cdn.jsdelivr.net/gh/zwmmm/chathtml@a26abe9f6af9d3e34b99b9d74711b9768134185c/assets/promo/demo.en.mp4"
+    ],
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://cdn.jsdelivr.net/gh/zwmmm/chathtml@a26abe9f6af9d3e34b99b9d74711b9768134185c/assets/promo/cover.zh-CN.png",
+          "https://cdn.jsdelivr.net/gh/zwmmm/chathtml@a26abe9f6af9d3e34b99b9d74711b9768134185c/assets/promo/demo.zh-CN.mp4"
+        ]
+      }
+    }
+  }
+}

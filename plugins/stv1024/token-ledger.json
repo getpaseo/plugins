@@ -17,5 +17,35 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stv1024",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-24T12:41:51Z"
+  "reviewedAt": "2026-12-24T14:04:04.510Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7156",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "The ledger indexes local usage records and stages history updates before renaming the new directory."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.usage",
+        "label": "Usage ledger",
+        "summary": "Stores turn usage locally and requests public model prices from OpenRouter.",
+        "details": "server/pricing.ts fetches the models endpoint and handles Cursor pricing."
+      }
+    ]
+  }
 }

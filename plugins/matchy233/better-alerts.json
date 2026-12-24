@@ -1,14 +1,15 @@
 {
   "id": "matchy233/better-alerts",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/matchy233/paseo-better-alerts.git",
-    "commit": "95b8c7424db67f722582ca83ccd04847fc7a097f",
-    "tag": "v0.3.2"
+    "kind": "npm",
+    "package": "paseo-better-alerts",
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-better-alerts/-/paseo-better-alerts-0.4.0.tgz",
+    "integrity": "sha512-oxW2J/Yy5Rt+jQZ89xYouPGp2k68mWcgjXa9QgLYBntXavNiE6Ij2mm0lhOs8j/A6R43OU/+MpCBxYj8oMkb3g=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-better-alerts",
-    "commit": "95b8c7424db67f722582ca83ccd04847fc7a097f"
+    "commit": "7921e432081a80e4cbfdc158b980956b016047a7"
   },
   "categories": [
     "utils"

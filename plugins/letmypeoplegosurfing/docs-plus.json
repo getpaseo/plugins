@@ -23,7 +23,10 @@
       "web"
     ],
     "notes": [
-      "The bundled parser was compared byte for byte with the published binary. Its internals were not audited."
+      {
+        "id": "parser",
+        "summary": "The bundled parser was compared byte for byte with the published binary. Its internals were not audited."
+      }
     ],
     "passed": [
       {
@@ -47,5 +50,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-24T08:03:27Z"
+  "reviewedAt": "2026-12-24T08:03:27Z",
+  "publishedAt": "2026-12-24T08:03:27Z"
 }

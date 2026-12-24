@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-prompt-kit",
-    "version": "0.8.2",
-    "resolved": "https://registry.npmjs.org/paseo-prompt-kit/-/paseo-prompt-kit-0.8.2.tgz",
-    "integrity": "sha512-j/Mucb4hnVLgmHLWOdmncrKAoFfbHvOIYcAnkxBnzKpw7Em0k/L4dSeKpQv+nz5rRWGoyvbRKTZvtlIZPr7q8w=="
+    "version": "0.9.1",
+    "resolved": "https://registry.npmjs.org/paseo-prompt-kit/-/paseo-prompt-kit-0.9.1.tgz",
+    "integrity": "sha512-/DBVhJj4S6iFeGcVO3FvTH+kUfcv1w4C+616mLbao7S0hmCJCOvfj2X2gzRzXu7wEJz1fr/eUNqMq/0hXpgI9w=="
   },
   "repository": {
     "url": "https://github.com/hungcuong9125/paseo-prompt-kit"
@@ -16,56 +16,13 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "hungcuong9125",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-23T21:59:53Z",
+  "reviewedAt": "2026-12-24T22:02:12Z",
   "listing": {
     "name": "PromptKit",
     "description": "Rewrite a draft with a provider CLI or model API and review it in the composer before sending.",
     "media": [
       "https://raw.githubusercontent.com/hungcuong9125/paseo-prompt-kit/main/docs/images/settings-provider-cli.png",
       "https://raw.githubusercontent.com/hungcuong9125/paseo-prompt-kit/main/docs/images/settings-direct-api.png"
-    ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7002",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both published tarballs match the pinned npm SHA-512 digests."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
-      },
-      {
-        "id": "changes",
-        "summary": "Only the rewrite settings presentation, README and package version changed."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Provider commands",
-        "summary": "Runs the selected provider CLI to rewrite a draft."
-      },
-      {
-        "id": "cap.network",
-        "label": "Model requests",
-        "summary": "Sends the draft to your configured API with the selected credential in API mode."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "API keys",
-        "summary": "Reads configured keys from the daemon environment or secret storage."
-      }
     ]
   }
 }

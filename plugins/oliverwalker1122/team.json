@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/OliverWalker1122/paseo-team.git",
-    "commit": "bd28fda1db71313261c4b50e47b551364b87db26",
-    "tag": "v0.7.3"
+    "commit": "9c1bffab0ecadab5ee3a0e4f374ca35625bdfcd6",
+    "tag": "v0.7.4"
   },
   "repository": {
     "url": "https://github.com/OliverWalker1122/paseo-team",
-    "commit": "bd28fda1db71313261c4b50e47b551364b87db26"
+    "commit": "9c1bffab0ecadab5ee3a0e4f374ca35625bdfcd6"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:01:14Z",
   "submittedBy": "OliverWalker1122",
   "publishedAt": "2026-12-15T14:02:13Z",
-  "reviewedAt": "2026-12-17T20:02:34Z",
+  "reviewedAt": "2026-12-24T02:02:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6210",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7038",
     "platforms": [
       "desktop",
       "web",
@@ -32,17 +32,12 @@
     "notes": [],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Tag v0.7.3 resolves to the pinned commit bd28fda1db71313261c4b50e47b551364b87db26."
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
-        "id": "install",
-        "summary": "No runtime dependencies, install or build command; package-lock.json changes only the version."
-      },
-      {
-        "id": "changes",
-        "summary": "Rewrites the Coordinator and role prompts and improves how reviewer verdicts and blocking findings are parsed.",
-        "details": "Compared v0.7.2 with v0.7.3: server/prompts.ts, server/delivery.ts (detectReplyVerdict, extractBlockingLines, truncated-report verdict preservation), server/handlers.ts (tool result text only), tests, CHANGELOG. No fetch, process, eval or filesystem additions."
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [
@@ -69,6 +64,11 @@
         "label": "Agent instructions",
         "summary": "Adds team-workflow instructions to chats that use team mode.",
         "details": "server/prompts.ts builds the Coordinator and role instructions."
+      },
+      {
+        "id": "cap.compaction",
+        "label": "Context management",
+        "summary": "Can send /compact to an idle coordinator and reload its session when compaction finishes."
       }
     ]
   }

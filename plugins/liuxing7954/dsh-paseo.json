@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/liuxing7954/paseo-dsh",
-    "commit": "823d09d6608e98bb8e66c81b74ce853f16ae3fe1",
+    "commit": "66a46aabea9086f221f0be5a2e911247fc5013ef",
     "pluginPath": "paseo-plugin"
   },
   "repository": {
-    "url": "https://github.com/liuxing7954/paseo-dsh"
+    "url": "https://github.com/liuxing7954/paseo-dsh",
+    "commit": "66a46aabea9086f221f0be5a2e911247fc5013ef"
   },
   "categories": [
     "providers"
@@ -15,12 +16,12 @@
   "submittedAt": "2026-10-27T06:59:51Z",
   "submittedBy": "liuxing7954",
   "publishedAt": "2026-10-27T06:59:51Z",
-  "reviewedAt": "2026-11-17T23:01:10Z",
+  "reviewedAt": "2026-12-24T04:02:35Z",
   "listing": {
     "name": "DeepSeek Harness (native)",
     "translations": {
       "zh-CN": {
-        "name": "DeepSeek Harness\uff08\u539f\u751f\uff09"
+        "name": "DeepSeek Harness（原生）"
       }
     },
     "media": [
@@ -31,7 +32,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5281",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7062",
     "platforms": [
       "desktop",
       "web",
@@ -41,21 +42,17 @@
     "notes": [
       {
         "id": "scope",
-        "summary": "Only the changes since 0.2.26 were reviewed; existing provider behavior was not re-audited line by line."
+        "summary": "The review covered changes since 0.2.27 and did not re-audit the entire provider."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 823d09d is tagged v0.2.27."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation detected."
+        "summary": "Verified the pinned Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; the lockfile has integrity hashes and its non-npmjs.org sources are development-only packages."
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [

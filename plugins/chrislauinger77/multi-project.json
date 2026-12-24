@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "6a1db3fcc75b006e69b6d1687bc428f1041ab8a0",
-    "tag": "v0.2.2"
+    "commit": "84a0e563ff93a2e292423a98f578cf760ee987bc",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "6a1db3fcc75b006e69b6d1687bc428f1041ab8a0"
+    "commit": "84a0e563ff93a2e292423a98f578cf760ee987bc"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-12-23T16:03:11Z",
+  "reviewedAt": "2026-12-24T12:03:37Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6961",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7134",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Reviewed readable source for the plugin behavior."
+        "id": "installation",
+        "summary": "Requires no dependency installation or build."
       }
     ],
     "capabilities": [

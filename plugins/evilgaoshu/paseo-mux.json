@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/evilgaoshu/paseo-mux.git",
-    "commit": "7e4d0efa8b35ca80edc722c8f61878b443fb9790",
-    "tag": "v0.6.0",
-    "pluginPath": "plugin"
+    "commit": "7247c3bea5440a7c705b726a21c37500cd72c726",
+    "pluginPath": "plugin",
+    "tag": "v0.6.1"
   },
   "repository": {
     "url": "https://github.com/evilgaoshu/paseo-mux",
-    "commit": "7e4d0efa8b35ca80edc722c8f61878b443fb9790"
+    "commit": "7247c3bea5440a7c705b726a21c37500cd72c726"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T14:09:00Z",
   "submittedBy": "evilgaoshu",
   "publishedAt": "2026-12-15T06:04:11Z",
-  "reviewedAt": "2026-12-23T03:58:46Z",
+  "reviewedAt": "2026-12-24T08:03:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6692",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7096",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the submitted Git revision and plugin directory."
+        "summary": "The selected Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required for the plugin."
+        "summary": "No production dependencies or installation step are required."
+      },
+      {
+        "id": "changes",
+        "summary": "Local subagent timelines read transcripts and the optional Pi installer writes the bundled extension to the Pi extensions directory."
       }
     ],
     "capabilities": [
@@ -46,6 +50,11 @@
         "label": "Terminal control",
         "summary": "Reads local transcripts and sends prompts, answers and approval choices to CLI panes.",
         "details": "Server backends check the foreground process before sending input and use local CLI probes."
+      },
+      {
+        "id": "cap.optional-hooks",
+        "label": "Optional hooks",
+        "summary": "Can install local session hooks and a Pi input companion when requested."
       }
     ]
   }

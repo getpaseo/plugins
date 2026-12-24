@@ -1,0 +1,49 @@
+{
+  "id": "wdnameless/paseo-session-logger",
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-24T01:54:56Z",
+  "submittedBy": "wdnameless",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wdnameless/paseo-session-logger-plugin.git",
+    "commit": "fe1797ca530cc824f2b3c89705242c68931dfd34"
+  },
+  "repository": {
+    "url": "https://github.com/wdnameless/paseo-session-logger-plugin",
+    "commit": "fe1797ca530cc824f2b3c89705242c68931dfd34"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Session logs",
+        "summary": "Writes timeline events and session details to local files for sessions you enable.",
+        "details": "server/session-logger.ts appends live.jsonl and updates session.json in the configured log folder."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7049",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-24T02:03:02Z",
+  "publishedAt": "2026-12-24T02:03:02Z"
+}

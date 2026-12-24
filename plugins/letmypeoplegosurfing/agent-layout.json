@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-agent-layout.git",
-    "commit": "26fb256afb86d58236072234a326270d8935295e"
+    "commit": "64a4bacdc886675a78e19441a2f5267ac4718a23"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-agent-layout",
-    "commit": "26fb256afb86d58236072234a326270d8935295e"
+    "commit": "64a4bacdc886675a78e19441a2f5267ac4718a23"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7106",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7121",
     "platforms": [
       "desktop",
       "web"
@@ -45,6 +45,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-24T08:03:27Z",
+  "reviewedAt": "2026-12-24T10:04:03Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

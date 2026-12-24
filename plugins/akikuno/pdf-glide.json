@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "pdf-glide",
-    "version": "0.15.2",
-    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.15.2.tgz",
-    "integrity": "sha512-09gl1srZmujJl5wk4LVbbR50XKSwiDH1X4tPwVRailGa03Kx2rp54CX/+R6ru0NOXM6wjsWIk8gaDRZ/oGQDzw=="
+    "version": "0.16.0",
+    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.16.0.tgz",
+    "integrity": "sha512-VHfm/WuahKvNFwbRBNVzi9PMu31PPL0TWY+nxLSlu4YPAjx1KahkKT63veaz+Vlpdr0B5+yeHWgVYVSB19DCwg=="
   },
   "repository": {
     "url": "https://github.com/akikuno/pdf-glide",
-    "commit": "8831642558c6e69ae9512da5450f56189a0dd2a3"
+    "commit": "e2a17585afd05831d00eaa7cab56f10293c6e1aa"
   },
   "categories": [
     "workspaces"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-19T11:33:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:26:41Z",
-  "reviewedAt": "2026-12-23T14:03:51Z",
+  "reviewedAt": "2026-12-24T14:03:34.391Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6931",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7143",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
       },
       {
         "id": "changes",
-        "summary": "Find handles wrapped words and keyboard shortcuts in the local PDF reader."
+        "summary": "The download button saves PDF bytes through a temporary browser URL and strips directories from the filename."
       }
     ],
     "capabilities": [

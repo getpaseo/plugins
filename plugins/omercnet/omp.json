@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-omp",
-    "version": "6.5.0",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.5.0.tgz",
-    "integrity": "sha512-fPBQHYMWHr1eKV9rf0F77LPyPAxGkdiY27xNZwX5VjfQReefrhF1pqhFyjYgnEHjWpY9ztd0uQiuu/jH96w9Hw=="
+    "version": "6.5.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.5.1.tgz",
+    "integrity": "sha512-BxIWN7VoqTGg0O8yKBXKRkQhXOU66L0eM2N1EYtE0d+NKtdXdrE4Ee36+jD2vvWjLrhOP0cgzidqAsUJaWA5Ag=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-omp",
-    "commit": "4d8b712df14fecddffda65768e4fc8c45d04af3f"
+    "commit": "add7c3ed35a58451416695890c4b3cf1f4358b30"
   },
   "categories": [
     "providers"
@@ -17,54 +17,12 @@
   "submittedAt": "2026-09-13",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-13",
-  "reviewedAt": "2026-12-23T14:03:56Z",
+  "reviewedAt": "2026-12-24T12:41:11Z",
   "listing": {
     "name": "OMP",
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-omp/docs/images/plugin-manager.png",
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/paseo-omp/docs/images/workspace-settings.png"
-    ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6937",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
-      },
-      {
-        "id": "changes",
-        "summary": "Account reset controls check which reset options the installed OMP command supports."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs the OMP command on the daemon host for agent sessions, account and MCP management, updates and cleanup of OMP Hub services.",
-        "details": "server/omp-accounts.ts, server/provider-diagnostics.ts and server/omp-rpc-proxy.ts use spawn with argument arrays and no shell."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "OMP and Paseo files",
-        "summary": "Reads OMP settings, sessions and state, writes OMP settings when you edit them, and adds or removes only the omp-<profile> provider entries it created in the Paseo config.",
-        "details": "Settings writes go through a temporary file and rename in server/omp-settings.ts."
-      },
-      {
-        "id": "cap.network",
-        "label": "Local sign-in callback",
-        "summary": "Forwards a pasted MCP sign-in code to omp's loopback callback address.",
-        "details": "server/omp-mcps.ts callbackUrl only accepts loopback hosts and fetch uses redirect: error."
-      }
     ]
   }
 }

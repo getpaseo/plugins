@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-context-mode",
-    "version": "5.2.1",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-context-mode/-/paseo-context-mode-5.2.1.tgz",
-    "integrity": "sha512-umav8Uvxf829Bf2gpwh+xyp/5xeFp9OqqC4suOZhhnQsm8KxIMYZmftaxSBVF2ZvHePYSnQA7hQtNTdF6rf2uQ=="
+    "version": "5.2.2",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-context-mode/-/paseo-context-mode-5.2.2.tgz",
+    "integrity": "sha512-dhCRKJfNaMeRHqyQsOmWgwRKyRoZubZ2uALbOpJKiFTf7Z1BGBh43+b+SRaAoJw2z//r6nNGidy9A2XKD9OFBw=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/context-mode",
-    "commit": "92bead9dd7b8af6d2c116d2b1f8d692037c35ec1"
+    "commit": "19cd8b1e078c059729a5726d70bbd6c23c160054"
   },
   "categories": [
     "providers",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-26",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-26",
-  "reviewedAt": "2026-12-23T04:33:20Z",
+  "reviewedAt": "2026-12-24T14:03:59.871Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/context-mode/screenshot.png",
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6817",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7154",
     "notes": [
       {
         "id": "inspection-scope",
@@ -38,11 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both npm tarballs against registry SHA-512 values."
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
       },
       {
-        "id": "dependencies",
-        "summary": "The npm shrinkwrap pins context-mode 2.2.22 with matching registry integrity and no install hooks."
+        "id": "changes",
+        "summary": "The shrinkwrap pins Context Mode 2.2.23 with matching npm integrity and the analytics reader recognizes database version 12."
       }
     ],
     "capabilities": [

@@ -3,23 +3,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/plaza.git",
-    "commit": "b2de8d2ce03a6cbc541c5781cae8bea9facb7f08"
+    "commit": "62547461595ee919a41c92705b0dfe1caba23e8f"
   },
   "repository": {
     "url": "https://github.com/mrdastt/plaza",
-    "commit": "b2de8d2ce03a6cbc541c5781cae8bea9facb7f08"
+    "commit": "62547461595ee919a41c92705b0dfe1caba23e8f"
   },
   "categories": [
     "utils"
   ],
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
-  "reviewedAt": "2026-12-24T02:02:59Z",
+  "reviewedAt": "2026-12-24T06:03:18Z",
   "publishedAt": "2026-12-23T04:58:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7042",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7074",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Uses a locked npm install with lifecycle scripts disabled."
+        "summary": "Uses locked npm dependencies with install scripts disabled."
       }
     ],
     "capabilities": [
@@ -47,6 +47,11 @@
         "id": "cap.project-pins",
         "label": "Project pins",
         "summary": "Reads project pin settings and imports existing Pins data locally."
+      },
+      {
+        "id": "cap.chat-status",
+        "label": "Chat status",
+        "summary": "Reads chat activity to distinguish finished tasks from active work."
       }
     ]
   }

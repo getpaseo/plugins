@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/review-inbox.git",
-    "commit": "ebe6275d6c4f8dab1e41980b5f5519792cb94776",
+    "commit": "e2df45bda37ba08b972c34555ab8d9d4cfe99292",
     "pluginPath": "paseo",
-    "tag": "paseo-v0.18.0"
+    "tag": "paseo-v0.19.0"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/review-inbox",
-    "commit": "ebe6275d6c4f8dab1e41980b5f5519792cb94776"
+    "commit": "e2df45bda37ba08b972c34555ab8d9d4cfe99292"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-29T01:11:34Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-29T02:01:33Z",
-  "reviewedAt": "2026-12-24T00:04:00Z",
+  "reviewedAt": "2026-12-24T02:02:57Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7021",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7040",
     "platforms": [
       "desktop",
       "web",

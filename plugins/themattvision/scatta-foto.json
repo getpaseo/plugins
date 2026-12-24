@@ -1,0 +1,31 @@
+{
+  "id": "themattvision/scatta-foto",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/themattvision/paseo-scatta-foto.git",
+    "commit": "c583af0b0d8fab982386a459dbe82d0577ab3e95"
+  },
+  "repository": {
+    "url": "https://github.com/themattvision/paseo-scatta-foto",
+    "commit": "c583af0b0d8fab982386a459dbe82d0577ab3e95"
+  },
+  "submittedBy": "themattvision",
+  "submittedAt": "2026-12-24T20:01:57Z",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "listing": {
+    "name": "Take a photo",
+    "translations": {
+      "it": {
+        "name": "Scatta foto",
+        "media": [
+          "https://raw.githubusercontent.com/themattvision/paseo-scatta-foto/c583af0b0d8fab982386a459dbe82d0577ab3e95/assets/screenshot.png"
+        ]
+      }
+    }
+  },
+  "reviewedAt": "2026-12-24T20:05:55Z",
+  "publishedAt": "2026-12-24T20:05:55Z"
+}

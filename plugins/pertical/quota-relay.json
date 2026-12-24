@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Pertical/quota-relay.git",
-    "commit": "067961b40ece86a8ac43182919f10d2f2c6ea26a"
+    "commit": "faddbd04d836e8a809a6e228c4e9aabd17a16121",
+    "tag": "v0.3.2"
   },
   "repository": {
     "url": "https://github.com/Pertical/quota-relay",
-    "commit": "067961b40ece86a8ac43182919f10d2f2c6ea26a"
+    "commit": "faddbd04d836e8a809a6e228c4e9aabd17a16121"
   },
   "categories": [
     "providers",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-11-25T06:02:46Z",
   "submittedBy": "Pertical",
   "publishedAt": "2026-11-25T06:02:46Z",
-  "reviewedAt": "2026-12-23T10:04:30Z",
+  "reviewedAt": "2026-12-24T04:02:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6918",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7055",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry points."
+        "summary": "Verified the pinned Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [

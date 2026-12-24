@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/antigravitly.git",
-    "commit": "7249b254a7009ac26d69041671a2a6c20ceec48d"
+    "commit": "b6ba4d652ec4468f8cefd0dceb0d10f4fc28be44"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/antigravitly",
-    "commit": "7249b254a7009ac26d69041671a2a6c20ceec48d"
+    "commit": "b6ba4d652ec4468f8cefd0dceb0d10f4fc28be44"
   },
   "categories": [
     "providers",
@@ -41,20 +41,30 @@
         "id": "cap.network",
         "label": "Google services",
         "summary": "Sends prompts and account requests to Google services."
+      },
+      {
+        "id": "cap.harness",
+        "label": "Harness configuration",
+        "summary": "Writes model configuration and local extensions for Pi, Codex and OpenCode during sync."
+      },
+      {
+        "id": "cap.install",
+        "label": "CLI installation",
+        "summary": "Can download and run installers for selected tools after confirmation."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6824",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7140",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "Installation uses locked npm dependencies."
+        "id": "installation",
+        "summary": "Uses locked npm dependencies with lifecycle scripts disabled."
       }
     ]
   },
   "publishedAt": "2026-12-24T00:06:35Z",
-  "reviewedAt": "2026-12-24T00:06:35Z"
+  "reviewedAt": "2026-12-24T12:03:45Z"
 }

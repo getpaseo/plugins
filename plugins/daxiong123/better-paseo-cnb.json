@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/daxiong123/paseo-cnb.git",
-    "commit": "5c47c8c4d0c645e102c502e0f8f56a7c15edf2cb",
-    "tag": "v0.2.0"
+    "commit": "393593940cd36665613883f133b2ab34741d3b88",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/daxiong123/paseo-cnb",
-    "commit": "5c47c8c4d0c645e102c502e0f8f56a7c15edf2cb"
+    "commit": "393593940cd36665613883f133b2ab34741d3b88"
   },
   "categories": [
     "git"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-26T03:35:53Z",
   "submittedBy": "daxiong123",
   "publishedAt": "2026-11-26T18:02:56Z",
-  "reviewedAt": "2026-12-23T04:52:29Z",
+  "reviewedAt": "2026-12-24T04:02:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6872",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7057",
     "platforms": [
       "desktop",
       "web"
@@ -29,22 +29,18 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted Git revision resolves to the pinned commit."
+        "summary": "Verified the pinned Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The manifest requests no install or build commands."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The reviewed TypeScript is readable."
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.cnb-integration",
         "label": "CNB integration",
-        "summary": "Reads Git remotes and uses authenticated CNB requests for issues and pull reviews."
+        "summary": "Reads Git remotes and uses authenticated CNB requests for issues, pull reviews and optional repository activity sync."
       }
     ]
   }

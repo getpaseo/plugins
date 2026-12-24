@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.46.1",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.46.1.tgz",
-    "integrity": "sha512-TeGUv8UvXeR2a2P+EIicIxhkyPAn3e9p/SXS7jvubEVi+Q5R7xfelJ7HkJGp0/ftfSoxT0fuvzYFUcbPSjL47A=="
+    "version": "1.46.3",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.46.3.tgz",
+    "integrity": "sha512-zTv9L2JlFGTGKwdYwBzyoChCzOqas/Y0nTUVu8BuOAOOErnLKdwWqnIMlgh6fp1v1WkwyTWVqJYNceFlm3fF1A=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-24T14:03:51.438Z",
+  "reviewedAt": "2026-12-24T22:04:38Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7150",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7197",
     "platforms": [
       "desktop",
       "web",
@@ -42,7 +42,7 @@
       },
       {
         "id": "changes",
-        "summary": "The limit parser distinguishes full usage windows from personal spending limits in Claude notices."
+        "summary": "Checked the composer account button and incremental updates to agent routing."
       }
     ],
     "capabilities": [

@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-files-plus.git",
-    "commit": "b902f4e4e7e93772c0f4c2bb0fce9f08628c815f"
+    "commit": "b3e8aca1fd3462d605b0d42c7e01c80c74949651"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-files-plus",
-    "commit": "b902f4e4e7e93772c0f4c2bb0fce9f08628c815f"
+    "commit": "b3e8aca1fd3462d605b0d42c7e01c80c74949651"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7102",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7119",
     "platforms": [
       "desktop",
       "web"
@@ -45,6 +45,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-24T08:03:27Z",
+  "reviewedAt": "2026-12-24T10:03:20Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

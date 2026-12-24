@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-explorer-tabs.git",
-    "commit": "c5ff4fde4b1cae7aab31e8d8e20bd225d1015866"
+    "commit": "e911746daf2c5662e4667d93a88f55ff565955a5"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-explorer-tabs",
-    "commit": "c5ff4fde4b1cae7aab31e8d8e20bd225d1015866"
+    "commit": "e911746daf2c5662e4667d93a88f55ff565955a5"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7104",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7120",
     "platforms": [
       "desktop",
       "web"
@@ -45,6 +45,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-24T08:03:27Z",
+  "reviewedAt": "2026-12-24T10:03:41Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

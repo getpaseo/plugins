@@ -3,23 +3,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/plaza.git",
-    "commit": "552b2b3146c39a90970826b3a385149aa7a69236"
+    "commit": "b2de8d2ce03a6cbc541c5781cae8bea9facb7f08"
   },
   "repository": {
     "url": "https://github.com/mrdastt/plaza",
-    "commit": "552b2b3146c39a90970826b3a385149aa7a69236"
+    "commit": "b2de8d2ce03a6cbc541c5781cae8bea9facb7f08"
   },
   "categories": [
     "utils"
   ],
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
-  "reviewedAt": "2026-12-23T08:03:19Z",
+  "reviewedAt": "2026-12-24T02:02:59Z",
   "publishedAt": "2026-12-23T04:58:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6900",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7042",
     "platforms": [
       "desktop",
       "web",
@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the manifest and entry files at the pinned Git commit."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",

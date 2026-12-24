@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/RoryDotGG/paseo-auto-fix.git",
-    "commit": "93a9d52eab2416f784f4c9c0fb49ad2e94e4316a"
+    "commit": "e2d44c0e380f9d8d34c6f5dd79035e48d9f3f54f",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/RoryDotGG/paseo-auto-fix",
-    "commit": "93a9d52eab2416f784f4c9c0fb49ad2e94e4316a"
+    "commit": "e2d44c0e380f9d8d34c6f5dd79035e48d9f3f54f"
   },
   "categories": [
     "git",
@@ -17,35 +18,27 @@
   "submittedAt": "2026-12-02T15:26:12Z",
   "submittedBy": "RoryDotGG",
   "publishedAt": "2026-12-02T16:02:42Z",
-  "reviewedAt": "2026-12-10T02:15:00Z",
+  "reviewedAt": "2026-12-24T02:02:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5158",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7028",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 93a9d52 (tag v0.2.1) was inspected and compared with the previously reviewed pin ad71f82."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; package.json has only development dependencies and the code imports Paseo host modules, zod, React, React Native and TanStack Query."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or generated code."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs only the GitHub CLI with argument lists and no shell, and has no eval or dynamic code loading."
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.subprocesses",
         "label": "GitHub CLI",
-        "summary": "Uses your signed-in GitHub CLI on the daemon host to read the watched pull request, its checks, reviews, comments and failed CI logs.",
+        "summary": "Uses your GitHub CLI login to read checks, reviews, comments and failed CI logs for up to ten pull requests per agent.",
         "details": "server/github.ts calls execCommand(\"gh\", args) for gh pr view, gh api graphql (read-only query), gh run view --log-failed and gh api user. The plugin itself makes no writes to GitHub."
       },
       {

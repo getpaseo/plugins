@@ -1,14 +1,15 @@
 {
   "id": "matchy233/better-alerts",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/matchy233/paseo-better-alerts.git",
-    "commit": "95b8c7424db67f722582ca83ccd04847fc7a097f",
-    "tag": "v0.3.2"
+    "kind": "npm",
+    "package": "paseo-better-alerts",
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-better-alerts/-/paseo-better-alerts-0.4.0.tgz",
+    "integrity": "sha512-oxW2J/Yy5Rt+jQZ89xYouPGp2k68mWcgjXa9QgLYBntXavNiE6Ij2mm0lhOs8j/A6R43OU/+MpCBxYj8oMkb3g=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-better-alerts",
-    "commit": "95b8c7424db67f722582ca83ccd04847fc7a097f"
+    "commit": "7921e432081a80e4cbfdc158b980956b016047a7"
   },
   "categories": [
     "utils"
@@ -16,11 +17,11 @@
   "submittedAt": "2026-11-30T16:37:34Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-11-30T18:02:40Z",
-  "reviewedAt": "2026-12-06T08:05:17Z",
+  "reviewedAt": "2026-12-24T08:03:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5641",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7088",
     "platforms": [
       "desktop",
       "web"
@@ -29,21 +30,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.3.2 Git tag resolves to the pinned commit."
+        "summary": "The npm tarball matches its published SHA-512 digest."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no production dependencies or manifest preparation command."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript, C# and PowerShell source with no bundled or obfuscated code.",
-        "details": "All four generated helper strings match their readable source files."
+        "summary": "No production dependencies or installation step are required."
       },
       {
         "id": "changes",
-        "summary": "On macOS, the helper claims a window only when the claiming Paseo Desktop's daemon ID matches its own; on Windows it removes only empty leftover helper directories.",
-        "details": "server/floating/mac-driver.ts compares desktopDaemonId with readDaemonServerId(); server/floating/helper-driver.ts rmdirSync only removes empty paseo-better-alerts-* directories older than a minute in the temp folder."
+        "summary": "Optional sound integration reads Paseo configuration and the Notification sounds library, and Desktop idle time can pause alerts."
       }
     ],
     "capabilities": [
@@ -64,6 +59,11 @@
         "label": "System settings",
         "summary": "On Windows, reads your preferred display languages so Chinese, Japanese and Korean text uses the right script.",
         "details": "server/floating/helper/view.cs reads HKCU\\Control Panel\\International\\User Profile\\Languages; nothing is written."
+      },
+      {
+        "id": "cap.notification-preferences",
+        "label": "Notification preferences",
+        "summary": "Reads local sound presets and custom audio and can show system notifications."
       }
     ]
   }

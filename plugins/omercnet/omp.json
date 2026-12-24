@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-omp",
-    "version": "6.5.0",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.5.0.tgz",
-    "integrity": "sha512-fPBQHYMWHr1eKV9rf0F77LPyPAxGkdiY27xNZwX5VjfQReefrhF1pqhFyjYgnEHjWpY9ztd0uQiuu/jH96w9Hw=="
+    "version": "6.5.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.5.1.tgz",
+    "integrity": "sha512-BxIWN7VoqTGg0O8yKBXKRkQhXOU66L0eM2N1EYtE0d+NKtdXdrE4Ee36+jD2vvWjLrhOP0cgzidqAsUJaWA5Ag=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-omp",
-    "commit": "4d8b712df14fecddffda65768e4fc8c45d04af3f"
+    "commit": "add7c3ed35a58451416695890c4b3cf1f4358b30"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-13",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-13",
-  "reviewedAt": "2026-12-23T14:03:56Z",
+  "reviewedAt": "2026-12-24T14:04:02.067Z",
   "listing": {
     "name": "OMP",
     "media": [
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6937",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7155",
     "platforms": [
       "desktop",
       "web",
@@ -39,11 +39,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
       },
       {
         "id": "changes",
-        "summary": "Account reset controls check which reset options the installed OMP command supports."
+        "summary": "OMP reads user settings with a version check and removes the temporary directory it creates for settings queries."
       }
     ],
     "capabilities": [

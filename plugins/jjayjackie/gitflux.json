@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jjayjackie/GitFlux.git",
-    "commit": "f5d874a7132bbd03c84a6e682a9d8aa015518811",
-    "tag": "v0.6.2"
+    "commit": "a5063361e94467f6c279e48c0525b5cae0c498f8"
   },
   "repository": {
     "url": "https://github.com/jjayjackie/GitFlux",
-    "commit": "f5d874a7132bbd03c84a6e682a9d8aa015518811"
+    "commit": "a5063361e94467f6c279e48c0525b5cae0c498f8"
   },
   "categories": [
     "git"
@@ -16,23 +15,19 @@
   "submittedAt": "2026-11-17T19:36:32Z",
   "submittedBy": "jjayjackie",
   "publishedAt": "2026-11-17T20:02:53Z",
-  "reviewedAt": "2026-12-07T04:10:42Z",
+  "reviewedAt": "2026-12-24T00:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4702",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7017",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.6.2 matches the requested Git commit."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The three production packages use fixed npm versions and integrity hashes."
-      },
-      {
-        "id": "changes",
-        "summary": "The release explains what repository data each AI action sends and what the offline secret scan reads."
+        "summary": "Installation uses locked npm dependencies."
       }
     ],
     "capabilities": [

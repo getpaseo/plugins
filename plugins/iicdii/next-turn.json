@@ -17,5 +17,39 @@
   "submittedAt": "2026-12-21T06:58:21Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-23T03:48:31Z",
-  "reviewedAt": "2026-12-24T12:37:27Z"
+  "reviewedAt": "2026-12-24T14:03:49.496Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Provider commands",
+        "summary": "Runs local provider tools to suggest drafts using recent conversation context."
+      },
+      {
+        "id": "cap.network",
+        "label": "Provider requests",
+        "summary": "May use a local OpenCode session or send a recent excerpt to the configured provider."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7149",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "The draft filters handle Japanese and Chinese phrasing without changing provider access."
+      }
+    ]
+  }
 }

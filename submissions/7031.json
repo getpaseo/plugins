@@ -1,0 +1,14 @@
+{
+  "issue": 7031,
+  "title": "Update Paseo Session Stats to v0.1.2",
+  "submittedBy": "edynasty",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/edynasty/paseo-plugin-agy-telemetry",
+    "ref": "6dd3a8fd65462d369c21213ca350faa9158f04be",
+    "pluginPath": "plugins/session-stats"
+  },
+  "categories": [
+    "utils"
+  ]
+}

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/mcpsly.git",
-    "commit": "c011a559a4c5607fac49b17af125cbc49a06989d"
+    "commit": "24878ac825a8683e88176b16a7dbfe31ae2f668e",
+    "tag": "v1.6.1"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/mcpsly",
-    "commit": "c011a559a4c5607fac49b17af125cbc49a06989d"
+    "commit": "24878ac825a8683e88176b16a7dbfe31ae2f668e"
   },
   "categories": [
     "orchestration",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-14T16:07:40Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-14T16:07:40Z",
-  "reviewedAt": "2026-12-23T04:43:32Z",
+  "reviewedAt": "2026-12-24T18:03:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6826",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7175",
     "platforms": [
       "desktop",
       "web",
@@ -83,6 +84,11 @@
         "id": "cap.gemini",
         "label": "Gemini sessions",
         "summary": "Writes the selected MCP server configuration for Gemini sessions and reads the global configuration for defaults."
+      },
+      {
+        "id": "cap.reconnect",
+        "label": "MCP sign-in",
+        "summary": "Reconnect probes configured MCP commands or endpoints and uses a loopback OAuth callback with PKCE and state verification to save local tokens."
       }
     ]
   }

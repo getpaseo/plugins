@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-tally",
-    "version": "0.5.0",
-    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.5.0.tgz",
-    "integrity": "sha512-0WWiJvr0OL0aNVrsBoDuZWRMzBz+ALy9Inb1ZSjEmv4Qw9uEo6m21ujlb7Z/3AlOgUln6zqf33UyqO9NlrJONw=="
+    "version": "0.6.1",
+    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.6.1.tgz",
+    "integrity": "sha512-DZuxiPG4zTfj9pPBmkJNRKeLfUNgu2ejbEv7LiTRqYBu6kKXKpcXZYBgXNi4xhmX0CfvB+7s2J3FekD+p7G8pw=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "dfa62b70a198367e307f9d65916e6f12e2cefc75"
+    "commit": "402e2108b3a52f8a71f2c253a69f989b817a5594"
   },
   "categories": [
     "sidebar",
@@ -18,51 +18,5 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-23T22:00:40Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7003",
-    "platforms": [
-      "desktop",
-      "web"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both published tarballs match the pinned npm SHA-512 digests."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
-      },
-      {
-        "id": "changes",
-        "summary": "Copilot usage comes from local event logs and Claude quota requests use Anthropic’s API."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.filesystem",
-        "label": "Session and quota history",
-        "summary": "Reads local agent logs and project settings and saves usage caches, an agent directory and quota history."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Account access",
-        "summary": "Reads Claude credentials including macOS Keychain entries for nondefault homes, Cursor and Antigravity account data and optional Pi keys."
-      },
-      {
-        "id": "cap.network",
-        "label": "External services",
-        "summary": "Fetches pricing and provider usage and sends enabled Pi keys to the corresponding DeepSeek or Moonshot API."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs Claude, Codex and Antigravity commands for version and quota information."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-24T12:38:44Z"
 }

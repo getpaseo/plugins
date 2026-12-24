@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/skillsly.git",
-    "commit": "a055fff88ea8029228d7de7752e72a84d0c6b5a9"
+    "commit": "58879a0d1512fbb7b3b1a2e3bba2cc8d5dc8a0a8",
+    "tag": "v1.3.0"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/skillsly",
-    "commit": "a055fff88ea8029228d7de7752e72a84d0c6b5a9"
+    "commit": "58879a0d1512fbb7b3b1a2e3bba2cc8d5dc8a0a8"
   },
   "categories": [
     "orchestration",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-16T00:02:27Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T00:02:27Z",
-  "reviewedAt": "2026-12-23T04:43:31Z",
+  "reviewedAt": "2026-12-24T18:03:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6825",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7171",
     "platforms": [
       "desktop",
       "web",
@@ -71,6 +72,11 @@
         "id": "cap.gemini",
         "label": "Gemini sessions",
         "summary": "Adds Gemini skill links and builds a separate folder of enabled skills for each session."
+      },
+      {
+        "id": "cap.skill-editing",
+        "label": "Skill editing",
+        "summary": "Saving skill edits writes SKILL.md and checks that renamed folders stay inside the skill vault."
       }
     ]
   }

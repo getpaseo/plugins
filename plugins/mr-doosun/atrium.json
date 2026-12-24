@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "595e959145d5c84f9372d0ccf00d7e0170b38401",
-    "tag": "v0.47.0"
+    "commit": "6cdbfbe8f28634a8dde84903c840daca0b6a944a",
+    "tag": "v0.48.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "595e959145d5c84f9372d0ccf00d7e0170b38401"
+    "commit": "6cdbfbe8f28634a8dde84903c840daca0b6a944a"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-23T16:03:11Z",
+  "reviewedAt": "2026-12-24T14:04:06.022Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6965",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7158",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the submitted Git tag, commit and entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Reviewed readable source for the plugin behavior."
+        "id": "changes",
+        "summary": "Remote team calls are limited to tools available to the session that produced the reply."
       }
     ],
     "capabilities": [
@@ -98,6 +98,11 @@
         "id": "cap.workspaces",
         "label": "General chats",
         "summary": "Creates or reuses a workspace without a project on the selected host when you start a General chat."
+      },
+      {
+        "id": "cap.remote-teams",
+        "label": "Connected hosts",
+        "summary": "Starts, messages and stops team sessions on registered hosts and reads completed replies for team calls."
       }
     ]
   }

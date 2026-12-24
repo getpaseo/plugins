@@ -1,0 +1,51 @@
+{
+  "id": "letmypeoplegosurfing/docs-plus",
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-24T07:26:38Z",
+  "submittedBy": "letmypeoplegosurfing",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/letmypeoplegosurfing/paseo-docs-plus.git",
+    "commit": "6c5357c9404e8a3158d0318e5e88f65e669676d9"
+  },
+  "repository": {
+    "url": "https://github.com/letmypeoplegosurfing/paseo-docs-plus",
+    "commit": "6c5357c9404e8a3158d0318e5e88f65e669676d9"
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7105",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [
+      "The bundled parser was compared byte for byte with the published binary. Its internals were not audited."
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The selected Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies or installation step are required."
+      },
+      {
+        "id": "changes",
+        "summary": "The bundled Hangul parser matches the WebAssembly binary in @rhwp/core 0.9.3."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.document-access",
+        "label": "Document access",
+        "summary": "Reads selected local documents and renders their contents as pages."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-24T08:03:27Z"
+}

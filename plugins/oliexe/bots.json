@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-23T12:03:32Z",
+  "reviewedAt": "2026-12-24T10:04:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6922",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7115",
     "platforms": [
       "desktop",
       "web",
@@ -39,6 +39,10 @@
       {
         "id": "installation",
         "summary": "No plugin build command is declared."
+      },
+      {
+        "id": "routine",
+        "summary": "Unanswered routine permissions time out with a denial."
       }
     ],
     "capabilities": [

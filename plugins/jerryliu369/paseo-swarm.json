@@ -1,0 +1,55 @@
+{
+  "id": "jerryliu369/paseo-swarm",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JerryLiu369/paseo-swarm.git",
+    "commit": "c256c6bc8ebecebe0596d64543fb7058e598cb8b",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/JerryLiu369/paseo-swarm",
+    "commit": "c256c6bc8ebecebe0596d64543fb7058e598cb8b"
+  },
+  "categories": [
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-24T15:51:34Z",
+  "submittedBy": "JerryLiu369",
+  "publishedAt": "2026-12-24T16:02:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Worker sessions",
+        "summary": "Creates, messages and archives workers in Paseo workspaces using your configured providers.",
+        "details": "Workers can inherit unattended access from the calling session and use provider quota."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local swarm data",
+        "summary": "Saves team boards on the host and reads local Antigravity transcripts and images for the panel."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7163",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git tag, pinned commit and both plugin entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "The readable source needs no build or runtime dependency installation."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-24T16:02:20Z"
+}

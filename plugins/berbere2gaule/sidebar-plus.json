@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "d8980df7204d74e66968874e31ea85fb7bdebb64",
-    "tag": "v0.3.0"
+    "commit": "6b021978de05e5b7aa3f1c6c59e3b993d5672d32",
+    "tag": "v1.0.0"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "d8980df7204d74e66968874e31ea85fb7bdebb64"
+    "commit": "6b021978de05e5b7aa3f1c6c59e3b993d5672d32"
   },
   "categories": [
     "sidebar"
@@ -36,7 +36,7 @@
       },
       {
         "id": "changes",
-        "summary": "Nested sessions use existing workspace data and navigation."
+        "summary": "The switcher and filters use existing host and workspace data on the client."
       }
     ],
     "capabilities": [
@@ -57,8 +57,8 @@
         "summary": "Shows nested agents and opens selected conversations across connected hosts."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7309"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7333"
   },
-  "reviewedAt": "2026-12-25T16:03:14Z",
+  "reviewedAt": "2026-12-25T22:02:47Z",
   "publishedAt": "2026-12-23T20:02:32Z"
 }

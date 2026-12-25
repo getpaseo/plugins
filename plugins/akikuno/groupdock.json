@@ -1,54 +1,21 @@
 {
   "id": "akikuno/groupdock",
-  "categories": [
-    "sidebar"
-  ],
-  "submittedBy": "akikuno",
-  "submittedAt": "2026-12-25T04:34:11Z",
-  "publishedAt": "2026-12-25T06:03:50Z",
   "artifact": {
     "kind": "npm",
     "package": "paseo-groupdock",
-    "version": "0.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.1.0.tgz",
-    "integrity": "sha512-TQvBryV4EsFu5SU558voH/0SZFfeQ/uJGvwSIpP8ElFrBiKxb5NsHiPmUGcigC55l5OPnfSVP5uGeZqI6HU4Ug=="
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.2.0.tgz",
+    "integrity": "sha512-AqwlndK/NPUoD7QHJJHUbEkkg56wT6uyrA0COvqGFkAShHXtpPUCBWGwJ2UYa69b3hp4Rld/mSBfIbSx7dUPhA=="
   },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the npm archive against its SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.filesystem",
-        "label": "Host folders",
-        "summary": "Lists directories for the folder picker and reads project icons."
-      },
-      {
-        "id": "cap.workspaces",
-        "label": "Workspace actions",
-        "summary": "Organizes projects and lets you create and archive workspaces."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7240"
-  },
-  "reviewedAt": "2026-12-25T06:03:50Z",
   "repository": {
-    "url": "https://github.com/akikuno/paseo-groupdock"
-  }
+    "url": "https://github.com/akikuno/paseo-groupdock",
+    "commit": "84a43ed3a1aa88c2f05655420c334daddb5627f9"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-25T04:34:11Z",
+  "submittedBy": "akikuno",
+  "publishedAt": "2026-12-25T06:03:50Z",
+  "reviewedAt": "2026-12-25T12:22:08Z"
 }

@@ -17,5 +17,43 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-25T12:22:08Z"
+  "reviewedAt": "2026-12-25T14:04:17Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published package against the pinned npm SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "The folder picker creates a single directory under the selected absolute parent after rejecting separators and dot segments in server/folders.ts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Host folders",
+        "summary": "Lists directories, reads project icons and creates folders you name on the host."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Organizes projects and lets you create and archive workspaces."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7284"
+  }
 }

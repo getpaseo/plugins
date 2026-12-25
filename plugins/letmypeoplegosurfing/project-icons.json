@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-project-icons.git",
-    "commit": "f527d6a2e41e7b7b77b36b78be0eb28c75a953ae"
+    "commit": "9ebf35ca385f1f718a9fcd80ecf4477eb4fb5b0b"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-project-icons",
-    "commit": "f527d6a2e41e7b7b77b36b78be0eb28c75a953ae"
+    "commit": "9ebf35ca385f1f718a9fcd80ecf4477eb4fb5b0b"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-25T00:01:12Z",
   "submittedBy": "letmypeoplegosurfing",
   "publishedAt": "2026-12-25T00:01:12Z",
-  "reviewedAt": "2026-12-25T00:01:12Z",
+  "reviewedAt": "2026-12-25T14:04:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7203",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7298",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git pin matches the submitted commit."
+        "summary": "Verified the pinned Git commit and both plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependency installation or build is required."
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "The overview and package metadata changed while the icon renderer and suggestion code stayed the same."
       }
     ],
     "capabilities": [

@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 4144825, which annotated tag v0.3.0 on PengDeng-Cyber/paseo-knock identifies; compared against the previously reviewed v0.2.2 commit ecd7089."
+        "summary": "Verified that v0.3.1 identifies the pinned Git commit and compared it with v0.3.0."
       },
       {
         "id": "dependencies",
@@ -45,7 +45,7 @@
       {
         "id": "network",
         "summary": "Makes no network requests and runs no subprocesses or remote code at runtime.",
-        "details": "scripts/health.ts is an optional developer command (npm run health) that runs the paseo CLI and reads ~/.paseo/daemon.log; Paseo never runs it and it is outside package.json files."
+        "details": "The optional health script reads local daemon logs and is separate from the plugin runtime."
       }
     ],
     "capabilities": [

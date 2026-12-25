@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asherlc/paseo-plugins.git",
-    "commit": "6c6346192a18d08004c334eab0ceefbce29539ba",
+    "commit": "be621621468ef66a03cdf76b466f2133077395d9",
     "pluginPath": "plugins/cheapskate"
   },
   "repository": {
     "url": "https://github.com/Asherlc/paseo-plugins",
-    "commit": "6c6346192a18d08004c334eab0ceefbce29539ba"
+    "commit": "be621621468ef66a03cdf76b466f2133077395d9"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-18T00:31:02Z",
   "submittedBy": "Asherlc",
   "publishedAt": "2026-11-18T01:00:49Z",
-  "reviewedAt": "2026-12-25T02:02:36Z",
+  "reviewedAt": "2026-12-25T18:02:39Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7209",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7322",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit, manifest and entry files."
+        "summary": "Verified the Git pin, manifest and both plugin entry files."
       },
       {
         "id": "dependencies",
@@ -45,6 +45,12 @@
         "label": "Model routing",
         "summary": "Routes turns across configured provider accounts.",
         "details": "server/provider.ts stops ordinary failure retries after tool activity and treats overload failover as opt-in."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI to change backend permissions or thinking settings and stop canceled work.",
+        "details": "server/provider.ts passes agent IDs and options as separate arguments."
       }
     ]
   }

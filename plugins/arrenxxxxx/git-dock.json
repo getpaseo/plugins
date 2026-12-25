@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-git-dock",
-    "version": "0.3.3",
-    "resolved": "https://registry.npmjs.org/paseo-git-dock/-/paseo-git-dock-0.3.3.tgz",
-    "integrity": "sha512-JiK2JIqgmOZelvvE26a8kghAnZbpmyJVPPpwmsKZH1vjrj3/dilWz1ZbVKm+VYhGQKNgrm0IoXNzqH0w0CBLhw=="
+    "version": "0.4.2",
+    "resolved": "https://registry.npmjs.org/paseo-git-dock/-/paseo-git-dock-0.4.2.tgz",
+    "integrity": "sha512-HFxtM10pLd0j9JZmZyTTO0RY3HhNikxITZuaeHc8sNmL0xzV41BWSxs7ZVXcKqMXClM5x9uRF98Tqh0n4k5etg=="
   },
   "repository": {
     "url": "https://github.com/arrenxxxxx/paseo-git-dock",
-    "commit": "560b561d5b63187c556924167e7edc822bbcd44b"
+    "commit": "25109cc102193feff886c63aabf04b697b238a18"
   },
   "categories": [
     "git",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T08:09:34Z",
   "submittedBy": "arrenxxxxx",
   "publishedAt": "2026-12-15T14:02:14Z",
-  "reviewedAt": "2026-12-24T14:03:36.144Z",
+  "reviewedAt": "2026-12-25T14:04:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7146",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7286",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+        "summary": "Verified the published package against the pinned npm SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
       },
       {
         "id": "changes",
-        "summary": "Repository discovery reads directory entries at the configured scan depth and skips empty Git directories."
+        "summary": "The branch menu asks before destructive actions and Git receives the diff context count separately from the file path."
       }
     ],
     "capabilities": [

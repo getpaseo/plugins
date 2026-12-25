@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asherlc/paseo-plugins.git",
-    "commit": "e4cde3143a1592cfc41ac56b2b29a6cf302fe615",
+    "commit": "6c6346192a18d08004c334eab0ceefbce29539ba",
     "pluginPath": "plugins/cheapskate"
   },
   "repository": {
     "url": "https://github.com/Asherlc/paseo-plugins",
-    "commit": "e4cde3143a1592cfc41ac56b2b29a6cf302fe615"
+    "commit": "6c6346192a18d08004c334eab0ceefbce29539ba"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-18T00:31:02Z",
   "submittedBy": "Asherlc",
   "publishedAt": "2026-11-18T01:00:49Z",
-  "reviewedAt": "2026-12-24T20:03:00Z",
+  "reviewedAt": "2026-12-25T02:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7184",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7209",
     "platforms": [
       "desktop",
       "web",

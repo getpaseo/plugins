@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-agentbox",
-    "version": "1.0.0",
-    "resolved": "https://registry.npmjs.org/paseo-agentbox/-/paseo-agentbox-1.0.0.tgz",
-    "integrity": "sha512-4Tq69wPcA5jCkKPIgd9JiFhPtFit+gmJeExQZ1O1gZgi8ldbjkXkOdRd2z0S2IYZ5RmZXKbHJyqsEDvHUkNO6Q=="
+    "version": "1.0.1",
+    "resolved": "https://registry.npmjs.org/paseo-agentbox/-/paseo-agentbox-1.0.1.tgz",
+    "integrity": "sha512-y4rnI4uA38h10/GoRKwhbxORlv3/XifHby8kMCdUKhauQoH2qPmutUUrLEIrakUGX3h7/5D/X0Z/gzoO6dZRhg=="
   },
   "repository": {
     "url": "https://github.com/grexcorp/paseo-agentbox",
-    "commit": "3d2f0d6bed4f9da90c10ab60358046cadeff81c2"
+    "commit": "8632595971fbaa0dd048b5edaf982813b89c2da4"
   },
   "categories": [
     "daemon-management",
@@ -19,5 +19,42 @@
   "submittedAt": "2026-12-25T00:01:12Z",
   "submittedBy": "mygrexit",
   "publishedAt": "2026-12-25T00:01:12Z",
-  "reviewedAt": "2026-12-25T00:01:12Z"
+  "reviewedAt": "2026-12-25T10:05:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7207",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm tarball against its SHA-512 digest."
+      },
+      {
+        "id": "behavior",
+        "summary": "Automatic image builds check saved consent even when a local image already exists."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Podman and system tools to manage project containers and can patch the local Paseo service in box mode."
+      },
+      {
+        "id": "cap.network",
+        "label": "Downloads",
+        "summary": "Builds images from Docker Hub, Debian and npm after setup consent and can run scheduled updates."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Uses configured Claude accounts and optional Infisical credentials for agent sessions."
+      }
+    ]
+  }
 }

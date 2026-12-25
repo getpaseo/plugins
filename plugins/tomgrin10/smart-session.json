@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.10.6",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.10.6.tgz",
-    "integrity": "sha512-AkJdqCn34AqAOLkrAHxU+uk6mrReQRaGLQHv8LlGfr+l84hRZ0bvAz4BhqUj+kLB5luzt3IFurosUBM4m/Ci0w=="
+    "version": "3.11.0",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.11.0.tgz",
+    "integrity": "sha512-ofcJm0posZWsbKAEmQyOI8hQ7p9agCdLvFsJxtSEqqrzBV86nvQ95AF2EWOgw7ezuce3nJPN9vQvXEOjc1bkWw=="
   },
   "repository": {
-    "url": "https://github.com/tomgrin10/paseo-smart-session"
+    "url": "https://github.com/tomgrin10/paseo-smart-session",
+    "commit": "353f95e7a6750457875aa8f6a2c5547e60049164"
   },
   "categories": [
     "utils"
@@ -16,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-24T07:03:44Z",
+  "reviewedAt": "2026-12-25T13:42:26Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
@@ -43,20 +44,22 @@
       },
       {
         "id": "changes",
-        "summary": "Patch release: agents in a workspace without a project are seen, and messages queue behind a running turn; no new dependency or network access.",
-        "details": "Compared 3.10.5 and 3.10.6 tarballs: server/send-queued.ts is new, hooks/killed-jobs.mjs moved most of its code to server/hooklib/killed-jobs.mjs, the rest are changes under server/, and nothing changed under client/."
+        "summary": "Minor release: a session refused with \"Prompt is too long\" is compacted and its refused messages are sent again, plus a Hard limit setting; no new dependency or network access.",
+        "details": "Compared the previous and 3.11.0 tarballs: hooks/name-session.mjs, server/full.ts, server/hooklib/nested.mjs, server/hooklib/nested.d.mts and shared/full.ts are new, 29 files changed, none removed. server/full.ts reads the end of the failed session's timeline, queues one compaction (three an hour at most) and sends the refused messages again. The new SessionStart hook adds one line, and an unset of the plugin's own auto-compact switch, to the file Claude Code reads for a session's shell commands. New environment variable read: DISABLE_AUTO_COMPACT."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Local session data",
-        "summary": "Reads Claude session and usage data and writes per-session checkpoints and hook settings."
+        "summary": "Reads Claude session and usage data, writes per-session checkpoints and hook settings, and briefly keeps the text of messages a full session refused.",
+        "details": "server/full.ts keeps refused messages in the plugin's data folder (resend/, readable only by the user) until they are sent again, or for a day at most."
       },
       {
         "id": "cap.agents",
         "label": "Session actions",
-        "summary": "Uses the Paseo daemon to compact sessions and carry out configured Session Guard actions."
+        "summary": "Uses the Paseo daemon to compact sessions, send refused messages again after that, and carry out configured Session Guard actions.",
+        "details": "A compaction after \"Prompt is too long\", or past the Hard limit setting, needs no click. Turning Smart Compact off turns both off."
       },
       {
         "id": "cap.network",

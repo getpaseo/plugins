@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/122yjs/paseo-annotator.git",
-    "commit": "6a85f9932cff73d725670c6066cdbe9f8ea0e5ae",
-    "tag": "v2.0.0"
+    "commit": "e2e1cfb912a5962f4d13cb414f51960e1417a686",
+    "tag": "v2.0.1"
   },
   "repository": {
     "url": "https://github.com/122yjs/paseo-annotator",
-    "commit": "6a85f9932cff73d725670c6066cdbe9f8ea0e5ae"
+    "commit": "e2e1cfb912a5962f4d13cb414f51960e1417a686"
   },
   "categories": [
     "workspaces",
@@ -17,5 +17,39 @@
   "submittedAt": "2026-12-25T03:03:42Z",
   "submittedBy": "122yjs",
   "publishedAt": "2026-12-25T04:07:06Z",
-  "reviewedAt": "2026-12-25T04:07:06Z"
+  "reviewedAt": "2026-12-25T06:03:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Browser snapshots",
+        "summary": "Starts sandboxed Chromium to load selected URLs from the daemon network."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Reads HTML and nearby assets, saves annotations and manages bundled skills on request."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7229"
+  }
 }

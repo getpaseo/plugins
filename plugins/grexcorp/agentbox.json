@@ -1,0 +1,23 @@
+{
+  "id": "grexcorp/agentbox",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-agentbox",
+    "version": "1.0.0",
+    "resolved": "https://registry.npmjs.org/paseo-agentbox/-/paseo-agentbox-1.0.0.tgz",
+    "integrity": "sha512-4Tq69wPcA5jCkKPIgd9JiFhPtFit+gmJeExQZ1O1gZgi8ldbjkXkOdRd2z0S2IYZ5RmZXKbHJyqsEDvHUkNO6Q=="
+  },
+  "repository": {
+    "url": "https://github.com/grexcorp/paseo-agentbox",
+    "commit": "3d2f0d6bed4f9da90c10ab60358046cadeff81c2"
+  },
+  "categories": [
+    "daemon-management",
+    "providers",
+    "orchestration"
+  ],
+  "submittedAt": "2026-12-25T00:01:12Z",
+  "submittedBy": "mygrexit",
+  "publishedAt": "2026-12-25T00:01:12Z",
+  "reviewedAt": "2026-12-25T00:01:12Z"
+}

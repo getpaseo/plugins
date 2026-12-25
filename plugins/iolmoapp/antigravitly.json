@@ -1,0 +1,71 @@
+{
+  "id": "iolmoapp/antigravitly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/antigravitly.git",
+    "commit": "a56be7c2a9a79d74c33cf5611d3b1fb7fec2c2e7",
+    "tag": "v1.0.14"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/antigravitly",
+    "commit": "a56be7c2a9a79d74c33cf5611d3b1fb7fec2c2e7"
+  },
+  "categories": [
+    "providers",
+    "orchestration",
+    "utils"
+  ],
+  "submittedBy": "iolmoapp",
+  "submittedAt": "2026-12-22T13:18:05Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Google accounts",
+        "summary": "Uses browser session cookies for Gemini requests and manages separate Antigravity logins."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local tools",
+        "summary": "Runs enabled shell and MCP tools and can install selected CLIs with approval."
+      },
+      {
+        "id": "cap.network",
+        "label": "Google services",
+        "summary": "Sends prompts and account requests to Google services."
+      },
+      {
+        "id": "cap.harness",
+        "label": "Harness configuration",
+        "summary": "Writes model configuration and local extensions for Pi, Codex and OpenCode during sync."
+      },
+      {
+        "id": "cap.install",
+        "label": "CLI installation",
+        "summary": "Can download and run installers for selected tools after confirmation."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7227",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "The locked npm build omits development dependencies and disables lifecycle scripts."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-24T00:06:35Z",
+  "reviewedAt": "2026-12-25T04:04:05Z"
+}

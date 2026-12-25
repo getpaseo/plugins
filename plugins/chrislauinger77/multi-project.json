@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "15144507eb0ed8435b97cbffe1a1470e9608ec84",
-    "tag": "v0.2.0"
+    "commit": "84a0e563ff93a2e292423a98f578cf760ee987bc",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "15144507eb0ed8435b97cbffe1a1470e9608ec84"
+    "commit": "84a0e563ff93a2e292423a98f578cf760ee987bc"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-12-15T08:02:12Z",
+  "reviewedAt": "2026-12-24T12:03:37Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5703",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7134",
     "platforms": [
       "desktop",
       "web",
@@ -33,19 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 1514450 exists and tag v0.2.0 resolves to it."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no build step; development dependencies only."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation."
-      },
-      {
-        "id": "changes",
-        "summary": "v0.2.0 only changes the coordinator prompt to rely on Paseo's default completion notifications (shared/prompt.ts), plus docs, tests and dev dependencies."
+        "id": "installation",
+        "summary": "Requires no dependency installation or build."
       }
     ],
     "capabilities": [

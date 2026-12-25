@@ -1,0 +1,50 @@
+{
+  "id": "letmypeoplegosurfing/explorer-tabs",
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-24T07:26:37Z",
+  "submittedBy": "letmypeoplegosurfing",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/letmypeoplegosurfing/paseo-explorer-tabs.git",
+    "commit": "e911746daf2c5662e4667d93a88f55ff565955a5"
+  },
+  "repository": {
+    "url": "https://github.com/letmypeoplegosurfing/paseo-explorer-tabs",
+    "commit": "e911746daf2c5662e4667d93a88f55ff565955a5"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7120",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The selected Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies or installation step are required."
+      },
+      {
+        "id": "changes",
+        "summary": "The server subscribes to saved tab settings and sends changes to the client."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.explorer-tabs",
+        "label": "Explorer tabs",
+        "summary": "Opens, closes and reorders Explorer tabs according to saved preferences."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-24T10:03:41Z",
+  "publishedAt": "2026-12-24T08:03:27Z"
+}

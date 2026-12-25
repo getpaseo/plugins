@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/djchen/paseo-slash-commands.git",
-    "commit": "4f2f010f27ac9743df52b10d16308aa0e159b1d8",
-    "tag": "v0.2.0"
+    "commit": "6ad9a295a31750fcd237f7b706f414c440ddf1c6",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/djchen/paseo-slash-commands",
-    "commit": "4f2f010f27ac9743df52b10d16308aa0e159b1d8"
+    "commit": "6ad9a295a31750fcd237f7b706f414c440ddf1c6"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-12T08:04:14Z",
   "submittedBy": "djchen",
   "publishedAt": "2026-12-13T20:30:00Z",
-  "reviewedAt": "2026-12-16T08:05:39Z",
+  "reviewedAt": "2026-12-24T06:03:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5968",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7070",
     "platforms": [
       "desktop",
       "web",
@@ -32,17 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.0 resolves to the pinned commit 4f2f010f27ac9743df52b10d16308aa0e159b1d8."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "One runtime dependency, yaml 2.9.1, is fixed in package-lock.json with its npmjs.org URL and SHA-512 integrity; the build is npm ci --omit=dev --ignore-scripts.",
-        "details": "yaml declares no dependencies in the lockfile; other changes are dev-only version bumps."
-      },
-      {
-        "id": "changes",
-        "summary": "Adds an agent-profile import, provider checks, a sample preview and a rewritten command list and front-matter parser; no new network, subprocess or eval use.",
-        "details": "Compared v0.1.0 (0d020b4) with v0.2.0 (4f2f010). Searched server/, client/ and index files for fetch, child_process, eval and env use: none added. server/store.ts and frontmatter.ts keep operating on ~/.config/paseo-commands. client/settings/profiles.ts reads the host's agentProfiles once through config.get. Tests, e2e and screenshot scripts are not part of the installed package."
+        "summary": "Uses locked npm dependencies with install scripts disabled."
       }
     ],
     "capabilities": [

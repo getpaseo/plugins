@@ -3,19 +3,49 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asherlc/paseo-plugins.git",
-    "commit": "b1da993342ea0315fdb251f7f02ae6bb58e009de",
-    "tag": "v0.1.20",
+    "commit": "6c6346192a18d08004c334eab0ceefbce29539ba",
     "pluginPath": "plugins/cheapskate"
   },
   "repository": {
     "url": "https://github.com/Asherlc/paseo-plugins",
-    "commit": "b1da993342ea0315fdb251f7f02ae6bb58e009de"
+    "commit": "6c6346192a18d08004c334eab0ceefbce29539ba"
   },
   "categories": [
-    "providers"
+    "providers",
+    "utils"
   ],
   "submittedAt": "2026-11-18T00:31:02Z",
   "submittedBy": "Asherlc",
   "publishedAt": "2026-11-18T01:00:49Z",
-  "reviewedAt": "2026-12-01T04:03:30Z"
+  "reviewedAt": "2026-12-25T02:02:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7209",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.model",
+        "label": "Model routing",
+        "summary": "Routes turns across configured provider accounts.",
+        "details": "server/provider.ts stops ordinary failure retries after tool activity and treats overload failover as opt-in."
+      }
+    ]
+  }
 }

@@ -1,0 +1,50 @@
+{
+  "id": "letmypeoplegosurfing/agent-layout",
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-24T07:26:41Z",
+  "submittedBy": "letmypeoplegosurfing",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/letmypeoplegosurfing/paseo-agent-layout.git",
+    "commit": "64a4bacdc886675a78e19441a2f5267ac4718a23"
+  },
+  "repository": {
+    "url": "https://github.com/letmypeoplegosurfing/paseo-agent-layout",
+    "commit": "64a4bacdc886675a78e19441a2f5267ac4718a23"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7121",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The selected Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies or installation step are required."
+      },
+      {
+        "id": "changes",
+        "summary": "The server takes the workspace and agent identity from the calling agent."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-tools",
+        "label": "Agent tools",
+        "summary": "Gives agents tab titles and paths and lets them arrange panes in their workspace."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-24T10:04:03Z",
+  "publishedAt": "2026-12-24T08:03:27Z"
+}

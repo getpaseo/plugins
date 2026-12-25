@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/z-xiaoxu/paseo-personal-memory.git",
-    "commit": "4f45590604dee2b0c16ba41bc6d57a3ee4dbb570"
+    "commit": "42c0d5269fd2bd799d1258eb79c9adfe22d20d75"
   },
   "repository": {
     "url": "https://github.com/z-xiaoxu/paseo-personal-memory",
-    "commit": "4f45590604dee2b0c16ba41bc6d57a3ee4dbb570"
+    "commit": "42c0d5269fd2bd799d1258eb79c9adfe22d20d75"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T04:02:31Z",
   "submittedBy": "z-xiaoxu",
   "publishedAt": "2026-12-15T04:02:31Z",
-  "reviewedAt": "2026-12-17T10:02:06Z",
+  "reviewedAt": "2026-12-24T08:03:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6129",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7090",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Listing pins the exact reviewed Git commit."
+        "summary": "The selected Git revision resolves to the pinned commit."
       },
       {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected; source is readable TypeScript."
+        "id": "dependencies",
+        "summary": "No production dependencies or installation step are required."
       },
       {
-        "id": "install",
-        "summary": "No install or build step; no runtime dependencies."
+        "id": "changes",
+        "summary": "Workspace archiving promotes useful or high importance memories to the project while helpers skip automatic extraction."
       }
     ],
     "capabilities": [

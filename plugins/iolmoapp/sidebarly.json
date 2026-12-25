@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/sidebarly.git",
-    "commit": "d2a27e88c3c498d48ce6871805b0f6f9a61ebac5",
-    "tag": "v1.4.3"
+    "commit": "3a87dcdbd76f55491e8589e5fd43889ed108cdfb",
+    "tag": "v1.4.16"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/sidebarly",
-    "commit": "d2a27e88c3c498d48ce6871805b0f6f9a61ebac5"
+    "commit": "3a87dcdbd76f55491e8589e5fd43889ed108cdfb"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-17T02:02:06Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-17T02:02:06Z",
-  "reviewedAt": "2026-12-18T04:01:33Z",
+  "reviewedAt": "2026-12-24T18:03:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6222",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7174",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit matches the v1.4.3 tag."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "The build uses locked npm dependencies with lifecycle scripts disabled."
-      },
-      {
-        "id": "changes",
-        "summary": "The overview now explains automatic cleanup and settings access, with no change to runtime code."
+        "id": "installation",
+        "summary": "Uses locked npm dependencies with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -74,6 +70,21 @@
         "label": "Automatic empty-workspace cleanup",
         "summary": "Archives or removes workspaces and projects that have no sessions or terminals left, without asking each time; files on disk are not touched.",
         "details": "server/handlers.ts pruneActiveWorkspaceIfEmpty, pruneProjectIfEmpty and the pruneEmptyActive path of handleListArchived call archiveWorkspace(force), removeProject and record tombstones in deleted-workspaces.json. Skips workspaces the client lists as protected (open non-session tabs), those with live sessions or terminals, background items, and recently created or restored ones."
+      },
+      {
+        "id": "cap.plugin-discovery",
+        "label": "Plugin discovery",
+        "summary": "Reads enabled plugins’ client files to find workspace panels for the tab menu."
+      },
+      {
+        "id": "cap.drafts",
+        "label": "Draft sync",
+        "summary": "Shares draft tab changes and agent updates across connected clients."
+      },
+      {
+        "id": "cap.terminal-close",
+        "label": "Terminal closure",
+        "summary": "Closing a single terminal can skip the confirmation dialog."
       }
     ]
   }

@@ -1,0 +1,49 @@
+{
+  "id": "akikuno/hueframe",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-hueframe",
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-hueframe/-/paseo-hueframe-0.4.0.tgz",
+    "integrity": "sha512-42AKs6h5y5X2D6z542lHGqBIQ+VXocKWRIl5bHCewzs57TKH88efxICG7cf1MuZ4WCTjkkzyxdrRjMVGnudBuw=="
+  },
+  "repository": {
+    "url": "https://github.com/akikuno/paseo-hueframe",
+    "commit": "cdad3d9baa642140fe0d72872fb678fda15dae1b"
+  },
+  "categories": [
+    "themes",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-23T02:53:28Z",
+  "submittedBy": "akikuno",
+  "publishedAt": "2026-12-23T02:53:28Z",
+  "reviewedAt": "2026-12-23T12:03:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6923",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
+      },
+      {
+        "id": "installation",
+        "summary": "No plugin build command is declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Window colors",
+        "summary": "Shares workspace colors through host settings and caches them in each browser."
+      }
+    ]
+  }
+}

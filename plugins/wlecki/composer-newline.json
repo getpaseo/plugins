@@ -1,0 +1,52 @@
+{
+  "id": "wlecki/composer-newline",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/paseo-composer-newline.git",
+    "commit": "045ad2e642d1801a19c7b0b0a5e3bfced14ee232",
+    "tag": "v1.0.1"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/paseo-composer-newline",
+    "commit": "045ad2e642d1801a19c7b0b0a5e3bfced14ee232"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-21T02:00:56Z",
+  "submittedBy": "wlecki",
+  "publishedAt": "2026-12-21T02:00:56Z",
+  "reviewedAt": "2026-12-23T04:52:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6848",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The submitted Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.keyboard-shortcuts",
+        "label": "Keyboard shortcuts",
+        "summary": "Handles Ctrl+J in the composer when a newline can be inserted."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "40dc72127d3f22f1459289fabbd9bc534be83d54",
-    "tag": "v0.21.5.4"
+    "commit": "792539594217b19109f30150241c3503485636a9",
+    "tag": "v0.22.4.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "40dc72127d3f22f1459289fabbd9bc534be83d54"
+    "commit": "792539594217b19109f30150241c3503485636a9"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-17T10:02:08Z",
+  "reviewedAt": "2026-12-24T12:03:08Z",
   "listing": {
     "translations": {
       "zh-CN": {
@@ -85,7 +85,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6131",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7128",
     "platforms": [
       "desktop",
       "web",
@@ -101,16 +101,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.21.5.4 resolves to the pinned commit 40dc72127d3f22f1459289fabbd9bc534be83d54."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "package.json and package-lock.json change only the version number; the lockfile's resolved sources and integrity values and the install script are unchanged."
-      },
-      {
-        "id": "changes",
-        "summary": "Refines command masking for sudo/env prefixes, keeps explanation lines under options after H in Copy this question, names the month in the decision line and fixes the restatement button clipping.",
-        "details": "Compared v0.21.5.3 (713bd30) with v0.21.5.4 (40dc721) outside tests and docs: client/command-sanitize.ts, client/answer-question-copy.ts, shared/option-questions.ts, client/components/option-card.tsx, client/components/my-messages-calendar-*.tsx, client/my-messages-calendar-labels.ts and locale files. All are text processing and layout; no fetch, process, eval or environment use added."
+        "id": "installation",
+        "summary": "Uses locked npm dependencies with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -155,6 +150,16 @@
         "label": "Answer queue",
         "summary": "Sends your selected answers and optional notes to the current agent or queues them behind its running turn.",
         "details": "client/option-session.ts snapshots the answer text and notes at send time. Draft notes use the existing shared host settings."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Quote a message",
+        "summary": "Quote copies the selected text to the clipboard or appends it to the conversation draft if copying fails."
+      },
+      {
+        "id": "cap.ledger",
+        "label": "Hermes usage",
+        "summary": "Reads the local Hermes session ledger to calculate token counts and speed."
       }
     ]
   }

@@ -3,13 +3,12 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.9.6",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.9.6.tgz",
-    "integrity": "sha512-BUixSZJdwqybkgn3rSrSAwDsSffZbgRKDprzKo/hlhU7J1fjFaDP4dlqtq1R3/SMyRcvJorpcUMHfEnmyjT50A=="
+    "version": "3.10.6",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.10.6.tgz",
+    "integrity": "sha512-AkJdqCn34AqAOLkrAHxU+uk6mrReQRaGLQHv8LlGfr+l84hRZ0bvAz4BhqUj+kLB5luzt3IFurosUBM4m/Ci0w=="
   },
   "repository": {
-    "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "fafe5d9dd5352cf7436fd292fe83cfa193dfd7af"
+    "url": "https://github.com/tomgrin10/paseo-smart-session"
   },
   "categories": [
     "utils"
@@ -17,7 +16,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-16T00:22:00Z",
+  "reviewedAt": "2026-12-24T07:03:44Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
@@ -25,15 +24,27 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5896",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7092",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.9.6 tarball matches the npm registry metadata and the pinned hash."
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
       },
       {
-        "id": "dependencies",
-        "summary": "The npm package ships readable code with no production dependencies or manifest build command."
+        "id": "installation",
+        "summary": "No plugin build command is declared."
+      },
+      {
+        "id": "changes",
+        "summary": "Patch release: agents in a workspace without a project are seen, and messages queue behind a running turn; no new dependency or network access.",
+        "details": "Compared 3.10.5 and 3.10.6 tarballs: server/send-queued.ts is new, hooks/killed-jobs.mjs moved most of its code to server/hooklib/killed-jobs.mjs, the rest are changes under server/, and nothing changed under client/."
       }
     ],
     "capabilities": [
@@ -56,6 +67,12 @@
         "id": "cap.plugin-rpc",
         "label": "Follow-up alerts",
         "summary": "Shares the IDs of sessions that need manual attention with Follow-up through the daemon."
+      },
+      {
+        "id": "cap.publish-as",
+        "label": "Publishing from another account",
+        "summary": "Routes Claude artifact publishing to the main account by default when multiple ZeroSub accounts are configured.",
+        "details": "server/publish-as.ts and server/hooklib/publish-as.mjs; on by default, does nothing with one Claude account. Not new in 3.10.4."
       }
     ]
   }

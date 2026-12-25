@@ -1,0 +1,57 @@
+{
+  "id": "dannytuu/todoflow",
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedBy": "DannyTuu",
+  "submittedAt": "2026-12-24T09:56:23Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/DannyTuu/paseo-todoflow.git",
+    "commit": "9a029189bcb75da1bb434299dc544f2ed1dd3f5a"
+  },
+  "repository": {
+    "url": "https://github.com/DannyTuu/paseo-todoflow",
+    "commit": "9a029189bcb75da1bb434299dc544f2ed1dd3f5a"
+  },
+  "publishedAt": "2026-12-24T10:05:56Z",
+  "reviewedAt": "2026-12-24T12:03:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.local",
+        "label": "Local tasks",
+        "summary": "Stores tasks and reads linked chat history on the host."
+      },
+      {
+        "id": "cap.git",
+        "label": "Project context",
+        "summary": "Runs Git to collect local project context."
+      },
+      {
+        "id": "cap.network",
+        "label": "Model requests",
+        "summary": "Sends task and conversation context with the configured API key to the selected model service during sync."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7126",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "Requires no dependency installation or build."
+      }
+    ]
+  }
+}

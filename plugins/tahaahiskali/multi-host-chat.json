@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/tahaahiskali/paseo-multi-host-chat.git",
-    "commit": "2416522fc124262a78c9b56025ee567fc8ef1333"
+    "commit": "7b931841d80e034d97f7581410f1afe10245c58f",
+    "tag": "v1.3.1"
   },
   "repository": {
     "url": "https://github.com/tahaahiskali/paseo-multi-host-chat",
-    "commit": "2416522fc124262a78c9b56025ee567fc8ef1333"
+    "commit": "7b931841d80e034d97f7581410f1afe10245c58f"
   },
   "categories": [
     "workspaces",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-14T16:07:29Z",
   "submittedBy": "tahaahiskali",
   "publishedAt": "2026-12-14T16:07:29Z",
-  "reviewedAt": "2026-12-15T20:07:25Z",
+  "reviewedAt": "2026-12-24T12:03:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5839",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7130",
     "platforms": [
       "desktop",
       "web",
@@ -31,20 +32,12 @@
     "notes": [],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Pinned commit 2416522 matches the v0.10.2 tag and the commit the author asked for."
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no obfuscation."
-      },
-      {
-        "id": "install",
-        "summary": "No install or build step; devDependencies only, lockfile with integrity hashes."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with v0.9.0 (bf0812c), changes add an in-memory demo board, multi-select picker, pipeline reorder and recovery fixes, a PNG icon and media; the lockfile and install steps are unchanged, and no new network, storage or execution code was introduced."
+        "id": "installation",
+        "summary": "Requires no dependency installation or build."
       }
     ],
     "capabilities": [
@@ -65,6 +58,16 @@
         "label": "Exports and attachments",
         "summary": "Exports comparisons as Markdown or via the print dialog and attaches user-chosen text or image files to group sends.",
         "details": "client/comparison.ts, client/images.ts."
+      },
+      {
+        "id": "cap.preview",
+        "label": "File previews",
+        "summary": "Reads files under the selected agent’s working directory on request."
+      },
+      {
+        "id": "cap.terminals",
+        "label": "Terminal access",
+        "summary": "Focuses a workspace terminal or starts a shell on request."
       }
     ]
   }

@@ -51,6 +51,12 @@
     ]
   },
   "listing": {
-    "description": "Run Kit in your workspace and answer its questions directly in the Paseo conversation."
+    "icon": "https://raw.githubusercontent.com/speakeasy-api/kit-paseo/ca39a7a17fc522e90e872eb42771928a9f4eb36b/assets/icon.png",
+    "description": "Run Kit in your workspace and answer its questions directly in the Paseo conversation.",
+    "media": [
+      "https://raw.githubusercontent.com/speakeasy-api/kit-paseo/f7ac96c67ae782e45a958af25cac49810b54fb42/assets/question.png",
+      "https://cdn.jsdelivr.net/gh/speakeasy-api/kit-paseo@f7ac96c67ae782e45a958af25cac49810b54fb42/assets/demo.mp4",
+      "https://raw.githubusercontent.com/speakeasy-api/kit-paseo/f7ac96c67ae782e45a958af25cac49810b54fb42/assets/changes.png"
+    ]
   }
 }

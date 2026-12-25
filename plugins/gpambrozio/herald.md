@@ -1,5 +1,7 @@
 Herald speaks one sentence aloud when an agent needs you, and lists everything waiting in the **Herald** screen, opened from the sidebar. It announces questions, plan approvals, tool permission requests, finished turns and errors, and also leaves the sentence as a card in the agent's conversation so you can replay it.
 
+Use **Cmd+F** or **Ctrl+F** in Herald to find text in cards. Press Enter to step through matches or Escape to close the search.
+
 The sidebar badge counts waiting agents. Finished turns appear only when Herald recorded them; questions, permissions and errors can still appear when Herald did not see the original event. Press the badge for a quick list, then choose an agent to open Herald at its card.
 
 For each event a short-lived helper agent writes the sentence with a model you choose (Claude Haiku 4.5 by default). The helper session is deleted once the sentence is written, which you can turn off.
@@ -15,3 +17,5 @@ Setup and limits:
 Settings let you switch speech on or off per device, pick the voice and speed, choose which kinds of event are announced, and set the summary model and prompt. Agents started by another agent are off by default, so you hear the parent's announcement rather than two.
 
 *This plugin entry was imported from [paseo.cafe](https://paseo.cafe/plugins/herald).*
+
+With multiple hosts connected, Herald combines their waiting lists. Each card opens the agent on its original host. Install Herald on each host where you want summaries and speech replay.

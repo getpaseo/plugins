@@ -1,0 +1,56 @@
+{
+  "id": "themattvision/scatta-foto",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/themattvision/paseo-scatta-foto.git",
+    "commit": "f15555611ab091d195b1d46e6860f17438953b2c"
+  },
+  "repository": {
+    "url": "https://github.com/themattvision/paseo-scatta-foto",
+    "commit": "f15555611ab091d195b1d46e6860f17438953b2c"
+  },
+  "submittedBy": "themattvision",
+  "submittedAt": "2026-12-24T20:01:57Z",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "reviewedAt": "2026-12-25T02:02:36Z",
+  "publishedAt": "2026-12-25T02:02:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "web"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.camera",
+        "label": "Camera and microphone",
+        "summary": "Requests browser camera access and asks for microphone access in video mode."
+      },
+      {
+        "id": "cap.files",
+        "label": "Saved captures",
+        "summary": "Send and Attach save files in the daemon user’s home folder until deleted."
+      },
+      {
+        "id": "cap.messages",
+        "label": "Agent messages",
+        "summary": "Send queues a message with the saved file path for the selected agent."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation or build step is required."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7190"
+  }
+}

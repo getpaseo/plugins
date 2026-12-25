@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/PengDeng-Cyber/paseo-knock.git",
-    "commit": "414482563b1ca59535cbc5fd6010c4d571247331",
-    "tag": "v0.3.0"
+    "commit": "eb926c75e292cacf7a06e5cf8c947ac1a7a01df8",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/PengDeng-Cyber/paseo-knock",
-    "commit": "414482563b1ca59535cbc5fd6010c4d571247331"
+    "commit": "eb926c75e292cacf7a06e5cf8c947ac1a7a01df8"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-03T05:50:52Z",
   "submittedBy": "PengDeng-Cyber",
   "publishedAt": "2026-12-03T08:15:00Z",
-  "reviewedAt": "2026-12-15T04:02:42Z",
+  "reviewedAt": "2026-12-25T06:03:51Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5632",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7242",
     "platforms": [
       "desktop",
       "web",

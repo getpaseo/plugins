@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-projectgarden",
-    "version": "0.3.0",
-    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.3.0.tgz",
-    "integrity": "sha512-7wOjBdpxkd3eVx9NKZMnfklcbfFah4swwxhSAAJPn9a+jt7GdlXZu5OWv3chm+nU29ZDtGv+fAqpV4FVvTJdfw=="
+    "version": "0.3.1",
+    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.3.1.tgz",
+    "integrity": "sha512-Yb6J7rhjUOxnN8prKUtt6Jm+IaPhhuOHfRF00MOXWfIgLRjj7KPxRi8QkGFew4cU7IgbTHzeNfhdiftLxTqrTg=="
   },
   "repository": {
     "url": "https://github.com/je00/paseo-projectgarden/tree/HEAD/tools/paseo-plugin"
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-11T02:03:30Z",
   "submittedBy": "je00",
   "publishedAt": "2026-12-11T02:03:30Z",
-  "reviewedAt": "2026-12-17T11:50:55Z",
+  "reviewedAt": "2026-12-25T14:04:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6168",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7288",
     "platforms": [
       "desktop",
       "web",
@@ -33,20 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Published tarball for 0.3.0 matches the pinned npm SHA-512 integrity hash."
+        "summary": "Verified the published package against the pinned npm SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
       },
       {
         "id": "changes",
-        "summary": "Compared with 0.2.0, the update adds a release workflow (release list, release sessions, an optional project-configured release command), step deletion from the board, three bundled skills, attachment lightbox and progress bars.",
-        "details": "bundled/pgtool/releaserun.py and release.py (release command runs only when a project sets release mode to auto with its own command; default is none), server/step-rm.ts and bundled/pgtool/stepremove.py (previews first, refuses started steps, writes only plan files), server/guard.ts (new release and configure-release session kinds started by a click). The only new network use is git ls-remote/fetch against the project's own origin."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript and Python source; no obfuscation detected."
-      },
-      {
-        "id": "install",
-        "summary": "No dependencies and no install-time scripts; prepack/postpack only run when publishing."
+        "summary": "Startup now reads the host model list through the Paseo SDK after toolchain initialization."
       }
     ],
     "capabilities": [

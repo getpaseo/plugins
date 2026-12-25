@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-15T12:03:52Z",
   "submittedBy": "Shangshui0302",
   "publishedAt": "2026-12-15T12:03:52Z",
-  "reviewedAt": "2026-12-15T12:03:52Z",
+  "reviewedAt": "2026-12-25T08:05:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5763",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7258",
     "platforms": [
       "desktop",
       "web"
@@ -29,19 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit de5a457 is the head of the author's main branch, and the tree was read at that exact commit."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "There is no install or build step, package-lock.json is present, and every dependency is a development dependency or host-provided."
-      },
-      {
-        "id": "network",
-        "summary": "The server code makes no HTTP requests, so no data leaves the daemon host."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected, all source is readable TypeScript."
+        "id": "behavior",
+        "summary": "Archive recovery requests go to the local Paseo daemon."
       }
     ],
     "capabilities": [
@@ -56,6 +48,11 @@
         "label": "Filesystem",
         "summary": "Checks whether a path exists and creates a missing directory only after the user confirms.",
         "details": "registerProject in server/projects.ts runs mkdir recursive only when createIfMissing is true, which the client sets after the confirmation dialog."
+      },
+      {
+        "id": "cap.archives",
+        "label": "Archived workspaces",
+        "summary": "Reads local project and workspace records and lets you restore archived workspaces."
       }
     ]
   }

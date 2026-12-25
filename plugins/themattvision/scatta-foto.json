@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/themattvision/paseo-scatta-foto.git",
-    "commit": "f15555611ab091d195b1d46e6860f17438953b2c"
+    "commit": "24f5acafd570640b6492c95431b1b89d85181ed2"
   },
   "repository": {
     "url": "https://github.com/themattvision/paseo-scatta-foto",
-    "commit": "f15555611ab091d195b1d46e6860f17438953b2c"
+    "commit": "24f5acafd570640b6492c95431b1b89d85181ed2"
   },
   "submittedBy": "themattvision",
   "submittedAt": "2026-12-24T20:01:57Z",
@@ -15,15 +15,26 @@
     "extras",
     "utils"
   ],
-  "reviewedAt": "2026-12-25T02:02:36Z",
+  "reviewedAt": "2026-12-25T10:05:08Z",
   "publishedAt": "2026-12-25T02:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7273",
     "platforms": [
       "web"
     ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and both plugin entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "Only the live preview is mirrored, so captured text stays readable."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.camera",
@@ -40,17 +51,6 @@
         "label": "Agent messages",
         "summary": "Send queues a message with the saved file path for the selected agent."
       }
-    ],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git pin, manifest and both entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No installation or build step is required."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7190"
+    ]
   }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "84a0e563ff93a2e292423a98f578cf760ee987bc",
-    "tag": "v0.3.1"
+    "commit": "c33d726001e7fa8aa90e303ca588c5aacfcd7bec",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "84a0e563ff93a2e292423a98f578cf760ee987bc"
+    "commit": "c33d726001e7fa8aa90e303ca588c5aacfcd7bec"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-12-24T12:03:37Z",
+  "reviewedAt": "2026-12-25T10:05:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7134",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7271",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the pinned Git tree and both plugin entry files."
       },
       {
-        "id": "installation",
-        "summary": "Requires no dependency installation or build."
+        "id": "behavior",
+        "summary": "The task screen opens saved agent defaults through Paseo settings."
       }
     ],
     "capabilities": [

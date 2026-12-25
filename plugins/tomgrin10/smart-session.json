@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-25T13:42:26Z",
+  "reviewedAt": "2026-12-25T14:04:20Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
@@ -36,16 +36,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published tarball against npm SHA-512 metadata."
+        "summary": "Verified the published package against the pinned npm SHA-512 digest."
       },
       {
-        "id": "installation",
-        "summary": "No plugin build command is declared."
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
       },
       {
         "id": "changes",
-        "summary": "Minor release: a session refused with \"Prompt is too long\" is compacted and its refused messages are sent again, plus a Hard limit setting; no new dependency or network access.",
-        "details": "Compared the previous and 3.11.0 tarballs: hooks/name-session.mjs, server/full.ts, server/hooklib/nested.mjs, server/hooklib/nested.d.mts and shared/full.ts are new, 29 files changed, none removed. server/full.ts reads the end of the failed session's timeline, queues one compaction (three an hour at most) and sends the refused messages again. The new SessionStart hook adds one line, and an unset of the plugin's own auto-compact switch, to the file Claude Code reads for a session's shell commands. New environment variable read: DISABLE_AUTO_COMPACT."
+        "summary": "After compaction the daemon resends refused messages to the same agent using stable message IDs."
       }
     ],
     "capabilities": [

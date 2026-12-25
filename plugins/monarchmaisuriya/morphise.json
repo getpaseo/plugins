@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-25T08:05:31Z",
+  "reviewedAt": "2026-12-25T10:05:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6372",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7265",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and both plugin entry files."
       },
       {
         "id": "behavior",
-        "summary": "Automatic artifact permission responses require both the Paseo server and a recognized artifact tool."
+        "summary": "The Activities view reads agent timeline pages to show work history and artifacts."
       }
     ],
     "capabilities": [
@@ -128,6 +128,11 @@
         "id": "cap.artifacts",
         "label": "Project artifacts",
         "summary": "Agents can save files to the project artifact store and you can enable automatic approval for those tools."
+      },
+      {
+        "id": "cap.timeline",
+        "label": "Activity history",
+        "summary": "The Activities view reads agent timeline pages to show work history and artifacts."
       }
     ]
   }

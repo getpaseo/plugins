@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-24T10:04:23Z",
+  "reviewedAt": "2026-12-25T10:05:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7115",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7262",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published tarball against npm SHA-512 metadata."
+        "summary": "Verified the npm tarball against its SHA-512 digest."
       },
       {
-        "id": "installation",
-        "summary": "No plugin build command is declared."
-      },
-      {
-        "id": "routine",
-        "summary": "Unanswered routine permissions time out with a denial."
+        "id": "behavior",
+        "summary": "Handoff notifications label delegated agents through the connected daemon."
       }
     ],
     "capabilities": [

@@ -16,7 +16,7 @@
   ],
   "submittedAt": "2026-12-19T17:58:20Z",
   "submittedBy": "plaonn",
-  "reviewedAt": "2026-12-23T02:39:12Z",
+  "reviewedAt": "2026-12-25T14:04:20Z",
   "publishedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
@@ -40,19 +40,19 @@
         "summary": "Stores usage measurements and card order on the host using hashed identifiers."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6484",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7293",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the pinned Git commit and both plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build step is required."
+        "summary": "No dependency installation or build is required."
       },
       {
-        "id": "scope",
-        "summary": "Runs the Paseo usage CLI regularly and requests a provider refresh when you press refresh."
+        "id": "changes",
+        "summary": "Poolside uses existing usage readings to distinguish measured five-hour consumption from estimated headroom."
       }
     ]
   }

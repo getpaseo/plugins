@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
-    "commit": "d5174d3d13eb38ca34e7a1101628d34e68958602",
-    "tag": "v0.6.1"
+    "commit": "e0dd05483390e8aa6447dc57c4cb0ded24fe5db6",
+    "tag": "v1.0.0"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-split-view",
-    "commit": "d5174d3d13eb38ca34e7a1101628d34e68958602"
+    "commit": "e0dd05483390e8aa6447dc57c4cb0ded24fe5db6"
   },
   "categories": [
     "utils",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-18T19:24:22Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-21T20:00:55Z",
-  "reviewedAt": "2026-12-24T14:03:38.200Z",
+  "reviewedAt": "2026-12-25T22:02:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7147",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7334",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +36,7 @@
       },
       {
         "id": "changes",
-        "summary": "The translation changes leave conversation access and local preferences unchanged."
+        "summary": "The picker and divider updates use existing client data and require no runtime dependencies."
       }
     ],
     "capabilities": [

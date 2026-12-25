@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-prompt-kit",
-    "version": "0.9.1",
-    "resolved": "https://registry.npmjs.org/paseo-prompt-kit/-/paseo-prompt-kit-0.9.1.tgz",
-    "integrity": "sha512-/DBVhJj4S6iFeGcVO3FvTH+kUfcv1w4C+616mLbao7S0hmCJCOvfj2X2gzRzXu7wEJz1fr/eUNqMq/0hXpgI9w=="
+    "version": "0.9.2",
+    "resolved": "https://registry.npmjs.org/paseo-prompt-kit/-/paseo-prompt-kit-0.9.2.tgz",
+    "integrity": "sha512-sKUMmD/2z0Jf1LEd/P7GWZkuZLOh6MEj8Mc0tCqEJ7hCi66ETHO+uKDLjtKOXr+wgbIiMyxqLybLHx9olco0MA=="
   },
   "repository": {
     "url": "https://github.com/hungcuong9125/paseo-prompt-kit"
@@ -16,58 +16,5 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "hungcuong9125",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-24T22:02:20Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7193",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both published tarballs match the pinned npm SHA-512 digests."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
-      },
-      {
-        "id": "changes",
-        "summary": "Checked composer rewrites, local history and completion notifications."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Provider commands",
-        "summary": "Runs the selected provider CLI to rewrite a draft."
-      },
-      {
-        "id": "cap.network",
-        "label": "Model requests",
-        "summary": "Sends the draft to your configured API with the selected credential in API mode."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "API keys",
-        "summary": "Reads configured keys from the daemon environment or secret storage."
-      },
-      {
-        "id": "cap.history",
-        "label": "Draft history",
-        "summary": "Keeps recent drafts and rewrites on your device for up to a week."
-      },
-      {
-        "id": "cap.notifications",
-        "label": "Notifications",
-        "summary": "Sends the agent title and rewrite status if no app acknowledges completion."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-25T12:24:19Z"
 }

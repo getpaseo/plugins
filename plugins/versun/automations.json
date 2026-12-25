@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-automations.git",
-    "commit": "d30598efd5cb72ee7ba57e454f52a8839044d052",
-    "tag": "v1.3.0"
+    "commit": "c34e6c62039c8649da8642de3527b3aa612a4135",
+    "tag": "v1.4.0"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-automations",
-    "commit": "d30598efd5cb72ee7ba57e454f52a8839044d052"
+    "commit": "c34e6c62039c8649da8642de3527b3aa612a4135"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-13T12:38:01Z",
   "submittedBy": "versun",
   "publishedAt": "2026-12-13T14:02:59Z",
-  "reviewedAt": "2026-12-23T04:52:29Z",
+  "reviewedAt": "2026-12-25T10:05:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6854",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7275",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted Git revision resolves to the pinned commit."
+        "summary": "Verified the pinned Git tree and both plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "Production dependencies use npm registry URLs and SHA-512 pins with lifecycle scripts disabled."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The reviewed TypeScript is readable."
+        "id": "behavior",
+        "summary": "Scheduled workspace cleanup uses normal archive safeguards without forcing deletion."
       }
     ],
     "capabilities": [

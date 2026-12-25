@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "6aeec1d47789609cbe0a6bb7aed936eb74b8862e",
-    "tag": "v0.212.0"
+    "commit": "5b10be5f8c457fc6653c35905e91130783f1cbe2",
+    "tag": "v0.218.7"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "6aeec1d47789609cbe0a6bb7aed936eb74b8862e"
+    "commit": "5b10be5f8c457fc6653c35905e91130783f1cbe2"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-25T14:05:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7265",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7291",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and both plugin entry files."
+        "summary": "Verified the pinned Git commit and both plugin entry files."
       },
       {
-        "id": "behavior",
-        "summary": "The Activities view reads agent timeline pages to show work history and artifacts."
+        "id": "dependencies",
+        "summary": "The npm build installs locked production packages with lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "Close out checks for local edits and other chats before offering worktree removal and recalculates the action on confirmation."
       }
     ],
     "capabilities": [
@@ -60,9 +64,8 @@
       },
       {
         "id": "cap.git",
-        "label": "Branch deletion",
-        "summary": "Deletes local Git branches you select and confirm in Branch cleanup; remote branches are never deleted.",
-        "details": "server/branches.ts removeBranches re-lists branches and refuses protected, current, worktree, tracked or changed branches before git branch -D."
+        "label": "Git cleanup",
+        "summary": "On confirmation, removes worktrees, deletes local branches or fast-forwards the main checkout."
       },
       {
         "id": "cap.agents",

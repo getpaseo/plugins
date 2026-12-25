@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-docs-plus.git",
-    "commit": "af778b46bf61351b00cebc2cfb47976d705d1435"
+    "commit": "1453793cb55e86a9bf1288b1c1db63be4649b031"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-docs-plus",
-    "commit": "af778b46bf61351b00cebc2cfb47976d705d1435"
+    "commit": "1453793cb55e86a9bf1288b1c1db63be4649b031"
   },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7211",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7299",
     "platforms": [
       "desktop",
       "web"
@@ -31,11 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The selected Git revision resolves to the pinned commit."
+        "summary": "Verified the pinned Git commit and both plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or installation step are required."
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "The overview and screenshots changed while the document readers stayed the same."
       }
     ],
     "capabilities": [
@@ -61,6 +65,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-25T02:02:36Z",
+  "reviewedAt": "2026-12-25T14:04:22Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

@@ -1,0 +1,54 @@
+{
+  "id": "cozooo/diffreplay",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/CoZooo/DiffReplay.git",
+    "pluginPath": "plugins/paseo",
+    "commit": "58e914b7390563bd78e62a73a5445b4ef21bb497"
+  },
+  "repository": {
+    "url": "https://github.com/CoZooo/DiffReplay",
+    "commit": "58e914b7390563bd78e62a73a5445b4ef21bb497"
+  },
+  "submittedBy": "CoZooo",
+  "categories": [
+    "git",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-25T09:40:19Z",
+  "publishedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-25T10:05:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7277",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and both plugin entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "Restore requires confirmation and separately checks index changes and untracked deletions."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local history",
+        "summary": "Stores workspace snapshots, prompts and tool results in local history and can restore selected changes."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git and bundled Python code and can configure CLI hooks or proxy local Antigravity sessions."
+      }
+    ]
+  }
+}

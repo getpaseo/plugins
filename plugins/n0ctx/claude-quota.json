@@ -9,12 +9,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/n0ctx/paseo-claude-quota.git",
-    "commit": "4427a6ba67bc1f2d53c41c5646563835a1111516",
-    "tag": "v0.0.1"
+    "commit": "3dbe4ce70249ccc3162605b26e2195646de7ce2c",
+    "tag": "v0.0.2"
   },
   "repository": {
     "url": "https://github.com/n0ctx/paseo-claude-quota",
-    "commit": "4427a6ba67bc1f2d53c41c5646563835a1111516"
+    "commit": "3dbe4ce70249ccc3162605b26e2195646de7ce2c"
   },
   "review": {
     "status": "passed",
@@ -33,7 +33,7 @@
       {
         "id": "cap.accounts",
         "label": "Account data",
-        "summary": "Reads account and provider settings and shares locally saved quota and email with connected Paseo clients."
+        "summary": "Reads account and provider settings and combines saved quota readings for matching accounts across hosts in the connected app."
       },
       {
         "id": "cap.settings",
@@ -41,22 +41,18 @@
         "summary": "Turning off built-in collection adds a setting sources flag to the host Claude command."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7305",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7320",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the Git pin, manifest and both plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or install step."
-      },
-      {
-        "id": "changes",
-        "summary": "The embedded relay matches the readable relay source."
+        "summary": "No dependency installation is required."
       }
     ]
   },
   "publishedAt": "2026-12-25T16:03:43Z",
-  "reviewedAt": "2026-12-25T16:03:43Z"
+  "reviewedAt": "2026-12-25T18:02:39Z"
 }

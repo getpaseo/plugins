@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asherlc/paseo-plugins.git",
-    "commit": "be621621468ef66a03cdf76b466f2133077395d9",
+    "commit": "b40ddb72ddbf926bb2c96625074cfc0d952f3c69",
     "pluginPath": "plugins/cheapskate"
   },
   "repository": {
     "url": "https://github.com/Asherlc/paseo-plugins",
-    "commit": "be621621468ef66a03cdf76b466f2133077395d9"
+    "commit": "b40ddb72ddbf926bb2c96625074cfc0d952f3c69"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-18T00:31:02Z",
   "submittedBy": "Asherlc",
   "publishedAt": "2026-11-18T01:00:49Z",
-  "reviewedAt": "2026-12-25T18:02:39Z",
+  "reviewedAt": "2026-12-25T20:02:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7322",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7324",
     "platforms": [
       "desktop",
       "web",
@@ -43,7 +43,7 @@
       {
         "id": "cap.model",
         "label": "Model routing",
-        "summary": "Routes turns across configured provider accounts.",
+        "summary": "Routes prompts, follow-up instructions and attachments through your configured fallback providers.",
         "details": "server/provider.ts stops ordinary failure retries after tool activity and treats overload failover as opt-in."
       },
       {

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/antigravitly.git",
-    "commit": "b6ba4d652ec4468f8cefd0dceb0d10f4fc28be44"
+    "commit": "2f454cc2e6bac9e2aa47027b7dbf87462b4a0f82",
+    "tag": "v1.0.13"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/antigravitly",
-    "commit": "b6ba4d652ec4468f8cefd0dceb0d10f4fc28be44"
+    "commit": "2f454cc2e6bac9e2aa47027b7dbf87462b4a0f82"
   },
   "categories": [
     "providers",
@@ -53,7 +54,7 @@
         "summary": "Can download and run installers for selected tools after confirmation."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7140",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7219",
     "passed": [
       {
         "id": "integrity",
@@ -61,10 +62,10 @@
       },
       {
         "id": "installation",
-        "summary": "Uses locked npm dependencies with lifecycle scripts disabled."
+        "summary": "The locked npm build omits development dependencies and disables lifecycle scripts."
       }
     ]
   },
   "publishedAt": "2026-12-24T00:06:35Z",
-  "reviewedAt": "2026-12-24T12:03:45Z"
+  "reviewedAt": "2026-12-25T02:02:36Z"
 }

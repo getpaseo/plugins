@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/tahaahiskali/paseo-multi-host-chat.git",
-    "commit": "7b931841d80e034d97f7581410f1afe10245c58f",
-    "tag": "v1.3.1"
+    "commit": "fbcd6a0076a30740b49524f9c96e468ce8fdbd53",
+    "tag": "v1.3.2"
   },
   "repository": {
     "url": "https://github.com/tahaahiskali/paseo-multi-host-chat",
-    "commit": "7b931841d80e034d97f7581410f1afe10245c58f"
+    "commit": "fbcd6a0076a30740b49524f9c96e468ce8fdbd53"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T16:07:29Z",
   "submittedBy": "tahaahiskali",
   "publishedAt": "2026-12-14T16:07:29Z",
-  "reviewedAt": "2026-12-24T12:03:30Z",
+  "reviewedAt": "2026-12-25T10:05:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7130",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7269",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the pinned Git tree and both plugin entry files."
       },
       {
-        "id": "installation",
-        "summary": "Requires no dependency installation or build."
+        "id": "behavior",
+        "summary": "The board updates its browser title while visible."
       }
     ],
     "capabilities": [

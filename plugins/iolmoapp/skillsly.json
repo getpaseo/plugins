@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/skillsly.git",
-    "commit": "58879a0d1512fbb7b3b1a2e3bba2cc8d5dc8a0a8",
-    "tag": "v1.3.0"
+    "commit": "1fe796b755d7ec0b0f674584ec9bda45d68fb5ff",
+    "tag": "v1.3.1"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/skillsly",
-    "commit": "58879a0d1512fbb7b3b1a2e3bba2cc8d5dc8a0a8"
+    "commit": "1fe796b755d7ec0b0f674584ec9bda45d68fb5ff"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-16T00:02:27Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T00:02:27Z",
-  "reviewedAt": "2026-12-24T18:03:11Z",
+  "reviewedAt": "2026-12-25T02:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7171",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7220",
     "platforms": [
       "desktop",
       "web",
@@ -37,10 +37,6 @@
       {
         "id": "dependencies",
         "summary": "The manifest requests no dependency installation or build command."
-      },
-      {
-        "id": "changes",
-        "summary": "Adds Gemini skill links and builds a separate folder of enabled skills for each session."
       }
     ],
     "capabilities": [

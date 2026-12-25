@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwpride/paseo-portal.git",
-    "commit": "968c6c3bd7a6954b9eede5cd42e9c425d7b20a90",
-    "tag": "v0.4.0"
+    "commit": "4992c79ab45898b6c2c23bb60c152a5ab727a048",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/zwpride/paseo-portal",
-    "commit": "968c6c3bd7a6954b9eede5cd42e9c425d7b20a90"
+    "commit": "4992c79ab45898b6c2c23bb60c152a5ab727a048"
   },
   "categories": [
     "workspaces",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-12-23T17:10:53Z",
   "submittedBy": "zwpride",
   "publishedAt": "2026-12-23T18:03:42Z",
-  "reviewedAt": "2026-12-23T18:03:42Z",
+  "reviewedAt": "2026-12-25T12:02:20Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -38,9 +38,14 @@
         "id": "cap.filesystem",
         "label": "Local files",
         "summary": "Serves selected static files and saves forwarding settings on the host."
+      },
+      {
+        "id": "cap.install",
+        "label": "Peer installation",
+        "summary": "When you select Install or Upgrade, Portal transfers its bundled plugin and runs the Paseo installer through the selected host’s terminal."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6974",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7279",
     "platforms": [
       "desktop",
       "web",

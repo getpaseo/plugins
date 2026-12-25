@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "52fb25cd45b904aa65eb533c94d33cd16bb7b88c",
-    "tag": "v0.2.4"
+    "commit": "d8980df7204d74e66968874e31ea85fb7bdebb64",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "52fb25cd45b904aa65eb533c94d33cd16bb7b88c"
+    "commit": "d8980df7204d74e66968874e31ea85fb7bdebb64"
   },
   "categories": [
     "sidebar"
@@ -28,11 +28,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the submitted Git tag, commit and entry files."
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies or install step."
       },
       {
         "id": "changes",
-        "summary": "The new screenshots and translations describe existing sidebar controls without changing workspace access."
+        "summary": "Nested sessions use existing workspace data and navigation."
       }
     ],
     "capabilities": [
@@ -46,10 +50,15 @@
         "id": "cap.settings",
         "label": "Device preferences",
         "summary": "Stores sidebar preferences on this device and shares host colors and icons with other client plugins."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent navigation",
+        "summary": "Shows nested agents and opens selected conversations across connected hosts."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7148"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7309"
   },
-  "reviewedAt": "2026-12-24T14:03:48.205Z",
+  "reviewedAt": "2026-12-25T16:03:14Z",
   "publishedAt": "2026-12-23T20:02:32Z"
 }

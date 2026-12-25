@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/themattvision/paseo-scatta-foto.git",
-    "commit": "24f5acafd570640b6492c95431b1b89d85181ed2"
+    "commit": "11cfe2ddc5d224c930df28c63dc07445edbeb796"
   },
   "repository": {
     "url": "https://github.com/themattvision/paseo-scatta-foto",
-    "commit": "24f5acafd570640b6492c95431b1b89d85181ed2"
+    "commit": "11cfe2ddc5d224c930df28c63dc07445edbeb796"
   },
   "submittedBy": "themattvision",
   "submittedAt": "2026-12-24T20:01:57Z",
@@ -15,12 +15,12 @@
     "extras",
     "utils"
   ],
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-25T12:02:21Z",
   "publishedAt": "2026-12-25T02:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7273",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7281",
     "platforms": [
       "web"
     ],
@@ -32,7 +32,7 @@
       },
       {
         "id": "behavior",
-        "summary": "Only the live preview is mirrored, so captured text stays readable."
+        "summary": "Verified that the English and Italian name changes leave capture and upload code unchanged."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "7b3b2e420f575932afdfe3dec2cfc3fd28cfb825",
-    "tag": "v0.11.1"
+    "commit": "12a0e261aa627f320c37e976f744ae398654bde8",
+    "tag": "v0.11.3"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "7b3b2e420f575932afdfe3dec2cfc3fd28cfb825"
+    "commit": "12a0e261aa627f320c37e976f744ae398654bde8"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-24T18:03:29Z",
+  "reviewedAt": "2026-12-25T08:05:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7178",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7251",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry points."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "The locked npm install disables lifecycle scripts."
+        "id": "behavior",
+        "summary": "Bot imports discard the source host profile and show the private skills before confirmation."
       }
     ],
     "capabilities": [
@@ -92,6 +92,11 @@
         "id": "cap.chat-shortcuts",
         "label": "Chat shortcuts",
         "summary": "Sends the visible composer draft and its attachments when you choose a shortcut."
+      },
+      {
+        "id": "cap.bot-transfer",
+        "label": "Bot files",
+        "summary": "Exports selected bot data to local files and imports it after confirmation, with imported MCP servers and events disabled."
       }
     ]
   }

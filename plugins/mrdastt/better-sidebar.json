@@ -3,23 +3,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/better-sidebar.git",
-    "commit": "86facc8bbed6f8f78e8d49ba528ce73e483ecac6"
+    "commit": "398e76f709ca0731dcfc3cea565823622b43cf37"
   },
   "repository": {
     "url": "https://github.com/mrdastt/better-sidebar",
-    "commit": "86facc8bbed6f8f78e8d49ba528ce73e483ecac6"
+    "commit": "398e76f709ca0731dcfc3cea565823622b43cf37"
   },
   "categories": [
     "sidebar"
   ],
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
-  "reviewedAt": "2026-12-24T06:03:21Z",
   "publishedAt": "2026-12-23T04:58:36Z",
+  "reviewedAt": "2026-12-25T08:05:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7076",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7255",
     "platforms": [
       "desktop",
       "web",
@@ -33,8 +33,8 @@
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "Uses locked npm dependencies with install scripts disabled."
+        "id": "behavior",
+        "summary": "Mobile shortcuts and pin retries now retain the correct item for each callback."
       }
     ],
     "capabilities": [

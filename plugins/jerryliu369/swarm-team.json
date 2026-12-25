@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JerryLiu369/paseo-swarm-team.git",
-    "commit": "4851524933c5ef1def496d3881e8600b68b39979",
-    "tag": "v0.2.3"
+    "commit": "b3af43aa76d7429cf43689420863717b969b4876",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/JerryLiu369/paseo-swarm-team",
-    "commit": "4851524933c5ef1def496d3881e8600b68b39979"
+    "commit": "b3af43aa76d7429cf43689420863717b969b4876"
   },
   "categories": [
     "orchestration"
@@ -39,7 +39,7 @@
         "summary": "Saves team boards on the host and reads local Antigravity transcripts and images for the panel."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7177",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7246",
     "passed": [
       {
         "id": "integrity",
@@ -51,5 +51,5 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-24T18:03:25Z"
+  "reviewedAt": "2026-12-25T06:03:50Z"
 }

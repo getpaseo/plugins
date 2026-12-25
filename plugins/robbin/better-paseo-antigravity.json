@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/robbin/paseo-antigravity.git",
-    "commit": "aec97e55925d5e037ba3b5db4b5a137af3c76dc5",
-    "tag": "v0.16.1"
+    "commit": "0ac6271cbbafd6667e7975554fb9a8294be0ddf1",
+    "tag": "v0.18.0"
   },
   "repository": {
     "url": "https://github.com/robbin/paseo-antigravity",
-    "commit": "aec97e55925d5e037ba3b5db4b5a137af3c76dc5"
+    "commit": "0ac6271cbbafd6667e7975554fb9a8294be0ddf1"
   },
   "categories": [
     "providers"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-24T04:07:40Z",
   "submittedBy": "robbin",
   "publishedAt": "2026-11-24T04:07:40Z",
-  "reviewedAt": "2026-12-23T04:33:20Z",
+  "reviewedAt": "2026-12-25T04:05:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6801",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7236",
     "notes": [],
     "passed": [
       {
@@ -62,6 +62,11 @@
         "label": "Paseo provider config",
         "summary": "Reads the Paseo config file to find your custom Antigravity provider profiles.",
         "details": "server/provider-config.ts reads config.json under PASEO_HOME once at startup and keeps only the ids of enabled agents.providers entries named better-paseo-antigravity-*; nothing else from the file is used or sent."
+      },
+      {
+        "id": "cap.activity",
+        "label": "Activity monitoring",
+        "summary": "Optional monitoring reads local subagent transcripts for the Swarm Board."
       }
     ],
     "platforms": [

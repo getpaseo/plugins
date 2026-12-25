@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-docs-plus.git",
-    "commit": "9bd09ef0d0d578e5ec412531fb9a6721e4161527"
+    "commit": "af778b46bf61351b00cebc2cfb47976d705d1435"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-docs-plus",
-    "commit": "9bd09ef0d0d578e5ec412531fb9a6721e4161527"
+    "commit": "af778b46bf61351b00cebc2cfb47976d705d1435"
   },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7114",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7211",
     "platforms": [
       "desktop",
       "web"
@@ -25,7 +25,7 @@
     "notes": [
       {
         "id": "parser",
-        "summary": "The bundled parser was compared byte for byte with the published binary. Its internals were not audited."
+        "summary": "The document engines include compressed JavaScript and WebAssembly whose internals were only partially inspected."
       }
     ],
     "passed": [
@@ -36,20 +36,31 @@
       {
         "id": "dependencies",
         "summary": "No production dependencies or installation step are required."
-      },
-      {
-        "id": "changes",
-        "summary": "The bundled Hangul parser matches the WebAssembly binary in @rhwp/core 0.9.3."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.document-access",
-        "label": "Document access",
-        "summary": "Reads selected local documents and renders their contents as pages."
+        "id": "cap.documents",
+        "label": "Local documents",
+        "summary": "Reads documents, saves text edits and images, and caches recognized text on the daemon host."
+      },
+      {
+        "id": "cap.network",
+        "label": "Linked images",
+        "summary": "The host can fetch HTTPS images linked from Markdown unless disabled in settings."
+      },
+      {
+        "id": "cap.ocr",
+        "label": "Text recognition",
+        "summary": "Runs a fixed script through macOS osascript for local text recognition and uses bundled Tesseract elsewhere."
+      },
+      {
+        "id": "cap.engines",
+        "label": "Document viewers",
+        "summary": "Loads and executes bundled libraries to display and edit files."
       }
     ]
   },
-  "reviewedAt": "2026-12-24T10:02:54Z",
+  "reviewedAt": "2026-12-25T02:02:36Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

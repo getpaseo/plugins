@@ -1,14 +1,14 @@
 {
   "id": "cozooo/diffreplay",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/CoZooo/DiffReplay.git",
-    "pluginPath": "plugins/paseo",
-    "commit": "58e914b7390563bd78e62a73a5445b4ef21bb497"
+    "kind": "npm",
+    "package": "diffreplay-paseo",
+    "version": "1.0.1",
+    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.0.1.tgz",
+    "integrity": "sha512-qUuBtFWIkD4xm+Xi2zQOkaGVSwJkMVG4CtaaNn2o84o8Hc745jpxNcM3y5U++EL8VRdo07IzGK1Y3B6m/lnWdA=="
   },
   "repository": {
-    "url": "https://github.com/CoZooo/DiffReplay",
-    "commit": "58e914b7390563bd78e62a73a5445b4ef21bb497"
+    "url": "https://github.com/CoZooo/DiffReplay"
   },
   "submittedBy": "CoZooo",
   "categories": [
@@ -18,11 +18,11 @@
   ],
   "submittedAt": "2026-12-25T09:40:19Z",
   "publishedAt": "2026-12-25T10:05:08Z",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-25T14:04:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7277",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7290",
     "platforms": [
       "desktop",
       "web"
@@ -31,11 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and both plugin entry files."
+        "summary": "Verified the published package against the pinned npm SHA-512 digest."
       },
       {
-        "id": "behavior",
-        "summary": "Restore requires confirmation and separately checks index changes and untracked deletions."
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Capture setup checks for existing CLI plugins and manual hooks before writing local configuration under a setup lock."
       }
     ],
     "capabilities": [

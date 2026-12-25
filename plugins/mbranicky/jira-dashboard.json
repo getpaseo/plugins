@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-jira-sprint-workspace",
-    "version": "2.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-2.1.0.tgz",
-    "integrity": "sha512-xZVuRPx+k6WNu2exPkWH1+TLNLY/ByJiky723roEt+ZKTX52ZrUMtA61rA+R5ucI76lf3W5Y6yJMLhDeGmIIEw=="
+    "version": "2.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-2.2.0.tgz",
+    "integrity": "sha512-RnApoCYEdzfcD7qpXWMhdubn6diDDvDTWBILDdQikRnSWo12g9FcF0k9LTh3ei9CuSQGmmKlhuxp9KiyiT+PnQ=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/jira-dashboard",
-    "commit": "385a07e34aaa5985d9694a9a7628336ed8d5f84c"
+    "commit": "312e60dfdf736e10affaee5d464cd5e9c3308659"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-06T21:43:59Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-11-06T22:01:47Z",
-  "reviewedAt": "2026-12-23T03:08:45Z",
+  "reviewedAt": "2026-12-25T22:04:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6574",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7337",
     "platforms": [
       "desktop",
       "web",
@@ -39,13 +39,17 @@
       {
         "id": "obfuscation",
         "summary": "The reviewed source is readable."
+      },
+      {
+        "id": "changes",
+        "summary": "Dependency installation skips lifecycle scripts and preparation records the keyring location."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "Jira and Atlassian",
-        "summary": "Reads the selected Jira Cloud account and sends the changes you submit, including worklogs and bulk edits.",
+        "summary": "Reads Jira issues and submits changes you request, including sprint moves, issue creation, links and edits.",
         "details": "Connects to the configured *.atlassian.net site, api.atlassian.com and mcp.atlassian.com; MCP and Teamwork Graph writes stay off until Allow Jira changes is enabled."
       },
       {
@@ -69,6 +73,11 @@
         "id": "cap.daemon",
         "label": "Local daemon",
         "summary": "Uses the local owner socket or the older daemon credential to manage workspaces."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Agent notifications",
+        "summary": "Can send generic alerts for linked agents when you enable them."
       }
     ]
   }

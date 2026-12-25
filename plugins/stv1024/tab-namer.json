@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-tab-namer",
-    "version": "0.5.1",
-    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.5.1.tgz",
-    "integrity": "sha512-YctvFkJMfMbrkvoiUIEmerXwHc4zy6Cr+CVAtEjr2eVhN4+knyIpawqGMp1PFD8q0OVuDo9z6BKnStyWAs9oCg=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.6.0.tgz",
+    "integrity": "sha512-ofJi1a16/NapfYPZYgM6Xc3dHWC9Zir04FryRS7C85D+bKH3aGl2Gd0JbWJgxN9X/F7Wm9YiXO+Ndigr1CLhAg=="
   },
   "repository": {
     "url": "https://github.com/stv1024/paseo-tab-namer",
-    "commit": "c46d65706a68094df057b207409ec0f77a50d0dc"
+    "commit": "b4a7c2c870160cd78f73b442147a17f2d0196487"
   },
   "categories": [
     "workspaces"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-10-28T13:00:59Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:00:59Z",
-  "reviewedAt": "2026-12-23T14:04:02Z",
+  "reviewedAt": "2026-12-24T22:05:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6941",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7198",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +36,7 @@
       },
       {
         "id": "changes",
-        "summary": "The rename helper previews conversation context and reads the temporary agent timeline for name suggestions."
+        "summary": "Checked language templates, conversation selection and temporary agent checks."
       }
     ],
     "capabilities": [

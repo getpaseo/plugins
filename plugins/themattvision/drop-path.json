@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/themattvision/paseo-drop-path.git",
-    "commit": "4a3606dd010d7526f07ed58a92669961ae9bd5ed",
-    "tag": "v1.1.1"
+    "commit": "16dec640e3ce07ad20f5379c04656bbef8bd58b2",
+    "tag": "v1.1.2"
   },
   "repository": {
     "url": "https://github.com/themattvision/paseo-drop-path",
-    "commit": "4a3606dd010d7526f07ed58a92669961ae9bd5ed"
+    "commit": "16dec640e3ce07ad20f5379c04656bbef8bd58b2"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-12T01:31:04Z",
   "submittedBy": "themattvision",
   "publishedAt": "2026-11-12T01:31:04Z",
-  "reviewedAt": "2026-12-24T20:02:20Z",
+  "reviewedAt": "2026-12-24T22:02:20Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -42,6 +42,6 @@
         "summary": "Browser drops send names, sizes and dates to connected daemons for local metadata searches, including Spotlight via mdfind without a shell."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7182"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7192"
   }
 }

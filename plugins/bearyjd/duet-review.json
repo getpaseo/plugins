@@ -8,13 +8,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/bearyjd/duet-approvals.git",
-    "commit": "a2dd518cafd4a1056d41b38b9b9eded7fcc39b20"
+    "commit": "0cda11b4f367e91f9e7ec20a946b9c5412ef5c56"
   },
   "repository": {
     "url": "https://github.com/bearyjd/duet-approvals",
-    "commit": "a2dd518cafd4a1056d41b38b9b9eded7fcc39b20"
+    "commit": "0cda11b4f367e91f9e7ec20a946b9c5412ef5c56"
   },
-  "reviewedAt": "2026-12-23T03:28:49Z",
+  "reviewedAt": "2026-12-24T20:04:06Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -23,7 +23,7 @@
       "desktop",
       "web"
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6619",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7186",
     "passed": [
       {
         "id": "integrity",
@@ -42,12 +42,12 @@
       {
         "id": "cap.filesystem",
         "label": "Local requests",
-        "summary": "Reads pending Duet proposals and writes decisions and an audit log."
+        "summary": "Reads Duet requests and records decisions and turn outcomes for agents across the host."
       },
       {
         "id": "cap.agents",
         "label": "Agent prompts",
-        "summary": "After approval, sends the reviewed prompt to an agent or creates a Claude Sonnet agent."
+        "summary": "Approval can reopen a closed agent to queue a prompt or create a Claude Sonnet agent."
       }
     ]
   },

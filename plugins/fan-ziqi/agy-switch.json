@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fan-ziqi/agy-switch.git",
-    "commit": "55ee24fe26c1fdf3e32626382bf99d558473aea6"
+    "commit": "a253aa5e6e57ed5dd1dfe7d9f3c05d22cb45dd1d"
   },
   "repository": {
     "url": "https://github.com/fan-ziqi/agy-switch",
-    "commit": "55ee24fe26c1fdf3e32626382bf99d558473aea6"
+    "commit": "a253aa5e6e57ed5dd1dfe7d9f3c05d22cb45dd1d"
   },
   "categories": [
     "providers"
@@ -16,19 +16,6 @@
   "submittedBy": "fan-ziqi",
   "publishedAt": "2026-12-25T04:06:49Z",
   "reviewedAt": "2026-12-25T08:05:30Z",
-  "listing": {
-    "name": "Antigravity Account Manager",
-    "media": [
-      "https://raw.githubusercontent.com/fan-ziqi/agy-switch/main/assets/screenshot-en.png"
-    ],
-    "translations": {
-      "zh-CN": {
-        "media": [
-          "https://raw.githubusercontent.com/fan-ziqi/agy-switch/main/assets/screenshot-zh-CN.png"
-        ]
-      }
-    }
-  },
   "review": {
     "status": "passed",
     "score": 4,

@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-13T20:01:05Z",
   "submittedBy": "haoyuqi",
   "publishedAt": "2026-12-13T20:01:05Z",
-  "reviewedAt": "2026-12-24T16:02:19Z",
+  "reviewedAt": "2026-12-25T10:05:07Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7159",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7261",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git tag, pinned commit and both plugin entry files."
+        "summary": "Verified the pinned Git tree and both plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Notification taps open event details and starting a conversation still requires confirmation."
+        "id": "behavior",
+        "summary": "PDF previews render stored attachments locally in a PDFium worker."
       }
     ],
     "capabilities": [

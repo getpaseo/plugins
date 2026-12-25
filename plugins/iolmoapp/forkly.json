@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "314d0bf0425e5ad3056be6c8a24a5ee0b2e6198a",
-    "tag": "v1.5.6"
+    "commit": "119e587a51912e8d60fc07535080c4bdc706bacf",
+    "tag": "v1.5.7"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "314d0bf0425e5ad3056be6c8a24a5ee0b2e6198a"
+    "commit": "119e587a51912e8d60fc07535080c4bdc706bacf"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-24T18:03:16Z",
+  "reviewedAt": "2026-12-25T04:03:34Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7173",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7226",
     "platforms": [
       "desktop",
       "web",
@@ -103,7 +103,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Login status",
-        "summary": "Checks the local Antigravity CLI login and reads Antigravitly account files to match the email to a display label."
+        "summary": "Checks the local Antigravity CLI login and reads Antigravitly account files to display emails in account order."
       }
     ]
   }

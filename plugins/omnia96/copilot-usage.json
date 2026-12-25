@@ -1,0 +1,48 @@
+{
+  "id": "omnia96/copilot-usage",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "omnia96",
+  "submittedAt": "2026-12-25T05:08:25Z",
+  "publishedAt": "2026-12-25T06:03:50Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/omnia96/paseo-copilot-usage.git",
+    "commit": "6f61ebc0895c5f182d94c08aefa5108d5eed4d1a"
+  },
+  "repository": {
+    "url": "https://github.com/omnia96/paseo-copilot-usage",
+    "commit": "6f61ebc0895c5f182d94c08aefa5108d5eed4d1a"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "GitHub CLI",
+        "summary": "Runs gh on the daemon host to read your GitHub account and Copilot balances."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7250"
+  },
+  "reviewedAt": "2026-12-25T06:03:50Z"
+}

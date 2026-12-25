@@ -1,0 +1,57 @@
+{
+  "id": "jg1995/neuralwatt-usage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JG1995/paseo-neuralwatt-usage.git",
+    "commit": "41091fc2225346d28e727dd8d4eaeb957d1ddaf8",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/JG1995/paseo-neuralwatt-usage",
+    "commit": "41091fc2225346d28e727dd8d4eaeb957d1ddaf8"
+  },
+  "categories": [
+    "providers",
+    "sidebar",
+    "utils"
+  ],
+  "submittedBy": "JG1995",
+  "submittedAt": "2026-12-25T21:14:24Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git tag, pinned commit and server entry."
+      },
+      {
+        "id": "changes",
+        "summary": "The usage source makes read-only quota requests without an installation step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Neuralwatt API key",
+        "summary": "Reads your Neuralwatt key from Pi credentials or the daemon environment."
+      },
+      {
+        "id": "cap.network",
+        "label": "Usage requests",
+        "summary": "Sends the key to the Neuralwatt quota endpoint or the API address configured in Pi.",
+        "details": "server/usage.ts accepts HTTP and HTTPS baseUrl overrides in extensions/neuralwatt.json."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7330"
+  },
+  "reviewedAt": "2026-12-25T22:02:47Z",
+  "publishedAt": "2026-12-25T22:02:47Z"
+}

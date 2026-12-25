@@ -3,26 +3,27 @@
   "artifact": {
     "kind": "npm",
     "package": "diffreplay-paseo",
-    "version": "1.0.1",
-    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.0.1.tgz",
-    "integrity": "sha512-qUuBtFWIkD4xm+Xi2zQOkaGVSwJkMVG4CtaaNn2o84o8Hc745jpxNcM3y5U++EL8VRdo07IzGK1Y3B6m/lnWdA=="
+    "version": "1.0.3",
+    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.0.3.tgz",
+    "integrity": "sha512-Gtmz5xd8C4T//M4tt0jZsFJMdCeF5KXdU9tmdchfOJ32hGzCL6DbDRL93FwQT5tp3OemqqvFJFMxdeB0exyGbQ=="
   },
   "repository": {
-    "url": "https://github.com/CoZooo/DiffReplay"
+    "url": "https://github.com/CoZooo/DiffReplay/tree/HEAD/plugins/paseo",
+    "commit": "080cc8d6c0cca5cdef44c179771fe757196c6f43"
   },
-  "submittedBy": "CoZooo",
   "categories": [
     "git",
     "workspaces",
     "utils"
   ],
   "submittedAt": "2026-12-25T09:40:19Z",
+  "submittedBy": "CoZooo",
   "publishedAt": "2026-12-25T10:05:08Z",
-  "reviewedAt": "2026-12-25T14:04:32Z",
+  "reviewedAt": "2026-12-25T22:04:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7290",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7336",
     "platforms": [
       "desktop",
       "web"
@@ -39,7 +40,7 @@
       },
       {
         "id": "changes",
-        "summary": "Capture setup checks for existing CLI plugins and manual hooks before writing local configuration under a setup lock."
+        "summary": "Capture setup checks installed plugins through bounded local CLI calls."
       }
     ],
     "capabilities": [
@@ -51,7 +52,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs Git and bundled Python code and can configure CLI hooks or proxy local Antigravity sessions."
+        "summary": "Runs Git, Python and local CLI discovery and can configure capture hooks or proxy Antigravity sessions."
       }
     ]
   }

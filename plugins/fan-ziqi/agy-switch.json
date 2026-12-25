@@ -15,8 +15,50 @@
   "submittedAt": "2026-12-25T03:31:52Z",
   "submittedBy": "fan-ziqi",
   "publishedAt": "2026-12-25T04:06:49Z",
-  "reviewedAt": "2026-12-25T04:06:49Z",
+  "reviewedAt": "2026-12-25T08:05:30Z",
   "listing": {
-    "name": "Antigravity Account Manager"
+    "name": "Antigravity Account Manager",
+    "media": [
+      "https://raw.githubusercontent.com/fan-ziqi/agy-switch/main/assets/screenshot-en.png"
+    ],
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/fan-ziqi/agy-switch/main/assets/screenshot-zh-CN.png"
+        ]
+      }
+    }
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7234",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "Account operations call local tools with separate arguments."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Antigravity accounts",
+        "summary": "Reads saved accounts and changes the active keyring credential when switching manually or automatically."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Python for keyring access and local commands for quota checks and agent reloads."
+      }
+    ]
   }
 }

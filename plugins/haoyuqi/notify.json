@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-13T20:01:05Z",
   "submittedBy": "haoyuqi",
   "publishedAt": "2026-12-13T20:01:05Z",
-  "reviewedAt": "2026-12-25T10:05:07Z",
+  "reviewedAt": "2026-12-25T18:02:39Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7261",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7313",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and both plugin entry files."
+        "summary": "Verified the Git pin, manifest and both plugin entry files."
       },
       {
-        "id": "behavior",
-        "summary": "PDF previews render stored attachments locally in a PDFium worker."
+        "id": "dependencies",
+        "summary": "The build uses locked npm packages with lifecycle scripts disabled."
       }
     ],
     "capabilities": [

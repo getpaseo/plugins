@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-24T18:03:29Z",
+  "reviewedAt": "2026-12-25T04:04:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7178",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7230",
     "platforms": [
       "desktop",
       "web",
@@ -92,6 +92,11 @@
         "id": "cap.chat-shortcuts",
         "label": "Chat shortcuts",
         "summary": "Sends the visible composer draft and its attachments when you choose a shortcut."
+      },
+      {
+        "id": "cap.bot-transfer",
+        "label": "Bot files",
+        "summary": "Exports selected bot data to local files and imports it after confirmation, with imported MCP servers and events disabled."
       }
     ]
   }

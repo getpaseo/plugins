@@ -1,50 +1,58 @@
 {
   "id": "letmypeoplegosurfing/files-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/letmypeoplegosurfing/paseo-files-plus.git",
+    "commit": "86794fc36320c888df1c67e6f280c3e7d02a9bfd"
+  },
+  "repository": {
+    "url": "https://github.com/letmypeoplegosurfing/paseo-files-plus",
+    "commit": "86794fc36320c888df1c67e6f280c3e7d02a9bfd"
+  },
   "categories": [
     "workspaces"
   ],
   "submittedAt": "2026-12-24T07:26:32Z",
   "submittedBy": "letmypeoplegosurfing",
-  "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/letmypeoplegosurfing/paseo-files-plus.git",
-    "commit": "b3e8aca1fd3462d605b0d42c7e01c80c74949651"
-  },
-  "repository": {
-    "url": "https://github.com/letmypeoplegosurfing/paseo-files-plus",
-    "commit": "b3e8aca1fd3462d605b0d42c7e01c80c74949651"
-  },
+  "publishedAt": "2026-12-24T08:03:27Z",
+  "reviewedAt": "2026-12-25T00:01:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7119",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7202",
     "platforms": [
       "desktop",
-      "web"
+      "web",
+      "ios",
+      "android"
     ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The selected Git revision resolves to the pinned commit."
+        "summary": "The Git pin matches the submitted commit."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or installation step are required."
-      },
-      {
-        "id": "changes",
-        "summary": "File actions use workspace paths and Git receives argument arrays for repository queries."
+        "summary": "No runtime dependency installation or build is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.workspace-files",
-        "label": "Workspace files",
-        "summary": "Browses linked folders, checks Git status and lets you create, move and delete files."
+        "label": "File management",
+        "summary": "Searches, transfers, changes and deletes files, including inside linked folders outside the project."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses Git for status and macOS utilities for Finder drops, clipboard and trash."
+      },
+      {
+        "id": "cap.network",
+        "label": "File transfers",
+        "summary": "Uses Paseo connections and single-use local download links for drag and drop."
       }
     ]
-  },
-  "reviewedAt": "2026-12-24T10:03:20Z",
-  "publishedAt": "2026-12-24T08:03:27Z"
+  }
 }

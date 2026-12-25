@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "1da64e5cb4c6ab948e29ff9365b18d7227f33206",
-    "tag": "v0.191.0"
+    "commit": "95bfb2e8900ec08c536e328b09fcd2a0cf86f075",
+    "tag": "v0.209.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "1da64e5cb4c6ab948e29ff9365b18d7227f33206"
+    "commit": "95bfb2e8900ec08c536e328b09fcd2a0cf86f075"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-17T16:25:00Z",
+  "reviewedAt": "2026-12-25T08:05:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6198",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6372",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins commit 1da64e5 and tag v0.191.0 resolves to it."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "The lockfile differs from v0.189.0 only in the version string; no dependency changes."
-      },
-      {
-        "id": "changes",
-        "summary": "Compared with v0.189.0: a Repositories page in the independent-project menu, and add/remove now also update open task folders with local git commands.",
-        "details": "client/independent-members-menu.tsx and sidebar-view.tsx (UI over existing RPCs); server/independent-projects.ts addToTasks/removeFromTasks run git branch, clone --local, fetch from the task clone, status and rm of the task member folder recorded in the plugin's own task files; removal is refused when git status shows uncommitted changes. No new network destination, dependency or privilege."
+        "id": "behavior",
+        "summary": "Automatic artifact permission responses require both the Paseo server and a recognized artifact tool."
       }
     ],
     "capabilities": [
@@ -128,6 +123,11 @@
         "label": "Claude Artifacts (off by default)",
         "summary": "When you turn on its setting, Claude agents start with Claude Code's claude.ai Artifacts tools, which publish what the agent creates to claude.ai under your signed-in account.",
         "details": "server/claude-artifacts.ts adds CLAUDE_CODE_ARTIFACT=1 to the env of agents whose provider id starts with claude in an agent.open.before hook, only while the host setting claude-artifacts.enabled is true. It never overwrites an existing value and skips history opens. Morphise itself sends nothing; the connection is Claude Code's own."
+      },
+      {
+        "id": "cap.artifacts",
+        "label": "Project artifacts",
+        "summary": "Agents can save files to the project artifact store and you can enable automatic approval for those tools."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/mcpsly.git",
-    "commit": "24878ac825a8683e88176b16a7dbfe31ae2f668e",
-    "tag": "v1.6.1"
+    "commit": "9fa84295d64ce614cc2e1fb9acba968c53e2c5d5",
+    "tag": "v1.6.3"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/mcpsly",
-    "commit": "24878ac825a8683e88176b16a7dbfe31ae2f668e"
+    "commit": "9fa84295d64ce614cc2e1fb9acba968c53e2c5d5"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-14T16:07:40Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-14T16:07:40Z",
-  "reviewedAt": "2026-12-24T18:03:23Z",
+  "reviewedAt": "2026-12-25T02:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7175",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7221",
     "platforms": [
       "desktop",
       "web",
@@ -37,10 +37,6 @@
       {
         "id": "dependencies",
         "summary": "The manifest requests no dependency installation or build command."
-      },
-      {
-        "id": "changes",
-        "summary": "Writes the selected MCP server configuration for Gemini sessions and reads the global configuration for defaults."
       }
     ],
     "capabilities": [

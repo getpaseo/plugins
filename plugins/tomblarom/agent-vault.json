@@ -1,0 +1,58 @@
+{
+  "submittedAt": "2026-12-26T18:23:35Z",
+  "submittedBy": "Tomblarom",
+  "id": "tomblarom/agent-vault",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Tomblarom/paseo-agent-vault.git",
+    "commit": "b3b8fbd96a2caf29c6b32155939757992e2c61d5",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/Tomblarom/paseo-agent-vault",
+    "commit": "b3b8fbd96a2caf29c6b32155939757992e2c61d5"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "reviewedAt": "2026-12-26T20:02:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7475",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and client and server entries."
+      },
+      {
+        "id": "installation",
+        "summary": "Installs locked npm dependencies with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Vault and proxy",
+        "summary": "Sends session credentials to the configured Vault and proxy and returns approved HTTPS and MCP results to agents."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Session storage",
+        "summary": "Keeps session tokens in a local journal readable by processes running as the same user."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Linux isolation",
+        "summary": "Optionally uses Bubblewrap to hide the journal from new workspace processes."
+      }
+    ]
+  }
+}

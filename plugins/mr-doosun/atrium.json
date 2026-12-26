@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "d94d5c4ac3a55250a2548aa339ec73b0243fb035",
-    "tag": "v0.50.0"
+    "commit": "e05adb4feba48d78093c55ca5535df2ca2676cf5",
+    "tag": "v0.50.1"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "d94d5c4ac3a55250a2548aa339ec73b0243fb035"
+    "commit": "e05adb4feba48d78093c55ca5535df2ca2676cf5"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-26T04:04:58Z",
+  "reviewedAt": "2026-12-26T08:07:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7359",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7389",
     "platforms": [
       "desktop",
       "web",
@@ -114,6 +114,12 @@
         "id": "cap.background",
         "label": "Background tasks",
         "summary": "Lists background work and stops the task you confirm."
+      },
+      {
+        "id": "cap.drafts",
+        "label": "Team drafts",
+        "summary": "Keeps up to 20 unsent team drafts on this device for up to 30 days.",
+        "details": "Uses browser storage or device settings for team text and identifiers. Attached images stay in memory."
       }
     ]
   }

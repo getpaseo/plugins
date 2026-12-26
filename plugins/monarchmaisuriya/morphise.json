@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-26T08:03:45Z",
+  "reviewedAt": "2026-12-26T12:04:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7380",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7391",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry files."
+        "summary": "Verified the Git commit and plugin entry points."
       },
       {
-        "id": "installation",
-        "summary": "Checked preparation commands and dependency requirements."
+        "id": "dependencies",
+        "summary": "Checked the locked dependencies and preparation commands."
       }
     ],
     "capabilities": [
@@ -142,6 +142,11 @@
         "id": "cap.preview",
         "label": "Preview preferences",
         "summary": "Can save selected preview controls on the device and restore them to the page."
+      },
+      {
+        "id": "cap.installer-review",
+        "label": "Installer review",
+        "summary": "Reads local installer metadata and can compare files and check package signatures during cleanup review."
       }
     ]
   }

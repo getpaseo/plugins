@@ -1,0 +1,60 @@
+{
+  "id": "lyhu/toolkit",
+  "submittedBy": "lyhu",
+  "submittedAt": "2026-12-19T14:39:58Z",
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "publishedAt": "2026-12-26T16:04:45Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lyhu/paseo-plugin-toolkit.git",
+    "commit": "b0c8c9caf01f6d464624fd3d60ba03a93e6f8ca8"
+  },
+  "repository": {
+    "url": "https://github.com/lyhu/paseo-plugin-toolkit",
+    "commit": "b0c8c9caf01f6d464624fd3d60ba03a93e6f8ca8"
+  },
+  "reviewedAt": "2026-12-26T16:04:45Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Connected hosts",
+        "summary": "Reads sessions and manages workspaces and agents on selected hosts."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Connects to configured MCP servers and Composio with account credentials."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts configured MCP commands and uses the Codex app server for history management."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6474"
+  }
+}

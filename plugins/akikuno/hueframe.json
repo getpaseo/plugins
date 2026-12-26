@@ -18,5 +18,32 @@
   "submittedAt": "2026-12-23T02:53:28Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:53:28Z",
-  "reviewedAt": "2026-12-26T10:49:55Z"
+  "reviewedAt": "2026-12-26T14:04:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7416",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
+      },
+      {
+        "id": "changes",
+        "summary": "The update changes listing images and leaves the workspace color code intact."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Window colors",
+        "summary": "Shares workspace colors through host settings and caches them in each browser."
+      }
+    ]
+  }
 }

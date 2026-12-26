@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "49fc0ca605f233397dc25f75cf0e3e60c6b63b0d",
+    "commit": "9c7f92a98630ee1ffab0d8f12d4213337bc02111",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "49fc0ca605f233397dc25f75cf0e3e60c6b63b0d"
+    "commit": "9c7f92a98630ee1ffab0d8f12d4213337bc02111"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-26T12:04:50Z",
+  "reviewedAt": "2026-12-26T16:04:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7406",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7450",
     "platforms": [
       "desktop",
       "web",

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "c33d726001e7fa8aa90e303ca588c5aacfcd7bec",
-    "tag": "v0.4.0"
+    "commit": "c9aad751584b5849726927adefacc5133aafafd2",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "c33d726001e7fa8aa90e303ca588c5aacfcd7bec"
+    "commit": "c9aad751584b5849726927adefacc5133aafafd2"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-26T14:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7271",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7420",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and both plugin entry files."
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
       },
       {
-        "id": "behavior",
-        "summary": "The task screen opens saved agent defaults through Paseo settings."
+        "id": "changes",
+        "summary": "Current branch mode reads project branches with Git and shares their names with the configured agent provider."
       }
     ],
     "capabilities": [
@@ -52,6 +52,11 @@
         "label": "Workspaces",
         "summary": "Prepares Local or Worktree workspaces for the selected projects.",
         "details": "Worktrees are created only for Git projects when you choose Worktree."
+      },
+      {
+        "id": "cap.branches",
+        "label": "Branch names",
+        "summary": "Current branch mode reads project branches with Git and shares their names with the configured agent provider."
       }
     ]
   }

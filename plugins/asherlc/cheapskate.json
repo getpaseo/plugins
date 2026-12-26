@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asherlc/paseo-plugins.git",
-    "commit": "b40ddb72ddbf926bb2c96625074cfc0d952f3c69",
+    "commit": "27f84d16be4483a1176e2713504c1b898751fdc4",
     "pluginPath": "plugins/cheapskate"
   },
   "repository": {
     "url": "https://github.com/Asherlc/paseo-plugins",
-    "commit": "b40ddb72ddbf926bb2c96625074cfc0d952f3c69"
+    "commit": "27f84d16be4483a1176e2713504c1b898751fdc4"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-18T00:31:02Z",
   "submittedBy": "Asherlc",
   "publishedAt": "2026-11-18T01:00:49Z",
-  "reviewedAt": "2026-12-25T20:02:08Z",
+  "reviewedAt": "2026-12-26T04:03:51Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7324",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7357",
     "platforms": [
       "desktop",
       "web",
@@ -37,6 +37,10 @@
       {
         "id": "dependencies",
         "summary": "No dependency installation is required."
+      },
+      {
+        "id": "routing",
+        "summary": "Checked how rate limit errors trigger the configured fallback chain."
       }
     ],
     "capabilities": [

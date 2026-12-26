@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "4b7fda0dea97004a30c01b0f3b68181323e7c5f1",
-    "tag": "v0.21.0"
+    "commit": "c742d89d8ee110cce0d20456ec15c904d2142bc6",
+    "tag": "v0.22.1"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "4b7fda0dea97004a30c01b0f3b68181323e7c5f1"
+    "commit": "c742d89d8ee110cce0d20456ec15c904d2142bc6"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
-  "reviewedAt": "2026-12-19T22:01:32Z",
+  "reviewedAt": "2026-12-26T20:02:58Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6328",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7481",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.21.0 matches the reviewed Git commit."
+        "summary": "Verified the pinned Git tree and client and server entries."
       },
       {
-        "id": "dependencies",
-        "summary": "Only development dependencies are declared and no install or build step is requested."
-      },
-      {
-        "id": "changes",
-        "summary": "Connected host operations check the destination server identity."
+        "id": "installation",
+        "summary": "No installation or build command is declared."
       }
     ],
     "capabilities": [
@@ -55,8 +51,7 @@
       {
         "id": "cap.daemon",
         "label": "Connected hosts",
-        "summary": "Uses Paseo connections for chat activity, schedule information and archive undo, and checks Live Browser activity before bulk archiving.",
-        "details": "server/core/local-daemon.ts uses host-provided modules and checks online hosts and server IDs. server/live-workspaces.ts requests browser.active_workspaces. server/archive-undo.ts checks undo support."
+        "summary": "Uses Paseo connections for chat activity, schedules and archive undo, including local daemon sockets and named pipes."
       },
       {
         "id": "cap.subprocesses",

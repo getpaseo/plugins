@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-13T20:01:05Z",
   "submittedBy": "haoyuqi",
   "publishedAt": "2026-12-13T20:01:05Z",
-  "reviewedAt": "2026-12-25T18:02:39Z",
+  "reviewedAt": "2026-12-26T16:04:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7313",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7452",
     "platforms": [
       "desktop",
       "web",
@@ -56,6 +56,11 @@
         "label": "Local HTTP listener",
         "summary": "Listens on 127.0.0.1:6766 by default, or a private IP you configure, and accepts notifications only with a valid per-caller bearer token.",
         "details": "server/submit-server.ts and server/listen-address.ts accept only loopback, RFC 1918, CGNAT or IPv6 ULA addresses and reject wildcards and public IPs; server/auth.ts compares SHA-256 digests of tokens in constant time and applies per-caller policies."
+      },
+      {
+        "id": "cap.attachments",
+        "label": "Attachment processing",
+        "summary": "Decodes incoming images in a worker and previews PDFs locally."
       }
     ]
   }

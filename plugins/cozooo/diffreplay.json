@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "diffreplay-paseo",
-    "version": "1.0.3",
-    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.0.3.tgz",
-    "integrity": "sha512-Gtmz5xd8C4T//M4tt0jZsFJMdCeF5KXdU9tmdchfOJ32hGzCL6DbDRL93FwQT5tp3OemqqvFJFMxdeB0exyGbQ=="
+    "version": "1.1.1",
+    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.1.1.tgz",
+    "integrity": "sha512-7zhvMqoF/QmMtOQfDaIgR6s12+cYDTkEd1Xwqj07LJTdNzH5AgHBWxoKdb50Wxri5jx3ix6/4Wj6cbFurM+koQ=="
   },
   "repository": {
     "url": "https://github.com/CoZooo/DiffReplay/tree/HEAD/plugins/paseo",
-    "commit": "080cc8d6c0cca5cdef44c179771fe757196c6f43"
+    "commit": "bf137189479629b1290980d8b21b208d68c4e173"
   },
   "categories": [
     "git",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-25T09:40:19Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-25T10:05:08Z",
-  "reviewedAt": "2026-12-25T22:04:49Z",
+  "reviewedAt": "2026-12-26T14:04:02Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7336",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7427",
     "platforms": [
       "desktop",
       "web"
@@ -32,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published package against the pinned npm SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
       },
       {
         "id": "changes",
-        "summary": "Capture setup checks installed plugins through bounded local CLI calls."
+        "summary": "Exposes local history tools to agents through MCP with separate read-only and write modes."
       }
     ],
     "capabilities": [
@@ -53,6 +49,11 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs Git, Python and local CLI discovery and can configure capture hooks or proxy Antigravity sessions."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent history tools",
+        "summary": "Exposes local history tools to agents through MCP with separate read-only and write modes."
       }
     ]
   }

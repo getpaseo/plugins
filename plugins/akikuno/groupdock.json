@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-groupdock",
-    "version": "0.3.0",
-    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.3.0.tgz",
-    "integrity": "sha512-aDlHHFx0hsiYpHL74Jtdw4ps4ZPufz/uY2Sv/EbPXR4NsaUdL2/ASRttTxLvnWFXQq/E4m3lsuWtiZI2JuUHFA=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.6.0.tgz",
+    "integrity": "sha512-9/toutVy4vKN/WK703xT92UjpMKSMiinvkaMVN5qbsRz0t2lTkaRLi7j0RfY4s1UmZLpe47jTSwFMfIIoypVUw=="
   },
   "repository": {
     "url": "https://github.com/akikuno/paseo-groupdock",
-    "commit": "913fab413c5ae76523905fb13d03a24f187ef4a8"
+    "commit": "6f529b08dc71d0684c8813dca0911444829e4a19"
   },
   "categories": [
     "sidebar"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-25T22:02:51Z",
+  "reviewedAt": "2026-12-26T14:04:01Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -31,15 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published package against the pinned npm SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
       },
       {
         "id": "changes",
-        "summary": "Workspace pins and labels use Paseo workspace actions."
+        "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
       }
     ],
     "capabilities": [
@@ -52,8 +48,13 @@
         "id": "cap.workspaces",
         "label": "Workspace actions",
         "summary": "Lets you pin and label workspaces, organize projects, and create or archive workspaces."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Scheduled tasks",
+        "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7335"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7423"
   }
 }

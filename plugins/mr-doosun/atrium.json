@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "8c31d11e5dfafba4f7b0d1732cb0e394faaf247c",
-    "tag": "v0.49.0"
+    "commit": "d94d5c4ac3a55250a2548aa339ec73b0243fb035",
+    "tag": "v0.50.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "8c31d11e5dfafba4f7b0d1732cb0e394faaf247c"
+    "commit": "d94d5c4ac3a55250a2548aa339ec73b0243fb035"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-24T16:02:20Z",
+  "reviewedAt": "2026-12-26T04:04:58Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7161",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7359",
     "platforms": [
       "desktop",
       "web",
@@ -38,7 +38,7 @@
       },
       {
         "id": "changes",
-        "summary": "Each Create team action opens a separate draft without changing server access."
+        "summary": "Cleanup rechecks folder identity and activity before deletion."
       }
     ],
     "capabilities": [
@@ -103,6 +103,17 @@
         "id": "cap.remote-teams",
         "label": "Connected hosts",
         "summary": "Starts, messages and stops team sessions on registered hosts and reads completed replies for team calls."
+      },
+      {
+        "id": "cap.temp",
+        "label": "Team temporary files",
+        "summary": "Creates private temporary folders and deletes them after team closure when process and Git checks pass.",
+        "details": "Uses lsof, ps and Git in server/team/temp-inspect.ts."
+      },
+      {
+        "id": "cap.background",
+        "label": "Background tasks",
+        "summary": "Lists background work and stops the task you confirm."
       }
     ]
   }

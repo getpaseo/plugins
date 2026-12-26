@@ -1,0 +1,56 @@
+{
+  "id": "wlecki/better-better-paseo",
+  "submittedBy": "wlecki",
+  "submittedAt": "2026-12-26T11:50:08Z",
+  "publishedAt": "2026-12-26T14:04:03Z",
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/better-better-paseo-only-the-board.git",
+    "commit": "7e13feda177e2d687302ec7e54bade830b22d7fa",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/better-better-paseo-only-the-board",
+    "commit": "7e13feda177e2d687302ec7e54bade830b22d7fa"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.tasks",
+        "label": "Task board",
+        "summary": "Reads agent timelines and local session files and uses the Paseo CLI and Codex service for task actions and subagent details."
+      },
+      {
+        "id": "cap.actions",
+        "label": "Task controls",
+        "summary": "Can answer permission requests, stop agents and restore archived workspaces from the board."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7431",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "Reads agent timelines and local session files and uses the Paseo CLI and Codex service for task actions and subagent details."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-26T14:04:03Z"
+}

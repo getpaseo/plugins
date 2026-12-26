@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-progress",
-    "version": "1.23.0",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.23.0.tgz",
-    "integrity": "sha512-bizDMyFCOMBV3bsr9t5s7dtOHIfLRyGF+Nw2W44NLpBqGRn52XYeX4VPWuWHrEDIU/DKI5ZeBFZGICXYTtqHsg=="
+    "version": "1.24.0",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-progress/-/paseo-progress-1.24.0.tgz",
+    "integrity": "sha512-4sihI8rWenVCtL3W686qPkLt1fbExCWASA+6nm/yCysIWucrAe+aLKTx0SDAJSFYe7fI7NuK069ZE3f+8GF+jw=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/progress"
@@ -16,11 +16,14 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-23T02:27:50Z",
+  "reviewedAt": "2026-12-26T14:04:03Z",
+  "listing": {
+    "description": "Track ticket progress, current activity and blockers in each workspace from the progress file your agents update."
+  },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6458",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7429",
     "platforms": [
       "desktop",
       "web",
@@ -31,15 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The published tarball matches the pinned npm SHA-512 digest."
+        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
       },
       {
-        "id": "dependencies",
-        "summary": "The manifest requires no dependency installation or build command."
-      },
-      {
-        "id": "scope",
-        "summary": "Traditional Chinese localization and language settings changed without changing the server or command code."
+        "id": "changes",
+        "summary": "Dashboard queries now group ticket progress and show blockers using the existing local progress data."
       }
     ],
     "capabilities": [

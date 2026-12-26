@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/antigravitly.git",
-    "commit": "a56be7c2a9a79d74c33cf5611d3b1fb7fec2c2e7",
-    "tag": "v1.0.14"
+    "commit": "9697828518e92350d5588b52a391b5aca2b4ce29",
+    "tag": "v1.0.15"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/antigravitly",
-    "commit": "a56be7c2a9a79d74c33cf5611d3b1fb7fec2c2e7"
+    "commit": "9697828518e92350d5588b52a391b5aca2b4ce29"
   },
   "categories": [
     "providers",
@@ -52,20 +52,25 @@
         "id": "cap.install",
         "label": "CLI installation",
         "summary": "Can download and run installers for selected tools after confirmation."
+      },
+      {
+        "id": "cap.usage",
+        "label": "Host usage display",
+        "summary": "Wraps the host React renderer to update Antigravity usage displays and caches the CLI account email locally."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7227",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7422",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
       },
       {
-        "id": "installation",
-        "summary": "The locked npm build omits development dependencies and disables lifecycle scripts."
+        "id": "changes",
+        "summary": "Wraps the host React renderer to update Antigravity usage displays and caches the CLI account email locally."
       }
     ]
   },
   "publishedAt": "2026-12-24T00:06:35Z",
-  "reviewedAt": "2026-12-25T04:04:05Z"
+  "reviewedAt": "2026-12-26T14:04:01Z"
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "6e6022af35eab89c62dbbd3018cd21938ff35cc8",
-    "tag": "v0.15.0"
+    "commit": "cc7ea0f149a68cc09672bc7bb379aca69e33f693",
+    "tag": "v0.16.0"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "6e6022af35eab89c62dbbd3018cd21938ff35cc8"
+    "commit": "cc7ea0f149a68cc09672bc7bb379aca69e33f693"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-26T06:06:14Z",
+  "reviewedAt": "2026-12-26T08:03:53Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7371",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7384",
     "platforms": [
       "desktop",
       "web",
@@ -97,7 +97,7 @@
       {
         "id": "cap.swarm",
         "label": "Temporary concurrency",
-        "summary": "Swarm mode can raise the limit to 128 agents per role and relax limits on costly models."
+        "summary": "Swarm mode can temporarily switch role providers and share a concurrency limit across a commander’s agents."
       }
     ]
   }

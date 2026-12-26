@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "5fdf98268c62b3c67c50a13897c488d3373aa4f6"
+    "commit": "d1d3ee39acfcd34f8c0c7d312542a65deb0afe42",
+    "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "5fdf98268c62b3c67c50a13897c488d3373aa4f6"
+    "commit": "d1d3ee39acfcd34f8c0c7d312542a65deb0afe42"
   },
   "categories": [
     "orchestration",
@@ -17,10 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-26T00:01:12Z",
+  "reviewedAt": "2026-12-26T02:02:48Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7343",
     "platforms": [
       "desktop",
       "web",
@@ -28,6 +30,16 @@
       "android"
     ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step or runtime npm dependencies are required."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.health",
@@ -48,17 +60,11 @@
         "id": "cap.sessions",
         "label": "Session management",
         "summary": "Creates voice sessions and can permanently delete expired chats when configured."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7339",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the pinned Git commit and both entry files."
       },
       {
-        "id": "behavior",
-        "summary": "Checked speech routing, health tool access and idle session cleanup."
+        "id": "cap.phone-sync",
+        "label": "Phone sync",
+        "summary": "Synchronizes ring settings and tap actions with the paired Android app."
       }
     ]
   }

@@ -8,20 +8,46 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/LeaWron/paseo-plugin-sync.git",
-    "commit": "842a88f746eb252f2f2a2e964eb45bf99b593d78"
+    "commit": "edfdb50348e10bd9d417b5c97e65b0993332fd55"
   },
   "repository": {
     "url": "https://github.com/LeaWron/paseo-plugin-sync",
-    "commit": "842a88f746eb252f2f2a2e964eb45bf99b593d78"
+    "commit": "edfdb50348e10bd9d417b5c97e65b0993332fd55"
   },
   "publishedAt": "2026-12-26T06:06:33Z",
-  "reviewedAt": "2026-12-26T06:06:33Z",
+  "reviewedAt": "2026-12-26T16:04:38Z",
   "listing": {
-    "description": "Compare installed marketplace plugins across Paseo hosts and install missing ones on Windows or from a local JSON list.",
-    "translations": {
-      "zh-CN": {
-        "description": "通过 Connected Hosts 向 Windows 补齐官方市场插件，支持本机 JSON 导入。"
+    "media": [
+      "https://raw.githubusercontent.com/LeaWron/paseo-plugin-sync/edfdb50348e10bd9d417b5c97e65b0993332fd55/docs/plugin-sync-en.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
       }
-    }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Plugin installation",
+        "summary": "Runs Paseo CLI commands locally or through PowerShell on a selected Windows host to compare plugins and install selected missing entries."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7373"
   }
 }

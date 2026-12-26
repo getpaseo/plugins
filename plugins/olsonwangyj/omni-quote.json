@@ -1,0 +1,53 @@
+{
+  "id": "olsonwangyj/omni-quote",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "olsonwangyj",
+  "submittedAt": "2026-12-26T16:45:48Z",
+  "repository": {
+    "url": "https://github.com/olsonwangyj/paseo-omni-quote",
+    "commit": "8fb7ab52ee0a642342e6b9f44406957fcec676c33b6e0a8e090cdf1f111d5415"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/olsonwangyj/paseo-omni-quote.git",
+    "commit": "8fb7ab52ee0a642342e6b9f44406957fcec676c33b6e0a8e090cdf1f111d5415"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.selection",
+        "label": "Selected text",
+        "summary": "Reads selected chat, terminal and file text for quoting or copying to the clipboard."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent messages",
+        "summary": "Sends quotes and conversation context to the selected agent when you submit a message or start a side chat."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and root entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7466"
+  },
+  "reviewedAt": "2026-12-26T18:02:50Z"
+}

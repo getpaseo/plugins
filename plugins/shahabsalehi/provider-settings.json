@@ -9,13 +9,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/shahabsalehi/paseo-runtime-provider-settings.git",
-    "commit": "ed3ba9e21246e7a6fc93a659a806007440eacba6"
+    "commit": "8133ff9dccf0a789485b2fb7558410efb7fa19c4"
   },
   "repository": {
     "url": "https://github.com/shahabsalehi/paseo-runtime-provider-settings",
-    "commit": "ed3ba9e21246e7a6fc93a659a806007440eacba6"
+    "commit": "8133ff9dccf0a789485b2fb7558410efb7fa19c4"
   },
-  "reviewedAt": "2026-12-26T16:04:31Z",
+  "reviewedAt": "2026-12-26T22:02:20Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -51,8 +51,13 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Checks runtime versions and queries OMP defaults in a temporary directory."
+      },
+      {
+        "id": "cap.runtime-customizations",
+        "label": "Runtime customizations",
+        "summary": "Customization edits use the local file preview and save workflow."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7451"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7488"
   }
 }

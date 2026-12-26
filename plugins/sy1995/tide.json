@@ -1,0 +1,54 @@
+{
+  "id": "sy1995/tide",
+  "submittedBy": "sy1995",
+  "submittedAt": "2026-12-26T02:02:48Z",
+  "publishedAt": "2026-12-26T02:02:48Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/sy1995/paseo-tide.git",
+    "commit": "c97bce1c4c6f03159d161344f1f0933d2fc4cfa2"
+  },
+  "repository": {
+    "url": "https://github.com/sy1995/paseo-tide",
+    "commit": "c97bce1c4c6f03159d161344f1f0933d2fc4cfa2"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "reviewedAt": "2026-12-26T02:02:48Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7349",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step or runtime npm dependencies are required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.connected-hosts",
+        "label": "Connected hosts",
+        "summary": "Reads conversation and workspace metadata across hosts and saves pins and reminders on the plugin host."
+      },
+      {
+        "id": "cap.title-changes",
+        "label": "Title changes",
+        "summary": "Can rename workspaces and, when enabled by the administrator, send conversation excerpts through Codex and rename chats via the Paseo CLI."
+      }
+    ]
+  }
+}

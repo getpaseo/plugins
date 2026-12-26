@@ -1,0 +1,59 @@
+{
+  "id": "kogekiplay/model-pulse",
+  "submittedBy": "kogekiplay",
+  "submittedAt": "2026-12-26T05:40:40Z",
+  "categories": [
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kogekiplay/paseo-model-pulse.git",
+    "commit": "bf5732edb114dea6ec85f6f6fd2fcbba59a20753",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/kogekiplay/paseo-model-pulse",
+    "commit": "bf5732edb114dea6ec85f6f6fd2fcbba59a20753"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7377",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "Checked preparation commands and dependency requirements."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sampling",
+        "label": "Provider sessions",
+        "summary": "Runs three background samples on the selected host, which may incur provider charges."
+      },
+      {
+        "id": "cap.runtime",
+        "label": "Optional scoring software",
+        "summary": "Checks npm metadata periodically and downloads the locked fingerprint engine after confirmation."
+      },
+      {
+        "id": "cap.history",
+        "label": "Local results",
+        "summary": "Stores scoring history on the host."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-26T06:06:19Z",
+  "reviewedAt": "2026-12-26T06:06:19Z"
+}

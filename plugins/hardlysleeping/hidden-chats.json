@@ -1,0 +1,52 @@
+{
+  "id": "hardlysleeping/hidden-chats",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hardlysleeping/paseo-hidden-chats.git",
+    "commit": "e0d863a9d651f1107feaab8a8a49e8c6917e1933"
+  },
+  "repository": {
+    "url": "https://github.com/hardlysleeping/paseo-hidden-chats",
+    "commit": "e0d863a9d651f1107feaab8a8a49e8c6917e1933"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-26T06:11:00Z",
+  "submittedBy": "hardlysleeping",
+  "publishedAt": "2026-12-26T08:03:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sidebar",
+        "label": "Sidebar filtering",
+        "summary": "Changes the sidebar menu and filters workspace rows on desktop and web."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Visibility settings",
+        "summary": "Writes a hidden flag to workspace metadata and stores an optional PIN in plain text in host settings."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7382"
+  },
+  "reviewedAt": "2026-12-26T08:03:50Z"
+}

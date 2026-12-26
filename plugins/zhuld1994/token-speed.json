@@ -1,0 +1,50 @@
+{
+  "id": "zhuld1994/token-speed",
+  "submittedBy": "ZhuLD1994",
+  "submittedAt": "2026-12-26T04:09:13Z",
+  "categories": [
+    "utils",
+    "extras"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ZhuLD1994/paseo-token-speed.git",
+    "commit": "120e6b29b17797eaa809019473ea8cf302f4b005",
+    "tag": "v1.0.1"
+  },
+  "repository": {
+    "url": "https://github.com/ZhuLD1994/paseo-token-speed",
+    "commit": "120e6b29b17797eaa809019473ea8cf302f4b005"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7364",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "Checked preparation commands and dependency requirements."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.usage",
+        "label": "Session statistics",
+        "summary": "Reads turn usage and saves timing and token history on the host."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-26T06:04:28Z",
+  "reviewedAt": "2026-12-26T06:04:28Z"
+}

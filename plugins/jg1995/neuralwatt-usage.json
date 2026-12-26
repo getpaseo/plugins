@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JG1995/paseo-neuralwatt-usage.git",
-    "commit": "41091fc2225346d28e727dd8d4eaeb957d1ddaf8",
-    "tag": "v0.1.0"
+    "commit": "303506f5d6a0355400a721817ec13a9e364c50bb",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/JG1995/paseo-neuralwatt-usage",
-    "commit": "41091fc2225346d28e727dd8d4eaeb957d1ddaf8"
+    "commit": "303506f5d6a0355400a721817ec13a9e364c50bb"
   },
   "categories": [
     "providers",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git tag, pinned commit and server entry."
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "The usage source makes read-only quota requests without an installation step."
+        "summary": "The new icon leaves Neuralwatt credential lookup and quota requests unchanged."
       }
     ],
     "capabilities": [
@@ -50,8 +50,8 @@
         "details": "server/usage.ts accepts HTTP and HTTPS baseUrl overrides in extensions/neuralwatt.json."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7330"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7418"
   },
-  "reviewedAt": "2026-12-25T22:02:47Z",
+  "reviewedAt": "2026-12-26T14:04:00Z",
   "publishedAt": "2026-12-25T22:02:47Z"
 }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/themattvision/paseo-scatta-foto.git",
-    "commit": "f29f8dfae96f5c11226730f396d7f43a14422458"
+    "commit": "18684ae7784ba9530aa3b74d00d9c7b35bc19f5f"
   },
   "repository": {
     "url": "https://github.com/themattvision/paseo-scatta-foto",
-    "commit": "f29f8dfae96f5c11226730f396d7f43a14422458"
+    "commit": "18684ae7784ba9530aa3b74d00d9c7b35bc19f5f"
   },
   "submittedBy": "themattvision",
   "submittedAt": "2026-12-24T20:01:57Z",
@@ -15,12 +15,12 @@
     "extras",
     "utils"
   ],
-  "reviewedAt": "2026-12-26T02:02:48Z",
+  "reviewedAt": "2026-12-26T12:05:27Z",
   "publishedAt": "2026-12-25T02:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7347",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7397",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry files."
+        "summary": "Verified the Git commit and plugin entry points."
       },
       {
         "id": "dependencies",
-        "summary": "No install step or runtime npm dependencies are required."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -63,6 +63,11 @@
         "id": "cap.optional-relay",
         "label": "Optional relay",
         "summary": "Sends encrypted chunks to the configured HTTPS relay for background uploads and retrieves them with the stored relay secret."
+      },
+      {
+        "id": "cap.encrypted-transfers",
+        "label": "Encrypted transfers",
+        "summary": "Can transfer encrypted capture chunks through a configured relay."
       }
     ]
   }

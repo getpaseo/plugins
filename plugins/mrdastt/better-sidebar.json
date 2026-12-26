@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/better-sidebar.git",
-    "commit": "398e76f709ca0731dcfc3cea565823622b43cf37"
+    "commit": "97013970ae5bfad8ad5c17b1b332230fe078032f"
   },
   "repository": {
     "url": "https://github.com/mrdastt/better-sidebar",
-    "commit": "398e76f709ca0731dcfc3cea565823622b43cf37"
+    "commit": "97013970ae5bfad8ad5c17b1b332230fe078032f"
   },
   "categories": [
     "sidebar"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
   "publishedAt": "2026-12-23T04:58:36Z",
-  "reviewedAt": "2026-12-25T08:05:30Z",
+  "reviewedAt": "2026-12-26T00:01:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7255",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7341",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the pinned Git commit and both entry files."
       },
       {
         "id": "behavior",
-        "summary": "Mobile shortcuts and pin retries now retain the correct item for each callback."
+        "summary": "Verified the status line color setting and unchanged runtime dependencies."
       }
     ],
     "capabilities": [

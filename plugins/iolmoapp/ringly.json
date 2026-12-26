@@ -1,0 +1,65 @@
+{
+  "id": "iolmoapp/ringly",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/ringly.git",
+    "commit": "5fdf98268c62b3c67c50a13897c488d3373aa4f6"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/ringly",
+    "commit": "5fdf98268c62b3c67c50a13897c488d3373aa4f6"
+  },
+  "categories": [
+    "orchestration",
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-26T00:01:12Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-26T00:01:12Z",
+  "reviewedAt": "2026-12-26T00:01:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.health",
+        "label": "Health data",
+        "summary": "Stores ring measurements locally and shares summaries with the Ringly agent."
+      },
+      {
+        "id": "cap.speech",
+        "label": "Voice processing",
+        "summary": "Uses local speech models or sends audio and reply text to configured speech services."
+      },
+      {
+        "id": "cap.accounts",
+        "label": "Account discovery",
+        "summary": "Reads account metadata and calls local login tools to list email addresses."
+      },
+      {
+        "id": "cap.sessions",
+        "label": "Session management",
+        "summary": "Creates voice sessions and can permanently delete expired chats when configured."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7339",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and both entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "Checked speech routing, health tool access and idle session cleanup."
+      }
+    ]
+  }
+}

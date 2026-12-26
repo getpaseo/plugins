@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "e05adb4feba48d78093c55ca5535df2ca2676cf5",
-    "tag": "v0.50.1"
+    "commit": "4355d461df111ea7fd7025868d313e898b7a1b14",
+    "tag": "v0.52.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "e05adb4feba48d78093c55ca5535df2ca2676cf5"
+    "commit": "4355d461df111ea7fd7025868d313e898b7a1b14"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-26T08:07:29Z",
+  "reviewedAt": "2026-12-26T14:04:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7389",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7433",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git tag, pinned commit and both plugin entry files."
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "Cleanup rechecks folder identity and activity before deletion."
+        "summary": "Measures team folder sizes and asks agents to remove their own unused, reproducible build output."
       }
     ],
     "capabilities": [
@@ -120,6 +120,11 @@
         "label": "Team drafts",
         "summary": "Keeps up to 20 unsent team drafts on this device for up to 30 days.",
         "details": "Uses browser storage or device settings for team text and identifiers. Attached images stay in memory."
+      },
+      {
+        "id": "cap.disk",
+        "label": "Team storage",
+        "summary": "Measures team folder sizes and asks agents to remove their own unused, reproducible build output."
       }
     ]
   }

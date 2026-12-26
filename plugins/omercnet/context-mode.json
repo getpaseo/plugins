@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-context-mode",
-    "version": "5.2.2",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-context-mode/-/paseo-context-mode-5.2.2.tgz",
-    "integrity": "sha512-dhCRKJfNaMeRHqyQsOmWgwRKyRoZubZ2uALbOpJKiFTf7Z1BGBh43+b+SRaAoJw2z//r6nNGidy9A2XKD9OFBw=="
+    "version": "5.2.3",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-context-mode/-/paseo-context-mode-5.2.3.tgz",
+    "integrity": "sha512-FS6x15LQ5vLfCZAsmB6oNI0SYoFlVWowj0VZDCpdBBJw0x38xua5+0L+7Uv72NlteKWUuHV4QQ9RkBKfWtRTHQ=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/context-mode",
-    "commit": "19cd8b1e078c059729a5726d70bbd6c23c160054"
+    "commit": "5560ee690a9b2b6f0d8a2453cd2fdca63feb50ad"
   },
   "categories": [
     "providers",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-26",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-26",
-  "reviewedAt": "2026-12-24T14:03:59.871Z",
+  "reviewedAt": "2026-12-26T14:04:02Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/omercnet/paseo-plugins/10766d8374dd543ba36a66c2028c3ac3316c4633/context-mode/screenshot.png",
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7154",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7428",
     "notes": [
       {
         "id": "inspection-scope",
@@ -38,11 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
       },
       {
         "id": "changes",
-        "summary": "The shrinkwrap pins Context Mode 2.2.23 with matching npm integrity and the analytics reader recognizes database version 12."
+        "summary": "The shrinkwrap pins Context Mode 2.2.24 with matching npm integrity and the plugin runtime code is unchanged."
       }
     ],
     "capabilities": [

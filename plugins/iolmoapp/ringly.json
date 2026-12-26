@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "5558a8899570ca82943f2e546368141a42fca193",
+    "commit": "49fc0ca605f233397dc25f75cf0e3e60c6b63b0d",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "5558a8899570ca82943f2e546368141a42fca193"
+    "commit": "49fc0ca605f233397dc25f75cf0e3e60c6b63b0d"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-26T08:03:56Z",
+  "reviewedAt": "2026-12-26T12:04:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7386",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7406",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry files."
+        "summary": "Verified the Git commit and plugin entry points."
       },
       {
         "id": "dependencies",
-        "summary": "No install step or runtime npm dependencies are required."
+        "summary": "Checked the locked dependencies and preparation commands."
       }
     ],
     "capabilities": [
@@ -65,6 +65,11 @@
         "id": "cap.phone-sync",
         "label": "Phone sync",
         "summary": "Synchronizes ring settings and tap actions with the paired Android app."
+      },
+      {
+        "id": "cap.workspace-reuse",
+        "label": "Workspace reuse",
+        "summary": "Reads the local daemon configuration to find and reuse a Ringly workspace for voice sessions."
       }
     ]
   }

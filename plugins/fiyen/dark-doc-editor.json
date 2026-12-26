@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fiyen/paseo-dark-doc-editor.git",
-    "commit": "d8bb019138d41d91b3d83c03fe763d9b3fe189f8"
+    "commit": "dfdb4797cd97c7e9b51f66ee5a618b53028b0b8a",
+    "tag": "v2.0.0"
   },
   "repository": {
     "url": "https://github.com/fiyen/paseo-dark-doc-editor",
-    "commit": "d8bb019138d41d91b3d83c03fe763d9b3fe189f8"
+    "commit": "dfdb4797cd97c7e9b51f66ee5a618b53028b0b8a"
   },
   "submittedAt": "2026-12-24T01:41:47Z",
   "submittedBy": "fiyen",
@@ -47,7 +48,7 @@
         "summary": "Shares document content with the configured model through chat and agent tools."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7047",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7447",
     "passed": [
       {
         "id": "integrity",
@@ -59,6 +60,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-24T04:02:35Z",
+  "reviewedAt": "2026-12-26T16:04:28Z",
   "publishedAt": "2026-12-24T04:02:35Z"
 }

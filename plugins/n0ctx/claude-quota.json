@@ -9,21 +9,32 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/n0ctx/paseo-claude-quota.git",
-    "commit": "3dbe4ce70249ccc3162605b26e2195646de7ce2c",
-    "tag": "v0.0.2"
+    "commit": "af7098658ccc95cc8e26b8c8be30ca20b93a61fe",
+    "tag": "v0.0.3"
   },
   "repository": {
     "url": "https://github.com/n0ctx/paseo-claude-quota",
-    "commit": "3dbe4ce70249ccc3162605b26e2195646de7ce2c"
+    "commit": "af7098658ccc95cc8e26b8c8be30ca20b93a61fe"
   },
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7379",
     "platforms": [
       "desktop",
       "web"
     ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "Checked preparation commands and dependency requirements."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.relay",
@@ -39,20 +50,19 @@
         "id": "cap.settings",
         "label": "Provider settings",
         "summary": "Turning off built-in collection adds a setting sources flag to the host Claude command."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7320",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git pin, manifest and both plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "id": "cap.codex",
+        "label": "Codex history",
+        "summary": "Reads local Codex session files for quota information, including sessions outside Paseo."
+      },
+      {
+        "id": "cap.pi",
+        "label": "Pi sessions",
+        "summary": "Loads an extension into interactive Pi sessions to record rate limits from provider responses."
       }
     ]
   },
   "publishedAt": "2026-12-25T16:03:43Z",
-  "reviewedAt": "2026-12-25T18:02:39Z"
+  "reviewedAt": "2026-12-26T06:06:21Z"
 }

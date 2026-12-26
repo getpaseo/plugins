@@ -6,21 +6,21 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sy1995/paseo-tide.git",
-    "commit": "c97bce1c4c6f03159d161344f1f0933d2fc4cfa2"
+    "commit": "c44cedcba6dd11de7a119de0f9d765fef72d3a58"
   },
   "repository": {
     "url": "https://github.com/sy1995/paseo-tide",
-    "commit": "c97bce1c4c6f03159d161344f1f0933d2fc4cfa2"
+    "commit": "c44cedcba6dd11de7a119de0f9d765fef72d3a58"
   },
   "categories": [
     "workspaces",
     "sidebar"
   ],
-  "reviewedAt": "2026-12-26T02:02:48Z",
+  "reviewedAt": "2026-12-26T06:06:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7349",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7375",
     "platforms": [
       "desktop",
       "web",
@@ -34,8 +34,8 @@
         "summary": "Verified the Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No install step or runtime npm dependencies are required."
+        "id": "installation",
+        "summary": "Checked preparation commands and dependency requirements."
       }
     ],
     "capabilities": [

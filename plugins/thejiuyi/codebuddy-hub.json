@@ -1,0 +1,50 @@
+{
+  "id": "thejiuyi/codebuddy-hub",
+  "submittedAt": "2026-12-26T10:32:33Z",
+  "submittedBy": "Thejiuyi",
+  "categories": [
+    "providers",
+    "sidebar",
+    "utils"
+  ],
+  "publishedAt": "2026-12-26T12:05:27Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Thejiuyi/paseo-codebuddy-hub.git",
+    "commit": "488da84506c3584ebadd7395c259e307605d071d"
+  },
+  "repository": {
+    "url": "https://github.com/Thejiuyi/paseo-codebuddy-hub",
+    "commit": "488da84506c3584ebadd7395c259e307605d071d"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.codebuddy-accounts",
+        "label": "CodeBuddy accounts",
+        "summary": "Reads and updates local credentials and provider settings, contacts account and model services, launches the CodeBuddy CLI and imports selected WorkBuddy transcripts."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7408",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-26T12:05:27Z"
+}

@@ -3,33 +3,38 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/paseo-mira.git",
-    "commit": "ec6aa456ccb06e140bfa32f728985cf528241693"
+    "commit": "3b432f93b29c3f0100fc92a2cf7d09864a8058c6",
+    "tag": "v1.9.0"
   },
   "repository": {
     "url": "https://github.com/june-oh/paseo-mira",
-    "commit": "ec6aa456ccb06e140bfa32f728985cf528241693"
+    "commit": "3b432f93b29c3f0100fc92a2cf7d09864a8058c6"
   },
   "categories": [
-    "sidebar",
-    "workspaces"
+    "workspaces",
+    "sidebar"
   ],
   "submittedAt": "2026-12-23T02:53:58Z",
   "submittedBy": "june-oh",
   "publishedAt": "2026-12-23T02:53:58Z",
-  "reviewedAt": "2026-12-23T02:53:58Z",
+  "reviewedAt": "2026-12-26T20:02:56Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/workspaces.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/activity.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/mobile.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/chat.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/plugins.png"
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/hero.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/workspaces.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/activity.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/completed.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/side-questions.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/reply.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/open.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/pins.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/mobile.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6514",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7479",
     "platforms": [
       "desktop",
       "web",
@@ -40,11 +45,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the pinned Git tree and client and server entries."
       },
       {
         "id": "installation",
-        "summary": "No dependency installation or build step is required."
+        "summary": "No installation or build command is declared."
       }
     ],
     "capabilities": [
@@ -59,6 +64,26 @@
         "label": "Local commands",
         "summary": "Uses the Paseo CLI to inspect enabled plugins, rename chats and remove temporary agents.",
         "details": "server/classify.ts passes the agent ID and title as separate arguments."
+      },
+      {
+        "id": "cap.context",
+        "label": "Context usage",
+        "summary": "Reads local Claude session data and runs Claude with /context on a fork of the chat."
+      },
+      {
+        "id": "cap.chats",
+        "label": "Side questions",
+        "summary": "Starts and archives side chats that can run commands without confirmation if you enable bypass."
+      },
+      {
+        "id": "cap.audio",
+        "label": "Dictation",
+        "summary": "Streams dictated questions through Paseo or Live Dictation when requested."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local files",
+        "summary": "Checks paths mentioned in answers and reads Context Titles preferences to coordinate chat naming."
       }
     ]
   }

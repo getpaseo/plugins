@@ -17,5 +17,39 @@
   "submittedAt": "2026-12-19T11:33:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:26:41Z",
-  "reviewedAt": "2026-12-26T11:46:50Z"
+  "reviewedAt": "2026-12-26T14:04:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7426",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
+      },
+      {
+        "id": "changes",
+        "summary": "Search and text selection use local PDF data and users can share the original file."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local PDF rendering",
+        "summary": "Reads workspace PDFs after checking their real paths and renders pages locally in a PDFium worker."
+      },
+      {
+        "id": "cap.sharing",
+        "label": "PDF sharing",
+        "summary": "Search and text selection use local PDF data and users can share the original file."
+      }
+    ]
+  }
 }

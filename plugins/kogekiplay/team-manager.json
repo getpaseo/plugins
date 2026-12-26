@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "c00a642c5d99458abb77b16e9422bc965d6cd047",
-    "tag": "v0.14.0"
+    "commit": "6e6022af35eab89c62dbbd3018cd21938ff35cc8",
+    "tag": "v0.15.0"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "c00a642c5d99458abb77b16e9422bc965d6cd047"
+    "commit": "6e6022af35eab89c62dbbd3018cd21938ff35cc8"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-24T08:03:27Z",
+  "reviewedAt": "2026-12-26T06:06:14Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7107",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7371",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The selected Git revision resolves to the pinned commit."
+        "summary": "Verified the Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No production dependencies or installation step are required."
-      },
-      {
-        "id": "changes",
-        "summary": "Optional session renaming checks the daemon identity and passes the title as a CLI argument without a shell."
+        "id": "installation",
+        "summary": "Checked preparation commands and dependency requirements."
       }
     ],
     "capabilities": [
@@ -97,6 +93,11 @@
         "id": "cap.local-commands",
         "label": "Local commands",
         "summary": "Can use the Paseo CLI to rename sessions when commander renaming is enabled."
+      },
+      {
+        "id": "cap.swarm",
+        "label": "Temporary concurrency",
+        "summary": "Swarm mode can raise the limit to 128 agents per role and relax limits on costly models."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "738e5e6ff809cacdf47d0be77e21e7b8658d98b8",
+    "commit": "809598c515709e02752c45a07f756bd3236f00a8",
     "pluginPath": "plugins/fdx-sidebar"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "738e5e6ff809cacdf47d0be77e21e7b8658d98b8"
+    "commit": "809598c515709e02752c45a07f756bd3236f00a8"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-08T16:12:00Z",
   "submittedBy": "fidelix",
   "publishedAt": "2026-12-14T10:02:35Z",
-  "reviewedAt": "2026-12-22T02:01:50Z",
+  "reviewedAt": "2026-12-26T12:04:59Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6387",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7412",
     "platforms": [
       "desktop",
       "web",
@@ -38,15 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The listing pins the reviewed Git tree at 738e5e6ff8."
+        "summary": "Verified the Git commit and plugin entry points."
       },
       {
         "id": "dependencies",
-        "summary": "Development dependencies are unchanged and installation needs no build step."
-      },
-      {
-        "id": "changes",
-        "summary": "Cross-host grouping uses host and workspace IDs, and unpinning removes only the shortcut."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -73,6 +69,11 @@
         "label": "Opens links",
         "summary": "Opens pull request links in the browser when the user selects them.",
         "details": "client/web.ts uses window.open with noopener or Linking.openURL."
+      },
+      {
+        "id": "cap.workspace-organization",
+        "label": "Workspace organization",
+        "summary": "Lets users reorder workspace rows and archive selected workspaces."
       }
     ]
   }

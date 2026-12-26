@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-25T20:02:08Z",
+  "reviewedAt": "2026-12-26T04:06:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7327",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7360",
     "platforms": [
       "desktop",
       "web",
@@ -37,6 +37,10 @@
       {
         "id": "dependencies",
         "summary": "The build uses locked npm packages with lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "Activities and command layout changes use existing session data."
       }
     ],
     "capabilities": [

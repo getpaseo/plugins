@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "9c7f92a98630ee1ffab0d8f12d4213337bc02111",
+    "commit": "2e0e37bd239187ac22160a7e658fb18f2d59ab2d",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "9c7f92a98630ee1ffab0d8f12d4213337bc02111"
+    "commit": "2e0e37bd239187ac22160a7e658fb18f2d59ab2d"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-26T16:04:30Z",
+  "reviewedAt": "2026-12-26T18:02:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7450",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7464",
     "platforms": [
       "desktop",
       "web",
@@ -70,6 +70,11 @@
         "id": "cap.workspace-reuse",
         "label": "Workspace reuse",
         "summary": "Reads the local daemon configuration to find and reuse a Ringly workspace for voice sessions."
+      },
+      {
+        "id": "cap.tasker",
+        "label": "Tasker Input",
+        "summary": "The test button asks the paired phone to broadcast a voice input event that can trigger Tasker actions."
       }
     ]
   }

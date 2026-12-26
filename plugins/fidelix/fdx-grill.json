@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "738e5e6ff809cacdf47d0be77e21e7b8658d98b8",
+    "commit": "809598c515709e02752c45a07f756bd3236f00a8",
     "pluginPath": "plugins/fdx-grill"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "738e5e6ff809cacdf47d0be77e21e7b8658d98b8"
+    "commit": "809598c515709e02752c45a07f756bd3236f00a8"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-17T21:39:02Z",
   "submittedBy": "fidelix",
   "publishedAt": "2026-12-18T04:06:08Z",
-  "reviewedAt": "2026-12-23T04:58:47Z",
+  "reviewedAt": "2026-12-26T12:05:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6229",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7413",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry points."
+        "summary": "Verified the Git commit and plugin entry points."
       },
       {
         "id": "dependencies",
@@ -44,6 +44,11 @@
         "id": "cap.chat-decisions",
         "label": "Chat decisions",
         "summary": "Adds questions to interactive agents and records round state in chat metadata."
+      },
+      {
+        "id": "cap.decision-context",
+        "label": "Decision context",
+        "summary": "Reads the latest agent timeline entry to coordinate interactive question cards."
       }
     ]
   }

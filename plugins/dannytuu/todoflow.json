@@ -9,19 +9,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/DannyTuu/paseo-todoflow.git",
-    "commit": "9a262f9ef77059acba0982a63e858816c8928ee2",
-    "tag": "v0.2"
+    "commit": "68410cb1f34d76a008a67374c586ae95992efa15"
   },
   "repository": {
     "url": "https://github.com/DannyTuu/paseo-todoflow",
-    "commit": "9a262f9ef77059acba0982a63e858816c8928ee2"
+    "commit": "68410cb1f34d76a008a67374c586ae95992efa15"
   },
   "publishedAt": "2026-12-24T10:05:56Z",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-26T04:02:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7264",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7355",
     "platforms": [
       "desktop",
       "web"
@@ -51,7 +50,7 @@
       {
         "id": "cap.network",
         "label": "Model requests",
-        "summary": "Sends task and conversation context with the configured API key to the selected model service during sync."
+        "summary": "Sends task and conversation context to a configured Paseo provider or custom model endpoint for AI sync."
       }
     ]
   }

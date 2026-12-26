@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "pdf-glide",
-    "version": "0.20.0",
-    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.20.0.tgz",
-    "integrity": "sha512-E82Cu77UMdbcBk+JAsbNggOeyaukDm/JonXr2/8UQzh0HNdoiNA7bEzKI3CAmrBVoYUN+YgJFggGJiGB1xv7fg=="
+    "version": "0.20.1",
+    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.20.1.tgz",
+    "integrity": "sha512-DLCWUeI39zFxbdCNdiSge7cS6lO7IB5MBMZc/HAhmFyLe2+5uZ1tiC8YHmwE6diP89NAIXGdhIgDSUgKqlMAVA=="
   },
   "repository": {
     "url": "https://github.com/akikuno/pdf-glide",
-    "commit": "cd0881310a7e0204e76f9e04c54202c12eed42c5"
+    "commit": "d002b72bd8c1291e8b6ec4b0ca4b94174e3aeef2"
   },
   "categories": [
     "workspaces"
@@ -17,5 +17,5 @@
   "submittedAt": "2026-12-19T11:33:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:26:41Z",
-  "reviewedAt": "2026-12-26T10:37:14Z"
+  "reviewedAt": "2026-12-26T10:58:22Z"
 }

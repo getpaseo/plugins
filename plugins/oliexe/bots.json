@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@oliexe/paseo-bots",
-    "version": "0.13.0",
-    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.13.0.tgz",
-    "integrity": "sha512-CKDP0E0JndXKqAhocR6pIvbM7SZcAdlhSnhVipe9kTyvK3duRTIBNSNVLHzWwQavrG89eTyy7i19YtdJtACnVQ=="
+    "version": "0.14.0",
+    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.14.0.tgz",
+    "integrity": "sha512-DdLZRekGwRr4g3HBDwmvW5erlnrrnpDLG10/e0xpV5uHnJgnpm9OZvp8nxRkQtlbmhRsYXJYMJ//vYcRqKcjLg=="
   },
   "repository": {
     "url": "https://github.com/oliexe/paseo-bots",
-    "commit": "72870008b9c5b2d346ac8d0261bd808c33aa75a0"
+    "commit": "585afa2bd75d317f40a65110d0ca806f96e23449"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-26T12:04:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7262",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7390",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm tarball against its SHA-512 digest."
+        "summary": "Verified both npm releases against their SHA-512 digests."
       },
       {
-        "id": "behavior",
-        "summary": "Handoff notifications label delegated agents through the connected daemon."
+        "id": "dependencies",
+        "summary": "Checked the locked dependencies and preparation commands."
       }
     ],
     "capabilities": [
@@ -47,6 +47,11 @@
         "label": "Bots and tools",
         "summary": "Runs bot routines and agent handoffs with access to configured apps and local CLIs.",
         "details": "server/chat-title.ts launches the selected CLI with arguments through execFile."
+      },
+      {
+        "id": "cap.routine-results",
+        "label": "Routine results",
+        "summary": "Can post routine results to a regular chat with the same bot."
       }
     ]
   }

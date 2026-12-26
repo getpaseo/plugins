@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-26T04:06:55Z",
+  "reviewedAt": "2026-12-26T06:06:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7360",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7369",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and both plugin entry files."
+        "summary": "Verified the Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "The build uses locked npm packages with lifecycle scripts disabled."
-      },
-      {
-        "id": "changes",
-        "summary": "Activities and command layout changes use existing session data."
+        "id": "installation",
+        "summary": "Checked preparation commands and dependency requirements."
       }
     ],
     "capabilities": [
@@ -136,6 +132,16 @@
         "id": "cap.timeline",
         "label": "Activity history",
         "summary": "The Activities view reads agent timeline pages to show work history and artifacts."
+      },
+      {
+        "id": "cap.swarm",
+        "label": "Shared workspace workers",
+        "summary": "Starting a swarm lets a coordinator run up to five workers that can use provider quota and edit shared files."
+      },
+      {
+        "id": "cap.preview",
+        "label": "Preview preferences",
+        "summary": "Can save selected preview controls on the device and restore them to the page."
       }
     ]
   }

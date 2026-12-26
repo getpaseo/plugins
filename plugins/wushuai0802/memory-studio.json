@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wushuai0802/paseo-memory-studio.git",
-    "commit": "3569e2e7597b7971987d14d2684c4d72364e3185",
-    "tag": "v1.2.0"
+    "commit": "8df50030bbd2d1cd0533e6557e99f322385498ea",
+    "tag": "v1.2.1"
   },
   "repository": {
     "url": "https://github.com/wushuai0802/paseo-memory-studio",
-    "commit": "3569e2e7597b7971987d14d2684c4d72364e3185"
+    "commit": "8df50030bbd2d1cd0533e6557e99f322385498ea"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-18T15:35:13Z",
   "submittedBy": "wushuai0802",
   "publishedAt": "2026-12-21T10:01:04Z",
-  "reviewedAt": "2026-12-23T10:04:30Z",
+  "reviewedAt": "2026-12-26T16:06:58Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6917",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7458",
     "platforms": [
       "desktop",
       "web",

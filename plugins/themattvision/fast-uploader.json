@@ -1,13 +1,13 @@
 {
-  "id": "themattvision/scatta-foto",
+  "id": "themattvision/fast-uploader",
   "artifact": {
     "kind": "git",
-    "remote": "https://github.com/themattvision/paseo-scatta-foto.git",
-    "commit": "27252cedd1d22ceb79cf1ef6b0be3221a2e7924f"
+    "remote": "https://github.com/themattvision/paseo-fast-uploader.git",
+    "commit": "2eae01b52d308a13aaf57b1eb7d9a2474d1ca6d9"
   },
   "repository": {
-    "url": "https://github.com/themattvision/paseo-scatta-foto",
-    "commit": "27252cedd1d22ceb79cf1ef6b0be3221a2e7924f"
+    "url": "https://github.com/themattvision/paseo-fast-uploader",
+    "commit": "2eae01b52d308a13aaf57b1eb7d9a2474d1ca6d9"
   },
   "submittedBy": "themattvision",
   "submittedAt": "2026-12-24T20:01:57Z",
@@ -15,12 +15,12 @@
     "extras",
     "utils"
   ],
-  "reviewedAt": "2026-12-26T16:04:21Z",
+  "reviewedAt": "2026-12-26T20:02:53Z",
   "publishedAt": "2026-12-25T02:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7442",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7477",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry points."
+        "summary": "Verified the pinned Git tree and client and server entries."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "id": "installation",
+        "summary": "No installation or build command is declared."
       }
     ],
     "capabilities": [
@@ -73,6 +73,11 @@
         "id": "cap.tailscale",
         "label": "Direct uploads",
         "summary": "Optionally runs Tailscale Serve to forward signed uploads to a local listener."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Settings migration",
+        "summary": "Moves the old Scatta Foto settings directory when the new one does not exist."
       }
     ]
   }

@@ -1,0 +1,27 @@
+{
+  "id": "leawron/paseo-plugin-sync",
+  "submittedBy": "LeaWron",
+  "submittedAt": "2026-12-26T04:39:54Z",
+  "categories": [
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/LeaWron/paseo-plugin-sync.git",
+    "commit": "842a88f746eb252f2f2a2e964eb45bf99b593d78"
+  },
+  "repository": {
+    "url": "https://github.com/LeaWron/paseo-plugin-sync",
+    "commit": "842a88f746eb252f2f2a2e964eb45bf99b593d78"
+  },
+  "publishedAt": "2026-12-26T06:06:33Z",
+  "reviewedAt": "2026-12-26T06:06:33Z",
+  "listing": {
+    "description": "Compare installed marketplace plugins across Paseo hosts and install missing ones on Windows or from a local JSON list.",
+    "translations": {
+      "zh-CN": {
+        "description": "通过 Connected Hosts 向 Windows 补齐官方市场插件，支持本机 JSON 导入。"
+      }
+    }
+  }
+}

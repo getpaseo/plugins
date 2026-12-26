@@ -1,0 +1,15 @@
+{
+  "issue": 7410,
+  "title": "Update FDX Grill to 809598c",
+  "submittedBy": "fidelix",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/fidelix/paseo-plugins",
+    "ref": "809598c515709e02752c45a07f756bd3236f00a8",
+    "pluginPath": "plugins/fdx-grill"
+  },
+  "categories": [
+    "orchestration",
+    "extras"
+  ]
+}

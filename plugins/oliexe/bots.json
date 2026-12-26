@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-26T12:04:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7262",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7390",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm tarball against its SHA-512 digest."
+        "summary": "Verified both npm releases against their SHA-512 digests."
       },
       {
-        "id": "behavior",
-        "summary": "Handoff notifications label delegated agents through the connected daemon."
+        "id": "dependencies",
+        "summary": "Checked the locked dependencies and preparation commands."
       }
     ],
     "capabilities": [
@@ -47,6 +47,11 @@
         "label": "Bots and tools",
         "summary": "Runs bot routines and agent handoffs with access to configured apps and local CLIs.",
         "details": "server/chat-title.ts launches the selected CLI with arguments through execFile."
+      },
+      {
+        "id": "cap.routine-results",
+        "label": "Routine results",
+        "summary": "Can post routine results to a regular chat with the same bot."
       }
     ]
   }

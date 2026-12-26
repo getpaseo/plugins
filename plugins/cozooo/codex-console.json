@@ -1,0 +1,71 @@
+{
+  "id": "cozooo/codex-console",
+  "artifact": {
+    "kind": "npm",
+    "package": "codex-console-paseo",
+    "version": "1.0.0",
+    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.0.tgz",
+    "integrity": "sha512-E6zaTDzZwBOw7CwTLOS+sauvK8NhoMXfV20IjREzXj8KN1KGL0/mjzCnSN5lqB8h8FVrd0Iu1LkLwnh7ayx3xg=="
+  },
+  "repository": {
+    "url": "https://github.com/CoZooo/codex-console-paseo"
+  },
+  "categories": [
+    "providers",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-26T16:07:23Z",
+  "submittedBy": "CoZooo",
+  "publishedAt": "2026-12-26T16:08:26Z",
+  "reviewedAt": "2026-12-26T16:08:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7460",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Account access",
+        "summary": "Reads sign-in files and sends access tokens and workspace IDs to ChatGPT for quota checks."
+      },
+      {
+        "id": "cap.network",
+        "label": "Session routing",
+        "summary": "Optional account selection routes session content through a local gateway to OpenAI."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local data",
+        "summary": "Reads session logs, timelines and workspace previews and stores usage history locally."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Proxy settings",
+        "summary": "Runs scutil on macOS to read proxy settings for network requests."
+      },
+      {
+        "id": "cap.feeds",
+        "label": "Public feeds",
+        "summary": "Contacts Codex reset and radar sites for announcements and model results."
+      }
+    ]
+  }
+}

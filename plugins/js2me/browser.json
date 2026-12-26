@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-10T09:11:02Z",
   "submittedBy": "js2me",
   "publishedAt": "2026-11-10T09:11:02Z",
-  "reviewedAt": "2026-12-25T22:02:45Z",
+  "reviewedAt": "2026-12-26T12:04:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7328",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7404",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git commit and plugin entry points."
       },
       {
-        "id": "obfuscation",
-        "summary": "Reviewed readable source for the plugin behavior."
-      },
-      {
-        "id": "changes",
-        "summary": "Viewer recovery discards stale frames after navigation and expires queued panel input."
+        "id": "dependencies",
+        "summary": "Checked the locked dependencies and preparation commands."
       }
     ],
     "capabilities": [
@@ -73,6 +69,11 @@
         "label": "Websites you browse",
         "summary": "Loads whatever sites you or the agent open, with normal browser requests and cookies; the plugin sends no telemetry (DevTools usage statistics and CrUX are disabled).",
         "details": "server/workspace/cdp.ts connects only to the local CDP endpoint over ws."
+      },
+      {
+        "id": "cap.tab-recovery",
+        "label": "Tab recovery",
+        "summary": "Offers to reopen a previous page and filters addresses containing credentials or common OAuth results."
       }
     ]
   }

@@ -9,12 +9,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "9671f56d11c3ef47c5c2ff5217d15e22f518e395",
+    "commit": "809598c515709e02752c45a07f756bd3236f00a8",
     "pluginPath": "plugins/fdx-noter"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "9671f56d11c3ef47c5c2ff5217d15e22f518e395"
+    "commit": "809598c515709e02752c45a07f756bd3236f00a8"
   },
   "review": {
     "status": "passed",
@@ -36,13 +36,18 @@
         "id": "cap.filesystem",
         "label": "Notes and images",
         "summary": "Reads conversation history for selection and saves pasted images in temporary host files."
+      },
+      {
+        "id": "cap.text-selections",
+        "label": "Text selections",
+        "summary": "Reads selected reply text and surrounding context for annotations."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6806",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7414",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
+        "summary": "Verified the Git commit and plugin entry points."
       },
       {
         "id": "dependencies",
@@ -50,6 +55,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-23T04:33:20Z",
+  "reviewedAt": "2026-12-26T12:05:08Z",
   "publishedAt": "2026-12-23T04:33:20Z"
 }

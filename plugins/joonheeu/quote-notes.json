@@ -1,0 +1,65 @@
+{
+  "id": "joonheeu/quote-notes",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "joonheeu",
+  "submittedAt": "2026-12-21T06:31:43Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/joonheeu/paseo-plugin-collection.git",
+    "commit": "387c763bb67ca3c69225b3bf02c86988d49a79e0",
+    "pluginPath": "quote-notes"
+  },
+  "repository": {
+    "url": "https://github.com/joonheeu/paseo-plugin-collection",
+    "commit": "387c763bb67ca3c69225b3bf02c86988d49a79e0"
+  },
+  "reviewedAt": "2026-12-23T03:38:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.composer",
+        "label": "Message excerpts",
+        "summary": "Reads selected reply text and adds annotated quotes to the composer."
+      },
+      {
+        "id": "cap.composer",
+        "label": "Message excerpts",
+        "summary": "Reads selected reply text and adds annotated quotes to the composer."
+      },
+      {
+        "id": "cap.sources",
+        "label": "Source navigation",
+        "summary": "Reads same-origin app scripts to locate host controls and can quote text from open files, diffs and terminal buffers."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6658",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The server registers preferences through Paseo settings."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:32Z"
+}

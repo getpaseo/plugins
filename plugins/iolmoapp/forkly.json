@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "986c67f5aa8459d5412811752d3fdd0580ec5c59",
-    "tag": "v1.4.5"
+    "commit": "119e587a51912e8d60fc07535080c4bdc706bacf",
+    "tag": "v1.5.7"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "986c67f5aa8459d5412811752d3fdd0580ec5c59"
+    "commit": "119e587a51912e8d60fc07535080c4bdc706bacf"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-18T04:11:34Z",
+  "reviewedAt": "2026-12-25T04:03:34Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6239",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7226",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The listing pins the reviewed Git tree at 986c67f5aa."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The npm lockfile retains the same integrity-checked dependencies and the build disables installation scripts."
-      },
-      {
-        "id": "changes",
-        "summary": "Context Start saves an OpenCode session snapshot before clearing its message rows."
+        "summary": "Installation uses locked npm dependencies."
       }
     ],
     "capabilities": [
@@ -103,6 +99,11 @@
         "label": "Reads provider history for Turn stats",
         "summary": "Reads the saved history of Antigravity, Codex, Claude Code, OpenCode and Pi chats, read-only, to show per-turn stats and a Context Window and usage card.",
         "details": "server/turn-metrics.ts reads provider histories and backups, local model settings including Codex config.toml and usage reports from the local daemon."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Login status",
+        "summary": "Checks the local Antigravity CLI login and reads Antigravitly account files to display emails in account order."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/edynasty/paseo-plugin-devin.git",
-    "commit": "b5b6566f0b70eeafc33e37f608e9ddf0b2c385b7",
-    "tag": "v0.2.0"
+    "commit": "506c793acf50fedde7a8ff7d1f38b7082c02f4e0",
+    "tag": "v0.2.2"
   },
   "repository": {
     "url": "https://github.com/edynasty/paseo-plugin-devin",
-    "commit": "b5b6566f0b70eeafc33e37f608e9ddf0b2c385b7"
+    "commit": "506c793acf50fedde7a8ff7d1f38b7082c02f4e0"
   },
   "categories": [
     "providers"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-29T02:18:56Z",
   "submittedBy": "edynasty",
   "publishedAt": "2026-11-29T04:01:05Z",
-  "reviewedAt": "2026-12-18T12:01:09Z",
+  "reviewedAt": "2026-12-22T18:01:25Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6279",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6409",
     "platforms": [
       "desktop",
       "web",

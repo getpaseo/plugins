@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/babo-jeonguk/paseo-usage-auto-resume.git",
-    "commit": "4314d20459fb4f374e038c45e29934b214cfb9c4",
-    "tag": "v1.4.5"
+    "commit": "bf8cf06b3c5c6165c769266a484dd73ab6f66c29",
+    "tag": "v1.4.6"
   },
   "repository": {
     "url": "https://github.com/babo-jeonguk/paseo-usage-auto-resume",
-    "commit": "4314d20459fb4f374e038c45e29934b214cfb9c4"
+    "commit": "bf8cf06b3c5c6165c769266a484dd73ab6f66c29"
   },
   "categories": [
     "orchestration",
@@ -18,24 +18,24 @@
   "submittedAt": "2026-10-12T13:08:46Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-12T13:43:14Z",
-  "reviewedAt": "2026-12-12T20:20:00Z",
+  "reviewedAt": "2026-12-23T03:48:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5472",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6669",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v1.4.5 Git tag matches the pinned commit."
+        "summary": "The pinned Git tree includes the manifest and both entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The package declares only development dependencies and has no preparation commands."
+        "summary": "No dependency installation or build step is required."
       },
       {
-        "id": "update-diff",
-        "summary": "v1.4.4 to v1.4.5 only widens the startup scan to closed agents with a saved limit error and refreshes the screen on reconnect; no new network, process or storage behavior."
+        "id": "changes",
+        "summary": "The update adjusts limit recognition and background notification handling."
       }
     ],
     "capabilities": [
@@ -55,6 +55,12 @@
         "label": "Local reservation storage",
         "summary": "Stores pending reservations and continuation settings on the daemon host."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

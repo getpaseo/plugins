@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SeriousM/paseo-sqlite-studio.git",
-    "commit": "76daba4276c17ece8bb484562db678c4ac65de6a",
-    "tag": "v1.1.4"
+    "commit": "78e15a0301b3d4ca03512992eb3e7aaf006eddf6"
   },
   "repository": {
     "url": "https://github.com/SeriousM/paseo-sqlite-studio",
-    "commit": "76daba4276c17ece8bb484562db678c4ac65de6a"
+    "commit": "78e15a0301b3d4ca03512992eb3e7aaf006eddf6"
   },
   "categories": [
     "workspaces",
@@ -18,5 +17,35 @@
   "submittedAt": "2026-10-28T13:46:59Z",
   "submittedBy": "SeriousM",
   "publishedAt": "2026-10-28T14:06:08Z",
-  "reviewedAt": "2026-11-11T14:31:07Z"
+  "reviewedAt": "2026-12-23T02:59:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6531",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Workspace databases",
+        "summary": "Opens selected SQLite files on the daemon, exports results and applies user edits.",
+        "details": "server/engine.ts uses node:sqlite with separate read and write modes."
+      }
+    ]
+  }
 }

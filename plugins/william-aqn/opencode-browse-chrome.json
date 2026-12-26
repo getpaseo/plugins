@@ -1,0 +1,48 @@
+{
+  "id": "william-aqn/opencode-browse-chrome",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/william-aqn/paseo-plugin-opencode-browse-chrome-plugin.git",
+    "commit": "99e74de6d1e5ddb5e2091d43dadad9320c038a9f"
+  },
+  "repository": {
+    "url": "https://github.com/william-aqn/paseo-plugin-opencode-browse-chrome-plugin",
+    "commit": "99e74de6d1e5ddb5e2091d43dadad9320c038a9f"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-24T05:42:55Z",
+  "submittedBy": "william-aqn",
+  "publishedAt": "2026-12-24T06:03:27Z",
+  "reviewedAt": "2026-12-24T06:03:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.signed-in-chrome",
+        "label": "Signed-in Chrome",
+        "summary": "Runs the local Browse command so enabled agents can read, capture and interact with permitted sites using your browser session."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7083",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      }
+    ]
+  }
+}

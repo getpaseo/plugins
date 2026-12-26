@@ -1,0 +1,55 @@
+{
+  "id": "puchkoff/paseo-ask",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-22T04:12:52Z",
+  "submittedBy": "puchkoff",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/puchkoff/paseo-ask.git",
+    "commit": "2cb24170d743522bab4d447a3e00ea7b82f9e0ae"
+  },
+  "repository": {
+    "url": "https://github.com/puchkoff/paseo-ask",
+    "commit": "2cb24170d743522bab4d447a3e00ea7b82f9e0ae"
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 2,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "permissions",
+        "summary": "Claude can run commands without confirmation, including instructions in quoted content.",
+        "details": "server/ask.ts launches Claude Code with bypassPermissions in the daemon user’s home directory."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Claude Code",
+        "summary": "Sends questions and recent chat context to Claude Code with access to local files, commands and configured tools."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6757",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T04:08:24Z",
+  "publishedAt": "2026-12-23T04:08:24Z"
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "15144507eb0ed8435b97cbffe1a1470e9608ec84",
-    "tag": "v0.2.0"
+    "commit": "c9aad751584b5849726927adefacc5133aafafd2",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "15144507eb0ed8435b97cbffe1a1470e9608ec84"
+    "commit": "c9aad751584b5849726927adefacc5133aafafd2"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-12-15T08:02:12Z",
+  "reviewedAt": "2026-12-26T14:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5703",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7420",
     "platforms": [
       "desktop",
       "web",
@@ -33,19 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 1514450 exists and tag v0.2.0 resolves to it."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no build step; development dependencies only."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation."
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "v0.2.0 only changes the coordinator prompt to rely on Paseo's default completion notifications (shared/prompt.ts), plus docs, tests and dev dependencies."
+        "summary": "Current branch mode reads project branches with Git and shares their names with the configured agent provider."
       }
     ],
     "capabilities": [
@@ -60,6 +52,11 @@
         "label": "Workspaces",
         "summary": "Prepares Local or Worktree workspaces for the selected projects.",
         "details": "Worktrees are created only for Git projects when you choose Worktree."
+      },
+      {
+        "id": "cap.branches",
+        "label": "Branch names",
+        "summary": "Current branch mode reads project branches with Git and shares their names with the configured agent provider."
       }
     ]
   }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Apegurus/paseo-plugin-gpt-voice.git",
-    "commit": "5a0a0c20e14de373af94f0ec3ac169693e0fbcde"
+    "commit": "73962068eca51e2655e65ad9cb4b4d148757c8f9"
   },
   "repository": {
     "url": "https://github.com/Apegurus/paseo-plugin-gpt-voice",
-    "commit": "5a0a0c20e14de373af94f0ec3ac169693e0fbcde"
+    "commit": "73962068eca51e2655e65ad9cb4b4d148757c8f9"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-14T18:08:44Z",
   "submittedBy": "OrangutAI",
   "publishedAt": "2026-12-14T18:08:44Z",
-  "reviewedAt": "2026-12-14T18:08:44Z",
+  "reviewedAt": "2026-12-23T20:02:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5343",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6990",
     "platforms": [
       "desktop",
       "web"
@@ -29,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 5a0a0c2 is the main HEAD at review time and was inspected at that exact tree."
+        "summary": "Verified the pinned Git commit against the v0.1.1 release tag."
       },
       {
         "id": "dependencies",
@@ -64,6 +64,12 @@
         "label": "Microphone",
         "summary": "The client opens the microphone through browser WebRTC after the user starts a call.",
         "details": "client/web.ts uses getUserMedia; native mobile is unsupported."
+      },
+      {
+        "id": "cap.agent",
+        "label": "Agent requests and notes",
+        "summary": "Voice can send requests to the selected agent and shares call notes including Brainstorm by default.",
+        "details": "server/session-manager.ts checks sharing settings at hang-up or disconnect. server/delivery.ts sends through the bound agent handle. The conversation timeline stores transcript text."
       }
     ]
   }

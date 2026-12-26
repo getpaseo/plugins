@@ -1,0 +1,53 @@
+{
+  "id": "niu-001-liu/island-ui",
+  "categories": [
+    "themes",
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedBy": "NIU-001-LIU",
+  "submittedAt": "2026-12-23T07:24:33Z",
+  "publishedAt": "2026-12-23T08:03:33Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NIU-001-LIU/paseo-island-ui.git",
+    "commit": "bf75406311cbfc31d94fd60722f1db894dbf14c8",
+    "tag": "v1.0.1"
+  },
+  "repository": {
+    "url": "https://github.com/NIU-001-LIU/paseo-island-ui",
+    "commit": "bf75406311cbfc31d94fd60722f1db894dbf14c8"
+  },
+  "reviewedAt": "2026-12-24T02:05:15Z",
+  "review": {
+    "platforms": [
+      "desktop"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.titles",
+        "label": "Automatic titles",
+        "summary": "Sends first-turn content to the host metadata model by default and runs the Paseo CLI to rename agents."
+      },
+      {
+        "id": "cap.usage",
+        "label": "Account usage",
+        "summary": "Displays subscription quotas and attaches selected agent identities to the current chat."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7051",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ]
+  }
+}

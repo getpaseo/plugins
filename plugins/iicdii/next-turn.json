@@ -1,0 +1,55 @@
+{
+  "id": "iicdii/next-turn",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-next-turn",
+    "version": "0.1.4",
+    "resolved": "https://registry.npmjs.org/paseo-next-turn/-/paseo-next-turn-0.1.4.tgz",
+    "integrity": "sha512-zRPiJu4XSw4cwVS3y7j69Byo3gvJIbLCXfNGuvXBlQ57mMkiU5ftDKLbE1a4G/tqY/Xk7+BuJk2h5HnvR4GtCw=="
+  },
+  "repository": {
+    "url": "https://github.com/iicdii/paseo-next-turn",
+    "commit": "2c225ca3669a740b4914987a04ad97320f565846"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-21T06:58:21Z",
+  "submittedBy": "iicdii",
+  "publishedAt": "2026-12-23T03:48:31Z",
+  "reviewedAt": "2026-12-24T14:03:49.496Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Provider commands",
+        "summary": "Runs local provider tools to suggest drafts using recent conversation context."
+      },
+      {
+        "id": "cap.network",
+        "label": "Provider requests",
+        "summary": "May use a local OpenCode session or send a recent excerpt to the configured provider."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7149",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "The draft filters handle Japanese and Chinese phrasing without changing provider access."
+      }
+    ]
+  }
+}

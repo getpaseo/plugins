@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transfer",
-    "version": "3.2.3",
-    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.3.tgz",
-    "integrity": "sha512-bGREACr7/630XdHHtxyULNGciX3ox5ylB7DnQ2SkyKshAZ7S0sPIexD6frZscDgmjOyyhlv6dufaTrWi5jiGQg=="
+    "version": "3.2.4",
+    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.4.tgz",
+    "integrity": "sha512-S0KqsbEIrydLNU5I3vFDE3Kl4hycrlhxMcQGbXreIijXfjIsUcf7dCz6nSmcoCE0XHnH0afZJZUQt6SEi/SJGQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transfer",
-    "commit": "0fe2e5f80f52bdfdd3f2cb44ff6ba789c953cec2"
+    "commit": "5381847f1438e66d750d817b48bf2186e7090413"
   },
   "categories": [
     "orchestration"
@@ -17,23 +17,22 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-17T00:40:00Z",
+  "reviewedAt": "2026-12-23T12:03:32Z",
   "listing": {
     "name": "Transfer"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6065",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6927",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.2.3 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
       },
       {
-        "id": "changes",
-        "summary": "Patch release: only the icon, a new OVERVIEW.md and package.json packaging fields changed; no code, dependency or access changes.",
-        "details": "Compared 3.2.2 and 3.2.3 tarballs: differences are assets/icon.png and icon.svg, the new OVERVIEW.md, and package.json (version, OVERVIEW.md in files and format:check)."
+        "id": "installation",
+        "summary": "No plugin build command is declared."
       }
     ],
     "capabilities": [
@@ -55,9 +54,10 @@
       {
         "id": "cap.credentials",
         "label": "Daemon authentication",
-        "summary": "Uses the host\u2019s Paseo credential for Follow-up calls through its daemon connection.",
+        "summary": "Uses the host’s Paseo credential for Follow-up calls through its daemon connection.",
         "details": "server/plugin-call.ts uses loopback by default or PASEO_DAEMON_URL when configured."
       }
-    ]
+    ],
+    "notes": []
   }
 }

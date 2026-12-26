@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/maya8237/paseo-workflows.git",
-    "commit": "b102ef28b09eba57090d3264c078ff20227f8e29",
-    "tag": "0.0.6"
+    "commit": "860c41badd8756efb0fabb116539c1e0284d011e",
+    "tag": "0.0.9"
   },
   "repository": {
     "url": "https://github.com/maya8237/paseo-workflows",
-    "commit": "b102ef28b09eba57090d3264c078ff20227f8e29"
+    "commit": "860c41badd8756efb0fabb116539c1e0284d011e"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-13T08:01:12Z",
   "submittedBy": "maya8237",
   "publishedAt": "2026-12-13T08:01:12Z",
-  "reviewedAt": "2026-12-15T06:03:10Z",
+  "reviewedAt": "2026-12-23T03:08:44Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5678",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6570",
     "platforms": [
       "desktop",
       "web",
@@ -33,20 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit b102ef2 is what tag 0.0.6 resolves to on the source repository, and the tree has no submodules."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The build runs npm ci --omit=dev --ignore-scripts; every lockfile entry resolves from registry.npmjs.org with an integrity hash, and the resolved sources are identical to 0.0.5."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled, minified or encoded code."
-      },
-      {
-        "id": "changes",
-        "summary": "Adds project settings, workflow share/import, custom command nodes, a configurable worktree folder and reviewer-verdict requests; no new network destinations or credential reads.",
-        "details": "Compared 0.0.5 and 0.0.6. New or changed server code: server/runs.ts (worktree folder, project variables), server/agent-reply-needed.ts, shared/share.ts and shared/project-config.ts (data transforms), server/agent-tools.ts (export_workflow/import_workflow tools). No new fetch, process or credential code."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

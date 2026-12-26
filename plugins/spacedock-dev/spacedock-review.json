@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/spacedock-dev/paseo-plugins.git",
-    "commit": "e1113283b8d7a12127d4458b1b457362640b0a10",
-    "tag": "spacedock-review-v0.1.1",
-    "pluginPath": "spacedock-review"
+    "commit": "55c96907c5e56c8524fa45e70538a788608c23f6",
+    "pluginPath": "spacedock-review",
+    "tag": "spacedock-review-v0.1.2"
   },
   "repository": {
     "url": "https://github.com/spacedock-dev/paseo-plugins",
-    "commit": "e1113283b8d7a12127d4458b1b457362640b0a10"
+    "commit": "55c96907c5e56c8524fa45e70538a788608c23f6"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T02:07:58Z",
   "submittedBy": "iamcxa",
   "publishedAt": "2026-12-15T02:07:58Z",
-  "reviewedAt": "2026-12-15T02:07:58Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5619",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6792",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag spacedock-review-v0.1.1 resolves to the pinned commit e111328 and the spacedock-review plugin directory."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime packages or install commands are declared; the lockfile resolves only to registry.npmjs.org and lists development-only packages."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The plugin ships readable TypeScript."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

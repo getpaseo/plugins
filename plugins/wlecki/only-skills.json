@@ -1,0 +1,55 @@
+{
+  "id": "wlecki/only-skills",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wlecki/paseo-only-skills.git",
+    "commit": "a7b05fef6afcde6dd9ac24a7f0ea533e56007db8",
+    "tag": "v1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/wlecki/paseo-only-skills",
+    "commit": "a7b05fef6afcde6dd9ac24a7f0ea533e56007db8"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T15:37:39Z",
+  "submittedBy": "wlecki",
+  "publishedAt": "2026-12-21T10:03:05Z",
+  "reviewedAt": "2026-12-23T04:43:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6844",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit against the submitted source."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
+      },
+      {
+        "id": "changes",
+        "summary": "Reads local instructions for interactive sessions and handles unreadable files on subsequent opens."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local instructions",
+        "summary": "Reads instructions and skill metadata from the configured folder and adds them to interactive agent prompts.",
+        "details": "The hook reads instructions.md, follows skill directory symlinks and includes skill names, descriptions and paths in the prompt sent to supporting providers. An optional rollout.json limits workspaces."
+      }
+    ]
+  }
+}

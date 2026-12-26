@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/mcpsly.git",
-    "commit": "a69ce5b8de93c496df101a8329be29227e01cf75"
+    "commit": "9fa84295d64ce614cc2e1fb9acba968c53e2c5d5",
+    "tag": "v1.6.3"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/mcpsly",
-    "commit": "a69ce5b8de93c496df101a8329be29227e01cf75"
+    "commit": "9fa84295d64ce614cc2e1fb9acba968c53e2c5d5"
   },
   "categories": [
     "orchestration",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-14T16:07:40Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-14T16:07:40Z",
-  "reviewedAt": "2026-12-17T20:02:46Z",
+  "reviewedAt": "2026-12-25T02:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6216",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7221",
     "platforms": [
       "desktop",
       "web",
@@ -31,20 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins the exact reviewed Git commit a69ce5b8de93."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript and JavaScript source; no obfuscation or minified code."
-      },
-      {
-        "id": "install",
-        "summary": "No install, build or lifecycle scripts; dependencies are development-only."
-      },
-      {
-        "id": "changes",
-        "summary": "v1.5.2 to v1.5.3 moves OpenCode and Pi MCP delivery to per-session config files and hardens the auth bridge; no new dependencies, network destinations or eval.",
-        "details": "Diffed both trees. server/isolation.ts writes per-session opencode.json and mcp.json under $PASEO_HOME/plugin-data/mcpsly/sessions/<agentId>/ and index.server.ts removes that directory when the agent is archived; server/mcp-bridge.mjs resolves symlinks before writing refreshed tokens, drains stdout before exit and waits for initialize; package.json and the lockfile change only the version."
+        "id": "dependencies",
+        "summary": "The manifest requests no dependency installation or build command."
       }
     ],
     "capabilities": [
@@ -83,6 +75,16 @@
         "label": "Creates MCP servers",
         "summary": "The Add MCP form writes a new server entry to the user's mcp.json and syncs it to enabled CLIs.",
         "details": "server/config.ts createServer validates name and http(s) URL, writes atomically with mode 0600; triggered by the mcpsly.server.create RPC from the settings screen."
+      },
+      {
+        "id": "cap.gemini",
+        "label": "Gemini sessions",
+        "summary": "Writes the selected MCP server configuration for Gemini sessions and reads the global configuration for defaults."
+      },
+      {
+        "id": "cap.reconnect",
+        "label": "MCP sign-in",
+        "summary": "Reconnect probes configured MCP commands or endpoints and uses a loopback OAuth callback with PKCE and state verification to save local tokens."
       }
     ]
   }

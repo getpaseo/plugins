@@ -1,0 +1,65 @@
+{
+  "id": "june-oh/mira",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/june-oh/paseo-mira.git",
+    "commit": "ec6aa456ccb06e140bfa32f728985cf528241693"
+  },
+  "repository": {
+    "url": "https://github.com/june-oh/paseo-mira",
+    "commit": "ec6aa456ccb06e140bfa32f728985cf528241693"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-23T02:53:58Z",
+  "submittedBy": "june-oh",
+  "publishedAt": "2026-12-23T02:53:58Z",
+  "reviewedAt": "2026-12-23T02:53:58Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/workspaces.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/activity.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/mobile.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/chat.png",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/ec6aa456ccb06e140bfa32f728985cf528241693/assets/plugins.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6514",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.model-calls",
+        "label": "Model calls",
+        "summary": "Optional matching, naming and classification send drafts, titles or workspace metadata to the selected provider.",
+        "details": "server/classify.ts runs background agents and client preferences use local storage."
+      },
+      {
+        "id": "cap.local-commands",
+        "label": "Local commands",
+        "summary": "Uses the Paseo CLI to inspect enabled plugins, rename chats and remove temporary agents.",
+        "details": "server/classify.ts passes the agent ID and title as separate arguments."
+      }
+    ]
+  }
+}

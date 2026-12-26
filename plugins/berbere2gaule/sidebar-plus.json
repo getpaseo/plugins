@@ -1,0 +1,64 @@
+{
+  "id": "berbere2gaule/sidebar-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
+    "commit": "6b021978de05e5b7aa3f1c6c59e3b993d5672d32",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
+    "commit": "6b021978de05e5b7aa3f1c6c59e3b993d5672d32"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedBy": "Berbere2Gaule",
+  "submittedAt": "2026-12-23T19:28:44Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No production dependencies or install step."
+      },
+      {
+        "id": "changes",
+        "summary": "The switcher and filters use existing host and workspace data on the client."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace management",
+        "summary": "Lists sessions across hosts and lets you pin, rename or archive selected workspaces.",
+        "details": "client/archive-dialog.tsx asks again before forcing an archive."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Device preferences",
+        "summary": "Stores sidebar preferences on this device and shares host colors and icons with other client plugins."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent navigation",
+        "summary": "Shows nested agents and opens selected conversations across connected hosts."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7333"
+  },
+  "reviewedAt": "2026-12-25T22:02:47Z",
+  "publishedAt": "2026-12-23T20:02:32Z"
+}

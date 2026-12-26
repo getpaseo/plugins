@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@ziptie-soft/paseo-plugin-local-decider",
-    "version": "3.6.1",
-    "resolved": "https://registry.npmjs.org/@ziptie-soft/paseo-plugin-local-decider/-/paseo-plugin-local-decider-3.6.1.tgz",
-    "integrity": "sha512-b+8bw6YqW4BebDw/SIrk5A1BtvmS6VBj17qBFQJMV6uYi//gi7/5Y66dSzyGlJteZfrDGiOuNeDiKCh5mRLyag=="
+    "version": "3.8.1",
+    "resolved": "https://registry.npmjs.org/@ziptie-soft/paseo-plugin-local-decider/-/paseo-plugin-local-decider-3.8.1.tgz",
+    "integrity": "sha512-wie72qUN8bDhDvrN2zSNJW5pw7jkzzdUJr0Q/T9F1Pagt7K338DekU2yXDWsFVG+oK8xhfwKxoTH8WCiFM6izQ=="
   },
   "repository": {
     "url": "https://github.com/ziptie-soft/local-decider/tree/HEAD/packages/paseo-plugin",
-    "commit": "12b230bd045550f636863927639034daad6d7aa8"
+    "commit": "70dc8a0e540452d4abd340809fef6c6614daa72c"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T23:02:56Z",
   "submittedBy": "SkeLLLa",
   "publishedAt": "2026-11-16T04:06:51Z",
-  "reviewedAt": "2026-12-11T22:14:58Z",
+  "reviewedAt": "2026-12-23T22:01:34Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5383",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7004",
     "platforms": [
       "desktop",
       "web",
@@ -33,20 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches pinned SHA-512 integrity; old and new releases compared."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 3.3.1 changes only package.json from the reviewed 3.3.0; the code is identical.",
-        "details": "Version, devDependency versions and localDecider.gateway (3.4.0 to 3.5.0) changed. All other 107 files are byte-identical."
+        "summary": "Both published tarballs match the pinned npm SHA-512 digests."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no lifecycle scripts; all packages are development-only."
+        "summary": "No dependency installation or build is required."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+        "id": "changes",
+        "summary": "Only package metadata changed, including the gateway version and development dependencies."
       }
     ],
     "capabilities": [

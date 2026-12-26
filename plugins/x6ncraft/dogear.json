@@ -1,0 +1,54 @@
+{
+  "id": "x6ncraft/dogear",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/x6ncraft/paseo-dogear.git",
+    "commit": "d30b4403e91b21946b63dfaede0d4691442dbaa5",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/x6ncraft/paseo-dogear",
+    "commit": "d30b4403e91b21946b63dfaede0d4691442dbaa5"
+  },
+  "submittedBy": "x6ncraft",
+  "submittedAt": "2026-12-25T11:22:06Z",
+  "categories": [
+    "sidebar"
+  ],
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the tagged Git commit and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Uses host libraries without an installation or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Reads agent summaries and pending request titles from all online hosts even when the sidebar is filtered."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Inbox settings",
+        "summary": "Stores decisions and ordering identifiers across hosts on the installation host."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7283"
+  },
+  "reviewedAt": "2026-12-25T12:02:23Z",
+  "publishedAt": "2026-12-25T12:02:23Z"
+}

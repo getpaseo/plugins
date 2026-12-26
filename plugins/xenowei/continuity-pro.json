@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xenowei/paseo-continuity-pro.git",
-    "commit": "d249207cdb1c57a87a9895f4b468cb2468502649",
-    "tag": "v1.0.2"
+    "commit": "c19c984a069ea22cbe119efd38f0ee3f44a6ded4",
+    "tag": "v1.0.4"
   },
   "repository": {
     "url": "https://github.com/xenowei/paseo-continuity-pro",
-    "commit": "d249207cdb1c57a87a9895f4b468cb2468502649"
+    "commit": "c19c984a069ea22cbe119efd38f0ee3f44a6ded4"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-14T04:45:06Z",
   "submittedBy": "xenowei",
   "publishedAt": "2026-12-15T02:04:37Z",
-  "reviewedAt": "2026-12-18T06:13:19Z",
+  "reviewedAt": "2026-12-23T06:02:09Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6272",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6886",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v1.0.2 matches the reviewed Git commit."
+        "summary": "The pinned Git tree contains the manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Production npm ci uses the unchanged locked dependency tree with lifecycle scripts disabled."
+        "summary": "Uses npm ci with a package lock and lifecycle scripts disabled."
       },
       {
         "id": "changes",
-        "summary": "Recovery can count toward automatic switch limits and background chats now show continuity controls."
+        "summary": "Provider selection now reads compact snapshots when the full list is empty."
       }
     ],
     "capabilities": [

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lthieu96/paseo-chat-polish.git",
-    "commit": "ba5e09acdda2f0e9be0f39b28f5242b6735d3f94"
+    "commit": "9050dc726c6383cf3c4d6a626e4e58b3c4f0465f",
+    "tag": "v0.21.4"
   },
   "repository": {
     "url": "https://github.com/lthieu96/paseo-chat-polish",
-    "commit": "ba5e09acdda2f0e9be0f39b28f5242b6735d3f94"
+    "commit": "9050dc726c6383cf3c4d6a626e4e58b3c4f0465f"
   },
   "categories": [
     "themes",
@@ -18,7 +19,7 @@
   "submittedAt": "2026-10-15T09:56:56Z",
   "submittedBy": "lthieu96",
   "publishedAt": "2026-10-15T10:09:22Z",
-  "reviewedAt": "2026-12-17T06:06:22Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/chat.png",
@@ -33,29 +34,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6104",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6778",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.21.3 tag resolves to the pinned Git commit ba5e09a."
-      },
-      {
-        "id": "update-diff",
-        "summary": "This update fixes the window layout for Paseo 0.21, adds a message-fill color to themes, fixes @-mention list redraws and adds Korean; the server code and dependency tree are unchanged.",
-        "details": "Compared v0.21.0 with v0.21.3: only client files, tests and docs changed (restyle CSS, window.ts, composer-mentions.ts, theme.ts, i18n); package.json and package-lock.json differ only in the version. No new network call, subprocess, eval or dependency."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies are fixed by package-lock.json, all from registry.npmjs.org, and installed with lifecycle scripts disabled."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
-      },
-      {
-        "id": "remote-code",
-        "summary": "The optional headless browser download is started by the user and checked against a pinned SHA-256 hash."
+        "summary": "npm ci uses the lockfile with npm registry integrity hashes and lifecycle scripts disabled."
       }
     ],
     "capabilities": [

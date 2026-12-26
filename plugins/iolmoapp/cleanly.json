@@ -1,0 +1,64 @@
+{
+  "id": "iolmoapp/cleanly",
+  "submittedAt": "2026-12-20T22:51:14Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-23T03:18:47Z",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/cleanly.git",
+    "commit": "9ef7c0d3ab7d9586d6d974a48207e03a778ce36a"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/cleanly",
+    "commit": "9ef7c0d3ab7d9586d6d974a48207e03a778ce36a"
+  },
+  "reviewedAt": "2026-12-23T03:18:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local data",
+        "summary": "Reads workspace files, temporary files and configured folders to populate components."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Looks up places, map tiles and images through Photon, OpenStreetMap and Wikimedia."
+      },
+      {
+        "id": "cap.render",
+        "label": "Interactive content",
+        "summary": "Displays generated HTML in frames and can send actions back to the conversation."
+      },
+      {
+        "id": "cap.git",
+        "label": "Local Git",
+        "summary": "Runs Git to inspect the workspace."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6588",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ]
+  }
+}

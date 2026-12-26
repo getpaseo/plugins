@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/go9fork/paseo-droid-multi.git",
-    "commit": "14efbd61880579167691225ba17d95569ea48229",
-    "tag": "v1.2.0"
+    "commit": "cea5188343e45af51f7363b6b086a103bced17df",
+    "tag": "v1.2.2"
   },
   "repository": {
     "url": "https://github.com/go9fork/paseo-droid-multi",
-    "commit": "14efbd61880579167691225ba17d95569ea48229"
+    "commit": "cea5188343e45af51f7363b6b086a103bced17df"
   },
   "categories": [
     "providers"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-10T16:15:04Z",
   "submittedBy": "go9sky",
   "publishedAt": "2026-12-10T20:16:00Z",
-  "reviewedAt": "2026-12-14T22:03:40Z",
+  "reviewedAt": "2026-12-19T18:04:02Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5437",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6316",
     "platforms": [
       "desktop"
     ],
@@ -28,27 +28,27 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The annotated v1.2.0 tag resolves to the pinned commit, which is the head of the multi branch."
+        "summary": "The annotated v1.2.2 tag matches the pinned commit."
       },
       {
         "id": "update-diff",
-        "summary": "Since v1.0.0 the plugin adds session import, rewind, archive sync, subagent sessions and idle-turn handling, all through the existing Droid SDK connection, with no new endpoints or subprocesses."
+        "summary": "The update handles compaction and translates Droid warnings locally."
       },
       {
         "id": "dependencies",
-        "summary": "Installation uses npm ci --omit=dev --ignore-scripts with a lockfile whose 430 packages all resolve to registry.npmjs.org with sha512 integrity; the only runtime change is the transitive zod moving from 4.6.7 to 4.4.3."
+        "summary": "Locked npm dependencies are unchanged and installation disables lifecycle scripts."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source; the SDK bundle is generated at install time and not committed."
+        "summary": "The build bundles the Droid SDK from locked inputs."
       },
       {
         "id": "network",
-        "summary": "The only requests go to api.factory.ai (or api.eu.factory.ai) with the account's own API key, unchanged from v1.0.0."
+        "summary": "Quota retries use the same Factory endpoint and reject redirects."
       },
       {
         "id": "execution",
-        "summary": "Subprocesses use fixed or user-configured argument lists without a shell, unchanged from v1.0.0."
+        "summary": "This update adds no subprocesses."
       }
     ],
     "capabilities": [

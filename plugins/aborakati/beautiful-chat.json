@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ABorakati/beautiful-chat.git",
-    "commit": "abe300cacf83c8de691a1ff6fe2da4ce7005b21c",
-    "tag": "v0.4.0"
+    "commit": "2e6673d532b833cee904a0164ba72f009ff0c2f4",
+    "tag": "v0.5.1"
   },
   "repository": {
     "url": "https://github.com/ABorakati/beautiful-chat",
-    "commit": "abe300cacf83c8de691a1ff6fe2da4ce7005b21c"
+    "commit": "2e6673d532b833cee904a0164ba72f009ff0c2f4"
   },
   "categories": [
     "utils"
@@ -16,24 +16,24 @@
   "submittedAt": "2026-09-15",
   "submittedBy": "ABorakati",
   "publishedAt": "2026-09-15",
-  "reviewedAt": "2026-12-15T08:02:58Z",
+  "reviewedAt": "2026-12-22T12:01:39Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/images/hero.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/images/thread.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-bash.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-read.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-image.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-edit.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-thinking.png",
-      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/abe300cacf83c8de691a1ff6fe2da4ce7005b21c/docs/images/tool-mcp.png"
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2e6673d532b833cee904a0164ba72f009ff0c2f4/images/hero.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2e6673d532b833cee904a0164ba72f009ff0c2f4/images/thread.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2e6673d532b833cee904a0164ba72f009ff0c2f4/docs/images/tool-bash.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2e6673d532b833cee904a0164ba72f009ff0c2f4/docs/images/tool-read.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2e6673d532b833cee904a0164ba72f009ff0c2f4/docs/images/tool-image.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2e6673d532b833cee904a0164ba72f009ff0c2f4/docs/images/tool-edit.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2e6673d532b833cee904a0164ba72f009ff0c2f4/docs/images/tool-thinking.png",
+      "https://raw.githubusercontent.com/ABorakati/beautiful-chat/2e6673d532b833cee904a0164ba72f009ff0c2f4/docs/images/tool-mcp.png"
     ],
     "description": "Restyles the chat stream with themed, syntax-highlighted cards for tool calls, reasoning, prompts, and replies."
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5690",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6399",
     "platforms": [
       "desktop",
       "web",
@@ -44,19 +44,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v0.4.0 resolves to the pinned commit abe300c, which descends from the previous pin 4e42ef8."
+        "summary": "The release tag matches the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies are unchanged; only the version string changed in package.json and the lockfile."
+        "summary": "The locked dependency tree is unchanged."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "The plugin ships readable TypeScript."
       },
       {
         "id": "changes",
-        "summary": "Version 0.4.0 changes client rendering and file-open behavior; the only server change is a headless-Linux check before the existing open/reveal commands."
+        "summary": "Image previews now use the Paseo image viewer."
       }
     ],
     "capabilities": [
@@ -69,7 +69,7 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads image files up to 3 MB from the agent's working folder or an absolute path to show thumbnails, including pasted prompt images.",
+        "summary": "Checks local image headers and returns file links for previews up to 3 MB, including absolute paths.",
         "details": "imageRpc handler in index.server.ts (MAX_IMAGE_BYTES)."
       },
       {
@@ -89,6 +89,11 @@
         "label": "Paseo panels",
         "summary": "Opens clicked file paths in Paseo's in-app file viewer and adds selected text to the owning agent's composer.",
         "details": "client/components/workspace-file-open.ts uses client.workspaceLayout to open paseo/file and paseo/files panels; client/components/selection-actions.ts uses client.composers({ agentId })."
+      },
+      {
+        "id": "cap.network",
+        "label": "Remote images",
+        "summary": "Displaying Markdown can load images from their original URLs."
       }
     ]
   }

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-defer",
-    "version": "4.3.2",
-    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.3.2.tgz",
-    "integrity": "sha512-MkmL3K53me21pWuQUPfn3UAtw33HUDg5XFCMcTLcSE1xVDC8SbXObTaBNvMwy2LIvGTDFRy8oF00bF2HON0saw=="
+    "version": "4.3.4",
+    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.3.4.tgz",
+    "integrity": "sha512-rAVAR5B7kKYtROzm/EEMacnb4UOigTkuWXzFZtqd5SDEfEjdRrR3XM0RGTTjJHBwLZBPYvaSF7Nm+jSz1unHjA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-defer",
-    "commit": "8b0cd819bd22def151cf349cf2f5ad1e99e71d3a"
+    "commit": "30c0b032d0dc21939b8aaf48c925f4f3e84f4371"
   },
   "categories": [
     "utils"
@@ -17,16 +17,16 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-15T22:10:35Z",
+  "reviewedAt": "2026-12-24T07:02:25Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5889",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7091",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 4.3.2 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 4.3.4 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -42,8 +42,8 @@
       },
       {
         "id": "changes",
-        "summary": "Patch release: only the icon, README, package description and version constant changed; no code, dependency or access changes.",
-        "details": "Compared 4.3.0 and 4.3.2 tarballs: differences are assets/icon.png and icon.svg, README.md, the package.json description and version. No dependency, script or network changes."
+        "summary": "Patch release: deferred messages reach agents in a workspace without a project, and queue behind a running turn; no new dependency, network or file access.",
+        "details": "Compared 4.3.3 and 4.3.4 tarballs: server/send-queued.ts is new, server/engine.ts sends through it, server/daemon.ts declares support for workspaces without a project, and nothing changed under client/."
       }
     ],
     "capabilities": [

@@ -1,0 +1,72 @@
+{
+  "id": "thomas13t/meeting-recorder",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Thomas13t/paseo-plugin-meeting-recorder.git",
+    "commit": "abd5c1f637c1cdcdd0b7df7762e1718bc00cbfa0",
+    "tag": "v1.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/Thomas13t/paseo-plugin-meeting-recorder",
+    "commit": "abd5c1f637c1cdcdd0b7df7762e1718bc00cbfa0"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-25T18:13:29Z",
+  "submittedBy": "Thomas13t",
+  "publishedAt": "2026-12-25T20:01:47Z",
+  "reviewedAt": "2026-12-26T14:04:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "Foreground agents can read transcripts across workspaces by default unless you restrict the tools to one workspace or disable access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Audio capture",
+        "summary": "Compiles and runs a helper on Apple Silicon Macs to record microphone and system audio with macOS permission."
+      },
+      {
+        "id": "cap.files",
+        "label": "Meeting records",
+        "summary": "Stores audio and transcripts in Paseo home and can export notes to a folder or Apple Notes."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Meeting search",
+        "summary": "Foreground agents can read transcripts across workspaces by default unless you restrict the tools to one workspace or disable access."
+      },
+      {
+        "id": "cap.network",
+        "label": "Summaries and exports",
+        "summary": "Sends transcripts to your chosen summary engine and meeting content to enabled destinations including Notion and webhooks."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Keychain",
+        "summary": "Stores and retrieves configured service credentials in the macOS Keychain."
+      },
+      {
+        "id": "cap.models",
+        "label": "Speech models",
+        "summary": "With your permission, downloads missing speech models from GitHub and verifies their checksums."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7438"
+  }
+}

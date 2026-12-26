@@ -1,0 +1,52 @@
+{
+  "id": "bearyjd/terminal-voice",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "bearyjd",
+  "submittedAt": "2026-12-24T19:36:55Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/bearyjd/paseo-terminal-voice.git",
+    "commit": "f5e6c0e4e546609cd932dd96feec05393b13cbc2"
+  },
+  "repository": {
+    "url": "https://github.com/bearyjd/paseo-terminal-voice",
+    "commit": "f5e6c0e4e546609cd932dd96feec05393b13cbc2"
+  },
+  "reviewedAt": "2026-12-24T20:05:54Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7188",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree contains the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No plugin install or build command is required."
+      },
+      {
+        "id": "input",
+        "summary": "Terminal input is reduced to one line with control characters removed."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.terminal",
+        "label": "Terminal input",
+        "summary": "Lists workspace terminals and inserts a single line into the chosen terminal when you tap Insert."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-24T20:05:54Z"
+}

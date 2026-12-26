@@ -1,0 +1,66 @@
+{
+  "id": "sixsevenappslab/cockpit",
+  "submittedBy": "jesusmartincalvo",
+  "submittedAt": "2026-12-26T02:02:48Z",
+  "publishedAt": "2026-12-26T02:02:48Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/sixsevenappslab/paseo-cockpit.git",
+    "commit": "21a2f0a62b2547f1b607d78a3e01030ff5e7465a",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/sixsevenappslab/paseo-cockpit",
+    "commit": "21a2f0a62b2547f1b607d78a3e01030ff5e7465a"
+  },
+  "categories": [
+    "sidebar",
+    "orchestration",
+    "daemon-management"
+  ],
+  "reviewedAt": "2026-12-26T02:02:48Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7351",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install step or runtime npm dependencies are required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.session-actions",
+        "label": "Session actions",
+        "summary": "Reads session state and can send prompts, archive selected sessions or schedule resumes after quota recovery."
+      },
+      {
+        "id": "cap.local-commands",
+        "label": "Local commands",
+        "summary": "Runs Paseo, Git and optionally GitHub CLI and a host-configured usage script."
+      },
+      {
+        "id": "cap.local-files",
+        "label": "Local files",
+        "summary": "Checks login file metadata, reads harness configuration and optional transcript excerpts, and saves preferences and recovery jobs."
+      },
+      {
+        "id": "cap.optional-summaries",
+        "label": "Optional summaries",
+        "summary": "Sends assistant text through OpenCode or Claude when AI briefs are enabled."
+      }
+    ]
+  }
+}

@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.41.0",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.41.0.tgz",
-    "integrity": "sha512-9OuozJ5uFpKDNbxKbg15w/pE48froORK69jaC96IbpI81WpL4LZx/nBmjd3J6kt9rGBZdWCjSS9z/IM5DDzE7g=="
+    "version": "1.46.3",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.46.3.tgz",
+    "integrity": "sha512-zTv9L2JlFGTGKwdYwBzyoChCzOqas/Y0nTUVu8BuOAOOErnLKdwWqnIMlgh6fp1v1WkwyTWVqJYNceFlm3fF1A=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-18T04:04:32Z",
+  "reviewedAt": "2026-12-24T22:04:38Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6224",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7197",
     "platforms": [
       "desktop",
       "web",
@@ -38,15 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both tarballs match the pinned SHA-512 hashes and npm metadata."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The package has no runtime dependencies or installation hooks."
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
       },
       {
         "id": "changes",
-        "summary": "Optional Linux routing keeps a separate Claude sign-in for each account and provider configuration folder."
+        "summary": "Checked the composer account button and incremental updates to agent routing."
       }
     ],
     "capabilities": [
@@ -70,6 +66,11 @@
         "id": "cap.network",
         "label": "Provider requests",
         "summary": "Checks usage and account information through provider APIs and configured proxies."
+      },
+      {
+        "id": "cap.gateway",
+        "label": "Gateway credentials",
+        "summary": "Supports OpenAI API keys and routes Antigravity requests with credentials to the gateway the user selects."
       }
     ]
   }

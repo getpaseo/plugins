@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JaehyunYoo/poby-chart.git",
-    "commit": "23a31623259f290065c443aa934703896610009f"
+    "commit": "a7ccf3b6ebe05d37f3ad903039faaeaf5a3e9e4a",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/JaehyunYoo/poby-chart",
-    "commit": "23a31623259f290065c443aa934703896610009f"
+    "commit": "a7ccf3b6ebe05d37f3ad903039faaeaf5a3e9e4a"
   },
   "categories": [
     "extras",
@@ -16,5 +17,38 @@
   "submittedAt": "2026-11-30T10:02:54Z",
   "submittedBy": "JaehyunYoo",
   "publishedAt": "2026-11-30T12:02:37Z",
-  "reviewedAt": "2026-11-30T12:02:37Z"
+  "reviewedAt": "2026-12-23T03:48:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Inline charts",
+        "summary": "Renders structured chart data from chat messages with selectable colors."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6662",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      },
+      {
+        "id": "changes",
+        "summary": "The update expands chart rendering and color options."
+      }
+    ]
+  }
 }

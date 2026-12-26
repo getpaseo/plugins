@@ -1,0 +1,49 @@
+{
+  "id": "joonheeu/project-chips",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "joonheeu",
+  "submittedAt": "2026-12-21T06:31:43Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/joonheeu/paseo-plugin-collection.git",
+    "commit": "387c763bb67ca3c69225b3bf02c86988d49a79e0",
+    "pluginPath": "project-chips"
+  },
+  "repository": {
+    "url": "https://github.com/joonheeu/paseo-plugin-collection",
+    "commit": "387c763bb67ca3c69225b3bf02c86988d49a79e0"
+  },
+  "reviewedAt": "2026-12-23T03:48:31Z",
+  "publishedAt": "2026-12-23T03:48:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.navigation",
+        "label": "Chat navigation",
+        "summary": "Matches assistant text against workspace and conversation names to open links locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6660",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      }
+    ]
+  }
+}

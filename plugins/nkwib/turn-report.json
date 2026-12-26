@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nkwib/paseo-turn-report.git",
-    "commit": "85f598cc5859c129459e3309e8db3a3d3b8c6f8c",
-    "tag": "v0.2.0"
+    "commit": "7c12cb85af421101559b5eda12106cf4ff637fcb",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/nkwib/paseo-turn-report",
-    "commit": "85f598cc5859c129459e3309e8db3a3d3b8c6f8c"
+    "commit": "7c12cb85af421101559b5eda12106cf4ff637fcb"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,34 @@
   "submittedAt": "2026-10-19T12:07:35Z",
   "submittedBy": "nkwib",
   "publishedAt": "2026-10-19T12:34:19Z",
-  "reviewedAt": "2026-10-21T12:02:05Z"
+  "reviewedAt": "2026-12-23T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6954",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Reads turn evidence and runs the project checks the user approves."
+      }
+    ]
+  }
 }

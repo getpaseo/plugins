@@ -1,0 +1,68 @@
+{
+  "id": "letmypeoplegosurfing/project-icons",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/letmypeoplegosurfing/paseo-project-icons.git",
+    "commit": "9ebf35ca385f1f718a9fcd80ecf4477eb4fb5b0b"
+  },
+  "repository": {
+    "url": "https://github.com/letmypeoplegosurfing/paseo-project-icons",
+    "commit": "9ebf35ca385f1f718a9fcd80ecf4477eb4fb5b0b"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-25T00:01:12Z",
+  "submittedBy": "letmypeoplegosurfing",
+  "publishedAt": "2026-12-25T00:01:12Z",
+  "reviewedAt": "2026-12-25T14:04:21Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7298",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and both plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "The overview and package metadata changed while the icon renderer and suggestion code stayed the same."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-files",
+        "label": "Project data",
+        "summary": "Reads project metadata and saves previous icons for undo."
+      },
+      {
+        "id": "cap.daemon",
+        "label": "Project icons",
+        "summary": "Uses the local owner connection with workspace read and manage permissions to read and set project icons."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Icon rendering",
+        "summary": "Runs a fixed macOS script to draw emoji icons."
+      },
+      {
+        "id": "cap.providers",
+        "label": "Optional AI suggestions",
+        "summary": "Sends project names, folder names, titles, descriptions and technologies to the selected provider when you ask."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/weineel/paseo-channels.git",
-    "commit": "2999913c4d94e62a19735e92762d659339f9ed26",
-    "tag": "v0.2.0"
+    "commit": "374e80a69331d6ac4840280fb9ba190e67059597",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/weineel/paseo-channels",
-    "commit": "2999913c4d94e62a19735e92762d659339f9ed26"
+    "commit": "374e80a69331d6ac4840280fb9ba190e67059597"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-09T08:06:39Z",
   "submittedBy": "weineel",
   "publishedAt": "2026-12-09T08:50:00Z",
-  "reviewedAt": "2026-12-10T14:02:33Z",
+  "reviewedAt": "2026-12-23T08:03:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5213",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6902",
     "platforms": [
       "desktop",
       "web"
@@ -30,25 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.2.0 tag resolves to the pinned commit 2999913 on the declared remote."
+        "summary": "Verified the manifest and entry files at the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "Dependencies are unchanged from the previous review: npm ci --omit=dev --ignore-scripts against npm-shrinkwrap.json, which changes only the version fields.",
-        "details": "package.json and npm-shrinkwrap.json differ from the earlier pin only in version and the packaged asset list."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no bundled or obfuscated code."
-      },
-      {
-        "id": "authorization",
-        "summary": "Messages reach agents only from the paired owner, allowed group members, or (opt-in, owner-confirmed) Feishu senders inside the app availability scope; agent tool approvals stay in Paseo."
-      },
-      {
-        "id": "changes",
-        "summary": "New progress, history, avatar and tool-detail code uses existing network destinations and filters credentials and paths before posting to chat.",
-        "details": "server/tool-progress.ts echoes only allow-listed git and read-only shell commands and workspace-relative paths, and drops values that look like credentials. server/channels/avatar.ts accepts https URLs on platform hosts only, no redirects, 256 KB cap, raster types only."
+        "summary": "Uses a locked npm install with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -81,6 +67,11 @@
         "label": "Feishu history tool",
         "summary": "Gives agents a read_feishu_history tool that reads earlier messages from the Feishu chat that started the current request.",
         "details": "server/history-tool.ts and index.server.ts add the tool in agent.open.before for interactive agents; server/bridge.ts readFeishuHistory requires the per-turn requestKey, an active owned turn and an unshared agent. Reads follow Paseo tool approval settings."
+      },
+      {
+        "id": "cap.registration",
+        "label": "Bot registration",
+        "summary": "Requests Feishu app credentials when you authorize bot creation."
       }
     ]
   }

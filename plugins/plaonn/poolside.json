@@ -1,0 +1,59 @@
+{
+  "id": "plaonn/poolside",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/plaonn/paseo-poolside.git",
+    "commit": "3aaf431fd738f9c316a31fbe9f52c0f72af69fa4",
+    "tag": "v1.0.3"
+  },
+  "repository": {
+    "url": "https://github.com/plaonn/paseo-poolside",
+    "commit": "3aaf431fd738f9c316a31fbe9f52c0f72af69fa4"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-19T17:58:20Z",
+  "submittedBy": "plaonn",
+  "reviewedAt": "2026-12-25T14:04:20Z",
+  "publishedAt": "2026-12-23T02:39:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.local-commands",
+        "label": "Local commands",
+        "summary": "Runs the Paseo usage CLI regularly and requests a provider refresh when you press refresh."
+      },
+      {
+        "id": "cap.local-history",
+        "label": "Local history",
+        "summary": "Stores usage measurements and card order on the host using hashed identifiers."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7293",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and both plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Poolside uses existing usage readings to distinguish measured five-hour consumption from estimated headroom."
+      }
+    ]
+  }
+}

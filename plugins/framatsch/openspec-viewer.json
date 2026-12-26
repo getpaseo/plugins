@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/framatsch/paseo-openspec.git",
-    "commit": "021f3c240dc4c6d2c8a1ef8be258a9ce18d9511f",
-    "tag": "v0.8.1"
+    "commit": "f145fc2142ad3c6434c63a431d243abb0ba5239e",
+    "tag": "v0.10.0"
   },
   "repository": {
     "url": "https://github.com/framatsch/paseo-openspec",
-    "commit": "021f3c240dc4c6d2c8a1ef8be258a9ce18d9511f"
+    "commit": "f145fc2142ad3c6434c63a431d243abb0ba5239e"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T21:52:37Z",
   "submittedBy": "framatsch",
   "publishedAt": "2026-11-28T22:01:56Z",
-  "reviewedAt": "2026-12-15T08:00:43Z",
+  "reviewedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5699",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6466",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.8.1 tag resolves to the pinned commit."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The release declares no production dependencies or preparation commands."
+        "summary": "No dependency installation or build step is required."
       },
       {
-        "id": "changes",
-        "summary": "The release stops following symbolic links when scanning, reading and watching openspec/ files."
+        "id": "scope",
+        "summary": "Scans the selected project’s openspec directory and starts a profile-based agent after confirmation."
       }
     ],
     "capabilities": [
@@ -55,6 +55,11 @@
         "label": "Local commands",
         "summary": "Runs git worktree list to find sibling worktrees of the open workspace.",
         "details": "server/worktrees.ts calls execFile(\"git\", [\"worktree\",\"list\",\"--porcelain\",\"-z\"]) without a shell."
+      },
+      {
+        "id": "cap.agent-actions",
+        "label": "Agent actions",
+        "summary": "Scans the selected project’s openspec directory and starts a profile-based agent after confirmation."
       }
     ]
   }

@@ -60,3 +60,7 @@ API keys and AWS access keys that you enter are stored in the account's own fold
 - Claude usage for an idle account retains its last reading between refreshes; background sign-in renewal covers stale resets and limited accounts, and Anthropic rate-limits the usage endpoint.
 
 *This plugin entry was imported from [paseo.cafe](https://paseo.cafe/plugins/zerosub).*
+
+## API accounts
+
+You can also use an OpenAI API key with Codex. API usage is billed separately from your subscription. For Antigravity API accounts, choose a Gemini-compatible gateway you trust. It receives your key and requests. Use HTTPS to protect them in transit.

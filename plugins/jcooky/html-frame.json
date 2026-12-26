@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jcooky/paseo-html-frame.git",
-    "commit": "d3955ecdde580f01f0e79a66658648e6919590f4"
+    "commit": "b8cacb9cd32371fc0d9ddfe2781c47042da3f5be",
+    "tag": "v0.1.4"
   },
   "repository": {
     "url": "https://github.com/jcooky/paseo-html-frame",
-    "commit": "d3955ecdde580f01f0e79a66658648e6919590f4"
+    "commit": "b8cacb9cd32371fc0d9ddfe2781c47042da3f5be"
   },
   "categories": [
     "utils"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-15T07:16:51Z",
   "submittedBy": "jcooky",
   "publishedAt": "2026-12-15T14:03:59Z",
-  "reviewedAt": "2026-12-15T14:03:59Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5777",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6776",
     "platforms": [
       "desktop",
       "web",
@@ -30,19 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins commit d3955ec of jcooky/paseo-html-frame, which is main and the v0.1.3 tag named in the submission issue."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No build or install step and no runtime npm dependencies; package-lock.json covers development dependencies only, all from registry.npmjs.org."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or minified code."
-      },
-      {
-        "id": "media",
-        "summary": "Two PNG screenshots of views in the chat are present in the pinned tree and listed in the manifest."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -55,8 +48,7 @@
       {
         "id": "cap.filesystem",
         "label": "Read HTML views",
-        "summary": "Reads an .html or .htm file an agent references, only inside that agent's working directory and up to 1 MB.",
-        "details": "server/read-view-file.ts resolves symlinks with realpath and rejects paths outside the agent's cwd, other extensions and larger files."
+        "summary": "Reads an .html or .htm file an agent references, only inside that agent's working directory and up to 32 MB."
       },
       {
         "id": "cap.sandboxed-code",

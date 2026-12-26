@@ -1,0 +1,52 @@
+{
+  "id": "imxv/workweave",
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedBy": "imxv",
+  "submittedAt": "2026-12-23T14:45:25Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/imxv/paseo-workweave.git",
+    "commit": "120e89dd730a36b0d2baabab7522cb42e607698e",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/imxv/paseo-workweave",
+    "commit": "120e89dd730a36b0d2baabab7522cb42e607698e"
+  },
+  "reviewedAt": "2026-12-23T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6959",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.worktrees",
+        "label": "Worktrees",
+        "summary": "Creates task workspaces, writes coordination instructions and runs Git for branch and diff information."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T16:03:11Z"
+}

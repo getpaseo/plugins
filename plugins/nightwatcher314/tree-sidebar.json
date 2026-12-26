@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-tree-sidebar.git",
-    "commit": "26f1cba5112829d0c0e5e21be50c4e462cc6d1b7",
-    "tag": "v0.19.0"
+    "commit": "4b7fda0dea97004a30c01b0f3b68181323e7c5f1",
+    "tag": "v0.21.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-tree-sidebar",
-    "commit": "26f1cba5112829d0c0e5e21be50c4e462cc6d1b7"
+    "commit": "4b7fda0dea97004a30c01b0f3b68181323e7c5f1"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-27T19:22:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-28T00:01:18Z",
-  "reviewedAt": "2026-12-17T16:20:00Z",
+  "reviewedAt": "2026-12-19T22:01:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6200",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6328",
     "platforms": [
       "desktop",
       "web",
@@ -34,16 +34,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.19.0 resolves to the reviewed commit 26f1cba, a descendant of the previous pin."
+        "summary": "Tag v0.21.0 matches the reviewed Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies or preparation commands; the lockfile diff touches development dependencies only."
+        "summary": "Only development dependencies are declared and no install or build step is requested."
       },
       {
         "id": "changes",
-        "summary": "Adds a Mark workspace as unread action and a setting to stop grouping closed children; visibility-based polling pause.",
-        "details": "server/agent.ts adds a workspace.mark-unread RPC that calls the local daemon client markWorkspaceUnread for the plugin host only; client changes are UI, settings and polling pause. No network, subprocess or eval code was added."
+        "summary": "Connected host operations check the destination server identity."
       }
     ],
     "capabilities": [
@@ -55,9 +54,9 @@
       },
       {
         "id": "cap.daemon",
-        "label": "Local daemon connection",
-        "summary": "Opens one connection to the Paseo daemon it runs in for read and unread marks, renames, project removal, sub-agent lists and heartbeat details.",
-        "details": "server/core/local-daemon.ts loads Paseo's own daemon client from the host installation and its local credential; server/agent.ts and server/project.ts call clearAgentAttention, markWorkspaceUnread, updateAgent, removeProject, listProviderSubagents, fetchAgent and scheduleInspect only when the requested host ID matches this daemon."
+        "label": "Connected hosts",
+        "summary": "Uses Paseo connections for chat activity, schedule information and archive undo, and checks Live Browser activity before bulk archiving.",
+        "details": "server/core/local-daemon.ts uses host-provided modules and checks online hosts and server IDs. server/live-workspaces.ts requests browser.active_workspaces. server/archive-undo.ts checks undo support."
       },
       {
         "id": "cap.subprocesses",
@@ -68,7 +67,7 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads Claude Code background task output when you open that task's tab.",
+        "summary": "Saves sidebar preferences and project order and reads Claude Code task output when you open the task tab.",
         "details": "server/core/background-work-log.ts reads .output files only inside claude-<uid> temp folders, with ID patterns, realpath containment and an owner check; reads are capped slices. Paseo config is now read through the plugin SDK."
       }
     ]

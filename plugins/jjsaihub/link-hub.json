@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JJsAIhub/paseo-link-hub.git",
-    "commit": "c5e9e819c2ef7d43d3164323b8ef03c0579eb308",
-    "tag": "v1.2.0"
+    "commit": "aa5fd7f0daacadb126375648c6bad6abe8bcd620",
+    "tag": "v1.3.0"
   },
   "repository": {
     "url": "https://github.com/JJsAIhub/paseo-link-hub",
-    "commit": "c5e9e819c2ef7d43d3164323b8ef03c0579eb308"
+    "commit": "aa5fd7f0daacadb126375648c6bad6abe8bcd620"
   },
   "categories": [
     "utils",
@@ -17,5 +17,36 @@
   "submittedAt": "2026-11-28T13:26:20Z",
   "submittedBy": "JJsAIhub",
   "publishedAt": "2026-11-28T14:04:06Z",
-  "reviewedAt": "2026-11-28T14:04:06Z"
+  "reviewedAt": "2026-12-23T04:52:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6867",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The submitted Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-applications",
+        "label": "Local applications",
+        "summary": "Handles chat links and launches local applications or the system share picker on request."
+      }
+    ]
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "2c5b2d19a679e885207038df102ed885eb82a140",
-    "tag": "v1.10.0"
+    "commit": "32e82e3402ce6eebe89c36d38d860f1878ad5262",
+    "tag": "v1.12.0"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "2c5b2d19a679e885207038df102ed885eb82a140"
+    "commit": "32e82e3402ce6eebe89c36d38d860f1878ad5262"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-18T04:13:45Z",
+  "reviewedAt": "2026-12-26T02:02:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6243",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7345",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The listing pins the reviewed Git tree at 2c5b2d19a6."
+        "summary": "Verified the Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No build step or runtime dependencies are required."
-      },
-      {
-        "id": "changes",
-        "summary": "Folder creation requires a second confirmation if the requested path is missing."
+        "summary": "No install step or runtime npm dependencies are required."
       }
     ],
     "capabilities": [
@@ -54,8 +50,8 @@
       {
         "id": "cap.plugin-settings",
         "label": "Plugin settings",
-        "summary": "Stores your groups, colors and icons in its own plugin settings on the daemon.",
-        "details": "shared/settings.ts registers the groups and decorations settings documents; appearance and folding are stored per device."
+        "summary": "Stores groups, workspace order, colors and icons in plugin settings on the host.",
+        "details": "shared/settings.ts defines a separate workspace-order document keyed by project. Appearance and folding are stored per device."
       },
       {
         "id": "cap.codex-state",
@@ -80,6 +76,11 @@
         "label": "Project folders",
         "summary": "Searches for folders on the plugin host and adds or creates a project folder on request.",
         "details": "server/remove-project.ts lists directories for typed paths and uses the local daemon for folder suggestions, project addition and confirmed creation."
+      },
+      {
+        "id": "cap.subagent-tasks",
+        "label": "Subagent tasks",
+        "summary": "Shows the first nonempty line of running subagent tasks from the daemon, up to 200 characters."
       }
     ]
   }

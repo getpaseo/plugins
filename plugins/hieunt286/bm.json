@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-bm-plugin",
-    "version": "0.9.0",
-    "resolved": "https://registry.npmjs.org/paseo-bm-plugin/-/paseo-bm-plugin-0.9.0.tgz",
-    "integrity": "sha512-DXHuS6LLiZmqiBMwFyYGgR1U5Fv9UyT5PFuYxnU3t+NeyoSXkVFmvBxHIyj9J/4XO3lZ9FAUJ1rpFlpba6WrnQ=="
+    "version": "0.9.1",
+    "resolved": "https://registry.npmjs.org/paseo-bm-plugin/-/paseo-bm-plugin-0.9.1.tgz",
+    "integrity": "sha512-HGtxIaOVqLmjsM7NfWOYD6enB2ce4RBueh8Cj2FVFcPd8wzY/Q4abYoiBP+Oepr/q2T55PKEDqacUnJKo6XVZQ=="
   },
   "repository": {
     "url": "https://github.com/hieunt286/paseo-bm/tree/HEAD/plugin-package",
-    "commit": "ad1ba086c018e1ca6b83f134b25ad6aea3624506"
+    "commit": "18948dd20487c9fc1399ee9d4366762a73c3f9d2"
   },
   "categories": [
     "orchestration",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-09-25",
   "submittedBy": "hieunt286",
   "publishedAt": "2026-09-25",
-  "reviewedAt": "2026-11-22T13:27:50Z",
+  "reviewedAt": "2026-12-23T14:03:53Z",
   "listing": {
     "name": "Beads Management",
     "media": [
@@ -27,6 +27,51 @@
       "https://raw.githubusercontent.com/hieunt286/paseo-bm/ab6c56a8561469fd8660780f063d7b03e2bd95b3/plugin-package/images/03-project-beads.jpg",
       "https://raw.githubusercontent.com/hieunt286/paseo-bm/ab6c56a8561469fd8660780f063d7b03e2bd95b3/plugin-package/images/04-settings-autonomy.jpg",
       "https://raw.githubusercontent.com/hieunt286/paseo-bm/ab6c56a8561469fd8660780f063d7b03e2bd95b3/plugin-package/images/05-chat-manager.jpg"
+    ],
+    "description": "Coordinate agents across repositories and track their work and approval requests in a mission dashboard."
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6934",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "bundled",
+        "summary": "Minified client and server bundles limit line-by-line comparison of this update."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "The bundled dashboard reorganizes mission and settings views and updates agent instructions."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent coordination",
+        "summary": "Starts and directs agents that can work without permission prompts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Manages Git worktrees and can install Beads tools and skills after confirmation."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Mission storage",
+        "summary": "Stores project memory, workflow records and preferences on the daemon host."
+      }
     ]
   }
 }

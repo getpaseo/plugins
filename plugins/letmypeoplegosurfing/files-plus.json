@@ -1,0 +1,62 @@
+{
+  "id": "letmypeoplegosurfing/files-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/letmypeoplegosurfing/paseo-files-plus.git",
+    "commit": "0b5d316cf3480fdbf200dbe47fb52097177aca49"
+  },
+  "repository": {
+    "url": "https://github.com/letmypeoplegosurfing/paseo-files-plus",
+    "commit": "0b5d316cf3480fdbf200dbe47fb52097177aca49"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-24T07:26:32Z",
+  "submittedBy": "letmypeoplegosurfing",
+  "publishedAt": "2026-12-24T08:03:27Z",
+  "reviewedAt": "2026-12-25T14:04:21Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7297",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and both plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "The drop target now shows a solid outline during a drag and file operations are unchanged."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-files",
+        "label": "File management",
+        "summary": "Searches, transfers, changes and deletes files, including inside linked folders outside the project."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses Git for status and macOS utilities for Finder drops, clipboard and trash."
+      },
+      {
+        "id": "cap.network",
+        "label": "File transfers",
+        "summary": "Uses Paseo connections and single-use local download links for drag and drop."
+      }
+    ]
+  }
+}

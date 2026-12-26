@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Azhc/paseo-session-status.git",
-    "commit": "304f7318ba1f8ef7f3c998cdfb31c5836134d480",
-    "tag": "v0.2.1"
+    "commit": "6a8abd0fa4d63abebec504b3d01727c91ef8b6c4"
   },
   "repository": {
     "url": "https://github.com/Azhc/paseo-session-status",
-    "commit": "304f7318ba1f8ef7f3c998cdfb31c5836134d480"
+    "commit": "6a8abd0fa4d63abebec504b3d01727c91ef8b6c4"
   },
   "categories": [
     "utils"
@@ -16,11 +15,11 @@
   "submittedAt": "2026-12-15T18:01:59Z",
   "submittedBy": "Azhc",
   "publishedAt": "2026-12-15T18:01:59Z",
-  "reviewedAt": "2026-12-16T10:01:56Z",
+  "reviewedAt": "2026-12-24T08:03:28Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5991",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7109",
     "platforms": [
       "desktop",
       "web",
@@ -31,24 +30,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.2.1 resolves to the pinned commit 304f7318ba1f8ef7f3c998cdfb31c5836134d480."
+        "summary": "The selected Git revision resolves to the pinned commit."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build command; package.json changes only the version."
+        "summary": "No production dependencies or installation step are required."
       },
       {
         "id": "changes",
-        "summary": "Adds a read-only Pi / OMP session log parser, fixes cache-hit calculation and stabilizes popover scrolling.",
-        "details": "Compared v0.2.0 (48595d4) with v0.2.1 (304f731). New parsePiJsonl in server/telemetry.ts reads the transcript found by resolveProviderTranscript (~/.pi/agent/sessions, inside-base and lstat regular-file checks) with the bounded streaming JSONL reader and returns numeric usage and timing only; no fetch, subprocess, eval or writes. Client changes (status-ui, telemetry-ui, use-session-status) were diff-scanned for network, execution and storage calls and found none."
+        "summary": "The popover adjusts padding and scroll height without changing session file access."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem-read",
-        "label": "Reads file locations",
-        "summary": "Reads the current session's transcript and Antigravity conversation database on the daemon host, read-only, to show token, speed and latency figures and the file paths.",
-        "details": "server/telemetry.ts parses Claude, Codex, Pi/OMP and Antigravity transcript JSONL with bounded streaming readers and opens conversations/<id>.db with node:sqlite readOnly: true; paths are validated against the provider's own folders. Nothing is written and nothing leaves the host."
+        "label": "Reads local session files",
+        "summary": "Shows session metrics, paths, tools and the contents of local instruction, skill and memory files in Paseo.",
+        "details": "server/context.ts reads provider transcripts or a read-only Antigravity database and checks MCP configuration for server names. It reads up to 64 KiB per detail file under the user home or Paseo directory and returns the text to the connected client."
       }
     ]
   }

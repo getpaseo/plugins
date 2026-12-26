@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "1da64e5cb4c6ab948e29ff9365b18d7227f33206",
-    "tag": "v0.191.0"
+    "commit": "39513200391a4d6438daabe6f51672ee7a27bc63",
+    "tag": "v0.223.6"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "1da64e5cb4c6ab948e29ff9365b18d7227f33206"
+    "commit": "39513200391a4d6438daabe6f51672ee7a27bc63"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-17T16:25:00Z",
+  "reviewedAt": "2026-12-26T14:04:04Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6198",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7434",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Record pins commit 1da64e5 and tag v0.191.0 resolves to it."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The lockfile differs from v0.189.0 only in the version string; no dependency changes."
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "Compared with v0.189.0: a Repositories page in the independent-project menu, and add/remove now also update open task folders with local git commands.",
-        "details": "client/independent-members-menu.tsx and sidebar-view.tsx (UI over existing RPCs); server/independent-projects.ts addToTasks/removeFromTasks run git branch, clone --local, fetch from the task clone, status and rm of the task member folder recorded in the plugin's own task files; removal is refused when git status shows uncommitted changes. No new network destination, dependency or privilege."
+        "summary": "The update adjusts sidebar text and icon sizes without changing dependencies or permissions."
       }
     ],
     "capabilities": [
@@ -65,9 +60,8 @@
       },
       {
         "id": "cap.git",
-        "label": "Branch deletion",
-        "summary": "Deletes local Git branches you select and confirm in Branch cleanup; remote branches are never deleted.",
-        "details": "server/branches.ts removeBranches re-lists branches and refuses protected, current, worktree, tracked or changed branches before git branch -D."
+        "label": "Git cleanup",
+        "summary": "On confirmation, removes worktrees, deletes local branches or fast-forwards the main checkout."
       },
       {
         "id": "cap.agents",
@@ -128,6 +122,31 @@
         "label": "Claude Artifacts (off by default)",
         "summary": "When you turn on its setting, Claude agents start with Claude Code's claude.ai Artifacts tools, which publish what the agent creates to claude.ai under your signed-in account.",
         "details": "server/claude-artifacts.ts adds CLAUDE_CODE_ARTIFACT=1 to the env of agents whose provider id starts with claude in an agent.open.before hook, only while the host setting claude-artifacts.enabled is true. It never overwrites an existing value and skips history opens. Morphise itself sends nothing; the connection is Claude Code's own."
+      },
+      {
+        "id": "cap.artifacts",
+        "label": "Project artifacts",
+        "summary": "Agents can save files to the project artifact store and you can enable automatic approval for those tools."
+      },
+      {
+        "id": "cap.timeline",
+        "label": "Activity history",
+        "summary": "The Activities view reads agent timeline pages to show work history and artifacts."
+      },
+      {
+        "id": "cap.swarm",
+        "label": "Shared workspace workers",
+        "summary": "Starting a swarm lets a coordinator run up to five workers that can use provider quota and edit shared files."
+      },
+      {
+        "id": "cap.preview",
+        "label": "Preview preferences",
+        "summary": "Can save selected preview controls on the device and restore them to the page."
+      },
+      {
+        "id": "cap.installer-review",
+        "label": "Installer review",
+        "summary": "Reads local installer metadata and can compare files and check package signatures during cleanup review."
       }
     ]
   }

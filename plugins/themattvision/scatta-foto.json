@@ -1,0 +1,74 @@
+{
+  "id": "themattvision/scatta-foto",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/themattvision/paseo-scatta-foto.git",
+    "commit": "18684ae7784ba9530aa3b74d00d9c7b35bc19f5f"
+  },
+  "repository": {
+    "url": "https://github.com/themattvision/paseo-scatta-foto",
+    "commit": "18684ae7784ba9530aa3b74d00d9c7b35bc19f5f"
+  },
+  "submittedBy": "themattvision",
+  "submittedAt": "2026-12-24T20:01:57Z",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "reviewedAt": "2026-12-26T12:05:27Z",
+  "publishedAt": "2026-12-25T02:02:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7397",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.camera",
+        "label": "Camera and microphone",
+        "summary": "Requests browser camera access and asks for microphone access in video mode."
+      },
+      {
+        "id": "cap.files",
+        "label": "Saved captures",
+        "summary": "Send and Attach save files in the daemon user’s home folder until deleted."
+      },
+      {
+        "id": "cap.messages",
+        "label": "Agent messages",
+        "summary": "Send queues a message with the saved file path for the selected agent."
+      },
+      {
+        "id": "cap.mobile-uploads",
+        "label": "Mobile uploads",
+        "summary": "Accepts multiple photos and videos and removes cancelled uploads from local storage."
+      },
+      {
+        "id": "cap.optional-relay",
+        "label": "Optional relay",
+        "summary": "Sends encrypted chunks to the configured HTTPS relay for background uploads and retrieves them with the stored relay secret."
+      },
+      {
+        "id": "cap.encrypted-transfers",
+        "label": "Encrypted transfers",
+        "summary": "Can transfer encrypted capture chunks through a configured relay."
+      }
+    ]
+  }
+}

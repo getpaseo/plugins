@@ -1,0 +1,58 @@
+{
+  "id": "jsnchn/rundown",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jsnchn/paseo-plugin-rundown.git",
+    "commit": "55a0d38ee84fa988149919ed3b5ceb831f370a7e"
+  },
+  "repository": {
+    "url": "https://github.com/jsnchn/paseo-plugin-rundown",
+    "commit": "55a0d38ee84fa988149919ed3b5ceb831f370a7e"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-21T12:01:13Z",
+  "submittedBy": "jsnchn",
+  "publishedAt": "2026-12-21T12:01:13Z",
+  "reviewedAt": "2026-12-21T12:01:13Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/jsnchn/paseo-plugin-rundown/55a0d38ee84fa988149919ed3b5ceb831f370a7e/assets/rundown.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6369",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git commit matches v0.4.1."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Conversation summaries",
+        "summary": "Sends conversation excerpts to the selected model through a background agent and saves briefs in agent metadata."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the Paseo CLI to rename agent tabs."
+      }
+    ]
+  }
+}

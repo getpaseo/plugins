@@ -1,0 +1,55 @@
+{
+  "id": "suenyiyang/suenyiyang-flexoki-theme",
+  "categories": [
+    "themes"
+  ],
+  "submittedBy": "suenyiyang",
+  "submittedAt": "2026-12-21T06:09:04Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/suenyiyang/paseo-flexoki-theme.git",
+    "commit": "d91261edad0131f8dbc7dd86b01f66972a663cb4"
+  },
+  "repository": {
+    "url": "https://github.com/suenyiyang/paseo-flexoki-theme",
+    "commit": "d91261edad0131f8dbc7dd86b01f66972a663cb4"
+  },
+  "reviewedAt": "2026-12-23T03:38:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Accent colors",
+        "summary": "Saves separate accent settings for the light and dark themes."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Accent colors",
+        "summary": "Saves separate accent settings for the light and dark themes."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6634",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "Theme settings are handled by the Paseo settings API."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:31Z"
+}

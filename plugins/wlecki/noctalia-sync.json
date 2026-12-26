@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-noctalia-sync.git",
-    "commit": "fec3341d116f208d7175753b47ffbda2eb0ff4db",
-    "tag": "v1.0.0"
+    "commit": "65488e17a2a587196240d8b56f4aeb9dcb10943b",
+    "tag": "v1.0.1"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-noctalia-sync",
-    "commit": "fec3341d116f208d7175753b47ffbda2eb0ff4db"
+    "commit": "65488e17a2a587196240d8b56f4aeb9dcb10943b"
   },
   "categories": [
     "themes"
@@ -16,28 +16,30 @@
   "submittedAt": "2026-12-01T13:18:20Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-12-01T14:02:07Z",
-  "reviewedAt": "2026-12-01T14:02:07Z",
+  "reviewedAt": "2026-12-23T04:43:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/3955",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6832",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit fec3341d, which tag v1.0.0 identifies."
+        "summary": "Verified the Git commit against the submitted source."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies to install; all packages are development-only and fixed by package-lock.json."
+        "summary": "The manifest requests no dependency installation or build command."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs no subprocesses, makes no network requests, and evaluates no generated or remote code."
+        "id": "changes",
+        "summary": "Reads the local Noctalia palette to synchronize theme colors."
       }
     ],
     "capabilities": [

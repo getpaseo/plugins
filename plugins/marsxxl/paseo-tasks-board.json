@@ -1,0 +1,70 @@
+{
+  "id": "marsxxl/paseo-tasks-board",
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedBy": "marsxxl",
+  "submittedAt": "2026-12-21T06:28:00Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/marsxxl/paseo-plugins.git",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f",
+    "pluginPath": "paseo-tasks-board"
+  },
+  "repository": {
+    "url": "https://github.com/marsxxl/paseo-plugins",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f"
+  },
+  "reviewedAt": "2026-12-23T03:38:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Permission decisions",
+        "summary": "Lets you answer agent permission requests from the board using buttons or shortcuts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Agent controls",
+        "summary": "Runs the Paseo CLI to stop or reload agents and saves read markers locally."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Permission decisions",
+        "summary": "Lets you answer agent permission requests from the board using buttons or shortcuts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Agent controls",
+        "summary": "Runs the Paseo CLI to stop or reload agents and saves read markers locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6643",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The CLI receives the agent identifier as a separate argument."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:32Z"
+}

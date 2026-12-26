@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SiyXo511/paseo-git-graph.git",
-    "commit": "a186cb11f33da2c6bb654a45596a6c847573cedc"
+    "commit": "7f7d2319c456e45e9d07a793b5cb9e404d10aa91"
   },
   "repository": {
     "url": "https://github.com/SiyXo511/paseo-git-graph",
-    "commit": "a186cb11f33da2c6bb654a45596a6c847573cedc"
+    "commit": "7f7d2319c456e45e9d07a793b5cb9e404d10aa91"
   },
   "categories": [
     "git",
@@ -16,5 +16,35 @@
   "submittedAt": "2026-10-18T09:44:25Z",
   "submittedBy": "SiyXo511",
   "publishedAt": "2026-10-18T10:02:10Z",
-  "reviewedAt": "2026-11-01T18:02:06Z"
+  "reviewedAt": "2026-12-23T04:04:07Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6718",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.git",
+        "label": "Git history",
+        "summary": "Reads history and patches in the current workspace.",
+        "details": "server/git-graph.ts runs Git with argument arrays and optional locks disabled. The update changes compact graph rows."
+      }
+    ]
+  }
 }

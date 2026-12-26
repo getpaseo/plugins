@@ -1,0 +1,61 @@
+{
+  "id": "lingtong752/prism",
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedBy": "lingtong752",
+  "submittedAt": "2026-12-23T06:16:48Z",
+  "publishedAt": "2026-12-23T08:03:44Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lingtong752/paseo-prism.git",
+    "commit": "92ebfd98aefccd978d3f32b786adaadf22cd5b54",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/lingtong752/paseo-prism",
+    "commit": "92ebfd98aefccd978d3f32b786adaadf22cd5b54"
+  },
+  "reviewedAt": "2026-12-23T08:03:44Z",
+  "review": {
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent conversations",
+        "summary": "Reads timelines and shares context with selected agent providers for side chats and reviews."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local files",
+        "summary": "Stores board state and updates managed copies of the optional matter-board skill after opt-in."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git to read workspace changes for reviews and uses the Paseo CLI to locate the plugin and archive linked agents."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6896",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the manifest and entry files at the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
+}

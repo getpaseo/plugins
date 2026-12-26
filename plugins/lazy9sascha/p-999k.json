@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lazy9sascha/p-999k.git",
-    "commit": "1533d602eedb62c190a49cad0ea1db9276b5179e",
+    "commit": "63baa4f0d93741a99df65a53e7e0b856de3221c6",
     "pluginPath": "plugins/paseo-p-999k"
   },
   "repository": {
     "url": "https://github.com/lazy9sascha/p-999k",
-    "commit": "1533d602eedb62c190a49cad0ea1db9276b5179e"
+    "commit": "63baa4f0d93741a99df65a53e7e0b856de3221c6"
   },
   "categories": [
     "orchestration",
@@ -17,7 +17,7 @@
   "submittedAt": "2026-12-02T08:55:13Z",
   "submittedBy": "lazy9sascha",
   "publishedAt": "2026-12-02T10:03:04Z",
-  "reviewedAt": "2026-12-14T18:06:28Z",
+  "reviewedAt": "2026-12-23T03:08:41Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/lazy9sascha/p-999k@1533d602eedb62c190a49cad0ea1db9276b5179e/plugins/paseo-p-999k/assets/demo.mp4",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5309",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6552",
     "platforms": [
       "desktop",
       "web",
@@ -38,23 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 1533d60 on main, under plugins/paseo-p-999k."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build step; all packages are development-only and fixed by package-lock.json."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or obfuscated code."
-      },
-      {
-        "id": "user-control",
-        "summary": "Nothing is attached to agents until you turn attachment on and save complete settings."
-      },
-      {
-        "id": "credentials",
-        "summary": "The plugin passes the bearer file path to the CLI and never reads the secret itself."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

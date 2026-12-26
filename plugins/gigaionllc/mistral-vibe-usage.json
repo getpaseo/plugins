@@ -1,0 +1,53 @@
+{
+  "id": "gigaionllc/mistral-vibe-usage",
+  "submittedAt": "2026-12-20T19:58:28Z",
+  "submittedBy": "TheJakeBraun",
+  "publishedAt": "2026-12-23T03:08:44Z",
+  "categories": [
+    "providers"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/GigaionLLC/paseo-plugin-mistral-vibe-usage.git",
+    "commit": "2ef775997b6766e2573bc9a7eead0a33da3db52a"
+  },
+  "repository": {
+    "url": "https://github.com/GigaionLLC/paseo-plugin-mistral-vibe-usage",
+    "commit": "2ef775997b6766e2573bc9a7eead0a33da3db52a"
+  },
+  "reviewedAt": "2026-12-23T03:08:44Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6568",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Vibe credentials",
+        "summary": "Reads the Mistral key from the daemon environment or Vibe settings."
+      },
+      {
+        "id": "cap.network",
+        "label": "Billing API",
+        "summary": "Uses the key to retrieve budget and subscription information from Mistral."
+      }
+    ]
+  }
+}

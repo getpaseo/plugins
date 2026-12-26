@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-machine-cleaner",
-    "version": "1.1.4",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-cleaner/-/paseo-plugin-machine-cleaner-1.1.4.tgz",
-    "integrity": "sha512-2Uz1RF4sIeyQ5jr0YOiPDMzjejbn3M/kJhkKrwNgySU1IAol69nKaTUE98mOaqpZ0bzhR42/a8n6ez+bplqtlw=="
+    "version": "1.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-cleaner/-/paseo-plugin-machine-cleaner-1.2.0.tgz",
+    "integrity": "sha512-cORIkOTeFh5CwbTNHbcyQKGQe9skxGfZWu5J/kMif+oM/o8DLgFwMP89kHl4zI/v/nqoO58XUJeVvyB1BAQJsQ=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-machine-cleaner",
-    "commit": "473bb33b1665bfc6677d2183dd1767c30daa11e9"
+    "commit": "62f34eded9088a0869cd40b2e1889606605e3329"
   },
   "categories": [
     "daemon-management",
@@ -18,35 +18,34 @@
   "submittedAt": "2026-12-10T19:33:50Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-12-10T20:04:21Z",
-  "reviewedAt": "2026-12-14T00:14:02Z",
+  "reviewedAt": "2026-12-23T04:04:06Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5355",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6714",
     "platforms": [
-      "desktop"
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+        "summary": "Verified the published tarball against the npm SHA-512 digest."
       },
       {
-        "id": "changes",
-        "summary": "1.1.4 scales fonts to the Paseo setting and adds a GitHub link; server code is unchanged from 1.1.2."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected."
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
       {
-        "id": "cap.filesystem",
-        "label": "File deletion",
-        "summary": "Deletes caches and files you select and confirm.",
-        "details": "server/clean.ts and server/trash.ts use rm and a trash directory; unchanged in this release."
+        "id": "cap.disk",
+        "label": "Disk cleanup",
+        "summary": "Scans local storage and cleans selected files and worktrees.",
+        "details": "The new capacity view separates space freed immediately from large files moved to Trash."
       }
     ]
   }

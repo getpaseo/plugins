@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matheusAle/paseo-workspace-relations.git",
-    "commit": "ba687609eaa9c857d53c5731cd087835ad6ef9aa"
+    "commit": "7c2cf840276886228f1d4ccbb21b64eb1b86c6e1"
   },
   "repository": {
     "url": "https://github.com/matheusAle/paseo-workspace-relations",
-    "commit": "ba687609eaa9c857d53c5731cd087835ad6ef9aa"
+    "commit": "7c2cf840276886228f1d4ccbb21b64eb1b86c6e1"
   },
   "categories": [
     "sidebar"
@@ -15,32 +15,26 @@
   "submittedAt": "2026-11-23T16:15:14Z",
   "submittedBy": "matheusAle",
   "publishedAt": "2026-11-23T18:02:48Z",
-  "reviewedAt": "2026-12-06T18:00:08Z",
+  "reviewedAt": "2026-12-23T03:08:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4688",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6560",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The reviewed Git tree matches the commit pinned for version 0.3.0."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The package has only development dependencies, and the lockfile is unchanged."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified, or obfuscated code."
-      },
-      {
-        "id": "network",
-        "summary": "Makes no direct network requests; pull request data comes through the gh and glab CLIs."
-      },
-      {
-        "id": "execution",
-        "summary": "Runs only fixed git, gh and glab commands with argument arrays and no shell."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [
@@ -55,6 +49,11 @@
         "label": "Reads workspaces",
         "summary": "Reads every connected host's workspace list to nest sub-agent workspaces and show live pull request and service details.",
         "details": "client/workspace-store.ts keeps one subscribed workspaces.list stream per online host; client/data.ts groups agents by parent."
+      },
+      {
+        "id": "cap.metadata",
+        "label": "Workspace metadata",
+        "summary": "Saves your choice of parent workspace so it appears on other devices."
       }
     ]
   }

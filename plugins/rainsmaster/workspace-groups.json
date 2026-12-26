@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/rainsmaster/paseo-workspace-groups.git",
-    "commit": "5d3bde140d12aea11a2c5991869f6c144a9e4ecf"
+    "commit": "c83b2037df62b3a536d706995125db199c219f44"
   },
   "repository": {
     "url": "https://github.com/rainsmaster/paseo-workspace-groups",
-    "commit": "5d3bde140d12aea11a2c5991869f6c144a9e4ecf"
+    "commit": "c83b2037df62b3a536d706995125db199c219f44"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-15T08:22:16Z",
   "submittedBy": "rainsmaster",
   "publishedAt": "2026-12-15T16:03:17Z",
-  "reviewedAt": "2026-12-15T16:20:00Z",
+  "reviewedAt": "2026-12-23T06:02:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5791",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6890",
     "platforms": [
       "desktop",
       "web"
@@ -29,19 +29,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 5d3bde1 is the commit the author asked to review; the tree was inspected at that exact commit."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies, install scripts or build step; the lockfile covers development-only packages."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation."
+        "summary": "The reviewed source is readable."
       },
       {
-        "id": "network",
-        "summary": "No direct network requests, dynamic code execution or shell construction."
+        "id": "changes",
+        "summary": "The English and Korean galleries changed without changes to runtime code."
       }
     ],
     "capabilities": [
@@ -62,6 +58,11 @@
         "label": "Terminal input",
         "summary": "Types a one-line prompt you submit into a Claude Code terminal, only while Claude Code is in the foreground and not asking a question.",
         "details": "typeInto in server/conversations.ts checks session state and ps foreground status, strips control characters and skips tmux, screen and Zellij."
+      },
+      {
+        "id": "cap.socket",
+        "label": "Tab popups",
+        "summary": "Exchanges tab details and popup requests over a local Unix socket."
       }
     ]
   }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/moft82/pulse.git",
-    "commit": "9b9e34939a00879e2791293e9e5df311d707b803"
+    "commit": "2d453a8c08e5c69506dff2418ee23a11bd22ebe3"
   },
   "repository": {
     "url": "https://github.com/moft82/pulse",
-    "commit": "9b9e34939a00879e2791293e9e5df311d707b803"
+    "commit": "2d453a8c08e5c69506dff2418ee23a11bd22ebe3"
   },
   "categories": [
     "providers",
@@ -17,18 +17,18 @@
   "submittedAt": "2026-12-03T04:17:14Z",
   "submittedBy": "moft82",
   "publishedAt": "2026-12-03T06:02:42Z",
-  "reviewedAt": "2026-12-16T20:01:35Z",
+  "reviewedAt": "2026-12-23T04:33:20Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-overview.png",
-      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-accounts.png",
-      "https://raw.githubusercontent.com/moft82/pulse/9e2eeab52345e6fa17e272279ab8529ca29d4e2e/images/screenshot-time.png"
+      "https://raw.githubusercontent.com/moft82/pulse/2d453a8c08e5c69506dff2418ee23a11bd22ebe3/images/screenshot-accounts.png",
+      "https://raw.githubusercontent.com/moft82/pulse/2d453a8c08e5c69506dff2418ee23a11bd22ebe3/images/screenshot-time.png",
+      "https://raw.githubusercontent.com/moft82/pulse/2d453a8c08e5c69506dff2418ee23a11bd22ebe3/images/screenshot-projects.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6054",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6802",
     "platforms": [
       "desktop",
       "web",
@@ -39,16 +39,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned to commit 9b9e34939a00879e2791293e9e5df311d707b803, which the v0.4.1 tag on the author repository identifies."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies; package.json and lockfiles change only the version number."
-      },
-      {
-        "id": "changes",
-        "summary": "v0.4.0 to v0.4.1 adds Homebrew Cask install/update for the agy and grok CLIs on macOS, read-only Homebrew version lookups, modal icons and translations.",
-        "details": "Diffed both extracted trees. server/cli-manager.ts routes brew install|upgrade --cask through a fixed claude-code/codex/antigravity-cli/grok-build allowlist with execFile-style args; npm and curl/irm installers stay non-executable and are rejected by resolveInstallCommand/resolveUpdateCommand. The new fetch targets https://formulae.brew.sh/api/cask/{antigravity-cli,grok-build}.json for version only. The other changes are UI, translations, docs and version strings."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

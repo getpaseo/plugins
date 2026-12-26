@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "d8e31d68905a7afbdb1f2bb180bce539cd42fb13",
-    "tag": "v0.9.0"
+    "commit": "cc7ea0f149a68cc09672bc7bb379aca69e33f693",
+    "tag": "v0.16.0"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "d8e31d68905a7afbdb1f2bb180bce539cd42fb13"
+    "commit": "cc7ea0f149a68cc09672bc7bb379aca69e33f693"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-18T06:11:23Z",
+  "reviewedAt": "2026-12-26T08:03:53Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6263",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7384",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.9.0 tag matches the reviewed commit."
+        "summary": "Verified the Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "The package and lock changes only update the version."
-      },
-      {
-        "id": "changes",
-        "summary": "Automatic cleanup checks status again before archiving subagents."
+        "id": "installation",
+        "summary": "Checked preparation commands and dependency requirements."
       }
     ],
     "capabilities": [
@@ -92,6 +88,16 @@
         "label": "Automatic archiving",
         "summary": "By default, the plugin archives stale closed and surplus idle subagents.",
         "details": "Triggered on commander open or child turn completion. Disable automatic archiving in settings."
+      },
+      {
+        "id": "cap.local-commands",
+        "label": "Local commands",
+        "summary": "Can use the Paseo CLI to rename sessions when commander renaming is enabled."
+      },
+      {
+        "id": "cap.swarm",
+        "label": "Temporary concurrency",
+        "summary": "Swarm mode can temporarily switch role providers and share a concurrency limit across a commander’s agents."
       }
     ]
   }

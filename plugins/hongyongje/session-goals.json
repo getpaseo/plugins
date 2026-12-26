@@ -1,0 +1,47 @@
+{
+  "id": "hongyongje/session-goals",
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T02:42:15Z",
+  "submittedBy": "hongyongje",
+  "publishedAt": "2026-12-23T04:52:29Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hongyongje/session-goals.git",
+    "commit": "6b715a3766f0c4b9c0a5c894c359cc764eece0c6",
+    "tag": "v1.2.1"
+  },
+  "repository": {
+    "url": "https://github.com/hongyongje/session-goals",
+    "commit": "6b715a3766f0c4b9c0a5c894c359cc764eece0c6"
+  },
+  "reviewedAt": "2026-12-24T02:02:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7030",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-goals",
+        "label": "Agent goals",
+        "summary": "Adds prompt guidance and lets agents update their goals in session metadata."
+      }
+    ]
+  }
+}

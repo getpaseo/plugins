@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "270654fc4927ca5f88811552401e9e656415b477",
+    "commit": "9fcce81d9c073a067a4b269d451601a9bed93f99",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "270654fc4927ca5f88811552401e9e656415b477"
+    "commit": "9fcce81d9c073a067a4b269d451601a9bed93f99"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-24T06:03:23Z",
+  "reviewedAt": "2026-12-27T18:03:57Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7079",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7603",
     "platforms": [
       "desktop",
       "web",

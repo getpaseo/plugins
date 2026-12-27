@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
-    "commit": "95449d023ede7d51a2b37853aefbfa7c3575c882",
-    "tag": "v0.2.16"
+    "commit": "8270c1b71a3179c8bc7671aa4995639e73a6245e",
+    "tag": "v0.2.17"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-billion-context",
-    "commit": "95449d023ede7d51a2b37853aefbfa7c3575c882"
+    "commit": "8270c1b71a3179c8bc7671aa4995639e73a6245e"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:03:50Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-12-15T04:03:50Z",
-  "reviewedAt": "2026-12-23T04:33:20Z",
+  "reviewedAt": "2026-12-27T06:02:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6811",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7514",
     "platforms": [
       "desktop",
       "web",

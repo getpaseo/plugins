@@ -5,21 +5,21 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Tomblarom/paseo-agent-vault.git",
-    "commit": "b3b8fbd96a2caf29c6b32155939757992e2c61d5",
-    "tag": "v0.1.0"
+    "commit": "35d2b7dfc64aaa304469bd343cbdbe10e5bfeb62",
+    "tag": "v0.2.2"
   },
   "repository": {
     "url": "https://github.com/Tomblarom/paseo-agent-vault",
-    "commit": "b3b8fbd96a2caf29c6b32155939757992e2c61d5"
+    "commit": "35d2b7dfc64aaa304469bd343cbdbe10e5bfeb62"
   },
   "categories": [
     "workspaces"
   ],
-  "reviewedAt": "2026-12-26T20:02:53Z",
+  "reviewedAt": "2026-12-27T04:02:28Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7475",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7508",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and client and server entries."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "installation",
-        "summary": "Installs locked npm dependencies with lifecycle scripts disabled."
+        "id": "dependencies",
+        "summary": "Runtime packages are locked to npm with SHA-512 hashes and lifecycle scripts disabled."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable source."
       }
     ],
     "capabilities": [
@@ -52,6 +56,11 @@
         "id": "cap.subprocesses",
         "label": "Linux isolation",
         "summary": "Optionally uses Bubblewrap to hide the journal from new workspace processes."
+      },
+      {
+        "id": "cap.identity",
+        "label": "Device approval",
+        "summary": "Exchanges a device approval token with the configured Vault after checking locked connection settings."
       }
     ]
   },

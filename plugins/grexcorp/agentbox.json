@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-agentbox",
-    "version": "1.0.1",
-    "resolved": "https://registry.npmjs.org/paseo-agentbox/-/paseo-agentbox-1.0.1.tgz",
-    "integrity": "sha512-y4rnI4uA38h10/GoRKwhbxORlv3/XifHby8kMCdUKhauQoH2qPmutUUrLEIrakUGX3h7/5D/X0Z/gzoO6dZRhg=="
+    "version": "1.0.2",
+    "resolved": "https://registry.npmjs.org/paseo-agentbox/-/paseo-agentbox-1.0.2.tgz",
+    "integrity": "sha512-fAQGZfgiNzG+Be/OUjYVPYnN1keKufVq/x3LVVVm/jpHZPWACqmvmhTh65+UIW/iIki7vvfyoDvSS0Zq2VxCrQ=="
   },
   "repository": {
     "url": "https://github.com/grexcorp/paseo-agentbox",
-    "commit": "8632595971fbaa0dd048b5edaf982813b89c2da4"
+    "commit": "7f75286f4cbda91533d29701d4b52f31e9bcf02b"
   },
   "categories": [
     "daemon-management",
@@ -19,24 +19,29 @@
   "submittedAt": "2026-12-25T00:01:12Z",
   "submittedBy": "mygrexit",
   "publishedAt": "2026-12-25T00:01:12Z",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-27T21:30:24Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7207",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7616",
     "platforms": [
       "desktop",
       "web"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "seccomp",
+        "summary": "The review covered the packaged seccomp filters as binary data without independently rebuilding them."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm tarball against its SHA-512 digest."
+        "summary": "Verified the npm version and SHA-512 digest."
       },
       {
-        "id": "behavior",
-        "summary": "Automatic image builds check saved consent even when a local image already exists."
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [
@@ -54,6 +59,11 @@
         "id": "cap.credentials",
         "label": "Credentials",
         "summary": "Uses configured Claude accounts and optional Infisical credentials for agent sessions."
+      },
+      {
+        "id": "cap.files",
+        "label": "Box files",
+        "summary": "Transfers files between connected clients and project boxes and manages snapshots."
       }
     ]
   }

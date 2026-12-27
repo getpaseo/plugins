@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/hardlysleeping/paseo-hidden-chats.git",
-    "commit": "e0d863a9d651f1107feaab8a8a49e8c6917e1933"
+    "commit": "9126d561faea0db535b770ecf0f119a81ba1c7e6"
   },
   "repository": {
     "url": "https://github.com/hardlysleeping/paseo-hidden-chats",
-    "commit": "e0d863a9d651f1107feaab8a8a49e8c6917e1933"
+    "commit": "9126d561faea0db535b770ecf0f119a81ba1c7e6"
   },
   "categories": [
     "sidebar",
@@ -21,24 +21,26 @@
     "score": 4,
     "platforms": [
       "desktop",
-      "web"
+      "web",
+      "ios",
+      "android"
     ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree."
       },
       {
-        "id": "installation",
-        "summary": "No dependency installation or build is required."
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.sidebar",
         "label": "Sidebar filtering",
-        "summary": "Changes the sidebar menu and filters workspace rows on desktop and web."
+        "summary": "Filters sidebar chats on desktop and web and in the optional Hidden Chats sidebar on iOS and Android."
       },
       {
         "id": "cap.settings",
@@ -46,7 +48,7 @@
         "summary": "Writes a hidden flag to workspace metadata and stores an optional PIN in plain text in host settings."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7382"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7613"
   },
   "reviewedAt": "2026-12-26T08:03:50Z"
 }

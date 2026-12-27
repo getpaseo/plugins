@@ -32,12 +32,17 @@
       {
         "id": "cap.local-commands",
         "label": "Local commands",
-        "summary": "Runs the Paseo usage CLI regularly and requests a provider refresh when you press refresh."
+        "summary": "Runs Paseo CLI usage checks on a schedule, after quota resets by default and on manual refresh."
       },
       {
         "id": "cap.local-history",
         "label": "Local history",
         "summary": "Stores usage measurements and card order on the host using hashed identifiers."
+      },
+      {
+        "id": "cap.network",
+        "label": "Local web view",
+        "summary": "When enabled, serves usage and running agent counts without login on loopback and reads agent and workspace lists through the CLI."
       }
     ],
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/7551",

@@ -10,17 +10,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/haar09/paseo-conditional-schedules.git",
-    "commit": "b10b077c8a63690c4a3dd44712284aae48fefff2"
+    "commit": "f33b2cddd0e5f46cd4f8b3cbe9fb3e8d973746a7"
   },
   "repository": {
     "url": "https://github.com/haar09/paseo-conditional-schedules",
-    "commit": "b10b077c8a63690c4a3dd44712284aae48fefff2"
+    "commit": "f33b2cddd0e5f46cd4f8b3cbe9fb3e8d973746a7"
   },
-  "reviewedAt": "2026-12-27T14:03:10Z",
+  "reviewedAt": "2026-12-27T16:02:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7581",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7588",
     "platforms": [
       "desktop",
       "web",
@@ -44,6 +44,12 @@
         "label": "Scheduled scripts",
         "summary": "Connected clients can schedule arbitrary Bash, Python or JavaScript with daemon permissions and pass results to agents.",
         "details": "server/jobs.ts pipes code to the interpreter with inherited and job variables. The encryption key and job history stay on the host."
+      },
+      {
+        "id": "cap.schedule",
+        "label": "Schedule history",
+        "summary": "Checks schedule history before and after a run to detect failed agents.",
+        "details": "server/jobs.ts invokes paseo schedule inspect with output capture disabled for job logs."
       }
     ]
   }

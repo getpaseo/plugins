@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-better-alerts",
-    "version": "0.4.0",
-    "resolved": "https://registry.npmjs.org/paseo-better-alerts/-/paseo-better-alerts-0.4.0.tgz",
-    "integrity": "sha512-oxW2J/Yy5Rt+jQZ89xYouPGp2k68mWcgjXa9QgLYBntXavNiE6Ij2mm0lhOs8j/A6R43OU/+MpCBxYj8oMkb3g=="
+    "version": "0.4.1",
+    "resolved": "https://registry.npmjs.org/paseo-better-alerts/-/paseo-better-alerts-0.4.1.tgz",
+    "integrity": "sha512-WowqjfSYL2pCoFJXA/P78RPRm1ofLE30//hkZjT2n6yEUayQOhTFUyT3ClZuLd9F79A+kFH6rgIiK5yP/Y8cGA=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-better-alerts",
-    "commit": "7921e432081a80e4cbfdc158b980956b016047a7"
+    "commit": "055ae891ec4de5d55906c3320ec8842104bcbdc7"
   },
   "categories": [
     "utils"
@@ -17,54 +17,5 @@
   "submittedAt": "2026-11-30T16:37:34Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-11-30T18:02:40Z",
-  "reviewedAt": "2026-12-24T08:03:27Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7088",
-    "platforms": [
-      "desktop",
-      "web"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "The npm tarball matches its published SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No production dependencies or installation step are required."
-      },
-      {
-        "id": "changes",
-        "summary": "Optional sound integration reads Paseo configuration and the Notification sounds library, and Desktop idle time can pause alerts."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Starts a local PowerShell helper on Windows or an osascript helper on macOS to draw floating cards.",
-        "details": "The drivers start fixed executables with bundled helper files. Card text travels as JSON on standard input."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Local files",
-        "summary": "Reads the custom sound files you choose in settings and sends them to the window that plays them.",
-        "details": "The sound loader checks the type and caps reads at 1 MiB. On macOS, the daemon ID check also reads the server-id file when the environment override is absent."
-      },
-      {
-        "id": "cap.settings",
-        "label": "System settings",
-        "summary": "On Windows, reads your preferred display languages so Chinese, Japanese and Korean text uses the right script.",
-        "details": "server/floating/helper/view.cs reads HKCU\\Control Panel\\International\\User Profile\\Languages; nothing is written."
-      },
-      {
-        "id": "cap.notification-preferences",
-        "label": "Notification preferences",
-        "summary": "Reads local sound presets and custom audio and can show system notifications."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-27T11:57:14Z"
 }

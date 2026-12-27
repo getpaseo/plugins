@@ -1,0 +1,51 @@
+{
+  "id": "yanickxia/sidebar-plus-next",
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedBy": "yanickxia",
+  "submittedAt": "2026-12-27T14:03:03Z",
+  "publishedAt": "2026-12-27T14:03:03Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/yanickxia/paseo-sidebar-plus-next.git",
+    "commit": "c7f0eb2bcb6f6d9d521cd33e54620b3b7b42d4cb",
+    "tag": "v0.6.0"
+  },
+  "repository": {
+    "url": "https://github.com/yanickxia/paseo-sidebar-plus-next",
+    "commit": "c7f0eb2bcb6f6d9d521cd33e54620b3b7b42d4cb"
+  },
+  "reviewedAt": "2026-12-27T14:03:03Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7574",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.project",
+        "label": "Project organization",
+        "summary": "Reads project icons and lets users organize and archive workspaces.",
+        "details": "server/project-icon.ts checks the project and revision against the project list and matches the icon hash."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/x6ncraft/paseo-dogear.git",
-    "commit": "d30b4403e91b21946b63dfaede0d4691442dbaa5",
-    "tag": "v0.3.0"
+    "commit": "cfaf845a180b4210bc6ccfe7caefb839d24186b7",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/x6ncraft/paseo-dogear",
-    "commit": "d30b4403e91b21946b63dfaede0d4691442dbaa5"
+    "commit": "cfaf845a180b4210bc6ccfe7caefb839d24186b7"
   },
   "submittedBy": "x6ncraft",
   "submittedAt": "2026-12-25T11:22:06Z",
@@ -47,8 +47,8 @@
         "summary": "Stores decisions and ordering identifiers across hosts on the installation host."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7283"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7494"
   },
-  "reviewedAt": "2026-12-25T12:02:23Z",
+  "reviewedAt": "2026-12-27T02:02:10Z",
   "publishedAt": "2026-12-25T12:02:23Z"
 }

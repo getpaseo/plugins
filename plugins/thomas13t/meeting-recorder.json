@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Thomas13t/paseo-plugin-meeting-recorder.git",
-    "commit": "abd5c1f637c1cdcdd0b7df7762e1718bc00cbfa0",
-    "tag": "v1.3.0"
+    "commit": "c4da118f8ad7238b36f532d314bde0376aaac19f",
+    "tag": "v1.4.0"
   },
   "repository": {
     "url": "https://github.com/Thomas13t/paseo-plugin-meeting-recorder",
-    "commit": "abd5c1f637c1cdcdd0b7df7762e1718bc00cbfa0"
+    "commit": "c4da118f8ad7238b36f532d314bde0376aaac19f"
   },
   "categories": [
     "workspaces",
@@ -17,10 +17,11 @@
   "submittedAt": "2026-12-25T18:13:29Z",
   "submittedBy": "Thomas13t",
   "publishedAt": "2026-12-25T20:01:47Z",
-  "reviewedAt": "2026-12-26T14:04:04Z",
+  "reviewedAt": "2026-12-27T14:03:12Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7584",
     "platforms": [
       "desktop"
     ],
@@ -28,11 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the release tag, exact Git commit and plugin entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
-        "id": "changes",
-        "summary": "Foreground agents can read transcripts across workspaces by default unless you restrict the tools to one workspace or disable access."
+        "id": "dependencies",
+        "summary": "Local Swift build without npm installation."
       }
     ],
     "capabilities": [
@@ -65,8 +66,13 @@
         "id": "cap.models",
         "label": "Speech models",
         "summary": "With your permission, downloads missing speech models from GitHub and verifies their checksums."
+      },
+      {
+        "id": "cap.signal",
+        "label": "Signal monitoring",
+        "summary": "Displays a warning when audio is missing during recording.",
+        "details": "native/audio-capture.swift tracks silence and displays a menu warning. The build compiles the bundled Swift helper with xcrun and signs it locally."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7438"
+    ]
   }
 }

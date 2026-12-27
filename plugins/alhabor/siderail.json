@@ -1,0 +1,48 @@
+{
+  "id": "alhabor/siderail",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Alhabor/paseo-siderail.git",
+    "commit": "0e4aaff477e3e5f16584cceed466975201ec4223"
+  },
+  "repository": {
+    "url": "https://github.com/Alhabor/paseo-siderail",
+    "commit": "0e4aaff477e3e5f16584cceed466975201ec4223"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-27T10:03:24Z",
+  "submittedBy": "Alhabor",
+  "publishedAt": "2026-12-27T10:03:24Z",
+  "reviewedAt": "2026-12-27T10:03:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Project icons",
+        "summary": "Reads icons from listed projects and the Paseo icon store to display them in the sidebar."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands are required."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7538"
+  }
+}

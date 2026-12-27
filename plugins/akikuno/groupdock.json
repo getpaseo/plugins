@@ -17,5 +17,44 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-27T11:53:30Z"
+  "reviewedAt": "2026-12-27T12:03:16Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published packages match their pinned SHA-512 digests."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed behavior is visible in readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Host folders",
+        "summary": "Lists directories, reads project icons and creates folders you name on the host."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Lets you pin and label workspaces, organize projects, and create or archive workspaces."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Scheduled tasks",
+        "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7561"
+  }
 }

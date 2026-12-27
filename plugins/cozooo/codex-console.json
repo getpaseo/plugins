@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-console-paseo",
-    "version": "1.0.1",
-    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.1.tgz",
-    "integrity": "sha512-7hTvkCmERKCE05nQoyVYN5NoM6xBXWYVDCXPyrZ3WLzhe8DF0Mrxec80/gX+AY2zhsv4Dbpn5LbUOzOJKjF5uQ=="
+    "version": "1.0.3",
+    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.3.tgz",
+    "integrity": "sha512-vb5NfgrGIxkIUrK87gYpnZ8ZDXgrV6k+uKZvSS/63zd6z/iblivPcAoXuXecFM2+VOIRnItPVaReooHMzGcd6Q=="
   },
   "repository": {
     "url": "https://github.com/CoZooo/codex-console-paseo",
-    "commit": "7f06378b4347071d23b9aef05b50c6567e9c6896"
+    "commit": "7528e83ca50610ac706b5e276d54141889a59e34"
   },
   "categories": [
     "providers",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-26T16:07:23Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-26T16:08:26Z",
-  "reviewedAt": "2026-12-27T12:03:19Z",
+  "reviewedAt": "2026-12-27T21:29:42Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7563",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7615",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published packages match their pinned SHA-512 digests."
+        "summary": "Verified the npm version and SHA-512 digest."
       },
       {
-        "id": "obfuscation",
-        "summary": "The reviewed behavior is visible in readable source."
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [
@@ -66,6 +66,16 @@
         "id": "cap.feeds",
         "label": "Public feeds",
         "summary": "Contacts Codex reset and radar sites for announcements and model results."
+      },
+      {
+        "id": "cap.fingerprint",
+        "label": "Model comparison",
+        "summary": "Sends test prompts to selected subscriptions or local gateways and stores recent results on the host."
+      },
+      {
+        "id": "cap.reference",
+        "label": "Reference updates",
+        "summary": "Downloads comparison data from GitHub on request."
       }
     ]
   }

@@ -16,7 +16,7 @@
   ],
   "submittedAt": "2026-12-19T17:58:20Z",
   "submittedBy": "plaonn",
-  "reviewedAt": "2026-12-25T14:04:20Z",
+  "reviewedAt": "2026-12-27T10:03:37Z",
   "publishedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
@@ -40,7 +40,7 @@
         "summary": "Stores usage measurements and card order on the host using hashed identifiers."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7293",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7551",
     "passed": [
       {
         "id": "integrity",
@@ -52,7 +52,7 @@
       },
       {
         "id": "changes",
-        "summary": "Poolside uses existing usage readings to distinguish measured five-hour consumption from estimated headroom."
+        "summary": "Checked the usage sampler and display changes against the previous release."
       }
     ]
   }

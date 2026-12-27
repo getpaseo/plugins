@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/paseo-mira.git",
-    "commit": "3b432f93b29c3f0100fc92a2cf7d09864a8058c6",
-    "tag": "v1.9.0"
+    "commit": "7aefc23e90e3bcf0978e33d0104101b999df12c7",
+    "tag": "v1.9.1"
   },
   "repository": {
     "url": "https://github.com/june-oh/paseo-mira",
-    "commit": "3b432f93b29c3f0100fc92a2cf7d09864a8058c6"
+    "commit": "7aefc23e90e3bcf0978e33d0104101b999df12c7"
   },
   "categories": [
     "workspaces",
@@ -17,24 +17,18 @@
   "submittedAt": "2026-12-23T02:53:58Z",
   "submittedBy": "june-oh",
   "publishedAt": "2026-12-23T02:53:58Z",
-  "reviewedAt": "2026-12-26T20:02:56Z",
+  "reviewedAt": "2026-12-27T06:02:43Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/hero.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/workspaces.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/activity.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/completed.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/side-questions.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/reply.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/open.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/pins.png",
-      "https://raw.githubusercontent.com/june-oh/paseo-mira/3b432f93b29c3f0100fc92a2cf7d09864a8058c6/assets/mobile.png"
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/7aefc23e90e3bcf0978e33d0104101b999df12c7/assets/activity.png",
+      "https://cdn.jsdelivr.net/gh/june-oh/paseo-mira@5309cb5ad53ffd8666ab320a6d578d9196f10939/Mira-In-Stride-EN.mp4",
+      "https://raw.githubusercontent.com/june-oh/paseo-mira/7aefc23e90e3bcf0978e33d0104101b999df12c7/assets/reply.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7479",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7525",
     "platforms": [
       "desktop",
       "web",
@@ -56,7 +50,7 @@
       {
         "id": "cap.model-calls",
         "label": "Model calls",
-        "summary": "Optional matching, naming and classification send drafts, titles or workspace metadata to the selected provider.",
+        "summary": "Optional naming and classification send chat or workspace information to the selected provider.",
         "details": "server/classify.ts runs background agents and client preferences use local storage."
       },
       {
@@ -83,7 +77,7 @@
       {
         "id": "cap.files",
         "label": "Local files",
-        "summary": "Checks paths mentioned in answers and reads Context Titles preferences to coordinate chat naming."
+        "summary": "Reads Context Titles preferences to coordinate chat naming."
       }
     ]
   }

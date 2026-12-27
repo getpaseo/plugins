@@ -19,5 +19,42 @@
   "submittedAt": "2026-11-17T17:04:26Z",
   "submittedBy": "wuzzeb",
   "publishedAt": "2026-11-17T18:01:53Z",
-  "reviewedAt": "2026-12-27T21:31:50Z"
+  "reviewedAt": "2026-12-27T21:31:50Z",
+  "review": {
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.commands",
+        "label": "Repository commands",
+        "summary": "Runs jj, Git and project setup and teardown commands on the daemon host."
+      },
+      {
+        "id": "cap.remotes",
+        "label": "Git remotes",
+        "summary": "Fetches and pushes using the host’s configured credentials."
+      },
+      {
+        "id": "cap.workspace",
+        "label": "Workspace files",
+        "summary": "Creates and removes workspaces and grants Codex write access to shared repository directories."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7618",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm version and SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Reviewed the frozen pnpm lock and esbuild installation script."
+      }
+    ]
+  }
 }

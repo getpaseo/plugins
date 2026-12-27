@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "593cf9de42987e846fb3a3a2035d41beb326e725",
+    "commit": "77a822256c3c57688d3b9d9caf9531985e56ca3e",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "593cf9de42987e846fb3a3a2035d41beb326e725"
+    "commit": "77a822256c3c57688d3b9d9caf9531985e56ca3e"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-26T22:02:16Z",
+  "reviewedAt": "2026-12-27T18:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7484",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7586",
     "platforms": [
       "desktop",
       "web",
@@ -64,7 +64,7 @@
       {
         "id": "cap.phone-sync",
         "label": "Phone sync",
-        "summary": "Synchronizes ring settings and tap actions with the paired Android app."
+        "summary": "Syncs settings with the paired phone and can ask it to switch the active Paseo host."
       },
       {
         "id": "cap.workspace-reuse",
@@ -75,11 +75,6 @@
         "id": "cap.tasker",
         "label": "Tasker Input",
         "summary": "The test button asks the paired phone to broadcast a voice input event that can trigger Tasker actions."
-      },
-      {
-        "id": "cap.phone-assistant",
-        "label": "Phone assistant",
-        "summary": "Phone assistant options use the existing Android connection."
       }
     ]
   }

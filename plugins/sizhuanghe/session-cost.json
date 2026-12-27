@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SizhuangHe/paseo-session-cost.git",
-    "commit": "51a8ec93ebaa8493e4a471e9793706e605cf4207",
-    "tag": "v0.1.0"
+    "commit": "5fd9d44bc591c3a5b7a01a4283583eea7e8f76ac"
   },
   "repository": {
     "url": "https://github.com/SizhuangHe/paseo-session-cost",
-    "commit": "51a8ec93ebaa8493e4a471e9793706e605cf4207"
+    "commit": "5fd9d44bc591c3a5b7a01a4283583eea7e8f76ac"
   },
   "categories": [
     "utils"
@@ -16,11 +15,11 @@
   "submittedAt": "2026-12-14T18:08:35Z",
   "submittedBy": "SizhuangHe",
   "publishedAt": "2026-12-14T18:08:35Z",
-  "reviewedAt": "2026-12-14T18:08:35Z",
+  "reviewedAt": "2026-12-27T20:02:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5347",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7608",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +30,7 @@
     "passed": [
       {
         "id": "pin",
-        "summary": "Tag v0.1.0 resolves to the pinned commit on the declared remote."
+        "summary": "The submitted commit matches the inspected Git tree."
       },
       {
         "id": "dependencies",
@@ -56,8 +55,8 @@
       {
         "id": "cap.filesystem",
         "label": "Session files",
-        "summary": "Reads agent session records from the Paseo home, Claude config folders, the Pi session file and the OpenCode database.",
-        "details": "server/history.ts reads files read-only; agent and session ids are checked against ^[A-Za-z0-9_-]+$ first."
+        "summary": "Reads local session records and saves per-turn usage counts for providers without readable records.",
+        "details": "server/turn-log.ts checks agent IDs and appends timestamps and numeric usage to session-cost/turns under the Paseo home."
       },
       {
         "id": "cap.subprocesses",

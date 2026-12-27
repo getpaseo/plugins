@@ -19,5 +19,54 @@
   "submittedAt": "2026-12-26T16:07:23Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-26T16:08:26Z",
-  "reviewedAt": "2026-12-27T11:55:05Z"
+  "reviewedAt": "2026-12-27T12:03:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7563",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published packages match their pinned SHA-512 digests."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed behavior is visible in readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Account access",
+        "summary": "Reads sign-in files and sends access tokens and workspace IDs to ChatGPT for quota checks."
+      },
+      {
+        "id": "cap.network",
+        "label": "Session routing",
+        "summary": "Optional account selection routes session content through a local gateway to OpenAI."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local data",
+        "summary": "Reads session logs, timelines and workspace previews and stores usage history locally."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Proxy settings",
+        "summary": "Runs scutil on macOS to read proxy settings for network requests."
+      },
+      {
+        "id": "cap.feeds",
+        "label": "Public feeds",
+        "summary": "Contacts Codex reset and radar sites for announcements and model results."
+      }
+    ]
+  }
 }

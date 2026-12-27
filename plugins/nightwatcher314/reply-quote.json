@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-reply-quote.git",
-    "commit": "bb02338073eccfd1694df1e610efba0d1228015f",
-    "tag": "v1.4.6"
+    "commit": "b37871b04eae9e659e2c17a95d55fddbb2ddb2fe",
+    "tag": "v1.6.1"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-reply-quote",
-    "commit": "bb02338073eccfd1694df1e610efba0d1228015f"
+    "commit": "b37871b04eae9e659e2c17a95d55fddbb2ddb2fe"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:30:04Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-12-02T10:02:26Z",
-  "reviewedAt": "2026-12-08T20:10:29Z",
+  "reviewedAt": "2026-12-27T04:02:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4882",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7511",
     "platforms": [
       "desktop",
       "web",
@@ -31,15 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The install pin matches the verified v1.4.6 Git tag."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "This release adds no installed dependencies or preparation commands."
+        "summary": "No dependency installation or build is required."
       },
       {
-        "id": "changes",
-        "summary": "The quote sheet drops nested scroll views on compact screens, and the agent subscriptions now include background workspaces."
+        "id": "obfuscation",
+        "summary": "The plugin ships readable source."
       }
     ],
     "capabilities": [

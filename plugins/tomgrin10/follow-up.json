@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.10.3",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.10.3.tgz",
-    "integrity": "sha512-nAjbJp9BUWjCrC19RCAsWlaeqEHxMbQvWVp30JW7RSofVixbMDr0fKamdNdXeKTa0xFHtkWRAPhIapCqgJiY8A=="
+    "version": "2.11.0",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.11.0.tgz",
+    "integrity": "sha512-/Xu1IxZQWQAV340kMVDGMbkKWlDZHeoO6O85i42+EBmGHb1yDMkWAF13K0n1cmdyxYJVieY5VnNleitYbt18NA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "22bb947ea22aade86ee99b1cb0e68b53f7200c75"
+    "commit": "41ea6fcbb5c0596ae67f04aa2153046a79a42dfd"
   },
   "categories": [
     "workspaces",
@@ -20,28 +20,22 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-24T12:08:34Z",
+  "reviewedAt": "2026-12-27T10:03:28Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7142",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7539",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "catalog-self-update",
-        "summary": "The first update of a catalog install switches Follow-up to npm, so later versions can run before the registry has reviewed them. Nothing installs on its own: Follow-up says a new version is out and waits for your click, unless you turn on Install automatically.",
-        "details": "server/updates.ts settingsOf starts every install at notify; only a mode you saved as auto installs by itself. server/updater.ts selfUpdates covers installKind registry; server/update-watchdog.mjs switchInstall does the switch. Settings and setup say so before you install, and OVERVIEW.md explains it."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.10.3 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.11.0 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -54,33 +48,33 @@
       },
       {
         "id": "user-control",
-        "summary": "Updates wait for your click unless you turn on Install automatically. Telegram and Slack stay off until you connect your own bot or app and say who it answers; installs of recommended plugins, Paseo tool switches and Send to Paseo wait for your click or your approval of an agent's request.",
-        "details": "server/telegram.ts accepts only paired user ids in a private chat (code valid 10 minutes, five wrong tries); everything else is dropped. The Slack line (beta, off by default) answers one member of one workspace in a DM; anything else is only counted (server/slack.ts, server/slack-inbound.ts). server/tools-turn-on.ts and server/works-well.ts run only for a person (shared/approvals.ts)."
+        "summary": "A copy from Paseo's plugin list gets only versions the list has reviewed, and updates wait for your click unless you turn on Install automatically. Moving to npm is a separate choice only you make. Telegram and Slack stay off until you connect your own bot or app and say who it answers; installs of recommended plugins, Paseo tool switches and Send to Paseo wait for your click or your approval of an agent's request.",
+        "details": "server/updater.ts install refuses any version other than the one the list pins for a copy from the list; only moveToNpm changes that, and shared/approvals.ts says so in the approval an agent's request needs. server/telegram.ts accepts only paired user ids in a private chat (code valid 10 minutes, five wrong tries); everything else is dropped. The Slack line (off by default) answers one member of one workspace in a DM; anything else is only counted (server/slack.ts, server/slack-inbound.ts). server/tools-turn-on.ts and server/works-well.ts run only for a person (shared/approvals.ts). The weekly archive review is off until you choose a day, and archives only what you pick on its card (server/archive-review.ts)."
       },
       {
         "id": "changes",
-        "summary": "Two fixes. Linear issues show again after Linear renamed its MCP tools, and workspaces opened while Paseo is still starting are followed once it answers. Access is unchanged: no new service, credential, subprocess, dependency or install script.",
-        "details": "Compared the tarball with the listed version's (diff -ruN): 2 files added, 12 changed, none removed. server/linear-agent.ts turns Follow-up's existing Linear reads into the newer tool names (list, get, current user, teams; reads only) and their answers back, through the MCP connection you already set up; an answer it can't read is an error, never an empty list. server/missed-opens.ts asks Paseo again about a workspace whose agent opened before Paseo answered, up to 20 answered tries, and follows only what it would have followed then. server/daemon.ts retries the first connection to Paseo sooner."
+        "summary": "A feature release: tools are connected step by step in Settings, Slack and Telegram messages all go to the Assistant, and a copy from Paseo's plugin list now stays on reviewed versions. It adds signing in to GitHub through the GitHub CLI, keys pasted in Settings, reading sources through your agent CLI without a model, MCP Proxy as an optional install, and small reads of Paseo's plugin list. No new dependency or install script.",
+        "details": "Compared the tarball with the listed version's (diff -ruN): 83 files added, 342 changed, 2 removed; package.json and npm-shrinkwrap.json change only the version. New requests: server/update-registry.ts and server/listed-plugin.ts read plugins.paseo.sh and, for a listed plugin, its files at the listed commit on raw.githubusercontent.com; nothing about the host is sent. server/slack.ts checks a pasted app token with Slack (api.slack.com is only linked to), and server/line-images.ts downloads images you send on Slack or Telegram. New commands: gh auth login --web on your press (server/github-signin.ts), git config --global user.name for the suggested Slack app name (server/slack.ts), and Codex, Claude Code or Pi started to make one read-only tool call (server/cli-reads.ts). server/mcp-proxy.ts asks the MCP Proxy plugin to add Linear's own MCP server and start its sign-in when you press Connect. Follow-up no longer adds MCP servers to Claude Code itself. A copy still on 2.10 or older is updated by its own old code, which moves it to npm once; Reviewed versions only in Settings brings it back to the list."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
         "label": "External services",
-        "summary": "Reads and acts on GitHub pull requests and checks and GitLab merge requests, optionally Graphite merge status, Google Cloud Run deployments and an MCP endpoint you set, and talks to the Telegram Bot API or Slack when you connect a bot or app.",
-        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation. GitLab calls go through your glab CLI (server/gitlab.ts, argument arrays, no shell) to gitlab.com or your own host; merges need your confirmation. server/telegram-api.ts calls api.telegram.org with your bot token (getUpdates long polling, sendMessage, setMessageReaction, getFile to download voice notes); the Assistant's and agents' messages, voice-note transcripts and pairing hints go to the paired chat through your redaction rules, and Telegram bot chats are not end-to-end encrypted. When you connect a Slack app, server/slack-api.ts calls slack.com/api and server/slack-socket.ts keeps one outbound Socket Mode WebSocket; answers, pictures and transcripts go to your DM with the app. server/http-mcp.ts sends read-only MCP calls (initialize, tools/list, tools/call) to the Streamable HTTP endpoint you configure, never follows a redirect, and skips tools that are not read-only."
+        "summary": "Reads and acts on GitHub pull requests and checks and GitLab merge requests, optionally Graphite merge status, Google Cloud Run deployments and an MCP endpoint you set, reads Paseo's plugin list, and talks to the Telegram Bot API or Slack when you connect a bot or app.",
+        "details": "server/github-api.ts calls api.github.com with your GitHub CLI token; server/graphite.ts calls api.graphite.com with the Graphite CLI token; server/deployments.ts calls run.googleapis.com with a gcloud access token. Merges and other PR actions need your confirmation; for a repository that merges by a label, that means adding or removing the label (server/github.ts). GitLab calls go through your glab CLI (server/gitlab.ts, argument arrays, no shell) to gitlab.com or your own host; merges need your confirmation. server/telegram-api.ts calls api.telegram.org with your bot token (getUpdates long polling, sendMessage, setMessageReaction, getFile to download voice notes and images); the Assistant's and agents' messages, voice-note transcripts and pairing hints go to the paired chat through your redaction rules, and Telegram bot chats are not end-to-end encrypted. When you connect a Slack app, server/slack-api.ts calls slack.com/api and server/slack-socket.ts keeps one outbound Socket Mode WebSocket; answers, pictures and transcripts go to your DM with the app, and images you send there are downloaded (at most 5 MB each). server/http-mcp.ts sends read-only MCP calls (initialize, tools/list, tools/call) to the Streamable HTTP endpoint you configure, never follows a redirect, and skips tools that are not read-only. server/update-registry.ts and server/listed-plugin.ts read plugins.paseo.sh and a listed plugin's files on raw.githubusercontent.com."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
         "summary": "Uses your GitHub CLI, GitLab CLI, Graphite CLI and gcloud sign-ins, the Paseo daemon password or local credential, a Telegram bot token, a Slack app and bot token and an MCP endpoint key you supply, passes AI jobs the model endpoint credentials from your Claude Code or Codex settings, and keeps secrets you write for agents in Paseo's shared secrets folder.",
-        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts). When the running daemon publishes an owner socket, the plugin connects through it and reads no password or credential. Otherwise the local credential is read from <PASEO_HOME>/local-credential only while paseo.pid shows that daemon listening at the address the plugin dials (server/daemon-url.mjs). glab uses its own sign-in (or GITLAB_TOKEN) per host; the plugin never reads the token. Connecting Telegram copies the attached token once to telegram/token (mode 0600) in the plugin data folder; it is never returned, logged or synced. Connecting Slack copies the two attached tokens the same way to slack/app-token and slack/bot-token (mode 0600); Disconnect deletes them. The MCP endpoint key is read from a file you name (regular file, mode 0600 or 0400) and sent only to that endpoint. Secret requests and agent-made secrets (server/secret-requests.ts, server/secret-gives.ts) use the store at <PASEO_HOME>/secrets shared with Attach Secrets; a value is shown only when you press reveal or Copy. server/job-models.ts reads the endpoint entries of Claude Code's settings.json (ANTHROPIC_*, AWS_*, VERTEX_*, GOOGLE_*, proxy variables, apiKeyHelper and the auth refresh commands) and the model provider in Codex's config.toml, and hands them only to that provider's own CLI for the job: a Codex key goes by environment variable, never on the command line, and settings with a credential helper go in a temp file (mode 0600) that is removed afterwards."
+        "details": "gh auth token, ~/.config/graphite/user_config, gcloud auth print-access-token, and PASEO_PASSWORD or PASEO_PASSWORD_FILE (server/github-api.ts, server/graphite.ts, server/deployments.ts, server/daemon.ts). When the running daemon publishes an owner socket, the plugin connects through it and reads no password or credential. Otherwise the local credential is read from <PASEO_HOME>/local-credential only while paseo.pid shows that daemon listening at the address the plugin dials (server/daemon-url.mjs). glab uses its own sign-in (or GITLAB_TOKEN) per host; the plugin never reads the token. Signing in to GitHub from Settings runs gh's own web sign-in: the page shows gh's one-time code, and gh keeps the token (server/github-signin.ts). A Telegram or Slack token comes from a masked box in Settings or an attached secret, is checked with the service, and is kept in telegram/token, slack/app-token and slack/bot-token (mode 0600) in the plugin data folder; it is never returned, logged or synced, and Disconnect deletes it. An MCP endpoint key is pasted in Settings, checked and kept in the plugin data folder (mode 0600, server/endpoint-key.ts), or read from a file you name (regular file, mode 0600 or 0400), and sent only to that endpoint. When you connect through MCP Proxy, Follow-up reads that plugin's local endpoint with its key file; the service's sign-in stays in MCP Proxy. Secret requests and agent-made secrets (server/secret-requests.ts, server/secret-gives.ts) use the store at <PASEO_HOME>/secrets shared with Attach Secrets; a value is shown only when you press reveal or Copy. server/job-models.ts reads the endpoint entries of Claude Code's settings.json (ANTHROPIC_*, AWS_*, VERTEX_*, GOOGLE_*, proxy variables, apiKeyHelper and the auth refresh commands) and the model provider in Codex's config.toml, and hands them only to that provider's own CLI for the job: a Codex key goes by environment variable, never on the command line, and settings with a credential helper go in a temp file (mode 0600) that is removed afterwards."
       },
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Runs gh, glab, git, gcloud, mcpproxy and, for some Slack voice clips, ffmpeg, and starts headless Claude Code, Codex or Pi jobs to rank and summarize work.",
-        "details": "execFile/spawn with argument arrays (server/github.ts, server/daemon.ts, server/source-tools.ts, server/ai-jobs.ts). Claude jobs get a PreToolUse guard that denies tools outside the job's grant (server/job-guard.ts). Codex jobs run with every tool turned off, checked against a model server on 127.0.0.1 before the job runs (server/codex-tools.ts). Pi jobs run with --no-tools and --no-extensions; when your chosen model comes from a Pi extension, only that extension loads, on Pi 0.68 or later, and to find it Follow-up lists models with each enabled extension loaded alone, before any job text exists (server/job-models.ts). Wait jobs run a command the agent supplies through sh server/wait-runner.sh. ffmpeg gets an argument array and a size-capped temp file, is killed past its timeout, and is used only for AAC clips (server/slack-voice.ts)."
+        "summary": "Runs gh, glab, git, gcloud, mcpproxy and, for some Slack voice clips, ffmpeg, starts headless Claude Code, Codex or Pi jobs to rank and summarize work, and uses the same CLIs to read the sources you turned on.",
+        "details": "execFile/spawn with argument arrays (server/github.ts, server/daemon.ts, server/source-tools.ts, server/ai-jobs.ts). Source reads run through codex app-server, Claude Code's control channel or a Pi extension written to a temp folder, without a model turn; tool names that look like writes are refused before the CLI starts, and your hooks and other servers are off for that run (server/cli-reads.ts). gh auth login --web starts only when you press Sign in and no GitHub login works (server/github-signin.ts). Claude jobs get a PreToolUse guard that denies tools outside the job's grant (server/job-guard.ts). Codex jobs run with every tool turned off, checked against a model server on 127.0.0.1 before the job runs (server/codex-tools.ts). Pi jobs run with --no-tools and --no-extensions; when your chosen model comes from a Pi extension, only that extension loads, on Pi 0.68 or later, and to find it Follow-up lists models with each enabled extension loaded alone, before any job text exists (server/job-models.ts). Wait jobs run a command the agent supplies through sh server/wait-runner.sh. ffmpeg gets an argument array and a size-capped temp file, is killed past its timeout, and is used only for AAC clips (server/slack-voice.ts)."
       },
       {
         "id": "cap.agent-config",
@@ -91,26 +85,26 @@
       {
         "id": "cap.agents",
         "label": "Agents and workspaces",
-        "summary": "Gives agents Follow-up tools, sends them follow-ups such as failed checks and your answers, passes your paired Telegram or Slack messages to the Assistant or a chosen workspace agent, and creates workspaces and agents when you dispatch work.",
-        "details": "The stdio MCP bridge server/mcp.mjs is attached per agent session. The Assistant is created in bypassPermissions mode by default (server/overseer.ts); on providers other than Claude Code and Codex, it and helper agents start in a mode that asks, or with auto-accept off, unless you chose otherwise (shared/launch-mode.ts). For agents already in bypassPermissions or full-access mode, server/trust-bypass.ts allows plain tool-permission prompts and logs them. server/telegram-inbound.ts batches a paired person's messages and delivers them to the Assistant by default, or to the agent a reply or /to names; the Assistant and other agents can message the paired chat with telegram_send, and a reply goes back to the agent that asked. Reports can become tasks for a workspace you choose (server/report-local.ts). server/slack-inbound.ts does the same for the one Slack member you set."
+        "summary": "Gives agents Follow-up tools, sends them follow-ups such as failed checks and your answers, passes your paired Telegram or Slack messages to the Assistant, and creates workspaces and agents when you dispatch work or ask an agent for a new workspace.",
+        "details": "The stdio MCP bridge server/mcp.mjs is attached per agent session. The Assistant is created in bypassPermissions mode by default (server/overseer.ts); on providers other than Claude Code and Codex, it and helper agents start in a mode that asks, or with auto-accept off, unless you chose otherwise (shared/launch-mode.ts). For agents already in bypassPermissions or full-access mode, server/trust-bypass.ts allows plain tool-permission prompts and logs them. server/telegram-inbound.ts batches a paired person's messages and delivers them to the Assistant, or to the workspace agent they choose with /to; the Assistant and other agents can message the paired chat with telegram_send. Reports can become tasks for a workspace you choose (server/report-local.ts). server/slack-inbound.ts does the same for the one Slack member you set. server/start-workspace.ts lets a followed agent start a new workspace at once only when your own recent message in its chat asks for it; anything else is a dry run you confirm, and the new agent runs in your New workspace mode, or in the asking agent's when that is more open. The weekly archive review (off by default) gives one AI job without tools a digest of each finished workspace's chats, git and PRs."
       },
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads Claude Code and Codex transcripts for titles and activity and the MCP servers in Claude Code's .claude.json, reads the model endpoint in Claude Code and Codex settings, copies image or video files an agent shows from its workspace, and reads a secret file an agent names from its workspace or the temp folder.",
+        "summary": "Reads Claude Code and Codex transcripts for titles and activity and, when the weekly archive review is on, for its digests; reads the MCP servers and the model endpoint in Claude Code and Codex settings, copies image or video files an agent shows from its workspace, and reads a secret file an agent names from its workspace or the temp folder.",
         "details": "server/transcript.ts and server/transcript-titles.ts read transcripts; server/cards.ts resolves card paths through symlinks and refuses paths outside the workspace. Progress plugin state is read from ~/.local/state/paseo-progress (server/outside-runs/progress.ts). server/source-hosts.ts reads the named user-scope entries of $CLAUDE_CONFIG_DIR/.claude.json (or ~/.claude.json) and passes only the sources you chose to read-only headless Claude jobs via --mcp-config. server/secret-gives.ts reads an agent-named file once (regular file, no links, owned by you, 64 KiB or less, inside the workspace or temp folder) and stores it in the secrets folder. Telegram state is kept in the plugin data folder (telegram/inbound.json, inbox.json). Slack messages wait in the plugin data folder until handled, and a voice clip that needs ffmpeg is written to a temp folder that is removed afterwards (server/slack-voice.ts)."
       },
       {
         "id": "cap.runtime-install",
         "label": "Self-update",
-        "summary": "Updates itself from npm when you click Install, or on its own once you turn on Install automatically; the first update switches a catalog install to a direct npm install.",
-        "details": "server/update-registry.ts reads registry.npmjs.org every six hours unless updates are Off; server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512 before server/update-watchdog.mjs installs through the daemon and rolls back on failure. For a registry install it saves the plugin settings, removes the install, installs npm:paseo-follow-up@<version> under the same id and, on rollback, reinstalls from the same registry. Every install starts at notify; only a saved choice installs on its own."
+        "summary": "Updates itself when you click Install, or on its own once you turn on Install automatically. A copy from Paseo's plugin list installs only the version the list has reviewed; a copy from npm, or one you move to npm, updates from npm.",
+        "details": "server/update-registry.ts reads Paseo's plugin list for a copy from the list, else registry.npmjs.org, every six hours unless updates are Off. server/update-provenance.ts requires npm provenance from github.com/tomgrin10/paseo-follow-up and a matching sha512, and for a listed copy the hash must also be the one the list pins, before server/update-watchdog.mjs installs it through Paseo's own plugin update and watches it for ten minutes. If the new version fails, it goes back: the list no longer has the old version, so that exact file (same hash) comes from npm, and the copy still follows the list for its next version (server/catalog-home.ts). Move to npm in Settings is the only way to versions the list hasn't reviewed: it takes your press, or your approval of an agent's request, and Reviewed versions only undoes it. Every install starts at notify; only a saved choice installs on its own."
       },
       {
         "id": "cap.companion-install",
         "label": "Optional companion install",
-        "summary": "Installs Send to Paseo, Navigator or Smart Session from npm when you click Install or approve an agent's request.",
-        "details": "server/works-well.ts and server/send-to-paseo.ts use Paseo's own plugin install (npm:paseo-switcher, npm:paseo-smart-session, npm:send-to-paseo). Pairing Send to Paseo with Chrome remains a separate user action."
+        "summary": "Installs Send to Paseo, Navigator or Smart Session from npm, or MCP Proxy from Paseo's plugin list, when you click Install or approve an agent's request.",
+        "details": "server/works-well.ts and server/send-to-paseo.ts use Paseo's own plugin install (npm:paseo-switcher, npm:paseo-smart-session, npm:send-to-paseo, plugins.paseo.sh/lerenn/mcp-proxy). Pairing Send to Paseo with Chrome remains a separate user action."
       }
     ]
   }

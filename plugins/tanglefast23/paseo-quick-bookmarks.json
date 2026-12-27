@@ -1,22 +1,22 @@
 {
   "id": "tanglefast23/paseo-quick-bookmarks",
-  "submittedBy": "tanglefast23",
-  "submittedAt": "2026-12-26T15:57:17Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/tanglefast23/paseo-quick-bookmarks.git",
+    "commit": "2f3601e72af4c48c3e984f78fa59f42d1e547f36"
+  },
+  "repository": {
+    "url": "https://github.com/tanglefast23/paseo-quick-bookmarks",
+    "commit": "2f3601e72af4c48c3e984f78fa59f42d1e547f36"
+  },
   "categories": [
     "extras",
     "utils"
   ],
+  "submittedAt": "2026-12-26T15:57:17Z",
+  "submittedBy": "tanglefast23",
   "publishedAt": "2026-12-26T16:04:36Z",
-  "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/tanglefast23/paseo-quick-bookmarks.git",
-    "commit": "2a941ea4d55a353d22e23d18b4547116582881b7"
-  },
-  "repository": {
-    "url": "https://github.com/tanglefast23/paseo-quick-bookmarks",
-    "commit": "2a941ea4d55a353d22e23d18b4547116582881b7"
-  },
-  "reviewedAt": "2026-12-26T16:04:36Z",
+  "reviewedAt": "2026-12-27T10:03:57Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -25,23 +25,23 @@
       "web"
     ],
     "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation is required."
-      }
-    ],
     "capabilities": [
       {
         "id": "cap.storage",
-        "label": "Local bookmarks",
-        "summary": "Stores selected chat excerpts by thread in browser storage."
+        "label": "Saved passages",
+        "summary": "Stores selected conversation excerpts and jump locations in local browser storage by agent."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7456"
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands are required."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7548"
   }
 }

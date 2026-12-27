@@ -29,7 +29,10 @@
       "web"
     ],
     "notes": [
-      "The packaged seccomp filters were inspected as binary data without independently rebuilding them."
+      {
+        "id": "seccomp",
+        "summary": "The review covered the packaged seccomp filters as binary data without independently rebuilding them."
+      }
     ],
     "passed": [
       {

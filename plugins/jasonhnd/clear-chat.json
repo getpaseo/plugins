@@ -83,8 +83,8 @@
     ]
   },
   "review": {
-    "status": "passed",
-    "score": 4,
+    "status": "passed_with_notes",
+    "score": 3,
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/7590",
     "platforms": [
       "desktop",
@@ -92,7 +92,12 @@
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "compatibility",
+        "summary": "Queueing and inline approval controls depend on the connected Paseo host and provider."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",

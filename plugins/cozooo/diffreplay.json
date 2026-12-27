@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "diffreplay-paseo",
-    "version": "1.1.3",
-    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.1.3.tgz",
-    "integrity": "sha512-1b+7+bWFyP8bKf3X+E+Vulf0dx0RFudXO/IQMwCriNepZrmFwzlatqfsgpsmkmk6MgjwlvPBYyiTQIQeLzYwyg=="
+    "version": "1.1.4",
+    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.1.4.tgz",
+    "integrity": "sha512-kJGeG1peiQX7tPSxBA8JEgO7N79Z5K1hP+Omr58kLV4PFTsy9vTfu+OERzhivQ7hIBa6tcjD0DQbib74hDDH+g=="
   },
   "repository": {
     "url": "https://github.com/CoZooo/DiffReplay/tree/HEAD/plugins/paseo",
-    "commit": "26117e2e16b187295b4d28487037b9e064fa166c"
+    "commit": "f32e3de105778c9df727647c44e90086149d2372"
   },
   "categories": [
     "git",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-25T09:40:19Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-25T10:05:08Z",
-  "reviewedAt": "2026-12-26T22:02:17Z",
+  "reviewedAt": "2026-12-27T12:03:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7485",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7564",
     "platforms": [
       "desktop",
       "web"
@@ -32,7 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
+        "summary": "Both published packages match their pinned SHA-512 digests."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed behavior is visible in readable source."
       }
     ],
     "capabilities": [

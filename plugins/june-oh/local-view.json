@@ -8,15 +8,15 @@
   ],
   "repository": {
     "url": "https://github.com/june-oh/paseo-local-view",
-    "commit": "402ed1d76e01340c56fcde61076ee872070b8822"
+    "commit": "01874848d96570835b370246fe5ab58966ca2501"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/paseo-local-view.git",
-    "commit": "402ed1d76e01340c56fcde61076ee872070b8822",
-    "tag": "v0.2.2"
+    "commit": "01874848d96570835b370246fe5ab58966ca2501",
+    "tag": "v0.2.3"
   },
-  "reviewedAt": "2026-12-27T06:02:40Z",
+  "reviewedAt": "2026-12-27T08:01:59Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -59,6 +59,6 @@
         "summary": "Choosing Browser sends a one-time HTML copy through a Cloudflare tunnel using cloudflared."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7521"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7527"
   }
 }

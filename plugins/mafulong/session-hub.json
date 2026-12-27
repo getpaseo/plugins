@@ -1,0 +1,54 @@
+{
+  "id": "mafulong/session-hub",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mafulong/paseo-session-hub.git",
+    "commit": "1946c0f47e8d6c4c6769aff6468cb35f3178f7ff"
+  },
+  "repository": {
+    "url": "https://github.com/mafulong/paseo-session-hub",
+    "commit": "1946c0f47e8d6c4c6769aff6468cb35f3178f7ff"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-27T10:37:50Z",
+  "submittedBy": "mafulong",
+  "publishedAt": "2026-12-27T12:03:12Z",
+  "reviewedAt": "2026-12-27T12:03:13Z",
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Conversation index",
+        "summary": "Stores indexed message text, notes, bookmarks and snippets on the daemon host."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Session forks",
+        "summary": "Forking starts a model turn with up to 60,000 characters of indexed conversation history."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7557",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed behavior is visible in readable source."
+      }
+    ]
+  }
+}

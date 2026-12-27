@@ -1,0 +1,48 @@
+{
+  "id": "ximendatie/quick-board",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ximendatie/paseo-quick-board.git",
+    "commit": "6cdb02c08587015970142451328386687fe6b02f"
+  },
+  "repository": {
+    "url": "https://github.com/ximendatie/paseo-quick-board",
+    "commit": "6cdb02c08587015970142451328386687fe6b02f"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-27T10:23:16Z",
+  "submittedBy": "ximendatie",
+  "publishedAt": "2026-12-27T12:03:10Z",
+  "reviewedAt": "2026-12-27T12:03:11Z",
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sessions",
+        "label": "Connected hosts",
+        "summary": "Reads session status across online hosts and opens a matching session when you select a count."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7555",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed behavior is visible in readable source."
+      }
+    ]
+  }
+}

@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-08T14:07:08Z",
   "submittedBy": "wangfh5",
   "publishedAt": "2026-12-08T14:07:08Z",
-  "reviewedAt": "2026-12-13T08:01:38Z",
+  "reviewedAt": "2026-12-27T02:02:10Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5491",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7495",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit exists on the source repository and the v0.4.0 tag points at it."
+        "summary": "Verified the pinned commit against the v0.6.0 release tag."
       },
       {
         "id": "dependencies",

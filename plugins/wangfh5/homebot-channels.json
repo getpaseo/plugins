@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-08T14:06:28Z",
   "submittedBy": "wangfh5",
   "publishedAt": "2026-12-08T14:06:28Z",
-  "reviewedAt": "2026-12-13T02:01:30Z",
+  "reviewedAt": "2026-12-27T02:02:10Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5486",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7495",
     "platforms": [
       "desktop",
       "web",
@@ -31,49 +31,46 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit exists on the source repository and the v0.3.0 tag points at it."
+        "summary": "Verified the pinned commit against the v0.5.0 release tag."
       },
       {
         "id": "dependencies",
-        "summary": "No install step and no runtime dependencies; the plugin uses only host-provided libraries."
+        "summary": "The install uses locked npm dependencies with lifecycle scripts disabled."
       },
       {
         "id": "obfuscation",
-        "summary": "All code is readable TypeScript."
+        "summary": "The plugin source is readable TypeScript."
       },
       {
         "id": "owner-gate",
-        "summary": "Only the linked owner Slack user is listened to; other senders are dropped before any work is done."
+        "summary": "Only the linked owner can initiate chat turns through Slack or Feishu."
       },
       {
         "id": "overview",
-        "summary": "The author OVERVIEW.md covers setup, tokens, data flow and limits."
+        "summary": "Both overviews describe setup, credentials and file sharing."
       }
     ],
     "capabilities": [
       {
         "id": "cap.network",
-        "label": "Slack connection",
-        "summary": "Connects to Slack with the bot and app tokens you paste in, to send and receive your messages, reactions and files.",
-        "details": "server/slack/api.ts and socket.ts call slack.com over HTTPS and Socket Mode; the bot token is only attached to Slack hosts and redirects are not followed when downloading files."
+        "label": "Slack and Feishu",
+        "summary": "Connects to Slack and Feishu to exchange messages, reactions and files and deliver scheduled results.",
+        "details": "server/feishu/api.ts uses the Lark SDK and supports a host test endpoint override via HOMEBOT_CHANNELS_FEISHU_API."
       },
       {
         "id": "cap.agents",
-        "label": "Chats started from Slack",
-        "summary": "Messages from the linked Slack owner open or continue chats in the bot workspace, and bot chats get a slack_send tool.",
-        "details": "server/router.ts gates on ownerUserId; server/replies.ts limits uploaded files to the bot home or the temp folder."
+        "label": "Bot chats",
+        "summary": "Owner messages start or resume bot chats with tools to send messages and files."
       },
       {
         "id": "cap.filesystem",
-        "label": "Received files",
-        "summary": "Saves files you send in Slack under the bot folder inbox, and reads files inside the bot folder or temp folder when a chat sends them to Slack.",
-        "details": "Up to 8 files of 20 MB each per message."
+        "label": "Shared files",
+        "summary": "Saves attachments in the bot inbox and sends files from the bot folder or system temporary folder."
       },
       {
         "id": "cap.settings",
-        "label": "Stored tokens",
-        "summary": "Keeps the Slack tokens in the host plugin settings.",
-        "details": "Per the overview, tokens are not written to the bot folder or logs."
+        "label": "Stored credentials",
+        "summary": "Stores Slack tokens and the Feishu app secret in host plugin settings."
       }
     ]
   }

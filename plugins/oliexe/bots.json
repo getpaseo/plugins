@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@oliexe/paseo-bots",
-    "version": "0.14.0",
-    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.14.0.tgz",
-    "integrity": "sha512-DdLZRekGwRr4g3HBDwmvW5erlnrrnpDLG10/e0xpV5uHnJgnpm9OZvp8nxRkQtlbmhRsYXJYMJ//vYcRqKcjLg=="
+    "version": "0.15.0",
+    "resolved": "https://registry.npmjs.org/@oliexe/paseo-bots/-/paseo-bots-0.15.0.tgz",
+    "integrity": "sha512-jX9LETNosujC8teq93VI22MBvbE32/mcYjyttK7+dwFwRqyOdRjux2dnmRTMz0PyP1b0EOEFbSZlSXuDfdXYNw=="
   },
   "repository": {
     "url": "https://github.com/oliexe/paseo-bots",
-    "commit": "585afa2bd75d317f40a65110d0ca806f96e23449"
+    "commit": "4059280fcb431c921ac2a3536c7fac5c880f8c9d"
   },
   "categories": [
     "orchestration",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-26T12:04:30Z",
+  "reviewedAt": "2026-12-27T10:03:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7390",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7542",
     "platforms": [
       "desktop",
       "web",
@@ -39,6 +39,10 @@
       {
         "id": "dependencies",
         "summary": "Checked the locked dependencies and preparation commands."
+      },
+      {
+        "id": "changes",
+        "summary": "The new shortcut opens the selected bot’s latest chat or the Bots screen."
       }
     ],
     "capabilities": [

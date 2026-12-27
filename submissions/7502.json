@@ -1,0 +1,16 @@
+{
+  "issue": 7502,
+  "title": "Submit Capsule Sync (paseo-capsule-sync)",
+  "submittedBy": "olsonwangyj",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/olsonwangyj/paseo-multi-agent",
+    "ref": "f9c6551352c82ede84cdfc5ec9e8816abfeabb75",
+    "pluginPath": "plugins/paseo-capsule-sync"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "utils"
+  ]
+}

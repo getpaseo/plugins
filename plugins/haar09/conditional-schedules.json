@@ -1,0 +1,50 @@
+{
+  "id": "haar09/conditional-schedules",
+  "categories": [
+    "daemon-management",
+    "orchestration"
+  ],
+  "submittedBy": "haar09",
+  "submittedAt": "2026-12-27T14:03:10Z",
+  "publishedAt": "2026-12-27T14:03:10Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/haar09/paseo-conditional-schedules.git",
+    "commit": "b10b077c8a63690c4a3dd44712284aae48fefff2"
+  },
+  "repository": {
+    "url": "https://github.com/haar09/paseo-conditional-schedules",
+    "commit": "b10b077c8a63690c4a3dd44712284aae48fefff2"
+  },
+  "reviewedAt": "2026-12-27T14:03:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7581",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses the npm registry lock with integrity hashes, omits dev dependencies and disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.scheduled",
+        "label": "Scheduled scripts",
+        "summary": "Connected clients can schedule arbitrary Bash, Python or JavaScript with daemon permissions and pass results to agents.",
+        "details": "server/jobs.ts pipes code to the interpreter with inherited and job variables. The encryption key and job history stay on the host."
+      }
+    ]
+  }
+}

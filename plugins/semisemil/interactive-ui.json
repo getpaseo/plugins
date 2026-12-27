@@ -9,26 +9,32 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "70d2200c0e2be06825e9b0e33b10a6e875aff350",
+    "commit": "45c53d2f4f0f80f1513d93f129e2be3ae6f7ae6c",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "70d2200c0e2be06825e9b0e33b10a6e875aff350"
+    "commit": "45c53d2f4f0f80f1513d93f129e2be3ae6f7ae6c"
   },
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7579",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
+    "notes": [],
+    "passed": [
       {
-        "id": "vendor",
-        "summary": "The bundled QuickJS engine was inspected statically but its generated code was not independently rebuilt."
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses the npm registry lock with integrity hashes, omits dev dependencies and disables lifecycle scripts."
       }
     ],
     "capabilities": [
@@ -59,20 +65,15 @@
         "id": "cap.repair",
         "label": "Automatic repair",
         "summary": "Can queue a follow-up message to the agent when an interactive answer fails validation."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7462",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
       },
       {
-        "id": "dependencies",
-        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
+        "id": "cap.workspace",
+        "label": "Workspace images",
+        "summary": "Loads local images for interactive diagrams and overlays.",
+        "details": "server/workspace-file.ts checks canonical workspace containment, file format and size before returning bytes."
       }
     ]
   },
-  "reviewedAt": "2026-12-26T18:02:46Z",
+  "reviewedAt": "2026-12-27T14:03:08Z",
   "publishedAt": "2026-12-12T08:14:45Z"
 }

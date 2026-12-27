@@ -8,15 +8,15 @@
   ],
   "repository": {
     "url": "https://github.com/june-oh/paseo-local-view",
-    "commit": "01874848d96570835b370246fe5ab58966ca2501"
+    "commit": "7dc12f10d857feff237d70477c3ed8d6fc565b62"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/paseo-local-view.git",
-    "commit": "01874848d96570835b370246fe5ab58966ca2501",
-    "tag": "v0.2.3"
+    "commit": "7dc12f10d857feff237d70477c3ed8d6fc565b62",
+    "tag": "v0.3.0"
   },
-  "reviewedAt": "2026-12-27T08:01:59Z",
+  "reviewedAt": "2026-12-27T18:03:04Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -51,14 +51,14 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Uses Poppler for PDF pages and FFmpeg and ffprobe for video."
+        "summary": "Uses Poppler for PDFs, FFmpeg and ffprobe for media, and Python with Pillow for image previews."
       },
       {
-        "id": "cap.sharing",
-        "label": "Browser sharing",
-        "summary": "Choosing Browser sends a one-time HTML copy through a Cloudflare tunnel using cloudflared."
+        "id": "cap.tasks",
+        "label": "Markdown tasks",
+        "summary": "Checking a task updates its checkbox in the original Markdown file."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7527"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7596"
   }
 }

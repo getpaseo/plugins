@@ -19,5 +19,50 @@
   "submittedAt": "2026-10-28T13:07:06Z",
   "submittedBy": "andrioidApacta",
   "publishedAt": "2026-10-28T13:31:42Z",
-  "reviewedAt": "2026-12-27T11:54:23Z"
+  "reviewedAt": "2026-12-27T12:03:18Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7562",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published packages match their pinned SHA-512 digests."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed behavior is visible in readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Connected services",
+        "summary": "Uses signed-in command line tools for GitHub, GitLab, Bitbucket, Jira and Tangled.",
+        "details": "Tangled actions pass arguments to the local tangled CLI in server/tangled/source.ts."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent sessions",
+        "summary": "Starts Paseo sessions with issue and pull request context for the selected agent."
+      },
+      {
+        "id": "cap.update",
+        "label": "Plugin updates",
+        "summary": "Checks for updates through Paseo and applies the offered version after you choose Update."
+      },
+      {
+        "id": "cap.git",
+        "label": "Local branches",
+        "summary": "Fetches a selected Tangled revision into a local branch for the matching registered project."
+      }
+    ]
+  }
 }

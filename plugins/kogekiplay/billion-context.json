@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
-    "commit": "8270c1b71a3179c8bc7671aa4995639e73a6245e",
-    "tag": "v0.2.17"
+    "commit": "5a25fe2d48acf91debee56b5ce59e7cc7ce8cd7d",
+    "tag": "v0.2.19"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-billion-context",
-    "commit": "8270c1b71a3179c8bc7671aa4995639e73a6245e"
+    "commit": "5a25fe2d48acf91debee56b5ce59e7cc7ce8cd7d"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:03:50Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-12-15T04:03:50Z",
-  "reviewedAt": "2026-12-27T06:02:33Z",
+  "reviewedAt": "2026-12-27T08:02:01Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7514",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7531",
     "platforms": [
       "desktop",
       "web",
@@ -37,7 +37,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "The optional proxy installer uses locked npm dependencies with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -63,6 +63,11 @@
         "id": "cap.provider",
         "label": "Antigravity",
         "summary": "Routes Antigravity traffic through the local proxy to Google Cloud Code or a configured origin."
+      },
+      {
+        "id": "cap.install",
+        "label": "Optional proxy installation",
+        "summary": "On confirmation, downloads bili from GitHub, checks SHA-256, installs dependencies from npm and runs a version check."
       }
     ]
   }

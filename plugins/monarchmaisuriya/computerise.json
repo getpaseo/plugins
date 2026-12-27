@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "267d61b5d03c63a753578f8b8e68c8a186de51d1",
-    "tag": "v0.25.3"
+    "commit": "c4b3618855576c599037d58fe80bd656e6769f75",
+    "tag": "v0.26.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "267d61b5d03c63a753578f8b8e68c8a186de51d1"
+    "commit": "c4b3618855576c599037d58fe80bd656e6769f75"
   },
   "categories": [
     "extras"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-27T14:03:11Z",
+  "reviewedAt": "2026-12-27T18:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7582",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7604",
     "platforms": [
       "desktop"
     ],
@@ -39,7 +39,7 @@
       {
         "id": "cap.desktop-control",
         "label": "Desktop control",
-        "summary": "Agents can see and control the Mac, including typing in background windows and optionally clicking, scrolling, hovering or dragging in them.",
+        "summary": "Agents can read and control the Mac, including clicking menu items without confirmation in Automatic mode.",
         "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls."
       },
       {
@@ -69,8 +69,8 @@
       {
         "id": "cap.window",
         "label": "Window control",
-        "summary": "Bypass mode can target windows even when macOS reports no bundle ID.",
-        "details": "Checked absolute application path validation, exact window targeting and the 500 ms drag release grace period."
+        "summary": "Existing and new Bypass agents can click and gesture in background windows even with those settings off.",
+        "details": "Bypass ignores app blocks and permits 300 actions and 600 calls per minute. Stop, pause, Escape and secure prompt checks still apply."
       }
     ]
   }

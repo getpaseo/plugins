@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "diffreplay-paseo",
-    "version": "1.1.3",
-    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.1.3.tgz",
-    "integrity": "sha512-1b+7+bWFyP8bKf3X+E+Vulf0dx0RFudXO/IQMwCriNepZrmFwzlatqfsgpsmkmk6MgjwlvPBYyiTQIQeLzYwyg=="
+    "version": "1.1.4",
+    "resolved": "https://registry.npmjs.org/diffreplay-paseo/-/diffreplay-paseo-1.1.4.tgz",
+    "integrity": "sha512-kJGeG1peiQX7tPSxBA8JEgO7N79Z5K1hP+Omr58kLV4PFTsy9vTfu+OERzhivQ7hIBa6tcjD0DQbib74hDDH+g=="
   },
   "repository": {
     "url": "https://github.com/CoZooo/DiffReplay/tree/HEAD/plugins/paseo",
-    "commit": "26117e2e16b187295b4d28487037b9e064fa166c"
+    "commit": "f32e3de105778c9df727647c44e90086149d2372"
   },
   "categories": [
     "git",
@@ -19,43 +19,5 @@
   "submittedAt": "2026-12-25T09:40:19Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-25T10:05:08Z",
-  "reviewedAt": "2026-12-26T22:02:17Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7485",
-    "platforms": [
-      "desktop",
-      "web"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.filesystem",
-        "label": "Local history",
-        "summary": "Stores workspace snapshots, prompts and tool results in local history and can restore selected changes."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs Git, Python and local CLI discovery and can configure capture hooks or proxy Antigravity sessions."
-      },
-      {
-        "id": "cap.mcp",
-        "label": "Agent history tools",
-        "summary": "Exposes local history tools to agents through MCP with separate read-only and write modes."
-      },
-      {
-        "id": "cap.codex-hooks",
-        "label": "Codex hooks",
-        "summary": "Checks Codex hook coverage before delegating capture."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-27T11:55:44Z"
 }

@@ -19,5 +19,47 @@
   "submittedAt": "2026-12-25T09:40:19Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-25T10:05:08Z",
-  "reviewedAt": "2026-12-27T11:55:44Z"
+  "reviewedAt": "2026-12-27T12:03:21Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7564",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Both published packages match their pinned SHA-512 digests."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed behavior is visible in readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local history",
+        "summary": "Stores workspace snapshots, prompts and tool results in local history and can restore selected changes."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git, Python and local CLI discovery and can configure capture hooks or proxy Antigravity sessions."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent history tools",
+        "summary": "Exposes local history tools to agents through MCP with separate read-only and write modes."
+      },
+      {
+        "id": "cap.codex-hooks",
+        "label": "Codex hooks",
+        "summary": "Checks Codex hook coverage before delegating capture."
+      }
+    ]
+  }
 }

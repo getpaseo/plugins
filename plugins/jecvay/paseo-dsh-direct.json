@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-dsh-direct",
-    "version": "0.3.3",
-    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.3.3.tgz",
-    "integrity": "sha512-q+KGQLmLQaP8kazLARGmwRMfFDiXboiwGLPBLkjDJSYvyzL+T7x1ir1WKlAjBEpUZ+HnmjhhzaNohiEO/p3DVg=="
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.4.0.tgz",
+    "integrity": "sha512-uL7YzqFoxq9Qc5qcoTYwth4EqApwFEvt8jaZi5ZOwQRZGYoOu/4hzuBUmiGdQ75xtZ893ftpxCI7Rn0IWvhmYg=="
   },
   "repository": {
     "url": "https://github.com/Jecvay/paseo-dsh-direct",
-    "commit": "de75becba60defd8f60adf14bd8affc40aa33df1"
+    "commit": "3ce7d621942a34995abfac72b80dd5fa0d7c627c"
   },
   "categories": [
     "providers"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-27T16:10:11Z",
   "submittedBy": "Jecvay",
   "publishedAt": "2026-11-27T20:02:04Z",
-  "reviewedAt": "2026-12-27T12:03:22Z",
+  "reviewedAt": "2026-12-27T21:31:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7565",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7617",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published packages match their pinned SHA-512 digests."
+        "summary": "Verified the npm version and SHA-512 digest."
       },
       {
-        "id": "obfuscation",
-        "summary": "The reviewed behavior is visible in readable source."
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [

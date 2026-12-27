@@ -1,0 +1,65 @@
+{
+  "id": "olsonwangyj/capsule-sync",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/olsonwangyj/paseo-multi-agent.git",
+    "commit": "f9c6551352c82ede84cdfc5ec9e8816abfeabb75",
+    "pluginPath": "plugins/paseo-capsule-sync"
+  },
+  "repository": {
+    "url": "https://github.com/olsonwangyj/paseo-multi-agent",
+    "commit": "f9c6551352c82ede84cdfc5ec9e8816abfeabb75"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-27T04:02:25Z",
+  "submittedBy": "olsonwangyj",
+  "publishedAt": "2026-12-27T04:02:25Z",
+  "reviewedAt": "2026-12-27T04:02:25Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace snapshots",
+        "summary": "Reads conversation history and Git changes and can restore trusted snapshots into new worktrees."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses Git, age and platform secret storage tools for capture and restore."
+      },
+      {
+        "id": "cap.network",
+        "label": "Snapshot storage",
+        "summary": "Uploads encrypted snapshots and signed metadata to configured R2 storage when enabled."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7503",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable source."
+      }
+    ]
+  }
+}

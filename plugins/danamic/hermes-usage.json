@@ -1,0 +1,54 @@
+{
+  "id": "danamic/hermes-usage",
+  "submittedAt": "2026-12-27T08:02:02Z",
+  "submittedBy": "DANamic",
+  "publishedAt": "2026-12-27T08:02:02Z",
+  "categories": [
+    "providers",
+    "utils"
+  ],
+  "repository": {
+    "url": "https://github.com/DANamic/paseo-hermes-usage",
+    "commit": "b531820a1eae07100e4f508b185c65b4ec1f837f"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/DANamic/paseo-hermes-usage.git",
+    "commit": "b531820a1eae07100e4f508b185c65b4ec1f837f"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and plugin entry points."
+      },
+      {
+        "id": "installation",
+        "summary": "No build or dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Hermes launcher",
+        "summary": "Runs the Hermes executable from PATH with a fixed Python balance query and the selected Hermes home."
+      },
+      {
+        "id": "cap.network",
+        "label": "Nous Portal",
+        "summary": "Hermes contacts Nous Portal and may renew your login when refreshing balances."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7533"
+  },
+  "reviewedAt": "2026-12-27T08:02:02Z"
+}

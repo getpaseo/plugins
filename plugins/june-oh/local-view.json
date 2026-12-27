@@ -51,7 +51,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Uses Poppler for PDF pages and FFmpeg and ffprobe for video."
+        "summary": "Uses Poppler for PDFs, FFmpeg and ffprobe for media, and Python with Pillow for image previews."
       },
       {
         "id": "cap.tasks",

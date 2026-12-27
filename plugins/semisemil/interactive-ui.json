@@ -9,17 +9,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "45c53d2f4f0f80f1513d93f129e2be3ae6f7ae6c",
+    "commit": "a8bac190ff58331498b0598a3a6c9264607e7d20",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "45c53d2f4f0f80f1513d93f129e2be3ae6f7ae6c"
+    "commit": "a8bac190ff58331498b0598a3a6c9264607e7d20"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7579",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7601",
     "platforms": [
       "desktop",
       "web",
@@ -74,6 +74,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-27T14:03:08Z",
+  "reviewedAt": "2026-12-27T18:03:04Z",
   "publishedAt": "2026-12-12T08:14:45Z"
 }

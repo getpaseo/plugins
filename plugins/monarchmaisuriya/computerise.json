@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "cd1580dae656de5b7930271b5de32ed3f3e841b8",
-    "tag": "v0.25.0"
+    "commit": "267d61b5d03c63a753578f8b8e68c8a186de51d1",
+    "tag": "v0.25.3"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "cd1580dae656de5b7930271b5de32ed3f3e841b8"
+    "commit": "267d61b5d03c63a753578f8b8e68c8a186de51d1"
   },
   "categories": [
     "extras"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-23T10:04:30Z",
+  "reviewedAt": "2026-12-27T14:03:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6913",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7582",
     "platforms": [
       "desktop"
     ],
@@ -28,11 +28,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry points."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The locked npm install disables lifecycle scripts."
+        "summary": "npm ci uses the npm registry lock with integrity hashes, omits dev dependencies and disables lifecycle scripts."
       }
     ],
     "capabilities": [
@@ -65,6 +65,12 @@
         "label": "Plugin data",
         "summary": "Stores agent modes, scopes, recipes and an activity log in the plugin's data folder.",
         "details": "The log records time, agent, tool, target app and outcome; typed text is never logged."
+      },
+      {
+        "id": "cap.window",
+        "label": "Window control",
+        "summary": "Bypass mode can target windows even when macOS reports no bundle ID.",
+        "details": "Checked absolute application path validation, exact window targeting and the 500 ms drag release grace period."
       }
     ]
   }

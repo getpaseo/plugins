@@ -15,11 +15,11 @@
   "submittedAt": "2026-11-06T01:15:40Z",
   "submittedBy": "akaready",
   "publishedAt": "2026-11-06T01:15:40Z",
-  "reviewedAt": "2026-12-27T03:48:32Z",
+  "reviewedAt": "2026-12-27T04:02:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6087",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7506",
     "platforms": [
       "desktop",
       "web",
@@ -30,26 +30,22 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Git tree at the pinned commit 59fc2ac was inspected; the commit exists on the remote and descends from the previously reviewed 3848c29."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies and no install or build commands; the dev dependencies are not installed by the registry."
+        "summary": "No dependency installation or build is required."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable TypeScript source with no minified or generated code."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with 3848c29, only the image viewer (pan and zoom), a summary counter fix, a screenshot polling limit, home-directory (~) paths for screenshots and the version number changed."
+        "summary": "The plugin ships readable source."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Reads screenshots",
-        "summary": "Reads image files that an agent turn produced so they can be shown in the chat.",
+        "summary": "Reads local images identified by paths in tool inputs, outputs and commands for chat previews.",
         "details": "server/screenshot.ts readScreenshotFile resolves the path (absolute, ~/ or relative to the agent directory with a search up to five folder levels deep) and returns only png/jpg/gif/webp-type files; the 8 MB limit now applies to files sent unscaled."
       },
       {

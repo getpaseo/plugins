@@ -1,0 +1,64 @@
+{
+  "id": "june-oh/local-view",
+  "submittedAt": "2026-12-27T06:02:40Z",
+  "submittedBy": "june-oh",
+  "publishedAt": "2026-12-27T06:02:40Z",
+  "categories": [
+    "utils"
+  ],
+  "repository": {
+    "url": "https://github.com/june-oh/paseo-local-view",
+    "commit": "402ed1d76e01340c56fcde61076ee872070b8822"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/june-oh/paseo-local-view.git",
+    "commit": "402ed1d76e01340c56fcde61076ee872070b8822",
+    "tag": "v0.2.2"
+  },
+  "reviewedAt": "2026-12-27T06:02:40Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and plugin entry points."
+      },
+      {
+        "id": "installation",
+        "summary": "No build or dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local files",
+        "summary": "Reads selected files and related page assets from the host."
+      },
+      {
+        "id": "cap.network",
+        "label": "Web pages",
+        "summary": "Loads localhost pages and runs their scripts in the viewer."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses Poppler for PDF pages and FFmpeg and ffprobe for video."
+      },
+      {
+        "id": "cap.sharing",
+        "label": "Browser sharing",
+        "summary": "Choosing Browser sends a one-time HTML copy through a Cloudflare tunnel using cloudflared."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7521"
+  }
+}

@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-docs-plus.git",
-    "commit": "1453793cb55e86a9bf1288b1c1db63be4649b031"
+    "commit": "bf0e3e02d52c0ffad2231b71080fac055a353aac"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-docs-plus",
-    "commit": "1453793cb55e86a9bf1288b1c1db63be4649b031"
+    "commit": "bf0e3e02d52c0ffad2231b71080fac055a353aac"
   },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7299",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7650",
     "platforms": [
       "desktop",
       "web"
@@ -31,15 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and both plugin entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "The overview and screenshots changed while the document readers stayed the same."
+        "summary": "The shortcut handler excludes ordinary typing and clipboard commands."
       }
     ],
     "capabilities": [
@@ -62,9 +58,14 @@
         "id": "cap.engines",
         "label": "Document viewers",
         "summary": "Loads and executes bundled libraries to display and edit files."
+      },
+      {
+        "id": "cap.keys",
+        "label": "Keyboard shortcuts",
+        "summary": "Forwards unused shortcuts from the document frame to Paseo."
       }
     ]
   },
-  "reviewedAt": "2026-12-25T14:04:22Z",
+  "reviewedAt": "2026-12-28T06:03:06Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

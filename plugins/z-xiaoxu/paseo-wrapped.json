@@ -31,9 +31,14 @@
         "id": "cap.hosts",
         "label": "Connected hosts",
         "summary": "Queries timelines on connected hosts when you choose All Hosts."
+      },
+      {
+        "id": "cap.ssh",
+        "label": "Remote commands",
+        "summary": "All Hosts runs a fixed Node script over SSH to read usage logs and activity and cache results on both computers."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7640",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7675",
     "platforms": [
       "desktop",
       "web",
@@ -43,13 +48,13 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git pin and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "The usage reader opens the local SQLite database in read-only mode."
+        "summary": "Checked SSH argument handling, read-only database access and usage caches."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T06:02:53Z"
+  "reviewedAt": "2026-12-28T08:05:54Z"
 }

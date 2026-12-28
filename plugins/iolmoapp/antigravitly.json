@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/antigravitly.git",
-    "commit": "354b2c00c2ce481de23e45efb46badb414c3011e",
-    "tag": "v1.0.16"
+    "commit": "53c0be0d90139707987dcf691da48ad5f860ec9c",
+    "tag": "v1.0.17"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/antigravitly",
-    "commit": "354b2c00c2ce481de23e45efb46badb414c3011e"
+    "commit": "53c0be0d90139707987dcf691da48ad5f860ec9c"
   },
   "categories": [
     "providers",
@@ -59,7 +59,7 @@
         "summary": "Wraps the host React renderer to update Antigravity usage displays and caches the CLI account email locally."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7753",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7771",
     "passed": [
       {
         "id": "integrity",
@@ -67,14 +67,10 @@
       },
       {
         "id": "changes",
-        "summary": "Wraps the host React renderer to update Antigravity usage displays and caches the CLI account email locally."
-      },
-      {
-        "id": "update",
-        "summary": "Session selection checks the local CLI symlink and provider history to keep chats bound to their accounts."
+        "summary": "Keeps the standard Usage button in the sidebar while preserving the account details in the modal."
       }
     ]
   },
   "publishedAt": "2026-12-24T00:06:35Z",
-  "reviewedAt": "2026-12-28T20:03:41Z"
+  "reviewedAt": "2026-12-28T22:02:51Z"
 }

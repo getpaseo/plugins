@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Yaoluolong/Robots.git",
-    "commit": "1c818a61989e60460903cad8307f110d857d9b89"
+    "commit": "2e5437b358c46aa278b00fd123f9b3ab34c85e00"
   },
   "repository": {
     "url": "https://github.com/Yaoluolong/Robots",
-    "commit": "1c818a61989e60460903cad8307f110d857d9b89"
+    "commit": "2e5437b358c46aa278b00fd123f9b3ab34c85e00"
   },
   "categories": [
     "orchestration",
@@ -17,50 +17,42 @@
   "submittedAt": "2026-12-09T14:14:27Z",
   "submittedBy": "Yaoluolong",
   "publishedAt": "2026-12-09T14:14:27Z",
-  "reviewedAt": "2026-12-17T06:01:58Z",
+  "reviewedAt": "2026-12-28T10:03:24Z",
   "listing": {
     "translations": {
       "zh-CN": {
         "media": [
-          "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots-cover.png",
-          "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots.zh-CN.png"
+          "https://raw.githubusercontent.com/Yaoluolong/Robots/2e5437b358c46aa278b00fd123f9b3ab34c85e00/assets/robots-cover.png",
+          "https://raw.githubusercontent.com/Yaoluolong/Robots/2e5437b358c46aa278b00fd123f9b3ab34c85e00/assets/robots.zh-CN.png"
         ]
       }
     },
     "media": [
-      "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots-cover.png",
-      "https://raw.githubusercontent.com/Yaoluolong/Robots/1c818a61989e60460903cad8307f110d857d9b89/assets/robots.png"
+      "https://raw.githubusercontent.com/Yaoluolong/Robots/2e5437b358c46aa278b00fd123f9b3ab34c85e00/assets/robots-cover.png",
+      "https://raw.githubusercontent.com/Yaoluolong/Robots/2e5437b358c46aa278b00fd123f9b3ab34c85e00/assets/robots.png"
     ]
   },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6100",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7679",
     "platforms": [
       "desktop"
     ],
     "notes": [
       {
-        "id": "inspection-scope",
-        "summary": "The v1.10.0 changes were read in full; unchanged host-side launcher code relies on the earlier review."
-      },
-      {
-        "id": "native-roles",
-        "summary": "Roles on Claude Code, Copilot, OpenCode and Pi use each provider's own tools and approvals, not the Codex allowlist; this is disclosed in the overview."
+        "id": "providers",
+        "summary": "Copilot, OpenCode and Pi checks cover only requests forwarded to Paseo."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v1.10.0 Git tag resolves to the pinned commit 1c818a6."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "The lockfile resolves only to registry.npmjs.org and the packages are development-only."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The plugin ships readable TypeScript and Python."
+        "id": "changes",
+        "summary": "Checked temporary grants, provider hooks and revocation for future permission checks."
       }
     ],
     "capabilities": [
@@ -79,13 +71,17 @@
       {
         "id": "cap.agents",
         "label": "Agent sessions",
-        "summary": "Creates agent sessions on Codex, Claude Code, Copilot, OpenCode and Pi and sends tasks and reports between lead and members.",
-        "details": "server/team.ts and server/dispatch.ts use paseo.agents/workspaces APIs; at most four tasks are dispatched per lead reply and only to listed members."
+        "summary": "Dispatches tasks and reports across six providers including Antigravity."
       },
       {
         "id": "cap.filesystem",
         "label": "Skill and MCP discovery",
         "summary": "Reads local Skill and MCP configuration to list candidates for roles."
+      },
+      {
+        "id": "cap.grants",
+        "label": "Temporary permissions",
+        "summary": "Stores lead approvals locally and can configure tool hooks for Claude Code and Antigravity."
       }
     ]
   }

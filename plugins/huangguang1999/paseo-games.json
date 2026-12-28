@@ -1,0 +1,63 @@
+{
+  "id": "huangguang1999/paseo-games",
+  "categories": [
+    "themes",
+    "extras"
+  ],
+  "submittedBy": "huangguang1999",
+  "submittedAt": "2026-12-28T16:40:11Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/huangguang1999/paseo-games.git",
+    "commit": "d2182c664d2e91a9fdf7a553eef6228c74613152"
+  },
+  "repository": {
+    "url": "https://github.com/huangguang1999/paseo-games",
+    "commit": "d2182c664d2e91a9fdf7a553eef6228c74613152"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and client and server entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation scripts or dependency build are required."
+      },
+      {
+        "id": "changes",
+        "summary": "The farm reads host activity and chat timelines, stores daily totals locally and uses the host daemon to mark agents read."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.activity",
+        "label": "Workspace activity",
+        "summary": "Reads connected hosts, workspace changes and agent timelines to draw farms and display replies."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Daily totals",
+        "summary": "Saves activity counts on the daemon host."
+      },
+      {
+        "id": "cap.actions",
+        "label": "Workspace actions",
+        "summary": "Lets you mark agents read and archive workspaces from the harvest desk."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7739"
+  },
+  "reviewedAt": "2026-12-28T18:04:03Z",
+  "publishedAt": "2026-12-28T18:04:03Z"
+}

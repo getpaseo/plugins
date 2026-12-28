@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.11.0",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.11.0.tgz",
-    "integrity": "sha512-/Xu1IxZQWQAV340kMVDGMbkKWlDZHeoO6O85i42+EBmGHb1yDMkWAF13K0n1cmdyxYJVieY5VnNleitYbt18NA=="
+    "version": "2.11.1",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.11.1.tgz",
+    "integrity": "sha512-3C4VcRndyxvId4ICv52bVCPag18ZC6FsdoOdlX3VM2+V9raWJ15BG9Bh4Nv6nt3YoJJ+gf1yK04ZPASCeFum0Q=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "41ea6fcbb5c0596ae67f04aa2153046a79a42dfd"
+    "commit": "e1fe0434b7696df22c88921423b7af7f8c076ff6"
   },
   "categories": [
     "workspaces",
@@ -20,7 +20,7 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-27T10:03:28Z",
+  "reviewedAt": "2026-12-28T09:43:49Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.11.0 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.11.1 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -49,12 +49,12 @@
       {
         "id": "user-control",
         "summary": "A copy from Paseo's plugin list gets only versions the list has reviewed, and updates wait for your click unless you turn on Install automatically. Moving to npm is a separate choice only you make. Telegram and Slack stay off until you connect your own bot or app and say who it answers; installs of recommended plugins, Paseo tool switches and Send to Paseo wait for your click or your approval of an agent's request.",
-        "details": "server/updater.ts install refuses any version other than the one the list pins for a copy from the list; only moveToNpm changes that, and shared/approvals.ts says so in the approval an agent's request needs. server/telegram.ts accepts only paired user ids in a private chat (code valid 10 minutes, five wrong tries); everything else is dropped. The Slack line (off by default) answers one member of one workspace in a DM; anything else is only counted (server/slack.ts, server/slack-inbound.ts). server/tools-turn-on.ts and server/works-well.ts run only for a person (shared/approvals.ts). The weekly archive review is off until you choose a day, and archives only what you pick on its card (server/archive-review.ts)."
+        "details": "server/updater.ts install refuses any version other than the one the list pins for a copy from the list; only moveToNpm changes that, and shared/approvals.ts says so in the approval an agent's request needs. server/telegram.ts accepts only paired user ids in a private chat (code valid 10 minutes, five wrong tries); everything else is dropped. The Slack line (off by default) answers one member of one workspace in a DM; anything else is only counted (server/slack.ts, server/slack-inbound.ts). Whom either line answers is set by a person in Settings; agent tools can't set it and never return the one-time code (server/agent-parity.ts). server/tools-turn-on.ts and server/works-well.ts run only for a person (shared/approvals.ts). The weekly archive review is off until you choose a day, and archives only what you pick on its card (server/archive-review.ts)."
       },
       {
         "id": "changes",
-        "summary": "A feature release: tools are connected step by step in Settings, Slack and Telegram messages all go to the Assistant, and a copy from Paseo's plugin list now stays on reviewed versions. It adds signing in to GitHub through the GitHub CLI, keys pasted in Settings, reading sources through your agent CLI without a model, MCP Proxy as an optional install, and small reads of Paseo's plugin list. No new dependency or install script.",
-        "details": "Compared the tarball with the listed version's (diff -ruN): 83 files added, 342 changed, 2 removed; package.json and npm-shrinkwrap.json change only the version. New requests: server/update-registry.ts and server/listed-plugin.ts read plugins.paseo.sh and, for a listed plugin, its files at the listed commit on raw.githubusercontent.com; nothing about the host is sent. server/slack.ts checks a pasted app token with Slack (api.slack.com is only linked to), and server/line-images.ts downloads images you send on Slack or Telegram. New commands: gh auth login --web on your press (server/github-signin.ts), git config --global user.name for the suggested Slack app name (server/slack.ts), and Codex, Claude Code or Pi started to make one read-only tool call (server/cli-reads.ts). server/mcp-proxy.ts asks the MCP Proxy plugin to add Linear's own MCP server and start its sign-in when you press Connect. Follow-up no longer adds MCP servers to Claude Code itself. A copy still on 2.10 or older is updated by its own old code, which moves it to npm once; Reviewed versions only in Settings brings it back to the list."
+        "summary": "A patch with fixes only: signing in to GitHub, which pull requests Needs your review shows, deploys of resting workspaces, the words of a usage limit and the full-screen image on a phone. Who the Slack and Telegram lines answer is now set only by a person in Settings. No new network destination, command, credential, dependency or install script.",
+        "details": "Compared the tarball with the listed version's (diff -ruN): 2 files added, 40 changed, none removed; package.json and npm-shrinkwrap.json change only the version. server/agent-parity.ts takes the actions that set whom a line answers out of the agent tools telegram_act and slack_act and leaves the one-time code out of every answer they and the status tools give; Settings shows it. With a Telegram bot connected and nobody paired, that code opens by itself (server/telegram.ts). server/resting-deploys.ts asks the deploy check you already set up about merged pull requests of resting workspaces, at most every five minutes, and starts no agent. server/github-signin.ts reads the one-time code in both wordings the GitHub CLI prints. shared/held.ts words a wait whose end is not known; shared/pr-inbox.ts places pull requests in their section."
       }
     ],
     "capabilities": [

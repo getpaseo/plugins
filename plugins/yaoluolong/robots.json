@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Yaoluolong/Robots.git",
-    "commit": "2e5437b358c46aa278b00fd123f9b3ab34c85e00"
+    "commit": "8fe259f8057cefb6ddc16e4a63ed19df6e0dbe71",
+    "tag": "v1.11.2"
   },
   "repository": {
     "url": "https://github.com/Yaoluolong/Robots",
-    "commit": "2e5437b358c46aa278b00fd123f9b3ab34c85e00"
+    "commit": "8fe259f8057cefb6ddc16e4a63ed19df6e0dbe71"
   },
   "categories": [
     "orchestration",
@@ -17,25 +18,25 @@
   "submittedAt": "2026-12-09T14:14:27Z",
   "submittedBy": "Yaoluolong",
   "publishedAt": "2026-12-09T14:14:27Z",
-  "reviewedAt": "2026-12-28T10:03:24Z",
+  "reviewedAt": "2026-12-28T14:02:45Z",
   "listing": {
     "translations": {
       "zh-CN": {
         "media": [
-          "https://raw.githubusercontent.com/Yaoluolong/Robots/2e5437b358c46aa278b00fd123f9b3ab34c85e00/assets/robots-cover.png",
-          "https://raw.githubusercontent.com/Yaoluolong/Robots/2e5437b358c46aa278b00fd123f9b3ab34c85e00/assets/robots.zh-CN.png"
+          "https://raw.githubusercontent.com/Yaoluolong/Robots/8fe259f8057cefb6ddc16e4a63ed19df6e0dbe71/assets/robots-cover.png",
+          "https://raw.githubusercontent.com/Yaoluolong/Robots/8fe259f8057cefb6ddc16e4a63ed19df6e0dbe71/assets/robots.zh-CN.png"
         ]
       }
     },
     "media": [
-      "https://raw.githubusercontent.com/Yaoluolong/Robots/2e5437b358c46aa278b00fd123f9b3ab34c85e00/assets/robots-cover.png",
-      "https://raw.githubusercontent.com/Yaoluolong/Robots/2e5437b358c46aa278b00fd123f9b3ab34c85e00/assets/robots.png"
+      "https://raw.githubusercontent.com/Yaoluolong/Robots/8fe259f8057cefb6ddc16e4a63ed19df6e0dbe71/assets/robots-cover.png",
+      "https://raw.githubusercontent.com/Yaoluolong/Robots/8fe259f8057cefb6ddc16e4a63ed19df6e0dbe71/assets/robots.png"
     ]
   },
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7679",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7708",
     "platforms": [
       "desktop"
     ],

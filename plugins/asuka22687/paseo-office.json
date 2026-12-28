@@ -50,7 +50,7 @@
         "summary": "Reads resource use across connected PCs."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7642",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7682",
     "platforms": [
       "desktop",
       "web",
@@ -64,9 +64,9 @@
       },
       {
         "id": "changes",
-        "summary": "The install script checks the TailRemote archive against a pinned hash."
+        "summary": "Checked table copying and the action to archive finished subagents."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T06:02:54Z"
+  "reviewedAt": "2026-12-28T10:03:32Z"
 }

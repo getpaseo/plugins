@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SunnyPRO/t3-paseo-sidebar.git",
-    "commit": "224cb3fe674e3aa3e5be968b537f3875ab04f1b3",
-    "tag": "v2.1.0"
+    "commit": "821ee1ce706adac045490260ab1336b7bedb5d6b",
+    "tag": "v2.1.1"
   },
   "repository": {
     "url": "https://github.com/SunnyPRO/t3-paseo-sidebar",
-    "commit": "224cb3fe674e3aa3e5be968b537f3875ab04f1b3"
+    "commit": "821ee1ce706adac045490260ab1336b7bedb5d6b"
   },
   "categories": [
     "sidebar"
@@ -40,10 +40,10 @@
       },
       {
         "id": "changes",
-        "summary": "Checked chat metadata updates, workspace labels and archive actions."
+        "summary": "Checked subagent event subscriptions, chat metadata updates and archive actions."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T10:03:53Z",
-  "publishedAt": "2026-12-28T10:03:53Z"
+  "reviewedAt": "2026-12-28T10:05:40Z",
+  "publishedAt": "2026-12-28T10:05:40Z"
 }

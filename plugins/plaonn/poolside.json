@@ -16,7 +16,7 @@
   ],
   "submittedAt": "2026-12-19T17:58:20Z",
   "submittedBy": "plaonn",
-  "reviewedAt": "2026-12-27T10:03:37Z",
+  "reviewedAt": "2026-12-28T04:02:43Z",
   "publishedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
@@ -45,19 +45,15 @@
         "summary": "When enabled, serves usage and running agent counts without login on loopback and reads agent and workspace lists through the CLI."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7551",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7636",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and both plugin entry files."
+        "summary": "Verified the pinned Git tree, manifest and both entry files."
       },
       {
         "id": "dependencies",
         "summary": "No dependency installation or build is required."
-      },
-      {
-        "id": "changes",
-        "summary": "Checked the usage sampler and display changes against the previous release."
       }
     ]
   }

@@ -56,7 +56,7 @@
         "details": "features/workspaces/client/paseo.ts uses providerSubagents.list."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7712",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7744",
     "platforms": [
       "desktop",
       "web",
@@ -70,9 +70,9 @@
       },
       {
         "id": "changes",
-        "summary": "Checked table copying and the action to archive finished subagents."
+        "summary": "Checked subagent navigation and the pre-send hook that inspects referenced local documents for encryption."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T14:03:15Z"
+  "reviewedAt": "2026-12-28T18:04:32Z"
 }

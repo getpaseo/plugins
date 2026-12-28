@@ -44,7 +44,7 @@
       },
       {
         "id": "changes",
-        "summary": "Patch release: the newest of two usage readings decides when a paused agent continues; no new dependency, network or file access.",
+        "summary": "Patch release: the newest of two usage readings decides when an agent is paused and when it continues; no new dependency, network or file access.",
         "details": "Compared 3.12.0 and 3.12.1 tarballs: the main account's reading in Session Guard is now the newer of Paseo's and ZeroSub's, for starting a pause as for ending one. No file is new."
       }
     ],
@@ -75,7 +75,7 @@
         "id": "cap.publish-as",
         "label": "Publishing from another account",
         "summary": "Routes Claude artifact publishing to the main account by default when multiple ZeroSub accounts are configured.",
-        "details": "server/publish-as.ts and server/hooklib/publish-as.mjs; on by default, does nothing with one Claude account. Not new in 3.10.4."
+        "details": "server/publish-as.ts and server/hooklib/publish-as.mjs; on by default, does nothing with one Claude account."
       }
     ]
   }

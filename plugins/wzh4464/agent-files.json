@@ -1,0 +1,59 @@
+{
+  "id": "wzh4464/agent-files",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wzh4464/paseo-agent-files.git",
+    "commit": "d13f662597c29d9535b50758a78dc25573a97086",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/wzh4464/paseo-agent-files",
+    "commit": "d13f662597c29d9535b50758a78dc25573a97086"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedBy": "wzh4464",
+  "submittedAt": "2026-12-28T09:46:48Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "File previews",
+        "summary": "Reads files referenced in replies and returns previews over Paseo."
+      },
+      {
+        "id": "cap.commands",
+        "label": "Local tools",
+        "summary": "Runs local image and PDF tools and can query the Paseo CLI for workspace paths."
+      },
+      {
+        "id": "cap.links",
+        "label": "File links",
+        "summary": "Copied links include the host, workspace and file path."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7689",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "Checked workspace path limits, local preview commands and file links."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-28T10:03:43Z"
+}

@@ -9,12 +9,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "809598c515709e02752c45a07f756bd3236f00a8",
+    "commit": "be97407d55e447aa8e4ce5108a98a8d7fb3fc0ef",
     "pluginPath": "plugins/fdx-noter"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "809598c515709e02752c45a07f756bd3236f00a8"
+    "commit": "be97407d55e447aa8e4ce5108a98a8d7fb3fc0ef"
   },
   "review": {
     "status": "passed",
@@ -41,9 +41,14 @@
         "id": "cap.text-selections",
         "label": "Text selections",
         "summary": "Reads selected reply text and surrounding context for annotations."
+      },
+      {
+        "id": "cap.composer",
+        "label": "Notes-only messages",
+        "summary": "Adds a note count to the empty message box when you send notes without text."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7414",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7620",
     "passed": [
       {
         "id": "integrity",
@@ -55,6 +60,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-26T12:05:08Z",
+  "reviewedAt": "2026-12-28T00:01:16Z",
   "publishedAt": "2026-12-23T04:33:20Z"
 }

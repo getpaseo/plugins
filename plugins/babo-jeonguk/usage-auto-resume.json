@@ -18,24 +18,20 @@
   "submittedAt": "2026-10-12T13:08:46Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-12T13:43:14Z",
-  "reviewedAt": "2026-12-23T03:48:31Z",
+  "reviewedAt": "2026-12-28T08:03:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6669",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7663",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git tree includes the manifest and both entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build step is required."
+        "summary": "Verified the Git pin and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "The update adjusts limit recognition and background notification handling."
+        "summary": "Checked gateway trust and session checks before automatic continuation."
       }
     ],
     "capabilities": [
@@ -54,6 +50,11 @@
         "id": "cap.filesystem",
         "label": "Local reservation storage",
         "summary": "Stores pending reservations and continuation settings on the daemon host."
+      },
+      {
+        "id": "cap.gateway",
+        "label": "Trusted gateways",
+        "summary": "Reads configured gateway routes to decide whether a session can resume automatically."
       }
     ],
     "platforms": [

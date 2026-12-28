@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "77a822256c3c57688d3b9d9caf9531985e56ca3e",
+    "commit": "463ffc916c34c9e2b8cae1cf76853f380f09bace",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "77a822256c3c57688d3b9d9caf9531985e56ca3e"
+    "commit": "463ffc916c34c9e2b8cae1cf76853f380f09bace"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-27T18:04:00Z",
+  "reviewedAt": "2026-12-28T16:04:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7586",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7728",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry points."
+        "summary": "Verified the pinned Git commit and plugin entry points."
       },
       {
         "id": "dependencies",
-        "summary": "Checked the locked dependencies and preparation commands."
+        "summary": "The plugin installs locked production packages with lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "Only the overview and package version changed inside the installed plugin directory."
       }
     ],
     "capabilities": [

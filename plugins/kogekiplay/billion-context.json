@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
-    "commit": "5a25fe2d48acf91debee56b5ce59e7cc7ce8cd7d",
-    "tag": "v0.2.19"
+    "commit": "ddfe8c1759dc0df01a60b553d6704ba098e064df",
+    "tag": "v0.2.20"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-billion-context",
-    "commit": "5a25fe2d48acf91debee56b5ce59e7cc7ce8cd7d"
+    "commit": "ddfe8c1759dc0df01a60b553d6704ba098e064df"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:03:50Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-12-15T04:03:50Z",
-  "reviewedAt": "2026-12-27T08:02:01Z",
+  "reviewedAt": "2026-12-28T10:05:10Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7531",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7693",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "The optional proxy installer uses locked npm dependencies with lifecycle scripts disabled."
+        "id": "changes",
+        "summary": "Checked compression receipt warnings and historical anchors."
       }
     ],
     "capabilities": [

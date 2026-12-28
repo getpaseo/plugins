@@ -9,12 +9,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "be97407d55e447aa8e4ce5108a98a8d7fb3fc0ef",
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0",
     "pluginPath": "plugins/fdx-noter"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "be97407d55e447aa8e4ce5108a98a8d7fb3fc0ef"
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0"
   },
   "review": {
     "status": "passed",
@@ -48,7 +48,7 @@
         "summary": "Adds a note count to the empty message box when you send notes without text."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7620",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7764",
     "passed": [
       {
         "id": "integrity",
@@ -57,9 +57,13 @@
       {
         "id": "dependencies",
         "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "update",
+        "summary": "Custom speech URLs saved in settings no longer inherit the host OpenAI key."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T00:01:16Z",
+  "reviewedAt": "2026-12-28T20:04:27Z",
   "publishedAt": "2026-12-23T04:33:20Z"
 }

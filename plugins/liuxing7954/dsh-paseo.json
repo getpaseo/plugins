@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/liuxing7954/paseo-dsh",
-    "commit": "66a46aabea9086f221f0be5a2e911247fc5013ef",
+    "commit": "832ff8cfbacf4faa9764df4881cafbcb39d945c5",
     "pluginPath": "paseo-plugin"
   },
   "repository": {
     "url": "https://github.com/liuxing7954/paseo-dsh",
-    "commit": "66a46aabea9086f221f0be5a2e911247fc5013ef"
+    "commit": "832ff8cfbacf4faa9764df4881cafbcb39d945c5"
   },
   "categories": [
     "providers"
@@ -26,7 +26,10 @@
     },
     "media": [
       "https://raw.githubusercontent.com/liuxing7954/paseo-dsh/af460f9af293131e07ebe357c41aa9e652ccf153/docs/assets/paseo-dsh-overview.png",
-      "https://raw.githubusercontent.com/liuxing7954/paseo-dsh/c642c604aeb5b409a6237ca3ef54fdb82801677d/docs/assets/dsh-paseo-stats-row.png"
+      "https://raw.githubusercontent.com/liuxing7954/paseo-dsh/c642c604aeb5b409a6237ca3ef54fdb82801677d/docs/assets/dsh-paseo-stats-row.png",
+      "https://raw.githubusercontent.com/liuxing7954/paseo-dsh/832ff8cfbacf4faa9764df4881cafbcb39d945c5/docs/assets/subagent-panel.png",
+      "https://raw.githubusercontent.com/liuxing7954/paseo-dsh/832ff8cfbacf4faa9764df4881cafbcb39d945c5/docs/assets/chat-bubbles-genui.png",
+      "https://raw.githubusercontent.com/liuxing7954/paseo-dsh/832ff8cfbacf4faa9764df4881cafbcb39d945c5/docs/assets/attachments-lightbox.png"
     ]
   },
   "review": {

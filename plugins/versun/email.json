@@ -55,6 +55,11 @@
         "label": "Agent access to email",
         "summary": "Selected AI providers receive mail content for agent tools, automation rules and manual translation.",
         "details": "Translation sends the subject and up to 16,000 body characters with tools disabled. Foreground sending requires full access. General background agents have no mail tools. An automation rule can send, reply or forward when you enable Send Mail."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs a local wrapper to isolate supported provider CLI launches for email rules by default."
       }
     ]
   }

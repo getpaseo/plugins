@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "809598c515709e02752c45a07f756bd3236f00a8",
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0",
     "pluginPath": "plugins/fdx-grill"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "809598c515709e02752c45a07f756bd3236f00a8"
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-17T21:39:02Z",
   "submittedBy": "fidelix",
   "publishedAt": "2026-12-18T04:06:08Z",
-  "reviewedAt": "2026-12-26T12:05:05Z",
+  "reviewedAt": "2026-12-28T20:03:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7413",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7761",
     "platforms": [
       "desktop",
       "web",
@@ -49,6 +49,11 @@
         "id": "cap.decision-context",
         "label": "Decision context",
         "summary": "Reads the latest agent timeline entry to coordinate interactive question cards."
+      },
+      {
+        "id": "cap.notifications",
+        "label": "Notifications",
+        "summary": "Paseo notifications include the agent title and question count for subagent rounds and unanswered reminders."
       }
     ]
   }

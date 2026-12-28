@@ -1,0 +1,55 @@
+{
+  "id": "z-xiaoxu/paseo-wrapped",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/z-xiaoxu/paseo-wrapped.git",
+    "commit": "fbd573948dd840aa10b87257b8ca417dddf6ff93"
+  },
+  "repository": {
+    "url": "https://github.com/z-xiaoxu/paseo-wrapped",
+    "commit": "fbd573948dd840aa10b87257b8ca417dddf6ff93"
+  },
+  "categories": [
+    "sidebar",
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "z-xiaoxu",
+  "submittedAt": "2026-12-28T04:10:20Z",
+  "publishedAt": "2026-12-28T06:02:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.usage",
+        "label": "Local session history",
+        "summary": "Reads Paseo’s database, agent metadata and local CLI logs to calculate activity and token totals."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Queries timelines on connected hosts when you choose All Hosts."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7640",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "The usage reader opens the local SQLite database in read-only mode."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-28T06:02:53Z"
+}

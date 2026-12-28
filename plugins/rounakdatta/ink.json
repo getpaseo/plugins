@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/rounakdatta/paseo-ink.git",
-    "commit": "a22a9ffe83989da3c30f7509fabb2fe8d8ecf372"
+    "commit": "25b83d22bb0111bed32bfe45b7f6e7fc672cc34c"
   },
   "repository": {
     "url": "https://github.com/rounakdatta/paseo-ink",
-    "commit": "a22a9ffe83989da3c30f7509fabb2fe8d8ecf372"
+    "commit": "25b83d22bb0111bed32bfe45b7f6e7fc672cc34c"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-21T14:01:28Z",
   "submittedBy": "rounakdatta",
   "publishedAt": "2026-12-21T14:01:28Z",
-  "reviewedAt": "2026-12-23T04:08:24Z",
+  "reviewedAt": "2026-12-28T08:03:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6751",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7667",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
+        "summary": "Verified the Git pin and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "id": "changes",
+        "summary": "Checked canvas visibility and tab handling across chat switches."
       }
     ],
     "capabilities": [

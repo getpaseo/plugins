@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "809598c515709e02752c45a07f756bd3236f00a8",
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0",
     "pluginPath": "plugins/fdx-sidebar"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "809598c515709e02752c45a07f756bd3236f00a8"
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-08T16:12:00Z",
   "submittedBy": "fidelix",
   "publishedAt": "2026-12-14T10:02:35Z",
-  "reviewedAt": "2026-12-26T12:04:59Z",
+  "reviewedAt": "2026-12-28T20:03:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7412",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7762",
     "platforms": [
       "desktop",
       "web",
@@ -38,6 +38,10 @@
       {
         "id": "dependencies",
         "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "update",
+        "summary": "The sidebar footer reads agent status across connected hosts to list agents waiting for input."
       }
     ],
     "capabilities": [

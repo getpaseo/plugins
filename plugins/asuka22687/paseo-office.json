@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asuka22687/paseo-office-mobile.git",
-    "commit": "ec66c8a462165269e36114d19b8e9bfc28b69f4c"
+    "commit": "b1aafbade448715e8d272489e9757b0c69ec8559"
   },
   "repository": {
     "url": "https://github.com/Asuka22687/paseo-office-mobile",
-    "commit": "ec66c8a462165269e36114d19b8e9bfc28b69f4c"
+    "commit": "b1aafbade448715e8d272489e9757b0c69ec8559"
   },
   "categories": [
     "git",
@@ -56,7 +56,7 @@
         "details": "features/workspaces/client/paseo.ts uses providerSubagents.list."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7712",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7744",
     "platforms": [
       "desktop",
       "web",
@@ -70,9 +70,9 @@
       },
       {
         "id": "changes",
-        "summary": "Checked table copying and the action to archive finished subagents."
+        "summary": "Checked subagent navigation and the pre-send hook that inspects referenced local documents for encryption."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T14:03:15Z"
+  "reviewedAt": "2026-12-28T18:04:32Z"
 }

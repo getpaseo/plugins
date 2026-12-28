@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-dsh-direct",
-    "version": "0.4.0",
-    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.4.0.tgz",
-    "integrity": "sha512-uL7YzqFoxq9Qc5qcoTYwth4EqApwFEvt8jaZi5ZOwQRZGYoOu/4hzuBUmiGdQ75xtZ893ftpxCI7Rn0IWvhmYg=="
+    "version": "0.4.1",
+    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.4.1.tgz",
+    "integrity": "sha512-7zbG2R1jQJaC5kyyIrCoifCyLZMrrUieGhk9I11k3IX6o0n2kj5Tv73tqSvfM1mQE4wWQfeIA9VX7Mf2spfImg=="
   },
   "repository": {
     "url": "https://github.com/Jecvay/paseo-dsh-direct",
-    "commit": "3ce7d621942a34995abfac72b80dd5fa0d7c627c"
+    "commit": "5a0f1ac27fa02c7f239a4273572cf005bf27ca9e"
   },
   "categories": [
     "providers"
@@ -17,46 +17,5 @@
   "submittedAt": "2026-11-27T16:10:11Z",
   "submittedBy": "Jecvay",
   "publishedAt": "2026-11-27T20:02:04Z",
-  "reviewedAt": "2026-12-27T21:31:00Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7617",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the npm version and SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation is required."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Local DeepSeek Harness",
-        "summary": "Runs the configured DSH executable on the daemon host without a shell and exchanges session data over standard input and output.",
-        "details": "server/dsh-spawn.ts spawn; server/bridge-client.ts also runs dsh --from-default-profile web --dump-config once to create the missing default profile in an empty or absent directory."
-      },
-      {
-        "id": "cap.workspace-files",
-        "label": "DSH profile and cache files",
-        "summary": "Reads the DSH profile under ~/.dsh and stores tool images in the user cache folder with owner-only permissions.",
-        "details": "server/default-profile.ts, server/dsh-home.ts, server/dsh/tool-images.ts (mode 0600)."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Background jobs",
-        "summary": "Shows DSH job output to connected Paseo clients and stops a job when you press Stop."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-28T14:33:18Z"
 }

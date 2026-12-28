@@ -1,0 +1,47 @@
+{
+  "id": "akikuno/large-download",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/akikuno/paseo-large-download.git",
+    "commit": "e7b77b4cfe6e3a7af7fe48aa92923fbdc6b7fbab"
+  },
+  "repository": {
+    "url": "https://github.com/akikuno/paseo-large-download",
+    "commit": "e7b77b4cfe6e3a7af7fe48aa92923fbdc6b7fbab"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-28T04:02:42Z",
+  "submittedBy": "akikuno",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Lists workspace files and transfers selected files over Paseo, caching partial downloads locally for resume."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7633",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree, manifest and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-28T04:02:42Z"
+}

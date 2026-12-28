@@ -1,0 +1,48 @@
+{
+  "id": "huangguang1999/quick-ask",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/huangguang1999/paseo-quick-ask.git",
+    "commit": "9b2d7d714ae50af85564934e5f7dc51a4787c83e",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/huangguang1999/paseo-quick-ask",
+    "commit": "9b2d7d714ae50af85564934e5f7dc51a4787c83e"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "huangguang1999",
+  "submittedAt": "2026-12-28T10:37:08Z",
+  "publishedAt": "2026-12-28T12:03:00Z",
+  "reviewedAt": "2026-12-28T12:03:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7700",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Background agents",
+        "summary": "Sends selected context and questions to a background agent using the chosen provider.",
+        "details": "client/helper.ts manages helper sessions and server/store.ts saves history and underlines on the host."
+      }
+    ]
+  }
+}

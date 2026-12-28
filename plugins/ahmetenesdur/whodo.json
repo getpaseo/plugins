@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ahmetenesdur/whodo.git",
-    "commit": "5eae8ed26dc3119d5772ee4d24292bb1904ac88e",
-    "pluginPath": "plugins/paseo"
+    "commit": "11d07c0c753cf861f06eae72bb464dd207cdaa70",
+    "pluginPath": "plugins/paseo",
+    "tag": "v1.5.0"
   },
   "repository": {
     "url": "https://github.com/ahmetenesdur/whodo",
-    "commit": "5eae8ed26dc3119d5772ee4d24292bb1904ac88e"
+    "commit": "11d07c0c753cf861f06eae72bb464dd207cdaa70"
   },
   "categories": [
     "sidebar",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-28T00:19:58Z",
   "submittedBy": "ahmetenesdur",
   "publishedAt": "2026-12-28T02:01:12Z",
-  "reviewedAt": "2026-12-28T02:01:12Z",
+  "reviewedAt": "2026-12-28T08:03:56Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7624",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7670",
     "platforms": [
       "desktop",
       "web",
@@ -37,11 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git directory and both entry files."
+        "summary": "Verified the Git pin and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "The plugin requires no package installation or build."
+        "id": "changes",
+        "summary": "Checked notification and finished-agent handling."
       }
     ],
     "capabilities": [

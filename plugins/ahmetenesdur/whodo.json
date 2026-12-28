@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ahmetenesdur/whodo.git",
-    "commit": "11d07c0c753cf861f06eae72bb464dd207cdaa70",
+    "commit": "240bcc30fd6dddb422982f71eb15daea44133d6a",
     "pluginPath": "plugins/paseo",
-    "tag": "v1.5.0"
+    "tag": "v1.6.0"
   },
   "repository": {
     "url": "https://github.com/ahmetenesdur/whodo",
-    "commit": "11d07c0c753cf861f06eae72bb464dd207cdaa70"
+    "commit": "240bcc30fd6dddb422982f71eb15daea44133d6a"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-28T00:19:58Z",
   "submittedBy": "ahmetenesdur",
   "publishedAt": "2026-12-28T02:01:12Z",
-  "reviewedAt": "2026-12-28T08:03:56Z",
+  "reviewedAt": "2026-12-28T20:03:37Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7670",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7748",
     "platforms": [
       "desktop",
       "web",
@@ -61,6 +61,11 @@
         "id": "cap.notifications",
         "label": "Agent alerts",
         "summary": "Sends waiting agent locations and optional session titles through Paseo notifications."
+      },
+      {
+        "id": "cap.installation",
+        "label": "CLI installation",
+        "summary": "After terminal confirmation, whodo can install or update its CLI through Homebrew or a GitHub release."
       }
     ]
   }

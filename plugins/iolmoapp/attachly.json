@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "0a31cdbab1e99e232e1fdead4ca63eccae92c46b"
+    "commit": "40f0e81ec86ec17d3b68128a87bee495f0be2ab6"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "0a31cdbab1e99e232e1fdead4ca63eccae92c46b"
+    "commit": "40f0e81ec86ec17d3b68128a87bee495f0be2ab6"
   },
   "categories": [
     "utils",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-28T16:04:14Z",
+  "reviewedAt": "2026-12-28T18:04:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7734",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7741",
     "platforms": [
       "desktop",
       "web",
@@ -40,7 +40,7 @@
       },
       {
         "id": "changes",
-        "summary": "Mobile composer and message wrappers render attachment labels and handle backspace locally."
+        "summary": "Mobile text layout positions attachment pills and quote controls locally."
       }
     ],
     "capabilities": [

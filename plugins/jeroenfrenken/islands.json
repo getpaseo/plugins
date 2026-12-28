@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jeroenfrenken/paseo-islands.git",
-    "commit": "9e61d4955405399a0941f6768a1cb01c5e0d09c8",
-    "tag": "v0.1.3"
+    "commit": "6722565a111c6c79236d8524f46631a96057e652",
+    "tag": "v0.1.4"
   },
   "repository": {
     "url": "https://github.com/jeroenfrenken/paseo-islands",
-    "commit": "9e61d4955405399a0941f6768a1cb01c5e0d09c8"
+    "commit": "6722565a111c6c79236d8524f46631a96057e652"
   },
   "categories": [
     "themes"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-16T00:03:18Z",
   "submittedBy": "jeroenfrenken",
   "publishedAt": "2026-12-16T00:03:18Z",
-  "reviewedAt": "2026-12-18T22:00:56Z",
+  "reviewedAt": "2026-12-28T10:03:37Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6288",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7686",
     "platforms": [
       "desktop",
       "web"
@@ -29,15 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit; tag v0.1.3 resolves to it."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source; no obfuscation or minified code."
-      },
-      {
-        "id": "install",
-        "summary": "No install, build or lifecycle scripts; dependencies are development-only and the lockfile resolves only from registry.npmjs.org."
+        "id": "changes",
+        "summary": "Checked how the model picker reads host profiles and applies model settings."
       }
     ],
     "capabilities": [
@@ -64,6 +60,11 @@
         "label": "Browser storage",
         "summary": "Reads Paseo's last-used provider, model and mode choices and remembers your mode per provider and last project per host.",
         "details": "client/composer.tsx reads localStorage \"@paseo:create-agent-preferences\" (read only) and writes its own key \"@paseo-floating-islands:modes\"."
+      },
+      {
+        "id": "cap.profiles",
+        "label": "Host profiles",
+        "summary": "Reads agent profiles from host settings for the model picker."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/huangguang1999/paseo-quick-ask.git",
-    "commit": "9b2d7d714ae50af85564934e5f7dc51a4787c83e",
-    "tag": "v0.3.0"
+    "commit": "ec3a33b8636d2be52518bb8b424f19f42b128ccc",
+    "tag": "v0.3.1"
   },
   "repository": {
     "url": "https://github.com/huangguang1999/paseo-quick-ask",
-    "commit": "9b2d7d714ae50af85564934e5f7dc51a4787c83e"
+    "commit": "ec3a33b8636d2be52518bb8b424f19f42b128ccc"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedBy": "huangguang1999",
   "submittedAt": "2026-12-28T10:37:08Z",
   "publishedAt": "2026-12-28T12:03:00Z",
-  "reviewedAt": "2026-12-28T12:03:00Z",
+  "reviewedAt": "2026-12-28T14:03:01Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7700",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7714",
     "platforms": [
       "desktop",
       "web"

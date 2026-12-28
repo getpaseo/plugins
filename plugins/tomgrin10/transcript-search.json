@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transcript-search",
-    "version": "1.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-transcript-search/-/paseo-transcript-search-1.2.0.tgz",
-    "integrity": "sha512-PtuucjVV7rgFWBwS/+JdwhZN07B0bw8QqEq1patGVtDToeIxzgzqeHlZptFvIJ2e+xeGr+9yka8ETXMnCRRSDA=="
+    "version": "1.2.1",
+    "resolved": "https://registry.npmjs.org/paseo-transcript-search/-/paseo-transcript-search-1.2.1.tgz",
+    "integrity": "sha512-VN7r8gBgm5ZM/evoZhAFAQoztYySLkeZi1t1JH5xUWtYI2Z6aC+I4GxP7jfJh/TtYhKFiefIEkiAyhHkuZn7hA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transcript-search",
-    "commit": "cfaebe794e7f31e44810d3a52c0d8f027c525f46"
+    "commit": "cb6a5ac112e080d971ff0bca4a9ec2a8d4c6a088"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-23T04:33:20Z",
+  "reviewedAt": "2026-12-28T20:54:16Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -31,6 +31,11 @@
       {
         "id": "dependencies",
         "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "changes",
+        "summary": "1.2.1 lists sessions through the Paseo daemon instead of its files, and adds a local daemon connection and a read of one Codex setting.",
+        "details": "New server/daemon.ts and client/history-load-state.ts. The rest keeps the search index when a listing fails or is empty, refreshes the index for new messages, avoids full OpenCode scans when listing, and shows results per host as they arrive. No new dependencies, install scripts, subprocesses or remote destinations."
       }
     ],
     "capabilities": [
@@ -43,8 +48,14 @@
       {
         "id": "cap.filesystem",
         "label": "Transcript access",
-        "summary": "Reads Paseo session records and Claude, Codex, Antigravity and OpenCode transcripts, and writes only its own search index and OpenCode export cache.",
-        "details": "OpenCode's database is opened read-only in server/opencode.ts; caches live under $PASEO_HOME/plugin-data/agents-history/."
+        "summary": "Reads Claude, Codex, Antigravity and OpenCode transcripts and the Codex home folder set in Paseo's configuration, and writes only its own search index and OpenCode export cache.",
+        "details": "server/transcripts.ts parses $PASEO_HOME/config.json and uses only agents.providers.codex.env.CODEX_HOME. OpenCode's database is opened read-only in server/opencode.ts; caches live under $PASEO_HOME/plugin-data/agents-history/."
+      },
+      {
+        "id": "cap.daemon",
+        "label": "Local daemon connection",
+        "summary": "Opens its own owner-level connection to the Paseo daemon on the same host for each listing, and uses it only to list sessions, workspaces and projects.",
+        "details": "server/daemon.ts loads the client from the host's installed Paseo server package, connects to the daemon's local owner endpoint with the projectless_workspaces capability so chats without a project are included, and closes the connection after the listing. If it cannot connect, it lists through the client Paseo gives the plugin."
       },
       {
         "id": "cap.agent-tools",

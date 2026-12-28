@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "119e587a51912e8d60fc07535080c4bdc706bacf",
-    "tag": "v1.5.7"
+    "commit": "a4f6de365bcc70b25f67786d96ebb8543f4485a3",
+    "tag": "v1.5.8"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "119e587a51912e8d60fc07535080c4bdc706bacf"
+    "commit": "a4f6de365bcc70b25f67786d96ebb8543f4485a3"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-25T04:03:34Z",
+  "reviewedAt": "2026-12-28T20:03:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7226",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7754",
     "platforms": [
       "desktop",
       "web",
@@ -37,6 +37,10 @@
       {
         "id": "dependencies",
         "summary": "Installation uses locked npm dependencies."
+      },
+      {
+        "id": "update",
+        "summary": "Quota and cache displays use local session links and provider metadata to identify the active account."
       }
     ],
     "capabilities": [

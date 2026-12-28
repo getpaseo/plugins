@@ -1,0 +1,16 @@
+{
+  "issue": 7760,
+  "title": "Update FDX Sidebar to 625c3cb",
+  "submittedBy": "fidelix",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/fidelix/paseo-plugins",
+    "ref": "625c3cb85d12ce87755f58e83d9e56dab13049e0",
+    "pluginPath": "plugins/fdx-sidebar"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ]
+}

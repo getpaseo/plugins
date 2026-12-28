@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-email.git",
-    "commit": "067aec4e50cef87233d428d72d970996d0cfc333",
-    "tag": "v0.3.0"
+    "commit": "ead27b0558a34a417e9a11a3fd53cd932bb52194",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-email",
-    "commit": "067aec4e50cef87233d428d72d970996d0cfc333"
+    "commit": "ead27b0558a34a417e9a11a3fd53cd932bb52194"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-18T06:08:04Z",
   "submittedBy": "versun",
   "publishedAt": "2026-12-18T06:08:04Z",
-  "reviewedAt": "2026-12-22T14:01:27Z",
+  "reviewedAt": "2026-12-28T04:02:37Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6403",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7627",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The release tag matches the inspected Git commit."
+        "summary": "Verified the pinned Git tree, manifest and both entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The build uses locked npm dependencies with lifecycle scripts disabled."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The plugin ships readable source."
+        "summary": "Production dependencies use npm ci with a lockfile and lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -57,8 +53,8 @@
       {
         "id": "cap.agents",
         "label": "Agent access to email",
-        "summary": "By default, foreground agents can read and organize mail and save drafts.",
-        "details": "Tool results and attached messages go to the agent’s AI provider. Sending requires full permission. Background access is off by default and cannot send mail. Email settings let you restrict accounts or disable the tools."
+        "summary": "Selected AI providers receive mail content for agent tools, automation rules and manual translation.",
+        "details": "Translation sends the subject and up to 16,000 body characters with tools disabled. Foreground sending requires full access. General background agents have no mail tools. An automation rule can send, reply or forward when you enable Send Mail."
       }
     ]
   }

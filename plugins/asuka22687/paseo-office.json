@@ -1,0 +1,72 @@
+{
+  "id": "asuka22687/paseo-office",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Asuka22687/paseo-office-mobile.git",
+    "commit": "053ba5e18a39ffcef6f547885ffb4562531d741d"
+  },
+  "repository": {
+    "url": "https://github.com/Asuka22687/paseo-office-mobile",
+    "commit": "053ba5e18a39ffcef6f547885ffb4562531d741d"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "sidebar",
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "Asuka22687",
+  "submittedAt": "2026-12-28T04:16:40Z",
+  "publishedAt": "2026-12-28T06:02:54Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "notes": [
+      {
+        "id": "binary",
+        "summary": "The external TailRemote executable is hash-pinned but its internals were not reviewed."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Windows files",
+        "summary": "Reads and changes files and Git repositories and runs local Office and CAD tools."
+      },
+      {
+        "id": "cap.accounts",
+        "label": "Mail and Windchill",
+        "summary": "Can read and send Outlook mail and query the configured Windchill service when enabled."
+      },
+      {
+        "id": "cap.remote",
+        "label": "Remote desktop",
+        "summary": "Downloads a pinned TailRemote release during Windows setup and can share desktop control, clipboard and files over a direct connection or relay when enabled."
+      },
+      {
+        "id": "cap.monitor",
+        "label": "System monitoring",
+        "summary": "Reads resource use across connected PCs."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7642",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "The install script checks the TailRemote archive against a pinned hash."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-28T06:02:54Z"
+}

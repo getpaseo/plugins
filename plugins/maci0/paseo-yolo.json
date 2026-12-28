@@ -1,0 +1,51 @@
+{
+  "id": "maci0/paseo-yolo",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-yolo.git",
+    "commit": "86ccc27398fefe3ace2a5ecda63a045c9ed910a7",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/maci0/paseo-yolo",
+    "commit": "86ccc27398fefe3ace2a5ecda63a045c9ed910a7"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "maci0",
+  "submittedAt": "2026-12-28T10:20:45Z",
+  "publishedAt": "2026-12-28T12:02:56Z",
+  "reviewedAt": "2026-12-28T12:02:56Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7697",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.permissions",
+        "label": "Agent permissions",
+        "summary": "After confirmation, approves pending and incoming requests across the daemon and saves the switch across restarts.",
+        "details": "server/yolo.ts skips questions and requests without an available allow choice. Agents can run commands and delete files unattended."
+      }
+    ]
+  }
+}

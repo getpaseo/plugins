@@ -1,0 +1,14 @@
+{
+  "issue": 7757,
+  "title": "Update Cursor SDK to fa06839",
+  "submittedBy": "fidelix",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/fidelix/paseo-plugins",
+    "ref": "fa068399f4db1de1956532034cf7fbb5d062fd1e",
+    "pluginPath": "plugins/cursor-sdk"
+  },
+  "categories": [
+    "providers"
+  ]
+}

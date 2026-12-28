@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-dsh-direct",
-    "version": "0.4.0",
-    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.4.0.tgz",
-    "integrity": "sha512-uL7YzqFoxq9Qc5qcoTYwth4EqApwFEvt8jaZi5ZOwQRZGYoOu/4hzuBUmiGdQ75xtZ893ftpxCI7Rn0IWvhmYg=="
+    "version": "0.4.1",
+    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.4.1.tgz",
+    "integrity": "sha512-7zbG2R1jQJaC5kyyIrCoifCyLZMrrUieGhk9I11k3IX6o0n2kj5Tv73tqSvfM1mQE4wWQfeIA9VX7Mf2spfImg=="
   },
   "repository": {
     "url": "https://github.com/Jecvay/paseo-dsh-direct",
-    "commit": "3ce7d621942a34995abfac72b80dd5fa0d7c627c"
+    "commit": "5a0f1ac27fa02c7f239a4273572cf005bf27ca9e"
   },
   "categories": [
     "providers"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-27T16:10:11Z",
   "submittedBy": "Jecvay",
   "publishedAt": "2026-11-27T20:02:04Z",
-  "reviewedAt": "2026-12-27T21:31:00Z",
+  "reviewedAt": "2026-12-28T16:04:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7617",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7722",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm version and SHA-512 digest."
+        "summary": "Verified both npm packages against their pinned SHA-512 digests."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "summary": "No dependency installation or build is required at plugin installation."
+      },
+      {
+        "id": "changes",
+        "summary": "The local DSH bridge passes the selected Agent Teams mode on session open and resume."
       }
     ],
     "capabilities": [

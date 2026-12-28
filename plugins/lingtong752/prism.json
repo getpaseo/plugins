@@ -13,14 +13,14 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lingtong752/paseo-prism.git",
-    "commit": "92ebfd98aefccd978d3f32b786adaadf22cd5b54",
-    "tag": "v1.0.0"
+    "commit": "f732da497f6f9adb30926799424cf54736e1218c",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/lingtong752/paseo-prism",
-    "commit": "92ebfd98aefccd978d3f32b786adaadf22cd5b54"
+    "commit": "f732da497f6f9adb30926799424cf54736e1218c"
   },
-  "reviewedAt": "2026-12-23T08:03:44Z",
+  "reviewedAt": "2026-12-28T04:02:42Z",
   "review": {
     "platforms": [
       "desktop",
@@ -30,7 +30,8 @@
       {
         "id": "cap.agents",
         "label": "Agent conversations",
-        "summary": "Reads timelines and shares context with selected agent providers for side chats and reviews."
+        "summary": "Reads timelines and shares context with selected agent providers for side chats and reviews.",
+        "details": "The host inbox tracks activity across workspaces and lets you answer permission requests and manage subagents."
       },
       {
         "id": "cap.files",
@@ -45,12 +46,12 @@
     ],
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6896",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7635",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the manifest and entry files at the pinned Git commit."
+        "summary": "Verified the pinned Git tree, manifest and both entry files."
       },
       {
         "id": "dependencies",

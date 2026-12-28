@@ -1,0 +1,15 @@
+{
+  "issue": 7755,
+  "title": "Update FDX Noter to 4b9a3ef",
+  "submittedBy": "fidelix",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/fidelix/paseo-plugins",
+    "ref": "4b9a3ef130bbc41ad81ec22f9d8686af9e179dd1",
+    "pluginPath": "plugins/fdx-noter"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ]
+}

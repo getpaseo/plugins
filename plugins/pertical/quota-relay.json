@@ -17,5 +17,58 @@
   "submittedAt": "2026-11-25T06:02:46Z",
   "submittedBy": "Pertical",
   "publishedAt": "2026-11-25T06:02:46Z",
-  "reviewedAt": "2026-12-24T04:02:35Z"
+  "reviewedAt": "2026-12-28T08:03:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7660",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "Checked account selection, retry timing and automatic settings saves."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-control",
+        "label": "Agent automation",
+        "summary": "Sends a continue prompt to an agent stopped at a usage limit once the stated reset passes.",
+        "details": "api.agents.ref(id).send(DEFAULT_PROMPT) in server/engine.ts; up to three tries per stop, and skipped if you replied since the stop."
+      },
+      {
+        "id": "cap.agent-create",
+        "label": "Account handoff",
+        "summary": "Can hand work to a different provider and optionally return a summary to the original session after reset.",
+        "details": "workspaces.ref(id).agents.create in server/engine.ts; key and token shapes are redacted, and the stopped agent's last message is included only if you enable it."
+      },
+      {
+        "id": "cap.agent-read",
+        "label": "Agent and provider data",
+        "summary": "Reads agent timelines, agent names and projects, and Paseo's provider list and usage data.",
+        "details": "agents.list, agents.ref().timeline.refetch, providers.snapshot and providers.listUsage in index.server.ts and server/engine.ts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Plugin data files",
+        "summary": "Keeps sent resumes for a day and handoff records for two weeks of inactivity in local plugin storage.",
+        "details": "$PASEO_HOME/plugin-data/quota-relay/ with 0600 files and 0700 directories (server/jobs.ts, server/accounts-store.ts, server/history.ts)."
+      }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/Pertical/quota-relay/1c37874bcd9eca6750d19b2a10fd28fcfef456a5/assets/media/screen.png"
+    ]
+  }
 }

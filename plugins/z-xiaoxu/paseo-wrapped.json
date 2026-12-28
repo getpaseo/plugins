@@ -38,7 +38,7 @@
         "summary": "All Hosts runs a fixed Node script over SSH to read usage logs and activity and cache results on both computers."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7675",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7676",
     "platforms": [
       "desktop",
       "web",
@@ -48,13 +48,13 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "Checked SSH argument handling, read-only database access and usage caches."
+        "summary": "Checked dashboard pagination, provider totals and settings retries."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T08:05:54Z"
+  "reviewedAt": "2026-12-28T10:03:15Z"
 }

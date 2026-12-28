@@ -48,9 +48,15 @@
         "id": "cap.monitor",
         "label": "System monitoring",
         "summary": "Reads resource use across connected PCs."
+      },
+      {
+        "id": "cap.subagents",
+        "label": "Workspace activity",
+        "summary": "Lists provider subagents on connected hosts and opens their chats.",
+        "details": "features/workspaces/client/paseo.ts uses providerSubagents.list."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7682",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7712",
     "platforms": [
       "desktop",
       "web",
@@ -68,5 +74,5 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-28T10:03:32Z"
+  "reviewedAt": "2026-12-28T14:03:15Z"
 }

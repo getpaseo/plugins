@@ -10,6 +10,8 @@ On Linux, **Route Claude providers with their own config folder** lets providers
 
 ## Switching
 
+**Continue agents when a limit resets** is off by default. With automatic switching and **Keep going after a switch** enabled, this option lets ZeroSub send your follow-up automatically when a Claude or ChatGPT account has capacity again. This includes background agents and subagents.
+
 Each Claude or Codex agent gets an account button in its message box once a provider has two or more accounts, and `/account <name>` does the same from the keyboard. Automatic switching is on by default: when the CLI reports a usage limit, an idle agent moves to the account with the most room left and a timeline note says so, and a busy agent moves after its turn.
 
 Changing the default account moves open Claude agents immediately when idle, or after their current turn. Turn off **Move open agents when the default changes** in Accounts or ZeroSub preferences to keep those agents pinned to their current usable account, including after reopening. New agents use the new default; kept agents still switch if their account reaches a limit. Choose **Follow default** or use `/account default` to return an agent to the default.

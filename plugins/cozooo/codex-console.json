@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-console-paseo",
-    "version": "1.0.3",
-    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.3.tgz",
-    "integrity": "sha512-vb5NfgrGIxkIUrK87gYpnZ8ZDXgrV6k+uKZvSS/63zd6z/iblivPcAoXuXecFM2+VOIRnItPVaReooHMzGcd6Q=="
+    "version": "1.0.5",
+    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.5.tgz",
+    "integrity": "sha512-oCDHzoWIh/fedQWVQME9Ceb0og9A3RDlcl292EkTasqL3ypxJqSKq1PvA9yDnF/Z93lOwW0ZZpW4fBwI/+3k7g=="
   },
   "repository": {
     "url": "https://github.com/CoZooo/codex-console-paseo",
-    "commit": "7528e83ca50610ac706b5e276d54141889a59e34"
+    "commit": "0330f34b3399476ed62ea841d990d7ff75c18b41"
   },
   "categories": [
     "providers",
@@ -19,64 +19,5 @@
   "submittedAt": "2026-12-26T16:07:23Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-26T16:08:26Z",
-  "reviewedAt": "2026-12-27T21:29:42Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7615",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the npm version and SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation is required."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.credentials",
-        "label": "Account access",
-        "summary": "Reads sign-in files and sends access tokens and workspace IDs to ChatGPT for quota checks."
-      },
-      {
-        "id": "cap.network",
-        "label": "Session routing",
-        "summary": "Optional account selection routes session content through a local gateway to OpenAI."
-      },
-      {
-        "id": "cap.files",
-        "label": "Local data",
-        "summary": "Reads session logs, timelines and workspace previews and stores usage history locally."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Proxy settings",
-        "summary": "Runs scutil on macOS to read proxy settings for network requests."
-      },
-      {
-        "id": "cap.feeds",
-        "label": "Public feeds",
-        "summary": "Contacts Codex reset and radar sites for announcements and model results."
-      },
-      {
-        "id": "cap.fingerprint",
-        "label": "Model comparison",
-        "summary": "Sends test prompts to selected subscriptions or local gateways and stores recent results on the host."
-      },
-      {
-        "id": "cap.reference",
-        "label": "Reference updates",
-        "summary": "Downloads comparison data from GitHub on request."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-28T14:32:29Z"
 }

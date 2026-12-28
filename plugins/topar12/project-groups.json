@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "1f356fc3d8c7c2e670727f6a71178e82e9eafd73",
-    "tag": "v1.13.0"
+    "commit": "85e7b371788f95c964ca27d8677662da0b6938ca",
+    "tag": "v1.14.0"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "1f356fc3d8c7c2e670727f6a71178e82e9eafd73"
+    "commit": "85e7b371788f95c964ca27d8677662da0b6938ca"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-26T16:04:34Z",
+  "reviewedAt": "2026-12-28T00:01:16Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7454",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7622",
     "platforms": [
       "desktop",
       "web",
@@ -75,7 +75,7 @@
         "id": "cap.folders",
         "label": "Project folders",
         "summary": "Searches for folders on the plugin host and adds or creates a project folder on request.",
-        "details": "server/remove-project.ts lists directories for typed paths and uses the local daemon for folder suggestions, project addition and confirmed creation."
+        "details": "server/remove-project.ts lists directories for typed paths and uses the local daemon for folder suggestions, project addition and confirmed creation. Browse opens the desktop folder picker after matching the local daemon ID in client/web.ts."
       },
       {
         "id": "cap.subagent-tasks",

@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "40f0e81ec86ec17d3b68128a87bee495f0be2ab6"
+    "commit": "204f67bea03d141a73859e924cdc7279f6bf43c0",
+    "tag": "v1.2.11"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "40f0e81ec86ec17d3b68128a87bee495f0be2ab6"
+    "commit": "204f67bea03d141a73859e924cdc7279f6bf43c0"
   },
   "categories": [
     "utils",
@@ -17,11 +18,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-28T18:04:03Z",
+  "reviewedAt": "2026-12-29T02:03:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7741",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7780",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry points."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required at plugin installation."
+        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
       },
       {
         "id": "changes",
-        "summary": "Mobile text layout positions attachment pills and quote controls locally."
+        "summary": "Composer changes handle file drops, quoted selections and attachment pills in the Paseo client."
       }
     ],
     "capabilities": [

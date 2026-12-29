@@ -10,17 +10,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/dkribeiro/staff-level-paseo.git",
-    "commit": "e4e50b3a49976badef63571bbe12976497334455"
+    "commit": "94d14d97a19b1bfb580d0c2695adbc5854a027d4"
   },
   "repository": {
     "url": "https://github.com/dkribeiro/staff-level-paseo",
-    "commit": "e4e50b3a49976badef63571bbe12976497334455"
+    "commit": "94d14d97a19b1bfb580d0c2695adbc5854a027d4"
   },
   "publishedAt": "2026-12-28T22:02:48Z",
-  "reviewedAt": "2026-12-29T18:03:26Z",
+  "reviewedAt": "2026-12-29T22:02:46Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7983",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry files."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Uses a locked npm install with scripts disabled."
+        "summary": "npm ci uses a shrinkwrap with npm registry integrity hashes and disables lifecycle scripts."
       }
     ],
     "capabilities": [
@@ -63,8 +64,12 @@
         "id": "cap.mcp",
         "label": "Agent tools",
         "summary": "Serves authenticated agent tools on loopback."
+      },
+      {
+        "id": "cap.staff-level-paseo",
+        "label": "Local tools",
+        "summary": "Runs an authenticated loopback tools server that can select a free port when the default is busy."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7766"
+    ]
   }
 }

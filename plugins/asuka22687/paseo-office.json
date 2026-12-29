@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asuka22687/paseo-office-mobile.git",
-    "commit": "5d8e20f14353714bbbbeb20a4ffca3b2bd3d1144"
+    "commit": "8b808746194f63f57737d42c6168d5167c6e6163"
   },
   "repository": {
     "url": "https://github.com/Asuka22687/paseo-office-mobile",
-    "commit": "5d8e20f14353714bbbbeb20a4ffca3b2bd3d1144"
+    "commit": "8b808746194f63f57737d42c6168d5167c6e6163"
   },
   "categories": [
     "git",
@@ -54,9 +54,14 @@
         "label": "Workspace activity",
         "summary": "Lists provider subagents on connected hosts and opens their chats.",
         "details": "features/workspaces/client/paseo.ts uses providerSubagents.list."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Agent schedules",
+        "summary": "Users can schedule messages and enable automatic continuation after a usage limit resets."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7804",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7824",
     "platforms": [
       "desktop",
       "web",
@@ -70,9 +75,9 @@
       },
       {
         "id": "changes",
-        "summary": "Only line endings and Git text normalization settings changed."
+        "summary": "Users can schedule messages and enable automatic continuation after a usage limit resets."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T04:03:35Z"
+  "reviewedAt": "2026-12-29T06:03:46Z"
 }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-project-icons.git",
-    "commit": "9ebf35ca385f1f718a9fcd80ecf4477eb4fb5b0b"
+    "commit": "cfc3595fc1a5d700ec4c631a6a19fa3a2932241f"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-project-icons",
-    "commit": "9ebf35ca385f1f718a9fcd80ecf4477eb4fb5b0b"
+    "commit": "cfc3595fc1a5d700ec4c631a6a19fa3a2932241f"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-25T00:01:12Z",
   "submittedBy": "letmypeoplegosurfing",
   "publishedAt": "2026-12-25T00:01:12Z",
-  "reviewedAt": "2026-12-25T14:04:21Z",
+  "reviewedAt": "2026-12-29T06:03:42Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7298",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7819",
     "platforms": [
       "desktop",
       "web",
@@ -39,7 +39,7 @@
       },
       {
         "id": "changes",
-        "summary": "The overview and package metadata changed while the icon renderer and suggestion code stayed the same."
+        "summary": "Only English and Korean listing text changed for sidebar project icons."
       }
     ],
     "capabilities": [

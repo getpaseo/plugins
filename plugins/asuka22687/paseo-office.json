@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asuka22687/paseo-office-mobile.git",
-    "commit": "fe3e4d0add379d2ea75d6723f1636b1604b654e4"
+    "commit": "d43d442ff256a74e6ef1268c692503bb2ff89723"
   },
   "repository": {
     "url": "https://github.com/Asuka22687/paseo-office-mobile",
-    "commit": "fe3e4d0add379d2ea75d6723f1636b1604b654e4"
+    "commit": "d43d442ff256a74e6ef1268c692503bb2ff89723"
   },
   "categories": [
     "git",
@@ -61,7 +61,7 @@
         "summary": "Users can schedule messages and enable automatic continuation after a usage limit resets."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7830",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7880",
     "platforms": [
       "desktop",
       "web",
@@ -71,13 +71,9 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
-      },
-      {
-        "id": "changes",
-        "summary": "Checked desktop menu handling, split panes and photo viewer selection."
+        "summary": "Verified the Git pin and compared both revisions."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T08:04:05Z"
+  "reviewedAt": "2026-12-29T12:03:29Z"
 }

@@ -9,17 +9,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "de90195b279d9f85918962094dbaf29eaaa5a36c",
+    "commit": "a2b18fbb3c8b7c209b8fbd5b26609b35fddcaec1",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "de90195b279d9f85918962094dbaf29eaaa5a36c"
+    "commit": "a2b18fbb3c8b7c209b8fbd5b26609b35fddcaec1"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7788",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7826",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
       },
       {
         "id": "changes",
-        "summary": "The build embeds the locked Pele renderer locally for interactive diagrams."
+        "summary": "The session prompt now defers syntax to a read-only catalog and drops the render tool."
       }
     ],
     "capabilities": [
@@ -47,8 +47,7 @@
       {
         "id": "cap.agents",
         "label": "Agent tools",
-        "summary": "Gives agents render and read tools, and delivers form answers to the agent.",
-        "details": "server/session.ts and index.server.ts use Paseo agent and timeline APIs only."
+        "summary": "Provides syntax and pane lookup tools and sends form answers to the agent."
       },
       {
         "id": "cap.files.read",
@@ -74,6 +73,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-29T02:03:52Z",
+  "reviewedAt": "2026-12-29T06:03:48Z",
   "publishedAt": "2026-12-12T08:14:45Z"
 }

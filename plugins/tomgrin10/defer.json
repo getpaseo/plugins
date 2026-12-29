@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-defer",
-    "version": "4.3.5",
-    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.3.5.tgz",
-    "integrity": "sha512-9n8X2GgcAJrciFg1+TjQmF3A/ApezMIZSDNDkUf20tblSBPCjQh1xD49wU7/3gUui/O36dZaY4b8fh/IrYR2nw=="
+    "version": "4.3.6",
+    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.3.6.tgz",
+    "integrity": "sha512-gqcS7gOoqivxojhDrwzDaYeZWYWUE9VgI0aGElCsEzDlqrIfPWFFIm/KQimk2+idA4tIbcsRsHFeu73/0VKV0Q=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-defer",
-    "commit": "b5b6bf7376fcc1379502e095fae61f857ff2c219"
+    "commit": "05ea785991747d0f5a8ef95f230171a741dc1b77"
   },
   "categories": [
     "utils"
@@ -17,16 +17,16 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-28T16:07:14Z",
+  "reviewedAt": "2026-12-29T07:55:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7735",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7844",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 4.3.5 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 4.3.6 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -42,8 +42,8 @@
       },
       {
         "id": "changes",
-        "summary": "Patch release: due messages go out on Paseo 0.23 without waiting for a turn, and a send that gets no answer is checked instead of marked failed; the daemon password fallback now also covers a failed connection.",
-        "details": "Compared 4.3.4 and 4.3.5 tarballs: server/no-answer.ts is new; server/daemon.ts, server/engine.ts and index.server.ts keep only a lasting Paseo client and use the direct daemon connection when a call on it fails. No new dependency, destination or file access, and nothing changed under client/."
+        "summary": "Patch release: messages reach agents in a workspace without a project, and a queue file that can't be read is kept instead of replaced; the daemon password fallback now also covers agents that Paseo's plugin client doesn't show.",
+        "details": "Compared 4.3.5 and 4.3.6 tarballs: server/daemon.ts looks up an agent on the direct daemon connection when Paseo's plugin client says it doesn't exist; server/store.ts, server/engine.ts and server/labels.ts refuse to read or save over an unreadable queue.json. No new dependency, destination or file access, and nothing changed under client/."
       }
     ],
     "capabilities": [
@@ -56,8 +56,8 @@
       {
         "id": "cap.credentials",
         "label": "Daemon password fallback",
-        "summary": "Just after a restart, or when Paseo's own connection fails, reads the daemon password to open a short-lived daemon connection; it is not logged or stored.",
-        "details": "server/daemon.ts resolvePassword reads PASEO_PASSWORD, then PASEO_PASSWORD_FILE, then ~/paseo-hub/secrets/daemon-password, only when Paseo has not yet supplied its authenticated connection or a call on it fails."
+        "summary": "Just after a restart, when Paseo's own connection fails, or when it doesn't show an agent, reads the daemon password to open a short-lived daemon connection; it is not logged or stored.",
+        "details": "server/daemon.ts resolvePassword reads PASEO_PASSWORD, then PASEO_PASSWORD_FILE, then ~/paseo-hub/secrets/daemon-password, only when Paseo has not yet supplied its authenticated connection, a call on it fails, or it says an agent doesn't exist (it hides agents in a workspace without a project)."
       },
       {
         "id": "cap.filesystem",

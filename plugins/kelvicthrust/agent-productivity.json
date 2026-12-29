@@ -26,7 +26,10 @@
       "desktop"
     ],
     "notes": [
-      "Reviewed launcher and service changes, but only sampled the bundled runtime dependencies."
+      {
+        "id": "runtime",
+        "summary": "Reviewed launcher and service changes, but only sampled the bundled runtime dependencies."
+      }
     ],
     "passed": [
       {

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "62396beca424ead2913420a2df078b0fd9360631",
-    "tag": "v1.7.1"
+    "commit": "9949f2ccad3db14d366f5796c1613f7f2e10c695",
+    "tag": "v1.8.1"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "62396beca424ead2913420a2df078b0fd9360631"
+    "commit": "9949f2ccad3db14d366f5796c1613f7f2e10c695"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-20T06:55:47Z",
+  "reviewedAt": "2026-12-29T08:57:16Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6361",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7846",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.7.1 resolves to the pinned commit 62396be, which descends from the previous published pin d3649a7 (v1.6.26) through 46a2a6f, 373e721, 3a0ce9f, 9df622f, e79dee1, and 7ff3792."
+        "summary": "Annotated tag v1.8.1 resolves to the pinned commit 9949f2c, which descends from the previous published pin 62396be (v1.7.1) through merge commit 215c4b5, v1.8.0 commit f0be615, and v1.8.1 commit 9949f2c."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency versions change from the previous published pin v1.6.26; runtime and dev ranges and lockfile-pinned packages, including mdast-util-from-markdown 2.1.0 and dev-only @getpaseo/plugin 0.21.6, stay the same, and the build still installs production dependencies from package-lock.json with scripts disabled."
+        "summary": "No dependency versions change from the previous published pin v1.7.1; runtime and dev ranges and lockfile-pinned packages, including mdast-util-from-markdown 2.1.0 and dev-only @getpaseo/plugin 0.21.6, stay the same, and the build still installs production dependencies from package-lock.json with scripts disabled."
       },
       {
         "id": "obfuscation",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Versions 1.7.0 and 1.7.1 fix blockquotes in quote-chat replies, add in-panel editing for Markdown, HTML and plain text files, remember each document's reading position across edits, refreshes and view switches, add a host-scoped default quote model setting, and validate document workspace roots on the daemon.",
-        "details": "Compared d3649a7..62396be: 17 files changed, 1066 insertions, 74 deletions. Editing: shared/docs.ts adds writeTextRpc and a version field on readTextRpc; server/docs.ts adds writeTextFile, which accepts only existing regular Markdown, HTML or plain text files up to 2 MB, requires the loaded SHA-256 version to match the current bytes, preserves file permissions and existing CRLF or LF line endings, writes a same-folder temporary file and atomically renames it over the target, and never creates or deletes documents. client/docs-panel.tsx adds the pencil edit mode with Save and Cancel plus conflict handling, and client/i18n.ts adds the labels. Workspace root validation: server/workspace.ts and index.server.ts make every root-taking document RPC (list, search, read text, write text, read bytes, quote images, Word read/find, path resolve) confirm via paseo.workspaces.list that the root real-path is an active workspace directory registered on the daemon, paging through background workspaces, before any path is touched. Reading position: client/preview.tsx adds PersistentScrollView and SourceEditor scroll memory kept in a module-level Map keyed by host, workspace root and path; same-view refreshes restore the offset, preview/source/editor switches map relative document progress, and client/web.ts restores editor DOM scroll; state lives only for the current app session. Default quote model: shared/quote-settings.ts and index.server.ts register a host-scoped settings document holding an optional defaultModel (provider, model, optional thinking option ID and display labels); client/settings.tsx adds the settings screen with provider-grouped model and thinking pickers and resets, index.client.tsx registers the quote settings screen and Command Center entry, and client/docs-panel.tsx passes the default model to quote chats, where a per-quote picker choice still overrides it and Follow the most recent agent's model remains available. Blockquotes: client/web.ts scopes the ask-card 60px max-height and three-line clamp rule to .card .quote and queries .card .quote, so long blockquotes in quote-chat assistant replies display in full. Docs and metadata: README, OVERVIEW.md, OVERVIEW.zh-CN.md, paseo-plugin.json (name, descriptions and zh-CN translations) and package.json (version 1.7.1 and description) document editing limits, scroll memory, the default quote model, and daemon workspace-root validation. No new dependencies, network destinations, subprocesses or credential access; file contents still travel only between daemon and client, and Quote & ask sends only the selected passage and document path to the chosen agent provider."
+        "summary": "Versions 1.8.0 and 1.8.1 add a quote mode selector to the default quote model settings and default quote chats to Codex's auto-review mode, applying a saved mode across providers that support it while falling back to auto-review, auto, or the provider default elsewhere.",
+        "details": "Compared 62396be..9949f2c: 11 files changed, 133 insertions, 20 deletions. Mode setting: shared/quote-settings.ts extends defaultQuoteModel with nullable modeId (schema default null) and optional modeLabel while keeping the existing host-scoped settings document and version; client/settings.tsx reads modes from every enabled provider in the providers snapshot, builds a combined mode list (for example Codex's auto, auto-review and full-access, OpenCode's build and plan, Antigravity's modes), adds a mode selector with Auto plus each mode and its ID, shows the selected mode description, keeps the saved mode when switching default models or providers, and includes the mode in the default summary. Quote creation: client/doc-quote.ts resolves the preferred saved mode id only when the selected provider's modes include it; otherwise Auto prefers auto-review, then auto, then the provider default, so Codex quote chats (including codex-b and GPT models picked from the quote card) default to auto-review instead of auto's approval flow. When no model selection exists it still follows the recent agent's current mode. client/web.ts carries the saved mode for any provider selected in the quote card and lets doc-quote validate it, and client/docs-panel.tsx includes mode fields in the quote overlay refresh key. Existing saved settings without modeId parse as null/Auto (verified by settings.quote.read and write round-trip on a daemon). Docs and metadata: README.md, OVERVIEW.md, OVERVIEW.zh-CN.md, paseo-plugin.json descriptions and package.json version 1.8.1/description document the default model and mode setting and the auto-review default. No new dependencies, network destinations, subprocesses or credential access; the host-scoped settings document adds only the optional mode ID and mode label."
       }
     ],
     "capabilities": [
@@ -64,8 +64,8 @@
       {
         "id": "cap.quote-settings",
         "label": "Quote settings",
-        "summary": "Stores an optional host-scoped default quote model on the daemon and shares it with connected clients.",
-        "details": "shared/quote-settings.ts and index.server.ts register a host-scoped settings document whose defaultModel holds provider and model IDs, an optional thinking option ID and display labels. client/settings.tsx registers the settings screen under Settings > Plugins > Docs sidebar and index.client.tsx adds a Command Center entry; clients read and update the document through the plugin settings RPC, and Quote & ask uses it when set unless the quote card overrides the model."
+        "summary": "Stores an optional host-scoped default quote model and mode on the daemon and shares them with connected clients.",
+        "details": "shared/quote-settings.ts and index.server.ts register a host-scoped settings document whose defaultModel holds provider and model IDs, an optional thinking option ID, optional modeId and modeLabel, and display labels. client/settings.tsx registers the settings screen under Settings > Plugins > Docs sidebar and index.client.tsx adds a Command Center entry; clients read and update the document through the plugin settings RPC. Quote & ask uses the saved model and mode when set unless the quote card overrides the model; a saved mode applies to any selected provider that supports that mode ID, and Auto prefers auto-review, then auto, then the provider default."
       },
       {
         "id": "cap.html-scripts",
@@ -77,7 +77,7 @@
         "id": "cap.document-quote",
         "label": "Document quotes",
         "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
-        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the configured host-scoped default quote model (provider, model and optional thinking level) when set, otherwise the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card; selecting Follow the most recent agent's model uses the most recent agent instead. The picker groups the host's providers and supports search. The child agent gets the same tool permissions as that mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
+        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create, using the configured host-scoped default quote model (provider, model, optional thinking level and mode) when set, otherwise the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. A configured mode applies when the selected provider supports it; otherwise Auto prefers the provider's auto-review mode when available, then auto, then the provider default. The child agent gets the same tool permissions as the quote mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window shows the conversation, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The minus button collapses it into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
     ]
   },

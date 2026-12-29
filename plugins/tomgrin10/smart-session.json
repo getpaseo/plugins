@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.12.2",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.12.2.tgz",
-    "integrity": "sha512-k7YIkpPDj1INMcP7Sfg3hs/saoByclUKmHpsRU0YpAmzrKbUjiUPwdWGeo2U86B1RBkWeO3TKWQY4YHB86iaDQ=="
+    "version": "3.12.3",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.12.3.tgz",
+    "integrity": "sha512-iCfy9N/swuFOuJuGNoIVaGhtoDF7Ltt30Rf48QW2x1Mb7sU2N28YrqTV2gfWhJWOBULLpy/6Z6NFPgfk4QC4mA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "2782fed414e068fb6f67ad8da1f07c507a77921a"
+    "commit": "cca342a9d629f1cf80640739ed791afe6e8d92cb"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-29T07:24:18Z",
+  "reviewedAt": "2026-12-29T08:33:18Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
@@ -25,7 +25,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7840",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7859",
     "platforms": [
       "desktop",
       "web",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Patch release: fixes for Paseo 0.23; private names are taken out of bug report links again. No new dependency, network or file access.",
-        "details": "Compared 3.12.1 and 3.12.2 tarballs: server/host-api.ts is new and runs queued chat rows inside the plugin's own RPC; server/history-shed-host.ts asks the Paseo daemon for an agent's saved session instead of reading Paseo's files; server/report-issue-adapter.ts reads the names to redact on every call and refuses the report when it can't."
+        "summary": "Patch release: bug reports leave out every workspace and agent name and aren't filed twice; fixes for background job messages and Windows hooks. No new dependency.",
+        "details": "Compared 3.12.2 and 3.12.3 tarballs: server/report-host.ts is new and reads all workspaces and agents from the local Paseo daemon, for the names to redact and for whom a report can go to; server/report-issue/github.ts also reads the reporter's own issues or comments of the last day before posting; shared/silent-jobs.ts tracks background jobs by id; server/install.ts compares Windows paths before adding hooks. server/report-issue/session.ts is new but not wired up in this plugin."
       }
     ],
     "capabilities": [
@@ -76,6 +76,11 @@
         "label": "Publishing from another account",
         "summary": "Routes Claude artifact publishing to the main account by default when multiple ZeroSub accounts are configured.",
         "details": "server/publish-as.ts and server/hooklib/publish-as.mjs; on by default, does nothing with one Claude account."
+      },
+      {
+        "id": "cap.report-issue",
+        "summary": "Can file a bug report as a public GitHub issue through the user's own gh sign-in; the agent is told to show the exact text and get a yes first.",
+        "details": "server/report-issue/. The first calls post nothing and show the text; a separate confirm call posts it. Tokens, emails, hostnames, private repositories and workspace and agent names are redacted first. With separate consent, screenshots are uploaded to a public repository in the user's own account."
       }
     ]
   }

@@ -1,0 +1,49 @@
+{
+  "id": "ainlpably/conversation-trace",
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedBy": "AInlpAbly",
+  "submittedAt": "2026-12-29T10:58:44Z",
+  "artifact": {
+    "remote": "https://github.com/AInlpAbly/paseo-conversation-trace.git",
+    "kind": "git",
+    "commit": "773e9b56f671faaddf3df842e697e8c5a2ee3660"
+  },
+  "repository": {
+    "url": "https://github.com/AInlpAbly/paseo-conversation-trace",
+    "commit": "773e9b56f671faaddf3df842e697e8c5a2ee3660"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7882",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.7882",
+        "label": "Conversation history",
+        "summary": "Caches chat history and sends selected context to agents for branches and merges."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T12:03:30Z",
+  "publishedAt": "2026-12-29T12:03:30Z"
+}

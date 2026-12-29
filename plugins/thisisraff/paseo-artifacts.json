@@ -1,14 +1,14 @@
 {
   "id": "thisisraff/paseo-artifacts",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/thisisraff/paseo-artifacts.git",
-    "commit": "1f848b0fe27e4be2bcf70e3cb6b68592693dd381",
-    "tag": "v0.1.0"
+    "kind": "git",
+    "commit": "75bd1db9424a91524ab35d6bc734b1b15f8830bc",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/thisisraff/paseo-artifacts",
-    "commit": "1f848b0fe27e4be2bcf70e3cb6b68592693dd381"
+    "commit": "75bd1db9424a91524ab35d6bc734b1b15f8830bc"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,12 @@
   ],
   "submittedAt": "2026-12-19T12:46:41Z",
   "submittedBy": "thisisraff",
-  "reviewedAt": "2026-12-23T02:39:12Z",
+  "reviewedAt": "2026-12-29T10:05:28Z",
   "publishedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7867",
     "platforms": [
       "desktop",
       "web",
@@ -28,6 +29,16 @@
       "android"
     ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked the production lockfile and script-disabled install."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.workspace-files",
@@ -43,21 +54,11 @@
         "id": "cap.agent-tools",
         "label": "Agent tools",
         "summary": "Shares submitted briefs and requested artifact content with the chosen agent provider."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6468",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "Installs locked npm dependencies with lifecycle scripts disabled."
-      },
-      {
-        "id": "scope",
-        "summary": "Reads and edits workspace artifacts and stores revisions on the host."
+        "id": "cap.preview-rendering",
+        "label": "Preview rendering",
+        "summary": "Uses a local browser for previews and runs interactive app code in sandboxed frames."
       }
     ]
   }

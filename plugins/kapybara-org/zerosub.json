@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.48.2",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.48.2.tgz",
-    "integrity": "sha512-i6OvNznbClRssSUe7JYxlsuu3RreeJcPBEVeqyD9sVPkSLiBMH6C83zMdBYxXX5m2HEZSTndrL9dXxDRsGuBYQ=="
+    "version": "1.48.4",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.48.4.tgz",
+    "integrity": "sha512-4OwPJxtorVoB17rXoij1oDhMHF21iM2jZM7RLarDQIrkLYgtU++8kjCHvDsYcNM14oS6P47+oWRbi6UaTQucbg=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,73 +16,13 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-29T14:03:00Z",
+  "reviewedAt": "2026-12-29T22:45:02Z",
   "listing": {
     "description": "Use several Claude and ChatGPT accounts in Paseo and switch between them when one reaches its limit.",
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/2.png",
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/3.png"
-    ]
-  },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7911",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the published npm tarball against its SHA-512 hash."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No manifest install or build commands."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.credentials",
-        "label": "Account access",
-        "summary": "Reads provider credentials and manages separate sign-ins, API keys and proxy settings on the daemon host."
-      },
-      {
-        "id": "cap.filesystem",
-        "label": "Account folders",
-        "summary": "Creates linked account folders and cleans up managed copies when accounts are removed or provider folders expire.",
-        "details": "server/homes.ts manages per-provider homes under the ZeroSub data directory."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Provider commands",
-        "summary": "Runs local provider commands for sign-in and logout and can reload agents when switching accounts."
-      },
-      {
-        "id": "cap.network",
-        "label": "Provider requests",
-        "summary": "Checks usage and account information through provider APIs and configured proxies."
-      },
-      {
-        "id": "cap.gateway",
-        "label": "Gateway credentials",
-        "summary": "Supports OpenAI API keys and routes Antigravity requests with credentials to the gateway the user selects."
-      },
-      {
-        "id": "cap.continuation",
-        "label": "Automatic follow-ups",
-        "summary": "With automatic switching and continuation enabled, an optional setting sends a follow-up when subscription capacity returns."
-      },
-      {
-        "id": "cap.quota-checks",
-        "label": "Quota checks",
-        "summary": "Blocks new prompts at configured account limits on hosts that support pre-send hooks."
-      }
     ]
   }
 }

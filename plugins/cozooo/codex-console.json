@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-console-paseo",
-    "version": "1.0.5",
-    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.5.tgz",
-    "integrity": "sha512-oCDHzoWIh/fedQWVQME9Ceb0og9A3RDlcl292EkTasqL3ypxJqSKq1PvA9yDnF/Z93lOwW0ZZpW4fBwI/+3k7g=="
+    "version": "1.0.7",
+    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.7.tgz",
+    "integrity": "sha512-mQtOErBfSdeyg4OnwxkN1drOq9YqkJwWFzUXrkqlcORyfEvFHRGcUjwSrMrPf10E7wckfJKVw4KUE4EutyL2rw=="
   },
   "repository": {
     "url": "https://github.com/CoZooo/codex-console-paseo",
-    "commit": "0330f34b3399476ed62ea841d990d7ff75c18b41"
+    "commit": "fd6a5185a837779d431df2935832b555124072fe"
   },
   "categories": [
     "providers",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-26T16:07:23Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-26T16:08:26Z",
-  "reviewedAt": "2026-12-28T16:04:03Z",
+  "reviewedAt": "2026-12-29T02:04:02Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7721",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7796",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both npm packages against their pinned SHA-512 digests."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required at plugin installation."
+        "summary": "Verified both published tarballs against their npm SHA-512 digests."
       },
       {
         "id": "changes",
-        "summary": "Context and speed displays read local model information and session telemetry under CODEX_HOME."
+        "summary": "Account visibility and fingerprint selection use the configured account data."
       }
     ],
     "capabilities": [

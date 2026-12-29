@@ -1,0 +1,50 @@
+{
+  "id": "spaceparrots/activity-journal",
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedBy": "kevmtt",
+  "submittedAt": "2026-12-29T13:06:32Z",
+  "artifact": {
+    "kind": "npm",
+    "package": "@spaceparrots/paseo-activity-journal",
+    "version": "1.0.0",
+    "resolved": "https://registry.npmjs.org/@spaceparrots/paseo-activity-journal/-/paseo-activity-journal-1.0.0.tgz",
+    "integrity": "sha512-ESlUMZWnomYplK61EDryuUrgXHkSkehksT8IOUzCGANL7sOLfdRZ+LnMTFMm6YHoQd63VZbXWO38R9Je3kgy4A=="
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7900",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-journal",
+        "label": "Local journal",
+        "summary": "Writes monthly logs on the daemon including the first 160 characters of prompts by default."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T14:02:49Z",
+  "publishedAt": "2026-12-29T14:02:49Z",
+  "repository": {
+    "url": "https://github.com/SpaceParrots/paseo-activity-journal"
+  }
+}

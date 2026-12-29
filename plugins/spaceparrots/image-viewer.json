@@ -17,8 +17,58 @@
   "submittedAt": "2026-12-08T08:43:13Z",
   "submittedBy": "kevmtt",
   "publishedAt": "2026-12-14T04:27:42Z",
-  "reviewedAt": "2026-12-29T13:12:37Z",
-  "listing": {
-    "description": "See images in the chat, enlarge them, and keep one open in a side panel while you keep prompting"
+  "reviewedAt": "2026-12-29T16:02:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7915",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Image files",
+        "summary": "Reads image files from the daemon machine, and renames, duplicates or deletes them only when the user picks that from the image menu.",
+        "details": "server/image-files.ts checks extension, size (20 MB) and magic bytes and rejects network paths. server/file-actions.ts copies with COPYFILE_EXCL and never overwrites."
+      },
+      {
+        "id": "cap.plugin-data",
+        "label": "Gallery storage",
+        "summary": "Saves each chat session gallery as a list of file paths in the Paseo home.",
+        "details": "server/gallery-file.ts writes plugin-data/paseo-image-viewer/galleries.json."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts the file manager of the daemon machine to reveal an image when the user asks.",
+        "details": "server/file-actions.ts runs open, xdg-open or explorer.exe through spawn without a shell, on a path that passed the image checks."
+      },
+      {
+        "id": "cap.agent-instructions",
+        "label": "Agent prompt and tools",
+        "summary": "Adds a short paragraph to agent system prompts and two tools, show_image and open_image_panel, when agent tools are enabled.",
+        "details": "index.server.ts and server/agent-tools.ts. Both tools only show an image that passed the same file checks."
+      },
+      {
+        "id": "cap.image-versions",
+        "label": "Image versions",
+        "summary": "Keeps local gallery image copies for comparison."
+      }
+    ]
   }
 }

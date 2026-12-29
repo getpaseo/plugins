@@ -1,0 +1,49 @@
+{
+  "id": "zheli/worktrunk-worktree-location-support",
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedBy": "zheli",
+  "submittedAt": "2026-12-29T15:25:36Z",
+  "repository": {
+    "url": "https://github.com/zheli/agent-skills",
+    "commit": "273e23272a851aa3e1df19f514a75f99c78c7740"
+  },
+  "artifact": {
+    "remote": "https://github.com/zheli/agent-skills.git",
+    "kind": "git",
+    "commit": "273e23272a851aa3e1df19f514a75f99c78c7740",
+    "pluginPath": "plugins/worktrunk-worktree-location-support"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7930",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked locked npm dependencies with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.worktree-placement",
+        "label": "Worktree placement",
+        "summary": "Reads Worktrunk settings and calls Git and GitHub CLI to find existing worktrees."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T16:02:12Z"
+}

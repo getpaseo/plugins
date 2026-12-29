@@ -1,14 +1,14 @@
 {
   "id": "jasonhnd/clear-chat",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "840ddc79036ae079cdef5b03c66425c74c4195b9",
-    "tag": "v0.23.0.1"
+    "kind": "git",
+    "commit": "100ff05b2e46fe3b552395053aca31256d86e068",
+    "tag": "v0.23.0.2"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "840ddc79036ae079cdef5b03c66425c74c4195b9"
+    "commit": "100ff05b2e46fe3b552395053aca31256d86e068"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-29T02:03:45Z",
+  "reviewedAt": "2026-12-29T16:02:06Z",
   "listing": {
     "translations": {
       "zh-CN": {
@@ -83,29 +83,24 @@
     ]
   },
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7782",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7926",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "compatibility",
-        "summary": "Queueing and inline approval controls depend on the connected Paseo host and provider."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Answer history and turn metrics use paged reads of the connected host timeline."
+        "id": "dependencies",
+        "summary": "Checked locked npm dependencies with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -166,6 +161,11 @@
         "label": "Turn statistics",
         "summary": "Reads turn timing and token counts to show reply speed.",
         "details": "Client changes cover first turns, stale readings, image placement and calendar refresh. No new external destination."
+      },
+      {
+        "id": "cap.usage-history",
+        "label": "Usage history",
+        "summary": "Reads local provider usage records to show token counts and speed."
       }
     ]
   }

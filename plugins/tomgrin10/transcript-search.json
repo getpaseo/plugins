@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transcript-search",
-    "version": "1.2.1",
-    "resolved": "https://registry.npmjs.org/paseo-transcript-search/-/paseo-transcript-search-1.2.1.tgz",
-    "integrity": "sha512-VN7r8gBgm5ZM/evoZhAFAQoztYySLkeZi1t1JH5xUWtYI2Z6aC+I4GxP7jfJh/TtYhKFiefIEkiAyhHkuZn7hA=="
+    "version": "1.2.2",
+    "resolved": "https://registry.npmjs.org/paseo-transcript-search/-/paseo-transcript-search-1.2.2.tgz",
+    "integrity": "sha512-W5q4kOgeBfXS+8HYColJAbhAEWj87F2oknSRHD+N6VowWhwUXulek//WCkTuVYzGjY8W1WZm/iKP62V1HBjFfg=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transcript-search",
-    "commit": "cb6a5ac112e080d971ff0bca4a9ec2a8d4c6a088"
+    "commit": "318311cc1932a39b0d057a9e3346cd8c8b5e91e3"
   },
   "categories": [
     "utils"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-28T20:54:16Z",
+  "reviewedAt": "2026-12-29T08:26:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7767",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7855",
     "notes": [],
     "passed": [
       {
@@ -34,8 +34,8 @@
       },
       {
         "id": "changes",
-        "summary": "1.2.1 lists sessions through the Paseo daemon instead of its files, and adds a local daemon connection and a read of one Codex setting.",
-        "details": "New server/daemon.ts and client/history-load-state.ts. The rest keeps the search index when a listing fails or is empty, refreshes the index for new messages, avoids full OpenCode scans when listing, and shows results per host as they arrive. No new dependencies, install scripts, subprocesses or remote destinations."
+        "summary": "1.2.2 says when chats without a project could not be listed, instead of reporting them as gone. Access is unchanged.",
+        "details": "Nine changed files, none added or removed. A listing made without the plugin's own daemon connection now carries the reason, which the search screen and the agent tools show, and a lookup by ID in it fails instead of answering that the session does not exist. server/daemon.ts also reads the capability list of the host's installed Paseo protocol package. No new dependencies, install scripts, subprocesses or remote destinations."
       }
     ],
     "capabilities": [
@@ -55,7 +55,7 @@
         "id": "cap.daemon",
         "label": "Local daemon connection",
         "summary": "Opens its own owner-level connection to the Paseo daemon on the same host for each listing, and uses it only to list sessions, workspaces and projects.",
-        "details": "server/daemon.ts loads the client from the host's installed Paseo server package, connects to the daemon's local owner endpoint with the projectless_workspaces capability so chats without a project are included, and closes the connection after the listing. If it cannot connect, it lists through the client Paseo gives the plugin."
+        "details": "server/daemon.ts loads the client from the host's installed Paseo server package, connects to the daemon's local owner endpoint with the projectless_workspaces capability so chats without a project are included, and closes the connection after the listing. If it cannot connect, it lists through the client Paseo gives the plugin and marks the list incomplete."
       },
       {
         "id": "cap.agent-tools",

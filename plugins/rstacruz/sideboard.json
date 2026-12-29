@@ -10,14 +10,14 @@
   ],
   "repository": {
     "url": "https://github.com/rstacruz/paseo-plugin-sideboard",
-    "commit": "6515e8fbf6882babdbe4a89e59d139fd9368ebe9"
+    "commit": "d8facfe6e51dac49632f4774bedd2ee7ed4c14ae"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/rstacruz/paseo-plugin-sideboard.git",
-    "commit": "6515e8fbf6882babdbe4a89e59d139fd9368ebe9"
+    "commit": "d8facfe6e51dac49632f4774bedd2ee7ed4c14ae"
   },
-  "reviewedAt": "2026-12-27T06:02:41Z",
+  "reviewedAt": "2026-12-29T04:03:03Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -36,6 +36,10 @@
       {
         "id": "installation",
         "summary": "No build or dependency installation is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Opening a bookmark reuses a matching workspace or creates a background workspace."
       }
     ],
     "capabilities": [
@@ -53,8 +57,13 @@
         "id": "cap.subprocesses",
         "label": "Ticket lookups",
         "summary": "Runs authenticated gh and linear commands to retrieve titles and status for linked items."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace access",
+        "summary": "Opening a bookmark reuses a matching workspace or creates a background workspace."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7523"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7803"
   }
 }

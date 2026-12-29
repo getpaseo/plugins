@@ -1,14 +1,14 @@
 {
   "id": "jasprw/native-polish",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/JasprW/paseo-native-polish.git",
-    "commit": "da8b52a35d338471108463f1da5f28da8232c8a2",
-    "tag": "v0.4.16"
+    "kind": "git",
+    "commit": "aa714fb55c07108a4ddb5fb8145399eea167c4ea",
+    "tag": "v0.5.4"
   },
   "repository": {
     "url": "https://github.com/JasprW/paseo-native-polish",
-    "commit": "da8b52a35d338471108463f1da5f28da8232c8a2"
+    "commit": "aa714fb55c07108a4ddb5fb8145399eea167c4ea"
   },
   "categories": [
     "workspaces",
@@ -23,5 +23,32 @@
       "https://raw.githubusercontent.com/JasprW/paseo-native-polish/da8b52a35d338471108463f1da5f28da8232c8a2/docs/media/settings.png"
     ]
   },
-  "publishedAt": "2026-10-12T17:04:01Z"
+  "publishedAt": "2026-10-12T17:04:01Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7857",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is requested by the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.interface-access",
+        "label": "Interface access",
+        "summary": "Observes chat and navigation elements to animate replies and transitions."
+      }
+    ]
+  }
 }

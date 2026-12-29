@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@supermomonga/paseo-harness-provider",
-    "version": "0.5.3",
-    "resolved": "https://registry.npmjs.org/@supermomonga/paseo-harness-provider/-/paseo-harness-provider-0.5.3.tgz",
-    "integrity": "sha512-s4CfoyZYTIrM12/p7LPCVNKBJ0YkURAcdT2SnVX58qbfpVmE9owjW90GJynkRZJub4k/G5P2oH6EYadSULGjoQ=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/@supermomonga/paseo-harness-provider/-/paseo-harness-provider-0.6.0.tgz",
+    "integrity": "sha512-iv8soTHSHqMrlWtnNy7q2he3pIJnX5mFj0WRuTpg2Igdsz41GnwodBEjRbp4zWDI7B5Z8Izm4DBUOriQd9brlw=="
   },
   "repository": {
     "url": "https://github.com/supermomonga/paseo-harness/tree/HEAD/packages/provider",
-    "commit": "de5b4b72fc159c2c4c1dd87b586ba9ee6ff51afc"
+    "commit": "1889c027c7fe9b51f24f920c77a6a70337187d2d"
   },
   "categories": [
     "providers"
@@ -17,30 +17,31 @@
   "submittedAt": "2026-12-15T14:33:14Z",
   "submittedBy": "supermomonga",
   "publishedAt": "2026-12-15T20:26:26Z",
-  "reviewedAt": "2026-12-28T16:04:09Z",
+  "reviewedAt": "2026-12-29T02:04:05Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7725",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7798",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "runtime",
+        "summary": "The embedded provider bundles and native runtime dependencies received a partial static review."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both npm packages against their pinned SHA-512 digests."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The managed runtime uses a separate pinned dependency lock."
+        "summary": "Verified both published tarballs against their npm SHA-512 digests."
       },
       {
         "id": "changes",
-        "summary": "RouterPlus Pass adds a provider route and displays plan allowances without claiming to measure usage."
+        "summary": "The managed runtime installer verifies Node and uses npm ci with a bundled dependency lock."
       }
     ],
     "capabilities": [

@@ -1,0 +1,49 @@
+{
+  "id": "lawzava/skill-launcher",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lawzava/paseo-plugins.git",
+    "commit": "b242ba37cbb17b0d94a032355829009262855f23",
+    "pluginPath": "plugins/skill-launcher"
+  },
+  "repository": {
+    "url": "https://github.com/lawzava/paseo-plugins",
+    "commit": "b242ba37cbb17b0d94a032355829009262855f23"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-29T19:46:10Z",
+  "submittedBy": "lawzava",
+  "publishedAt": "2026-12-29T20:03:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is requested."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.skill-launcher",
+        "label": "Agent prompts",
+        "summary": "Sends shared prompts on click and can scan Claude transcripts across local projects for skill counts when enabled."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7971"
+  },
+  "reviewedAt": "2026-12-29T20:03:14Z"
+}

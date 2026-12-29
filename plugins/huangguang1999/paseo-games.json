@@ -9,16 +9,16 @@
   "artifact": {
     "remote": "https://github.com/huangguang1999/paseo-games.git",
     "kind": "git",
-    "commit": "1d9f7a87dd68a5f6c334db5325958e3a86a15196"
+    "commit": "18cdc4ac95632f48734f7be5e53bdbdafd658b7a"
   },
   "repository": {
     "url": "https://github.com/huangguang1999/paseo-games",
-    "commit": "1d9f7a87dd68a5f6c334db5325958e3a86a15196"
+    "commit": "18cdc4ac95632f48734f7be5e53bdbdafd658b7a"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7864",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7887",
     "platforms": [
       "desktop",
       "web",
@@ -29,11 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git pin and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation is requested by the manifest."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -54,6 +54,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-29T10:05:25Z",
+  "reviewedAt": "2026-12-29T12:03:31Z",
   "publishedAt": "2026-12-28T18:04:03Z"
 }

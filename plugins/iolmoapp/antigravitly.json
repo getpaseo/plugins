@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/antigravitly.git",
-    "commit": "53c0be0d90139707987dcf691da48ad5f860ec9c",
-    "tag": "v1.0.17"
+    "commit": "e7abce385840a64147216f1906d738c1aac96943",
+    "tag": "v1.0.18"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/antigravitly",
-    "commit": "53c0be0d90139707987dcf691da48ad5f860ec9c"
+    "commit": "e7abce385840a64147216f1906d738c1aac96943"
   },
   "categories": [
     "providers",
@@ -59,7 +59,7 @@
         "summary": "Wraps the host React renderer to update Antigravity usage displays and caches the CLI account email locally."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7771",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7773",
     "passed": [
       {
         "id": "integrity",
@@ -67,10 +67,10 @@
       },
       {
         "id": "changes",
-        "summary": "Keeps the standard Usage button in the sidebar while preserving the account details in the modal."
+        "summary": "The sidebar update remounts the Usage control without changing account access."
       }
     ]
   },
   "publishedAt": "2026-12-24T00:06:35Z",
-  "reviewedAt": "2026-12-28T22:02:51Z"
+  "reviewedAt": "2026-12-29T00:02:16Z"
 }

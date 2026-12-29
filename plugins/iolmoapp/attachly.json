@@ -1,14 +1,14 @@
 {
   "id": "iolmoapp/attachly",
   "artifact": {
-    "remote": "https://github.com/iolmoapp/attachly.git",
     "kind": "git",
-    "commit": "a00fce7fe74e34dc168a9f7c08379ed5712db4d6",
-    "tag": "v1.2.13"
+    "remote": "https://github.com/iolmoapp/attachly.git",
+    "commit": "c43888f65e67c62d8139158866936799a0dc7949",
+    "tag": "v1.2.16"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "a00fce7fe74e34dc168a9f7c08379ed5712db4d6"
+    "commit": "c43888f65e67c62d8139158866936799a0dc7949"
   },
   "categories": [
     "utils",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-29T12:03:26Z",
+  "reviewedAt": "2026-12-29T22:02:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7874",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7977",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
         "id": "dependencies",
@@ -69,6 +69,11 @@
         "id": "cap.drag-drop",
         "label": "Drag and drop",
         "summary": "Dragged paths and Paseo tab IDs become composer references without uploading file contents through the new drop handler."
+      },
+      {
+        "id": "cap.attachly",
+        "label": "Attachment editing",
+        "summary": "Reads draft attachments and maps file mentions to inline pills in the native editor."
       }
     ]
   }

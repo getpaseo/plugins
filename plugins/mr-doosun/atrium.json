@@ -3,11 +3,11 @@
   "artifact": {
     "remote": "https://github.com/Mr-DooSun/atrium.git",
     "kind": "git",
-    "commit": "37ddc253818da65f9b75a1eca180849d6d6ae549"
+    "commit": "4761652c909be36c345c44d6d2ac622b276567e7"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "37ddc253818da65f9b75a1eca180849d6d6ae549"
+    "commit": "4761652c909be36c345c44d6d2ac622b276567e7"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-29T14:02:45Z",
+  "reviewedAt": "2026-12-29T18:05:46Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7898",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7946",
     "platforms": [
       "desktop",
       "web",
@@ -74,7 +74,7 @@
       {
         "id": "cap.row-preferences",
         "label": "Sidebar preferences",
-        "summary": "Stores folded and manually opened row keys in browser or desktop local storage."
+        "summary": "Stores row preferences locally and records when projects were hidden in the daemon’s project-order.json."
       },
       {
         "id": "cap.teams",

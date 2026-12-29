@@ -5,21 +5,21 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Tomblarom/paseo-agent-vault.git",
-    "commit": "35d2b7dfc64aaa304469bd343cbdbe10e5bfeb62",
-    "tag": "v0.2.2"
+    "commit": "764ea159cdbd1371ff4777e473374bdfee0bc62d",
+    "tag": "v0.2.3"
   },
   "repository": {
     "url": "https://github.com/Tomblarom/paseo-agent-vault",
-    "commit": "35d2b7dfc64aaa304469bd343cbdbe10e5bfeb62"
+    "commit": "764ea159cdbd1371ff4777e473374bdfee0bc62d"
   },
   "categories": [
     "workspaces"
   ],
-  "reviewedAt": "2026-12-27T04:02:28Z",
+  "reviewedAt": "2026-12-29T20:03:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7508",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7960",
     "platforms": [
       "desktop",
       "web",

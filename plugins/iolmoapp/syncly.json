@@ -1,0 +1,21 @@
+{
+  "id": "iolmoapp/syncly",
+  "submittedBy": "iolmoapp",
+  "submittedAt": "2026-12-28T22:44:46Z",
+  "publishedAt": "2026-12-29T00:02:17Z",
+  "categories": [
+    "daemon-management",
+    "extras",
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/syncly.git",
+    "commit": "f10278075cf2a083bdb76087d5544e9f9b7a53c3",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/syncly",
+    "commit": "f10278075cf2a083bdb76087d5544e9f9b7a53c3"
+  }
+}

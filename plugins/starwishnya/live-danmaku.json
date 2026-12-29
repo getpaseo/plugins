@@ -21,7 +21,9 @@
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/7865",
     "platforms": [
       "desktop",
-      "web"
+      "web",
+      "ios",
+      "android"
     ],
     "notes": [],
     "passed": [
@@ -42,6 +44,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-29T10:05:05Z",
+  "reviewedAt": "2026-12-29T10:06:03Z",
   "publishedAt": "2026-12-29T10:05:05Z"
 }

@@ -19,13 +19,15 @@
   "publishedAt": "2026-11-20T10:06:47Z",
   "reviewedAt": "2026-12-29T14:03:01Z",
   "review": {
-    "status": "passed",
-    "score": 4,
+    "status": "passed_with_notes",
+    "score": 3,
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/7912",
     "platforms": [
       "desktop"
     ],
-    "notes": [],
+    "notes": [
+      "Reviewed launcher and service changes, but only sampled the bundled runtime dependencies."
+    ],
     "passed": [
       {
         "id": "integrity",

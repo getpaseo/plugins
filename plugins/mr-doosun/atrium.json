@@ -1,14 +1,13 @@
 {
   "id": "mr-doosun/atrium",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "13edefefc2d71d84e62a5478ac11764e2c360184",
-    "tag": "v0.53.0"
+    "kind": "git",
+    "commit": "37ddc253818da65f9b75a1eca180849d6d6ae549"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "13edefefc2d71d84e62a5478ac11764e2c360184"
+    "commit": "37ddc253818da65f9b75a1eca180849d6d6ae549"
   },
   "categories": [
     "sidebar",
@@ -19,11 +18,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-28T06:02:56Z",
+  "reviewedAt": "2026-12-29T14:02:45Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7644",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7898",
     "platforms": [
       "desktop",
       "web",
@@ -37,8 +36,8 @@
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Cleanup checks folder identity and activity again after moving candidates aside."
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -130,6 +129,11 @@
         "id": "cap.cleanup",
         "label": "Automatic cleanup",
         "summary": "Checks process environments and local package caches before deleting idle reproducible dependencies and caches in team temporary folders."
+      },
+      {
+        "id": "cap.build-cleanup",
+        "label": "Build cleanup",
+        "summary": "Automatically removes large idle Cargo target folders in managed workspaces."
       }
     ]
   }

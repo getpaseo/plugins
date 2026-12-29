@@ -1,0 +1,15 @@
+{
+  "issue": 7937,
+  "title": "Tuist Sandboxes",
+  "submittedBy": "pepicrft",
+  "source": {
+    "kind": "npm",
+    "package": "@tuist/paseo-sandbox",
+    "version": "0.1.0"
+  },
+  "categories": [
+    "daemon-management",
+    "workspaces",
+    "sidebar"
+  ]
+}

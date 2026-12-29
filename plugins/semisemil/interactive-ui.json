@@ -9,17 +9,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "a8bac190ff58331498b0598a3a6c9264607e7d20",
+    "commit": "de90195b279d9f85918962094dbaf29eaaa5a36c",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "a8bac190ff58331498b0598a3a6c9264607e7d20"
+    "commit": "de90195b279d9f85918962094dbaf29eaaa5a36c"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7601",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7788",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
       },
       {
-        "id": "dependencies",
-        "summary": "npm ci uses the npm registry lock with integrity hashes, omits dev dependencies and disables lifecycle scripts."
+        "id": "changes",
+        "summary": "The build embeds the locked Pele renderer locally for interactive diagrams."
       }
     ],
     "capabilities": [
@@ -74,6 +74,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-27T18:03:04Z",
+  "reviewedAt": "2026-12-29T02:03:52Z",
   "publishedAt": "2026-12-12T08:14:45Z"
 }

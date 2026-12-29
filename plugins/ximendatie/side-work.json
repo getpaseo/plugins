@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ximendatie/paseo-side-work.git",
-    "commit": "691916c29c1b911dbcb412b495f92c167abee145"
+    "commit": "c3ecbefe7d4d84bf894385c62c7077434cfc701a"
   },
   "repository": {
     "url": "https://github.com/ximendatie/paseo-side-work",
-    "commit": "691916c29c1b911dbcb412b495f92c167abee145"
+    "commit": "c3ecbefe7d4d84bf894385c62c7077434cfc701a"
   },
   "categories": [
     "orchestration",
@@ -33,7 +33,7 @@
         "summary": "Shares excerpts from chats, files or terminals with the chosen agent."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7652",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7806",
     "passed": [
       {
         "id": "integrity",
@@ -41,15 +41,9 @@
       },
       {
         "id": "changes",
-        "summary": "Checked excerpt collection and local session copying."
+        "summary": "The icon, screenshot declarations and listing metadata changed without runtime changes."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T08:04:02Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/ximendatie/paseo-side-work/691916c29c1b911dbcb412b495f92c167abee145/assets/collection-panel.png",
-      "https://raw.githubusercontent.com/ximendatie/paseo-side-work/691916c29c1b911dbcb412b495f92c167abee145/assets/selection-toolbar.png"
-    ]
-  }
+  "reviewedAt": "2026-12-29T04:03:40Z"
 }

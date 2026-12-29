@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "e7af0a2463e0d6548db134cb3f449c7826c3a6ad"
+    "commit": "def86bcc1e88cae159a50e2f48c3ab14b112aaf5"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "e7af0a2463e0d6548db134cb3f449c7826c3a6ad"
+    "commit": "def86bcc1e88cae159a50e2f48c3ab14b112aaf5"
   },
   "categories": [
     "sidebar",
@@ -16,27 +16,26 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-29T12:03:28Z",
+  "reviewedAt": "2026-12-29T14:02:40Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7879",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7893",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "room-cleanup",
-        "summary": "Cleanup still runs if saving its retry queue fails, so a failed operation may need manual cleanup."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and compared both revisions."
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked locked npm dependencies with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -108,6 +107,11 @@
         "id": "cap.suggest",
         "label": "Suggested replies",
         "summary": "After setup, sends excerpts of bot replies to the selected chat service."
+      },
+      {
+        "id": "cap.group-relay",
+        "label": "Group relay",
+        "summary": "Forwards bot messages between agents with a configurable depth limit that users can disable."
       }
     ]
   }

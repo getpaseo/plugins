@@ -1,0 +1,48 @@
+{
+  "id": "wlrudxo/next-move-suggestion",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "wlrudxo",
+  "submittedAt": "2026-12-29T08:25:52Z",
+  "artifact": {
+    "remote": "https://github.com/wlrudxo/paseo-next-move-suggestion.git",
+    "kind": "git",
+    "commit": "a4f53fbd29053d7ff422fe3453fceed4c75bc943"
+  },
+  "repository": {
+    "url": "https://github.com/wlrudxo/paseo-next-move-suggestion",
+    "commit": "a4f53fbd29053d7ff422fe3453fceed4c75bc943"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7854",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is requested by the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.codex-cli",
+        "label": "Codex CLI",
+        "summary": "Sends recent chat turns and selected reference files to your model through a read-only Codex session when suggestions are enabled."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T10:05:00Z",
+  "publishedAt": "2026-12-29T10:05:00Z"
+}

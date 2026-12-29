@@ -11,22 +11,35 @@
   "submittedAt": "2026-12-23T06:16:48Z",
   "publishedAt": "2026-12-23T08:03:44Z",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/lingtong752/paseo-prism.git",
-    "commit": "0238ad48a352ae5a37acf12770e58efdcd954838",
-    "tag": "v1.3.0"
+    "kind": "git",
+    "commit": "8c4c984718852e0c3d774344249648c921d50017"
   },
   "repository": {
     "url": "https://github.com/lingtong752/paseo-prism",
-    "commit": "0238ad48a352ae5a37acf12770e58efdcd954838"
+    "commit": "8c4c984718852e0c3d774344249648c921d50017"
   },
-  "reviewedAt": "2026-12-29T02:03:54Z",
+  "reviewedAt": "2026-12-29T14:02:50Z",
   "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7902",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
     ],
     "capabilities": [
       {
@@ -49,20 +62,11 @@
         "id": "cap.permissions",
         "label": "Permission requests",
         "summary": "Lets you approve or deny pending agent requests from the board."
-      }
-    ],
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7789",
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
       },
       {
-        "id": "changes",
-        "summary": "The board sends approval decisions with workspace, agent and request identifiers."
+        "id": "cap.repository-access",
+        "label": "Repository access",
+        "summary": "Runs local Git commands to show changes in nested repositories."
       }
     ]
   }

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-groupdock",
-    "version": "0.6.1",
-    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.6.1.tgz",
-    "integrity": "sha512-vizszPerS7psuEmC/W2WxWTPkVh+7z8O39CQxly83Y+4yVHY853AV7xznp8+6brmFZnC/iz6qGKDZVuE3+D2UQ=="
+    "version": "0.9.0",
+    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.9.0.tgz",
+    "integrity": "sha512-sovjYv8lPE6AGH7yfdgYtgQkTC6eYZElg+eCRUlkYoTpf6Xf+i90dGR0PfFtRK3Ptpneby4wMjShOSoXCv80hg=="
   },
   "repository": {
     "url": "https://github.com/akikuno/paseo-groupdock",
-    "commit": "34fca78dba901eff2a7219b9545141fc9a97d06e"
+    "commit": "5573e7bbc8995d1d6b48a956e7bfcabfc3932c11"
   },
   "categories": [
     "sidebar"
@@ -17,44 +17,5 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-27T12:03:16Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Both published packages match their pinned SHA-512 digests."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The reviewed behavior is visible in readable source."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.filesystem",
-        "label": "Host folders",
-        "summary": "Lists directories, reads project icons and creates folders you name on the host."
-      },
-      {
-        "id": "cap.workspaces",
-        "label": "Workspace actions",
-        "summary": "Lets you pin and label workspaces, organize projects, and create or archive workspaces."
-      },
-      {
-        "id": "cap.schedules",
-        "label": "Scheduled tasks",
-        "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7561"
-  }
+  "reviewedAt": "2026-12-29T01:12:08Z"
 }

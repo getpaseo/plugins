@@ -2,6 +2,7 @@
   "id": "fiyen/stream-player",
   "categories": [
     "workspaces",
+    "sidebar",
     "utils"
   ],
   "submittedBy": "fiyen",
@@ -10,18 +11,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fiyen/paseo-stream-player.git",
-    "commit": "d856f227799b50f530194c71271abd628852c7cc",
-    "tag": "v1.0.0"
+    "commit": "f0cb450f045e3860b5077b12f724444d9dad8b08",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/fiyen/paseo-stream-player",
-    "commit": "d856f227799b50f530194c71271abd628852c7cc"
+    "commit": "f0cb450f045e3860b5077b12f724444d9dad8b08"
   },
-  "reviewedAt": "2026-12-27T16:03:04Z",
+  "reviewedAt": "2026-12-29T06:03:44Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7592",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7823",
     "platforms": [
       "desktop",
       "web",
@@ -37,6 +38,10 @@
       {
         "id": "dependencies",
         "summary": "No install or build step."
+      },
+      {
+        "id": "changes",
+        "summary": "The library scans a selected workspace for media, skips symlinks and checks playback paths against the workspace root."
       }
     ],
     "capabilities": [
@@ -45,6 +50,11 @@
         "label": "Media playback",
         "summary": "Runs FFmpeg and ffprobe on selected files and caches fragments on the host.",
         "details": "server/probe.ts resolves workspace paths. Optional Tailscale Serve proxies a token-protected loopback listener. Session links grant original file access. Optional chat detection reads assistant replies."
+      },
+      {
+        "id": "cap.files",
+        "label": "Media library",
+        "summary": "Lists workspaces and scans the selected one for media, reading up to 1 KiB to identify transport streams."
       }
     ]
   }

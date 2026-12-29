@@ -1,0 +1,15 @@
+{
+  "issue": 7929,
+  "title": "Worktrunk Worktree Location Support",
+  "submittedBy": "zheli",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/zheli/agent-skills",
+    "ref": "main",
+    "pluginPath": "plugins/worktrunk-worktree-location-support"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ]
+}

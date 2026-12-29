@@ -9,11 +9,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/huangguang1999/paseo-games.git",
-    "commit": "d2182c664d2e91a9fdf7a553eef6228c74613152"
+    "commit": "9da2005adfc046fdc191534ca2913bebb55c4d47"
   },
   "repository": {
     "url": "https://github.com/huangguang1999/paseo-games",
-    "commit": "d2182c664d2e91a9fdf7a553eef6228c74613152"
+    "commit": "9da2005adfc046fdc191534ca2913bebb55c4d47"
   },
   "review": {
     "status": "passed",
@@ -36,14 +36,14 @@
       },
       {
         "id": "changes",
-        "summary": "The farm reads host activity and chat timelines, stores daily totals locally and uses the host daemon to mark agents read."
+        "summary": "The farm displays task lists, failed tools, queued messages and reply previews from agent timelines."
       }
     ],
     "capabilities": [
       {
         "id": "cap.activity",
         "label": "Workspace activity",
-        "summary": "Reads connected hosts, workspace changes and agent timelines to draw farms and display replies."
+        "summary": "Reads connected hosts, workspace changes, tasks, queued messages, tool failures and replies for the farm display."
       },
       {
         "id": "cap.storage",
@@ -56,8 +56,8 @@
         "summary": "Lets you mark agents read and archive workspaces from the harvest desk."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7739"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7821"
   },
-  "reviewedAt": "2026-12-28T18:04:03Z",
+  "reviewedAt": "2026-12-29T06:03:43Z",
   "publishedAt": "2026-12-28T18:04:03Z"
 }

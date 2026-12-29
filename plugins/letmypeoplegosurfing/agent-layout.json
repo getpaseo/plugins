@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-agent-layout.git",
-    "commit": "e85c379ab110d89c4445d5f35d1f5c23221e13bd"
+    "commit": "89f110c0682c0db9c2d0e2c0c830df9123ceb2b2"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-agent-layout",
-    "commit": "e85c379ab110d89c4445d5f35d1f5c23221e13bd"
+    "commit": "89f110c0682c0db9c2d0e2c0c830df9123ceb2b2"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7303",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7818",
     "platforms": [
       "desktop",
       "web"
@@ -34,7 +34,7 @@
       },
       {
         "id": "changes",
-        "summary": "Only the English and Korean overviews changed."
+        "summary": "New file tabs prefer a document pane and use window orientation to choose a split."
       }
     ],
     "capabilities": [
@@ -45,6 +45,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-25T16:02:57Z",
+  "reviewedAt": "2026-12-29T06:03:40Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

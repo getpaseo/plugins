@@ -1,14 +1,14 @@
 {
   "id": "iolmoapp/attachly",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/iolmoapp/attachly.git",
-    "commit": "204f67bea03d141a73859e924cdc7279f6bf43c0",
-    "tag": "v1.2.11"
+    "kind": "git",
+    "commit": "a00fce7fe74e34dc168a9f7c08379ed5712db4d6",
+    "tag": "v1.2.13"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/attachly",
-    "commit": "204f67bea03d141a73859e924cdc7279f6bf43c0"
+    "commit": "a00fce7fe74e34dc168a9f7c08379ed5712db4d6"
   },
   "categories": [
     "utils",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-16T11:49:57Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-16T11:49:57Z",
-  "reviewedAt": "2026-12-29T02:03:43Z",
+  "reviewedAt": "2026-12-29T12:03:26Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7780",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7874",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
+        "summary": "Verified the Git pin and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Composer changes handle file drops, quoted selections and attachment pills in the Paseo client."
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [

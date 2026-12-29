@@ -17,5 +17,49 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-29T01:12:08Z"
+  "reviewedAt": "2026-12-29T02:03:58Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both published tarballs against their npm SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "File previews check the file type and size before reading local content."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Host folders",
+        "summary": "Reads local files and folders you open from chat links and creates folders you name on the host."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Lets you pin and label workspaces, organize projects, and create or archive workspaces."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Scheduled tasks",
+        "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
+      },
+      {
+        "id": "cap.history",
+        "label": "Activity history",
+        "summary": "Reads local Paseo activity data and opens chat search through Chat Finder when available."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7793"
+  }
 }

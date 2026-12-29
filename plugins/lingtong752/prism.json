@@ -13,14 +13,14 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lingtong752/paseo-prism.git",
-    "commit": "3f835362cb4c2bd8df210a493fe84a9b109ab21c",
-    "tag": "v1.2.0"
+    "commit": "0238ad48a352ae5a37acf12770e58efdcd954838",
+    "tag": "v1.3.0"
   },
   "repository": {
     "url": "https://github.com/lingtong752/paseo-prism",
-    "commit": "3f835362cb4c2bd8df210a493fe84a9b109ab21c"
+    "commit": "0238ad48a352ae5a37acf12770e58efdcd954838"
   },
-  "reviewedAt": "2026-12-28T06:03:04Z",
+  "reviewedAt": "2026-12-29T02:03:54Z",
   "review": {
     "platforms": [
       "desktop",
@@ -44,20 +44,25 @@
         "id": "cap.clipboard",
         "label": "Clipboard",
         "summary": "Copies visual card source when requested."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Permission requests",
+        "summary": "Lets you approve or deny pending agent requests from the board."
       }
     ],
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7648",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7789",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
       },
       {
         "id": "changes",
-        "summary": "The chat formatting changes require no dependency installation."
+        "summary": "The board sends approval decisions with workspace, agent and request identifiers."
       }
     ]
   }

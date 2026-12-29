@@ -1,0 +1,25 @@
+{
+  "id": "tuist/tuist-sandbox",
+  "submittedBy": "pepicrft",
+  "categories": [
+    "daemon-management",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-29T16:35:54Z",
+  "publishedAt": "2026-12-29T18:03:17Z",
+  "artifact": {
+    "kind": "npm",
+    "package": "@tuist/paseo-sandbox",
+    "version": "0.1.0",
+    "integrity": "sha512-DpQ5bErWk0VGG0V70O9xzzGQpEyGE3mFQ3/UCPlxwFt6tD0Wi8JoONEDuXUBp2S83M0FUxMoGVLm/afFelmK8w==",
+    "resolved": "https://registry.npmjs.org/@tuist/paseo-sandbox/-/paseo-sandbox-0.1.0.tgz"
+  },
+  "repository": {
+    "url": "https://github.com/tuist/tuist",
+    "commit": "35f28c7a4706a815688eb11c1dc74044b1b4242a"
+  },
+  "listing": {
+    "description": "Create and manage remote Linux and macOS workspaces with Tuist Sandboxes."
+  }
+}

@@ -1,13 +1,13 @@
 {
   "id": "z-xiaoxu/paseo-host-monitor",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/z-xiaoxu/paseo-host-monitor.git",
-    "commit": "22048dfee05bdbf52bcae6e13e5a532f113eb47f"
+    "kind": "git",
+    "commit": "04d97c8be15638ac98e8b74773040b9f6163695b"
   },
   "repository": {
     "url": "https://github.com/z-xiaoxu/paseo-host-monitor",
-    "commit": "22048dfee05bdbf52bcae6e13e5a532f113eb47f"
+    "commit": "04d97c8be15638ac98e8b74773040b9f6163695b"
   },
   "categories": [
     "sidebar",
@@ -20,20 +20,13 @@
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7869",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Host monitoring",
-        "summary": "Runs a Python probe locally and over SSH on configured hosts and stores resource and process history locally."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6911",
     "notes": [],
     "passed": [
       {
@@ -41,8 +34,15 @@
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "installation",
-        "summary": "No plugin build command is declared."
+        "id": "dependencies",
+        "summary": "No dependency installation is requested by the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Host monitoring",
+        "summary": "Runs a Python probe locally and over SSH on configured hosts and stores resource and process history locally."
       }
     ]
   }

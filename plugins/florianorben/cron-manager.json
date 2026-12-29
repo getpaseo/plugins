@@ -42,8 +42,14 @@
         "id": "cap.scheduled-agents",
         "label": "Scheduled agents",
         "summary": "Starts agents with scheduled prompts and cleans up their sessions using the daemon API and local session files."
+      },
+      {
+        "id": "cap.local-connection",
+        "label": "Local access",
+        "summary": "Uses the local daemon credential when needed and runs Codex to delete completed run sessions."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T16:02:12Z"
+  "reviewedAt": "2026-12-29T16:02:12Z",
+  "publishedAt": "2026-12-29T16:02:12Z"
 }

@@ -1,0 +1,48 @@
+{
+  "id": "peter1466/ai-office",
+  "submittedBy": "Peter1466",
+  "submittedAt": "2026-12-29T20:33:42Z",
+  "publishedAt": "2026-12-29T22:02:43Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Peter1466/ai-office.git",
+    "commit": "7baf8dfbba3183e4fc77a7d9c864ee152c20dafa",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/Peter1466/ai-office",
+    "commit": "7baf8dfbba3183e4fc77a7d9c864ee152c20dafa"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "reviewedAt": "2026-12-29T22:02:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7981",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ai-office",
+        "label": "Session monitoring",
+        "summary": "Reads local Claude and Paseo logs, caches activity, runs ps and authenticated gh pr view, and checks GitHub for updates."
+      }
+    ]
+  }
+}

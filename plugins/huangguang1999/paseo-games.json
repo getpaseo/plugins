@@ -7,17 +7,18 @@
   "submittedBy": "huangguang1999",
   "submittedAt": "2026-12-28T16:40:11Z",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/huangguang1999/paseo-games.git",
-    "commit": "9da2005adfc046fdc191534ca2913bebb55c4d47"
+    "kind": "git",
+    "commit": "1d9f7a87dd68a5f6c334db5325958e3a86a15196"
   },
   "repository": {
     "url": "https://github.com/huangguang1999/paseo-games",
-    "commit": "9da2005adfc046fdc191534ca2913bebb55c4d47"
+    "commit": "1d9f7a87dd68a5f6c334db5325958e3a86a15196"
   },
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7864",
     "platforms": [
       "desktop",
       "web",
@@ -28,15 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and client and server entry points."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No installation scripts or dependency build are required."
-      },
-      {
-        "id": "changes",
-        "summary": "The farm displays task lists, failed tools, queued messages and reply previews from agent timelines."
+        "summary": "No dependency installation is requested by the manifest."
       }
     ],
     "capabilities": [
@@ -55,8 +52,7 @@
         "label": "Workspace actions",
         "summary": "Lets you mark agents read and archive workspaces from the harvest desk."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7821"
+    ]
   },
   "reviewedAt": "2026-12-29T06:03:43Z",
   "publishedAt": "2026-12-28T18:04:03Z"

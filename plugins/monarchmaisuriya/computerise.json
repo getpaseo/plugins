@@ -16,11 +16,11 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-27T18:04:00Z",
+  "reviewedAt": "2026-12-29T20:03:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7604",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7953",
     "platforms": [
       "desktop"
     ],
@@ -40,7 +40,7 @@
         "id": "cap.desktop-control",
         "label": "Desktop control",
         "summary": "Agents can read and control the Mac, including clicking menu items without confirmation in Automatic mode.",
-        "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls."
+        "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls. While the screen is held, osascript polls Escape key state for a double press and the plugin checks recent input before foreground actions."
       },
       {
         "id": "cap.screen-data",

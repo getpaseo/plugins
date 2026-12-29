@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lthieu96/paseo-chat-polish.git",
-    "commit": "9050dc726c6383cf3c4d6a626e4e58b3c4f0465f",
-    "tag": "v0.21.4"
+    "commit": "7c740ae9dc020561166ecd604530cd5790c9f21a",
+    "tag": "v0.21.8"
   },
   "repository": {
     "url": "https://github.com/lthieu96/paseo-chat-polish",
-    "commit": "9050dc726c6383cf3c4d6a626e4e58b3c4f0465f"
+    "commit": "7c740ae9dc020561166ecd604530cd5790c9f21a"
   },
   "categories": [
     "themes",
@@ -19,22 +19,22 @@
   "submittedAt": "2026-10-15T09:56:56Z",
   "submittedBy": "lthieu96",
   "publishedAt": "2026-10-15T10:09:22Z",
-  "reviewedAt": "2026-12-23T04:22:49Z",
+  "reviewedAt": "2026-12-29T20:02:57Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/chat.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/theme.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/light-themes.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/window.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/rich-text.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/messages.png",
-      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/6b52cc2528426812c78ec8d2b547ffb8d158e542/images/image-stacks.png"
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/7c740ae9dc020561166ecd604530cd5790c9f21a/images/chat.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/7c740ae9dc020561166ecd604530cd5790c9f21a/images/theme.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/7c740ae9dc020561166ecd604530cd5790c9f21a/images/light-themes.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/7c740ae9dc020561166ecd604530cd5790c9f21a/images/window.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/7c740ae9dc020561166ecd604530cd5790c9f21a/images/rich-text.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/7c740ae9dc020561166ecd604530cd5790c9f21a/images/messages.png",
+      "https://raw.githubusercontent.com/lthieu96/paseo-chat-polish/7c740ae9dc020561166ecd604530cd5790c9f21a/images/image-stacks.png"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6778",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7948",
     "notes": [],
     "passed": [
       {

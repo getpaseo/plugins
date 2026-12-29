@@ -1,0 +1,48 @@
+{
+  "id": "kjungi704/pinpoint",
+  "categories": [
+    "workspaces",
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "kjungi704",
+  "submittedAt": "2026-12-29T11:14:02Z",
+  "artifact": {
+    "remote": "https://github.com/kjungi704/paseo-pinpoint.git",
+    "kind": "git",
+    "commit": "49cb2c1140adf0c290c6b3a710c7ff28dbf95c9a",
+    "pluginPath": "plugins/pinpoint"
+  },
+  "repository": {
+    "url": "https://github.com/kjungi704/paseo-pinpoint",
+    "commit": "49cb2c1140adf0c290c6b3a710c7ff28dbf95c9a"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7884",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.7884",
+        "label": "Selected text",
+        "summary": "Adds selected passages and questions to the active chat composer."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T12:03:31Z"
+}

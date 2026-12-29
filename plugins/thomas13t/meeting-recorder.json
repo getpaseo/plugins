@@ -1,14 +1,14 @@
 {
   "id": "thomas13t/meeting-recorder",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/Thomas13t/paseo-plugin-meeting-recorder.git",
-    "commit": "c4da118f8ad7238b36f532d314bde0376aaac19f",
-    "tag": "v1.4.0"
+    "kind": "git",
+    "commit": "5bd857f9add1ae3807b657596cd605d906ed8b3a",
+    "tag": "v1.5.0"
   },
   "repository": {
     "url": "https://github.com/Thomas13t/paseo-plugin-meeting-recorder",
-    "commit": "c4da118f8ad7238b36f532d314bde0376aaac19f"
+    "commit": "5bd857f9add1ae3807b657596cd605d906ed8b3a"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-25T18:13:29Z",
   "submittedBy": "Thomas13t",
   "publishedAt": "2026-12-25T20:01:47Z",
-  "reviewedAt": "2026-12-27T14:03:12Z",
+  "reviewedAt": "2026-12-29T16:02:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7584",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7917",
     "platforms": [
       "desktop"
     ],
@@ -29,11 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Local Swift build without npm installation."
+        "summary": "Compiles the audio helper locally with Swift."
       }
     ],
     "capabilities": [
@@ -72,6 +72,11 @@
         "label": "Signal monitoring",
         "summary": "Displays a warning when audio is missing during recording.",
         "details": "native/audio-capture.swift tracks silence and displays a menu warning. The build compiles the bundled Swift helper with xcrun and signs it locally."
+      },
+      {
+        "id": "cap.workspace-creation",
+        "label": "Workspace creation",
+        "summary": "Creates a workspace folder under the meetings directory from the picker."
       }
     ]
   }

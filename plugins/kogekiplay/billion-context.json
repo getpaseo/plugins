@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
-    "commit": "ddfe8c1759dc0df01a60b553d6704ba098e064df",
-    "tag": "v0.2.20"
+    "commit": "933c43cebe3ba2f8bbe8b9f6ff6eaddef451cbe6",
+    "tag": "v0.2.21"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-billion-context",
-    "commit": "ddfe8c1759dc0df01a60b553d6704ba098e064df"
+    "commit": "933c43cebe3ba2f8bbe8b9f6ff6eaddef451cbe6"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:03:50Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-12-15T04:03:50Z",
-  "reviewedAt": "2026-12-28T10:05:10Z",
+  "reviewedAt": "2026-12-29T08:04:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7693",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7842",
     "platforms": [
       "desktop",
       "web",
@@ -37,7 +37,7 @@
       },
       {
         "id": "changes",
-        "summary": "Checked compression receipt warnings and historical anchors."
+        "summary": "Checked custom provider selection and loopback routing of Codex requests."
       }
     ],
     "capabilities": [
@@ -49,9 +49,8 @@
       },
       {
         "id": "cap.config",
-        "label": "Config reads",
-        "summary": "Reads Codex config.toml and Claude settings.json for the API base URL only.",
-        "details": "server/launch.ts reads only model_provider/openai_base_url and env.ANTHROPIC_BASE_URL; auth data is not copied."
+        "label": "Provider settings",
+        "summary": "Reads Codex and Claude settings to identify the provider and upstream API URL."
       },
       {
         "id": "cap.network",

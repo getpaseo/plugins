@@ -1,14 +1,14 @@
 {
   "id": "jasprw/flowly",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/JasprW/flowly.git",
-    "commit": "825dec13c0f4e89ff1f2b41cae741f0fed640131",
-    "tag": "v1.8.0"
+    "kind": "git",
+    "commit": "cd007b125e73cde2816382b195318055737aa74d",
+    "tag": "v1.9.0"
   },
   "repository": {
     "url": "https://github.com/JasprW/flowly",
-    "commit": "825dec13c0f4e89ff1f2b41cae741f0fed640131"
+    "commit": "cd007b125e73cde2816382b195318055737aa74d"
   },
   "categories": [
     "orchestration",
@@ -18,5 +18,34 @@
   "submittedAt": "2026-10-16T07:15:27Z",
   "submittedBy": "JasprW",
   "publishedAt": "2026-10-16T07:48:03Z",
-  "reviewedAt": "2026-11-10T04:31:51Z"
+  "reviewedAt": "2026-12-29T10:05:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7861",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked the production lockfile and script-disabled install."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.task-automation",
+        "label": "Task automation",
+        "summary": "Uses the daemon to manage workspaces and agents and stores task images on the host."
+      }
+    ]
+  }
 }

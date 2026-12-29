@@ -1,0 +1,49 @@
+{
+  "id": "lawzava/mcp-health",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lawzava/paseo-plugins.git",
+    "commit": "b242ba37cbb17b0d94a032355829009262855f23",
+    "pluginPath": "plugins/mcp-health"
+  },
+  "repository": {
+    "url": "https://github.com/lawzava/paseo-plugins",
+    "commit": "b242ba37cbb17b0d94a032355829009262855f23"
+  },
+  "categories": [
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-29T19:46:04Z",
+  "submittedBy": "lawzava",
+  "publishedAt": "2026-12-29T20:03:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is requested."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.mcp-health",
+        "label": "MCP diagnostics",
+        "summary": "Reads project configs and local token status, uses loopback OpenCode credentials for checks and OAuth and can launch agy or load project commands on request."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7970"
+  },
+  "reviewedAt": "2026-12-29T20:03:12Z"
+}

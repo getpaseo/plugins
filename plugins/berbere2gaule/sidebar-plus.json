@@ -1,14 +1,13 @@
 {
   "id": "berbere2gaule/sidebar-plus",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "da248e4fae2ee149af1df9b49ac00b467441a1e9",
-    "tag": "v1.1.0"
+    "kind": "git",
+    "commit": "e70ecbf416e00a0a26546da398847f83c7d43c86"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "da248e4fae2ee149af1df9b49ac00b467441a1e9"
+    "commit": "e70ecbf416e00a0a26546da398847f83c7d43c86"
   },
   "categories": [
     "sidebar"
@@ -18,6 +17,7 @@
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7896",
     "platforms": [
       "desktop",
       "web",
@@ -28,11 +28,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or install step."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -56,10 +56,14 @@
         "id": "cap.workspace-labels",
         "label": "Workspace labels",
         "summary": "The client groups sessions by pending questions and supports workspace labels."
+      },
+      {
+        "id": "cap.archiving",
+        "label": "Archiving",
+        "summary": "Archives selected workspaces from project and agent menus after confirmation."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7490"
+    ]
   },
-  "reviewedAt": "2026-12-26T22:02:21Z",
+  "reviewedAt": "2026-12-29T14:02:43Z",
   "publishedAt": "2026-12-23T20:02:32Z"
 }

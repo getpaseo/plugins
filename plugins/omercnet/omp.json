@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-omp",
-    "version": "6.5.3",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.5.3.tgz",
-    "integrity": "sha512-oNWG9rpwgofYlcRy0mVhgXiiSaiZ0T4Ws9Jny8nWwkFtJ8CSbXJr+tMxeIgIU/KB0uQ2L1+IB/vQ0pd53nErVw=="
+    "version": "6.6.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.6.0.tgz",
+    "integrity": "sha512-kqyZsTvkt8bRiFiFll7pM1P7Zdq1mFjUFEIrzchc8YCdWWrCQXa4KHShHwG7bpr0o2ZKb5+Tk8+3AOfe/T0Hjg=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-omp",
-    "commit": "c445a8a7d2abc7c1e247755d4ecafcf24debc28b"
+    "commit": "dd2021d08e6c61539f0dde8c9d539840fd90aa0f"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-13",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-13",
-  "reviewedAt": "2026-12-28T16:04:07Z",
+  "reviewedAt": "2026-12-29T16:02:01Z",
   "listing": {
     "name": "OMP",
     "media": [
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7724",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7914",
     "platforms": [
       "desktop",
       "web",
@@ -39,15 +39,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both npm packages against their pinned SHA-512 digests."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
         "id": "dependencies",
-        "summary": "The preparation script uses npm ci with lifecycle scripts disabled when a catalog is present."
-      },
-      {
-        "id": "changes",
-        "summary": "The extension controls check the installed OMP version before offering reload."
+        "summary": "Checked locked npm dependencies with lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -68,6 +64,11 @@
         "label": "Local sign-in callback",
         "summary": "Forwards a pasted MCP sign-in code to omp's loopback callback address.",
         "details": "server/omp-mcps.ts callbackUrl only accepts loopback hosts and fetch uses redirect: error."
+      },
+      {
+        "id": "cap.account-management",
+        "label": "Account management",
+        "summary": "Manages OMP account selections and local sign-in state."
       }
     ]
   }

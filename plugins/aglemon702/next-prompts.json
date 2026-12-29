@@ -1,0 +1,55 @@
+{
+  "id": "aglemon702/next-prompts",
+  "submittedBy": "aglemon702",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-29T17:54:23Z",
+  "publishedAt": "2026-12-29T18:03:25Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/aglemon702/paseo-next-prompts.git",
+    "tag": "v1.0.1",
+    "commit": "1ca31f9917191c7dbcfd4357b91171cd809f41d4"
+  },
+  "repository": {
+    "url": "https://github.com/aglemon702/paseo-next-prompts",
+    "commit": "1ca31f9917191c7dbcfd4357b91171cd809f41d4"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Claude CLI",
+        "summary": "Runs Claude Haiku without tools on the daemon host."
+      },
+      {
+        "id": "cap.network",
+        "label": "Chat content",
+        "summary": "Automatically sends up to six recent messages from open chats to Anthropic after replies, including chats with other providers."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7944"
+  },
+  "reviewedAt": "2026-12-29T18:03:25Z"
+}

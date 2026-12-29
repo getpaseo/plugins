@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-tally",
-    "version": "0.6.1",
-    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.6.1.tgz",
-    "integrity": "sha512-DZuxiPG4zTfj9pPBmkJNRKeLfUNgu2ejbEv7LiTRqYBu6kKXKpcXZYBgXNi4xhmX0CfvB+7s2J3FekD+p7G8pw=="
+    "version": "0.7.0",
+    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.7.0.tgz",
+    "integrity": "sha512-EEAz/yXgIgaEHi2XykTISGFc8a8gH5lgyUmePEtF76VMUTrlbCGwUuXLuAyBnvwHPTEUROH+mudc4tBAhrs9gw=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "402e2108b3a52f8a71f2c253a69f989b817a5594"
+    "commit": "e16ae0f21d572ec1daf9cd0baa1bebf19415e061"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-24T14:03:53.296Z",
+  "reviewedAt": "2026-12-29T14:03:04Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7151",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7913",
     "platforms": [
       "desktop",
       "web"
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
-        "id": "changes",
-        "summary": "Usage aggregation combines selected host summaries and checks for changes during local SQLite reads."
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -63,6 +63,11 @@
         "id": "cap.hosts",
         "label": "Connected hosts",
         "summary": "Combines usage summaries from the hosts you select."
+      },
+      {
+        "id": "cap.usage-history",
+        "label": "Usage history",
+        "summary": "Reads local Codex sessions and groups quota windows by provider and account."
       }
     ]
   }

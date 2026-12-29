@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-smart-session",
-    "version": "3.12.1",
-    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.12.1.tgz",
-    "integrity": "sha512-39bNF7Kck2A8Ui4ZthNX36Mb9YviRqj3Lz1ROsoqS2+Q7PkggY+c8wIZoJV/39hN8qEkUoE+XvTYNssFscSj0Q=="
+    "version": "3.12.2",
+    "resolved": "https://registry.npmjs.org/paseo-smart-session/-/paseo-smart-session-3.12.2.tgz",
+    "integrity": "sha512-k7YIkpPDj1INMcP7Sfg3hs/saoByclUKmHpsRU0YpAmzrKbUjiUPwdWGeo2U86B1RBkWeO3TKWQY4YHB86iaDQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-smart-session",
-    "commit": "953f61e82b4cb3bddedae7d11163988767bcd47f"
+    "commit": "2782fed414e068fb6f67ad8da1f07c507a77921a"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-28T14:42:14Z",
+  "reviewedAt": "2026-12-29T07:24:18Z",
   "listing": {
     "name": "Smart Session",
     "icon": "https://raw.githubusercontent.com/tomgrin10/plugins/a8aae6f8952821dffd06f15b1468a652864cbebc/assets/tomgrin10/smart-session/icon.png"
@@ -25,7 +25,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7726",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7840",
     "platforms": [
       "desktop",
       "web",
@@ -44,8 +44,8 @@
       },
       {
         "id": "changes",
-        "summary": "Patch release: the newest of two usage readings decides when an agent is paused and when it continues; no new dependency, network or file access.",
-        "details": "Compared 3.12.0 and 3.12.1 tarballs: the main account's reading in Session Guard is now the newer of Paseo's and ZeroSub's, for starting a pause as for ending one. No file is new."
+        "summary": "Patch release: fixes for Paseo 0.23; private names are taken out of bug report links again. No new dependency, network or file access.",
+        "details": "Compared 3.12.1 and 3.12.2 tarballs: server/host-api.ts is new and runs queued chat rows inside the plugin's own RPC; server/history-shed-host.ts asks the Paseo daemon for an agent's saved session instead of reading Paseo's files; server/report-issue-adapter.ts reads the names to redact on every call and refuses the report when it can't."
       }
     ],
     "capabilities": [

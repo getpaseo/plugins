@@ -1,13 +1,13 @@
 {
   "id": "azhc/focus-sidebar",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/Azhc/paseo-focus-sidebar.git",
-    "commit": "f9f3093d944a2b76539f1fd33bd297c0fbaa0fbb"
+    "kind": "git",
+    "commit": "9df46835233f755efa2bb6b38d067426572af77c"
   },
   "repository": {
     "url": "https://github.com/Azhc/paseo-focus-sidebar",
-    "commit": "f9f3093d944a2b76539f1fd33bd297c0fbaa0fbb"
+    "commit": "9df46835233f755efa2bb6b38d067426572af77c"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-16T10:01:50Z",
   "submittedBy": "Azhc",
   "publishedAt": "2026-12-16T10:01:50Z",
-  "reviewedAt": "2026-12-29T08:04:05Z",
+  "reviewedAt": "2026-12-29T16:02:04Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7832",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7920",
     "platforms": [
       "desktop",
       "web",
@@ -34,8 +34,8 @@
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked workspace navigation, archive prompts and sidebar preferences."
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -55,6 +55,11 @@
         "id": "cap.archive",
         "label": "Remote conversations",
         "summary": "Remote conversation archival asks for confirmation and includes child agents."
+      },
+      {
+        "id": "cap.chat-picker",
+        "label": "Chat picker",
+        "summary": "Searches chats across connected hosts."
       }
     ]
   }

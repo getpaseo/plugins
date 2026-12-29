@@ -1,0 +1,49 @@
+{
+  "id": "florianorben/cron-manager",
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedBy": "florianorben",
+  "submittedAt": "2026-12-29T15:23:34Z",
+  "repository": {
+    "url": "https://github.com/florianorben/paseo-cron-manager",
+    "commit": "1cc4c04083565d6327eb468edf87c1a29644dae6"
+  },
+  "artifact": {
+    "remote": "https://github.com/florianorben/paseo-cron-manager.git",
+    "kind": "git",
+    "commit": "1cc4c04083565d6327eb468edf87c1a29644dae6",
+    "tag": "v1.7.1"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7928",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked locked npm dependencies with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.scheduled-agents",
+        "label": "Scheduled agents",
+        "summary": "Starts agents with scheduled prompts and cleans up their sessions using the daemon API and local session files."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T16:02:12Z"
+}

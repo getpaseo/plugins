@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
-    "commit": "266ba17db56185ac5045163f6020ed8e7dd7c1a0",
-    "tag": "v0.22.4.2"
+    "commit": "840ddc79036ae079cdef5b03c66425c74c4195b9",
+    "tag": "v0.23.0.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "266ba17db56185ac5045163f6020ed8e7dd7c1a0"
+    "commit": "840ddc79036ae079cdef5b03c66425c74c4195b9"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-27T16:02:58Z",
+  "reviewedAt": "2026-12-29T02:03:45Z",
   "listing": {
     "translations": {
       "zh-CN": {
@@ -85,7 +85,7 @@
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7590",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7782",
     "platforms": [
       "desktop",
       "web",
@@ -101,11 +101,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
       },
       {
-        "id": "dependencies",
-        "summary": "Install script checks versions, runs npm ci including dev dependencies with scripts disabled and writes version metadata. Registry lock entries have integrity hashes."
+        "id": "changes",
+        "summary": "Answer history and turn metrics use paged reads of the connected host timeline."
       }
     ],
     "capabilities": [

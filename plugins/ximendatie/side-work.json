@@ -1,13 +1,13 @@
 {
   "id": "ximendatie/side-work",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/ximendatie/paseo-side-work.git",
-    "commit": "243235951c2ced90befe74aa1b1387fa4c060391"
+    "kind": "git",
+    "commit": "c78cbea6c3379a3de79e4bbfb9695af0d86a2a3d"
   },
   "repository": {
     "url": "https://github.com/ximendatie/paseo-side-work",
-    "commit": "243235951c2ced90befe74aa1b1387fa4c060391"
+    "commit": "c78cbea6c3379a3de79e4bbfb9695af0d86a2a3d"
   },
   "categories": [
     "orchestration",
@@ -20,7 +20,24 @@
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7872",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is requested by the manifest."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.sessions",
@@ -31,19 +48,13 @@
         "id": "cap.context",
         "label": "Selected text",
         "summary": "Shares excerpts from chats, files or terminals with the chosen agent."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7834",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked branch name validation and side chat monitoring."
+        "id": "cap.side-chats",
+        "label": "Side chats",
+        "summary": "Uses the current host and workspace to open a chat with selected text."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T08:04:05Z"
+  "reviewedAt": "2026-12-29T10:05:33Z"
 }

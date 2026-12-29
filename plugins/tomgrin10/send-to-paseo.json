@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.10.0",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.10.0.tgz",
-    "integrity": "sha512-3fvrZ9HsF1fGPXcdVKLLyFdubzqwHEVi2p5KWFf8F06vTC9LIKY8GdljbFyC8R882XoeJ8yiGZMjZ4vGutDLkg=="
+    "version": "2.10.1",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.10.1.tgz",
+    "integrity": "sha512-10OLTH7sWuiLOGBfpOJIPHSeS+OJLn8Mu+SXPUqOsr/tZybjcM2+hsyApGnyDAJMKj64ucviHlZGz4IGUpZqJw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "89e00705c6bf6749c50a86f4375c5bc3a392590d"
+    "commit": "e2a8e6a00f1de7035ed0fd656ee9eb501d1da69a"
   },
   "categories": [
     "git"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-24T07:46:35Z",
+  "reviewedAt": "2026-12-29T07:14:07Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7112",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7837",
     "platforms": [
       "desktop",
       "web",
@@ -32,12 +32,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.10.0 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.10.1 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "changes",
-        "summary": "Minor release: an optional Slack setup step links to an icon for your Slack app, workspaces without a project can be listed and messaged, and a message to an agent that is just starting waits its turn. The plugin contacts no new hosts itself.",
-        "details": "Compared with the previously listed 2.9.1 tarball: 4 files added (client/slack-app-icon.ts, server/send-message.ts and two tests), 13 changed and none removed. server/daemon.ts tells Paseo that this client accepts workspaces without a project, so they and their agents now appear in its answers; server/resolve.ts offers one for a pull request only when Follow-up tracks the pull request there, and server/slack/targets.ts lists them in the Slack pop-up. server/send-message.ts reads the agent's state and its last 20 timeline rows to choose between steering a running turn and queueing behind it; the rows are only used for that choice. client/slack-setup.tsx adds a link to an image on raw.githubusercontent.com, which opens only when you press it. No new commands, runtime dependencies or install scripts."
+        "summary": "Patch release: the Slack setup names your Slack app with characters Slack accepts, asks before making one without a name, and shows the optional icon step after you press Create on a computer; access is unchanged.",
+        "details": "Compared with the previously listed 2.10.0 tarball: 18 files changed, none added or removed. shared/slack-setup/index.mjs builds the names in the Slack app manifest as \"Send to Paseo (name)\" and keeps only English letters, digits, spaces, dots, dashes and underscores from the name. client/slack-setup.tsx shows the resulting name, asks in the page before opening the create link without one, and notices the press on that link on the web. The other changes are version numbers, a test and comments. No new hosts, commands, dependencies or install scripts."
       }
     ],
     "capabilities": [

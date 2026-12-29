@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-console-paseo",
-    "version": "1.0.7",
-    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.7.tgz",
-    "integrity": "sha512-mQtOErBfSdeyg4OnwxkN1drOq9YqkJwWFzUXrkqlcORyfEvFHRGcUjwSrMrPf10E7wckfJKVw4KUE4EutyL2rw=="
+    "version": "1.0.9",
+    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.9.tgz",
+    "integrity": "sha512-SZc96/T9m3q5OQ3xgmi5gebZs3+t3+xksdFft1KoBzCRp1cXFsbG+pat0PQLOcIuIbVq5Cma8AxJRLuFbUH9PQ=="
   },
   "repository": {
     "url": "https://github.com/CoZooo/codex-console-paseo",
-    "commit": "fd6a5185a837779d431df2935832b555124072fe"
+    "commit": "87b483db36c83f70fd92a7d9b82a6f685464517a"
   },
   "categories": [
     "providers",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-26T16:07:23Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-26T16:08:26Z",
-  "reviewedAt": "2026-12-29T02:04:02Z",
+  "reviewedAt": "2026-12-29T14:02:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7796",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7908",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both published tarballs against their npm SHA-512 digests."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
-        "id": "changes",
-        "summary": "Account visibility and fingerprint selection use the configured account data."
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -76,6 +76,11 @@
         "id": "cap.reference",
         "label": "Reference updates",
         "summary": "Downloads comparison data from GitHub on request."
+      },
+      {
+        "id": "cap.subscription-sources",
+        "label": "Subscription sources",
+        "summary": "Combines local account identities and gateway routes to display subscription and reset information."
       }
     ]
   }

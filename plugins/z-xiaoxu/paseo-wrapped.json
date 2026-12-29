@@ -36,9 +36,14 @@
         "id": "cap.ssh",
         "label": "Remote commands",
         "summary": "All Hosts runs a fixed Node script over SSH to read usage logs and activity and cache results on both computers."
+      },
+      {
+        "id": "cap.dsh",
+        "label": "DSH history",
+        "summary": "Runs zstd to read compressed DSH sessions for usage counts."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7676",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7827",
     "platforms": [
       "desktop",
       "web",
@@ -52,9 +57,9 @@
       },
       {
         "id": "changes",
-        "summary": "Checked dashboard pagination, provider totals and settings retries."
+        "summary": "Checked shared usage scanning, SSH cache fallback and skill counts."
       }
     ]
   },
-  "reviewedAt": "2026-12-28T10:03:15Z"
+  "reviewedAt": "2026-12-29T08:04:05Z"
 }

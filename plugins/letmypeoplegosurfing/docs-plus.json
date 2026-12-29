@@ -6,36 +6,33 @@
   "submittedAt": "2026-12-24T07:26:38Z",
   "submittedBy": "letmypeoplegosurfing",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-docs-plus.git",
-    "commit": "9f872206f00363649189871cbf03dcfd938be693"
+    "kind": "git",
+    "commit": "6dedc05f46635f0754d093402aad43bd38ed34c8"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-docs-plus",
-    "commit": "9f872206f00363649189871cbf03dcfd938be693"
+    "commit": "6dedc05f46635f0754d093402aad43bd38ed34c8"
   },
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7829",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7847",
     "platforms": [
       "desktop",
-      "web"
+      "web",
+      "ios",
+      "android"
     ],
-    "notes": [
-      {
-        "id": "parser",
-        "summary": "The document engines include compressed JavaScript and WebAssembly whose internals were only partially inspected."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked how document frames save highlighting and follow preferences."
+        "id": "dependencies",
+        "summary": "No dependency installation is requested by the manifest."
       }
     ],
     "capabilities": [
@@ -63,6 +60,11 @@
         "id": "cap.keys",
         "label": "Keyboard shortcuts",
         "summary": "Forwards unused shortcuts from the document frame to Paseo."
+      },
+      {
+        "id": "cap.document-editing",
+        "label": "Document editing",
+        "summary": "Reads workspace documents and lets you edit Markdown blocks in the embedded viewer."
       }
     ]
   },

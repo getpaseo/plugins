@@ -1,0 +1,48 @@
+{
+  "id": "ayndpa/task-sheet",
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedBy": "Ayndpa",
+  "submittedAt": "2026-12-29T15:28:37Z",
+  "repository": {
+    "url": "https://github.com/Ayndpa/paseo-task-sheet",
+    "commit": "855c9f2bffbb9772ab37d06f940177bfe7fab4f9"
+  },
+  "artifact": {
+    "remote": "https://github.com/Ayndpa/paseo-task-sheet.git",
+    "kind": "git",
+    "commit": "855c9f2bffbb9772ab37d06f940177bfe7fab4f9"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7932",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.shared-tasks",
+        "label": "Shared tasks",
+        "summary": "Stores tasks and session links on the daemon host and exposes task tools to agents."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T16:02:13Z"
+}

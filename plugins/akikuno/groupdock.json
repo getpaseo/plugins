@@ -17,5 +17,54 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-29T13:41:17Z"
+  "reviewedAt": "2026-12-29T14:02:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7907",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Host folders",
+        "summary": "Reads local files and folders you open from chat links and creates folders you name on the host."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Lets you pin and label workspaces, organize projects, and create or archive workspaces."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Scheduled tasks",
+        "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
+      },
+      {
+        "id": "cap.history",
+        "label": "Activity history",
+        "summary": "Reads local Paseo activity data and opens chat search through Chat Finder when available."
+      },
+      {
+        "id": "cap.dashboard",
+        "label": "Dashboard",
+        "summary": "Reads workspace files for previews and starts agents from dashboard controls."
+      }
+    ]
+  }
 }

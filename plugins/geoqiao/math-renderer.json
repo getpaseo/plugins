@@ -17,12 +17,43 @@
   "submittedAt": "2026-09-12",
   "submittedBy": "geoqiao",
   "publishedAt": "2026-09-12",
-  "reviewedAt": "2026-12-29T13:43:56Z",
+  "reviewedAt": "2026-12-29T14:02:58Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/geoqiao/paseo-stuff/8f1895fbc4c123623832bef9c76ece69f55a4273/plugins/math-renderer/images/math-dark.png",
       "https://raw.githubusercontent.com/geoqiao/paseo-stuff/8f1895fbc4c123623832bef9c76ece69f55a4273/plugins/math-renderer/images/math-light.png",
       "https://raw.githubusercontent.com/geoqiao/paseo-stuff/8f1895fbc4c123623832bef9c76ece69f55a4273/plugins/math-renderer/images/math-compact.png"
+    ],
+    "description": "Read inline and block LaTeX formulas in chat messages."
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7910",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.rendering",
+        "label": "Formula rendering",
+        "summary": "Renders LaTeX in completed replies on the daemon host with MathJax and a bundled resvg WASM module, without an external service.",
+        "details": "server/render.ts rejects macro-defining and resource commands, caps TeX size, nesting and formula count, and returns SVG images only."
+      }
     ]
   }
 }

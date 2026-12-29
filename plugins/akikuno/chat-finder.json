@@ -17,5 +17,34 @@
   "submittedAt": "2026-12-26T11:47:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-26T14:04:01Z",
-  "reviewedAt": "2026-12-29T01:11:34Z"
+  "reviewedAt": "2026-12-29T02:03:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.history",
+        "label": "Chat history",
+        "summary": "Searches user and agent messages across host timelines in memory and returns matches over the Paseo connection."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7792",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both published tarballs against their npm SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "The embedded search panel uses the existing chat history service."
+      }
+    ]
+  }
 }

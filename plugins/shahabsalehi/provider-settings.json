@@ -9,13 +9,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/shahabsalehi/paseo-runtime-provider-settings.git",
-    "commit": "cc5ba2d4741d323ad68c831327145cd87ae1d650"
+    "commit": "b853bf47567879892b34459e69591e77ad79af31"
   },
   "repository": {
     "url": "https://github.com/shahabsalehi/paseo-runtime-provider-settings",
-    "commit": "cc5ba2d4741d323ad68c831327145cd87ae1d650"
+    "commit": "b853bf47567879892b34459e69591e77ad79af31"
   },
-  "reviewedAt": "2026-12-28T20:03:36Z",
+  "reviewedAt": "2026-12-29T02:04:07Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -29,15 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
       },
       {
-        "id": "dependencies",
-        "summary": "Uses a locked npm install with lifecycle scripts disabled."
-      },
-      {
-        "id": "update",
-        "summary": "Pi and Antigravity drivers locate native configuration and expose settings and MCP edits through the existing save flow."
+        "id": "changes",
+        "summary": "The workspace settings guide adds a local image without changing configuration access."
       }
     ],
     "capabilities": [
@@ -62,6 +58,6 @@
         "summary": "Customization edits use the local file preview and save workflow."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7746"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7800"
   }
 }

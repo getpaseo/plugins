@@ -81,7 +81,7 @@
       {
         "id": "cap.quota-checks",
         "label": "Quota checks",
-        "summary": "Checks prompt quota and filters refused follow-ups from agent history used for retries."
+        "summary": "Blocks new prompts at configured account limits on hosts that support pre-send hooks."
       }
     ]
   }

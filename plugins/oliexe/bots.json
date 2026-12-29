@@ -23,7 +23,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7542",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7848",
     "platforms": [
       "desktop",
       "web",
@@ -39,10 +39,6 @@
       {
         "id": "dependencies",
         "summary": "Checked the locked dependencies and preparation commands."
-      },
-      {
-        "id": "changes",
-        "summary": "The new shortcut opens the selected bot’s latest chat or the Bots screen."
       }
     ],
     "capabilities": [

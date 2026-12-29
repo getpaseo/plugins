@@ -56,7 +56,7 @@
         "details": "features/workspaces/client/paseo.ts uses providerSubagents.list."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7785",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7804",
     "platforms": [
       "desktop",
       "web",
@@ -70,9 +70,9 @@
       },
       {
         "id": "changes",
-        "summary": "Git Sync checks the branch after fetching before integrating changes and pushing."
+        "summary": "Only line endings and Git text normalization settings changed."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T02:03:51Z"
+  "reviewedAt": "2026-12-29T04:03:35Z"
 }

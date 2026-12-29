@@ -1,0 +1,14 @@
+{
+  "issue": 7923,
+  "title": "Update Quote Reply to 0.3.1 and switch wooly99/quote-notes from Git to npm",
+  "submittedBy": "wooly99",
+  "source": {
+    "kind": "npm",
+    "package": "@xmmx/paseo-quote-notes",
+    "version": "0.3.1"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ]
+}

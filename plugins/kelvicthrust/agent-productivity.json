@@ -17,5 +17,55 @@
   "submittedAt": "2026-11-20T08:44:57Z",
   "submittedBy": "kelvicthrust",
   "publishedAt": "2026-11-20T10:06:47Z",
-  "reviewedAt": "2026-12-29T13:45:26Z"
+  "reviewedAt": "2026-12-29T14:03:01Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7912",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-history",
+        "label": "Local agent history",
+        "summary": "Reads local Codex, Claude Code and Antigravity CLI session records on the host to count usage; prompt and tool-result text is not stored.",
+        "details": "runtime/app/src/server/collectors; the Antigravity reader keeps only step numbers, times and token counters from ~/.gemini/antigravity-cli/brain transcripts."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs gh, codex, tailscale and its bundled Node dashboard without a shell, and Claude Code's configured status line command when its optional hooks are turned on.",
+        "details": "collectors/github/live.js execFile, collectors/chatgpt/live.js spawn, server/tailscale.ts, server/serve-session.mjs; claude-statusline.mjs runs the user's statusLine command through /bin/sh."
+      },
+      {
+        "id": "cap.workspace-files",
+        "label": "Local handoff state",
+        "summary": "Reads Lavish review state in your home folder and agent status files, read-only, to show which workspaces wait for you.",
+        "details": "server/lavish-handoff.ts probes http://127.0.0.1:<port>/health and opens ~/.lavish-axi files read-only; delegatedWorkers.js reads ~/.local/state/agent-hq/workers without writing."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Keychain",
+        "summary": "Stores the optional GitHub token in Keychain and reads the Claude Code sign-in for usage checks.",
+        "details": "The optional Claude limits check uses /usr/bin/security and sends the token only to the Anthropic usage API."
+      },
+      {
+        "id": "cap.local-dashboard",
+        "label": "Local dashboard",
+        "summary": "Launches a local dashboard that reads usage and repository data on the daemon host."
+      }
+    ]
+  }
 }

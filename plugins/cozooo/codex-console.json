@@ -19,5 +19,64 @@
   "submittedAt": "2026-12-26T16:07:23Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-26T16:08:26Z",
-  "reviewedAt": "2026-12-29T01:14:29Z"
+  "reviewedAt": "2026-12-29T02:04:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7796",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both published tarballs against their npm SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "Account visibility and fingerprint selection use the configured account data."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Account access",
+        "summary": "Reads sign-in files and sends access tokens and workspace IDs to ChatGPT for quota checks."
+      },
+      {
+        "id": "cap.network",
+        "label": "Session routing",
+        "summary": "Optional account selection routes session content through a local gateway to OpenAI."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local data",
+        "summary": "Reads session logs, timelines and workspace previews and stores usage history locally."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Proxy settings",
+        "summary": "Runs scutil on macOS to read proxy settings for network requests."
+      },
+      {
+        "id": "cap.feeds",
+        "label": "Public feeds",
+        "summary": "Contacts Codex reset and radar sites for announcements and model results."
+      },
+      {
+        "id": "cap.fingerprint",
+        "label": "Model comparison",
+        "summary": "Sends test prompts to selected subscriptions or local gateways and stores recent results on the host."
+      },
+      {
+        "id": "cap.reference",
+        "label": "Reference updates",
+        "summary": "Downloads comparison data from GitHub on request."
+      }
+    ]
+  }
 }

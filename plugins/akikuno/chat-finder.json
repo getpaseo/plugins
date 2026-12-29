@@ -1,49 +1,21 @@
 {
   "id": "akikuno/chat-finder",
-  "submittedBy": "akikuno",
-  "submittedAt": "2026-12-26T11:47:01Z",
-  "publishedAt": "2026-12-26T14:04:01Z",
-  "categories": [
-    "utils"
-  ],
   "artifact": {
     "kind": "npm",
     "package": "paseo-chat-finder",
-    "version": "0.1.2",
-    "resolved": "https://registry.npmjs.org/paseo-chat-finder/-/paseo-chat-finder-0.1.2.tgz",
-    "integrity": "sha512-FA1sBndxcHnQ5vZdHCN5CB9SWIyC/iTMmT5ZzGCjtyygG3y6siNhsEtjuxbDGnu+RwIL09puhH6v06fNW7fzYw=="
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-chat-finder/-/paseo-chat-finder-0.2.0.tgz",
+    "integrity": "sha512-16oKyjZ9jljlP8Uhq2KLZfWYNky/06iBfaX38O4i9DvfgeXLLHO1kFHTWcMwCZMqIasrVo0mWDhKbSe0o8C05Q=="
   },
   "repository": {
-    "url": "https://github.com/akikuno/paseo-chat-finder"
+    "url": "https://github.com/akikuno/paseo-chat-finder",
+    "commit": "362b7961228a20e14568702629ef534d268b9130"
   },
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "capabilities": [
-      {
-        "id": "cap.history",
-        "label": "Chat history",
-        "summary": "Searches user and agent messages across host timelines in memory and returns matches over the Paseo connection."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7425",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
-      },
-      {
-        "id": "changes",
-        "summary": "Searches user and agent messages across host timelines in memory and returns matches over the Paseo connection."
-      }
-    ]
-  },
-  "reviewedAt": "2026-12-26T14:04:01Z"
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-26T11:47:01Z",
+  "submittedBy": "akikuno",
+  "publishedAt": "2026-12-26T14:04:01Z",
+  "reviewedAt": "2026-12-29T01:11:34Z"
 }

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-groupdock",
-    "version": "0.9.0",
-    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.9.0.tgz",
-    "integrity": "sha512-sovjYv8lPE6AGH7yfdgYtgQkTC6eYZElg+eCRUlkYoTpf6Xf+i90dGR0PfFtRK3Ptpneby4wMjShOSoXCv80hg=="
+    "version": "0.12.1",
+    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.12.1.tgz",
+    "integrity": "sha512-h6TFPwbPAkrsmCthdWtpSIFmUd096bdArU57lQ0B6rmU+YPJnPHK8Tax7B8sOQeuIrH9d9s2FmSUOhfiImkv0A=="
   },
   "repository": {
     "url": "https://github.com/akikuno/paseo-groupdock",
-    "commit": "5573e7bbc8995d1d6b48a956e7bfcabfc3932c11"
+    "commit": "e79ac17281c09d3bdc21fb4046eacae8fa22eea6"
   },
   "categories": [
     "sidebar"
@@ -17,10 +17,11 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-29T02:03:58Z",
+  "reviewedAt": "2026-12-29T14:02:53Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7907",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both published tarballs against their npm SHA-512 digests."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
-        "id": "changes",
-        "summary": "File previews check the file type and size before reading local content."
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -58,8 +59,12 @@
         "id": "cap.history",
         "label": "Activity history",
         "summary": "Reads local Paseo activity data and opens chat search through Chat Finder when available."
+      },
+      {
+        "id": "cap.dashboard",
+        "label": "Dashboard",
+        "summary": "Reads workspace files for previews and starts agents from dashboard controls."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7793"
+    ]
   }
 }

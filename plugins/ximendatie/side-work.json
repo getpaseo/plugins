@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ximendatie/paseo-side-work.git",
-    "commit": "c3ecbefe7d4d84bf894385c62c7077434cfc701a"
+    "commit": "243235951c2ced90befe74aa1b1387fa4c060391"
   },
   "repository": {
     "url": "https://github.com/ximendatie/paseo-side-work",
-    "commit": "c3ecbefe7d4d84bf894385c62c7077434cfc701a"
+    "commit": "243235951c2ced90befe74aa1b1387fa4c060391"
   },
   "categories": [
     "orchestration",
@@ -33,17 +33,17 @@
         "summary": "Shares excerpts from chats, files or terminals with the chosen agent."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7806",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7834",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "The icon, screenshot declarations and listing metadata changed without runtime changes."
+        "summary": "Checked branch name validation and side chat monitoring."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T04:03:40Z"
+  "reviewedAt": "2026-12-29T08:04:05Z"
 }

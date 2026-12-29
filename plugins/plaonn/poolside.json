@@ -16,11 +16,12 @@
   ],
   "submittedAt": "2026-12-19T17:58:20Z",
   "submittedBy": "plaonn",
-  "reviewedAt": "2026-12-28T04:02:43Z",
+  "reviewedAt": "2026-12-29T16:02:13Z",
   "publishedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7933",
     "platforms": [
       "desktop",
       "web",
@@ -28,6 +29,16 @@
       "android"
     ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.local-commands",
@@ -43,17 +54,11 @@
         "id": "cap.network",
         "label": "Local web view",
         "summary": "When enabled, serves usage and running agent counts without login on loopback and reads agent and workspace lists through the CLI."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7636",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the pinned Git tree, manifest and both entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "id": "cap.usage-display",
+        "label": "Usage display",
+        "summary": "Shows local usage meters and supports manual refresh."
       }
     ]
   }

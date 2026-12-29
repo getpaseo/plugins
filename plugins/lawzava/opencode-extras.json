@@ -1,0 +1,50 @@
+{
+  "id": "lawzava/opencode-extras",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lawzava/paseo-plugins.git",
+    "commit": "b242ba37cbb17b0d94a032355829009262855f23",
+    "pluginPath": "plugins/opencode-extras"
+  },
+  "repository": {
+    "url": "https://github.com/lawzava/paseo-plugins",
+    "commit": "b242ba37cbb17b0d94a032355829009262855f23"
+  },
+  "categories": [
+    "utils",
+    "providers"
+  ],
+  "submittedAt": "2026-12-29T19:45:56Z",
+  "submittedBy": "lawzava",
+  "publishedAt": "2026-12-29T20:03:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is requested."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.opencode-extras",
+        "label": "OpenCode sessions",
+        "summary": "Uses local OpenCode credentials to fork sessions and optionally copies history including command output into agent timelines."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7967"
+  },
+  "reviewedAt": "2026-12-29T20:03:10Z"
+}

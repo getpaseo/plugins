@@ -1,0 +1,52 @@
+{
+  "id": "moxonbox/paseo-refined",
+  "submittedBy": "moxonbox",
+  "submittedAt": "2026-12-29T21:03:12Z",
+  "publishedAt": "2026-12-29T22:02:47Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/moxonbox/PaseoRefined.git",
+    "commit": "67926153d1901261dd9d733ed54c9560c0d5b7c3",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/moxonbox/PaseoRefined",
+    "commit": "67926153d1901261dd9d733ed54c9560c0d5b7c3"
+  },
+  "categories": [
+    "daemon-management",
+    "themes",
+    "git",
+    "workspaces",
+    "sidebar",
+    "extras",
+    "utils"
+  ],
+  "reviewedAt": "2026-12-29T22:02:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7985",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.paseo-refined",
+        "label": "Desktop app changes",
+        "summary": "Optional switches patch installed app files including app.asar on macOS and edit provider and tool settings."
+      }
+    ]
+  }
+}

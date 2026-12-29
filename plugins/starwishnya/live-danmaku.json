@@ -1,0 +1,45 @@
+{
+  "id": "starwishnya/live-danmaku",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "StarWishNya",
+  "submittedAt": "2026-12-29T08:52:11Z",
+  "artifact": {
+    "remote": "https://github.com/StarWishNya/paseo-live-danmaku.git",
+    "kind": "git",
+    "commit": "a31a90245ecd05842041d0cf821489f0b4075746"
+  },
+  "repository": {
+    "url": "https://github.com/StarWishNya/paseo-live-danmaku",
+    "commit": "a31a90245ecd05842041d0cf821489f0b4075746"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7865",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked the production lockfile and script-disabled install."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.live-streaming",
+        "label": "Live streaming",
+        "summary": "Uses optional account cookies with Bilibili and Douyu and starts local FFmpeg to process streams."
+      }
+    ]
+  }
+}

@@ -17,5 +17,39 @@
   "submittedAt": "2026-12-19T11:33:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:26:41Z",
-  "reviewedAt": "2026-12-29T01:12:44Z"
+  "reviewedAt": "2026-12-29T02:03:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7794",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both published tarballs against their npm SHA-512 digests."
+      },
+      {
+        "id": "changes",
+        "summary": "The embedded PDF reader uses the existing host and workspace checks."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local PDF rendering",
+        "summary": "Reads workspace PDFs after checking their real paths and renders pages locally in a PDFium worker."
+      },
+      {
+        "id": "cap.sharing",
+        "label": "PDF sharing",
+        "summary": "Search and text selection use local PDF data and users can share the original file."
+      }
+    ]
+  }
 }

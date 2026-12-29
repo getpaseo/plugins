@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Azhc/paseo-focus-sidebar.git",
-    "commit": "aaeb6d8dfe6eb49bd4bff9ae294d9e4353e334df"
+    "commit": "f9f3093d944a2b76539f1fd33bd297c0fbaa0fbb"
   },
   "repository": {
     "url": "https://github.com/Azhc/paseo-focus-sidebar",
-    "commit": "aaeb6d8dfe6eb49bd4bff9ae294d9e4353e334df"
+    "commit": "f9f3093d944a2b76539f1fd33bd297c0fbaa0fbb"
   },
   "categories": [
     "workspaces",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-16T10:01:50Z",
   "submittedBy": "Azhc",
   "publishedAt": "2026-12-16T10:01:50Z",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-29T08:04:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7267",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7832",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and both plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "behavior",
-        "summary": "Remote conversation archival asks for confirmation and includes child agents."
+        "id": "changes",
+        "summary": "Checked workspace navigation, archive prompts and sidebar preferences."
       }
     ],
     "capabilities": [

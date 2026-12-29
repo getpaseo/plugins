@@ -65,6 +65,16 @@
         "id": "cap.creation",
         "label": "Agent creation",
         "summary": "Creates agents in selected workspaces from the mobile picker."
+      },
+      {
+        "id": "cap.scripts",
+        "label": "Workspace scripts",
+        "summary": "Starts, stops or restarts configured workspace scripts from the mobile menu."
+      },
+      {
+        "id": "cap.titles",
+        "label": "Automatic titles",
+        "summary": "By default, sends conversation excerpts to the configured metadata model for titles, which can incur charges."
       }
     ]
   }

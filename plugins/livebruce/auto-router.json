@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "ad2d306cb2a821faf1cf65ea1c5f67312fbd8852",
+    "commit": "19c05af496f89c0624b84ad51d715e152c33afcb",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "ad2d306cb2a821faf1cf65ea1c5f67312fbd8852"
+    "commit": "19c05af496f89c0624b84ad51d715e152c33afcb"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-30T02:02:55Z",
+  "reviewedAt": "2026-12-30T08:03:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8016",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8063",
     "platforms": [
       "desktop",
       "web",
@@ -32,31 +32,28 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked installation requirements and dependency sources."
+        "summary": "No plugin installation commands or build steps."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Starts delegate agents",
-        "summary": "Starts a replacement agent when you approve a switch or enable automatic switches for harder tasks or exhausted quotas.",
-        "details": "server/auto-provider.ts calls paseo.agents.create with the Auto chat as parent and archive() on replaced or unused delegates."
+        "summary": "Changes Claude or Codex models in place on supported hosts and can start replacement agents for other moves."
       },
       {
         "id": "cap.conversation-handoff",
         "label": "Conversation handoff",
-        "summary": "Sends a bounded summary of recent conversation to the new model when a chat is rerouted or restarted.",
-        "details": "server/handoff.ts builds a <chat-history-summary> from the timeline tail fetched through paseo.agents.ref().timeline.refetch."
+        "summary": "In-place model changes retain the full chat while replacements receive a bounded summary."
       },
       {
         "id": "cap.permissions",
         "label": "Relays permission requests",
-        "summary": "Asks you to confirm suggested model switches and relays delegate permission requests.",
-        "details": "server/auto-provider.ts forwards permission_requested events and calls respondToPermission only from the user's answer."
+        "summary": "Relays permission decisions and can switch models when you approve a plan."
       },
       {
         "id": "cap.provider-usage",
@@ -85,12 +82,17 @@
       {
         "id": "cap.routing-log",
         "label": "Routing log",
-        "summary": "Stores chat IDs, model choices and timings locally on the daemon without message text."
+        "summary": "Records routing choices, matched keywords, timing, tokens and cost locally for the activity view."
       },
       {
         "id": "cap.delegate-config",
         "label": "Chat configuration",
         "summary": "Passes matching chat instructions and MCP server settings to the selected delegate."
+      },
+      {
+        "id": "cap.cleanup",
+        "label": "Classifier cleanup",
+        "summary": "Deletes its own temporary classifier agents on hosts that support deletion."
       }
     ]
   }

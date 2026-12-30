@@ -1,0 +1,59 @@
+{
+  "id": "ye-luosheng/agent-trace-viewer",
+  "submittedBy": "Ye-LuoSheng",
+  "submittedAt": "2026-12-30T07:29:20Z",
+  "publishedAt": "2026-12-30T08:03:22Z",
+  "categories": [
+    "orchestration",
+    "sidebar",
+    "utils"
+  ],
+  "repository": {
+    "url": "https://github.com/Ye-LuoSheng/AgentTraceViewer",
+    "commit": "0315f24a720a802ce4fa905b204ef9c84a33adad"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Ye-LuoSheng/AgentTraceViewer.git",
+    "pluginPath": "paseo-plugin",
+    "commit": "0315f24a720a802ce4fa905b204ef9c84a33adad",
+    "tag": "v0.2.3"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.backend",
+        "label": "Local trace server",
+        "summary": "Download & Start checks the GitHub release against its SHA-256 list and runs the binary on loopback."
+      },
+      {
+        "id": "cap.logs",
+        "label": "Session logs",
+        "summary": "The backend indexes local agent logs and makes session data available to the viewer."
+      }
+    ],
+    "status": "passed_with_notes",
+    "score": 3,
+    "notes": [
+      "The separately downloaded trace server binary was not inspected."
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8069",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No plugin installation commands or build steps."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T08:03:22Z"
+}

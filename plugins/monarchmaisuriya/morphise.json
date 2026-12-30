@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "bd9612f02868ef459056715becadd16f5fd2c505",
-    "tag": "v0.223.7"
+    "commit": "d700d678b338f96d2a6a0366bb360766a1ea6e67",
+    "tag": "v0.227.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "bd9612f02868ef459056715becadd16f5fd2c505"
+    "commit": "d700d678b338f96d2a6a0366bb360766a1ea6e67"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-26T16:04:25Z",
+  "reviewedAt": "2026-12-30T06:03:57Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7445",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8048",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the release tag, exact Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "The update adjusts sidebar text and icon sizes without changing dependencies or permissions."
+        "id": "dependencies",
+        "summary": "npm ci uses integrity-pinned packages from registry.npmjs.org with development dependencies omitted and lifecycle scripts disabled."
+      },
+      {
+        "id": "behavior",
+        "summary": "Activities reads paginated turn history and the composer changes handle pasted images in the rich text editor."
       }
     ],
     "capabilities": [
@@ -147,6 +151,11 @@
         "id": "cap.installer-review",
         "label": "Installer review",
         "summary": "Reads local installer metadata and can compare files and check package signatures during cleanup review."
+      },
+      {
+        "id": "cap.plans",
+        "label": "Agent plans",
+        "summary": "Agents can publish steps for their own conversation and coordinate work toward a shared goal."
       }
     ]
   }

@@ -3,11 +3,12 @@
   "artifact": {
     "remote": "https://github.com/Mr-DooSun/atrium.git",
     "kind": "git",
-    "commit": "4761652c909be36c345c44d6d2ac622b276567e7"
+    "commit": "7241c14e56bf85b62a30db46dc492de625e09a1e",
+    "tag": "v0.55.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "4761652c909be36c345c44d6d2ac622b276567e7"
+    "commit": "7241c14e56bf85b62a30db46dc492de625e09a1e"
   },
   "categories": [
     "sidebar",
@@ -18,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-29T18:05:46Z",
+  "reviewedAt": "2026-12-30T06:03:45Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7946",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8037",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +34,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No manifest install or build commands."
+        "summary": "No dependency installation or build step."
+      },
+      {
+        "id": "behavior",
+        "summary": "The delivery check reads the target team session timeline to reconcile unconfirmed messages before releasing a sender."
       }
     ],
     "capabilities": [
@@ -134,6 +139,11 @@
         "id": "cap.build-cleanup",
         "label": "Build cleanup",
         "summary": "Automatically removes large idle Cargo target folders in managed workspaces."
+      },
+      {
+        "id": "cap.delivery",
+        "label": "Message delivery",
+        "summary": "The delivery check reads the target team session timeline to reconcile unconfirmed messages before releasing a sender."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/babo-jeonguk/paseo-usage-auto-resume.git",
-    "commit": "0f132878875406703866d392426cac4ee7bc5141",
-    "tag": "v1.5.0"
+    "commit": "2073b85ea165afa4cccb443fcdc8f3e07fd90e12",
+    "tag": "v1.5.1"
   },
   "repository": {
     "url": "https://github.com/babo-jeonguk/paseo-usage-auto-resume",
-    "commit": "0f132878875406703866d392426cac4ee7bc5141"
+    "commit": "2073b85ea165afa4cccb443fcdc8f3e07fd90e12"
   },
   "categories": [
     "orchestration",
@@ -18,20 +18,24 @@
   "submittedAt": "2026-10-12T13:08:46Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-12T13:43:14Z",
-  "reviewedAt": "2026-12-28T08:03:48Z",
+  "reviewedAt": "2026-12-30T06:04:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7663",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8054",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked gateway trust and session checks before automatic continuation."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step."
+      },
+      {
+        "id": "behavior",
+        "summary": "Usage checks follow the conversation account and send Claude OAuth credentials to the Anthropic usage endpoint."
       }
     ],
     "capabilities": [

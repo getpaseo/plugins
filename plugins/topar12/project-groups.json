@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "7d45aba428946611024c6503d70cc1b1013a7ed9",
-    "tag": "v1.16.1"
+    "commit": "7fc8ccfa267e4fd06230e55da0dffb71cbed93e6",
+    "tag": "v1.16.2"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "7d45aba428946611024c6503d70cc1b1013a7ed9"
+    "commit": "7fc8ccfa267e4fd06230e55da0dffb71cbed93e6"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-30T02:02:47Z",
+  "reviewedAt": "2026-12-30T06:03:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8009",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8039",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked installation requirements and dependency sources."
+        "summary": "No dependency installation or build step."
+      },
+      {
+        "id": "behavior",
+        "summary": "The sidebar moves related agent tabs into Explorer and colors relationship lines locally."
       }
     ],
     "capabilities": [

@@ -1,64 +1,22 @@
 {
   "id": "rstacruz/inbox-panel",
-  "submittedAt": "2026-12-30T04:53:54Z",
-  "submittedBy": "rstacruz",
-  "publishedAt": "2026-12-30T06:03:50Z",
+  "artifact": {
+    "kind": "npm",
+    "package": "@rstacruz/paseo-inbox-panel",
+    "version": "0.3.1",
+    "resolved": "https://registry.npmjs.org/@rstacruz/paseo-inbox-panel/-/paseo-inbox-panel-0.3.1.tgz",
+    "integrity": "sha512-xGxex0ATENIKol4EWQix1PKhJQq9kxvmIUqAet4AuLWBawfnYhp1xCtg/ftLRLvVpQ1L4PU42IeybEB3JhoCYQ=="
+  },
+  "repository": {
+    "url": "https://github.com/rstacruz/paseo-plugin-inbox-panel",
+    "commit": "14fe014c46048ac7e303dbffcab417b8ecef7ecd"
+  },
   "categories": [
     "workspaces",
     "sidebar"
   ],
-  "review": {
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "capabilities": [
-      {
-        "id": "cap.inbox",
-        "label": "Inbox state",
-        "summary": "The sidebar reads agent timelines across connected hosts and saves inbox state in the plugin data directory."
-      },
-      {
-        "id": "cap.summaries",
-        "label": "Agent summaries",
-        "summary": "Recap mode sends turn content to a background agent using a configured model provider."
-      },
-      {
-        "id": "cap.workspaces",
-        "label": "Workspace actions",
-        "summary": "Pins or archives the workspaces you select in the inbox."
-      }
-    ],
-    "status": "passed",
-    "score": 4,
-    "notes": [],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8041",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the published tarball against npm SHA-512 metadata."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build step."
-      },
-      {
-        "id": "behavior",
-        "summary": "The sidebar reads agent timelines across connected hosts and saves inbox state in the plugin data directory."
-      }
-    ]
-  },
-  "artifact": {
-    "kind": "npm",
-    "package": "@rstacruz/paseo-inbox-panel",
-    "version": "0.3.0",
-    "resolved": "https://registry.npmjs.org/@rstacruz/paseo-inbox-panel/-/paseo-inbox-panel-0.3.0.tgz",
-    "integrity": "sha512-Y17x/DYWITLbdlVEhbZ0cbVu7goCJynKzct61QxAW83KhJYciszA19RWFsWWpettmVAcjc+yLRAOnJIbWXdApQ=="
-  },
-  "repository": {
-    "url": "https://github.com/rstacruz/paseo-plugin-inbox-panel"
-  },
-  "reviewedAt": "2026-12-30T06:03:50Z"
+  "submittedAt": "2026-12-30T04:53:54Z",
+  "submittedBy": "rstacruz",
+  "publishedAt": "2026-12-30T06:03:50Z",
+  "reviewedAt": "2026-12-30T13:01:44Z"
 }

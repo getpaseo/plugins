@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/OliverWalker1122/paseo-team.git",
-    "commit": "9c1bffab0ecadab5ee3a0e4f374ca35625bdfcd6",
-    "tag": "v0.7.4"
+    "commit": "17b2b5729a6ce758455178f6e016b61ddda8a267",
+    "tag": "v0.7.5"
   },
   "repository": {
     "url": "https://github.com/OliverWalker1122/paseo-team",
-    "commit": "9c1bffab0ecadab5ee3a0e4f374ca35625bdfcd6"
+    "commit": "17b2b5729a6ce758455178f6e016b61ddda8a267"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:01:14Z",
   "submittedBy": "OliverWalker1122",
   "publishedAt": "2026-12-15T14:02:13Z",
-  "reviewedAt": "2026-12-24T02:02:56Z",
+  "reviewedAt": "2026-12-30T14:02:51Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7038",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8154",
     "platforms": [
       "desktop",
       "web",
@@ -37,7 +37,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "summary": "No install or build commands in the manifest."
       }
     ],
     "capabilities": [
@@ -69,6 +69,11 @@
         "id": "cap.compaction",
         "label": "Context management",
         "summary": "Can send /compact to an idle coordinator and reload its session when compaction finishes."
+      },
+      {
+        "id": "cap.failover",
+        "label": "Backup models",
+        "summary": "Configured quota failover can move a task and its context to a backup model."
       }
     ]
   }

@@ -6,22 +6,22 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Peter1466/ai-office.git",
-    "commit": "16022c7f68ff35a0690ebd28beb118e800b2f202",
-    "tag": "v1.1.1"
+    "commit": "7cc1b3543538a69d6e86a29f098bcf453831eabf",
+    "tag": "v1.6.0"
   },
   "repository": {
     "url": "https://github.com/Peter1466/ai-office",
-    "commit": "16022c7f68ff35a0690ebd28beb118e800b2f202"
+    "commit": "7cc1b3543538a69d6e86a29f098bcf453831eabf"
   },
   "categories": [
     "workspaces",
     "utils"
   ],
-  "reviewedAt": "2026-12-30T10:03:30Z",
+  "reviewedAt": "2026-12-30T14:02:44Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8092",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8145",
     "platforms": [
       "desktop",
       "web"
@@ -34,7 +34,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "No install or build commands."
+        "summary": "No install or build commands in the manifest."
       }
     ],
     "capabilities": [

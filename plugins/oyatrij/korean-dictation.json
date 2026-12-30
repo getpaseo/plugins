@@ -8,12 +8,12 @@
   ],
   "repository": {
     "url": "https://github.com/Oyatrij/paseo-korean-dictation",
-    "commit": "cf07be15e185cd8e92b2f20d689ce07102f780f7"
+    "commit": "234c246ab44b8d15d447fe1028b536656443cf08"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Oyatrij/paseo-korean-dictation.git",
-    "commit": "cf07be15e185cd8e92b2f20d689ce07102f780f7"
+    "commit": "234c246ab44b8d15d447fe1028b536656443cf08"
   },
   "review": {
     "platforms": [
@@ -37,7 +37,7 @@
     "status": "passed",
     "score": 4,
     "notes": [],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8071",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8141",
     "passed": [
       {
         "id": "integrity",
@@ -45,9 +45,9 @@
       },
       {
         "id": "dependencies",
-        "summary": "No plugin installation commands or build steps."
+        "summary": "No install or build commands in the manifest."
       }
     ]
   },
-  "reviewedAt": "2026-12-30T08:03:23Z"
+  "reviewedAt": "2026-12-30T14:02:42Z"
 }

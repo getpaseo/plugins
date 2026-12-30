@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-groupdock",
-    "version": "0.12.1",
-    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.12.1.tgz",
-    "integrity": "sha512-h6TFPwbPAkrsmCthdWtpSIFmUd096bdArU57lQ0B6rmU+YPJnPHK8Tax7B8sOQeuIrH9d9s2FmSUOhfiImkv0A=="
+    "version": "0.13.1",
+    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.13.1.tgz",
+    "integrity": "sha512-BireP7j1fpa1ju3kODMV3eLgKu3QUWlJonnEph2j4tD2lpTKNxRyJSf1mu9bO3+E65V4Af6Lscw4OoLqucSAmQ=="
   },
   "repository": {
     "url": "https://github.com/akikuno/paseo-groupdock",
-    "commit": "e79ac17281c09d3bdc21fb4046eacae8fa22eea6"
+    "commit": "8a1f9e032aad97921b457552ac9692ea75a22124"
   },
   "categories": [
     "sidebar"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-29T14:02:53Z",
+  "reviewedAt": "2026-12-30T14:02:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7907",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8155",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published npm tarball against its SHA-512 hash."
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No manifest install or build commands."
+        "summary": "No install or build commands in the manifest."
       }
     ],
     "capabilities": [
@@ -64,6 +64,11 @@
         "id": "cap.dashboard",
         "label": "Dashboard",
         "summary": "Reads workspace files for previews and starts agents from dashboard controls."
+      },
+      {
+        "id": "cap.preview",
+        "label": "HTML previews",
+        "summary": "Opening a local HTML page in the browser serves its assets on loopback and allows page scripts to access the network."
       }
     ]
   }

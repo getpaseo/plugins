@@ -9,17 +9,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/n0ctx/paseo-claude-quota.git",
-    "commit": "2d10d3ae36c0381e21516616864ebd11d72055b0",
-    "tag": "v0.0.5"
+    "commit": "32d9fc222c557b3f41d24547ada1c427d0e84558",
+    "tag": "v0.0.6"
   },
   "repository": {
     "url": "https://github.com/n0ctx/paseo-claude-quota",
-    "commit": "2d10d3ae36c0381e21516616864ebd11d72055b0"
+    "commit": "32d9fc222c557b3f41d24547ada1c427d0e84558"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8075",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8131",
     "platforms": [
       "desktop",
       "web"
@@ -32,7 +32,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "No plugin installation commands or build steps."
+        "summary": "No install or build commands."
       }
     ],
     "capabilities": [
@@ -40,11 +40,6 @@
         "id": "cap.accounts",
         "label": "Account data",
         "summary": "Reads account and provider settings and combines saved quota readings for matching accounts across hosts in the connected app."
-      },
-      {
-        "id": "cap.settings",
-        "label": "Provider settings",
-        "summary": "Turning off built-in collection adds a setting sources flag to the host Claude command."
       },
       {
         "id": "cap.codex",
@@ -57,22 +52,17 @@
         "summary": "Loads an extension into interactive Pi sessions to record rate limits from provider responses."
       },
       {
-        "id": "cap.claude-quota-events",
-        "label": "Claude quota events",
-        "summary": "Loads a Claude Code mod to collect quota events and reads local account metadata."
-      },
-      {
-        "id": "cap.claude-quota-events",
-        "label": "Claude quota events",
-        "summary": "Uses a Claude Code mod on Windows and can add collectors to terminal sessions when enabled."
-      },
-      {
         "id": "cap.alerts",
         "label": "Usage alerts",
         "summary": "Stores alert state locally and notifies you when usage crosses configured thresholds."
+      },
+      {
+        "id": "cap.claude",
+        "label": "Claude quota events",
+        "summary": "Reads Claude session output through a local relay and can add collectors to terminal sessions when enabled."
       }
     ]
   },
   "publishedAt": "2026-12-25T16:03:43Z",
-  "reviewedAt": "2026-12-30T08:03:26Z"
+  "reviewedAt": "2026-12-30T12:04:12Z"
 }

@@ -1,0 +1,51 @@
+{
+  "id": "ioyy900205/speech-scope",
+  "submittedBy": "ioyy900205",
+  "submittedAt": "2026-12-30T09:36:36Z",
+  "publishedAt": "2026-12-30T12:03:53Z",
+  "categories": [
+    "workspaces"
+  ],
+  "repository": {
+    "url": "https://github.com/ioyy900205/speech-scope",
+    "commit": "65d834af3bc4cd922cefeca7abef8781d5f43bfd"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ioyy900205/speech-scope.git",
+    "commit": "65d834af3bc4cd922cefeca7abef8781d5f43bfd"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.audio",
+        "label": "Host recordings",
+        "summary": "Lists directories and reads audio anywhere the daemon account can access, including outside your workspace."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local audio tools",
+        "summary": "Runs FFprobe and FFmpeg on the host and sends decoded samples to your connected client."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8111",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T12:03:53Z"
+}

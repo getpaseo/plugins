@@ -18,5 +18,40 @@
   "submittedAt": "2026-12-10T19:33:50Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-12-10T20:04:21Z",
-  "reviewedAt": "2026-12-30T12:57:35Z"
+  "reviewedAt": "2026-12-30T14:02:54Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8156",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands in the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.disk",
+        "label": "Disk cleanup",
+        "summary": "Scans local storage and cleans selected files and worktrees.",
+        "details": "The new capacity view separates space freed immediately from large files moved to Trash."
+      },
+      {
+        "id": "cap.commands",
+        "label": "Windows cache discovery",
+        "summary": "Uses fixed cache lookup commands with restricted arguments for Windows batch files."
+      }
+    ]
+  }
 }

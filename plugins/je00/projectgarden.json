@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-projectgarden",
-    "version": "0.3.1",
-    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.3.1.tgz",
-    "integrity": "sha512-Yb6J7rhjUOxnN8prKUtt6Jm+IaPhhuOHfRF00MOXWfIgLRjj7KPxRi8QkGFew4cU7IgbTHzeNfhdiftLxTqrTg=="
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-projectgarden/-/paseo-projectgarden-0.4.0.tgz",
+    "integrity": "sha512-7Qy+h+b5dxdfObIXY1org4rFxvLxoxI4IyYJ3Eg0aeDGLhnaxPlxzpu0MvEW+xqtpZsQf9Xl0frJbDTg87RmRA=="
   },
   "repository": {
     "url": "https://github.com/je00/paseo-projectgarden/tree/HEAD/tools/paseo-plugin"
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-11T02:03:30Z",
   "submittedBy": "je00",
   "publishedAt": "2026-12-11T02:03:30Z",
-  "reviewedAt": "2026-12-25T14:04:18Z",
+  "reviewedAt": "2026-12-30T14:02:58Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7288",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8160",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published package against the pinned npm SHA-512 digest."
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
-      },
-      {
-        "id": "changes",
-        "summary": "Startup now reads the host model list through the Paseo SDK after toolchain initialization."
+        "summary": "No install or build commands in the manifest."
       }
     ],
     "capabilities": [

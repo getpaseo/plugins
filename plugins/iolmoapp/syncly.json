@@ -3,7 +3,7 @@
   "submittedBy": "iolmoapp",
   "submittedAt": "2026-12-28T22:44:46Z",
   "publishedAt": "2026-12-29T00:02:17Z",
-  "reviewedAt": "2026-12-30T12:04:04Z",
+  "reviewedAt": "2026-12-30T14:02:50Z",
   "categories": [
     "daemon-management",
     "extras",
@@ -12,16 +12,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/syncly.git",
-    "commit": "93778a3970819ea82c7640ed44b901f2b47dce0b"
+    "commit": "658d01050efaae1883fdff9f1efdd47ae12711d3",
+    "tag": "v1.0.4"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/syncly",
-    "commit": "93778a3970819ea82c7640ed44b901f2b47dce0b"
+    "commit": "658d01050efaae1883fdff9f1efdd47ae12711d3"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8123",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8152",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +37,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "No install or build commands."
+        "summary": "No install or build commands in the manifest."
       }
     ],
     "capabilities": [
@@ -49,6 +50,11 @@
         "id": "cap.restore",
         "label": "Plugin installation",
         "summary": "Host transfer can reinstall managed plugins from registry, Git and npm sources on the destination."
+      },
+      {
+        "id": "cap.builds",
+        "label": "Destination builds",
+        "summary": "Copying local plugins between hosts can run their declared build commands and install npm dependencies on the destination."
       }
     ]
   }

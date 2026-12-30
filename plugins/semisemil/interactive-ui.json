@@ -9,17 +9,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "d19d6bd1857611aba5a9aabe85e47785d52a115c",
+    "commit": "25d5fa69ea806e8d7e531612abc00cefbdc40f9c",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "d19d6bd1857611aba5a9aabe85e47785d52a115c"
+    "commit": "25d5fa69ea806e8d7e531612abc00cefbdc40f9c"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8003",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8105",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked installation requirements and dependency sources."
+        "summary": "npm ci uses integrity-pinned npm registry packages with development dependencies and lifecycle scripts disabled. The build embeds the locked Pele library."
       }
     ],
     "capabilities": [
@@ -70,9 +70,14 @@
         "label": "Workspace images",
         "summary": "Loads local images for interactive diagrams and overlays.",
         "details": "server/workspace-file.ts checks canonical workspace containment, file format and size before returning bytes."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies table data to the clipboard when you choose Copy."
       }
     ]
   },
-  "reviewedAt": "2026-12-30T02:02:41Z",
+  "reviewedAt": "2026-12-30T10:03:38Z",
   "publishedAt": "2026-12-12T08:14:45Z"
 }

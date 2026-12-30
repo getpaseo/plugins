@@ -1,0 +1,44 @@
+{
+  "id": "finalsoul1/quiet-light",
+  "submittedBy": "finalsoul1",
+  "submittedAt": "2026-12-30T09:06:51Z",
+  "publishedAt": "2026-12-30T10:03:36Z",
+  "categories": [
+    "themes"
+  ],
+  "repository": {
+    "url": "https://github.com/finalsoul1/paseo-plugins",
+    "commit": "2ccd12fe05f87babd37cc10f389f2ee6fb2df0b7"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/finalsoul1/paseo-plugins.git",
+    "pluginPath": "themes/paseo-quiet-light",
+    "commit": "2ccd12fe05f87babd37cc10f389f2ee6fb2df0b7",
+    "tag": "quiet-light-v1.0.0"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8100",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": []
+  },
+  "reviewedAt": "2026-12-30T10:03:36Z"
+}

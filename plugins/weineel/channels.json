@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/weineel/paseo-channels.git",
-    "commit": "374e80a69331d6ac4840280fb9ba190e67059597",
-    "tag": "v0.3.1"
+    "commit": "6affeb5dde1a604c7345b46a87f7bdc3f5eb28c1"
   },
   "repository": {
     "url": "https://github.com/weineel/paseo-channels",
-    "commit": "374e80a69331d6ac4840280fb9ba190e67059597"
+    "commit": "6affeb5dde1a604c7345b46a87f7bdc3f5eb28c1"
   },
   "categories": [
     "orchestration",
@@ -17,11 +16,11 @@
   "submittedAt": "2026-12-09T08:06:39Z",
   "submittedBy": "weineel",
   "publishedAt": "2026-12-09T08:50:00Z",
-  "reviewedAt": "2026-12-23T08:03:30Z",
+  "reviewedAt": "2026-12-30T12:04:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6902",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8139",
     "platforms": [
       "desktop",
       "web"
@@ -30,11 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the manifest and entry files at the pinned Git commit."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Uses a locked npm install with lifecycle scripts disabled."
+        "summary": "npm ci uses a locked npm registry tree with development dependencies and lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -72,6 +71,11 @@
         "id": "cap.registration",
         "label": "Bot registration",
         "summary": "Requests Feishu app credentials when you authorize bot creation."
+      },
+      {
+        "id": "cap.attachments",
+        "label": "Chat attachments",
+        "summary": "Downloads files from connected messaging services and passes them to agents with the message."
       }
     ]
   }

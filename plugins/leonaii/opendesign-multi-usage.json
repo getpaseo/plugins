@@ -1,0 +1,48 @@
+{
+  "id": "leonaii/opendesign-multi-usage",
+  "submittedBy": "leonaii",
+  "submittedAt": "2026-12-30T07:39:11Z",
+  "publishedAt": "2026-12-30T08:03:24Z",
+  "categories": [
+    "sidebar"
+  ],
+  "repository": {
+    "url": "https://github.com/leonaii/opendesign-multi-usage",
+    "commit": "ec31152f0836b46d67ae8f0a8250fb9819dff140"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/leonaii/opendesign-multi-usage.git",
+    "commit": "ec31152f0836b46d67ae8f0a8250fb9819dff140"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sessions",
+        "label": "OpenDesign sessions",
+        "summary": "Sends configured session cookies to amr-api.open-design.ai to read plan limits, balance and usage."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8073",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No plugin installation commands or build steps."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T08:03:24Z"
+}

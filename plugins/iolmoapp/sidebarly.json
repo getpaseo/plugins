@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/sidebarly.git",
-    "commit": "9c12eaa910f4a898d2c10f434012318c2fee589e",
-    "tag": "v1.5.1"
+    "commit": "5f0b6cb80ca0dc79a6e0cc1d6b7bfc2da5f921b4",
+    "tag": "v1.5.2"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/sidebarly",
-    "commit": "9c12eaa910f4a898d2c10f434012318c2fee589e"
+    "commit": "5f0b6cb80ca0dc79a6e0cc1d6b7bfc2da5f921b4"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-17T02:02:06Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-17T02:02:06Z",
-  "reviewedAt": "2026-12-30T14:02:48Z",
+  "reviewedAt": "2026-12-30T18:03:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8150",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8187",
     "platforms": [
       "desktop",
       "web",

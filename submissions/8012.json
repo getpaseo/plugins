@@ -1,0 +1,14 @@
+{
+  "issue": 8012,
+  "title": "Update AX Computer Use (v2.1.0: resident daemon, Vision OCR, dirty-tile diff, AXObserver wait, ax_batch & ax_recipe)",
+  "submittedBy": "shinelinxx",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/shinelinxx/paseo-ax-computer-use",
+    "ref": "4d1dd955cbe50fd28b4fd845a4282c108be55745"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ]
+}

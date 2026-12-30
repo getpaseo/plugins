@@ -18,5 +18,61 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-29T22:45:40Z"
+  "reviewedAt": "2026-12-30T00:02:54Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7991",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both published npm archives against their pinned SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "Usage charts and session attribution use local provider histories."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation or build commands are declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Session and quota history",
+        "summary": "Reads local agent logs and project settings and saves usage caches, an agent directory and quota history."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Account access",
+        "summary": "Reads Claude credentials including macOS Keychain entries for nondefault homes, Cursor and Antigravity account data and optional Pi keys."
+      },
+      {
+        "id": "cap.network",
+        "label": "External services",
+        "summary": "Fetches pricing and provider usage and sends enabled Pi keys to the corresponding DeepSeek or Moonshot API."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Claude, Codex and Antigravity commands for version and quota information."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Combines usage summaries from the hosts you select."
+      },
+      {
+        "id": "cap.usage-history",
+        "label": "Usage history",
+        "summary": "Reads local Codex sessions and groups quota windows by provider and account."
+      }
+    ]
+  }
 }

@@ -1,0 +1,55 @@
+{
+  "id": "li-charles-one/session-manager",
+  "submittedBy": "Li-Charles-One",
+  "submittedAt": "2026-12-30T07:53:34Z",
+  "publishedAt": "2026-12-30T08:03:30Z",
+  "categories": [
+    "sidebar",
+    "utils",
+    "extras"
+  ],
+  "repository": {
+    "url": "https://github.com/Li-Charles-One/paseo-session-manager",
+    "commit": "1a5d5c2964710371ef07e34018c0ef6223f4bce4"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Li-Charles-One/paseo-session-manager.git",
+    "commit": "1a5d5c2964710371ef07e34018c0ef6223f4bce4"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sessions",
+        "label": "Local history",
+        "summary": "Reads local session files and databases and can delete selected session data after confirmation."
+      },
+      {
+        "id": "cap.cli",
+        "label": "Local commands",
+        "summary": "Runs provider commands and checks running processes to identify sessions in use."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8081",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No plugin installation commands or build steps."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T08:03:30Z"
+}

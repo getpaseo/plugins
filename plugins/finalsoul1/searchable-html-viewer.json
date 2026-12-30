@@ -1,0 +1,48 @@
+{
+  "id": "finalsoul1/searchable-html-viewer",
+  "submittedBy": "finalsoul1",
+  "submittedAt": "2026-12-30T07:42:19Z",
+  "publishedAt": "2026-12-30T08:03:28Z",
+  "categories": [
+    "workspaces"
+  ],
+  "repository": {
+    "url": "https://github.com/finalsoul1/paseo-plugins",
+    "commit": "b2c66a648de364ea77b437e98473fd0ba46320ca"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/finalsoul1/paseo-plugins.git",
+    "pluginPath": "plugins/searchable-html-viewer",
+    "commit": "b2c66a648de364ea77b437e98473fd0ba46320ca",
+    "tag": "searchable-html-viewer-v1.0.0"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.preview",
+        "label": "HTML execution",
+        "summary": "Renders workspace HTML with scripts enabled in a sandboxed frame that restricts network access."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8077",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci omits development dependencies and disables lifecycle scripts with integrity-pinned npm packages and a local UI kit in the pinned tree."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T08:03:28Z"
+}

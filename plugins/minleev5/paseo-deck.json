@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/MinLeeV5/paseo-deck.git",
-    "commit": "a1b56c9f8c8489fa2f78622e64623816941252c9",
-    "tag": "v1.8.1",
+    "commit": "650ddb9699fb08351eb7e61023343b2a4b0c93a6",
+    "tag": "v1.9.0",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/MinLeeV5/paseo-deck",
-    "commit": "a1b56c9f8c8489fa2f78622e64623816941252c9"
+    "commit": "650ddb9699fb08351eb7e61023343b2a4b0c93a6"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-12T06:30:58Z",
   "submittedBy": "MinLeeV5",
   "publishedAt": "2026-11-12T06:30:58Z",
-  "reviewedAt": "2026-12-30T10:03:42Z",
+  "reviewedAt": "2026-12-30T18:03:02Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8109",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8164",
     "platforms": [
       "desktop",
       "web",

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-slack",
-    "version": "0.1.0-beta.7",
-    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.7.tgz",
-    "integrity": "sha512-wiuhkDqZtJnx5DVFe/VrrYTi2w3xnFroFcqPVSxZUFNN3JwydU0fvDwhiC7b16wqGFKb8tIRFMGdW03ZCdix+g=="
+    "version": "0.1.0-beta.10",
+    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.10.tgz",
+    "integrity": "sha512-OZunYtjtsXEKVHmt+fQ8aYRdNsi7RKsEZ69yD86lddSe/5WDTjHheDxfvbDW4uYE7yAqnt16SWCFO3FYHKlxwg=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-slack",
-    "commit": "4c8bfb7255a504f70385ac9356164415b982e5a7"
+    "commit": "826029b8beeb9c4f35d695c9e40510e2aa4097fd"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-29T09:12:09Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-12-29T09:12:09Z",
-  "reviewedAt": "2026-12-30T11:15:59Z",
+  "reviewedAt": "2026-12-30T13:52:14Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8119",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8163",
     "platforms": [
       "desktop",
       "web",
@@ -32,8 +32,8 @@
     "notes": [
       {
         "id": "prerelease",
-        "summary": "0.1.0-beta.7 is a beta, and sharing one app with a team is still new.",
-        "details": "Tested in a real Paseo with stand-ins for Slack and Cloudflare. An app of one's own was used on one real Slack workspace. Joining with a link wasn't tried on a real workspace yet. Putting the relay into a Cloudflare account the user already has was tested with a stand-in for Cloudflare only."
+        "summary": "0.1.0-beta.10 is a beta, and sharing one app with a team is still new.",
+        "details": "Tested in a real Paseo with stand-ins for Slack and Cloudflare. An app of one's own was used on one real Slack workspace. Joining with a link wasn't tried on a real workspace yet. Putting the relay into a Cloudflare account the user already has was tested with a stand-in for Cloudflare only. Slack showing the app as an agent, that the agent works, and Slack's Stop button were tested with a stand-in for Slack only."
       }
     ],
     "passed": [
@@ -51,13 +51,13 @@
         "id": "cap.network",
         "label": "Slack and Cloudflare",
         "summary": "Once set up, receives the user's Slack messages and posts answers, directly at slack.com or, for a team's app, through a relay on the Cloudflare account of whoever runs that app.",
-        "details": "An own app: server/slack-socket.ts opens Slack's Socket Mode WebSocket, server/slack-api.ts calls https://slack.com/api, server/files.ts downloads the user's files only from files.slack.com. A team's app: server/relay/link.ts keeps a WebSocket to the relay the user set up or joined; the relay holds the bot token, and every Paseo checks Slack's signature itself (server/relay/check.ts). Whoever runs a team's app can read what the members write to it, the answers, the files, and any message they use the app's menu on, and can write to their agents in their name. No listener is opened."
+        "details": "An own app: server/slack-socket.ts opens Slack's Socket Mode WebSocket, server/slack-api.ts calls https://slack.com/api, server/files.ts downloads the user's files only from files.slack.com. A team's app: server/relay/link.ts keeps a WebSocket to the relay the user set up or joined; the relay holds the bot token, and every Paseo checks Slack's signature itself (server/relay/check.ts). Whoever runs a team's app can read what the members write to it, the answers, the files, and any message they use the app's menu on, and can write to their agents in their name. No listener is opened. A new app asks Slack for chat:write, im:history, files:read and assistant:write, which Slack requires of an app that it shows as an agent; commands is added for the message menu, and always for a team's app. When Slack refuses the agent part, the app can be made without it."
       },
       {
         "id": "cap.cloudflare",
         "label": "A program at Cloudflare",
         "summary": "When the user chooses to share an app and presses Set it up, uploads a small program, the relay, to Cloudflare.",
-        "details": "server/relay/share.ts, cloudflare-api.ts and temporary.ts. The press accepts Cloudflare's terms, which the page links. Cloudflare makes a temporary account, after a puzzle that server/relay/puzzle.ts solves in a worker thread (fixed source, no input but numbers), and deletes it after an hour unless the user claims it. With a Cloudflare token of the user it goes into an account they already have. When that account has no workers.dev name yet, the page shows the name it would get, and it is set only after the user agrees. Settings can delete the relay again."
+        "details": "server/relay/share.ts, cloudflare-api.ts and temporary.ts. The press accepts Cloudflare's terms, which the page links. Cloudflare makes a temporary account, after a puzzle that server/relay/puzzle.ts solves in a worker thread (fixed source, no input but numbers), and deletes it after an hour unless the user claims it. With a Cloudflare token of the user it goes into an account they already have. When that account has no workers.dev name yet, the page shows the name it would get, and it is set only after the user agrees. The relay is deleted at Cloudflare, where Settings links to, or by the slack_setup tool with a Cloudflare token. When a setup is stopped halfway, the plugin deletes what it made as long as it still has the token."
       },
       {
         "id": "cap.credentials",
@@ -68,14 +68,14 @@
       {
         "id": "cap.agents",
         "label": "Agents",
-        "summary": "Sends the user's Slack messages as prompts to the one agent they chose, and posts that agent's answer to them in Slack.",
-        "details": "server/agent-chat.ts and server/paseo.ts. An answer is posted by itself only when every prompt of the turn came from Slack. The chosen agent also gets the tools slack_send and slack_ask and a few lines of instructions, and an idle session is opened again so that it has them. Every agent gets slack_setup, which asks for a confirmation before it changes who gets the messages or disconnects."
+        "summary": "Sends the user's Slack messages as prompts to the one agent they chose, posts that agent's answer to them in Slack, and stops it when the user presses Stop there.",
+        "details": "server/agent-chat.ts and server/paseo.ts. An answer is posted by itself only when every prompt of the turn came from Slack. The chosen agent also gets the tools slack_send and slack_ask and a few lines of instructions, and an idle session is opened again so that it has them. Every agent gets slack_setup, which asks for a confirmation before it changes who gets the messages or disconnects. While the agent works on a message from Slack, Slack is told so, and whether it waits for an OK. Slack's Stop button ends the turn that the message of this thread is in, all of it; a turn that has nothing of this thread goes on. Paseo can't name the turn to stop, so one that ends at the same moment can cost the next one."
       },
       {
         "id": "cap.filesystem",
         "label": "Its own files",
         "summary": "Keeps waiting messages, settings and, for a day, downloaded files under Paseo's own data folder.",
-        "details": "plugin-data/slack and plugin-data/slack-line, with modes 0600 and 0700. A second app that is set up beside the first has a folder of its own inside plugin-data/slack."
+        "details": "plugin-data/slack and plugin-data/slack-line, with modes 0600 and 0700. A second app that is set up beside the first has a folder of its own inside plugin-data/slack. After an app is removed, the links to its pages at Slack and Cloudflare stay in removed.json, without a key, until the user says that it is deleted there."
       },
       {
         "id": "cap.subprocesses",

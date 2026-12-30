@@ -16,5 +16,34 @@
   "submittedAt": "2026-12-29T15:10:57Z",
   "submittedBy": "isnow890",
   "publishedAt": "2026-12-29T16:02:06Z",
-  "reviewedAt": "2026-12-30T12:59:39Z"
+  "reviewedAt": "2026-12-30T14:02:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8159",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands in the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.themes",
+        "label": "Themes",
+        "summary": "Adds Night Owl and Light Owl appearance options."
+      }
+    ]
+  }
 }

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-slack",
-    "version": "0.1.0-beta.4",
-    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.4.tgz",
-    "integrity": "sha512-7ajhtJ44bbvRfm6LA04aJQ3J0fqk0+Af1HiyXT5H6xlZq/3Cd6cNUe2WYugCBjrEQfgFWQe8VUe1JnAtEpWtBQ=="
+    "version": "0.1.0-beta.7",
+    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.7.tgz",
+    "integrity": "sha512-wiuhkDqZtJnx5DVFe/VrrYTi2w3xnFroFcqPVSxZUFNN3JwydU0fvDwhiC7b16wqGFKb8tIRFMGdW03ZCdix+g=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-slack",
-    "commit": "79e297ebc73ec923c41b42793064713b77007cf2"
+    "commit": "4c8bfb7255a504f70385ac9356164415b982e5a7"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-29T09:12:09Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-12-29T09:12:09Z",
-  "reviewedAt": "2026-12-30T10:03:35Z",
+  "reviewedAt": "2026-12-30T11:15:59Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8097",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8119",
     "platforms": [
       "desktop",
       "web",
@@ -32,8 +32,8 @@
     "notes": [
       {
         "id": "prerelease",
-        "summary": "0.1.0-beta.4 is a beta, and sharing one app with a team is new in it.",
-        "details": "Tested in a real Paseo with stand-ins for Slack and Cloudflare. An app of one's own was used on one real Slack workspace. Joining with a link wasn't tried on a real workspace yet."
+        "summary": "0.1.0-beta.7 is a beta, and sharing one app with a team is still new.",
+        "details": "Tested in a real Paseo with stand-ins for Slack and Cloudflare. An app of one's own was used on one real Slack workspace. Joining with a link wasn't tried on a real workspace yet. Putting the relay into a Cloudflare account the user already has was tested with a stand-in for Cloudflare only."
       }
     ],
     "passed": [
@@ -57,13 +57,13 @@
         "id": "cap.cloudflare",
         "label": "A program at Cloudflare",
         "summary": "When the user chooses to share an app and presses Set it up, uploads a small program, the relay, to Cloudflare.",
-        "details": "server/relay/share.ts, cloudflare-api.ts and temporary.ts. The press accepts Cloudflare's terms, which the page links. Cloudflare makes a temporary account, after a puzzle that server/relay/puzzle.ts solves in a worker thread (fixed source, no input but numbers), and deletes it after an hour unless the user claims it. With a Cloudflare token of the user it goes straight to their account. Settings can delete the relay again."
+        "details": "server/relay/share.ts, cloudflare-api.ts and temporary.ts. The press accepts Cloudflare's terms, which the page links. Cloudflare makes a temporary account, after a puzzle that server/relay/puzzle.ts solves in a worker thread (fixed source, no input but numbers), and deletes it after an hour unless the user claims it. With a Cloudflare token of the user it goes into an account they already have. When that account has no workers.dev name yet, the page shows the name it would get, and it is set only after the user agrees. Settings can delete the relay again."
       },
       {
         "id": "cap.credentials",
         "label": "Credentials",
         "summary": "Stores the Slack keys of the app in files only that user can read, and reads the daemon password, when one is set, to open its own daemon connection.",
-        "details": "An own app: plugin-data/slack/app-token and bot-token. A team's app: the signing secret and this computer's own keys (relay.json), and on the owner's computer the client secret (relay-place.json). All with mode 0600 in 0700 folders. During the setup of a team's app the user may paste a Slack app configuration token, which can change their Slack apps: it is kept in memory only, sent only to slack.com, and revoked after the app is made or after ten minutes (server/relay/make-app.ts). A Cloudflare token that the user pastes, needed only when setting up by hand, updating or deleting the relay, isn't kept. The token and the claim link of the temporary Cloudflare account are in relay-place.json (0600) until the user says they kept the account, an hour at most. server/daemon-endpoint reads PASEO_PASSWORD, PASEO_PASSWORD_FILE or the daemon's local credential."
+        "details": "An own app: plugin-data/slack/app-token and bot-token. A team's app: the signing secret and this computer's own keys (relay.json), and on the owner's computer the client secret (relay-place.json). All with mode 0600 in 0700 folders. During the setup of a team's app the user may paste a Slack app configuration token, which can change their Slack apps: it is kept in memory only, sent only to slack.com, and revoked after the app is made or after ten minutes (server/relay/make-app.ts). A Cloudflare token that the user pastes, needed only when the relay goes into an account they have, and to update or delete it, isn't kept. The token and the claim link of the temporary Cloudflare account are in relay-place.json (0600) until the user says they kept the account, an hour at most. server/daemon-endpoint reads PASEO_PASSWORD, PASEO_PASSWORD_FILE or the daemon's local credential."
       },
       {
         "id": "cap.agents",
@@ -87,7 +87,7 @@
         "id": "cap.plugin-rpc",
         "label": "Other plugins",
         "summary": "Other plugins can use the same Slack app through the daemon, and a Slack app that Follow-up holds can move here when the user asks.",
-        "details": "docs/contract.md in the repository lists the calls. Which plugin gets the messages is chosen by the user."
+        "details": "docs/contract.md in the repository lists the calls. Which plugin gets the messages is chosen by the user. On an app that somebody else runs, messages and presses are marked as unproven for the other plugin until the user switches on \"My answers in Slack count\"."
       }
     ]
   }

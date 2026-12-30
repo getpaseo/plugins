@@ -1,0 +1,16 @@
+{
+  "issue": 8122,
+  "title": "Update Ringly to v2.2.4",
+  "submittedBy": "iolmoapp",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/iolmoapp/ringly",
+    "ref": "c16b5e67d0c41e18bd89a156480db60a0d161b76",
+    "pluginPath": "plugin"
+  },
+  "categories": [
+    "orchestration",
+    "extras",
+    "utils"
+  ]
+}

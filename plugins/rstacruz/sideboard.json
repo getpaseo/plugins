@@ -6,8 +6,8 @@
     "workspaces"
   ],
   "submittedBy": "rstacruz",
-  "submittedAt": "2026-12-30T18:03:17Z",
-  "publishedAt": "2026-12-30T18:03:17Z",
+  "submittedAt": "2026-12-27T06:02:41Z",
+  "publishedAt": "2026-12-27T06:02:41Z",
   "artifact": {
     "package": "@rstacruz/paseo-sideboard",
     "version": "0.1.1",
@@ -23,7 +23,9 @@
     "score": 4,
     "platforms": [
       "desktop",
-      "web"
+      "web",
+      "ios",
+      "android"
     ],
     "notes": [],
     "passed": [

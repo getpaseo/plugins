@@ -9,18 +9,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/matheusAle/paseo-better-annotations.git",
-    "commit": "7deb830a9b3d148785f353135cf6d686b869d098",
-    "tag": "v1.0.0"
+    "commit": "87450410c7923278fe15a31a1fbe8993d9fcd300",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/matheusAle/paseo-better-annotations",
-    "commit": "7deb830a9b3d148785f353135cf6d686b869d098"
+    "commit": "87450410c7923278fe15a31a1fbe8993d9fcd300"
   },
-  "reviewedAt": "2026-12-23T03:08:43Z",
+  "reviewedAt": "2026-12-30T18:03:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6562",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8177",
     "platforms": [
       "desktop",
       "web",

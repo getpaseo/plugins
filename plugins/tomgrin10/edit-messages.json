@@ -1,0 +1,78 @@
+{
+  "id": "tomgrin10/edit-messages",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-edit-messages",
+    "version": "0.1.0-beta.2",
+    "resolved": "https://registry.npmjs.org/paseo-edit-messages/-/paseo-edit-messages-0.1.0-beta.2.tgz",
+    "integrity": "sha512-6Nzfthf59hjMHMAFoQZcTVwHdak/qiYJ+rQs0hNAfNYrRKlJFxsLM6LM5vykpYIQIjb9A+OSj0kMNOr0bJD4rw=="
+  },
+  "repository": {
+    "url": "https://github.com/tomgrin10/paseo-edit-messages",
+    "commit": "5a5221151db055916d9ae929e355826a6be7a8e0"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-30T13:39:31Z",
+  "submittedBy": "tomgrin10",
+  "publishedAt": "2026-12-30T13:39:31Z",
+  "reviewedAt": "2026-12-30T14:37:26Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8166",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "prerelease",
+        "summary": "0.1.0-beta.2 is a beta.",
+        "details": "95 tests; the first beta was used in a real Paseo. When several people use one Paseo, only what the user sent with their own account counts as theirs. Among several people, a message that still waits in the queue, was sent later with Defer or came from a pull request with Send to Paseo doesn't say who sent it, so it can't be corrected (a queued one can, once the agent has it)."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 0.1.0-beta.2 tarball matches the registry pin and npm SHA-512 metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no production dependencies and no install commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All shipped code is readable TypeScript or plain JavaScript."
+      },
+      {
+        "id": "user-control",
+        "summary": "Nothing is sent before the user edits a message or takes it back, and a take-back can be undone for six seconds.",
+        "details": "server/take-backs.ts. Every call checks that the caller can see that chat (index.server.ts)."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agents",
+        "summary": "Sends the user's correction as a message to the agent that got the original one, and changes or removes a message that still waits in the queue.",
+        "details": "index.server.ts, server/take-backs.ts and client/actions.ts. Icons and commands act only on messages whose id says that a person wrote them (shared/whose.ts). Nothing the agent did is undone."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Its own files",
+        "summary": "Keeps the corrections in one file under Paseo's own data folder.",
+        "details": "plugin-data/edit-messages/corrections.json: which message, what was changed and when. The corrections of a deleted chat are removed at the next cleanup. Nothing leaves the computer, and no other host is contacted."
+      },
+      {
+        "id": "cap.app-page",
+        "label": "The app's page",
+        "summary": "Adds two icons to the row of the user's own messages in the app.",
+        "details": "client/row-buttons.ts finds the row Paseo drew, with one pointer and one focus listener and no timer. If Paseo draws it differently the icons stay away. It reads Paseo's setting for messages to a working agent from the browser's storage (index.client.tsx)."
+      }
+    ]
+  }
+}

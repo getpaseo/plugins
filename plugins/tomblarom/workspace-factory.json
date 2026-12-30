@@ -1,0 +1,61 @@
+{
+  "id": "tomblarom/workspace-factory",
+  "submittedBy": "Tomblarom",
+  "submittedAt": "2026-12-30T08:04:34Z",
+  "publishedAt": "2026-12-30T08:05:44Z",
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ],
+  "repository": {
+    "url": "https://github.com/Tomblarom/paseo-workspace-factory",
+    "commit": "77e2c6d852c46a046b34c1cadb4d271d5d012895"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Tomblarom/paseo-workspace-factory.git",
+    "pluginPath": "plugin",
+    "commit": "77e2c6d852c46a046b34c1cadb4d271d5d012895",
+    "tag": "v0.1.0"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent handover",
+        "summary": "Creates worker sessions and sends checkpoints, Git state and reports to replacement coordinators through configured providers."
+      },
+      {
+        "id": "cap.commands",
+        "label": "Local commands",
+        "summary": "Runs Git, flock, GitHub CLI and Paseo commands using configured daemon and GitHub credentials."
+      },
+      {
+        "id": "cap.state",
+        "label": "Workspace data",
+        "summary": "Stores plans locally and reads session history and available quota data for routing."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8083",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No plugin installation commands or build steps."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T08:05:44Z"
+}

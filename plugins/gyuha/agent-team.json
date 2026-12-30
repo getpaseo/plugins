@@ -17,12 +17,35 @@
   "submittedAt": "2026-10-29T07:36:17Z",
   "submittedBy": "gyuha",
   "publishedAt": "2026-10-29T07:36:17Z",
-  "reviewedAt": "2026-12-30T15:32:17Z",
+  "reviewedAt": "2026-12-30T18:03:15Z",
   "listing": {
     "description": "Create teams of coding agents with chosen providers and models, coordinated by an orchestrator in one shared workspace.",
     "media": [
       "https://raw.githubusercontent.com/gyuha/paseo-agent-team/0a26fcbbde15c7ab9b77f10a1d5e3b29798fcc5a/images/agent-dashboard.gif",
       "https://raw.githubusercontent.com/gyuha/paseo-agent-team/de38d315e25f3e17374426f46080c7b5ef3789ed/images/create-agent-team.png"
     ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry files."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent conversations",
+        "summary": "Reads team timelines and coordinates agents in the project."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8179"
   }
 }

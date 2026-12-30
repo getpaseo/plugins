@@ -18,5 +18,39 @@
     "commit": "2c0321c1a826f00c5fc95e4882e41a70dc3cfe45",
     "tag": "v0.2.1"
   },
-  "reviewedAt": "2026-12-30T08:18:16Z"
+  "reviewedAt": "2026-12-30T10:03:25Z",
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.git",
+        "label": "Profile sync",
+        "summary": "Runs Git to transfer selected profiles to and from your repository manually or on an opt-in schedule."
+      },
+      {
+        "id": "cap.profiles",
+        "label": "Local changes",
+        "summary": "Updates local profiles and saves backups before applying changes."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8085",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands."
+      }
+    ]
+  }
 }

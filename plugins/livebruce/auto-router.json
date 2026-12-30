@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "9fcce81d9c073a067a4b269d451601a9bed93f99",
+    "commit": "ad2d306cb2a821faf1cf65ea1c5f67312fbd8852",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "9fcce81d9c073a067a4b269d451601a9bed93f99"
+    "commit": "ad2d306cb2a821faf1cf65ea1c5f67312fbd8852"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-27T18:03:57Z",
+  "reviewedAt": "2026-12-30T02:02:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7603",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8016",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +36,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build step is required."
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [
@@ -86,6 +86,11 @@
         "id": "cap.routing-log",
         "label": "Routing log",
         "summary": "Stores chat IDs, model choices and timings locally on the daemon without message text."
+      },
+      {
+        "id": "cap.delegate-config",
+        "label": "Chat configuration",
+        "summary": "Passes matching chat instructions and MCP server settings to the selected delegate."
       }
     ]
   }

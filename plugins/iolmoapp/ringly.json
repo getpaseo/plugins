@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "219370d9967cb5db4a93733a6a05499be956a92c",
+    "commit": "32870fe02310fccb3f8a66ae06d92ff4c5d7cb7a",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "219370d9967cb5db4a93733a6a05499be956a92c"
+    "commit": "32870fe02310fccb3f8a66ae06d92ff4c5d7cb7a"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-30T02:02:43Z",
+  "reviewedAt": "2026-12-30T10:03:26Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8005",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8087",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked installation requirements and dependency sources."
+        "summary": "npm ci uses integrity-pinned npm registry packages with development dependencies and lifecycle scripts disabled."
       }
     ],
     "capabilities": [

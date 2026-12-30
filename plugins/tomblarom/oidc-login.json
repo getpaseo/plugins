@@ -1,0 +1,59 @@
+{
+  "id": "tomblarom/oidc-login",
+  "submittedBy": "Tomblarom",
+  "submittedAt": "2026-12-30T09:24:18Z",
+  "publishedAt": "2026-12-30T10:03:40Z",
+  "categories": [
+    "daemon-management"
+  ],
+  "repository": {
+    "url": "https://github.com/Tomblarom/paseo-oidc-login",
+    "commit": "8ae3c91d98906b4295ed1e7b40472d0b9978c0d0"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Tomblarom/paseo-oidc-login.git",
+    "commit": "8ae3c91d98906b4295ed1e7b40472d0b9978c0d0",
+    "tag": "v0.1.1"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.provider",
+        "label": "Identity provider",
+        "summary": "Reads a client secret from a host file and exchanges login codes with your configured identity provider."
+      },
+      {
+        "id": "cap.accounts",
+        "label": "Host access",
+        "summary": "Maps groups to host permissions, issues enrollment links and ends sessions when grants expire."
+      }
+    ],
+    "status": "passed_with_notes",
+    "score": 3,
+    "notes": [
+      {
+        "id": "expiry",
+        "summary": "Disabling the plugin interrupts expiry enforcement for enrolled devices."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8107",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses integrity-pinned npm registry packages with development dependencies and lifecycle scripts disabled."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T10:03:40Z"
+}

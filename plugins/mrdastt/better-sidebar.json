@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/better-sidebar.git",
-    "commit": "97013970ae5bfad8ad5c17b1b332230fe078032f"
+    "commit": "666c5fcc12aa4ed27e083ba56400e2d9576d1a67"
   },
   "repository": {
     "url": "https://github.com/mrdastt/better-sidebar",
-    "commit": "97013970ae5bfad8ad5c17b1b332230fe078032f"
+    "commit": "666c5fcc12aa4ed27e083ba56400e2d9576d1a67"
   },
   "categories": [
     "sidebar"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
   "publishedAt": "2026-12-23T04:58:36Z",
-  "reviewedAt": "2026-12-26T00:01:55Z",
+  "reviewedAt": "2026-12-30T02:02:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7341",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8011",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and both entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "behavior",
-        "summary": "Verified the status line color setting and unchanged runtime dependencies."
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [

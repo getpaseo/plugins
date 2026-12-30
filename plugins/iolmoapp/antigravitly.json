@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/antigravitly.git",
-    "commit": "e7abce385840a64147216f1906d738c1aac96943",
-    "tag": "v1.0.18"
+    "commit": "36e5f143f83c1bd8d2fe470c0d5f66192060bd5d"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/antigravitly",
-    "commit": "e7abce385840a64147216f1906d738c1aac96943"
+    "commit": "36e5f143f83c1bd8d2fe470c0d5f66192060bd5d"
   },
   "categories": [
     "providers",
@@ -57,20 +56,25 @@
         "id": "cap.usage",
         "label": "Host usage display",
         "summary": "Wraps the host React renderer to update Antigravity usage displays and caches the CLI account email locally."
+      },
+      {
+        "id": "cap.transfer",
+        "label": "Account transfer",
+        "summary": "Importing accounts copies Google session cookies and CLI credentials from another connected host and can update the local CLI login."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7773",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8124",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the release tag, exact Git commit and plugin entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
-        "id": "changes",
-        "summary": "The sidebar update remounts the Usage control without changing account access."
+        "id": "dependencies",
+        "summary": "npm ci uses a locked npm registry tree with development dependencies and lifecycle scripts disabled."
       }
     ]
   },
   "publishedAt": "2026-12-24T00:06:35Z",
-  "reviewedAt": "2026-12-29T00:02:16Z"
+  "reviewedAt": "2026-12-30T12:04:06Z"
 }

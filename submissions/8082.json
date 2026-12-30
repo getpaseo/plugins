@@ -1,0 +1,15 @@
+{
+  "issue": 8082,
+  "title": "Workspace Factory",
+  "submittedBy": "Tomblarom",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/Tomblarom/paseo-workspace-factory",
+    "ref": "v0.1.0",
+    "pluginPath": "plugin"
+  },
+  "categories": [
+    "orchestration",
+    "workspaces"
+  ]
+}

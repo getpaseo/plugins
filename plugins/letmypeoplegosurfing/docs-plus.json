@@ -8,16 +8,16 @@
   "artifact": {
     "remote": "https://github.com/letmypeoplegosurfing/paseo-docs-plus.git",
     "kind": "git",
-    "commit": "6dedc05f46635f0754d093402aad43bd38ed34c8"
+    "commit": "39e5e767c544b436051a5fb36938acd961983516"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-docs-plus",
-    "commit": "6dedc05f46635f0754d093402aad43bd38ed34c8"
+    "commit": "39e5e767c544b436051a5fb36938acd961983516"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7847",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8116",
     "platforms": [
       "desktop",
       "web",
@@ -28,11 +28,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation is requested by the manifest."
+        "summary": "No install or build commands."
       }
     ],
     "capabilities": [
@@ -68,6 +68,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-29T10:05:07Z",
+  "reviewedAt": "2026-12-30T12:03:57Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

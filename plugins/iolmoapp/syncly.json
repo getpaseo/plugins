@@ -3,7 +3,7 @@
   "submittedBy": "iolmoapp",
   "submittedAt": "2026-12-28T22:44:46Z",
   "publishedAt": "2026-12-29T00:02:17Z",
-  "reviewedAt": "2026-12-30T08:03:29Z",
+  "reviewedAt": "2026-12-30T12:04:04Z",
   "categories": [
     "daemon-management",
     "extras",
@@ -12,16 +12,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/syncly.git",
-    "commit": "d7d47568a4f3379b4309dee28f384eccb6ff765b"
+    "commit": "93778a3970819ea82c7640ed44b901f2b47dce0b"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/syncly",
-    "commit": "d7d47568a4f3379b4309dee28f384eccb6ff765b"
+    "commit": "93778a3970819ea82c7640ed44b901f2b47dce0b"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8079",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8123",
     "platforms": [
       "desktop",
       "web",
@@ -36,7 +36,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "No plugin installation commands or build steps."
+        "summary": "No install or build commands."
       }
     ],
     "capabilities": [

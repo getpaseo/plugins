@@ -55,7 +55,7 @@
       {
         "id": "cap.providers",
         "label": "Provider icons",
-        "summary": "Reads provider lists from connected hosts to draw pixel icons."
+        "summary": "Reads provider lists, profile settings, archived agents and scheduled tasks on connected hosts to choose pixel icons."
       }
     ]
   },

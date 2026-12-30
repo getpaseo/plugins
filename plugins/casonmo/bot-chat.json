@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-bot-chat.git",
-    "commit": "8d3f3fe2addaa07d93ac3e4c8c43df743abefe5a"
+    "commit": "b1da158f20ed9d75b789a785488a0d377016be21"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-bot-chat",
-    "commit": "8d3f3fe2addaa07d93ac3e4c8c43df743abefe5a"
+    "commit": "b1da158f20ed9d75b789a785488a0d377016be21"
   },
   "categories": [
     "sidebar",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-29T14:02:40Z",
+  "reviewedAt": "2026-12-30T20:02:33Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8030",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8195",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and compared it with the previous release."
+        "summary": "Verified the Git commit and compared it with the previous pin."
       },
       {
         "id": "dependencies",
-        "summary": "Checked locked npm sources and integrity values with lifecycle scripts disabled."
+        "summary": "Checked npm locks and registry integrity fields for installation with scripts disabled."
       }
     ],
     "capabilities": [

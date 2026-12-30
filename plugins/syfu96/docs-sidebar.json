@@ -17,7 +17,7 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-30T01:39:25Z",
+  "reviewedAt": "2026-12-30T02:02:53Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,20 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Annotated tag v1.8.2 resolves to the pinned commit ca36938, which descends directly from the previous published pin 9949f2c (v1.8.1)."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency versions change from the previous published pin v1.8.1; runtime and dev ranges and lockfile-pinned packages, including mdast-util-from-markdown 2.1.0 and dev-only @getpaseo/plugin 0.21.6, stay the same, and the build still installs production dependencies from package-lock.json with scripts disabled."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 1.8.2 creates quote side chats as background agents so they stay out of the workspace's default agent lists, tabs and parent subagent track until the user chooses Open in the quote window.",
-        "details": "Compared 9949f2c..ca36938: 6 files changed, 9 insertions, 6 deletions. client/doc-quote.ts adds background: true to the child agent created by startDocSideChat while keeping the existing parent link, provider/model/mode/thinking selection, prompt and system prompt, and quote-window timeline subscription. Paseo background agents are hidden from default agent lists, tabs, the parent's subagent track and notifications while remaining addressable by id; the quote window still streams the conversation by agent ID, and the Open button continues to call navigation.openAgent({ agentId }) so the user can explicitly open the side chat as a tab. README.md, OVERVIEW.md and OVERVIEW.zh-CN.md document that the quote child is a background agent and stays out of workspace lists until Open is chosen. package.json and package-lock.json bump the version to 1.8.2. No new dependencies, network destinations, subprocesses, credential access or file writes."
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [

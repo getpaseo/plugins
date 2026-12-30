@@ -1,0 +1,47 @@
+{
+  "id": "leawron/session-labels",
+  "submittedBy": "LeaWron",
+  "submittedAt": "2026-12-30T08:34:40Z",
+  "publishedAt": "2026-12-30T10:03:34Z",
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "repository": {
+    "url": "https://github.com/LeaWron/paseo-session-labels",
+    "commit": "2678d8af168c7b457d60cc57ad755c3620ba1df1"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/LeaWron/paseo-session-labels.git",
+    "commit": "2678d8af168c7b457d60cc57ad755c3620ba1df1"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.labels",
+        "label": "Session metadata",
+        "summary": "Stores labels on the host and updates session metadata and CLI labels across workspaces when you rename or remove a label."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8096",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T10:03:34Z"
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "32870fe02310fccb3f8a66ae06d92ff4c5d7cb7a",
+    "commit": "91ea83c97715f0c444d53d41d06a1fd1c204a3e5",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "32870fe02310fccb3f8a66ae06d92ff4c5d7cb7a"
+    "commit": "91ea83c97715f0c444d53d41d06a1fd1c204a3e5"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-30T10:03:26Z",
+  "reviewedAt": "2026-12-30T12:04:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8087",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8137",
     "platforms": [
       "desktop",
       "web",
@@ -37,7 +37,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "npm ci uses integrity-pinned npm registry packages with development dependencies and lifecycle scripts disabled."
+        "summary": "npm ci uses a locked npm registry tree with development dependencies and lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -80,6 +80,11 @@
         "id": "cap.workspace-cleanup",
         "label": "Workspace cleanup",
         "summary": "Archives a newly created or restored voice workspace if agent creation fails."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Agent permissions",
+        "summary": "Applies the selected permission mode to new and reused voice sessions, defaulting to full access."
       }
     ]
   }

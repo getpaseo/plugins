@@ -41,6 +41,11 @@
         "id": "cap.chats",
         "label": "Chat and workspace changes",
         "summary": "Saves sidebar state in chat metadata and can rename, label or archive workspaces from the sidebar."
+      },
+      {
+        "id": "cap.tabs",
+        "label": "Workspace activity",
+        "summary": "Optional views read terminal titles, open tabs and running background command names."
       }
     ]
   },

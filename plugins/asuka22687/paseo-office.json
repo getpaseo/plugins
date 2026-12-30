@@ -22,7 +22,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7936",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8029",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the pinned Git commit and compared it with the previous release."
       },
       {
         "id": "dependencies",
-        "summary": "Checked locked npm dependencies with lifecycle scripts disabled."
+        "summary": "Checked locked npm sources and integrity values with lifecycle scripts disabled."
       }
     ],
     "capabilities": [

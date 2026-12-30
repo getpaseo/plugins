@@ -1,0 +1,46 @@
+{
+  "id": "nathanwu12/antigravity-retry-404",
+  "submittedBy": "NathanWu12",
+  "submittedAt": "2026-12-30T08:34:17Z",
+  "publishedAt": "2026-12-30T10:03:34Z",
+  "categories": [
+    "utils"
+  ],
+  "repository": {
+    "url": "https://github.com/NathanWu12/paseo-antigravity-retry-404",
+    "commit": "74ae45d576cb41aa2a98abce1896a1f8e973b75d"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/NathanWu12/paseo-antigravity-retry-404.git",
+    "commit": "74ae45d576cb41aa2a98abce1896a1f8e973b75d",
+    "tag": "v0.1.0"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.retry",
+        "label": "Automatic continuation",
+        "summary": "Reads the last turn after Antigravity interruptions and queues a bounded retry prompt after checking for new activity and pending permissions."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8095",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T10:03:34Z"
+}

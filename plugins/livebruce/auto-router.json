@@ -86,6 +86,11 @@
         "id": "cap.routing-log",
         "label": "Routing log",
         "summary": "Stores chat IDs, model choices and timings locally on the daemon without message text."
+      },
+      {
+        "id": "cap.delegate-config",
+        "label": "Chat configuration",
+        "summary": "Passes matching chat instructions and MCP server settings to the selected delegate."
       }
     ]
   }

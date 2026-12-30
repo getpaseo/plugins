@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-11T09:01:47Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-11-11T09:01:47Z",
-  "reviewedAt": "2026-12-26T16:04:25Z",
+  "reviewedAt": "2026-12-30T06:03:57Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7445",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8048",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the release tag, exact Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "The update adjusts sidebar text and icon sizes without changing dependencies or permissions."
+        "id": "dependencies",
+        "summary": "npm ci uses integrity-pinned packages from registry.npmjs.org with development dependencies omitted and lifecycle scripts disabled."
+      },
+      {
+        "id": "behavior",
+        "summary": "Activities reads paginated turn history and the composer changes handle pasted images in the rich text editor."
       }
     ],
     "capabilities": [

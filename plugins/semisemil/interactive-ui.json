@@ -9,17 +9,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "a2b18fbb3c8b7c209b8fbd5b26609b35fddcaec1",
+    "commit": "d19d6bd1857611aba5a9aabe85e47785d52a115c",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "a2b18fbb3c8b7c209b8fbd5b26609b35fddcaec1"
+    "commit": "d19d6bd1857611aba5a9aabe85e47785d52a115c"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7826",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8003",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "The session prompt now defers syntax to a read-only catalog and drops the render tool."
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [
@@ -73,6 +73,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-29T06:03:48Z",
+  "reviewedAt": "2026-12-30T02:02:41Z",
   "publishedAt": "2026-12-12T08:14:45Z"
 }

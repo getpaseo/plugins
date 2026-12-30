@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-29T10:04:51Z",
+  "reviewedAt": "2026-12-30T10:03:22Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7848",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8084",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both npm releases against their SHA-512 digests."
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked the locked dependencies and preparation commands."
+        "summary": "No install or build commands."
       }
     ],
     "capabilities": [
@@ -52,6 +52,11 @@
         "id": "cap.routine-results",
         "label": "Routine results",
         "summary": "Can post routine results to a regular chat with the same bot."
+      },
+      {
+        "id": "cap.daemon",
+        "label": "Daemon connection",
+        "summary": "Uses the private owner endpoint when available to connect bots to the local daemon."
       }
     ]
   }

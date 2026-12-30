@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "91ea83c97715f0c444d53d41d06a1fd1c204a3e5",
-    "pluginPath": "plugin"
+    "commit": "c9bf7e79dfce31fd8f12a181a7bdc58a13c71129",
+    "pluginPath": "plugin",
+    "tag": "v2.2.6"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "91ea83c97715f0c444d53d41d06a1fd1c204a3e5"
+    "commit": "c9bf7e79dfce31fd8f12a181a7bdc58a13c71129"
   },
   "categories": [
     "orchestration",
@@ -18,11 +19,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-30T12:04:17Z",
+  "reviewedAt": "2026-12-30T14:02:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8137",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8151",
     "platforms": [
       "desktop",
       "web",
@@ -37,7 +38,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "npm ci uses a locked npm registry tree with development dependencies and lifecycle scripts disabled."
+        "summary": "npm ci installs locked npm registry dependencies with lifecycle scripts and development packages disabled."
       }
     ],
     "capabilities": [

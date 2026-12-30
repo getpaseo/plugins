@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "497920a085f9fc0accc638f7942b70824791aa29",
-    "tag": "v0.28.1"
+    "commit": "3a17822cddbdfdb7cd3d2ba9d420e19c464c41a9",
+    "tag": "v0.29.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "497920a085f9fc0accc638f7942b70824791aa29"
+    "commit": "3a17822cddbdfdb7cd3d2ba9d420e19c464c41a9"
   },
   "categories": [
     "extras"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-30T06:03:44Z",
+  "reviewedAt": "2026-12-30T08:03:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8035",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8064",
     "platforms": [
       "desktop"
     ],
@@ -28,15 +28,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "npm ci uses integrity-pinned packages from registry.npmjs.org with development dependencies omitted and lifecycle scripts disabled."
-      },
-      {
-        "id": "behavior",
-        "summary": "Live control starts Codex through Perl and sandbox-exec and gives it scoped tools to read and operate the selected Mac window without asking before each action."
+        "summary": "npm ci omits development dependencies and disables lifecycle scripts with integrity-pinned npm packages."
       }
     ],
     "capabilities": [

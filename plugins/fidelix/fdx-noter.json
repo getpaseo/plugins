@@ -9,12 +9,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "809598c515709e02752c45a07f756bd3236f00a8",
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0",
     "pluginPath": "plugins/fdx-noter"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "809598c515709e02752c45a07f756bd3236f00a8"
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0"
   },
   "review": {
     "status": "passed",
@@ -41,9 +41,14 @@
         "id": "cap.text-selections",
         "label": "Text selections",
         "summary": "Reads selected reply text and surrounding context for annotations."
+      },
+      {
+        "id": "cap.composer",
+        "label": "Notes-only messages",
+        "summary": "Adds a note count to the empty message box when you send notes without text."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7414",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7764",
     "passed": [
       {
         "id": "integrity",
@@ -52,9 +57,13 @@
       {
         "id": "dependencies",
         "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "update",
+        "summary": "Custom speech URLs saved in settings no longer inherit the host OpenAI key."
       }
     ]
   },
-  "reviewedAt": "2026-12-26T12:05:08Z",
+  "reviewedAt": "2026-12-28T20:04:27Z",
   "publishedAt": "2026-12-23T04:33:20Z"
 }

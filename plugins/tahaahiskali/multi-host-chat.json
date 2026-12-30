@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/tahaahiskali/paseo-multi-host-chat.git",
-    "commit": "ebf4db8b66dbefcc2cc427b11c2c07153ac90e9f",
-    "tag": "v1.3.3"
+    "commit": "dd2aea8741bc4a9b1c79c23ac441777b2e5bd864",
+    "tag": "v1.3.5"
   },
   "repository": {
     "url": "https://github.com/tahaahiskali/paseo-multi-host-chat",
-    "commit": "ebf4db8b66dbefcc2cc427b11c2c07153ac90e9f"
+    "commit": "dd2aea8741bc4a9b1c79c23ac441777b2e5bd864"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T16:07:29Z",
   "submittedBy": "tahaahiskali",
   "publishedAt": "2026-12-14T16:07:29Z",
-  "reviewedAt": "2026-12-25T16:03:02Z",
+  "reviewedAt": "2026-12-28T10:05:14Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7307",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7695",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No production dependencies or install step."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "Source previews render highlighted text and the Changes panel uses scoped Git queries."
+        "summary": "Checked UTF-8 attachment limits and queue refresh after stale actions."
       }
     ],
     "capabilities": [
@@ -60,8 +56,7 @@
       {
         "id": "cap.file-export",
         "label": "Exports and attachments",
-        "summary": "Exports comparisons as Markdown or via the print dialog and attaches user-chosen text or image files to group sends.",
-        "details": "client/comparison.ts, client/images.ts."
+        "summary": "Exports comparisons and sends selected images or inline text files to connected agents."
       },
       {
         "id": "cap.preview",

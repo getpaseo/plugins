@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-groupdock",
-    "version": "0.6.0",
-    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.6.0.tgz",
-    "integrity": "sha512-9/toutVy4vKN/WK703xT92UjpMKSMiinvkaMVN5qbsRz0t2lTkaRLi7j0RfY4s1UmZLpe47jTSwFMfIIoypVUw=="
+    "version": "0.12.1",
+    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.12.1.tgz",
+    "integrity": "sha512-h6TFPwbPAkrsmCthdWtpSIFmUd096bdArU57lQ0B6rmU+YPJnPHK8Tax7B8sOQeuIrH9d9s2FmSUOhfiImkv0A=="
   },
   "repository": {
     "url": "https://github.com/akikuno/paseo-groupdock",
-    "commit": "6f529b08dc71d0684c8813dca0911444829e4a19"
+    "commit": "e79ac17281c09d3bdc21fb4046eacae8fa22eea6"
   },
   "categories": [
     "sidebar"
@@ -17,10 +17,11 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-26T14:04:01Z",
+  "reviewedAt": "2026-12-29T14:02:53Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7907",
     "platforms": [
       "desktop",
       "web",
@@ -31,18 +32,18 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
-        "id": "changes",
-        "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Host folders",
-        "summary": "Lists directories, reads project icons and creates folders you name on the host."
+        "summary": "Reads local files and folders you open from chat links and creates folders you name on the host."
       },
       {
         "id": "cap.workspaces",
@@ -53,8 +54,17 @@
         "id": "cap.schedules",
         "label": "Scheduled tasks",
         "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
+      },
+      {
+        "id": "cap.history",
+        "label": "Activity history",
+        "summary": "Reads local Paseo activity data and opens chat search through Chat Finder when available."
+      },
+      {
+        "id": "cap.dashboard",
+        "label": "Dashboard",
+        "summary": "Reads workspace files for previews and starts agents from dashboard controls."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7423"
+    ]
   }
 }

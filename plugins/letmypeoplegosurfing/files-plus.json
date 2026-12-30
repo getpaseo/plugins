@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-files-plus.git",
-    "commit": "0b5d316cf3480fdbf200dbe47fb52097177aca49"
+    "commit": "8c49a0c616a145a72ea4f0685e987622b3e37dca"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-files-plus",
-    "commit": "0b5d316cf3480fdbf200dbe47fb52097177aca49"
+    "commit": "8c49a0c616a145a72ea4f0685e987622b3e37dca"
   },
   "categories": [
     "workspaces"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-12-24T07:26:32Z",
   "submittedBy": "letmypeoplegosurfing",
   "publishedAt": "2026-12-24T08:03:27Z",
-  "reviewedAt": "2026-12-25T14:04:21Z",
+  "reviewedAt": "2026-12-29T06:03:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7297",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7816",
     "platforms": [
       "desktop",
       "web",
@@ -38,7 +38,7 @@
       },
       {
         "id": "changes",
-        "summary": "The drop target now shows a solid outline during a drag and file operations are unchanged."
+        "summary": "The desktop Open with menu launches the selected file through system tools with separate arguments."
       }
     ],
     "capabilities": [
@@ -50,7 +50,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Local commands",
-        "summary": "Uses Git for status and macOS utilities for Finder drops, clipboard and trash."
+        "summary": "Runs Git and system utilities for file transfers, trash and opening selected files in desktop apps."
       },
       {
         "id": "cap.network",

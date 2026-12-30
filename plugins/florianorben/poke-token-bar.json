@@ -1,0 +1,50 @@
+{
+  "id": "florianorben/poke-token-bar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/florianorben/paseo-poke-token-bar.git",
+    "commit": "b6537b56168336ba555bd2a8ef70b33ee5f6eb86",
+    "tag": "v1.0.1"
+  },
+  "repository": {
+    "url": "https://github.com/florianorben/paseo-poke-token-bar",
+    "commit": "b6537b56168336ba555bd2a8ef70b33ee5f6eb86"
+  },
+  "categories": [
+    "sidebar",
+    "extras"
+  ],
+  "submittedAt": "2026-12-29T18:32:59Z",
+  "submittedBy": "florianorben",
+  "publishedAt": "2026-12-29T20:03:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is requested."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.poke-token-bar",
+        "label": "Local companion data",
+        "summary": "Reads PokeTokenBar state and sprite files and uses macOS defaults to read growth difficulty."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7951"
+  },
+  "reviewedAt": "2026-12-29T20:03:00Z"
+}

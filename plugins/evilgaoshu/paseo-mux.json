@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/evilgaoshu/paseo-mux.git",
-    "commit": "7247c3bea5440a7c705b726a21c37500cd72c726",
-    "pluginPath": "plugin",
-    "tag": "v0.6.1"
+    "commit": "dfab559fc537b418cb9bba9f1dc7125b2a353115",
+    "tag": "v0.6.3",
+    "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/evilgaoshu/paseo-mux",
-    "commit": "7247c3bea5440a7c705b726a21c37500cd72c726"
+    "commit": "dfab559fc537b418cb9bba9f1dc7125b2a353115"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T14:09:00Z",
   "submittedBy": "evilgaoshu",
   "publishedAt": "2026-12-15T06:04:11Z",
-  "reviewedAt": "2026-12-24T08:03:27Z",
+  "reviewedAt": "2026-12-27T14:03:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7096",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7577",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The selected Git revision resolves to the pinned commit."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or installation step are required."
-      },
-      {
-        "id": "changes",
-        "summary": "Local subagent timelines read transcripts and the optional Pi installer writes the bundled extension to the Pi extensions directory."
+        "summary": "No install or build step."
       }
     ],
     "capabilities": [
@@ -55,6 +51,12 @@
         "id": "cap.optional-hooks",
         "label": "Optional hooks",
         "summary": "Can install local session hooks and a Pi input companion when requested."
+      },
+      {
+        "id": "cap.agent",
+        "label": "Agent configuration",
+        "summary": "Runs agent CLIs to load options and sends model and permission selections to local terminal panes.",
+        "details": "backend/guarded-write.ts rechecks the screen before input. Reviewed process discovery and optional hook management."
       }
     ]
   }

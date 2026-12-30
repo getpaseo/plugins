@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Pertical/quota-relay.git",
-    "commit": "faddbd04d836e8a809a6e228c4e9aabd17a16121",
-    "tag": "v0.3.2"
+    "commit": "1c37874bcd9eca6750d19b2a10fd28fcfef456a5",
+    "tag": "v0.5.0"
   },
   "repository": {
     "url": "https://github.com/Pertical/quota-relay",
-    "commit": "faddbd04d836e8a809a6e228c4e9aabd17a16121"
+    "commit": "1c37874bcd9eca6750d19b2a10fd28fcfef456a5"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T06:02:46Z",
   "submittedBy": "Pertical",
   "publishedAt": "2026-11-25T06:02:46Z",
-  "reviewedAt": "2026-12-24T04:02:35Z",
+  "reviewedAt": "2026-12-28T08:03:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7055",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7660",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit, manifest and entry files."
+        "summary": "Verified the Git pin and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "id": "changes",
+        "summary": "Checked account selection, retry timing and automatic settings saves."
       }
     ],
     "capabilities": [
@@ -64,6 +64,11 @@
         "summary": "Keeps sent resumes for a day and handoff records for two weeks of inactivity in local plugin storage.",
         "details": "$PASEO_HOME/plugin-data/quota-relay/ with 0600 files and 0700 directories (server/jobs.ts, server/accounts-store.ts, server/history.ts)."
       }
+    ]
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/Pertical/quota-relay/1c37874bcd9eca6750d19b2a10fd28fcfef456a5/assets/media/screen.png"
     ]
   }
 }

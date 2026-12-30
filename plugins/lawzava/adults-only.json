@@ -1,0 +1,48 @@
+{
+  "id": "lawzava/adults-only",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lawzava/paseo-plugins.git",
+    "commit": "c96fe908dbb508cf3c603e8d5b9417f0877e46e8",
+    "pluginPath": "plugins/adults-only"
+  },
+  "repository": {
+    "url": "https://github.com/lawzava/paseo-plugins",
+    "commit": "c96fe908dbb508cf3c603e8d5b9417f0877e46e8"
+  },
+  "categories": [
+    "sidebar",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-29T19:46:25Z",
+  "submittedBy": "lawzava",
+  "publishedAt": "2026-12-29T20:03:17Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7979",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.adults-only",
+        "label": "Sidebar filtering",
+        "summary": "Hides child workspaces in the built-in desktop and web sidebar without changing access."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T22:02:42Z"
+}

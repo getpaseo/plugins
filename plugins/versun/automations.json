@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-automations.git",
-    "commit": "c34e6c62039c8649da8642de3527b3aa612a4135",
-    "tag": "v1.4.0"
+    "commit": "070a0935c553062b4b8aa3e8a8a17613122e7ee3",
+    "tag": "v1.5.0"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-automations",
-    "commit": "c34e6c62039c8649da8642de3527b3aa612a4135"
+    "commit": "070a0935c553062b4b8aa3e8a8a17613122e7ee3"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-13T12:38:01Z",
   "submittedBy": "versun",
   "publishedAt": "2026-12-13T14:02:59Z",
-  "reviewedAt": "2026-12-25T10:05:08Z",
+  "reviewedAt": "2026-12-28T04:02:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7275",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7631",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and both plugin entry files."
+        "summary": "Verified the pinned Git tree, manifest and both entry files."
       },
       {
-        "id": "behavior",
-        "summary": "Scheduled workspace cleanup uses normal archive safeguards without forcing deletion."
+        "id": "dependencies",
+        "summary": "Production dependencies use npm ci with a lockfile and lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -44,7 +44,7 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs the shell commands the user writes into script jobs and optional pre-run gates.",
-        "details": "server/runner.ts spawnAndCapture runs the user's command with $SHELL -lc; event data reaches scripts only as PASEO_AUTOMATIONS_TRIGGER_* environment variables, never inside the command string."
+        "details": "server/runner.ts spawnAndCapture runs the user's command with $SHELL -lc; event data reaches scripts only as PASEO_AUTOMATIONS_TRIGGER_* environment variables, never inside the command string. A local wrapper isolates supported agent CLI launches by default for new and job-owned sessions."
       },
       {
         "id": "cap.network",
@@ -73,7 +73,7 @@
       {
         "id": "cap.scheduled-jobs",
         "label": "Scheduled jobs",
-        "summary": "Runs configured local scripts and agent jobs with optional permission to retire their own schedule."
+        "summary": "Agents running in new or job-owned sessions can retire their own schedule."
       }
     ]
   }

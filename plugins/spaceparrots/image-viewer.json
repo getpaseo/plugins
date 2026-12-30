@@ -1,13 +1,14 @@
 {
   "id": "spaceparrots/image-viewer",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/SpaceParrots/paseo-image-viewer.git",
-    "commit": "00593df49eaee7699bc7bdeb969210164f78c95a"
+    "kind": "npm",
+    "package": "paseo-image-viewer",
+    "version": "0.4.0",
+    "resolved": "https://registry.npmjs.org/paseo-image-viewer/-/paseo-image-viewer-0.4.0.tgz",
+    "integrity": "sha512-HqAXcaNNqAsRFPiPmpgMgkyt41AHu1Z9MfzWgU6PGRBlrYG1Z3LO6Nin9EX135eawRT58izSTsvBYY1B+uw3qg=="
   },
   "repository": {
-    "url": "https://github.com/SpaceParrots/paseo-image-viewer",
-    "commit": "00593df49eaee7699bc7bdeb969210164f78c95a"
+    "url": "https://github.com/SpaceParrots/paseo-image-viewer"
   },
   "categories": [
     "workspaces",
@@ -16,19 +17,11 @@
   "submittedAt": "2026-12-08T08:43:13Z",
   "submittedBy": "kevmtt",
   "publishedAt": "2026-12-14T04:27:42Z",
-  "reviewedAt": "2026-12-14T04:27:42Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/SpaceParrots/paseo-image-viewer/00593df49eaee7699bc7bdeb969210164f78c95a/docs/screenshots/01-inline-gallery.png",
-      "https://raw.githubusercontent.com/SpaceParrots/paseo-image-viewer/00593df49eaee7699bc7bdeb969210164f78c95a/docs/screenshots/02-side-panel-gallery.png",
-      "https://raw.githubusercontent.com/SpaceParrots/paseo-image-viewer/00593df49eaee7699bc7bdeb969210164f78c95a/docs/screenshots/03-image-menu.png",
-      "https://raw.githubusercontent.com/SpaceParrots/paseo-image-viewer/00593df49eaee7699bc7bdeb969210164f78c95a/docs/screenshots/04-new-tab-menu.png"
-    ]
-  },
+  "reviewedAt": "2026-12-29T16:02:02Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4925",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7915",
     "platforms": [
       "desktop",
       "web",
@@ -39,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit contains the manifest and entry files the record installs."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
         "id": "dependencies",
-        "summary": "There are no runtime dependencies, package.json lists only development dependencies and the plugin has no build step."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected, the source is readable TypeScript."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -74,6 +63,11 @@
         "label": "Agent prompt and tools",
         "summary": "Adds a short paragraph to agent system prompts and two tools, show_image and open_image_panel, when agent tools are enabled.",
         "details": "index.server.ts and server/agent-tools.ts. Both tools only show an image that passed the same file checks."
+      },
+      {
+        "id": "cap.image-versions",
+        "label": "Image versions",
+        "summary": "Keeps local gallery image copies for comparison."
       }
     ]
   }

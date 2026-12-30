@@ -9,16 +9,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "8cb0aeba307ca3af38f7a120f23791250d157b27",
+    "commit": "d19d6bd1857611aba5a9aabe85e47785d52a115c",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "8cb0aeba307ca3af38f7a120f23791250d157b27"
+    "commit": "d19d6bd1857611aba5a9aabe85e47785d52a115c"
   },
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8003",
     "platforms": [
       "desktop",
       "web",
@@ -26,6 +27,16 @@
       "android"
     ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.files",
@@ -36,28 +47,32 @@
       {
         "id": "cap.agents",
         "label": "Agent tools",
-        "summary": "Gives agents render and read tools, and delivers form answers to the agent.",
-        "details": "server/session.ts and index.server.ts use Paseo agent and timeline APIs only."
+        "summary": "Provides syntax and pane lookup tools and sends form answers to the agent."
       },
       {
         "id": "cap.files.read",
         "label": "Workspace data files",
         "summary": "Reads a CSV or JSON file from the agent's workspace when a data view asks for it, up to a size limit set in settings (default 2 MiB, at most 10 MiB).",
         "details": "server/data.ts readDataset resolves the path with realpath, rejects anything outside the workspace, refuses non-regular files, applies the maxFileMiB setting (shared/dataset.ts fileLimitMiB) and a 100,000-cell cap."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6796",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
       },
       {
-        "id": "dependencies",
-        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
+        "id": "cap.evaluation",
+        "label": "Interactive answers",
+        "summary": "Runs agent-provided expressions in a fresh QuickJS context with time and memory limits."
+      },
+      {
+        "id": "cap.repair",
+        "label": "Automatic repair",
+        "summary": "Can queue a follow-up message to the agent when an interactive answer fails validation."
+      },
+      {
+        "id": "cap.workspace",
+        "label": "Workspace images",
+        "summary": "Loads local images for interactive diagrams and overlays.",
+        "details": "server/workspace-file.ts checks canonical workspace containment, file format and size before returning bytes."
       }
     ]
   },
-  "reviewedAt": "2026-12-23T04:33:20Z",
+  "reviewedAt": "2026-12-30T02:02:41Z",
   "publishedAt": "2026-12-12T08:14:45Z"
 }

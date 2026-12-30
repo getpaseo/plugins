@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-math-renderer",
-    "version": "0.1.0-beta.11",
-    "resolved": "https://registry.npmjs.org/paseo-math-renderer/-/paseo-math-renderer-0.1.0-beta.11.tgz",
-    "integrity": "sha512-HTNzDNsifidKKCDks1oqv5YKrImivo4vIwkcJqPf8RczZ/vb95bOVt/EZq4n9q6avOCgcH/wmwx3uoJ6JjtUtg=="
+    "version": "0.1.1-beta.11",
+    "resolved": "https://registry.npmjs.org/paseo-math-renderer/-/paseo-math-renderer-0.1.1-beta.11.tgz",
+    "integrity": "sha512-dV1qVOOvQbwdefi5QkQqFzsg0QLmGYqEdirqU+5Ne3KQtdsLEypDr0Pb0w79bYvaOvK+MUq6JysCe8mRyL3zBw=="
   },
   "repository": {
     "url": "https://github.com/geoqiao/paseo-stuff/tree/HEAD/plugins/math-renderer",
-    "commit": "3a3f9fc49ca24b6ae98f4c83804e07fa8fb5829b"
+    "commit": "a8c1ab4f7121232f2a45d90f54d8069633b166b1"
   },
   "categories": [
     "utils"
@@ -17,18 +17,19 @@
   "submittedAt": "2026-09-12",
   "submittedBy": "geoqiao",
   "publishedAt": "2026-09-12",
-  "reviewedAt": "2026-12-15T00:02:24Z",
+  "reviewedAt": "2026-12-29T14:02:58Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/geoqiao/paseo-stuff/8f1895fbc4c123623832bef9c76ece69f55a4273/plugins/math-renderer/images/math-dark.png",
       "https://raw.githubusercontent.com/geoqiao/paseo-stuff/8f1895fbc4c123623832bef9c76ece69f55a4273/plugins/math-renderer/images/math-light.png",
       "https://raw.githubusercontent.com/geoqiao/paseo-stuff/8f1895fbc4c123623832bef9c76ece69f55a4273/plugins/math-renderer/images/math-compact.png"
-    ]
+    ],
+    "description": "Read inline and block LaTeX formulas in chat messages."
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5562",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7910",
     "platforms": [
       "desktop",
       "web",
@@ -39,19 +40,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm tarballs match the registry and their pinned SHA-512 hashes."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
         "id": "dependencies",
-        "summary": "npm-shrinkwrap.json fixes the dependency tree from registry.npmjs.org and there are no install lifecycle scripts."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 0.1.0-beta.11 adds formula retry, wider color support, Markdown parsing fixes and a reused MathJax document, with no new network, filesystem or process access."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no obfuscation, plus a generated base64 WASM module for resvg."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [

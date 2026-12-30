@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/babo-jeonguk/paseo-usage-auto-resume.git",
-    "commit": "bf8cf06b3c5c6165c769266a484dd73ab6f66c29",
-    "tag": "v1.4.6"
+    "commit": "2073b85ea165afa4cccb443fcdc8f3e07fd90e12",
+    "tag": "v1.5.1"
   },
   "repository": {
     "url": "https://github.com/babo-jeonguk/paseo-usage-auto-resume",
-    "commit": "bf8cf06b3c5c6165c769266a484dd73ab6f66c29"
+    "commit": "2073b85ea165afa4cccb443fcdc8f3e07fd90e12"
   },
   "categories": [
     "orchestration",
@@ -18,24 +18,24 @@
   "submittedAt": "2026-10-12T13:08:46Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-12T13:43:14Z",
-  "reviewedAt": "2026-12-23T03:48:31Z",
+  "reviewedAt": "2026-12-30T06:04:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6669",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8054",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git tree includes the manifest and both entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build step is required."
+        "summary": "No dependency installation or build step."
       },
       {
-        "id": "changes",
-        "summary": "The update adjusts limit recognition and background notification handling."
+        "id": "behavior",
+        "summary": "Usage checks follow the conversation account and send Claude OAuth credentials to the Anthropic usage endpoint."
       }
     ],
     "capabilities": [
@@ -54,6 +54,11 @@
         "id": "cap.filesystem",
         "label": "Local reservation storage",
         "summary": "Stores pending reservations and continuation settings on the daemon host."
+      },
+      {
+        "id": "cap.gateway",
+        "label": "Trusted gateways",
+        "summary": "Reads configured gateway routes to decide whether a session can resume automatically."
       }
     ],
     "platforms": [

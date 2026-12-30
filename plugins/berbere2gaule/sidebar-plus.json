@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "6b021978de05e5b7aa3f1c6c59e3b993d5672d32",
-    "tag": "v1.0.0"
+    "commit": "96905c0c992c78ee88215f5b5a71733c0cb21805",
+    "tag": "v1.3.0"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "6b021978de05e5b7aa3f1c6c59e3b993d5672d32"
+    "commit": "96905c0c992c78ee88215f5b5a71733c0cb21805"
   },
   "categories": [
     "sidebar"
@@ -18,6 +18,7 @@
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7987",
     "platforms": [
       "desktop",
       "web",
@@ -28,15 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or install step."
-      },
-      {
-        "id": "changes",
-        "summary": "The switcher and filters use existing host and workspace data on the client."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -55,10 +52,24 @@
         "id": "cap.agents",
         "label": "Agent navigation",
         "summary": "Shows nested agents and opens selected conversations across connected hosts."
+      },
+      {
+        "id": "cap.workspace-labels",
+        "label": "Workspace labels",
+        "summary": "The client groups sessions by pending questions and supports workspace labels."
+      },
+      {
+        "id": "cap.archiving",
+        "label": "Archiving",
+        "summary": "Archives selected workspaces from project and agent menus after confirmation."
+      },
+      {
+        "id": "cap.sidebar-plus",
+        "label": "Project actions",
+        "summary": "Shows workspace activity across hosts and supports group archiving and second opinions through Split view."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7333"
+    ]
   },
-  "reviewedAt": "2026-12-25T22:02:47Z",
+  "reviewedAt": "2026-12-29T22:02:49Z",
   "publishedAt": "2026-12-23T20:02:32Z"
 }

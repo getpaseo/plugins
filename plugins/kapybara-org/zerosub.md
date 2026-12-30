@@ -10,6 +10,8 @@ On Linux, **Route Claude providers with their own config folder** lets providers
 
 ## Switching
 
+**Continue agents when a limit resets** is off by default. With automatic switching and **Keep going after a switch** enabled, this option lets ZeroSub send your follow-up automatically when a Claude or ChatGPT account has capacity again. This includes background agents and subagents.
+
 Each Claude or Codex agent gets an account button in its message box once a provider has two or more accounts, and `/account <name>` does the same from the keyboard. Automatic switching is on by default: when the CLI reports a usage limit, an idle agent moves to the account with the most room left and a timeline note says so, and a busy agent moves after its turn.
 
 Changing the default account moves open Claude agents immediately when idle, or after their current turn. Turn off **Move open agents when the default changes** in Accounts or ZeroSub preferences to keep those agents pinned to their current usable account, including after reopening. New agents use the new default; kept agents still switch if their account reaches a limit. Choose **Follow default** or use `/account default` to return an agent to the default.
@@ -26,7 +28,7 @@ Two other options are off by default. One spends a provider's banked limit reset
 
 When Claude reports how many Fable-only resets you have, the Accounts card shows the count. Use those resets in Claude under **Settings → Usage**. ZeroSub will also point you there if Claude says a reset is available only in Claude.
 
-In **Accounts**, set a quota maximum for individual usage windows on an account. When a recent reading reaches that maximum, ZeroSub treats that window as exhausted for routing. Adding a separately signed-in folder for the same Claude subscription pauses the matching CLI entry in ZeroSub. Enabling either entry pauses the other. Removing the added account restores the CLI entry if ZeroSub paused it and it is still signed in to the same subscription. On file-backed systems, ZeroSub checks whether the imported folder shares the CLI login by comparing local credential files in memory.
+In **Accounts**, set a quota maximum for individual usage windows on an account. When a recent reading reaches that maximum, ZeroSub treats that window as exhausted for routing. On hosts that support pre-send hooks, ZeroSub also blocks new prompts on that account even when automatic switching is off. Active turns can continue to use quota. Adding a separately signed-in folder for the same Claude subscription pauses the matching CLI entry in ZeroSub. Enabling either entry pauses the other. Removing the added account restores the CLI entry if ZeroSub paused it and it is still signed in to the same subscription. On file-backed systems, ZeroSub checks whether the imported folder shares the CLI login by comparing local credential files in memory.
 
 **Fast mode** for a ChatGPT subscription account is set in that account's actions in **Accounts**. You give an end date (`YYYY-MM-DD`, UTC), and until that date ZeroSub turns on Codex Fast for agents on that account whose model offers it. Fast pauses at 90% weekly usage, when another usage window is full, at a quota maximum, or when no current usage reading is available. When the date passes or you clear it, ZeroSub sets those agents back to Standard. Fast usually uses more of the included allowance per turn. Requires Paseo 0.16 or later.
 

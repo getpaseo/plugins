@@ -1,14 +1,11 @@
 {
   "id": "wooly99/quote-notes",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/wooly99/paseo-plugins.git",
-    "commit": "4bdd88a9bd3ad348cccdb0d3196c414db6ea8b79",
-    "pluginPath": "plugins/quote-notes"
-  },
-  "repository": {
-    "url": "https://github.com/wooly99/paseo-plugins",
-    "commit": "4bdd88a9bd3ad348cccdb0d3196c414db6ea8b79"
+    "kind": "npm",
+    "package": "@xmmx/paseo-quote-notes",
+    "version": "0.3.1",
+    "resolved": "https://registry.npmjs.org/@xmmx/paseo-quote-notes/-/paseo-quote-notes-0.3.1.tgz",
+    "integrity": "sha512-scMv9DPWbq23IxOflaxmz/4++OxCMKgFff3+UKf+p2072bRvG+VFk3X8wmx/v45UPfPARNwNz5Ba1C/FNw1VNA=="
   },
   "categories": [
     "workspaces",
@@ -17,11 +14,11 @@
   "submittedAt": "2026-12-23T02:48:49Z",
   "submittedBy": "wooly99",
   "publishedAt": "2026-12-23T02:48:49Z",
-  "reviewedAt": "2026-12-23T02:48:49Z",
+  "reviewedAt": "2026-12-29T16:02:06Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6497",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7924",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
-        "id": "installation",
-        "summary": "No dependency installation or build step is required."
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -45,7 +42,15 @@
         "label": "Chat drafts",
         "summary": "Reads selected text and chat context to prepare replies or start side chats.",
         "details": "client/actions.ts sends the question through Paseo. client/host-scripts.ts reads same-origin app scripts as text to locate composer controls."
+      },
+      {
+        "id": "cap.editor-integration",
+        "label": "Editor integration",
+        "summary": "Reads same-origin host scripts as text to locate editor components for quoting."
       }
     ]
+  },
+  "repository": {
+    "url": "https://github.com/wooly99/paseo-plugins"
   }
 }

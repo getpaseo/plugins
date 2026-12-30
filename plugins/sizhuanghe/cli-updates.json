@@ -1,0 +1,63 @@
+{
+  "id": "sizhuanghe/cli-updates",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SizhuangHe/paseo-cli-updates.git",
+    "commit": "ba6559887856ae42eb94fe24e5c14fe49a5accc7"
+  },
+  "repository": {
+    "url": "https://github.com/SizhuangHe/paseo-cli-updates",
+    "commit": "ba6559887856ae42eb94fe24e5c14fe49a5accc7"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-27T18:28:27Z",
+  "submittedBy": "SizhuangHe",
+  "publishedAt": "2026-12-27T20:02:23Z",
+  "reviewedAt": "2026-12-27T20:02:23Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7606",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "pin",
+        "summary": "The submitted commit matches the inspected Git tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "All dependencies are development-only or host-provided, so nothing is installed and no build runs."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source, no obfuscation."
+      },
+      {
+        "id": "media",
+        "summary": "The English screenshot shows the sidebar update controls."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "CLI checks and updates",
+        "summary": "Runs local version checks and starts vendor installers for eligible outdated tools when you press Update or Retry.",
+        "details": "server/updates.ts uses execFile with fixed commands and arguments."
+      },
+      {
+        "id": "cap.network",
+        "label": "Version lookups",
+        "summary": "Checks public release endpoints with curl for installed tools on startup after provider discovery, hourly and when you open the panel."
+      }
+    ]
+  }
+}

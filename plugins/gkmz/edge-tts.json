@@ -1,0 +1,59 @@
+{
+  "id": "gkmz/edge-tts",
+  "submittedAt": "2026-12-30T05:21:16Z",
+  "submittedBy": "gkmz",
+  "publishedAt": "2026-12-30T06:04:02Z",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.speech",
+        "label": "Microsoft speech service",
+        "summary": "Playback sends cleaned reply text or a voice preview to Microsoft Edge speech over a secure WebSocket."
+      },
+      {
+        "id": "cap.cache",
+        "label": "Reply cache",
+        "summary": "Reads completed replies and caches the most recent 400 locally for replay."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8053",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses integrity-pinned packages from registry.npmmirror.com with development dependencies omitted and lifecycle scripts disabled."
+      },
+      {
+        "id": "behavior",
+        "summary": "Playback sends cleaned reply text or a voice preview to Microsoft Edge speech over a secure WebSocket."
+      }
+    ]
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/gkmz/paseo-edge-tts.git",
+    "commit": "7df8610791d86aec6a8eb913e8440ad8152757e7",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/gkmz/paseo-edge-tts",
+    "commit": "7df8610791d86aec6a8eb913e8440ad8152757e7"
+  },
+  "reviewedAt": "2026-12-30T06:04:02Z"
+}

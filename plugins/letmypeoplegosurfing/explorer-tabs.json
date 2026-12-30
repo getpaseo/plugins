@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-explorer-tabs.git",
-    "commit": "a5632819fee4948315ceedbab054e3df516b6736"
+    "commit": "585346ef3e6dccd69a84c850fa7c1ec2084e04bf"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-explorer-tabs",
-    "commit": "a5632819fee4948315ceedbab054e3df516b6736"
+    "commit": "585346ef3e6dccd69a84c850fa7c1ec2084e04bf"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7302",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7817",
     "platforms": [
       "desktop",
       "web"
@@ -34,7 +34,7 @@
       },
       {
         "id": "changes",
-        "summary": "Updated English and Korean overviews and Explorer screenshots leave executable files unchanged."
+        "summary": "Only English and Korean listing text changed for pinned Explorer tabs."
       }
     ],
     "capabilities": [
@@ -45,6 +45,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-25T16:02:53Z",
+  "reviewedAt": "2026-12-29T06:03:39Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

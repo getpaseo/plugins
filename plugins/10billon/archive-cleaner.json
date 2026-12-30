@@ -1,0 +1,58 @@
+{
+  "id": "10billon/archive-cleaner",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/10billon/paseo-archive-cleaner.git",
+    "commit": "48a12b945458f39b78dbc2a623a7f0079db146c7",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/10billon/paseo-archive-cleaner",
+    "commit": "48a12b945458f39b78dbc2a623a7f0079db146c7"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedBy": "10billon",
+  "submittedAt": "2026-12-28T13:26:15Z",
+  "publishedAt": "2026-12-28T14:03:04Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Archive cleanup",
+        "summary": "Permanently removes selected archived records and optionally their Paseo-managed workspace directories.",
+        "details": "server/archive-service.ts checks archived IDs and can back up metadata and recent timeline pages before deletion. Backups do not preserve workspace files."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses the Paseo CLI to delete archived agents.",
+        "details": "If the CLI reports a missing agent, the plugin can remove its remaining local record."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7719"
+  },
+  "reviewedAt": "2026-12-28T14:03:04Z"
+}

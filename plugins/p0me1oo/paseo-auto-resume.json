@@ -1,0 +1,49 @@
+{
+  "id": "p0me1oo/paseo-auto-resume",
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "submittedBy": "P0me1oo",
+  "submittedAt": "2026-12-29T11:28:57Z",
+  "artifact": {
+    "remote": "https://github.com/P0me1oo/paseo-auto-resume.git",
+    "kind": "git",
+    "commit": "f39c3f7ee75e8bd7e40b0e600fa02bbae9967d79"
+  },
+  "repository": {
+    "url": "https://github.com/P0me1oo/paseo-auto-resume",
+    "commit": "f39c3f7ee75e8bd7e40b0e600fa02bbae9967d79"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7889",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Verified locked npm installation with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.7889",
+        "label": "Quota checks",
+        "summary": "Runs Magpie locally and sends a continuation turn to opted-in Codex chats when quota returns."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T12:03:32Z",
+  "publishedAt": "2026-12-29T12:03:32Z"
+}

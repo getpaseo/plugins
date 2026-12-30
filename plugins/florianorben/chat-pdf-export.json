@@ -1,0 +1,49 @@
+{
+  "id": "florianorben/chat-pdf-export",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/florianorben/paseo-chat-pdf-export.git",
+    "commit": "c269a78979fa46554f8e58474c802501f3ce3c2f",
+    "tag": "v1.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/florianorben/paseo-chat-pdf-export",
+    "commit": "c269a78979fa46554f8e58474c802501f3ce3c2f"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-29T18:33:04Z",
+  "submittedBy": "florianorben",
+  "publishedAt": "2026-12-29T20:03:02Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The npm shrinkwrap pins dependencies and installation disables scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat-pdf-export",
+        "label": "Chat export",
+        "summary": "Reads conversation and project content and renders local files with a host browser that can load remote images."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7952"
+  },
+  "reviewedAt": "2026-12-29T20:03:02Z"
+}

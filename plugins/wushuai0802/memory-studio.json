@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wushuai0802/paseo-memory-studio.git",
-    "commit": "8df50030bbd2d1cd0533e6557e99f322385498ea",
-    "tag": "v1.2.1"
+    "commit": "c44f16512874fd69ddbaf5f3a67c212ba6fa2ec0",
+    "tag": "v1.3.0"
   },
   "repository": {
     "url": "https://github.com/wushuai0802/paseo-memory-studio",
-    "commit": "8df50030bbd2d1cd0533e6557e99f322385498ea"
+    "commit": "c44f16512874fd69ddbaf5f3a67c212ba6fa2ec0"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-18T15:35:13Z",
   "submittedBy": "wushuai0802",
   "publishedAt": "2026-12-21T10:01:04Z",
-  "reviewedAt": "2026-12-26T16:06:58Z",
+  "reviewedAt": "2026-12-27T18:03:04Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7458",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7599",
     "platforms": [
       "desktop",
       "web",
@@ -60,6 +60,11 @@
         "id": "cap.agent-tools",
         "label": "Memory tools",
         "summary": "Agents can search shared memories, read workspace context, save notes and request guard status by default."
+      },
+      {
+        "id": "cap.radar",
+        "label": "Quota reminders",
+        "summary": "Shares expiring quota reminders across workspaces and can show them in the usage panel."
       }
     ]
   }

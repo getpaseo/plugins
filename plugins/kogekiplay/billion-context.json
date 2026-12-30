@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-billion-context.git",
-    "commit": "95449d023ede7d51a2b37853aefbfa7c3575c882",
-    "tag": "v0.2.16"
+    "commit": "933c43cebe3ba2f8bbe8b9f6ff6eaddef451cbe6",
+    "tag": "v0.2.21"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-billion-context",
-    "commit": "95449d023ede7d51a2b37853aefbfa7c3575c882"
+    "commit": "933c43cebe3ba2f8bbe8b9f6ff6eaddef451cbe6"
   },
   "categories": [
     "providers",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-15T04:03:50Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-12-15T04:03:50Z",
-  "reviewedAt": "2026-12-23T04:33:20Z",
+  "reviewedAt": "2026-12-29T08:04:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6811",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7842",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "id": "changes",
+        "summary": "Checked custom provider selection and loopback routing of Codex requests."
       }
     ],
     "capabilities": [
@@ -49,9 +49,8 @@
       },
       {
         "id": "cap.config",
-        "label": "Config reads",
-        "summary": "Reads Codex config.toml and Claude settings.json for the API base URL only.",
-        "details": "server/launch.ts reads only model_provider/openai_base_url and env.ANTHROPIC_BASE_URL; auth data is not copied."
+        "label": "Provider settings",
+        "summary": "Reads Codex and Claude settings to identify the provider and upstream API URL."
       },
       {
         "id": "cap.network",
@@ -63,6 +62,11 @@
         "id": "cap.provider",
         "label": "Antigravity",
         "summary": "Routes Antigravity traffic through the local proxy to Google Cloud Code or a configured origin."
+      },
+      {
+        "id": "cap.install",
+        "label": "Optional proxy installation",
+        "summary": "On confirmation, downloads bili from GitHub, checks SHA-256, installs dependencies from npm and runs a version check."
       }
     ]
   }

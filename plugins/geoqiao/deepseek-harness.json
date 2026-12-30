@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-deepseek-harness",
-    "version": "0.1.0-beta.28",
-    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.0-beta.28.tgz",
-    "integrity": "sha512-ZNoLeESJ6sbRuNQsrSHcwXj46GM62Z56ZsphVjhSwjSof+8CSgxXDw/7b46dUjQgCeujWrAxYS5OkQsfRX5b7Q=="
+    "version": "0.1.1-beta.28",
+    "resolved": "https://registry.npmjs.org/paseo-deepseek-harness/-/paseo-deepseek-harness-0.1.1-beta.28.tgz",
+    "integrity": "sha512-Ritsygtmsvs2HpwFT7g5IQ9wBmPnQWv/n4S75Pi+iwybFt0CsKPQ/cJnZFgAGvK4bAEdOWmxwqs++t5Ypar5sA=="
   },
   "repository": {
     "url": "https://github.com/geoqiao/paseo-stuff/tree/HEAD/plugins/deepseek-harness",
-    "commit": "dd95e8d276a7023ba5e0f487a124a6d2ebd0bddb"
+    "commit": "a8c1ab4f7121232f2a45d90f54d8069633b166b1"
   },
   "categories": [
     "providers"
@@ -17,17 +17,18 @@
   "submittedAt": "2026-09-12",
   "submittedBy": "geoqiao",
   "publishedAt": "2026-09-12",
-  "reviewedAt": "2026-12-23T04:08:24Z",
+  "reviewedAt": "2026-12-29T14:02:57Z",
   "listing": {
     "name": "DeepSeek Harness",
     "media": [
       "https://raw.githubusercontent.com/geoqiao/paseo-stuff/724473250b01b70c335ad0d546c587e233720568/plugins/deepseek-harness/images/cover.png"
-    ]
+    ],
+    "description": "Use DeepSeek Harness as an agent provider in Paseo."
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6740",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7909",
     "platforms": [
       "desktop"
     ],
@@ -35,11 +36,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both npm tarballs against registry SHA-512 values."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
         "id": "dependencies",
-        "summary": "The shrinkwrap pins npm dependencies with integrity hashes and no production install hooks."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [

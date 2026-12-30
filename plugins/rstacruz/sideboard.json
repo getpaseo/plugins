@@ -1,0 +1,69 @@
+{
+  "id": "rstacruz/sideboard",
+  "submittedAt": "2026-12-27T06:02:41Z",
+  "submittedBy": "rstacruz",
+  "publishedAt": "2026-12-27T06:02:41Z",
+  "categories": [
+    "sidebar",
+    "git",
+    "workspaces"
+  ],
+  "repository": {
+    "url": "https://github.com/rstacruz/paseo-plugin-sideboard",
+    "commit": "d8facfe6e51dac49632f4774bedd2ee7ed4c14ae"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/rstacruz/paseo-plugin-sideboard.git",
+    "commit": "d8facfe6e51dac49632f4774bedd2ee7ed4c14ae"
+  },
+  "reviewedAt": "2026-12-29T04:03:03Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and plugin entry points."
+      },
+      {
+        "id": "installation",
+        "summary": "No build or dependency installation is required."
+      },
+      {
+        "id": "changes",
+        "summary": "Opening a bookmark reuses a matching workspace or creates a background workspace."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Conversation history",
+        "summary": "Indexes links and paths from the focused conversation and tool results."
+      },
+      {
+        "id": "cap.files",
+        "label": "Host files",
+        "summary": "Reads document titles and image previews and saves bookmarks on the host."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Ticket lookups",
+        "summary": "Runs authenticated gh and linear commands to retrieve titles and status for linked items."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace access",
+        "summary": "Opening a bookmark reuses a matching workspace or creates a background workspace."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7803"
+  }
+}

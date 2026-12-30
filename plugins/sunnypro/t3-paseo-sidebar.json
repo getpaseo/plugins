@@ -1,0 +1,49 @@
+{
+  "id": "sunnypro/t3-paseo-sidebar",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SunnyPRO/t3-paseo-sidebar.git",
+    "commit": "821ee1ce706adac045490260ab1336b7bedb5d6b",
+    "tag": "v2.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/SunnyPRO/t3-paseo-sidebar",
+    "commit": "821ee1ce706adac045490260ab1336b7bedb5d6b"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedBy": "SunnyPRO",
+  "submittedAt": "2026-12-28T09:44:21Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chats",
+        "label": "Chat and workspace changes",
+        "summary": "Saves sidebar state in chat metadata and can rename, label or archive workspaces from the sidebar."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7685",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "changes",
+        "summary": "Checked subagent event subscriptions, chat metadata updates and archive actions."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-28T10:05:40Z",
+  "publishedAt": "2026-12-28T10:05:40Z"
+}

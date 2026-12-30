@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-tally",
-    "version": "0.6.1",
-    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.6.1.tgz",
-    "integrity": "sha512-DZuxiPG4zTfj9pPBmkJNRKeLfUNgu2ejbEv7LiTRqYBu6kKXKpcXZYBgXNi4xhmX0CfvB+7s2J3FekD+p7G8pw=="
+    "version": "0.7.1",
+    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.7.1.tgz",
+    "integrity": "sha512-3Mm3PzJcwvLqH+vF7B2X+ZklsB20zf2PM9vsfQbqyP9I4qpxT2s24S/tje7us79dQD1jtCGy1k700Epbc82kuA=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "402e2108b3a52f8a71f2c253a69f989b817a5594"
+    "commit": "d6e3181b6b7941dc8d1e21e5b10954d93f51e5be"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-24T14:03:53.296Z",
+  "reviewedAt": "2026-12-30T00:02:54Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7151",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7991",
     "platforms": [
       "desktop",
       "web"
@@ -31,11 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
+        "summary": "Verified both published npm archives against their pinned SHA-512 hashes."
       },
       {
         "id": "changes",
-        "summary": "Usage aggregation combines selected host summaries and checks for changes during local SQLite reads."
+        "summary": "Usage charts and session attribution use local provider histories."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation or build commands are declared."
       }
     ],
     "capabilities": [
@@ -63,6 +67,11 @@
         "id": "cap.hosts",
         "label": "Connected hosts",
         "summary": "Combines usage summaries from the hosts you select."
+      },
+      {
+        "id": "cap.usage-history",
+        "label": "Usage history",
+        "summary": "Reads local Codex sessions and groups quota windows by provider and account."
       }
     ]
   }

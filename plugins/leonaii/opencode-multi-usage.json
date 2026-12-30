@@ -1,0 +1,49 @@
+{
+  "id": "leonaii/opencode-multi-usage",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "leonaii",
+  "submittedAt": "2026-12-29T12:10:04Z",
+  "repository": {
+    "url": "https://github.com/leonaii/paseo-plugins",
+    "commit": "19c70a19adca7c8ce77f68a3419cf6fb482ef3f9"
+  },
+  "artifact": {
+    "remote": "https://github.com/leonaii/paseo-plugins.git",
+    "kind": "git",
+    "commit": "19c70a19adca7c8ce77f68a3419cf6fb482ef3f9",
+    "pluginPath": "opencode-multi-usage"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7892",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.quota-checks",
+        "label": "Quota checks",
+        "summary": "Sends each saved API key to OpenCode to retrieve that account’s Go limits."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T14:02:39Z",
+  "publishedAt": "2026-12-29T14:02:39Z"
+}

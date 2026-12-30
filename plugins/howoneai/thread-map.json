@@ -1,0 +1,57 @@
+{
+  "id": "howoneai/thread-map",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/howoneai/paseo-thread-map.git",
+    "commit": "ed8c9b5824ce2dc6d1fee632ead1be6d5ca8ff1d"
+  },
+  "repository": {
+    "url": "https://github.com/howoneai/paseo-thread-map",
+    "commit": "ed8c9b5824ce2dc6d1fee632ead1be6d5ca8ff1d"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-27T04:02:26Z",
+  "submittedBy": "howoneai",
+  "publishedAt": "2026-12-27T04:02:26Z",
+  "reviewedAt": "2026-12-27T04:02:26Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Conversation history",
+        "summary": "Reads prompts, replies and tool details from the connected host and caches recent directories in memory."
+      },
+      {
+        "id": "cap.links",
+        "label": "Files and links",
+        "summary": "Opens selected files in Paseo and selected HTTP links externally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7505",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable source."
+      }
+    ]
+  }
+}

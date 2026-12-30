@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CoDevAI-cc/paseo-team-collab.git",
-    "commit": "04a2a7caed3315d8db2fe733cdbebd97f5d68996",
-    "tag": "v0.7.0"
+    "commit": "b00d467319db5f9bedf950c797ab25a232ae0c92",
+    "tag": "v0.8.0"
   },
   "repository": {
     "url": "https://github.com/CoDevAI-cc/paseo-team-collab",
-    "commit": "04a2a7caed3315d8db2fe733cdbebd97f5d68996"
+    "commit": "b00d467319db5f9bedf950c797ab25a232ae0c92"
   },
   "categories": [
     "orchestration",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-11-30T23:36:13Z",
   "submittedBy": "goodideal",
   "publishedAt": "2026-12-01T02:03:09Z",
-  "reviewedAt": "2026-12-17T16:02:13Z",
+  "reviewedAt": "2026-12-29T12:03:31Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6191",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7885",
     "platforms": [
       "desktop",
       "web",
@@ -35,19 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The v0.7.0 tag resolves to the pinned Git commit."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies or preparation commands; the lockfile is unchanged in registry-relevant terms."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Adds Team Bots (bot workbench, delegation, memory, scheduler); the new access is disclosed in the capabilities below and the packaged overview."
+        "summary": "Verified the Git pin and compared both revisions."
       }
     ],
     "capabilities": [

@@ -3,23 +3,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/mrdastt/plaza.git",
-    "commit": "81ae83dd05d16323f9ea520e04bc763a0eaaf78b"
+    "commit": "a098fd62f64c6c2b60415b00c5b10098379357fb"
   },
   "repository": {
     "url": "https://github.com/mrdastt/plaza",
-    "commit": "81ae83dd05d16323f9ea520e04bc763a0eaaf78b"
+    "commit": "a098fd62f64c6c2b60415b00c5b10098379357fb"
   },
   "categories": [
     "utils"
   ],
   "submittedAt": "2026-12-23T04:18:33Z",
   "submittedBy": "mrdastt",
-  "reviewedAt": "2026-12-25T04:05:50Z",
+  "reviewedAt": "2026-12-30T02:02:45Z",
   "publishedAt": "2026-12-23T04:58:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7238",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8007",
     "platforms": [
       "desktop",
       "web",
@@ -34,7 +34,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "Uses locked npm dependencies with install scripts disabled."
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [

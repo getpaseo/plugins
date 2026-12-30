@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "cd1580dae656de5b7930271b5de32ed3f3e841b8",
-    "tag": "v0.25.0"
+    "commit": "497920a085f9fc0accc638f7942b70824791aa29",
+    "tag": "v0.28.1"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "cd1580dae656de5b7930271b5de32ed3f3e841b8"
+    "commit": "497920a085f9fc0accc638f7942b70824791aa29"
   },
   "categories": [
     "extras"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-23T10:04:30Z",
+  "reviewedAt": "2026-12-30T06:03:44Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6913",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8035",
     "platforms": [
       "desktop"
     ],
@@ -28,19 +28,23 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry points."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The locked npm install disables lifecycle scripts."
+        "summary": "npm ci uses integrity-pinned packages from registry.npmjs.org with development dependencies omitted and lifecycle scripts disabled."
+      },
+      {
+        "id": "behavior",
+        "summary": "Live control starts Codex through Perl and sandbox-exec and gives it scoped tools to read and operate the selected Mac window without asking before each action."
       }
     ],
     "capabilities": [
       {
         "id": "cap.desktop-control",
         "label": "Desktop control",
-        "summary": "Agents can see and control the Mac, including typing in background windows and optionally clicking, scrolling, hovering or dragging in them.",
-        "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls."
+        "summary": "Agents can read and control the Mac, including clicking menu items without confirmation in Automatic mode.",
+        "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls. While the screen is held, osascript polls Escape key state for a double press and the plugin checks recent input before foreground actions."
       },
       {
         "id": "cap.screen-data",
@@ -65,6 +69,17 @@
         "label": "Plugin data",
         "summary": "Stores agent modes, scopes, recipes and an activity log in the plugin's data folder.",
         "details": "The log records time, agent, tool, target app and outcome; typed text is never logged."
+      },
+      {
+        "id": "cap.window",
+        "label": "Window control",
+        "summary": "Existing and new Bypass agents can click and gesture in background windows even with those settings off.",
+        "details": "Bypass ignores app blocks and permits 300 actions and 600 calls per minute. Stop, pause, Escape and secure prompt checks still apply."
+      },
+      {
+        "id": "cap.live",
+        "label": "Live window control",
+        "summary": "Live control starts Codex through Perl and sandbox-exec and gives it scoped tools to read and operate the selected Mac window without asking before each action."
       }
     ]
   }

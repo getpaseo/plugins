@@ -1,14 +1,13 @@
 {
   "id": "rorydotgg/auto-fix",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/RoryDotGG/paseo-auto-fix.git",
-    "commit": "e2d44c0e380f9d8d34c6f5dd79035e48d9f3f54f",
-    "tag": "v0.3.0"
+    "kind": "git",
+    "commit": "70372c26b456e00a505ba8159549416f27b087fc"
   },
   "repository": {
     "url": "https://github.com/RoryDotGG/paseo-auto-fix",
-    "commit": "e2d44c0e380f9d8d34c6f5dd79035e48d9f3f54f"
+    "commit": "70372c26b456e00a505ba8159549416f27b087fc"
   },
   "categories": [
     "git",
@@ -18,20 +17,26 @@
   "submittedAt": "2026-12-02T15:26:12Z",
   "submittedBy": "RoryDotGG",
   "publishedAt": "2026-12-02T16:02:42Z",
-  "reviewedAt": "2026-12-24T02:02:50Z",
+  "reviewedAt": "2026-12-29T14:02:51Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7028",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7905",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -52,6 +57,11 @@
         "label": "Agent tools",
         "summary": "Adds autofix_status, autofix_enable and autofix_disable tools to foreground agents.",
         "details": "index.server.ts appends the tools in the agent.open.before hook; server/tools.ts."
+      },
+      {
+        "id": "cap.pr-monitoring",
+        "label": "PR monitoring",
+        "summary": "While enabled, adds open branch pull requests automatically and forwards feedback to the agent."
       }
     ]
   }

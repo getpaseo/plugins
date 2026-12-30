@@ -9,13 +9,14 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/OpenAegis/paseo-goals.git",
-    "commit": "30641d9c4f4e174d28bf2ba5d9ee950ee804edeb"
+    "commit": "946be600b52471eb302a1d6980842bd50f8a6ccb",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/OpenAegis/paseo-goals",
-    "commit": "30641d9c4f4e174d28bf2ba5d9ee950ee804edeb"
+    "commit": "946be600b52471eb302a1d6980842bd50f8a6ccb"
   },
-  "reviewedAt": "2026-12-23T08:03:46Z",
+  "reviewedAt": "2026-12-26T18:05:39Z",
   "review": {
     "platforms": [
       "desktop",
@@ -35,7 +36,7 @@
     ],
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6906",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7473",
     "notes": [],
     "passed": [
       {

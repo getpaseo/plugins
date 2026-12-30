@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-defer",
-    "version": "4.3.4",
-    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.3.4.tgz",
-    "integrity": "sha512-rAVAR5B7kKYtROzm/EEMacnb4UOigTkuWXzFZtqd5SDEfEjdRrR3XM0RGTTjJHBwLZBPYvaSF7Nm+jSz1unHjA=="
+    "version": "4.3.6",
+    "resolved": "https://registry.npmjs.org/paseo-defer/-/paseo-defer-4.3.6.tgz",
+    "integrity": "sha512-gqcS7gOoqivxojhDrwzDaYeZWYWUE9VgI0aGElCsEzDlqrIfPWFFIm/KQimk2+idA4tIbcsRsHFeu73/0VKV0Q=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-defer",
-    "commit": "30c0b032d0dc21939b8aaf48c925f4f3e84f4371"
+    "commit": "05ea785991747d0f5a8ef95f230171a741dc1b77"
   },
   "categories": [
     "utils"
@@ -17,16 +17,16 @@
   "submittedAt": "2026-09-10",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10",
-  "reviewedAt": "2026-12-24T07:02:25Z",
+  "reviewedAt": "2026-12-29T07:55:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7091",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7844",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 4.3.4 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 4.3.6 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -42,8 +42,8 @@
       },
       {
         "id": "changes",
-        "summary": "Patch release: deferred messages reach agents in a workspace without a project, and queue behind a running turn; no new dependency, network or file access.",
-        "details": "Compared 4.3.3 and 4.3.4 tarballs: server/send-queued.ts is new, server/engine.ts sends through it, server/daemon.ts declares support for workspaces without a project, and nothing changed under client/."
+        "summary": "Patch release: messages reach agents in a workspace without a project, and a queue file that can't be read is kept instead of replaced; the daemon password fallback now also covers agents that Paseo's plugin client doesn't show.",
+        "details": "Compared 4.3.5 and 4.3.6 tarballs: server/daemon.ts looks up an agent on the direct daemon connection when Paseo's plugin client says it doesn't exist; server/store.ts, server/engine.ts and server/labels.ts refuse to read or save over an unreadable queue.json. No new dependency, destination or file access, and nothing changed under client/."
       }
     ],
     "capabilities": [
@@ -51,13 +51,13 @@
         "id": "cap.agents",
         "label": "Sends messages to agents",
         "summary": "Sends due messages when the target session is idle, stopped or finished with an error.",
-        "details": "server/engine.ts delivers through the authenticated plugin API remembered from handlers and hooks (server/daemon.ts withAuthenticatedDaemon), and reads provider usage for Session reset timing."
+        "details": "server/engine.ts delivers through the authenticated plugin API from server.paseo, hooks and agent tools (server/daemon.ts withAuthenticatedDaemon), and reads provider usage for Session reset timing. A send that got no answer is asked again with the identical request and message id for up to an hour, which Paseo answers without delivering it twice."
       },
       {
         "id": "cap.credentials",
         "label": "Daemon password fallback",
-        "summary": "Just after a restart, reads the daemon password to open a short-lived daemon connection; it is not logged or stored.",
-        "details": "server/daemon.ts resolvePassword reads PASEO_PASSWORD, then PASEO_PASSWORD_FILE, then ~/paseo-hub/secrets/daemon-password, only when Paseo has not yet supplied its authenticated connection."
+        "summary": "Just after a restart, when Paseo's own connection fails, or when it doesn't show an agent, reads the daemon password to open a short-lived daemon connection; it is not logged or stored.",
+        "details": "server/daemon.ts resolvePassword reads PASEO_PASSWORD, then PASEO_PASSWORD_FILE, then ~/paseo-hub/secrets/daemon-password, only when Paseo has not yet supplied its authenticated connection, a call on it fails, or it says an agent doesn't exist (it hides agents in a workspace without a project)."
       },
       {
         "id": "cap.filesystem",

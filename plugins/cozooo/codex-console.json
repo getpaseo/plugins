@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "codex-console-paseo",
-    "version": "1.0.0",
-    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.0.tgz",
-    "integrity": "sha512-E6zaTDzZwBOw7CwTLOS+sauvK8NhoMXfV20IjREzXj8KN1KGL0/mjzCnSN5lqB8h8FVrd0Iu1LkLwnh7ayx3xg=="
+    "version": "1.0.9",
+    "resolved": "https://registry.npmjs.org/codex-console-paseo/-/codex-console-paseo-1.0.9.tgz",
+    "integrity": "sha512-SZc96/T9m3q5OQ3xgmi5gebZs3+t3+xksdFft1KoBzCRp1cXFsbG+pat0PQLOcIuIbVq5Cma8AxJRLuFbUH9PQ=="
   },
   "repository": {
-    "url": "https://github.com/CoZooo/codex-console-paseo"
+    "url": "https://github.com/CoZooo/codex-console-paseo",
+    "commit": "87b483db36c83f70fd92a7d9b82a6f685464517a"
   },
   "categories": [
     "providers",
@@ -18,11 +19,11 @@
   "submittedAt": "2026-12-26T16:07:23Z",
   "submittedBy": "CoZooo",
   "publishedAt": "2026-12-26T16:08:26Z",
-  "reviewedAt": "2026-12-26T16:08:26Z",
+  "reviewedAt": "2026-12-29T14:02:55Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7460",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7908",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published npm tarball against its SHA-512 digest."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -65,6 +66,21 @@
         "id": "cap.feeds",
         "label": "Public feeds",
         "summary": "Contacts Codex reset and radar sites for announcements and model results."
+      },
+      {
+        "id": "cap.fingerprint",
+        "label": "Model comparison",
+        "summary": "Sends test prompts to selected subscriptions or local gateways and stores recent results on the host."
+      },
+      {
+        "id": "cap.reference",
+        "label": "Reference updates",
+        "summary": "Downloads comparison data from GitHub on request."
+      },
+      {
+        "id": "cap.subscription-sources",
+        "label": "Subscription sources",
+        "summary": "Combines local account identities and gateway routes to display subscription and reset information."
       }
     ]
   }

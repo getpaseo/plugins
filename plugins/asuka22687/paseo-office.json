@@ -1,0 +1,83 @@
+{
+  "id": "asuka22687/paseo-office",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Asuka22687/paseo-office-mobile.git",
+    "commit": "5e0a4d4522df3fea9aedb91303091d42dfa12426"
+  },
+  "repository": {
+    "url": "https://github.com/Asuka22687/paseo-office-mobile",
+    "commit": "5e0a4d4522df3fea9aedb91303091d42dfa12426"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "sidebar",
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "Asuka22687",
+  "submittedAt": "2026-12-28T04:16:40Z",
+  "publishedAt": "2026-12-28T06:02:54Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8029",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and compared it with the previous release."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked locked npm sources and integrity values with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Windows files",
+        "summary": "Reads and changes files and Git repositories and runs local Office and CAD tools."
+      },
+      {
+        "id": "cap.accounts",
+        "label": "Mail and Windchill",
+        "summary": "Can read and send Outlook mail and query the configured Windchill service when enabled."
+      },
+      {
+        "id": "cap.remote",
+        "label": "Remote desktop",
+        "summary": "Downloads a pinned TailRemote release during Windows setup and can share desktop control, clipboard and files over a direct connection or relay when enabled."
+      },
+      {
+        "id": "cap.monitor",
+        "label": "System monitoring",
+        "summary": "Reads resource use across connected PCs."
+      },
+      {
+        "id": "cap.subagents",
+        "label": "Workspace activity",
+        "summary": "Lists provider subagents on connected hosts and opens their chats.",
+        "details": "features/workspaces/client/paseo.ts uses providerSubagents.list."
+      },
+      {
+        "id": "cap.schedules",
+        "label": "Agent schedules",
+        "summary": "Users can schedule messages and enable automatic continuation after a usage limit resets."
+      },
+      {
+        "id": "cap.git-changes",
+        "label": "Git changes",
+        "summary": "Opens the workspace diff when you press the changed line counts."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T16:02:15Z"
+}

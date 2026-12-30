@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/JerryLiu369/paseo-swarm-team.git",
-    "commit": "b3af43aa76d7429cf43689420863717b969b4876",
-    "tag": "v0.3.0"
+    "commit": "cc3d1bd352ea5afd0a0cc1014f24c4bc4a76da2b",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/JerryLiu369/paseo-swarm-team",
-    "commit": "b3af43aa76d7429cf43689420863717b969b4876"
+    "commit": "cc3d1bd352ea5afd0a0cc1014f24c4bc4a76da2b"
   },
   "categories": [
     "orchestration"
@@ -39,17 +39,21 @@
         "summary": "Saves team boards on the host and reads local Antigravity transcripts and images for the panel."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7246",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8047",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git tag, pinned commit and both plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "The readable source needs no build or runtime dependency installation."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step."
+      },
+      {
+        "id": "behavior",
+        "summary": "Swarm workers can now start in a workspace without a project using the session working directory."
       }
     ]
   },
-  "reviewedAt": "2026-12-25T06:03:50Z"
+  "reviewedAt": "2026-12-30T06:03:56Z"
 }

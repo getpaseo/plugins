@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@kelvicthrust/paseo-agent-productivity-hq",
-    "version": "1.8.0",
-    "resolved": "https://registry.npmjs.org/@kelvicthrust/paseo-agent-productivity-hq/-/paseo-agent-productivity-hq-1.8.0.tgz",
-    "integrity": "sha512-lEF2beeGtlKyB8rjAO8yIJkHSDvNxTnawK0QGv4IIWlLhGj1/TJJxWPNmNNFYXSDtYJnnrCKjb5diChhB7h16A=="
+    "version": "1.9.3",
+    "resolved": "https://registry.npmjs.org/@kelvicthrust/paseo-agent-productivity-hq/-/paseo-agent-productivity-hq-1.9.3.tgz",
+    "integrity": "sha512-RWeAHqoCjzZ7nbLBU3VLvfiOkcLuQKJU6TE8iGDb3v6W6TXUY+7Ws/aXDw0I9YaYvIk5U6Phs7XHLJnfIEL1yw=="
   },
   "repository": {
     "url": "https://github.com/kelvicthrust/agent-productivity-hq",
-    "commit": "1f4efa54eb5e9d74a9998b8afd614c560ad185cc"
+    "commit": "2999890146f589a4130132c7a5f24039514d0d02"
   },
   "categories": [
     "sidebar"
@@ -17,33 +17,28 @@
   "submittedAt": "2026-11-20T08:44:57Z",
   "submittedBy": "kelvicthrust",
   "publishedAt": "2026-11-20T10:06:47Z",
-  "reviewedAt": "2026-12-15T10:02:12Z",
+  "reviewedAt": "2026-12-29T14:03:01Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5716",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7912",
     "platforms": [
       "desktop"
     ],
     "notes": [
       {
-        "id": "bundle-scope",
-        "summary": "The prebuilt dashboard client was checked for changes in network destinations and execution calls."
+        "id": "runtime",
+        "summary": "Reviewed launcher and service changes, but only sampled the bundled runtime dependencies."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm tarballs match the registry metadata and their pinned SHA-512 hashes."
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
       },
       {
         "id": "dependencies",
-        "summary": "Bundled dependencies and lock entries are unchanged and the package declares no install scripts."
-      },
-      {
-        "id": "changes",
-        "summary": "1.8.0 replaces the PDLC owner-request check with Lavish review handoffs and desktop/mobile notifications, and adds a delegated-workers roster.",
-        "details": "New server/lavish-handoff.ts (GET to 127.0.0.1 /health with size and time limits, read-only reads of ~/.lavish-axi state), server/handoff-watcher.ts, runtime/.../delegatedWorkers.js (read-only status files under ~/.local/state/agent-hq/workers). Dependencies and shrinkwrap are unchanged; no new URLs or child_process use."
+        "summary": "No manifest install or build commands."
       }
     ],
     "capabilities": [
@@ -70,6 +65,11 @@
         "label": "Keychain",
         "summary": "Stores the optional GitHub token in Keychain and reads the Claude Code sign-in for usage checks.",
         "details": "The optional Claude limits check uses /usr/bin/security and sends the token only to the Anthropic usage API."
+      },
+      {
+        "id": "cap.local-dashboard",
+        "label": "Local dashboard",
+        "summary": "Launches a local dashboard that reads usage and repository data on the daemon host."
       }
     ]
   }

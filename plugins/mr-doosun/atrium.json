@@ -1,14 +1,14 @@
 {
   "id": "mr-doosun/atrium",
   "artifact": {
-    "kind": "git",
     "remote": "https://github.com/Mr-DooSun/atrium.git",
-    "commit": "4355d461df111ea7fd7025868d313e898b7a1b14",
-    "tag": "v0.52.0"
+    "kind": "git",
+    "commit": "7241c14e56bf85b62a30db46dc492de625e09a1e",
+    "tag": "v0.55.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "4355d461df111ea7fd7025868d313e898b7a1b14"
+    "commit": "7241c14e56bf85b62a30db46dc492de625e09a1e"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-26T14:04:03Z",
+  "reviewedAt": "2026-12-30T06:03:45Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7433",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8037",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the release tag, exact Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Measures team folder sizes and asks agents to remove their own unused, reproducible build output."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step."
+      },
+      {
+        "id": "behavior",
+        "summary": "The delivery check reads the target team session timeline to reconcile unconfirmed messages before releasing a sender."
       }
     ],
     "capabilities": [
@@ -75,7 +79,7 @@
       {
         "id": "cap.row-preferences",
         "label": "Sidebar preferences",
-        "summary": "Stores folded and manually opened row keys in browser or desktop local storage."
+        "summary": "Stores row preferences locally and records when projects were hidden in the daemon’s project-order.json."
       },
       {
         "id": "cap.teams",
@@ -125,6 +129,21 @@
         "id": "cap.disk",
         "label": "Team storage",
         "summary": "Measures team folder sizes and asks agents to remove their own unused, reproducible build output."
+      },
+      {
+        "id": "cap.cleanup",
+        "label": "Automatic cleanup",
+        "summary": "Checks process environments and local package caches before deleting idle reproducible dependencies and caches in team temporary folders."
+      },
+      {
+        "id": "cap.build-cleanup",
+        "label": "Build cleanup",
+        "summary": "Automatically removes large idle Cargo target folders in managed workspaces."
+      },
+      {
+        "id": "cap.delivery",
+        "label": "Message delivery",
+        "summary": "The delivery check reads the target team session timeline to reconcile unconfirmed messages before releasing a sender."
       }
     ]
   }

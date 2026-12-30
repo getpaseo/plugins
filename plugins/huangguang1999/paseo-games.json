@@ -1,0 +1,64 @@
+{
+  "id": "huangguang1999/paseo-games",
+  "categories": [
+    "themes",
+    "extras"
+  ],
+  "submittedBy": "huangguang1999",
+  "submittedAt": "2026-12-28T16:40:11Z",
+  "artifact": {
+    "remote": "https://github.com/huangguang1999/paseo-games.git",
+    "kind": "git",
+    "commit": "d909c52251d8a33f64b4d6c28d8fd99e885ef8e5"
+  },
+  "repository": {
+    "url": "https://github.com/huangguang1999/paseo-games",
+    "commit": "d909c52251d8a33f64b4d6c28d8fd99e885ef8e5"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7941",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.activity",
+        "label": "Workspace activity",
+        "summary": "Reads connected hosts, workspace changes, tasks, queued messages, tool failures and replies for the farm display."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Daily totals",
+        "summary": "Saves activity counts on the daemon host."
+      },
+      {
+        "id": "cap.actions",
+        "label": "Workspace actions",
+        "summary": "Lets you mark agents read and archive workspaces from the harvest desk."
+      },
+      {
+        "id": "cap.providers",
+        "label": "Provider icons",
+        "summary": "Reads provider lists from connected hosts to draw pixel icons."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-29T18:03:20Z",
+  "publishedAt": "2026-12-28T18:04:03Z"
+}

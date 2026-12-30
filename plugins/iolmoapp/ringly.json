@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/ringly.git",
-    "commit": "9c7f92a98630ee1ffab0d8f12d4213337bc02111",
+    "commit": "219370d9967cb5db4a93733a6a05499be956a92c",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/ringly",
-    "commit": "9c7f92a98630ee1ffab0d8f12d4213337bc02111"
+    "commit": "219370d9967cb5db4a93733a6a05499be956a92c"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-26T00:01:12Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-26T00:01:12Z",
-  "reviewedAt": "2026-12-26T16:04:30Z",
+  "reviewedAt": "2026-12-30T02:02:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7450",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8005",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry points."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked the locked dependencies and preparation commands."
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [
@@ -64,12 +64,22 @@
       {
         "id": "cap.phone-sync",
         "label": "Phone sync",
-        "summary": "Synchronizes ring settings and tap actions with the paired Android app."
+        "summary": "Syncs settings with the paired phone and can ask it to switch the active Paseo host."
       },
       {
         "id": "cap.workspace-reuse",
         "label": "Workspace reuse",
         "summary": "Reads the local daemon configuration to find and reuse a Ringly workspace for voice sessions."
+      },
+      {
+        "id": "cap.tasker",
+        "label": "Tasker Input",
+        "summary": "The test button asks the paired phone to broadcast a voice input event that can trigger Tasker actions."
+      },
+      {
+        "id": "cap.workspace-cleanup",
+        "label": "Workspace cleanup",
+        "summary": "Archives a newly created or restored voice workspace if agent creation fails."
       }
     ]
   }

@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-agent-controls-zh.git",
-    "commit": "7f793cb03580da7a7fd83f9476ca7d08c8baf449",
-    "tag": "v0.3.10"
+    "commit": "83ae344277e69c8504ba0db1e92f3629bef0e855"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-agent-controls-zh",
-    "commit": "7f793cb03580da7a7fd83f9476ca7d08c8baf449"
+    "commit": "83ae344277e69c8504ba0db1e92f3629bef0e855"
   },
   "categories": [
     "utils"
@@ -16,11 +15,11 @@
   "submittedAt": "2026-11-16T08:58:24Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-16T09:05:44Z",
-  "reviewedAt": "2026-12-23T02:27:50Z",
+  "reviewedAt": "2026-12-30T02:03:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6447",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8022",
     "platforms": [
       "desktop",
       "web",
@@ -31,15 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git commit matches the reviewed tree."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The manifest requires no dependency installation or build command."
-      },
-      {
-        "id": "scope",
-        "summary": "The updated translation and icon handling runs in the client without new external calls."
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [

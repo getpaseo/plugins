@@ -1,28 +1,27 @@
 {
   "id": "sixsevenappslab/cockpit",
-  "submittedBy": "jesusmartincalvo",
-  "submittedAt": "2026-12-26T02:02:48Z",
-  "publishedAt": "2026-12-26T02:02:48Z",
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sixsevenappslab/paseo-cockpit.git",
-    "commit": "21a2f0a62b2547f1b607d78a3e01030ff5e7465a",
-    "tag": "v1.0.0"
+    "commit": "fa56389e5a03c3956b94bee54336172c3f3b7085",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/sixsevenappslab/paseo-cockpit",
-    "commit": "21a2f0a62b2547f1b607d78a3e01030ff5e7465a"
+    "commit": "fa56389e5a03c3956b94bee54336172c3f3b7085"
   },
   "categories": [
     "sidebar",
     "orchestration",
     "daemon-management"
   ],
-  "reviewedAt": "2026-12-26T02:02:48Z",
+  "submittedAt": "2026-12-26T02:02:48Z",
+  "submittedBy": "jesusmartincalvo",
+  "publishedAt": "2026-12-26T02:02:48Z",
+  "reviewedAt": "2026-12-27T10:03:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7351",
     "platforms": [
       "desktop",
       "web",
@@ -30,16 +29,6 @@
       "android"
     ],
     "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No install step or runtime npm dependencies are required."
-      }
-    ],
     "capabilities": [
       {
         "id": "cap.session-actions",
@@ -60,7 +49,23 @@
         "id": "cap.optional-summaries",
         "label": "Optional summaries",
         "summary": "Sends assistant text through OpenCode or Claude when AI briefs are enabled."
+      },
+      {
+        "id": "cap.network",
+        "label": "Account credits",
+        "summary": "Uses the configured OpenCode abliteration.ai key to request credits from api.abliteration.ai when that usage source is enabled."
       }
-    ]
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands are required."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7550"
   }
 }

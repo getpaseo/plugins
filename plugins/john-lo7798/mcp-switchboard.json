@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/john-lo7798/paseo-mcp-switchboard.git",
-    "commit": "a771ae1714ef259669552d8d1da64d7f7190da07",
-    "tag": "v0.11.2"
+    "commit": "f22f8b3665872e2cf9afc7c6b94da59938ce578c",
+    "tag": "v0.11.3"
   },
   "repository": {
     "url": "https://github.com/john-lo7798/paseo-mcp-switchboard",
-    "commit": "a771ae1714ef259669552d8d1da64d7f7190da07"
+    "commit": "f22f8b3665872e2cf9afc7c6b94da59938ce578c"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-02T08:18:27Z",
   "submittedBy": "john-lo7798",
   "publishedAt": "2026-12-02T10:02:22Z",
-  "reviewedAt": "2026-12-10T08:02:17Z",
+  "reviewedAt": "2026-12-28T08:03:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5189",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7665",
     "platforms": [
       "desktop",
       "web",
@@ -31,27 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.11.2 resolves to the pinned commit a771ae1, which descends from the previous pin."
-      },
-      {
-        "id": "dependencies",
-        "summary": "Three runtime dependencies are unchanged and install from the lock with lifecycle scripts disabled (npm ci --omit=dev --ignore-scripts)."
-      },
-      {
-        "id": "native",
-        "summary": "Native configuration reads expose only server names and source labels to the session dialog."
-      },
-      {
-        "id": "gateway",
-        "summary": "Local OAuth gateway passcodes are scoped to a server and an agent."
-      },
-      {
-        "id": "provider-defaults",
-        "summary": "A provider default applies only when you have enabled injection for that provider and left the draft selection unset."
+        "summary": "Verified the Git pin and plugin entry files."
       },
       {
         "id": "changes",
-        "summary": "The update makes OAuth client registration accept servers that answer 200 instead of 201; it adds no new network, subprocess or credential access."
+        "summary": "Checked how connection tests report server errors."
       }
     ],
     "capabilities": [

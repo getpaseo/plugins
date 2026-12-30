@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
-    "commit": "1146a2e5573ec6a61f01418189f11eb7a7773906",
-    "tag": "v0.44.2"
+    "commit": "20dd387db68c39ad07fba183c8b4318915a65b7f",
+    "tag": "v0.45.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
-    "commit": "1146a2e5573ec6a61f01418189f11eb7a7773906"
+    "commit": "20dd387db68c39ad07fba183c8b4318915a65b7f"
   },
   "categories": [
     "extras",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-10-27T19:31:16Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-27T19:31:16Z",
-  "reviewedAt": "2026-12-23T02:01:19Z",
+  "reviewedAt": "2026-12-30T06:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6425",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8050",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both release tags match the reviewed Git commits."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The locked install skips scripts and omits all development dependencies."
+        "summary": "npm ci uses integrity-pinned packages from registry.npmjs.org with development dependencies omitted and lifecycle scripts disabled."
       },
       {
-        "id": "changes",
-        "summary": "Workspace labels and summary workers now handle missing project folders without expanding access."
+        "id": "behavior",
+        "summary": "History commands use the plugin connection for background work and check helper permissions before returning."
       }
     ],
     "capabilities": [
@@ -55,6 +55,11 @@
         "label": "Plugin data files",
         "summary": "Stores attached workspace links, a grant secret and optional chat summaries under the plugin-data folder.",
         "details": "Files are written with mode 0600 under plugin-data/contextualise."
+      },
+      {
+        "id": "cap.history",
+        "label": "Chat history",
+        "summary": "Reads attached conversations and can use a helper agent to summarize them."
       }
     ]
   }

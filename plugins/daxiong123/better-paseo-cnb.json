@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/daxiong123/paseo-cnb.git",
-    "commit": "b6f7120225e18ac42bc9658a081f3082bf9c0718",
-    "tag": "v0.4.0"
+    "commit": "302a63fce195a246ae4df9b2d2f585d71a7c1a5c",
+    "tag": "v0.4.1"
   },
   "repository": {
     "url": "https://github.com/daxiong123/paseo-cnb",
-    "commit": "b6f7120225e18ac42bc9658a081f3082bf9c0718"
+    "commit": "302a63fce195a246ae4df9b2d2f585d71a7c1a5c"
   },
   "categories": [
     "git"
@@ -20,7 +20,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7095",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8026",
     "platforms": [
       "desktop",
       "web"
@@ -29,15 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The selected Git revision resolves to the pinned commit."
+        "summary": "Verified the pinned Git commit and compared it with the previous release."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or installation step are required."
-      },
-      {
-        "id": "changes",
-        "summary": "Issue actions check the account and repository before changing assignments, labels or state."
+        "summary": "No dependency installation is requested."
       }
     ],
     "capabilities": [

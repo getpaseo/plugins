@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Cocean001/paseo-conversation-folders.git",
-    "commit": "c6b2f0e4443e7e47990caf97f2d0f355b9d2d240"
+    "commit": "b8f0013936b7603f6b576bb4e631b6cd16d5aa5d"
   },
   "repository": {
     "url": "https://github.com/Cocean001/paseo-conversation-folders",
-    "commit": "c6b2f0e4443e7e47990caf97f2d0f355b9d2d240"
+    "commit": "b8f0013936b7603f6b576bb4e631b6cd16d5aa5d"
   },
   "categories": [
     "sidebar"
@@ -15,5 +15,39 @@
   "submittedAt": "2026-11-14T07:04:55Z",
   "submittedBy": "Cocean001",
   "publishedAt": "2026-11-14T07:04:55Z",
-  "reviewedAt": "2026-11-14T13:03:17Z"
+  "reviewedAt": "2026-12-30T00:02:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7995",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the exact Git tree requested in the updated issue."
+      },
+      {
+        "id": "changes",
+        "summary": "Sidebar actions organize chats across hosts and support archiving conversations and workspaces."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation or build commands are declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.conversation",
+        "label": "Conversation management",
+        "summary": "Organizes conversations across hosts and uses the local Paseo CLI for renaming and confirmed deletion.",
+        "details": "server/conversation-actions.ts checks the host and exact agent ID before passing separate arguments to execFile."
+      }
+    ]
+  }
 }

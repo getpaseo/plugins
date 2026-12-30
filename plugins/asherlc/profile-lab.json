@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asherlc/paseo-plugins.git",
-    "commit": "3f6e65a857dff4926e7835331687d7eeb3afb49f",
+    "commit": "5cb25ac70d3ea9b99291c1febc62418c6a0ad636",
     "pluginPath": "plugins/profile-lab"
   },
   "repository": {
     "url": "https://github.com/Asherlc/paseo-plugins",
-    "commit": "3f6e65a857dff4926e7835331687d7eeb3afb49f"
+    "commit": "5cb25ac70d3ea9b99291c1febc62418c6a0ad636"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-14T18:03:08Z",
   "submittedBy": "Asherlc",
   "publishedAt": "2026-12-14T18:03:08Z",
-  "reviewedAt": "2026-12-14T18:03:08Z",
+  "reviewedAt": "2026-12-28T18:04:17Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5254",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7743",
     "platforms": [
       "desktop"
     ],
@@ -37,6 +37,10 @@
       {
         "id": "obfuscation",
         "summary": "Readable TypeScript source, no obfuscation or generated code."
+      },
+      {
+        "id": "changes",
+        "summary": "Evaluation agents use managed workspaces with sandbox path checks and archive cleanup."
       }
     ],
     "capabilities": [

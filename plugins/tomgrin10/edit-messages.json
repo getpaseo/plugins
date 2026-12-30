@@ -3,12 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-edit-messages",
-    "version": "0.1.0-beta.1",
-    "resolved": "https://registry.npmjs.org/paseo-edit-messages/-/paseo-edit-messages-0.1.0-beta.1.tgz",
-    "integrity": "sha512-qtoUljKLXs6siYJuPxz5ukTpmoGhGfE1XgljrjlgE2qw0ERbAdy6DgphokGXsGwpkQyDUBg/LE6RfAfQfElfVA=="
+    "version": "0.1.0-beta.2",
+    "resolved": "https://registry.npmjs.org/paseo-edit-messages/-/paseo-edit-messages-0.1.0-beta.2.tgz",
+    "integrity": "sha512-6Nzfthf59hjMHMAFoQZcTVwHdak/qiYJ+rQs0hNAfNYrRKlJFxsLM6LM5vykpYIQIjb9A+OSj0kMNOr0bJD4rw=="
   },
   "repository": {
-    "url": "https://github.com/tomgrin10/paseo-edit-messages"
+    "url": "https://github.com/tomgrin10/paseo-edit-messages",
+    "commit": "5a5221151db055916d9ae929e355826a6be7a8e0"
   },
   "categories": [
     "utils"
@@ -16,7 +17,7 @@
   "submittedAt": "2026-12-30T13:39:31Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-12-30T13:39:31Z",
-  "reviewedAt": "2026-12-30T13:41:07Z",
+  "reviewedAt": "2026-12-30T14:37:26Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
@@ -30,14 +31,14 @@
     "notes": [
       {
         "id": "prerelease",
-        "summary": "0.1.0-beta.1 is a beta, the first public version.",
-        "details": "91 tests, and used in a real Paseo. When several people use one Paseo with their own accounts, a colleague's message counts as the user's own: it gets the two icons too. The README says so."
+        "summary": "0.1.0-beta.2 is a beta.",
+        "details": "95 tests; the first beta was used in a real Paseo. When several people use one Paseo, only what the user sent with their own account counts as theirs. Among several people, a message that still waits in the queue, was sent later with Defer or came from a pull request with Send to Paseo doesn't say who sent it, so it can't be corrected (a queued one can, once the agent has it)."
       }
     ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 0.1.0-beta.1 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 0.1.0-beta.2 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",

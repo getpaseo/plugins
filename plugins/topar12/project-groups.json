@@ -1,14 +1,14 @@
 {
   "id": "topar12/project-groups",
   "artifact": {
-    "remote": "https://github.com/topar12/paseo-project-groups.git",
     "kind": "git",
-    "commit": "d878c916994d9ac03be863cd5a5fdaeb8ab12d69",
-    "tag": "v1.15.0"
+    "remote": "https://github.com/topar12/paseo-project-groups.git",
+    "commit": "7d45aba428946611024c6503d70cc1b1013a7ed9",
+    "tag": "v1.16.1"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "d878c916994d9ac03be863cd5a5fdaeb8ab12d69"
+    "commit": "7d45aba428946611024c6503d70cc1b1013a7ed9"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-29T12:03:27Z",
+  "reviewedAt": "2026-12-30T02:02:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7876",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8009",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No manifest install or build commands."
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [

@@ -8,19 +8,14 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/LeaWron/paseo-plugin-sync.git",
-    "commit": "edfdb50348e10bd9d417b5c97e65b0993332fd55"
+    "commit": "3c2fe70de8e552ac3123806b88b5dae92c2da636"
   },
   "repository": {
     "url": "https://github.com/LeaWron/paseo-plugin-sync",
-    "commit": "edfdb50348e10bd9d417b5c97e65b0993332fd55"
+    "commit": "3c2fe70de8e552ac3123806b88b5dae92c2da636"
   },
   "publishedAt": "2026-12-26T06:06:33Z",
-  "reviewedAt": "2026-12-26T16:04:38Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/LeaWron/paseo-plugin-sync/edfdb50348e10bd9d417b5c97e65b0993332fd55/docs/plugin-sync-en.png"
-    ]
-  },
+  "reviewedAt": "2026-12-30T14:02:43Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -34,11 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "summary": "No install or build commands in the manifest."
       }
     ],
     "capabilities": [
@@ -46,8 +41,13 @@
         "id": "cap.subprocesses",
         "label": "Plugin installation",
         "summary": "Runs Paseo CLI commands locally or through PowerShell on a selected Windows host to compare plugins and install selected missing entries."
+      },
+      {
+        "id": "cap.terminals",
+        "label": "Remote terminals",
+        "summary": "Uses temporary workspace terminals to scan connected hosts and install selected registry plugins after confirmation."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7373"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8143"
   }
 }

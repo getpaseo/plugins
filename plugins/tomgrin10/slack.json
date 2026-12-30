@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-slack",
-    "version": "0.1.0-beta.4",
-    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.4.tgz",
-    "integrity": "sha512-7ajhtJ44bbvRfm6LA04aJQ3J0fqk0+Af1HiyXT5H6xlZq/3Cd6cNUe2WYugCBjrEQfgFWQe8VUe1JnAtEpWtBQ=="
+    "version": "0.1.0-beta.5",
+    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.5.tgz",
+    "integrity": "sha512-k3L0GrdSGgUgHybxYLBZTSknAEk6mWmF1vyeRUvklN3uUmixyC4oFWmRpMe/Me6oHlMklcUdHmgWUR8XebpXsg=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-slack",
-    "commit": "79e297ebc73ec923c41b42793064713b77007cf2"
+    "commit": "e34c320c50627e6975e12f361e96fc49187664cc"
   },
   "categories": [
     "orchestration",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-12-29T09:12:09Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-12-29T09:12:09Z",
-  "reviewedAt": "2026-12-30T10:03:35Z",
+  "reviewedAt": "2026-12-30T10:16:44Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
@@ -32,7 +32,7 @@
     "notes": [
       {
         "id": "prerelease",
-        "summary": "0.1.0-beta.4 is a beta, and sharing one app with a team is new in it.",
+        "summary": "0.1.0-beta.5 is a beta, and sharing one app with a team is still new.",
         "details": "Tested in a real Paseo with stand-ins for Slack and Cloudflare. An app of one's own was used on one real Slack workspace. Joining with a link wasn't tried on a real workspace yet."
       }
     ],

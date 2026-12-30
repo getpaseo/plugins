@@ -75,6 +75,11 @@
         "id": "cap.tasker",
         "label": "Tasker Input",
         "summary": "The test button asks the paired phone to broadcast a voice input event that can trigger Tasker actions."
+      },
+      {
+        "id": "cap.workspace-cleanup",
+        "label": "Workspace cleanup",
+        "summary": "Archives a newly created or restored voice workspace if agent creation fails."
       }
     ]
   }

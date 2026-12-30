@@ -10,16 +10,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/cleanly.git",
-    "commit": "9ef7c0d3ab7d9586d6d974a48207e03a778ce36a"
+    "commit": "d622eb7193c7e563de64a74e7e18887742f7768a",
+    "tag": "v1.0.2"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/cleanly",
-    "commit": "9ef7c0d3ab7d9586d6d974a48207e03a778ce36a"
+    "commit": "d622eb7193c7e563de64a74e7e18887742f7768a"
   },
-  "reviewedAt": "2026-12-23T03:18:47Z",
+  "reviewedAt": "2026-12-30T20:02:37Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8200",
     "platforms": [
       "desktop",
       "web",
@@ -27,6 +29,16 @@
       "android"
     ],
     "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and compared it with the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is declared."
+      }
+    ],
     "capabilities": [
       {
         "id": "cap.files",
@@ -47,17 +59,6 @@
         "id": "cap.git",
         "label": "Local Git",
         "summary": "Runs Git to inspect the workspace."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6588",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The reviewed source is readable."
       }
     ]
   }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ryosuz/paseo-glass-window.git",
-    "commit": "ccb1b48159b109f3e109f1342df0aefffc614e8d"
+    "commit": "23ede5449ba36e1aef02bbc9340f9eadcee8992f"
   },
   "repository": {
     "url": "https://github.com/ryosuz/paseo-glass-window",
-    "commit": "ccb1b48159b109f3e109f1342df0aefffc614e8d"
+    "commit": "23ede5449ba36e1aef02bbc9340f9eadcee8992f"
   },
   "categories": [
     "themes",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-24T05:49:23Z",
   "submittedBy": "ryosuz",
   "publishedAt": "2026-12-24T06:03:29Z",
-  "reviewedAt": "2026-12-24T08:03:28Z",
+  "reviewedAt": "2026-12-30T06:04:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7111",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8056",
     "platforms": [
       "desktop",
       "web"
@@ -29,15 +29,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The selected Git revision resolves to the pinned commit."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or installation step are required."
+        "summary": "No dependency installation or build step."
       },
       {
-        "id": "changes",
-        "summary": "Window copies merge changes into local storage and refresh on a document event."
+        "id": "behavior",
+        "summary": "The theme now targets the sidebar background in both supported dock layouts."
       }
     ],
     "capabilities": [

@@ -18,20 +18,24 @@
   "submittedAt": "2026-10-12T13:08:46Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-12T13:43:14Z",
-  "reviewedAt": "2026-12-28T08:03:48Z",
+  "reviewedAt": "2026-12-30T06:04:03Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7663",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8054",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked gateway trust and session checks before automatic continuation."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step."
+      },
+      {
+        "id": "behavior",
+        "summary": "Usage checks follow the conversation account and send Claude OAuth credentials to the Anthropic usage endpoint."
       }
     ],
     "capabilities": [

@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-agent-controls-zh.git",
-    "commit": "ccbc46d11369edddaf88a3fa7ffa687c47bbefde",
-    "tag": "v0.3.11"
+    "commit": "83ae344277e69c8504ba0db1e92f3629bef0e855"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-agent-controls-zh",
-    "commit": "ccbc46d11369edddaf88a3fa7ffa687c47bbefde"
+    "commit": "83ae344277e69c8504ba0db1e92f3629bef0e855"
   },
   "categories": [
     "utils"
@@ -16,11 +15,11 @@
   "submittedAt": "2026-11-16T08:58:24Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-16T09:05:44Z",
-  "reviewedAt": "2026-12-29T08:04:05Z",
+  "reviewedAt": "2026-12-30T02:03:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7836",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8022",
     "platforms": [
       "desktop",
       "web",
@@ -34,8 +33,8 @@
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked local dictionary matching and preservation of built-in translations."
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [

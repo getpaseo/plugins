@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/themattvision/paseo-usage-pace.git",
-    "commit": "4d1fda182d6f995c7e5055015265badce7325646"
+    "commit": "f7ad1e5abd2b9d4d281f15cdb932cf159aa733f3",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/themattvision/paseo-usage-pace",
-    "commit": "4d1fda182d6f995c7e5055015265badce7325646"
+    "commit": "f7ad1e5abd2b9d4d281f15cdb932cf159aa733f3"
   },
   "categories": [
     "daemon-management",
@@ -17,5 +18,44 @@
   "submittedAt": "2026-11-16T10:17:45Z",
   "submittedBy": "themattvision",
   "publishedAt": "2026-11-16T12:20:00Z",
-  "reviewedAt": "2026-11-16T12:20:00Z"
+  "reviewedAt": "2026-12-30T20:02:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8213",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and compared it with the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local usage checks",
+        "summary": "Runs Paseo and Codex commands to read provider usage."
+      },
+      {
+        "id": "cap.network",
+        "label": "OpenRouter balance",
+        "summary": "Reads configured account keys and sends them to OpenRouter to check usage and credits."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local settings",
+        "summary": "Saves settings and recent usage on the daemon."
+      }
+    ]
+  }
 }

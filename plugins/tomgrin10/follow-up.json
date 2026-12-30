@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-follow-up",
-    "version": "2.11.1",
-    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.11.1.tgz",
-    "integrity": "sha512-3C4VcRndyxvId4ICv52bVCPag18ZC6FsdoOdlX3VM2+V9raWJ15BG9Bh4Nv6nt3YoJJ+gf1yK04ZPASCeFum0Q=="
+    "version": "2.11.2",
+    "resolved": "https://registry.npmjs.org/paseo-follow-up/-/paseo-follow-up-2.11.2.tgz",
+    "integrity": "sha512-hKrZ67A/5mhw3pKl9LSNdd46QGpVDQZXwdIbnPbsCbUYYli+97mmFY3A8NX+deDHD01XSrbmWQIUJYj3+FeZtw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-follow-up",
-    "commit": "e1fe0434b7696df22c88921423b7af7f8c076ff6"
+    "commit": "6ce62277a69f499a9bf58a3bc5e24e58085579af"
   },
   "categories": [
     "workspaces",
@@ -20,11 +20,11 @@
   "submittedAt": "2026-10-23T12:51:52Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:10:16Z",
-  "reviewedAt": "2026-12-28T09:43:49Z",
+  "reviewedAt": "2026-12-30T14:35:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7687",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8172",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.11.1 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.11.2 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -53,8 +53,8 @@
       },
       {
         "id": "changes",
-        "summary": "A patch with fixes only: signing in to GitHub, which pull requests Needs your review shows, deploys of resting workspaces, the words of a usage limit and the full-screen image on a phone. Who the Slack and Telegram lines answer is now set only by a person in Settings. No new network destination, command, credential, dependency or install script.",
-        "details": "Compared the tarball with the listed version's (diff -ruN): 2 files added, 40 changed, none removed; package.json and npm-shrinkwrap.json change only the version. server/agent-parity.ts takes the actions that set whom a line answers out of the agent tools telegram_act and slack_act and leaves the one-time code out of every answer they and the status tools give; Settings shows it. With a Telegram bot connected and nobody paired, that code opens by itself (server/telegram.ts). server/resting-deploys.ts asks the deploy check you already set up about merged pull requests of resting workspaces, at most every five minutes, and starts no agent. server/github-signin.ts reads the one-time code in both wordings the GitHub CLI prints. shared/held.ts words a wait whose end is not known; shared/pr-inbox.ts places pull requests in their section."
+        "summary": "A patch with fixes only, for Paseo 0.23: starting work from New, the Assistant coming back by itself, the archive review and Recover work there again. On Paseo 0.23 a recovery agent starts without the main agent's MCP servers. No new network destination, command, credential, dependency or install script.",
+        "details": "Compared the tarball with the listed version's (diff -ruN): 9 files changed, none added or removed; package.json and npm-shrinkwrap.json change only the version. server/whole-paseo.ts gives a request handler the plugin's own Paseo client (server.paseo, the one its hooks and tools already get) instead of the client Paseo 0.23 closes when the handler returns. server/recovery-config.ts and server/daemon.ts: from Paseo 0.23 a recovery agent's settings come from Paseo's API (model, mode, thinking, features, provider options, system prompt and the preapproved tools) and no file of Paseo's is read; MCP servers aren't handed out there, so none are passed on, and the log and the recovery context file name what is missing, never a value. Before 0.23 the saved agent file is read as before. If Paseo's version isn't known, recovery doesn't start. server/overseer.ts clears an old error line once the Assistant runs."
       }
     ],
     "capabilities": [

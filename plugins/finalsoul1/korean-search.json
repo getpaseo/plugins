@@ -1,0 +1,46 @@
+{
+  "id": "finalsoul1/korean-search",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "finalsoul1",
+  "submittedAt": "2026-12-30T01:58:53Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/finalsoul1/paseo-plugins.git",
+    "commit": "4cf2a1d420b220dc95874b0bdd11c92d5f30980c",
+    "pluginPath": "plugins/korean-search"
+  },
+  "repository": {
+    "url": "https://github.com/finalsoul1/paseo-plugins",
+    "commit": "4cf2a1d420b220dc95874b0bdd11c92d5f30980c"
+  },
+  "reviewedAt": "2026-12-30T02:02:59Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8020",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.search",
+        "label": "Search input",
+        "summary": "Reads the app bundle to locate the search matcher and processes Korean input locally."
+      }
+    ]
+  }
+}

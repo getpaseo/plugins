@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Cocean001/paseo-conversation-folders.git",
-    "commit": "b8f0013936b7603f6b576bb4e631b6cd16d5aa5d"
+    "commit": "b630b434b5306c03334f65e733dc66712ab195bd"
   },
   "repository": {
     "url": "https://github.com/Cocean001/paseo-conversation-folders",
-    "commit": "b8f0013936b7603f6b576bb4e631b6cd16d5aa5d"
+    "commit": "b630b434b5306c03334f65e733dc66712ab195bd"
   },
   "categories": [
     "sidebar"
@@ -15,11 +15,11 @@
   "submittedAt": "2026-11-14T07:04:55Z",
   "submittedBy": "Cocean001",
   "publishedAt": "2026-11-14T07:04:55Z",
-  "reviewedAt": "2026-12-30T00:02:57Z",
+  "reviewedAt": "2026-12-30T20:02:43Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7995",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8209",
     "platforms": [
       "desktop",
       "web",
@@ -30,15 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the exact Git tree requested in the updated issue."
-      },
-      {
-        "id": "changes",
-        "summary": "Sidebar actions organize chats across hosts and support archiving conversations and workspaces."
+        "summary": "Verified the Git commit and compared it with the previous pin."
       },
       {
         "id": "dependencies",
-        "summary": "No installation or build commands are declared."
+        "summary": "No dependency installation or build command is declared."
       }
     ],
     "capabilities": [

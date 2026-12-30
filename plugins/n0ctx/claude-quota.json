@@ -9,17 +9,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/n0ctx/paseo-claude-quota.git",
-    "commit": "891668e61ca919070f7625ab61e5a7a93eb90c33",
-    "tag": "v0.0.4"
+    "commit": "2d10d3ae36c0381e21516616864ebd11d72055b0",
+    "tag": "v0.0.5"
   },
   "repository": {
     "url": "https://github.com/n0ctx/paseo-claude-quota",
-    "commit": "891668e61ca919070f7625ab61e5a7a93eb90c33"
+    "commit": "2d10d3ae36c0381e21516616864ebd11d72055b0"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7393",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8075",
     "platforms": [
       "desktop",
       "web"
@@ -28,11 +28,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry points."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "No plugin installation commands or build steps."
       }
     ],
     "capabilities": [
@@ -65,9 +65,14 @@
         "id": "cap.claude-quota-events",
         "label": "Claude quota events",
         "summary": "Uses a Claude Code mod on Windows and can add collectors to terminal sessions when enabled."
+      },
+      {
+        "id": "cap.alerts",
+        "label": "Usage alerts",
+        "summary": "Stores alert state locally and notifies you when usage crosses configured thresholds."
       }
     ]
   },
   "publishedAt": "2026-12-25T16:03:43Z",
-  "reviewedAt": "2026-12-26T12:05:26Z"
+  "reviewedAt": "2026-12-30T08:03:26Z"
 }

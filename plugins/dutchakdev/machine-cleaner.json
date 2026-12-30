@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-machine-cleaner",
-    "version": "1.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-cleaner/-/paseo-plugin-machine-cleaner-1.2.0.tgz",
-    "integrity": "sha512-cORIkOTeFh5CwbTNHbcyQKGQe9skxGfZWu5J/kMif+oM/o8DLgFwMP89kHl4zI/v/nqoO58XUJeVvyB1BAQJsQ=="
+    "version": "1.2.1",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-machine-cleaner/-/paseo-plugin-machine-cleaner-1.2.1.tgz",
+    "integrity": "sha512-CTV/NOMJgRMROkMpJHipz4Qdce+KPAJayQosNxVpRqAuj0viW3G3qOvz9TId7RYSEMWmp5plXxeW8RYvKUqkwA=="
   },
   "repository": {
     "url": "https://github.com/dutchakdev/paseo-plugin-machine-cleaner",
-    "commit": "62f34eded9088a0869cd40b2e1889606605e3329"
+    "commit": "6605efc2e4a729360e2f5cecea0a3fc28fedf39c"
   },
   "categories": [
     "daemon-management",
@@ -18,35 +18,5 @@
   "submittedAt": "2026-12-10T19:33:50Z",
   "submittedBy": "dutchakdev",
   "publishedAt": "2026-12-10T20:04:21Z",
-  "reviewedAt": "2026-12-23T04:04:06Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6714",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the published tarball against the npm SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build is required."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.disk",
-        "label": "Disk cleanup",
-        "summary": "Scans local storage and cleans selected files and worktrees.",
-        "details": "The new capacity view separates space freed immediately from large files moved to Trash."
-      }
-    ]
-  }
+  "reviewedAt": "2026-12-30T12:57:35Z"
 }

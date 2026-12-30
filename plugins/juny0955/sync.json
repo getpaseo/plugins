@@ -10,47 +10,13 @@
   ],
   "repository": {
     "url": "https://github.com/juny0955/paseo-sync",
-    "commit": "e671e175ec24b6ab89790c052a5aaabf259dfd5c"
+    "commit": "2c0321c1a826f00c5fc95e4882e41a70dc3cfe45"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/juny0955/paseo-sync.git",
-    "commit": "e671e175ec24b6ab89790c052a5aaabf259dfd5c",
-    "tag": "v0.2.0"
+    "commit": "2c0321c1a826f00c5fc95e4882e41a70dc3cfe45",
+    "tag": "v0.2.1"
   },
-  "review": {
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "capabilities": [
-      {
-        "id": "cap.git",
-        "label": "Profile sync",
-        "summary": "Runs Git to transfer selected profiles to and from your repository manually or on an opt-in schedule."
-      },
-      {
-        "id": "cap.profiles",
-        "label": "Local changes",
-        "summary": "Updates local profiles and saves backups before applying changes."
-      }
-    ],
-    "status": "passed",
-    "score": 4,
-    "notes": [],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8058",
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No plugin installation commands or build steps."
-      }
-    ]
-  },
-  "reviewedAt": "2026-12-30T08:03:15Z"
+  "reviewedAt": "2026-12-30T08:18:16Z"
 }

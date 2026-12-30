@@ -24,6 +24,11 @@
         "id": "cap.summaries",
         "label": "Agent summaries",
         "summary": "Recap mode sends turn content to a background agent using a configured model provider."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Pins or archives the workspaces you select in the inbox."
       }
     ],
     "status": "passed",

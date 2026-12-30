@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wxblue/paseo-workspace-sidebar.git",
-    "commit": "ab9a8d7c20d80c10beb69347646e77f7ba10d275",
-    "tag": "v0.3.0"
+    "commit": "00388660b83cccf56efdb3715ec9cdbc3e28bb37",
+    "tag": "v0.4.0"
   },
   "repository": {
     "url": "https://github.com/wxblue/paseo-workspace-sidebar",
-    "commit": "ab9a8d7c20d80c10beb69347646e77f7ba10d275"
+    "commit": "00388660b83cccf56efdb3715ec9cdbc3e28bb37"
   },
   "categories": [
     "sidebar"
@@ -20,7 +20,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6863",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8024",
     "platforms": [
       "desktop",
       "web",
@@ -31,15 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted Git revision resolves to the pinned commit."
+        "summary": "Verified the pinned Git commit and compared it with the previous release."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies use npm registry URLs and SHA-512 pins with lifecycle scripts disabled."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The reviewed TypeScript is readable."
+        "summary": "Checked locked npm sources and integrity values with lifecycle scripts disabled."
       }
     ],
     "capabilities": [

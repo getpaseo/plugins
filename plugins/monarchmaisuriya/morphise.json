@@ -151,6 +151,11 @@
         "id": "cap.installer-review",
         "label": "Installer review",
         "summary": "Reads local installer metadata and can compare files and check package signatures during cleanup review."
+      },
+      {
+        "id": "cap.plans",
+        "label": "Agent plans",
+        "summary": "Agents can publish steps for their own conversation and coordinate work toward a shared goal."
       }
     ]
   }

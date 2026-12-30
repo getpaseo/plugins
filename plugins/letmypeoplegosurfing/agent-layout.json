@@ -8,16 +8,16 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/letmypeoplegosurfing/paseo-agent-layout.git",
-    "commit": "89f110c0682c0db9c2d0e2c0c830df9123ceb2b2"
+    "commit": "584010d353ba44be9fda1b42bc91cec5649df692"
   },
   "repository": {
     "url": "https://github.com/letmypeoplegosurfing/paseo-agent-layout",
-    "commit": "89f110c0682c0db9c2d0e2c0c830df9123ceb2b2"
+    "commit": "584010d353ba44be9fda1b42bc91cec5649df692"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7818",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8127",
     "platforms": [
       "desktop",
       "web"
@@ -26,15 +26,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No production dependencies or install step."
-      },
-      {
-        "id": "changes",
-        "summary": "New file tabs prefer a document pane and use window orientation to choose a split."
+        "summary": "No install or build commands."
       }
     ],
     "capabilities": [
@@ -42,9 +38,14 @@
         "id": "cap.agent-tools",
         "label": "Agent tools",
         "summary": "Gives agents tab titles and paths and lets them arrange panes in their workspace."
+      },
+      {
+        "id": "cap.links",
+        "label": "Linked documents",
+        "summary": "Agents can open files outside the workspace through symbolic links using the real file path."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T06:03:40Z",
+  "reviewedAt": "2026-12-30T12:04:09Z",
   "publishedAt": "2026-12-24T08:03:27Z"
 }

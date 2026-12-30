@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "1efe12bd3e2b504e3ca21ebf26cf63817583934c",
-    "tag": "v1.5.12"
+    "commit": "891084d810de277142b9bc3cee880f216b4034d7",
+    "tag": "v1.5.13"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "1efe12bd3e2b504e3ca21ebf26cf63817583934c"
+    "commit": "891084d810de277142b9bc3cee880f216b4034d7"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-30T20:02:40Z",
+  "reviewedAt": "2026-12-30T22:02:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8205",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8224",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and compared it with the previous pin."
+        "summary": "Verified the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "Checked npm locks and registry integrity fields for installation with scripts disabled."
+        "summary": "Uses locked npm dependencies with lifecycle scripts disabled."
       }
     ],
     "capabilities": [

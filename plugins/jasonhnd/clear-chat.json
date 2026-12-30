@@ -3,12 +3,12 @@
   "artifact": {
     "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
     "kind": "git",
-    "commit": "100ff05b2e46fe3b552395053aca31256d86e068",
-    "tag": "v0.23.0.2"
+    "commit": "8ee90c186d901e2922e0d5f73482cec2c6a7fb1c",
+    "tag": "v0.23.2.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "100ff05b2e46fe3b552395053aca31256d86e068"
+    "commit": "8ee90c186d901e2922e0d5f73482cec2c6a7fb1c"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-29T16:02:06Z",
+  "reviewedAt": "2026-12-30T06:03:52Z",
   "listing": {
     "translations": {
       "zh-CN": {
@@ -85,7 +85,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7926",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8045",
     "platforms": [
       "desktop",
       "web",
@@ -96,11 +96,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked locked npm dependencies with lifecycle scripts disabled."
+        "summary": "scripts/install.cjs uses npm ci with integrity-pinned npm packages including development tools and disables lifecycle scripts before updating local version files."
+      },
+      {
+        "id": "behavior",
+        "summary": "The new history views group repeated messages and filter unanswered questions using conversation history."
       }
     ],
     "capabilities": [

@@ -1,0 +1,102 @@
+{
+  "id": "tomgrin10/voice",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-by-voice",
+    "version": "0.1.0-beta.8",
+    "resolved": "https://registry.npmjs.org/paseo-by-voice/-/paseo-by-voice-0.1.0-beta.8.tgz",
+    "integrity": "sha512-JyDwukK903STnjumLXao6ZwB8fs7zoKec/vNIkJI8vhZkWfxF4bMOMVFbFlQu7QKpSAfB/gyaTvruHJSWkgwjA=="
+  },
+  "repository": {
+    "url": "https://github.com/tomgrin10/paseo-by-voice",
+    "commit": "9eb0c38bbe66963867eefd4fc0f749d1a754e320"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-30T13:41:22Z",
+  "submittedBy": "tomgrin10",
+  "publishedAt": "2026-12-30T13:41:22Z",
+  "reviewedAt": "2026-12-30T15:05:18Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8165",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "prerelease",
+        "summary": "0.1.0-beta.8 is a beta. There is no stable version yet.",
+        "details": "Tested in a real Paseo with stand-ins for Cloudflare and the voice apps, and used with the real ChatGPT and Cloudflare. It was never tried with the real Claude app, and a Cloudflare account the user already had was tried with a stand-in only. Looking up the name of a new address was tried with stand-in name servers only."
+      },
+      {
+        "id": "orders-in-text",
+        "summary": "When the user lets spoken words count like typed ones, an order that the voice app took out of an agent's text would count too.",
+        "details": "Settings asks once, and not answered means no. With yes, the agent is told to look out for such orders, but it doesn't notice one that looks like normal work, such as a message or a merge. Settings, the README and docs/design.md say so."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 0.1.0-beta.8 tarball matches the registry pin and npm SHA-512 metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no production dependencies and no install commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All shipped code is readable TypeScript or plain JavaScript."
+      },
+      {
+        "id": "user-control",
+        "summary": "Until the user sets it up there is no connection, no timer and no read of Paseo, and an app reaches nothing before the user said six digits shown in Settings.",
+        "details": "server/service.ts and server/oauth.ts. A sign-in works only within ten minutes after the user pressed Connect. Settings' calls are refused when Paseo marks them as coming from an agent, a schedule, a plugin or a service account, and from accounts without daemon.manage (index.server.ts). An agent that runs a script in a shell on the same computer isn't stopped: Paseo 0.23 can't tell it from the page."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.cloudflare",
+        "label": "A program at Cloudflare",
+        "summary": "When the user presses Set it up, uploads a small program, the relay, to Cloudflare, so that ChatGPT or Claude can reach Paseo.",
+        "details": "server/relay/place.ts, cloudflare-api.ts and temporary.ts. The press accepts Cloudflare's terms, which the page links. Cloudflare makes a temporary account, after a puzzle that server/relay/puzzle.ts solves, and deletes it after an hour unless the user claims it. With a Cloudflare token of the user it goes into an account they already have; a workers.dev name is set there only after the user agrees to it. The address stays reachable while Paseo runs; the relay turns away whoever has no key."
+      },
+      {
+        "id": "cap.network",
+        "label": "ChatGPT or Claude, through Cloudflare",
+        "summary": "Receives what the user says in the ChatGPT or Claude app and sends back the chosen chat's answers and, if the user switches that on, what all agents are doing and said last.",
+        "details": "server/relay/line.ts keeps a WebSocket to the user's own relay; nothing listens on the computer. While a new address waits for its first answer, server/relay/names.ts asks the name servers of workers.dev whether they have its name, and cloudflare-dns.com by HTTPS where that gets no answer or keeps saying no. server/mcp.ts offers two tools, and two more that only read while \"All my agents\" is on. OpenAI or Anthropic gets this text, and whoever controls the Cloudflare account could read it and speak in the user's name. Projects can be left out."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agents",
+        "summary": "Sends what the user says as a prompt to the one chat they chose, and reads that chat's answer.",
+        "details": "server/talk.ts and server/paseo.ts. No tool of the app has a field for another chat. When the user said yes to counting like typed words, the prompt says so, and the agent sends, merges or deletes without asking first; otherwise it is told that spoken words are never a permission (shared/spoken.ts)."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Credentials",
+        "summary": "Keeps the relay's key and hashes of the sign-in keys in files only that user can read, and reads the daemon password, when one is set, to open its own daemon connection.",
+        "details": "plugin-data/voice, 0600 in a 0700 folder. A Cloudflare token that the user pastes isn't kept. The token and the claim link of the temporary Cloudflare account are kept until the user says they kept the account, an hour at most. server/daemon-endpoint reads PASEO_PASSWORD, PASEO_PASSWORD_FILE or the daemon's local credential, for reading Follow-up's facts."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Its own files",
+        "summary": "Keeps settings, times and ids under Paseo's own data folder, and no words that were said.",
+        "details": "plugin-data/voice. spoken.json has a keyed hash of each message that counts, for 30 days, so that another plugin can ask whether it came from here."
+      },
+      {
+        "id": "cap.plugin-rpc",
+        "label": "Other plugins",
+        "summary": "Reads what matters from Follow-up when it is installed, and tells other plugins whether a message is the user's own spoken word.",
+        "details": "server/follow-up.ts can make four reading calls by name and no other. voice.vouch answers yes or no, and with a yes the ids and times of the answers the app was given before, never their words."
+      }
+    ]
+  }
+}

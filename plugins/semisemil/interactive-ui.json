@@ -70,6 +70,11 @@
         "label": "Workspace images",
         "summary": "Loads local images for interactive diagrams and overlays.",
         "details": "server/workspace-file.ts checks canonical workspace containment, file format and size before returning bytes."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies table data to the clipboard when you choose Copy."
       }
     ]
   },

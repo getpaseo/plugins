@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/sidebarly.git",
-    "commit": "76b4dff0c716bd50b4f26aff33c7aafc1fb06651",
-    "tag": "v1.5.0"
+    "commit": "9c12eaa910f4a898d2c10f434012318c2fee589e",
+    "tag": "v1.5.1"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/sidebarly",
-    "commit": "76b4dff0c716bd50b4f26aff33c7aafc1fb06651"
+    "commit": "9c12eaa910f4a898d2c10f434012318c2fee589e"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-12-17T02:02:06Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-17T02:02:06Z",
-  "reviewedAt": "2026-12-29T00:02:19Z",
+  "reviewedAt": "2026-12-30T14:02:48Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7778",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8150",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
-        "id": "installation",
-        "summary": "Uses locked npm dependencies with lifecycle scripts disabled."
+        "id": "dependencies",
+        "summary": "npm ci installs locked npm registry dependencies with lifecycle scripts and development packages disabled."
       }
     ],
     "capabilities": [

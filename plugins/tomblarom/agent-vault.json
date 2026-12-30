@@ -5,21 +5,21 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Tomblarom/paseo-agent-vault.git",
-    "commit": "764ea159cdbd1371ff4777e473374bdfee0bc62d",
-    "tag": "v0.2.3"
+    "commit": "dd73821d74a5d1ca1e405253180b3392e477a235",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/Tomblarom/paseo-agent-vault",
-    "commit": "764ea159cdbd1371ff4777e473374bdfee0bc62d"
+    "commit": "dd73821d74a5d1ca1e405253180b3392e477a235"
   },
   "categories": [
     "workspaces"
   ],
-  "reviewedAt": "2026-12-29T20:03:08Z",
+  "reviewedAt": "2026-12-30T02:02:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7960",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8001",
     "platforms": [
       "desktop",
       "web",
@@ -30,15 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Runtime packages are locked to npm with SHA-512 hashes and lifecycle scripts disabled."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The plugin ships readable source."
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [

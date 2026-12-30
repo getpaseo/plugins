@@ -1,0 +1,106 @@
+{
+  "id": "tomgrin10/dictation",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-dictation",
+    "version": "0.1.0-beta.17",
+    "resolved": "https://registry.npmjs.org/paseo-dictation/-/paseo-dictation-0.1.0-beta.17.tgz",
+    "integrity": "sha512-XCFDQxCWJ8Mdkxqsxpr4MfW6m9PZAz5WIbnaevH0u3G2WbSPIBXxzJ+i74nwqxFv3fZYmtGDPrUDjZSRVZJQ4Q=="
+  },
+  "repository": {
+    "url": "https://github.com/tomgrin10/paseo-dictation",
+    "commit": "f86a3b4a32196ae92507f6808413c025b5807c68"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-30T14:37:10Z",
+  "submittedBy": "tomgrin10",
+  "publishedAt": "2026-12-30T14:37:10Z",
+  "reviewedAt": "2026-12-30T16:50:36Z",
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8173",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [
+      {
+        "id": "prerelease",
+        "summary": "0.1.0-beta.17 is a beta.",
+        "details": "Its tests run on Linux and macOS, and it is used in a real Paseo. The mic doesn't show in the phone apps, because Paseo doesn't give plugins the microphone there yet."
+      },
+      {
+        "id": "cloud-engine",
+        "summary": "Audio stays on the user's machines unless they save a key for the optional cloud engine; then it goes to that provider (Soniox).",
+        "details": "server/soniox.ts. Off until a key is saved. From then on it is the default until the user picks the local engine. Every recording is still saved locally first."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The 0.1.0-beta.17 tarball matches the registry pin and npm SHA-512 metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The package has no production dependencies and no install commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "All shipped code is readable TypeScript or plain JavaScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.microphone",
+        "label": "Microphone",
+        "summary": "Records only while the user dictates, after they press the mic or its shortcut.",
+        "details": "client/capture.ts and client/web.ts. The parts are kept in the app's own browser storage until the host has them on disk."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Its own files",
+        "summary": "Keeps recordings, their text, settings and downloaded models under Paseo's own folder.",
+        "details": "<PASEO_HOME>/dictation. A recording is deleted 24 hours after its text was used; others stay until the user deletes them. It reads the speech models Paseo has downloaded where they are."
+      },
+      {
+        "id": "cap.network",
+        "label": "Model downloads and the optional cloud engine",
+        "summary": "Downloads a speech model from GitHub or Hugging Face when the user picks one, and streams audio to Soniox only after the user saved a Soniox key.",
+        "details": "server/dictation-core/download.ts sees no audio. server/soniox.ts talks only to stt-rt.soniox.com and sends the audio and the words the user listed. No other calls out."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "The cloud engine's key",
+        "summary": "Keeps the key the user saves in a file only their account can read, and never shows it again.",
+        "details": "server/cloud-keys.ts, mode 0600. It is sent only to its provider."
+      },
+      {
+        "id": "cap.processes",
+        "label": "Processes",
+        "summary": "Runs one worker with the speech engine that ships with Paseo, and tar to unpack a downloaded model.",
+        "details": "server/dictation-core/engine.ts and download.ts. The worker ends after ten idle minutes. A downloaded model is checked against a fixed size and SHA-256. PASEO_DICTATION_LAUNCH can put the user's own command in front of it."
+      },
+      {
+        "id": "cap.local-endpoint",
+        "label": "A local address and socket",
+        "summary": "Lets other plugins on the same computer dictate through a socket and, when the user switches it on, Paseo's own dictation use this engine.",
+        "details": "The socket is mode 0600 (docs/socket.md). server/endpoint.ts listens on 127.0.0.1 only, with a random key, and only while \"Use for Paseo's dictation\" is on. That switch changes Paseo's dictation setting and puts it back when it is turned off (server/paseo-link.ts)."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agents",
+        "summary": "Puts the text in the message box or sends it as the user's message, and gives agents tools for the recordings.",
+        "details": "Sending is by the user's press, or by an agent's dictation_send. Agents can list, read, retry, export and delete recordings and change the settings (server/tools.ts)."
+      },
+      {
+        "id": "cap.app-page",
+        "label": "The app's page",
+        "summary": "Shows its bar above the message box and reads and fills the box there.",
+        "details": "client/web.ts finds Paseo's message box in the page. It doesn't read the chat."
+      }
+    ]
+  }
+}

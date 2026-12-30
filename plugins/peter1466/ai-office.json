@@ -6,22 +6,22 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Peter1466/ai-office.git",
-    "commit": "7cc1b3543538a69d6e86a29f098bcf453831eabf",
-    "tag": "v1.6.0"
+    "commit": "c672a417b8cd5764c1d2c6eeab16d7af14e2aca8",
+    "tag": "v1.9.0"
   },
   "repository": {
     "url": "https://github.com/Peter1466/ai-office",
-    "commit": "7cc1b3543538a69d6e86a29f098bcf453831eabf"
+    "commit": "c672a417b8cd5764c1d2c6eeab16d7af14e2aca8"
   },
   "categories": [
     "workspaces",
     "utils"
   ],
-  "reviewedAt": "2026-12-30T14:02:44Z",
+  "reviewedAt": "2026-12-30T18:03:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8145",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8175",
     "platforms": [
       "desktop",
       "web"

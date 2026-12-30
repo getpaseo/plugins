@@ -1,0 +1,60 @@
+{
+  "id": "rstacruz/inbox-panel",
+  "submittedAt": "2026-12-30T04:53:54Z",
+  "submittedBy": "rstacruz",
+  "publishedAt": "2026-12-30T06:03:50Z",
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.inbox",
+        "label": "Inbox state",
+        "summary": "The sidebar reads agent timelines across connected hosts and saves inbox state in the plugin data directory."
+      },
+      {
+        "id": "cap.summaries",
+        "label": "Agent summaries",
+        "summary": "Recap mode sends turn content to a background agent using a configured model provider."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8041",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step."
+      },
+      {
+        "id": "behavior",
+        "summary": "The sidebar reads agent timelines across connected hosts and saves inbox state in the plugin data directory."
+      }
+    ]
+  },
+  "artifact": {
+    "kind": "npm",
+    "package": "@rstacruz/paseo-inbox-panel",
+    "version": "0.3.0",
+    "resolved": "https://registry.npmjs.org/@rstacruz/paseo-inbox-panel/-/paseo-inbox-panel-0.3.0.tgz",
+    "integrity": "sha512-Y17x/DYWITLbdlVEhbZ0cbVu7goCJynKzct61QxAW83KhJYciszA19RWFsWWpettmVAcjc+yLRAOnJIbWXdApQ=="
+  },
+  "repository": {
+    "url": "https://github.com/rstacruz/paseo-plugin-inbox-panel",
+    "commit": "d5a78c4427f8b76d7ab7bf2f29f2406d8fe9d83d"
+  },
+  "reviewedAt": "2026-12-30T06:03:50Z"
+}

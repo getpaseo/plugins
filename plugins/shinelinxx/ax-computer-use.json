@@ -52,6 +52,11 @@
         "id": "cap.ocr",
         "label": "Screen recognition",
         "summary": "Uses a resident local Swift process for OCR and sequences of accessibility actions."
+      },
+      {
+        "id": "cap.recipes",
+        "label": "Local recipes",
+        "summary": "Saves action sequences in the local user cache for later replay."
       }
     ]
   }

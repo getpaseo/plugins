@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-slack",
-    "version": "0.1.0-beta.9",
-    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.9.tgz",
-    "integrity": "sha512-eM1vhazqzVWCSj89uA0v6lXo/XFnywsrKnS4bT/oCrVuwrHGjz4NyXheNlIda67tqh1X8UQRxg4XuF6A0rv0rQ=="
+    "version": "0.1.0-beta.10",
+    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.10.tgz",
+    "integrity": "sha512-OZunYtjtsXEKVHmt+fQ8aYRdNsi7RKsEZ69yD86lddSe/5WDTjHheDxfvbDW4uYE7yAqnt16SWCFO3FYHKlxwg=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-slack",
-    "commit": "dc41d2d554f59b1650577a3febfe28f11a727933"
+    "commit": "826029b8beeb9c4f35d695c9e40510e2aa4097fd"
   },
   "categories": [
     "orchestration",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-12-29T09:12:09Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-12-29T09:12:09Z",
-  "reviewedAt": "2026-12-30T13:03:24Z",
+  "reviewedAt": "2026-12-30T13:52:14Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
@@ -32,8 +32,8 @@
     "notes": [
       {
         "id": "prerelease",
-        "summary": "0.1.0-beta.9 is a beta, and sharing one app with a team is still new.",
-        "details": "Tested in a real Paseo with stand-ins for Slack and Cloudflare. An app of one's own was used on one real Slack workspace. Joining with a link wasn't tried on a real workspace yet. Putting the relay into a Cloudflare account the user already has was tested with a stand-in for Cloudflare only. Slack showing the app as an agent was tested with a stand-in for Slack only."
+        "summary": "0.1.0-beta.10 is a beta, and sharing one app with a team is still new.",
+        "details": "Tested in a real Paseo with stand-ins for Slack and Cloudflare. An app of one's own was used on one real Slack workspace. Joining with a link wasn't tried on a real workspace yet. Putting the relay into a Cloudflare account the user already has was tested with a stand-in for Cloudflare only. Slack showing the app as an agent, that the agent works, and Slack's Stop button were tested with a stand-in for Slack only."
       }
     ],
     "passed": [
@@ -68,8 +68,8 @@
       {
         "id": "cap.agents",
         "label": "Agents",
-        "summary": "Sends the user's Slack messages as prompts to the one agent they chose, and posts that agent's answer to them in Slack.",
-        "details": "server/agent-chat.ts and server/paseo.ts. An answer is posted by itself only when every prompt of the turn came from Slack. The chosen agent also gets the tools slack_send and slack_ask and a few lines of instructions, and an idle session is opened again so that it has them. Every agent gets slack_setup, which asks for a confirmation before it changes who gets the messages or disconnects."
+        "summary": "Sends the user's Slack messages as prompts to the one agent they chose, posts that agent's answer to them in Slack, and stops it when the user presses Stop there.",
+        "details": "server/agent-chat.ts and server/paseo.ts. An answer is posted by itself only when every prompt of the turn came from Slack. The chosen agent also gets the tools slack_send and slack_ask and a few lines of instructions, and an idle session is opened again so that it has them. Every agent gets slack_setup, which asks for a confirmation before it changes who gets the messages or disconnects. While the agent works on a message from Slack, Slack is told so, and whether it waits for an OK. Slack's Stop button ends the turn that the message of this thread is in, all of it; a turn that has nothing of this thread goes on. Paseo can't name the turn to stop, so one that ends at the same moment can cost the next one."
       },
       {
         "id": "cap.filesystem",

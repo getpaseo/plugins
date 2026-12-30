@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/chathtml.git",
-    "commit": "a26abe9f6af9d3e34b99b9d74711b9768134185c"
+    "commit": "993498117bf115da200320ac106706c07bd66f72",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/zwmmm/chathtml",
-    "commit": "a26abe9f6af9d3e34b99b9d74711b9768134185c"
+    "commit": "993498117bf115da200320ac106706c07bd66f72"
   },
   "categories": [
     "utils"
@@ -15,7 +16,7 @@
   "submittedAt": "2026-12-24T08:55:15Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-12-24T10:06:16Z",
-  "reviewedAt": "2026-12-24T10:06:16Z",
+  "reviewedAt": "2026-12-30T02:02:57Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/zwmmm/chathtml@a26abe9f6af9d3e34b99b9d74711b9768134185c/assets/promo/cover.en.png",
@@ -33,7 +34,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7123",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8017",
     "platforms": [
       "desktop",
       "web"
@@ -42,11 +43,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The Git pin matches the submitted revision."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The build installs locked production packages with lifecycle scripts disabled."
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [

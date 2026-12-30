@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/jiagenli/paseo-safe-tabs.git",
-    "commit": "e992cec86612fc96807f91f2e0f6e220cac3f328",
-    "tag": "v1.0.10"
+    "commit": "c857bf6b15d9fed847092c639dc2551709e420ec",
+    "tag": "v1.0.11"
   },
   "repository": {
     "url": "https://github.com/jiagenli/paseo-safe-tabs",
-    "commit": "e992cec86612fc96807f91f2e0f6e220cac3f328"
+    "commit": "c857bf6b15d9fed847092c639dc2551709e420ec"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-06T02:09:36Z",
   "submittedBy": "jiagenli",
   "publishedAt": "2026-12-06T02:09:36Z",
-  "reviewedAt": "2026-12-23T04:52:29Z",
+  "reviewedAt": "2026-12-30T12:04:15Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6865",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8135",
     "platforms": [
       "desktop",
       "web"
@@ -30,15 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted Git revision resolves to the pinned commit."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The manifest requests no install or build commands."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The reviewed TypeScript is readable."
+        "summary": "No install or build commands."
       }
     ],
     "capabilities": [

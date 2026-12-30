@@ -17,5 +17,32 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-30T12:58:56Z"
+  "reviewedAt": "2026-12-30T14:02:56Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8158",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands in the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat",
+        "label": "Chat selections",
+        "summary": "Includes selected passages and comments in your next message."
+      }
+    ]
+  }
 }

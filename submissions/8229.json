@@ -1,0 +1,14 @@
+{
+  "issue": 8229,
+  "title": "Auto router (switch existing listing to npm 1.7.1)",
+  "submittedBy": "livebruce",
+  "source": {
+    "kind": "npm",
+    "package": "paseo-auto-router",
+    "version": "1.7.1"
+  },
+  "categories": [
+    "providers",
+    "orchestration"
+  ]
+}

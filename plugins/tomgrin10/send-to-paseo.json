@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.10.2",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.10.2.tgz",
-    "integrity": "sha512-gj70Y+DPOsF/cXibaBO8GkNmn6XCi/Y7IbqA5xmBh6KHevT93FwC+BzkMu3cPPYLevruidtW1m2A980csE3Gnw=="
+    "version": "2.11.0",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.11.0.tgz",
+    "integrity": "sha512-WsF/jNpq/qnzJww2iFIVyJInWM1qmAJLXoICe2cJ7e4hxky74m1QEdYkvcqcW3UpPnnsJ9fpq6YAU4HZ4cZSog=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "2526e5cff26947d07d912c673e5b7c0bc19bea41"
+    "commit": "7cbb2c5dceb143c9282311aad430569d2a32198a"
   },
   "categories": [
     "git"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-31T10:37:14Z",
+  "reviewedAt": "2026-12-31T15:37:28Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,12 +32,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.10.2 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.11.0 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "changes",
-        "summary": "Patch release: the Slack setup opens the Install App page for the bot token, and a pull request sent to an existing agent is marked as written by you; access is unchanged.",
-        "details": "Compared with the previously listed tarball: 22 files changed, none added or removed. server/send-message.ts gives a message sent from a pull request to an existing agent an id that starts with \"by-person:\", so other plugins can tell that a person wrote it; server/slack/send.ts leaves messages that quote Slack unmarked. client/slack-setup.tsx and shared/slack-setup/index.mjs point to the Slack app's Install App page and reword the help for token errors. The other changes are version numbers, tests and comments. No new hosts, commands, dependencies or install scripts."
+        "summary": "Minor release: with the plugin Changed My Mind installed, the pull request card gets buttons to edit or take back your message, and settings that can't be read for a moment are no longer replaced; no new network, command or file access.",
+        "details": "Compared with the previously listed tarball: 2 files added (client/cards.ts and a test), 9 changed, none removed. client/cards.ts and client/chat.tsx offer the card's message to Changed My Mind (tomgrin10/edit-messages) through an object on globalThis in the app; without that plugin the card has no buttons. server/settings.ts tries again when settings.json can't be read, and leaves the file as it is instead of writing new settings. Until it can be read, server/bridge.ts doesn't listen and tries again every 15 seconds, and server/slack/index.ts starts Slack once the settings can be read. The other changes are version numbers and tests. No new hosts, commands, dependencies or install scripts."
       }
     ],
     "capabilities": [
@@ -67,9 +67,9 @@
       },
       {
         "id": "cap.plugin-rpc",
-        "label": "Follow-up",
-        "summary": "Shares the latest failed send's label (a pull request, or a Slack channel) and error with Follow-up through the daemon, and, for the Slack pop-up's search, reads its workspaces' titles, goals, pull requests, linked items and main agents.",
-        "details": "server/slack/send.ts calls follow.list and follow.linked-index when the pop-up opens. Without Follow-up the search covers what Paseo itself knows."
+        "label": "Other plugins",
+        "summary": "Shares the latest failed send's label (a pull request, or a Slack channel) and error with Follow-up through the daemon, for the Slack pop-up's search reads its workspaces' titles, goals, pull requests, linked items and main agents, and lets Changed My Mind edit or take back a pull request message you sent.",
+        "details": "server/slack/send.ts calls follow.list and follow.linked-index when the pop-up opens. Without Follow-up the search covers what Paseo itself knows. client/cards.ts shares an object on globalThis with Changed My Mind in the app; when you press Edit message or Take back message, that plugin gets the agent id, the message ids, your own words and the time you sent it, and does the change itself."
       },
       {
         "id": "cap.slack",

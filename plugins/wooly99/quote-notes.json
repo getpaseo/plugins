@@ -17,5 +17,40 @@
   "submittedAt": "2026-12-23T02:48:49Z",
   "submittedBy": "wooly99",
   "publishedAt": "2026-12-23T02:48:49Z",
-  "reviewedAt": "2026-12-31T13:24:16Z"
+  "reviewedAt": "2026-12-31T16:02:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8375",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 hash."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat-drafts",
+        "label": "Chat drafts",
+        "summary": "Reads selected text and chat context to prepare replies or start side chats.",
+        "details": "client/actions.ts sends the question through Paseo. client/host-scripts.ts reads same-origin app scripts as text to locate composer controls."
+      },
+      {
+        "id": "cap.editor-integration",
+        "label": "Editor integration",
+        "summary": "Reads same-origin host scripts as text to locate editor components for quoting."
+      }
+    ]
+  }
 }

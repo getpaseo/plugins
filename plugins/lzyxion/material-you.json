@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lzyxion/paseo-material-you.git",
-    "commit": "037e8485b8481eb96e085a5b387743ec6be0fc6b"
+    "commit": "32d418cb95c3b1ed6bd1ae66a084a38512877f6d"
   },
   "repository": {
     "url": "https://github.com/lzyxion/paseo-material-you",
-    "commit": "037e8485b8481eb96e085a5b387743ec6be0fc6b"
+    "commit": "32d418cb95c3b1ed6bd1ae66a084a38512877f6d"
   },
   "submittedAt": "2026-12-30T20:02:30Z",
   "submittedBy": "lzyxion",
@@ -16,11 +16,11 @@
     "themes",
     "sidebar"
   ],
-  "reviewedAt": "2026-12-30T20:02:30Z",
+  "reviewedAt": "2026-12-31T04:02:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8191",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8253",
     "platforms": [
       "desktop",
       "web",

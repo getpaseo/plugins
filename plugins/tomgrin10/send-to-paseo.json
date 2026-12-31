@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.10.1",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.10.1.tgz",
-    "integrity": "sha512-10OLTH7sWuiLOGBfpOJIPHSeS+OJLn8Mu+SXPUqOsr/tZybjcM2+hsyApGnyDAJMKj64ucviHlZGz4IGUpZqJw=="
+    "version": "2.10.2",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.10.2.tgz",
+    "integrity": "sha512-gj70Y+DPOsF/cXibaBO8GkNmn6XCi/Y7IbqA5xmBh6KHevT93FwC+BzkMu3cPPYLevruidtW1m2A980csE3Gnw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "e2a8e6a00f1de7035ed0fd656ee9eb501d1da69a"
+    "commit": "2526e5cff26947d07d912c673e5b7c0bc19bea41"
   },
   "categories": [
     "git"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-29T07:14:07Z",
+  "reviewedAt": "2026-12-31T10:37:14Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,12 +32,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.10.1 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.10.2 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "changes",
-        "summary": "Patch release: the Slack setup names your Slack app with characters Slack accepts, asks before making one without a name, and shows the optional icon step after you press Create on a computer; access is unchanged.",
-        "details": "Compared with the previously listed 2.10.0 tarball: 18 files changed, none added or removed. shared/slack-setup/index.mjs builds the names in the Slack app manifest as \"Send to Paseo (name)\" and keeps only English letters, digits, spaces, dots, dashes and underscores from the name. client/slack-setup.tsx shows the resulting name, asks in the page before opening the create link without one, and notices the press on that link on the web. The other changes are version numbers, a test and comments. No new hosts, commands, dependencies or install scripts."
+        "summary": "Patch release: the Slack setup opens the Install App page for the bot token, and a pull request sent to an existing agent is marked as written by you; access is unchanged.",
+        "details": "Compared with the previously listed tarball: 22 files changed, none added or removed. server/send-message.ts gives a message sent from a pull request to an existing agent an id that starts with \"by-person:\", so other plugins can tell that a person wrote it; server/slack/send.ts leaves messages that quote Slack unmarked. client/slack-setup.tsx and shared/slack-setup/index.mjs point to the Slack app's Install App page and reword the help for token errors. The other changes are version numbers, tests and comments. No new hosts, commands, dependencies or install scripts."
       }
     ],
     "capabilities": [
@@ -51,7 +51,7 @@
         "id": "cap.agents",
         "label": "Agents and workspaces",
         "summary": "Creates workspaces and agents, or messages an existing agent (also in a workspace that has no project), when the paired extension sends a pull request or, with Slack on, when the Slack user you allowed sends a message; a Slack-started agent is told to reply in that Slack thread as you unless you choose a draft or no reply.",
-        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, messages an existing root agent, or starts an agent in a chosen workspace that has none. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint). server/send-message.ts sends every message to an existing agent: it reads the agent's state and recent timeline, steers a turn that is under way, and otherwise queues the message so it doesn't replace a turn that is still starting."
+        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, messages an existing root agent, or starts an agent in a chosen workspace that has none. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint). server/send-message.ts sends every message to an existing agent: it reads the agent's state and recent timeline, steers a turn that is under way, and otherwise queues the message so it doesn't replace a turn that is still starting. A message sent from a pull request carries an id that marks it as written by the user; one that quotes Slack doesn't."
       },
       {
         "id": "cap.subprocesses",

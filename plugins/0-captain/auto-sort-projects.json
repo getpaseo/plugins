@@ -32,6 +32,11 @@
         "id": "cap.sidebar",
         "label": "Workspace activity",
         "summary": "Uses project and workspace activity to sort the sidebar."
+      },
+      {
+        "id": "cap.actions",
+        "label": "Sidebar actions",
+        "summary": "Offers workspace rename, pin, copy and archive actions through Paseo."
       }
     ],
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/8267",

@@ -1,0 +1,50 @@
+{
+  "id": "rstacruz/aven",
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedBy": "rstacruz",
+  "submittedAt": "2026-12-31T05:35:10Z",
+  "publishedAt": "2026-12-31T06:03:01Z",
+  "artifact": {
+    "kind": "npm",
+    "package": "@rstacruz/paseo-aven",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/@rstacruz/paseo-aven/-/paseo-aven-0.1.0.tgz",
+    "integrity": "sha512-w8xTDCY6m+iPc/BXRYPwaDK5J4tBbrUa+AGiA5o26UO1+97BA5Y5sSmH9v/Oxe9ZYjDVocwg9+JCcC/Xz46VUw=="
+  },
+  "repository": {
+    "url": "https://github.com/rstacruz/paseo-plugin-aven"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Aven CLI",
+        "summary": "Runs the local Aven CLI to read tasks and attachments and lets you start agents from tasks."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8295",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 digest and client entry point."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-31T06:03:01Z"
+}

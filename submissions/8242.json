@@ -1,0 +1,15 @@
+{
+  "issue": 8242,
+  "title": "Auto router (switch listing back to Git, 1.7.1)",
+  "submittedBy": "livebruce",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/livebruce/paseo-auto-router",
+    "ref": "0a37e08a398ffccfe5a6bc5185a84b39fb47fabc",
+    "pluginPath": "plugin"
+  },
+  "categories": [
+    "providers",
+    "orchestration"
+  ]
+}

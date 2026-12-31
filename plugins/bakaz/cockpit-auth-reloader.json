@@ -9,12 +9,46 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/bakaz/paseo-cockpit-auth-reloader.git",
-    "commit": "071fcedf87ad7af757d64a5c8c854ff63b84a775",
-    "tag": "v0.2.0"
+    "commit": "3998be6a7051d35965ab6bb01be530c88ec4bf6a",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/bakaz/paseo-cockpit-auth-reloader",
-    "commit": "071fcedf87ad7af757d64a5c8c854ff63b84a775"
+    "commit": "3998be6a7051d35965ab6bb01be530c88ec4bf6a"
   },
-  "reviewedAt": "2026-12-31T06:03:01Z"
+  "reviewedAt": "2026-12-31T06:03:01Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "Account changes",
+        "summary": "Watches local Cockpit signals and can read Codex identity data when enabled."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Session reloads",
+        "summary": "Reloads provider sessions and can send a follow-up to resume interrupted work when enabled."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8291",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
 }

@@ -1,0 +1,54 @@
+{
+  "id": "danamic/helper-limits",
+  "categories": [
+    "orchestration"
+  ],
+  "submittedBy": "DANamic",
+  "submittedAt": "2026-12-27T14:03:14Z",
+  "publishedAt": "2026-12-27T14:03:14Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/DANamic/paseo-helper-limits.git",
+    "commit": "39bbf3b27cf3af9ba1be99e99252ae92df444362"
+  },
+  "repository": {
+    "url": "https://github.com/DANamic/paseo-helper-limits",
+    "commit": "39bbf3b27cf3af9ba1be99e99252ae92df444362"
+  },
+  "reviewedAt": "2026-12-27T14:03:14Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/DANamic/paseo-helper-limits/b2d43453e8ea831553a6022901d9744cfe1c6959/helper-limits-settings.png"
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7560",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.helper",
+        "label": "Helper management",
+        "summary": "Archives newly created helpers over the configured depth or count and informs the parent.",
+        "details": "server/limits.ts checks live children after creation. Verified both limits in the supplied English settings image."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "iolmoapp/syncly",
+  "submittedBy": "iolmoapp",
+  "submittedAt": "2026-12-28T22:44:46Z",
+  "publishedAt": "2026-12-29T00:02:17Z",
+  "reviewedAt": "2026-12-30T14:02:50Z",
+  "categories": [
+    "daemon-management",
+    "extras",
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/syncly.git",
+    "commit": "658d01050efaae1883fdff9f1efdd47ae12711d3",
+    "tag": "v1.0.4"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/syncly",
+    "commit": "658d01050efaae1883fdff9f1efdd47ae12711d3"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8152",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands in the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.7775",
+        "label": "Host transfers",
+        "summary": "Synchronizes drafts and settings and copies plugin archives between selected hosts."
+      },
+      {
+        "id": "cap.restore",
+        "label": "Plugin installation",
+        "summary": "Host transfer can reinstall managed plugins from registry, Git and npm sources on the destination."
+      },
+      {
+        "id": "cap.builds",
+        "label": "Destination builds",
+        "summary": "Copying local plugins between hosts can run their declared build commands and install npm dependencies on the destination."
+      }
+    ]
+  }
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/breezjin/paseo-team-forge.git",
-    "commit": "526e4eae9734092b23cd0d3086c78e9a1f95f6e8",
-    "tag": "v0.1.9"
+    "commit": "9749a7cbd33c09603a8c4fdbaf9d7092077efb7f",
+    "tag": "v0.1.13"
   },
   "repository": {
     "url": "https://github.com/breezjin/paseo-team-forge",
-    "commit": "526e4eae9734092b23cd0d3086c78e9a1f95f6e8"
+    "commit": "9749a7cbd33c09603a8c4fdbaf9d7092077efb7f"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T17:07:40Z",
   "submittedBy": "breezjin",
   "publishedAt": "2026-11-29T16:01:34Z",
-  "reviewedAt": "2026-12-14T02:01:51Z",
+  "reviewedAt": "2026-12-23T02:27:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5593",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6429",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.1.9 resolves to the pinned commit, and the old and new commits were compared directly."
+        "summary": "The pinned Git commit matches the reviewed tree."
       },
       {
         "id": "dependencies",
-        "summary": "No change to package.json dependencies, lockfile, scripts or plugin manifest since v0.1.7; no lifecycle scripts or submodules."
+        "summary": "The manifest requires no dependency installation or build command."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Adds an opt-in Force Reset handoff that archives old team sessions and starts a fresh orchestrator, plus a page-size fix for the cleanup listing."
+        "id": "scope",
+        "summary": "Team generation reads project context and the handoff workflow can archive related sessions."
       }
     ],
     "capabilities": [

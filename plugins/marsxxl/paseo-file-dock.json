@@ -1,0 +1,90 @@
+{
+  "id": "marsxxl/paseo-file-dock",
+  "categories": [
+    "workspaces",
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "marsxxl",
+  "submittedAt": "2026-12-21T06:29:01Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/marsxxl/paseo-plugins.git",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f",
+    "pluginPath": "paseo-file-dock"
+  },
+  "repository": {
+    "url": "https://github.com/marsxxl/paseo-plugins",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f"
+  },
+  "reviewedAt": "2026-12-23T03:38:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "File preview",
+        "summary": "Reads local files and serves previews on loopback with access tokens."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Desktop tools",
+        "summary": "Runs Git and opens files with desktop applications on the daemon host."
+      },
+      {
+        "id": "cap.network",
+        "label": "Translation",
+        "summary": "Sends selected text to MyMemory or a configured endpoint with its locally stored key."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Title generation",
+        "summary": "Passes conversation excerpts to a background agent for automatic naming."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "File preview",
+        "summary": "Reads local files and serves previews on loopback with access tokens."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Desktop tools",
+        "summary": "Runs Git and opens files with desktop applications on the daemon host."
+      },
+      {
+        "id": "cap.network",
+        "label": "Translation",
+        "summary": "Sends selected text to MyMemory or a configured endpoint with its locally stored key."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Title generation",
+        "summary": "Passes conversation excerpts to a background agent for automatic naming."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6649",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "Translation credentials are written with owner-only permissions on Unix."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:32Z"
+}

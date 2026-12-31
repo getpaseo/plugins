@@ -1,0 +1,61 @@
+{
+  "id": "anglenaris/moonphase",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/AngleNaris/paseo-moonphase.git",
+    "commit": "b5142e49b0d0ef0bfc58972d42440c5973ac2818",
+    "tag": "v0.3.2"
+  },
+  "repository": {
+    "url": "https://github.com/AngleNaris/paseo-moonphase",
+    "commit": "b5142e49b0d0ef0bfc58972d42440c5973ac2818"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-19T04:00:49Z",
+  "submittedBy": "AngleNaris",
+  "publishedAt": "2026-12-19T04:00:49Z",
+  "reviewedAt": "2026-12-24T04:02:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7064",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Reads local Git history and can start the bundled Moonphase MCP server."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Project activity",
+        "summary": "Reads Starcode progress and saves tracked project activity and agent turn excerpts on the host."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent tools",
+        "summary": "Agents can change tracking and read or update progress across projects, sharing results with their provider."
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "ilteoood/amd-tokenlab-usage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ilteoood/paseo-amd-tokenlab-usage.git",
+    "commit": "2584977dc3410477290cfe07ac65e0f8ea6b7656"
+  },
+  "repository": {
+    "url": "https://github.com/ilteoood/paseo-amd-tokenlab-usage",
+    "commit": "2584977dc3410477290cfe07ac65e0f8ea6b7656"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2026-12-18T15:26:45Z",
+  "submittedBy": "ilteoood",
+  "publishedAt": "2026-12-21T08:02:35Z",
+  "reviewedAt": "2026-12-21T08:02:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6363",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pin matches the reviewed Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client and server ship as readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "API key storage",
+        "summary": "Stores your API key and last usage report in private files on the daemon.",
+        "details": "server/storage.ts writes files with mode 0600 under the plugin data directory."
+      },
+      {
+        "id": "cap.network",
+        "label": "Token Lab requests",
+        "summary": "Checks your key and spends a small amount of points on each uncached budget check.",
+        "details": "server/tokenlab.ts sends the key to api.tokenlab.amd.com or the gateway configured by TOKENLAB_BASE_URL and requests a one-token reply to hi."
+      }
+    ]
+  }
+}

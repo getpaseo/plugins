@@ -1,0 +1,64 @@
+{
+  "submittedAt": "2026-12-26T18:23:35Z",
+  "submittedBy": "Tomblarom",
+  "id": "tomblarom/agent-vault",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Tomblarom/paseo-agent-vault.git",
+    "commit": "dd73821d74a5d1ca1e405253180b3392e477a235",
+    "tag": "v0.3.0"
+  },
+  "repository": {
+    "url": "https://github.com/Tomblarom/paseo-agent-vault",
+    "commit": "dd73821d74a5d1ca1e405253180b3392e477a235"
+  },
+  "categories": [
+    "workspaces"
+  ],
+  "reviewedAt": "2026-12-30T02:02:40Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8001",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Vault and proxy",
+        "summary": "Sends session credentials to the configured Vault and proxy and returns approved HTTPS and MCP results to agents."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Session storage",
+        "summary": "Keeps session tokens in a local journal readable by processes running as the same user."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Linux isolation",
+        "summary": "Optionally uses Bubblewrap to hide the journal from new workspace processes."
+      },
+      {
+        "id": "cap.identity",
+        "label": "Device approval",
+        "summary": "Exchanges a device approval token with the configured Vault after checking locked connection settings."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-26T20:02:53Z"
+}

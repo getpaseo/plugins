@@ -1,0 +1,57 @@
+{
+  "id": "enyonee/telegram",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/enyonee/paseo-telegram.git",
+    "commit": "30efb66fff5653149978fbb41c4f22f844ca30d8"
+  },
+  "repository": {
+    "url": "https://github.com/enyonee/paseo-telegram",
+    "commit": "30efb66fff5653149978fbb41c4f22f844ca30d8"
+  },
+  "categories": [
+    "orchestration",
+    "daemon-management"
+  ],
+  "submittedAt": "2026-12-25T07:02:22Z",
+  "submittedBy": "enyonee",
+  "publishedAt": "2026-12-25T08:01:57Z",
+  "reviewedAt": "2026-12-25T08:05:30Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7253",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "Incoming commands require the paired user and private chat after one-time setup."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Telegram",
+        "summary": "Sends messages, plans, permission arguments and attachments through the Telegram Bot API using a locally stored bot token."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Remote agent control",
+        "summary": "The paired Telegram account can start and stop agents, send messages and answer permission requests."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses the Paseo CLI to stop an agent."
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "zwmmm/paseo-simulator",
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-22T10:23:37Z",
+  "submittedBy": "zwmmm",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zwmmm/paseo-simulator.git",
+    "commit": "1f78cc6ea79f360392546259180dc016cc5a731d",
+    "tag": "v0.1.4"
+  },
+  "repository": {
+    "url": "https://github.com/zwmmm/paseo-simulator",
+    "commit": "1f78cc6ea79f360392546259180dc016cc5a731d"
+  },
+  "listing": {
+    "media": [
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/simulator.png",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/simulator.mp4",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/01-retry.jpg",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/02-open.jpg",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/03-devices.jpg",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/04-stream.jpg",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/05-tools.jpg",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/06-control.jpg",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/07-logs.jpg",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/08-retest.jpg",
+      "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/en/gallery/09-simulator.jpg"
+    ],
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/simulator.png",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/simulator.mp4",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/01-retry.jpg",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/02-open.jpg",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/03-devices.jpg",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/04-stream.jpg",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/05-tools.jpg",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/06-control.jpg",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/07-logs.jpg",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/08-retest.jpg",
+          "https://cdn.jsdelivr.net/gh/zwmmm/paseo-simulator@v0.1.4/assets/gallery/09-simulator.jpg"
+        ]
+      }
+    }
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Device access",
+        "summary": "Runs local device tools to stream screens, send input, transfer files and manage apps on selected devices."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent control",
+        "summary": "Foreground agents can control a verified Android emulator during preview and physical phones require explicit access."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6884",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "The release adds English and Chinese listing media without changing runtime code."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T06:02:09Z",
+  "publishedAt": "2026-12-23T04:33:20Z"
+}

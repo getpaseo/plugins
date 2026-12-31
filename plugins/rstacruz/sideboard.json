@@ -1,0 +1,52 @@
+{
+  "id": "rstacruz/sideboard",
+  "categories": [
+    "sidebar",
+    "git",
+    "workspaces"
+  ],
+  "submittedBy": "rstacruz",
+  "submittedAt": "2026-12-27T06:02:41Z",
+  "publishedAt": "2026-12-27T06:02:41Z",
+  "artifact": {
+    "package": "@rstacruz/paseo-sideboard",
+    "version": "0.1.1",
+    "integrity": "sha512-UoAg6XjkcqBQCPNUzZrDhFj/jIVk+AsVdUTtw/vPNKW3CO1ZC5JQg/kD1klSwVkssSj42mnyJmpm3nsQMjGEKw==",
+    "resolved": "https://registry.npmjs.org/@rstacruz/paseo-sideboard/-/paseo-sideboard-0.1.1.tgz",
+    "kind": "npm"
+  },
+  "repository": {
+    "url": "https://github.com/rstacruz/paseo-plugin-sideboard"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm archive against its SHA-512 digest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent conversations",
+        "summary": "Indexes chat references across workspaces and saves bookmarks locally."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses the GitHub and Linear command line tools to refresh ticket details."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8181"
+  },
+  "reviewedAt": "2026-12-30T18:03:17Z"
+}

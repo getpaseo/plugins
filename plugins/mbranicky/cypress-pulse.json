@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-cypress-pulse",
-    "version": "1.5.0",
-    "resolved": "https://registry.npmjs.org/paseo-cypress-pulse/-/paseo-cypress-pulse-1.5.0.tgz",
-    "integrity": "sha512-/k/wBMdxgN7AyJ7iJafLys9zaReMxtwjwYppEyGnSURccCv8GWYyFSzF3NTk0zqQAAs4s9ez2hUDJl/ycSuGbQ=="
+    "version": "1.5.1",
+    "resolved": "https://registry.npmjs.org/paseo-cypress-pulse/-/paseo-cypress-pulse-1.5.1.tgz",
+    "integrity": "sha512-WuYETSknhyPd7PrVbvo19UBln2oE3In0U1diD6AEKBQzuwkGYuz7G6qeu5mtfzkhRtzs4HLNdE7uL+ldY4wBJA=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/cypress-pulse",
-    "commit": "6ade2224ff4fee03c67ef12218ffb7af5fa8fa95"
+    "commit": "7511112498c2d3121dfb4c1cef3d1caba2ca0df9"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-10-16T13:58:05Z",
   "submittedBy": "mbranicky-doxee",
   "publishedAt": "2026-10-16T16:17:37Z",
-  "reviewedAt": "2026-12-15T16:01:55Z",
+  "reviewedAt": "2026-12-23T03:08:44Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5809",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6573",
     "platforms": [
       "desktop",
       "web",
@@ -33,19 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm releases match the registry and their pinned SHA-512 hashes."
-      },
-      {
-        "id": "changes",
-        "summary": "Version 1.5.0 adds failed-spec rerun, run comparison, failure reports, syntax highlighting and batch plans; the dependency tree and install scripts are unchanged."
-      },
-      {
-        "id": "dependencies",
-        "summary": "npm-shrinkwrap.json fixes the dependency tree, there are no install lifecycle scripts, and the only runtime dependency is typescript 5.9.3."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
         "id": "obfuscation",
-        "summary": "Readable, unbundled JavaScript and TypeScript source with no obfuscation."
+        "summary": "The reviewed source is readable."
       }
     ],
     "capabilities": [

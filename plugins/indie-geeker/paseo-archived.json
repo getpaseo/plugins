@@ -1,0 +1,51 @@
+{
+  "id": "indie-geeker/paseo-archived",
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-22T08:11:22Z",
+  "submittedBy": "indie-geeker",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/indie-geeker/paseo-archived.git",
+    "commit": "7a83b31ee9c08946e114b558ce97421f426e6bf5",
+    "tag": "v1.0.2"
+  },
+  "repository": {
+    "url": "https://github.com/indie-geeker/paseo-archived",
+    "commit": "7a83b31ee9c08946e114b558ce97421f426e6bf5"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Cleanup",
+        "summary": "Uses Paseo commands and local storage to delete selected sessions and optionally remove linked provider files and orphan attachments."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7045",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-24T02:03:01Z",
+  "publishedAt": "2026-12-23T04:22:49Z"
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/spacedock-dev/paseo-safehouse.git",
-    "commit": "57d7aeacb3062af7a31dff2d64e99258bff0f595",
-    "tag": "v0.6.0"
+    "commit": "814ef5b8fdd913be0cea2b39987172cb624605fd",
+    "tag": "v0.7.0"
   },
   "repository": {
     "url": "https://github.com/spacedock-dev/paseo-safehouse",
-    "commit": "57d7aeacb3062af7a31dff2d64e99258bff0f595"
+    "commit": "814ef5b8fdd913be0cea2b39987172cb624605fd"
   },
   "categories": [
     "providers",
@@ -16,11 +16,11 @@
   ],
   "submittedAt": "2026-11-11T08:01:35Z",
   "publishedAt": "2026-11-11T08:01:35Z",
-  "reviewedAt": "2026-12-15T06:05:15Z",
+  "reviewedAt": "2026-12-19T08:01:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5682",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6300",
     "platforms": [
       "desktop"
     ],
@@ -28,11 +28,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit 57d7aea is what tag v0.6.0 resolves to on the source repository, and the tree has no submodules."
+        "summary": "Verified that v0.7.0 resolves to the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "No build or install command; package.json lists only development dependencies and the lockfile's resolved sources are unchanged from 0.5.2."
+        "summary": "Only development dependencies are listed and installation requires no build."
       },
       {
         "id": "obfuscation",
@@ -40,8 +40,8 @@
       },
       {
         "id": "changes",
-        "summary": "Replaces generated Safehouse provider IDs with wrapping of the native Claude, Codex and Pi launches; no new network destinations, downloads or credential reads.",
-        "details": "Compared 0.5.2 and 0.6.0. server/launch.ts keeps a single launcher that only runs a prepared snapshot under the agent-safehouse binary; server/setup.ts and server/providers.ts drop the derived-provider bootstrap; index.server.ts reads a per-agent route record under the plugin's own state directory."
+        "summary": "The first sandboxed launch prepares local profiles using the existing Safehouse executable.",
+        "details": "server/service.ts checks the Required setting before automatic setup and rejects legacy generated providers."
       }
     ],
     "capabilities": [
@@ -54,8 +54,7 @@
       {
         "id": "cap.filesystem",
         "label": "Files",
-        "summary": "Writes sandbox profiles, launchers and per-agent route records under its own Safehouse state directory.",
-        "details": "server/setup.ts and index.server.ts write under the Safehouse state root with atomic writes; it reads the daemon's Paseo configuration to learn provider settings."
+        "summary": "Writes sandbox profiles, launchers and per-agent route records under its own Safehouse state directory."
       }
     ]
   }

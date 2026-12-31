@@ -1,0 +1,52 @@
+{
+  "id": "hichamboushaba/threadline",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-threadline",
+    "version": "0.2.1",
+    "resolved": "https://registry.npmjs.org/paseo-threadline/-/paseo-threadline-0.2.1.tgz",
+    "integrity": "sha512-cSnBP9Jc11uEXlQZrz4d63qrZuN5MqPxQGnpj/c0DAZAEh/67v3SFVg93AbpKNKy7sRFSW+J6qumYFVLf0MuOw=="
+  },
+  "repository": {
+    "url": "https://github.com/hichamboushaba/paseo-plugins/tree/HEAD/threadline",
+    "commit": "2d1c44d89051054d5817916a3b44e82f842d7767"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-21T19:48:17Z",
+  "submittedBy": "hichamboushaba",
+  "publishedAt": "2026-12-23T04:04:11Z",
+  "reviewedAt": "2026-12-30T14:02:55Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8157",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands in the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.thread",
+        "label": "Thread management",
+        "summary": "Reads project threads and pull request status and supports bulk archiving.",
+        "details": "The sidebar groups sessions and subagents. The server rate-limits client error logs."
+      }
+    ]
+  }
+}

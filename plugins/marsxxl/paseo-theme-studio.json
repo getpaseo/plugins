@@ -1,0 +1,59 @@
+{
+  "id": "marsxxl/paseo-theme-studio",
+  "categories": [
+    "themes",
+    "extras"
+  ],
+  "submittedBy": "marsxxl",
+  "submittedAt": "2026-12-21T06:27:34Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/marsxxl/paseo-plugins.git",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f",
+    "pluginPath": "paseo-theme-studio"
+  },
+  "repository": {
+    "url": "https://github.com/marsxxl/paseo-plugins",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f"
+  },
+  "reviewedAt": "2026-12-23T03:38:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Appearance",
+        "summary": "Applies theme styles and keeps palette preferences locally."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Appearance",
+        "summary": "Applies theme styles and keeps palette preferences locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6639",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The palette editor and themes run on the client."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:31Z"
+}

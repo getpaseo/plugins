@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/profile1p/paseo-usage-hosts.git",
-    "commit": "f488f608504b0ab66c4ea34023be0cbd5b94c1d2",
-    "tag": "v0.1.2"
+    "commit": "ef6631f2ab54378c98da7f8e359ade94e672500b",
+    "tag": "v0.1.3"
   },
   "repository": {
     "url": "https://github.com/profile1p/paseo-usage-hosts",
-    "commit": "f488f608504b0ab66c4ea34023be0cbd5b94c1d2"
+    "commit": "ef6631f2ab54378c98da7f8e359ade94e672500b"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-15T18:03:20Z",
   "submittedBy": "profile1p",
   "publishedAt": "2026-12-15T18:03:20Z",
-  "reviewedAt": "2026-12-16T04:09:40Z",
+  "reviewedAt": "2026-12-23T03:58:46Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5943",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6698",
     "platforms": [
       "desktop",
       "web",
@@ -32,29 +32,19 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed the exact Git tree at the pinned commit (tag v0.1.2)."
+        "summary": "Verified the submitted Git revision and plugin directory."
       },
       {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source; no obfuscation or minified code."
-      },
-      {
-        "id": "install",
-        "summary": "No install, build or lifecycle scripts; all lockfile dependencies are development-only."
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required for the plugin."
       }
     ],
     "capabilities": [
       {
         "id": "cap.hosts",
-        "label": "Multiple hosts",
-        "summary": "Reads provider usage from every connected Paseo host.",
-        "details": "client/data.ts calls getPaseoClient(serverId).providers.listUsage() for each online host; read-only."
-      },
-      {
-        "id": "cap.storage",
-        "label": "Local settings",
-        "summary": "Saves pin choices and ordering on the current device.",
-        "details": "shared/settings.ts defineSettings scope device; stores serverId/providerId/readingId only."
+        "label": "Connected hosts",
+        "summary": "Reads balances and usage from connected hosts and saves display preferences.",
+        "details": "The client applies aliases and ordering to host usage data."
       }
     ]
   }

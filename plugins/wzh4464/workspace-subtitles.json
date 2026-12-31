@@ -1,0 +1,56 @@
+{
+  "id": "wzh4464/workspace-subtitles",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/wzh4464/paseo-workspace-subtitles.git",
+    "commit": "d0023734110002da96a982aa4a48d8da80dc6ad1"
+  },
+  "repository": {
+    "url": "https://github.com/wzh4464/paseo-workspace-subtitles",
+    "commit": "d0023734110002da96a982aa4a48d8da80dc6ad1"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-23T02:51:46Z",
+  "submittedBy": "wzh4464",
+  "publishedAt": "2026-12-23T02:51:46Z",
+  "reviewedAt": "2026-12-23T02:51:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6507",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.model-calls",
+        "label": "Model calls",
+        "summary": "Sends title and conversation excerpts to the selected model for requested or enabled automatic naming.",
+        "details": "server/source.ts reads timeline excerpts and server/model.ts runs a temporary agent."
+      },
+      {
+        "id": "cap.local-commands",
+        "label": "Local commands",
+        "summary": "Uses the Paseo CLI to rename tabs and clean up temporary agents.",
+        "details": "server/model.ts passes arguments separately. server/state.ts stores naming state on the host."
+      }
+    ]
+  }
+}

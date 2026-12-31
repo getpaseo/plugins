@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transfer",
-    "version": "3.2.3",
-    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.3.tgz",
-    "integrity": "sha512-bGREACr7/630XdHHtxyULNGciX3ox5ylB7DnQ2SkyKshAZ7S0sPIexD6frZscDgmjOyyhlv6dufaTrWi5jiGQg=="
+    "version": "3.2.5",
+    "resolved": "https://registry.npmjs.org/paseo-transfer/-/paseo-transfer-3.2.5.tgz",
+    "integrity": "sha512-uvrQZxmRpSpwCPVIXW4t0TVWbTpif7rn+rFTdIUDrPP03dKjC+KbIgozdTqswY4SC5WjS45585tmhiNqE7CzgQ=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transfer",
-    "commit": "0fe2e5f80f52bdfdd3f2cb44ff6ba789c953cec2"
+    "commit": "7e70fef3e3263965a20da8df696881ea93257ecb"
   },
   "categories": [
     "orchestration"
@@ -17,30 +17,35 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-17T00:40:00Z",
+  "reviewedAt": "2026-12-28T16:12:04Z",
   "listing": {
     "name": "Transfer"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6065",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7736",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 3.2.3 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "Verified the published tarball against npm SHA-512 metadata."
+      },
+      {
+        "id": "installation",
+        "summary": "No plugin build command is declared."
       },
       {
         "id": "changes",
-        "summary": "Patch release: only the icon, a new OVERVIEW.md and package.json packaging fields changed; no code, dependency or access changes.",
-        "details": "Compared 3.2.2 and 3.2.3 tarballs: differences are assets/icon.png and icon.svg, the new OVERVIEW.md, and package.json (version, OVERVIEW.md in files and format:check)."
+        "summary": "3.2.5 reads the conversation list from the host's Paseo daemon instead of Paseo's own files, and refuses a transfer that would leave conversations behind.",
+        "details": "Adds server/daemon-agents.ts and changes server/worker.ts (also bundled in shared/worker-source.ts) and docs/behavior.md. No new dependency, install script or outside destination; PATH is read to find the host's paseo command."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
         "label": "Workspace files and conversations",
-        "summary": "Copies workspace files, Git history and saved conversations to the host you choose."
+        "summary": "Copies workspace files, Git history and saved conversations to the host you choose.",
+        "details": "To check that none are missing, server/worker.ts lists saved Claude conversations for the workspace's folder and reads the start of each saved Codex conversation to find its folder."
       },
       {
         "id": "cap.subprocesses",
@@ -55,9 +60,10 @@
       {
         "id": "cap.credentials",
         "label": "Daemon authentication",
-        "summary": "Uses the host\u2019s Paseo credential for Follow-up calls through its daemon connection.",
-        "details": "server/plugin-call.ts uses loopback by default or PASEO_DAEMON_URL when configured."
+        "summary": "Uses the host’s Paseo credential to list its conversations and to make Follow-up calls through its daemon connection.",
+        "details": "server/daemon-agents.ts loads the client shipped with the host's Paseo command and connects to the address Paseo reports for its daemon; on versions without an owner endpoint it reads the local credential from the Paseo home. server/plugin-call.ts uses loopback by default or PASEO_DAEMON_URL when configured."
       }
-    ]
+    ],
+    "notes": []
   }
 }

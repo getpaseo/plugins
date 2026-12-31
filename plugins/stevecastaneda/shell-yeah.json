@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@stevecastaneda/paseo-shell-yeah",
-    "version": "1.5.1",
-    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-shell-yeah/-/paseo-shell-yeah-1.5.1.tgz",
-    "integrity": "sha512-p3nEdNrGEAsQsfH1ssJwA8tjbJhTs4kJLatF13WuTT8Dj+WHtC5efNAglpYurnMrz860DOzjtBNLTSVBsAvErQ=="
+    "version": "1.5.2",
+    "resolved": "https://registry.npmjs.org/@stevecastaneda/paseo-shell-yeah/-/paseo-shell-yeah-1.5.2.tgz",
+    "integrity": "sha512-/Tv31nEJDE77J6WPOXyLtYyAfSejN8a3Ki2KRpXiCWNj9cHXYdZxuWihPDTqaBqazrqdVRVELiBWp1ABCkWIuw=="
   },
   "repository": {
     "url": "https://github.com/stevecastaneda/paseo-plugins/tree/HEAD/shell-yeah"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-10-19T13:18:48Z",
   "submittedBy": "stevecastaneda",
   "publishedAt": "2026-10-19T13:33:47Z",
-  "reviewedAt": "2026-12-10T21:06:53Z",
+  "reviewedAt": "2026-12-30T00:02:57Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -24,15 +24,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches pinned npm SHA-512 integrity; 1.5.0 and 1.5.1 compared."
+        "summary": "Verified both published npm archives against their pinned SHA-512 hashes."
+      },
+      {
+        "id": "changes",
+        "summary": "The server rejects Claude suggestions containing invisible characters and keeps publishing command results after the request ends."
       },
       {
         "id": "dependencies",
-        "summary": "The package has no dependencies and no install scripts."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no obfuscation detected."
+        "summary": "No installation or build commands are declared."
       }
     ],
     "capabilities": [
@@ -49,7 +49,7 @@
         "details": "server/logs.ts, server/system.ts."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5267",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7993",
     "platforms": [
       "desktop",
       "web",

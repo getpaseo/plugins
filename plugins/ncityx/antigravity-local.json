@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NcityX/paseo-antigravity-local.git",
-    "commit": "86301d32a95fcb504173f55fcddc173e3c183f8b"
+    "commit": "576f55cd0eb2e4b896ad1a3fb4ac698e89087e46",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/NcityX/paseo-antigravity-local",
-    "commit": "86301d32a95fcb504173f55fcddc173e3c183f8b"
+    "commit": "576f55cd0eb2e4b896ad1a3fb4ac698e89087e46"
   },
   "categories": [
     "providers"
@@ -15,7 +16,7 @@
   "submittedAt": "2026-12-15T12:04:38Z",
   "submittedBy": "NcityX",
   "publishedAt": "2026-12-15T12:04:38Z",
-  "reviewedAt": "2026-12-15T12:04:38Z",
+  "reviewedAt": "2026-12-26T14:04:04Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/NcityX/paseo-antigravity-local/86301d32a95fcb504173f55fcddc173e3c183f8b/docs/demo.gif"
@@ -24,7 +25,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5766",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7436",
     "platforms": [
       "desktop",
       "web",
@@ -35,19 +36,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 86301d3 is the head of the author's main branch and matches the commit named in the submission."
+        "summary": "Verified the release tag, exact Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "There is no install or build step, package-lock.json is present, and every dependency is a development dependency or host-provided."
-      },
-      {
-        "id": "permissions",
-        "summary": "The registered provider refuses to start when launch arguments contain the permission-bypass flag."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected, all source is readable TypeScript."
+        "id": "changes",
+        "summary": "Refreshes quotas with agy usage and reads the signed-in email from a temporary log on older CLI versions."
       }
     ],
     "capabilities": [

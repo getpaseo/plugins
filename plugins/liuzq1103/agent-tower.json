@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@liuzq1103/agent-tower",
-    "version": "0.0.7",
-    "resolved": "https://registry.npmjs.org/@liuzq1103/agent-tower/-/agent-tower-0.0.7.tgz",
-    "integrity": "sha512-5hhOSMp/wf0o+FOrKSTwvtpILT3PtylZbRzI+5+syASxDBb1NMjgll4LiCXB8JVrluh6wScoyQKtT842P5Tt9w=="
+    "version": "0.0.8",
+    "resolved": "https://registry.npmjs.org/@liuzq1103/agent-tower/-/agent-tower-0.0.8.tgz",
+    "integrity": "sha512-AsLaY5S6eOFbdPzX4XsFTEymbnU0p4iJWdwL6LpwZWLosWjZqSJ/uFs+jYyicaM77ym1mkDFuQixZxRFutgYXw=="
   },
   "repository": {
     "url": "https://github.com/liuzq1103/agent-tower"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-11T14:08:17Z",
   "submittedBy": "liuzq1103",
   "publishedAt": "2026-12-11T14:08:17Z",
-  "reviewedAt": "2026-12-16T18:08:15Z",
+  "reviewedAt": "2026-12-23T14:03:56Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6044",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6936",
     "platforms": [
       "desktop",
       "web",
@@ -32,19 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The npm tarball for @liuzq1103/agent-tower 0.0.7 matches the pinned SHA-512 and npm's published integrity."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No runtime dependencies and no install or lifecycle scripts; package.json lists only development dependencies."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled or obfuscated code."
+        "summary": "Both published tarballs match their pinned npm SHA-512 hashes."
       },
       {
         "id": "changes",
-        "summary": "Versions 0.0.4 to 0.0.7 add an inline tool-request review queue and an opt-in auto-resume scheduler for quota-paused agents; both act only on a user click or per-task opt-in and are described in the plugin's overview."
+        "summary": "Optional project rules allow new single-file read requests after workspace and file checks, even with the dashboard closed."
       }
     ],
     "capabilities": [
@@ -77,6 +69,11 @@
         "label": "Resume reservations",
         "summary": "Stores reservations in its own plugin data folder and reads agent IDs from the Usage Auto Resume plugin's jobs file to avoid sending a second message.",
         "details": "server/tower-resume.ts writes plugin-data/agent-tower/resumes.json and reads plugin-data/usage-auto-resume/jobs.json (agentId and state only)."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Automatic read approvals",
+        "summary": "Optional project rules allow new single-file read requests after workspace and file checks, even with the dashboard closed."
       }
     ]
   }

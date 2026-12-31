@@ -1,0 +1,53 @@
+{
+  "id": "leawron/paseo-plugin-sync",
+  "submittedBy": "LeaWron",
+  "submittedAt": "2026-12-26T04:39:54Z",
+  "categories": [
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/LeaWron/paseo-plugin-sync.git",
+    "commit": "3c2fe70de8e552ac3123806b88b5dae92c2da636"
+  },
+  "repository": {
+    "url": "https://github.com/LeaWron/paseo-plugin-sync",
+    "commit": "3c2fe70de8e552ac3123806b88b5dae92c2da636"
+  },
+  "publishedAt": "2026-12-26T06:06:33Z",
+  "reviewedAt": "2026-12-30T14:02:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands in the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Plugin installation",
+        "summary": "Runs Paseo CLI commands locally or through PowerShell on a selected Windows host to compare plugins and install selected missing entries."
+      },
+      {
+        "id": "cap.terminals",
+        "label": "Remote terminals",
+        "summary": "Uses temporary workspace terminals to scan connected hosts and install selected registry plugins after confirmation."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8143"
+  }
+}

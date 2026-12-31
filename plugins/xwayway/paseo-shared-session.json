@@ -1,0 +1,49 @@
+{
+  "id": "xwayway/paseo-shared-session",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/xwayway/paseo-shared-session.git",
+    "commit": "2edb0479dd287b56cd7a1eae13da0e3f763da094"
+  },
+  "repository": {
+    "url": "https://github.com/xwayway/paseo-shared-session",
+    "commit": "2edb0479dd287b56cd7a1eae13da0e3f763da094"
+  },
+  "categories": [
+    "daemon-management"
+  ],
+  "submittedBy": "xwayway",
+  "submittedAt": "2026-12-28T11:07:40Z",
+  "publishedAt": "2026-12-28T12:03:01Z",
+  "reviewedAt": "2026-12-28T12:03:01Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7702",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Starts Codex and routes session messages through a local broker.",
+        "details": "server/broker/websocket-server.ts checks a token on loopback. Optional setup can link the CLI on PATH and configure a macOS LaunchAgent."
+      }
+    ]
+  }
+}

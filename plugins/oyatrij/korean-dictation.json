@@ -1,0 +1,53 @@
+{
+  "id": "oyatrij/korean-dictation",
+  "submittedBy": "Oyatrij",
+  "submittedAt": "2026-12-30T07:33:12Z",
+  "publishedAt": "2026-12-30T08:03:23Z",
+  "categories": [
+    "utils"
+  ],
+  "repository": {
+    "url": "https://github.com/Oyatrij/paseo-korean-dictation",
+    "commit": "234c246ab44b8d15d447fe1028b536656443cf08"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Oyatrij/paseo-korean-dictation.git",
+    "commit": "234c246ab44b8d15d447fe1028b536656443cf08"
+  },
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.audio",
+        "label": "Speech processing",
+        "summary": "Sends microphone audio to a local Python worker through a key-protected loopback endpoint on the Windows host."
+      },
+      {
+        "id": "cap.setup",
+        "label": "Manual setup",
+        "summary": "After confirmation the setup script installs hashed PyPI wheels and downloads a pinned Whisper model from Hugging Face."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8141",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands in the manifest."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T14:02:42Z"
+}

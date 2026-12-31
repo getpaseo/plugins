@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NcityX/paseo-media-viewer.git",
-    "commit": "f7583bc0e00f9cfa8b637921f54d11d177e6bad1"
+    "commit": "c4cfde228f68ad19ca04898c8625abc5a35cb87f"
   },
   "repository": {
     "url": "https://github.com/NcityX/paseo-media-viewer",
-    "commit": "f7583bc0e00f9cfa8b637921f54d11d177e6bad1"
+    "commit": "c4cfde228f68ad19ca04898c8625abc5a35cb87f"
   },
   "categories": [
     "utils",
@@ -16,16 +16,16 @@
   "submittedAt": "2026-12-15T12:05:06Z",
   "submittedBy": "NcityX",
   "publishedAt": "2026-12-15T12:05:06Z",
-  "reviewedAt": "2026-12-15T12:05:06Z",
+  "reviewedAt": "2026-12-27T14:03:00Z",
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/NcityX/paseo-media-viewer/f7583bc0e00f9cfa8b637921f54d11d177e6bad1/docs/demo.gif"
+      "https://raw.githubusercontent.com/NcityX/paseo-media-viewer/c4cfde228f68ad19ca04898c8625abc5a35cb87f/docs/demo.gif"
     ]
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5753",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7570",
     "platforms": [
       "desktop",
       "web",
@@ -35,16 +35,12 @@
     "notes": [],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Record pins commit f7583bc0e00f9cfa8b637921f54d11d177e6bad1, which is the current main of the source repository, and the manifest and entry files are at the repository root."
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
-        "id": "install",
-        "summary": "No build or install step runs, the package has no runtime dependencies and its lockfile only covers development dependencies from the npm registry."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected, all source is readable."
+        "id": "dependencies",
+        "summary": "No install or build step."
       }
     ],
     "capabilities": [
@@ -65,6 +61,12 @@
         "label": "Reads agent timelines",
         "summary": "Reads chat timelines of agents in the workspace to build the gallery.",
         "details": "server/list.ts reads up to the 60 newest non-archived agents and does not change them. Videos play only from https URLs inside a sandboxed frame."
+      },
+      {
+        "id": "cap.media",
+        "label": "Media sharing",
+        "summary": "When sharing is enabled, previews can copy media to a Tailscale served directory where copies persist after disabling sharing.",
+        "details": "server/safe-media-mcp.mjs checks private paths and stages copies. Reviewed the optional CLI guard and stdio tool."
       }
     ]
   }

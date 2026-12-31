@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SummerRiversound/plan-flow.git",
-    "commit": "f6df0c6a3c39167f911b85b08dc796dd319b02e3",
+    "commit": "38ee7c3797a4c942e8e48c5af9da240aa74c71ab",
     "pluginPath": "paseo",
-    "tag": "paseo-v0.1.2"
+    "tag": "paseo-v0.3.1"
   },
   "repository": {
     "url": "https://github.com/SummerRiversound/plan-flow",
-    "commit": "f6df0c6a3c39167f911b85b08dc796dd319b02e3"
+    "commit": "38ee7c3797a4c942e8e48c5af9da240aa74c71ab"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-28T08:35:44Z",
   "submittedBy": "SummerRiversound",
   "publishedAt": "2026-11-28T08:36:07Z",
-  "reviewedAt": "2026-12-07T06:08:18Z",
+  "reviewedAt": "2026-12-23T04:22:49Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4754",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6771",
     "platforms": [
       "desktop",
       "web",
@@ -33,23 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag paseo-v0.1.2 identifies the reviewed Git commit under paseo."
+        "summary": "Verified the Git commit and plugin directory."
       },
       {
         "id": "dependencies",
-        "summary": "The plugin has no runtime dependencies or install step; its lockfile lists only development tools from registry.npmjs.org."
-      },
-      {
-        "id": "network",
-        "summary": "The plugin makes no network requests itself; model calls go through the Claude Code command, as the overview explains."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plugin source is plain TypeScript with no bundled, minified or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "This release adds Korean listing text without changing runtime behavior."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -68,7 +56,7 @@
       {
         "id": "cap.process-env",
         "label": "Reads agent account settings",
-        "summary": "Lists running processes to find which Claude account an agent uses, and reads only that account's two configuration variables.",
+        "summary": "Reads the process table to find the two Claude account settings for the current agent.",
         "details": "server/ask.ts runs execFile('ps', ['axeww', '-o', 'command=']) before each model call, finds the line with PASEO_AGENT_ID=<agent id>, and keeps only CLAUDE_CONFIG_DIR and CLAUDE_SECURESTORAGE_CONFIG_DIR. The process table is not stored or logged."
       },
       {
@@ -81,7 +69,7 @@
         "id": "cap.filesystem",
         "label": "Saves boards",
         "summary": "Saves the newest 50 plan boards in plugin-data/plan-flow inside the daemon's Paseo home.",
-        "details": "server/store.ts writes boards.json through a temporary file and rename. The last model failure reason (up to 200 characters) is saved for the panel."
+        "details": "server/store.ts writes boards.json through a temporary file and rename. The last model failure reason (up to 200 characters) is saved for the panel. The plugin also saves a marker after introducing the panel."
       },
       {
         "id": "cap.ui",

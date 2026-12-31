@@ -1,0 +1,50 @@
+{
+  "id": "olsonwangyj/orchestrator-kit",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/olsonwangyj/paseo-multi-agent.git",
+    "commit": "310912c7d06aad9587884fdd1a312796e45a945a",
+    "pluginPath": "plugins/paseo-orchestrator-kit"
+  },
+  "repository": {
+    "url": "https://github.com/olsonwangyj/paseo-multi-agent",
+    "commit": "310912c7d06aad9587884fdd1a312796e45a945a"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "submittedAt": "2026-12-27T10:03:38Z",
+  "submittedBy": "olsonwangyj",
+  "publishedAt": "2026-12-27T10:03:38Z",
+  "reviewedAt": "2026-12-27T10:03:39Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent orchestration",
+        "summary": "Reads provider quotas, runs council agents on request and can apply configured instructions and permission rules."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands are required."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7553"
+  }
+}

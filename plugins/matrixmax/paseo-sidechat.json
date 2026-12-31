@@ -1,0 +1,70 @@
+{
+  "id": "matrixmax/paseo-sidechat",
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedBy": "Matrixmax",
+  "submittedAt": "2026-12-22T06:58:56Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Matrixmax/paseo-sidebar.git",
+    "commit": "43a30df24ff44858bce2691ba02cfdafaa12b714"
+  },
+  "repository": {
+    "url": "https://github.com/Matrixmax/paseo-sidebar",
+    "commit": "43a30df24ff44858bce2691ba02cfdafaa12b714"
+  },
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/Matrixmax/paseo-sidebar/43a30df24ff44858bce2691ba02cfdafaa12b714/assets/sidechat-panel.png"
+    ]
+  },
+  "review": {
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6765",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [
+      {
+        "id": "task-forwarding",
+        "summary": "The model decides when to send a task to the main agent without a second confirmation.",
+        "details": "The prompt asks for explicit intent, but server/threads.ts forwards a model-generated send_to_main action directly."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Claude, Pi or omp with tools disabled using the host login."
+      },
+      {
+        "id": "cap.files",
+        "label": "Session history",
+        "summary": "Reads session context and saves chat history and model preferences on the host."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent messages",
+        "summary": "Uses the configured provider for side conversations and can send tasks to the main agent."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T06:07:06Z",
+  "publishedAt": "2026-12-23T06:07:06Z"
+}

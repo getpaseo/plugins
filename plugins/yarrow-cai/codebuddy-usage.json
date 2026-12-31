@@ -1,0 +1,58 @@
+{
+  "id": "yarrow-cai/codebuddy-usage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Yarrow-Cai/paseo-codebuddy-usage.git",
+    "commit": "22c237051f8f26bb617e63bc148473d4687f2962"
+  },
+  "repository": {
+    "url": "https://github.com/Yarrow-Cai/paseo-codebuddy-usage",
+    "commit": "22c237051f8f26bb617e63bc148473d4687f2962"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T06:36:27Z",
+  "submittedBy": "Yarrow-Cai",
+  "publishedAt": "2026-12-18T16:00:53Z",
+  "reviewedAt": "2026-12-18T16:00:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6283",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit, manifest and server entry point."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Both TypeScript files are readable and use no dynamic code execution."
+      },
+      {
+        "id": "installation",
+        "summary": "No install or build commands are required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.credentials",
+        "label": "CodeBuddy login",
+        "summary": "Reads the local CodeBuddy login store to identify the account and authenticate refreshes."
+      },
+      {
+        "id": "cap.network",
+        "label": "Billing requests",
+        "summary": "Manual refresh sends the access token to WorkBuddy or the billing server configured on the daemon.",
+        "details": "server/codebuddy.ts uses www.workbuddy.cn or www.workbuddy.ai by default. CODEBUDDY_USAGE_API_BASE changes where the bearer token is sent."
+      }
+    ]
+  }
+}

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "998ac06787b392ee42066ea0940b21550d54a58b",
-    "tag": "auto-archive-v0.3.0",
+    "commit": "aafaff3df0e6c3e96daede141c3bed31d89d966c",
+    "tag": "auto-archive-v0.4.0",
     "pluginPath": "plugins/auto-archive"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "998ac06787b392ee42066ea0940b21550d54a58b"
+    "commit": "aafaff3df0e6c3e96daede141c3bed31d89d966c"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-28T15:57:09Z",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-11-28T16:05:31Z",
-  "reviewedAt": "2026-12-15T00:02:19Z",
+  "reviewedAt": "2026-12-22T10:01:23Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5577",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6398",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag auto-archive-v0.3.0 resolves to the pinned commit 998ac06, which descends from the previous pin 11762f8 (v0.2.1)."
+        "summary": "The v0.4.0 tag matches the pinned Git commit."
       },
       {
         "id": "dependencies",
-        "summary": "No install step; package.json has only development dependencies (the Paseo SDK versions move from 0.16.0 to 0.19.0) and the code imports Paseo host modules, zod, React and Node built-ins."
+        "summary": "Only development dependencies are declared and no install step is needed."
       },
       {
         "id": "obfuscation",
@@ -49,7 +49,7 @@
       },
       {
         "id": "changes",
-        "summary": "Version 0.3.0 adds an auto-sweep notification through the Paseo notifications API, keys the project filter by project key, and reports worktree directories the daemon kept."
+        "summary": "Settings, preview and buttons follow Paseo text sizes without changing archive behavior."
       }
     ],
     "capabilities": [
@@ -63,7 +63,7 @@
         "id": "cap.subprocesses",
         "label": "Local commands",
         "summary": "Runs read-only git status and git rev-list in worktrees it checks.",
-        "details": "server/git.ts uses execCommand(\"git\", [\"-C\", dir, ...]) without a shell and with a 15 second timeout; no fetch or write commands. Unchanged in 0.3.0."
+        "details": "server/git.ts uses execCommand(\"git\", [\"-C\", dir, ...]) without a shell and with a 15 second timeout; no fetch or write commands."
       },
       {
         "id": "cap.filesystem",

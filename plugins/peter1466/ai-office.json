@@ -1,0 +1,63 @@
+{
+  "id": "peter1466/ai-office",
+  "submittedBy": "Peter1466",
+  "submittedAt": "2026-12-29T20:33:42Z",
+  "publishedAt": "2026-12-29T22:02:43Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Peter1466/ai-office.git",
+    "commit": "e42fc8ed5e04c7b804a96ce81e2d6965476ff73f",
+    "tag": "v1.11.1"
+  },
+  "repository": {
+    "url": "https://github.com/Peter1466/ai-office",
+    "commit": "e42fc8ed5e04c7b804a96ce81e2d6965476ff73f"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "reviewedAt": "2026-12-30T22:02:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8228",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands are declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.ai-office",
+        "label": "Session monitoring",
+        "summary": "Reads local Claude and Paseo logs, caches activity, runs ps and authenticated gh pr view, and checks GitHub for updates."
+      },
+      {
+        "id": "cap.actions",
+        "label": "Session actions",
+        "summary": "Sends replies and requested checks to agents and can relay permission decisions when enabled."
+      },
+      {
+        "id": "cap.tools",
+        "label": "Local commands",
+        "summary": "Uses Git and GitHub CLI to check worktrees and pull requests and reads process information to identify sessions."
+      },
+      {
+        "id": "cap.hiring",
+        "label": "Team requests",
+        "summary": "Sends a hiring prompt to the selected lead agent when you request a teammate."
+      }
+    ]
+  }
+}

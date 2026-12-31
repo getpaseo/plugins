@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin.git",
-    "commit": "a986b566e87e00ccec587689fdcc1c792400a476",
-    "tag": "v0.44.1"
+    "commit": "20dd387db68c39ad07fba183c8b4318915a65b7f",
+    "tag": "v0.45.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/contextualise-paseo-plugin",
-    "commit": "a986b566e87e00ccec587689fdcc1c792400a476"
+    "commit": "20dd387db68c39ad07fba183c8b4318915a65b7f"
   },
   "categories": [
     "extras",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-10-27T19:31:16Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-27T19:31:16Z",
-  "reviewedAt": "2026-12-13T14:01:08Z",
+  "reviewedAt": "2026-12-30T06:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5541",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8050",
     "platforms": [
       "desktop",
       "web",
@@ -32,16 +32,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.44.1 resolves to the pinned commit a986b56 on the author repository."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies remain; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
+        "summary": "npm ci uses integrity-pinned packages from registry.npmjs.org with development dependencies omitted and lifecycle scripts disabled."
       },
       {
-        "id": "changes",
-        "summary": "Removes tags, Jira/Sentry/Slack/Notion fetching and the local knowledge MCP server; adds no network destinations or new capabilities.",
-        "details": "Compared v0.43.0 and v0.44.1. Removed the knowledge server, indexer, tree-sitter grammars, vendor fetching and the two runtime dependencies. New server files (attached-files.ts, background-runs.ts, directory.ts, git.ts, grants.ts) only read and write plugin-data files and run git with fsmonitor and optional locks disabled."
+        "id": "behavior",
+        "summary": "History commands use the plugin connection for background work and check helper permissions before returning."
       }
     ],
     "capabilities": [
@@ -56,6 +55,11 @@
         "label": "Plugin data files",
         "summary": "Stores attached workspace links, a grant secret and optional chat summaries under the plugin-data folder.",
         "details": "Files are written with mode 0600 under plugin-data/contextualise."
+      },
+      {
+        "id": "cap.history",
+        "label": "Chat history",
+        "summary": "Reads attached conversations and can use a helper agent to summarize them."
       }
     ]
   }

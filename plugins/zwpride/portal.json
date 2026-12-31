@@ -1,0 +1,66 @@
+{
+  "id": "zwpride/portal",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zwpride/paseo-portal.git",
+    "commit": "4992c79ab45898b6c2c23bb60c152a5ab727a048",
+    "tag": "v0.4.1"
+  },
+  "repository": {
+    "url": "https://github.com/zwpride/paseo-portal",
+    "commit": "4992c79ab45898b6c2c23bb60c152a5ab727a048"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T17:10:53Z",
+  "submittedBy": "zwpride",
+  "publishedAt": "2026-12-23T18:03:42Z",
+  "reviewedAt": "2026-12-25T12:02:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Port forwarding",
+        "summary": "Proxies loopback HTTP and WebSocket traffic and can expose a forwarded port on your LAN."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Host tools",
+        "summary": "Uses system tools for port discovery and can start SSH for forwarding."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local files",
+        "summary": "Serves selected static files and saves forwarding settings on the host."
+      },
+      {
+        "id": "cap.install",
+        "label": "Peer installation",
+        "summary": "When you select Install or Upgrade, Portal transfers its bundled plugin and runs the Paseo installer through the selected host’s terminal."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7279",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Uses a locked npm tree with lifecycle scripts disabled."
+      }
+    ]
+  }
+}

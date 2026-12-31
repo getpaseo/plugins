@@ -1,0 +1,49 @@
+{
+  "id": "epeakstudio/solidtime",
+  "categories": [
+    "utils",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-22T02:45:56Z",
+  "submittedBy": "Xyala",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/EPEAKSTUDIO/paseo-solidtime.git",
+    "commit": "6d259a65cb2edc7dd759713e956191e48563a166"
+  },
+  "repository": {
+    "url": "https://github.com/EPEAKSTUDIO/paseo-solidtime",
+    "commit": "6d259a65cb2edc7dd759713e956191e48563a166"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Solidtime",
+        "summary": "Sends workspace and agent time entries to your configured Solidtime server using account tokens."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6753",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T04:08:24Z",
+  "publishedAt": "2026-12-23T04:08:24Z"
+}

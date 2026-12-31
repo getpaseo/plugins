@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/babo-jeonguk/paseo-auto-compact-for-claude.git",
-    "commit": "685bdb715bc2e05ef8458b978fedf74dda68609c",
-    "tag": "v1.3.1"
+    "commit": "778b088b7974d36e4a8fe01249eec71a21fcd09f",
+    "tag": "v1.3.2"
   },
   "repository": {
     "url": "https://github.com/babo-jeonguk/paseo-auto-compact-for-claude",
-    "commit": "685bdb715bc2e05ef8458b978fedf74dda68609c"
+    "commit": "778b088b7974d36e4a8fe01249eec71a21fcd09f"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-10-22T07:32:11Z",
   "submittedBy": "babo-jeonguk",
   "publishedAt": "2026-10-22T07:32:11Z",
-  "reviewedAt": "2026-12-08T20:02:00Z",
+  "reviewedAt": "2026-12-27T06:02:36Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4993",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7517",
     "platforms": [
       "desktop",
       "web",
@@ -42,13 +42,13 @@
         "id": "cap.local-storage",
         "label": "Local storage",
         "summary": "Stores settings and compaction status on the daemon host.",
-        "details": "server/store.ts and server/observer.ts store settings, local observer code, state and receipts beneath the plugin data directory."
+        "details": "server/state/store.ts and server/observer/launches.ts store settings, local observer code, state and receipts beneath the plugin data directory."
       },
       {
         "id": "cap.agent-control",
         "label": "Claude conversation controls",
         "summary": "Loads a local Claude Mod and sends the compaction command to eligible conversations.",
-        "details": "server/observer.ts registers the shipped observer through the Claude provider environment. server/gateway.ts sends a fixed /compact through the Paseo agent API."
+        "details": "server/observer/launches.ts registers the shipped observer through the Claude provider environment. server/paseo/gateway.ts sends a fixed /compact through the Paseo agent API."
       }
     ]
   }

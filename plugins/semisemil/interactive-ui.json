@@ -1,28 +1,25 @@
 {
   "id": "semisemil/interactive-ui",
-  "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "d4a4aa57b719e8a4a530ae457d6880f28da2a9d5",
-    "pluginPath": "plugin",
-    "tag": "v0.5.0"
-  },
-  "repository": {
-    "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "d4a4aa57b719e8a4a530ae457d6880f28da2a9d5"
-  },
   "categories": [
     "workspaces",
     "extras"
   ],
   "submittedAt": "2026-12-12T08:14:45Z",
   "submittedBy": "semisemil",
-  "publishedAt": "2026-12-12T08:14:45Z",
-  "reviewedAt": "2026-12-18T04:14:59Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/semisemil/interactive-ui.git",
+    "commit": "25d5fa69ea806e8d7e531612abc00cefbdc40f9c",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/semisemil/interactive-ui",
+    "commit": "25d5fa69ea806e8d7e531612abc00cefbdc40f9c"
+  },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6245",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8105",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The listing pins the reviewed Git tree at d4a4aa57b7."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The npm build installs locked runtime dependencies with install scripts disabled."
-      },
-      {
-        "id": "changes",
-        "summary": "Image loading checks workspace boundaries, file type and size before returning a preview."
+        "summary": "npm ci uses integrity-pinned npm registry packages with development dependencies and lifecycle scripts disabled. The build embeds the locked Pele library."
       }
     ],
     "capabilities": [
@@ -54,8 +47,7 @@
       {
         "id": "cap.agents",
         "label": "Agent tools",
-        "summary": "Gives agents render and read tools, and delivers form answers to the agent.",
-        "details": "server/session.ts and index.server.ts use Paseo agent and timeline APIs only."
+        "summary": "Provides syntax and pane lookup tools and sends form answers to the agent."
       },
       {
         "id": "cap.files.read",
@@ -64,11 +56,28 @@
         "details": "server/data.ts readDataset resolves the path with realpath, rejects anything outside the workspace, refuses non-regular files, applies the maxFileMiB setting (shared/dataset.ts fileLimitMiB) and a 100,000-cell cap."
       },
       {
-        "id": "cap.images",
+        "id": "cap.evaluation",
+        "label": "Interactive answers",
+        "summary": "Runs agent-provided expressions in a fresh QuickJS context with time and memory limits."
+      },
+      {
+        "id": "cap.repair",
+        "label": "Automatic repair",
+        "summary": "Can queue a follow-up message to the agent when an interactive answer fails validation."
+      },
+      {
+        "id": "cap.workspace",
         "label": "Workspace images",
-        "summary": "Reads a workspace PNG, JPEG or GIF when you load or refresh an annotated preview.",
-        "details": "server/annotated.ts checks the resolved path, file identity, 8 MiB size limit and dimensions. Image bytes return to the client."
+        "summary": "Loads local images for interactive diagrams and overlays.",
+        "details": "server/workspace-file.ts checks canonical workspace containment, file format and size before returning bytes."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies table data to the clipboard when you choose Copy."
       }
     ]
-  }
+  },
+  "reviewedAt": "2026-12-30T10:03:38Z",
+  "publishedAt": "2026-12-12T08:14:45Z"
 }

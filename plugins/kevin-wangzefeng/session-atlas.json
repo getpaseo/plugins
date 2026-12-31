@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kevin-wangzefeng/paseo-session-atlas.git",
-    "commit": "dbba20ea3f0dbeea2d740f49f787207ba7ba395a"
+    "commit": "274e7659ae878bb3e32b9a303e447099a7fa6193",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/kevin-wangzefeng/paseo-session-atlas",
-    "commit": "dbba20ea3f0dbeea2d740f49f787207ba7ba395a"
+    "commit": "274e7659ae878bb3e32b9a303e447099a7fa6193"
   },
   "categories": [
     "sidebar"
@@ -15,30 +16,35 @@
   "submittedAt": "2026-12-16T14:37:41Z",
   "submittedBy": "kevin-wangzefeng",
   "publishedAt": "2026-12-16T16:01:42Z",
-  "reviewedAt": "2026-12-16T16:01:42Z",
+  "reviewedAt": "2026-12-23T03:48:31Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6026",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6681",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "archive",
+        "summary": "Confirm your archive contains each session before removing it because the plugin does not verify each backup."
+      }
+    ],
     "passed": [
       {
-        "id": "pin",
-        "summary": "Record pins the exact reviewed Git commit, which exists on the remote."
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and both entry files."
       },
       {
-        "id": "install",
-        "summary": "No build or install step; dev-only dependencies are locked by package-lock.json."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
       },
       {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source, no obfuscation or remote code loading."
+        "id": "changes",
+        "summary": "Bulk cold archive uses the local Paseo CLI for session removal."
       }
     ],
     "capabilities": [
@@ -53,6 +59,11 @@
         "label": "Reads and writes local files",
         "summary": "Reads Codex's session database read-only and renames Claude Code session titles on request.",
         "details": "node:sqlite opened with readOnly in server/codex-import.ts; server/claude-title.ts edits session JSONL titles; import log and settings are written under the Paseo home."
+      },
+      {
+        "id": "cap.archive",
+        "label": "Cold archive",
+        "summary": "Queries the configured archive and runs paseo delete for selected stopped sessions."
       }
     ]
   }

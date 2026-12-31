@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/themattvision/paseo-drop-path.git",
-    "commit": "24978bfe9084efcb4c107f4dcc260374ba997e82"
+    "commit": "fe40ee15bc4cc7c4e15f8e5712a09b63717ab7fb",
+    "tag": "v1.1.4"
   },
   "repository": {
     "url": "https://github.com/themattvision/paseo-drop-path",
-    "commit": "24978bfe9084efcb4c107f4dcc260374ba997e82"
+    "commit": "fe40ee15bc4cc7c4e15f8e5712a09b63717ab7fb"
   },
   "categories": [
     "utils"
@@ -15,5 +16,32 @@
   "submittedAt": "2026-11-12T01:31:04Z",
   "submittedBy": "themattvision",
   "publishedAt": "2026-11-12T01:31:04Z",
-  "reviewedAt": "2026-11-12T01:31:04Z"
+  "reviewedAt": "2026-12-30T20:02:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8193",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and compared it with the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.file-search",
+        "label": "Local file search",
+        "summary": "Browser drops send names, sizes and dates to connected daemons for local metadata searches, including Spotlight via mdfind without a shell."
+      }
+    ]
+  }
 }

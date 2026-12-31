@@ -1,0 +1,52 @@
+{
+  "id": "hooweiwei/tweaks",
+  "submittedAt": "2026-12-27T06:02:38Z",
+  "submittedBy": "hooweiwei",
+  "publishedAt": "2026-12-27T06:02:38Z",
+  "categories": [
+    "themes",
+    "extras"
+  ],
+  "repository": {
+    "url": "https://github.com/hooweiwei/tweaks",
+    "commit": "656db3b2b0d6f090c64eddc6ae13ab11b8b1acf2"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hooweiwei/tweaks.git",
+    "commit": "656db3b2b0d6f090c64eddc6ae13ab11b8b1acf2"
+  },
+  "reviewedAt": "2026-12-27T06:02:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and plugin entry points."
+      },
+      {
+        "id": "installation",
+        "summary": "No build or dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Interface preferences",
+        "summary": "Stores display settings locally and adjusts terminal and composer styles."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Image paste",
+        "summary": "Inserts image filenames from paste events into the message draft."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7519"
+  }
+}

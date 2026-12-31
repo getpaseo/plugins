@@ -1,0 +1,50 @@
+{
+  "id": "jimwen/git-tree-review",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/JimWen/paseo-git-tree.git",
+    "commit": "9d0126590756339a7a57d73b2d08487ae69e7575"
+  },
+  "repository": {
+    "url": "https://github.com/JimWen/paseo-git-tree",
+    "commit": "9d0126590756339a7a57d73b2d08487ae69e7575"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedBy": "JimWen",
+  "submittedAt": "2026-12-28T11:24:50Z",
+  "publishedAt": "2026-12-28T12:03:05Z",
+  "reviewedAt": "2026-12-28T12:03:05Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7706",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Git commands",
+        "summary": "Reads workspace history and diffs and can change branches, reset files and contact Git remotes.",
+        "details": "server/git-tree.ts passes arguments to Git via execFile. Refresh can fetch and prune remote references. Hard reset can discard edits."
+      }
+    ]
+  }
+}

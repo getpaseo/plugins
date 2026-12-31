@@ -1,0 +1,59 @@
+{
+  "id": "anwarabdullahn/worktrunk",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/anwarabdullahn/paseo-worktrunk.git",
+    "commit": "fd672ab3decd116f9d9c044e2cbaceaf483149c9",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/anwarabdullahn/paseo-worktrunk",
+    "commit": "fd672ab3decd116f9d9c044e2cbaceaf483149c9"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-19T10:44:06Z",
+  "submittedBy": "anwarabdullahn",
+  "publishedAt": "2026-12-23T02:26:39Z",
+  "reviewedAt": "2026-12-23T02:27:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Worktree commands",
+        "summary": "Runs Worktrunk with automatic hook approval for trusted repositories and disables hooks for untrusted checkouts."
+      },
+      {
+        "id": "cap.git",
+        "label": "Branch cleanup",
+        "summary": "Can force-delete a branch recorded as created by the plugin during rollback."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6452",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git commit matches the reviewed tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requires no dependency installation or build command."
+      },
+      {
+        "id": "scope",
+        "summary": "Runs Worktrunk with automatic hook approval for trusted repositories and disables hooks for untrusted checkouts."
+      }
+    ]
+  }
+}

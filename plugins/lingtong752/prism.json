@@ -1,0 +1,74 @@
+{
+  "id": "lingtong752/prism",
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "submittedBy": "lingtong752",
+  "submittedAt": "2026-12-23T06:16:48Z",
+  "publishedAt": "2026-12-23T08:03:44Z",
+  "artifact": {
+    "remote": "https://github.com/lingtong752/paseo-prism.git",
+    "kind": "git",
+    "commit": "8c4c984718852e0c3d774344249648c921d50017",
+    "tag": "v1.3.1"
+  },
+  "repository": {
+    "url": "https://github.com/lingtong752/paseo-prism",
+    "commit": "8c4c984718852e0c3d774344249648c921d50017"
+  },
+  "reviewedAt": "2026-12-29T14:02:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7902",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent conversations",
+        "summary": "Reads timelines and shares context with selected agent providers for side chats and reviews.",
+        "details": "The host inbox tracks activity across workspaces and lets you answer permission requests and manage subagents."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local files",
+        "summary": "Stores task board state in local files."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies visual card source when requested."
+      },
+      {
+        "id": "cap.permissions",
+        "label": "Permission requests",
+        "summary": "Lets you approve or deny pending agent requests from the board."
+      },
+      {
+        "id": "cap.repository-access",
+        "label": "Repository access",
+        "summary": "Runs local Git commands to show changes in nested repositories."
+      }
+    ]
+  }
+}

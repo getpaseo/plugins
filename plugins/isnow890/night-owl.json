@@ -1,0 +1,49 @@
+{
+  "id": "isnow890/night-owl",
+  "artifact": {
+    "kind": "npm",
+    "package": "@isnow890/paseo-night-owl",
+    "version": "0.1.1",
+    "resolved": "https://registry.npmjs.org/@isnow890/paseo-night-owl/-/paseo-night-owl-0.1.1.tgz",
+    "integrity": "sha512-NcK66xL1EDC6QkMm1XJGMuBk3TuFvHTyqwXhUW20eh4MkR3iliBa7KlmLmZVNnwFIf2JrtAIQWBcrIgyIzGEuw=="
+  },
+  "repository": {
+    "url": "https://github.com/isnow890/paseo-night-owl"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-29T15:10:57Z",
+  "submittedBy": "isnow890",
+  "publishedAt": "2026-12-29T16:02:06Z",
+  "reviewedAt": "2026-12-30T14:02:57Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8159",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands in the manifest."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.themes",
+        "label": "Themes",
+        "summary": "Adds Night Owl and Light Owl appearance options."
+      }
+    ]
+  }
+}

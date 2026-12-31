@@ -1,0 +1,84 @@
+{
+  "id": "themattvision/fast-uploader",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/themattvision/paseo-fast-uploader.git",
+    "commit": "2eae01b52d308a13aaf57b1eb7d9a2474d1ca6d9"
+  },
+  "repository": {
+    "url": "https://github.com/themattvision/paseo-fast-uploader",
+    "commit": "2eae01b52d308a13aaf57b1eb7d9a2474d1ca6d9"
+  },
+  "submittedBy": "themattvision",
+  "submittedAt": "2026-12-24T20:01:57Z",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "reviewedAt": "2026-12-26T20:02:53Z",
+  "publishedAt": "2026-12-25T02:02:36Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7477",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and client and server entries."
+      },
+      {
+        "id": "installation",
+        "summary": "No installation or build command is declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.camera",
+        "label": "Camera and microphone",
+        "summary": "Requests browser camera access and asks for microphone access in video mode."
+      },
+      {
+        "id": "cap.files",
+        "label": "Saved captures",
+        "summary": "Send and Attach save files in the daemon user’s home folder until deleted."
+      },
+      {
+        "id": "cap.messages",
+        "label": "Agent messages",
+        "summary": "Send queues a message with the saved file path for the selected agent."
+      },
+      {
+        "id": "cap.mobile-uploads",
+        "label": "Mobile uploads",
+        "summary": "Accepts multiple photos and videos and removes cancelled uploads from local storage."
+      },
+      {
+        "id": "cap.optional-relay",
+        "label": "Optional relay",
+        "summary": "Sends encrypted chunks to the configured HTTPS relay for background uploads and retrieves them with the stored relay secret."
+      },
+      {
+        "id": "cap.encrypted-transfers",
+        "label": "Encrypted transfers",
+        "summary": "Can transfer encrypted capture chunks through a configured relay."
+      },
+      {
+        "id": "cap.tailscale",
+        "label": "Direct uploads",
+        "summary": "Optionally runs Tailscale Serve to forward signed uploads to a local listener."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Settings migration",
+        "summary": "Moves the old Scatta Foto settings directory when the new one does not exist."
+      }
+    ]
+  }
+}

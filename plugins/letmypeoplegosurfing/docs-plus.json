@@ -1,0 +1,73 @@
+{
+  "id": "letmypeoplegosurfing/docs-plus",
+  "categories": [
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-24T07:26:38Z",
+  "submittedBy": "letmypeoplegosurfing",
+  "artifact": {
+    "remote": "https://github.com/letmypeoplegosurfing/paseo-docs-plus.git",
+    "kind": "git",
+    "commit": "39e5e767c544b436051a5fb36938acd961983516"
+  },
+  "repository": {
+    "url": "https://github.com/letmypeoplegosurfing/paseo-docs-plus",
+    "commit": "39e5e767c544b436051a5fb36938acd961983516"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8116",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.documents",
+        "label": "Local documents",
+        "summary": "Reads documents, saves text edits and images, and caches recognized text on the daemon host."
+      },
+      {
+        "id": "cap.network",
+        "label": "Linked images",
+        "summary": "The host can fetch HTTPS images linked from Markdown unless disabled in settings."
+      },
+      {
+        "id": "cap.ocr",
+        "label": "Text recognition",
+        "summary": "Runs a fixed script through macOS osascript for local text recognition and uses bundled Tesseract elsewhere."
+      },
+      {
+        "id": "cap.engines",
+        "label": "Document viewers",
+        "summary": "Loads and executes bundled libraries to display and edit files."
+      },
+      {
+        "id": "cap.keys",
+        "label": "Keyboard shortcuts",
+        "summary": "Forwards unused shortcuts from the document frame to Paseo."
+      },
+      {
+        "id": "cap.document-editing",
+        "label": "Document editing",
+        "summary": "Reads workspace documents and lets you edit Markdown blocks in the embedded viewer."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-30T12:03:57Z",
+  "publishedAt": "2026-12-24T08:03:27Z"
+}

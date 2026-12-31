@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wangfh5/paseo-feishu-seance.git",
-    "commit": "72037d2aa2032dc0a5ebbb9791f2187d3a6f6156"
+    "commit": "3b723a97d3ef13d9d66943ad7a9d8df10b3f877e"
   },
   "repository": {
     "url": "https://github.com/wangfh5/paseo-feishu-seance",
-    "commit": "72037d2aa2032dc0a5ebbb9791f2187d3a6f6156"
+    "commit": "3b723a97d3ef13d9d66943ad7a9d8df10b3f877e"
   },
   "categories": [
     "extras"
@@ -15,5 +15,34 @@
   "submittedAt": "2026-11-03T10:08:13Z",
   "submittedBy": "wangfh5",
   "publishedAt": "2026-11-03T10:08:13Z",
-  "reviewedAt": "2026-11-28T06:01:51Z"
+  "reviewedAt": "2026-12-26T12:04:41Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.feishu-bridge",
+        "label": "Feishu bridge",
+        "summary": "Stores bot credentials locally and exchanges messages and session commands with authorized Feishu chats."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7399",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked the locked dependencies and preparation commands."
+      }
+    ]
+  }
 }

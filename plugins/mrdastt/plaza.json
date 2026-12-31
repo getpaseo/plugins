@@ -1,0 +1,58 @@
+{
+  "id": "mrdastt/plaza",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/mrdastt/plaza.git",
+    "commit": "a098fd62f64c6c2b60415b00c5b10098379357fb"
+  },
+  "repository": {
+    "url": "https://github.com/mrdastt/plaza",
+    "commit": "a098fd62f64c6c2b60415b00c5b10098379357fb"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T04:18:33Z",
+  "submittedBy": "mrdastt",
+  "reviewedAt": "2026-12-30T02:02:45Z",
+  "publishedAt": "2026-12-23T04:58:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8007",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.chat-tools",
+        "label": "Chat tools",
+        "summary": "Shares answers and selected ideas with the active agent and stores tasks by chat."
+      },
+      {
+        "id": "cap.project-pins",
+        "label": "Project pins",
+        "summary": "Reads project pin settings and imports existing Pins data locally."
+      },
+      {
+        "id": "cap.chat-status",
+        "label": "Chat status",
+        "summary": "Reads chat activity to distinguish finished tasks from active work."
+      }
+    ]
+  }
+}

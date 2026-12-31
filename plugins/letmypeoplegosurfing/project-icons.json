@@ -1,0 +1,64 @@
+{
+  "id": "letmypeoplegosurfing/project-icons",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/letmypeoplegosurfing/paseo-project-icons.git",
+    "commit": "a13f234e888c282db744d0fa0a9a2bad2b8c3732"
+  },
+  "repository": {
+    "url": "https://github.com/letmypeoplegosurfing/paseo-project-icons",
+    "commit": "a13f234e888c282db744d0fa0a9a2bad2b8c3732"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-25T00:01:12Z",
+  "submittedBy": "letmypeoplegosurfing",
+  "publishedAt": "2026-12-25T00:01:12Z",
+  "reviewedAt": "2026-12-30T12:04:10Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8129",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-files",
+        "label": "Project data",
+        "summary": "Reads project metadata and saves previous icons for undo."
+      },
+      {
+        "id": "cap.daemon",
+        "label": "Project icons",
+        "summary": "Uses the local owner connection with workspace read and manage permissions to read and set project icons."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Icon rendering",
+        "summary": "Runs a fixed macOS script to draw emoji icons."
+      },
+      {
+        "id": "cap.providers",
+        "label": "Optional AI suggestions",
+        "summary": "Sends project names, folder names, titles, descriptions and technologies to the selected provider when you ask."
+      }
+    ]
+  }
+}

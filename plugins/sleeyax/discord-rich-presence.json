@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sleeyax/paseo-plugins.git",
-    "commit": "998ac06787b392ee42066ea0940b21550d54a58b",
-    "tag": "discord-rich-presence-v0.5.0",
+    "commit": "aafaff3df0e6c3e96daede141c3bed31d89d966c",
+    "tag": "discord-rich-presence-v0.6.0",
     "pluginPath": "plugins/discord-rich-presence"
   },
   "repository": {
     "url": "https://github.com/sleeyax/paseo-plugins",
-    "commit": "998ac06787b392ee42066ea0940b21550d54a58b"
+    "commit": "aafaff3df0e6c3e96daede141c3bed31d89d966c"
   },
   "categories": [
     "extras"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-11",
   "submittedBy": "sleeyax",
   "publishedAt": "2026-09-11",
-  "reviewedAt": "2026-12-15T02:03:59Z",
+  "reviewedAt": "2026-12-22T08:01:37Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/sleeyax/paseo-plugins/41ff25de85931953ace4daa1a7923e20823514c5/plugins/discord-rich-presence/docs/screenshots/presence2.png",
@@ -28,16 +28,16 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5605",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6397",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Reviewed tree is pinned to commit 998ac067, which tag discord-rich-presence-v0.5.0 identifies."
+        "summary": "The v0.6.0 tag points to the reviewed commit aafaff3d."
       },
       {
         "id": "update-diff",
-        "summary": "Compared with v0.4.1: the daemon connection can now sign in with the daemon's local credential, per-project levels are keyed by project key, and a listing icon was added."
+        "summary": "Compared with v0.5.0, this release distinguishes background work from running agents and follows Paseo’s text size setting."
       },
       {
         "id": "dependencies",

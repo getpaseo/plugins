@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/computerise-paseo-plugin.git",
-    "commit": "1f201750d3c158c561b56469fdefd10f7f30a88e",
-    "tag": "v0.20.0"
+    "commit": "3a17822cddbdfdb7cd3d2ba9d420e19c464c41a9",
+    "tag": "v0.29.0"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/computerise-paseo-plugin",
-    "commit": "1f201750d3c158c561b56469fdefd10f7f30a88e"
+    "commit": "3a17822cddbdfdb7cd3d2ba9d420e19c464c41a9"
   },
   "categories": [
     "extras"
@@ -16,16 +16,11 @@
   "submittedAt": "2026-10-25T10:11:24Z",
   "submittedBy": "monarchmaisuriya",
   "publishedAt": "2026-10-25T10:31:50Z",
-  "reviewedAt": "2026-12-17T16:10:00Z",
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/monarchmaisuriya/computerise/782f6f806c2cbed31509924e1c2c9049bf20aff2/assets/screenshot.png"
-    ]
-  },
+  "reviewedAt": "2026-12-30T08:03:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6188",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8064",
     "platforms": [
       "desktop"
     ],
@@ -33,29 +28,24 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.20.0 resolves to the pinned commit 1f20175, which exists on the author repository."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Production dependencies unchanged; the lockfile resolves only to registry.npmjs.org and install scripts do not run."
-      },
-      {
-        "id": "changes",
-        "summary": "Adds a guard that refuses input while a macOS password or consent prompt is on screen, input outcome reporting, an act_control tool and optional web-content accessibility wake.",
-        "details": "server/background-scripts.ts adds fixed JXA programs only (CGWindowListCopyWindowInfo read of owner bundle ids; opt-in AXManualAccessibility set). No new network, dependency or subprocess. Build still uses npm ci --omit=dev --ignore-scripts with a registry-only lockfile."
+        "summary": "npm ci omits development dependencies and disables lifecycle scripts with integrity-pinned npm packages."
       }
     ],
     "capabilities": [
       {
         "id": "cap.desktop-control",
         "label": "Desktop control",
-        "summary": "Lets agents see and control this Mac's main display with screenshots, accessibility reads, clicks, typing and key presses, asking first unless you set the agent to Automatic or Bypass.",
-        "details": "Fixed JXA programs run through osascript (server/script-host.ts, server/engine.ts); Bypass ignores app blocks and saved scopes, but input is refused while a macOS system prompt is on screen."
+        "summary": "Agents can read and control the Mac, including clicking menu items without confirmation in Automatic mode.",
+        "details": "Input requires approval by default. Automatic and Bypass can act without asking. Bypass ignores app blocks and saved scopes. Background clicks use undocumented macOS calls. While the screen is held, osascript polls Escape key state for a double press and the plugin checks recent input before foreground actions."
       },
       {
         "id": "cap.screen-data",
         "label": "Screen content",
-        "summary": "Screenshots and accessibility snapshots go to the agent's model provider; password-field values are redacted.",
+        "summary": "Screenshots, recognized text and accessibility snapshots can reach the agent model provider.",
         "details": "Captures are written to a private temporary file and deleted once read."
       },
       {
@@ -75,6 +65,17 @@
         "label": "Plugin data",
         "summary": "Stores agent modes, scopes, recipes and an activity log in the plugin's data folder.",
         "details": "The log records time, agent, tool, target app and outcome; typed text is never logged."
+      },
+      {
+        "id": "cap.window",
+        "label": "Window control",
+        "summary": "Existing and new Bypass agents can click and gesture in background windows even with those settings off.",
+        "details": "Bypass ignores app blocks and permits 300 actions and 600 calls per minute. Stop, pause, Escape and secure prompt checks still apply."
+      },
+      {
+        "id": "cap.live",
+        "label": "Live window control",
+        "summary": "Live control starts Codex through Perl and sandbox-exec and gives it scoped tools to read and operate the selected Mac window without asking before each action."
       }
     ]
   }

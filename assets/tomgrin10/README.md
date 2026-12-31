@@ -8,7 +8,7 @@ Each 256 × 256 PNG is rendered from its adjacent SVG, using the same slate tile
 | --- | --- | --- |
 | Defer | `Clock` | [PNG](defer/icon.png) · [SVG](defer/icon.svg) |
 | Graphite | `GitPullRequest` | [PNG](graphite/icon.png) · [SVG](graphite/icon.svg) |
-| Send to Paseo | `Send` | [PNG](plugin/icon.png) · [SVG](plugin/icon.svg) |
+| Send to Paseo | Paseo's mark with an arrow (the plugin's own icon, from its repository) | [PNG](send-to-paseo/icon.png) · [SVG](send-to-paseo/icon.svg) |
 | Session Guard | `ShieldCheck` | [PNG](session-guard/icon.png) · [SVG](session-guard/icon.svg) |
 | Smart Session | `Gauge` | [PNG](smart-session/icon.png) · [SVG](smart-session/icon.svg) |
 | Transcript Search | `Search` | [PNG](transcript-search/icon.png) · [SVG](transcript-search/icon.svg) |

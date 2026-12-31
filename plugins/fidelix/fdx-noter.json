@@ -1,0 +1,69 @@
+{
+  "id": "fidelix/fdx-noter",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2026-12-22T11:37:21Z",
+  "submittedBy": "fidelix",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/fidelix/paseo-plugins.git",
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0",
+    "pluginPath": "plugins/fdx-noter"
+  },
+  "repository": {
+    "url": "https://github.com/fidelix/paseo-plugins",
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Voice notes",
+        "summary": "Sends dictated audio with the configured speech service credentials to its transcription endpoint."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Notes and images",
+        "summary": "Reads conversation history for selection and saves pasted images in temporary host files."
+      },
+      {
+        "id": "cap.text-selections",
+        "label": "Text selections",
+        "summary": "Reads selected reply text and surrounding context for annotations."
+      },
+      {
+        "id": "cap.composer",
+        "label": "Notes-only messages",
+        "summary": "Adds a note count to the empty message box when you send notes without text."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7764",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin entry points."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "update",
+        "summary": "Custom speech URLs saved in settings no longer inherit the host OpenAI key."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-28T20:04:27Z",
+  "publishedAt": "2026-12-23T04:33:20Z"
+}

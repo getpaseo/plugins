@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-dsh-direct",
-    "version": "0.3.2",
-    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.3.2.tgz",
-    "integrity": "sha512-FECEk/kJKLZU9PIEt+UzrOgERin7+ywoen/HVpxz6u8nCAD8wb0XgkWKWXCNEWtGQ7V8TWde5j0BnblmnuSdyw=="
+    "version": "0.4.1",
+    "resolved": "https://registry.npmjs.org/paseo-dsh-direct/-/paseo-dsh-direct-0.4.1.tgz",
+    "integrity": "sha512-7zbG2R1jQJaC5kyyIrCoifCyLZMrrUieGhk9I11k3IX6o0n2kj5Tv73tqSvfM1mQE4wWQfeIA9VX7Mf2spfImg=="
   },
   "repository": {
     "url": "https://github.com/Jecvay/paseo-dsh-direct",
-    "commit": "6271eb0384c06da2e6addd77c954623e3eacb8d3"
+    "commit": "5a0f1ac27fa02c7f239a4273572cf005bf27ca9e"
   },
   "categories": [
     "providers"
@@ -17,35 +17,30 @@
   "submittedAt": "2026-11-27T16:10:11Z",
   "submittedBy": "Jecvay",
   "publishedAt": "2026-11-27T20:02:04Z",
-  "reviewedAt": "2026-12-15T10:02:00Z",
+  "reviewedAt": "2026-12-28T16:04:05Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5715",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7722",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "compatibility",
-        "summary": "Requires Paseo 0.16 or later and DeepSeek Harness (dsh) 0.3.x installed on the daemon host."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both npm tarballs match the npm metadata and their pinned SHA-512 hashes."
+        "summary": "Verified both npm packages against their pinned SHA-512 digests."
       },
       {
         "id": "dependencies",
-        "summary": "No installed dependencies or preparation commands; the package declares no install scripts."
+        "summary": "No dependency installation or build is required at plugin installation."
       },
       {
         "id": "changes",
-        "summary": "Compared 0.2.30 with 0.3.2: default profile renamed to paseo-dsh-direct with migration of an existing paseo profile, settings screen, localized listing text and bridge hardening; no new network destinations or dependencies."
+        "summary": "The local DSH bridge passes the selected Agent Teams mode on session open and resume."
       }
     ],
     "capabilities": [

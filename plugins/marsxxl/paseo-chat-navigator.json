@@ -1,0 +1,69 @@
+{
+  "id": "marsxxl/paseo-chat-navigator",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "marsxxl",
+  "submittedAt": "2026-12-21T06:28:46Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/marsxxl/paseo-plugins.git",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f",
+    "pluginPath": "paseo-chat-navigator"
+  },
+  "repository": {
+    "url": "https://github.com/marsxxl/paseo-plugins",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f"
+  },
+  "reviewedAt": "2026-12-23T03:38:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local history",
+        "summary": "Searches local provider transcripts and stores bookmarks under the Paseo home directory."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Database search",
+        "summary": "Can run the SQLite CLI in read-only mode to search local history."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Local history",
+        "summary": "Searches local provider transcripts and stores bookmarks under the Paseo home directory."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Database search",
+        "summary": "Can run the SQLite CLI in read-only mode to search local history."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6647",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The SQLite fallback uses the read-only flag."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:32Z"
+}

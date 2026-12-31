@@ -1,0 +1,52 @@
+{
+  "id": "hongyongje/session-goals",
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T02:42:15Z",
+  "submittedBy": "hongyongje",
+  "publishedAt": "2026-12-23T04:52:29Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/hongyongje/session-goals.git",
+    "commit": "83619ada000b7f3503650018f1617d560dc03d68",
+    "tag": "v1.2.2"
+  },
+  "repository": {
+    "url": "https://github.com/hongyongje/session-goals",
+    "commit": "83619ada000b7f3503650018f1617d560dc03d68"
+  },
+  "reviewedAt": "2026-12-26T16:04:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7440",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent-goals",
+        "label": "Agent goals",
+        "summary": "Adds prompt guidance and lets agents update their goals in session metadata."
+      },
+      {
+        "id": "cap.replies",
+        "label": "Blocked goals",
+        "summary": "Reads messages sent to an agent with a blocked goal to track replies."
+      }
+    ]
+  }
+}

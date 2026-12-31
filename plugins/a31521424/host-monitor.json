@@ -3,7 +3,7 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/a31521424/paseo-kit.git",
-    "commit": "14e6ac03d78c7430c054894557062426acd3f2e9",
+    "commit": "7952b362ff93fb2af53bb346529b5ad1d432b724",
     "pluginPath": "plugins/host-monitor"
   },
   "repository": {
@@ -16,5 +16,35 @@
   "submittedAt": "2026-10-12",
   "submittedBy": "a31521424",
   "publishedAt": "2026-10-12",
-  "reviewedAt": "2026-10-26T11:05:33Z"
+  "reviewedAt": "2026-12-28T12:03:03Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7704",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Samples host metrics using local system counters and commands.",
+        "details": "server/sampler.ts reads procfs on Linux and uses typeperf with a fixed PowerShell localization lookup on Windows. Optional latency probes use host RPC."
+      }
+    ]
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/NightWatcher314/paseo-custom-title.git",
-    "commit": "ea6a92ca80c429649a9cca33d148c6fb047b37cd",
-    "tag": "v0.2.0"
+    "commit": "6bf05d526ef00d0c9f7d0d493473d8937f0b76b7",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/NightWatcher314/paseo-custom-title",
-    "commit": "ea6a92ca80c429649a9cca33d148c6fb047b37cd"
+    "commit": "6bf05d526ef00d0c9f7d0d493473d8937f0b76b7"
   },
   "categories": [
     "workspaces",
@@ -17,5 +17,43 @@
   "submittedAt": "2026-11-26T12:00:34Z",
   "submittedBy": "NightWatcher314",
   "publishedAt": "2026-11-26T14:02:13Z",
-  "reviewedAt": "2026-11-28T18:02:05Z"
+  "reviewedAt": "2026-12-27T04:02:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.model",
+        "label": "Title generation",
+        "summary": "Sends recent conversation context to the configured metadata model to generate workspace titles."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Agent titles",
+        "summary": "Can rename a sole agent tab through Paseo or its local command line."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7512",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The plugin ships readable source."
+      }
+    ]
+  }
 }

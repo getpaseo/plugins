@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-obsidian.git",
-    "commit": "d4f691db7f7736fc9e7cbb626abeef51b64d090f"
+    "commit": "4ecc5ce968da351892182cf887ca4dc184f88e2b"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-obsidian",
-    "commit": "d4f691db7f7736fc9e7cbb626abeef51b64d090f"
+    "commit": "4ecc5ce968da351892182cf887ca4dc184f88e2b"
   },
   "categories": [
     "sidebar",
@@ -17,5 +17,39 @@
   "submittedAt": "2026-11-23T14:03:35Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-11-23T14:03:35Z",
-  "reviewedAt": "2026-11-23T14:03:35Z"
+  "reviewedAt": "2026-12-23T18:03:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Vault search",
+        "summary": "Reads Markdown files in configured Obsidian vaults to filter and display notes."
+      },
+      {
+        "id": "cap.network",
+        "label": "External images",
+        "summary": "Viewing notes can load remote images and you can open GitHub links."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6969",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Requires no dependency installation or build step."
+      }
+    ]
+  }
 }

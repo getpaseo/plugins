@@ -1,0 +1,48 @@
+{
+  "id": "danamic/provider-perplexity",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/DANamic/paseo-provider-perplexity.git",
+    "commit": "5fdb88c793fea45d440f12ea52c8008994127daf"
+  },
+  "repository": {
+    "url": "https://github.com/DANamic/paseo-provider-perplexity",
+    "commit": "5fdb88c793fea45d440f12ea52c8008994127daf"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedAt": "2026-12-27T10:03:29Z",
+  "submittedBy": "DANamic",
+  "publishedAt": "2026-12-27T10:03:29Z",
+  "reviewedAt": "2026-12-27T10:03:30Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Perplexity CLI",
+        "summary": "Sends prompts and attachments through the signed-in Perplexity CLI and reads usage, with local tools available when you choose local execution."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands are required."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7541"
+  }
+}

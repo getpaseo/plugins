@@ -1,0 +1,52 @@
+{
+  "id": "iolmoapp/vividly",
+  "submittedAt": "2026-12-20T12:07:06Z",
+  "submittedBy": "iolmoapp",
+  "publishedAt": "2026-12-23T02:59:57Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/iolmoapp/vividly.git",
+    "commit": "4f0d0da20e9608fb7c22b16b71c5795516e23c77",
+    "tag": "v1.0.4"
+  },
+  "repository": {
+    "url": "https://github.com/iolmoapp/vividly",
+    "commit": "4f0d0da20e9608fb7c22b16b71c5795516e23c77"
+  },
+  "categories": [
+    "themes",
+    "utils",
+    "extras"
+  ],
+  "reviewedAt": "2026-12-30T20:02:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8199",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and compared it with the previous pin."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked npm locks and registry integrity fields for installation with scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Chat history and files",
+        "summary": "Reads agent timelines and local images to display tool activity.",
+        "details": "server/read-image.ts checks resolved paths against agent, temporary and worktree directories."
+      }
+    ]
+  }
+}

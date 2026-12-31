@@ -1,0 +1,61 @@
+{
+  "id": "0xcosmosly/api-tracker-usage",
+  "categories": [
+    "providers",
+    "sidebar"
+  ],
+  "submittedBy": "0xCosmosly",
+  "submittedAt": "2026-12-21T04:53:39Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/0xCosmosly/api-tracker-usage.git",
+    "commit": "3ce77c57d5a64c189d84dec580a7a802a5115973"
+  },
+  "repository": {
+    "url": "https://github.com/0xCosmosly/api-tracker-usage",
+    "commit": "3ce77c57d5a64c189d84dec580a7a802a5115973"
+  },
+  "reviewedAt": "2026-12-23T03:28:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6626",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree contains the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No plugin install or build command is required."
+      },
+      {
+        "id": "changes",
+        "summary": "The plugin checks provider IDs before copying icons and requests a plugin reload when icons change."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Local balances and icons",
+        "summary": "Reads API Tracker balances and copies provider icons into the plugin."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Sidebar sync",
+        "summary": "Syncs sidebar settings through browser storage and a daemon file and may reload idle windows."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Plugin reload",
+        "summary": "Runs the Paseo CLI to reload this plugin when provider icons change."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:28:49Z"
+}

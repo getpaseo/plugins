@@ -1,0 +1,52 @@
+{
+  "id": "summerriversound/im-done",
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T03:54:55Z",
+  "submittedBy": "SummerRiversound",
+  "publishedAt": "2026-12-23T04:52:29Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SummerRiversound/paseo-im-done.git",
+    "commit": "8aa5997c58b357d440b7f3b6cd5caec2b4e08875",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/SummerRiversound/paseo-im-done",
+    "commit": "8aa5997c58b357d440b7f3b6cd5caec2b4e08875"
+  },
+  "reviewedAt": "2026-12-23T04:52:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6869",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The submitted Git revision resolves to the pinned commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no install or build commands."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed TypeScript is readable."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.session-cleanup",
+        "label": "Session cleanup",
+        "summary": "Uses an AI agent to assess last turns and can archive workspaces or delete selected sessions through the local CLI."
+      }
+    ]
+  }
+}

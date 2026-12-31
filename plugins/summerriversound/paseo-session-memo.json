@@ -1,0 +1,56 @@
+{
+  "id": "summerriversound/paseo-session-memo",
+  "submittedAt": "2026-12-20T23:58:02Z",
+  "submittedBy": "SummerRiversound",
+  "publishedAt": "2026-12-23T03:18:47Z",
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/SummerRiversound/paseo-session-memo.git",
+    "commit": "bb8cebfe64aae54a5620faebd126fe7a5d305cb0",
+    "tag": "v0.3.4"
+  },
+  "repository": {
+    "url": "https://github.com/SummerRiversound/paseo-session-memo",
+    "commit": "bb8cebfe64aae54a5620faebd126fe7a5d305cb0"
+  },
+  "reviewedAt": "2026-12-23T03:18:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Synced notes",
+        "summary": "Stores memos and reminders in plugin settings on the daemon."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent prompts",
+        "summary": "Ask AI sends due date text and time context to the selected provider through a background agent."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6593",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The reviewed source is readable."
+      }
+    ]
+  }
+}

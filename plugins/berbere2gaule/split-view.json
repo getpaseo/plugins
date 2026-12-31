@@ -1,0 +1,73 @@
+{
+  "id": "berbere2gaule/split-view",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
+    "commit": "30f7a6baf30649face39a4fce60ce8b3cbfaea06",
+    "tag": "v1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/Berbere2Gaule/paseo-split-view",
+    "commit": "30f7a6baf30649face39a4fce60ce8b3cbfaea06"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-18T19:24:22Z",
+  "submittedBy": "Berbere2Gaule",
+  "publishedAt": "2026-12-21T20:00:55Z",
+  "reviewedAt": "2026-12-29T22:02:51Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7989",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Lists conversations and previews across connected hosts so you can choose two chats.",
+        "details": "client/picker.tsx uses useAgents and client/slot-header.tsx embeds AgentChat."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Device settings",
+        "summary": "Saves conversation and host IDs, layout and display preferences on this device.",
+        "details": "shared/settings.ts uses device scope."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent conversations",
+        "summary": "Can send drafts or forward replies and create an agent with your chosen provider for a second opinion."
+      },
+      {
+        "id": "cap.bridge",
+        "label": "Sidebar integration",
+        "summary": "Other client plugins can see split session and host identifiers and change pane assignments.",
+        "details": "client/bridge.ts exposes state and controls through shared symbols."
+      },
+      {
+        "id": "cap.split-view",
+        "label": "Conversation sharing",
+        "summary": "On request, sends the last reply or full history to a new agent with your chosen provider."
+      }
+    ]
+  }
+}

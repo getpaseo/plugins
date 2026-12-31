@@ -3,18 +3,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/llt22/paseo-session-hub.git",
-    "commit": "4168d439e664b0ab8faa8110981face2fd3e5b05"
+    "commit": "3117f8af0957023de4ba9f7860b6726bcd8a7c5b"
   },
   "repository": {
     "url": "https://github.com/llt22/paseo-session-hub",
-    "commit": "4168d439e664b0ab8faa8110981face2fd3e5b05"
+    "commit": "3117f8af0957023de4ba9f7860b6726bcd8a7c5b"
   },
   "categories": [
     "sidebar"
   ],
   "submittedAt": "2026-12-09T16:12:48Z",
   "publishedAt": "2026-12-14T12:05:56Z",
-  "reviewedAt": "2026-12-14T12:05:56Z",
+  "reviewedAt": "2026-12-21T00:01:05Z",
   "submittedBy": "llt22",
   "review": {
     "status": "passed",
@@ -29,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Git tree v0.1.1 resolves to the pinned commit; the plugin has only development dependencies and no install or build step."
+        "summary": "Git tree v0.1.2 matches the pin and requires no installation of dependencies or build step."
       },
       {
         "id": "obfuscation",
@@ -48,6 +48,6 @@
         "summary": "Stores view preferences on the device."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5131"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6354"
   }
 }

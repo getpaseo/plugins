@@ -1,0 +1,51 @@
+{
+  "id": "ezioswj/magpie-quotas",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/EziosWJ/magpie-quotas.git",
+    "commit": "c53373f335e49100d27472aa0225bf1b5c1c48dd",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/EziosWJ/magpie-quotas",
+    "commit": "c53373f335e49100d27472aa0225bf1b5c1c48dd"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2026-12-26T23:45:13Z",
+  "submittedBy": "EziosWJ",
+  "publishedAt": "2026-12-27T00:01:06Z",
+  "reviewedAt": "2026-12-27T00:01:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7492",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The release tag matches the submitted Git commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client and server ship readable TypeScript."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Magpie service",
+        "summary": "The daemon reads quota snapshots and history from your configured Magpie address.",
+        "details": "server/magpie-client.ts uses GET for the service root, /v1/magpie/quotas and /v1/magpie/quotas/history."
+      }
+    ]
+  }
+}

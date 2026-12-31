@@ -1,0 +1,71 @@
+{
+  "id": "marsxxl/paseo-context-dashboard",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "marsxxl",
+  "submittedAt": "2026-12-21T06:28:18Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/marsxxl/paseo-plugins.git",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f",
+    "pluginPath": "paseo-context-dashboard"
+  },
+  "repository": {
+    "url": "https://github.com/marsxxl/paseo-plugins",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f"
+  },
+  "reviewedAt": "2026-12-23T03:38:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Usage history",
+        "summary": "Reads local provider session logs to calculate usage and exports receipts on request."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Context management",
+        "summary": "Sends the compact command to the selected agent on request."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Usage history",
+        "summary": "Reads local provider session logs to calculate usage and exports receipts on request."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Context management",
+        "summary": "Sends the compact command to the selected agent on request."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Clipboard export",
+        "summary": "Can use AppleScript on the Mac host to copy a receipt image."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6644",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "Compaction uses the selected agent handle."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:32Z"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "dkribeiro/staff-level-paseo",
+  "submittedAt": "2026-12-28T20:08:03Z",
+  "submittedBy": "dkribeiro",
+  "categories": [
+    "orchestration",
+    "extras",
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/dkribeiro/staff-level-paseo.git",
+    "commit": "94d14d97a19b1bfb580d0c2695adbc5854a027d4"
+  },
+  "repository": {
+    "url": "https://github.com/dkribeiro/staff-level-paseo",
+    "commit": "94d14d97a19b1bfb580d0c2695adbc5854a027d4"
+  },
+  "publishedAt": "2026-12-28T22:02:48Z",
+  "reviewedAt": "2026-12-29T22:02:46Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7983",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses a shrinkwrap with npm registry integrity hashes and disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent automation",
+        "summary": "Sets agent instructions and can transfer sessions between providers."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local files",
+        "summary": "Reads provider histories, stores usage locally and can update skills and instructions."
+      },
+      {
+        "id": "cap.network",
+        "label": "Pricing",
+        "summary": "Fetches model prices from LiteLLM on GitHub."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git and offers Superpowers installation during setup."
+      },
+      {
+        "id": "cap.mcp",
+        "label": "Agent tools",
+        "summary": "Serves authenticated agent tools on loopback."
+      },
+      {
+        "id": "cap.staff-level-paseo",
+        "label": "Local tools",
+        "summary": "Runs an authenticated loopback tools server that can select a free port when the default is busy."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "mnpfleet/following",
+  "submittedAt": "2026-12-27T08:02:02Z",
+  "submittedBy": "MNPfleet",
+  "publishedAt": "2026-12-27T08:02:02Z",
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "extras"
+  ],
+  "repository": {
+    "url": "https://github.com/MNPfleet/paseo-following",
+    "commit": "58f82f6d574be751e6c9d79be1146ec41f056a8a"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/MNPfleet/paseo-following.git",
+    "commit": "58f82f6d574be751e6c9d79be1146ec41f056a8a"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and plugin entry points."
+      },
+      {
+        "id": "installation",
+        "summary": "No build or dependency installation is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Agent messages",
+        "summary": "Reads followed timelines and queues messages for agents you select."
+      },
+      {
+        "id": "cap.files",
+        "label": "Routing history",
+        "summary": "Stores routed message text and delivery details in a local plugin log."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local speech",
+        "summary": "Runs Piper with installed voices to read replies aloud on request."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7535"
+  },
+  "reviewedAt": "2026-12-27T08:02:02Z"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "marsxxl/paseo-share-image",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "marsxxl",
+  "submittedAt": "2026-12-21T06:29:22Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/marsxxl/paseo-plugins.git",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f",
+    "pluginPath": "paseo-share-image"
+  },
+  "repository": {
+    "url": "https://github.com/marsxxl/paseo-plugins",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f"
+  },
+  "reviewedAt": "2026-12-23T03:38:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local export",
+        "summary": "Starts an installed Chromium browser to render cards and uses system clipboard tools."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Conversation exports",
+        "summary": "Reads selected messages and writes image or Markdown exports locally."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local export",
+        "summary": "Starts an installed Chromium browser to render cards and uses system clipboard tools."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Conversation exports",
+        "summary": "Reads selected messages and writes image or Markdown exports locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6650",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The lockfile pins marked 15.0.12 from npm with SHA-512 integrity and installation disables scripts."
+      },
+      {
+        "id": "behavior",
+        "summary": "The export template restricts content with a default-deny policy."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:32Z"
+}

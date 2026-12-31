@@ -1,0 +1,55 @@
+{
+  "id": "bizneskind-droid/chat-files",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/bizneskind-droid/paseo-chat-files.git",
+    "commit": "89a1174dc78f3119f27a12c07c4f7d4e7e5606fc",
+    "tag": "v1.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/bizneskind-droid/paseo-chat-files",
+    "commit": "89a1174dc78f3119f27a12c07c4f7d4e7e5606fc"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "bizneskind-droid",
+  "submittedAt": "2026-12-23T23:55:43Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.filesystem",
+        "label": "Host files",
+        "summary": "Reads selected workspace files and optionally files outside the workspace."
+      },
+      {
+        "id": "cap.network",
+        "label": "Downloads",
+        "summary": "Serves files through Paseo RPC or expiring HTTP links."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7023",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation is required."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-24T00:06:18Z",
+  "reviewedAt": "2026-12-24T00:06:18Z"
+}

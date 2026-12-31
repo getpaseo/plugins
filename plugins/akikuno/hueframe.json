@@ -1,0 +1,49 @@
+{
+  "id": "akikuno/hueframe",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-hueframe",
+    "version": "0.4.1",
+    "resolved": "https://registry.npmjs.org/paseo-hueframe/-/paseo-hueframe-0.4.1.tgz",
+    "integrity": "sha512-EU/KiK++WG8oEKoQWZuP+5lQKnEoKUdnUZFWpuF7CpjVRMKGivGu6FBOkBWKYFwQ6MaEA6vDSbUq8KPYSESw7Q=="
+  },
+  "repository": {
+    "url": "https://github.com/akikuno/paseo-hueframe",
+    "commit": "fe320515b3e6aa5fedd6e5016ba5cc1be62d7a66"
+  },
+  "categories": [
+    "themes",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-23T02:53:28Z",
+  "submittedBy": "akikuno",
+  "publishedAt": "2026-12-23T02:53:28Z",
+  "reviewedAt": "2026-12-26T14:04:00Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7416",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm tarball against its pinned SHA-512 digest."
+      },
+      {
+        "id": "changes",
+        "summary": "The update changes listing images and leaves the workspace color code intact."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Window colors",
+        "summary": "Shares workspace colors through host settings and caches them in each browser."
+      }
+    ]
+  }
+}

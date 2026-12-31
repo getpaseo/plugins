@@ -1,0 +1,58 @@
+{
+  "id": "marsxxl/paseo-work-progress",
+  "categories": [
+    "orchestration",
+    "extras",
+    "utils"
+  ],
+  "submittedBy": "marsxxl",
+  "submittedAt": "2026-12-21T06:29:59Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/marsxxl/paseo-plugins.git",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f",
+    "pluginPath": "paseo-work-progress"
+  },
+  "repository": {
+    "url": "https://github.com/marsxxl/paseo-plugins",
+    "commit": "a098c3ed93e8222da74f1151ac3a9296c970047f"
+  },
+  "reviewedAt": "2026-12-23T03:38:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Conversation progress",
+        "summary": "Reads timeline events and recent history to display plan steps and progress."
+      },
+      {
+        "id": "cap.timeline",
+        "label": "Conversation progress",
+        "summary": "Reads timeline events and recent history to display plan steps and progress."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6652",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The progress store uses the active agent timeline."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:32Z"
+}

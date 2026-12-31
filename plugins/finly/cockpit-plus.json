@@ -1,0 +1,50 @@
+{
+  "id": "finly/cockpit-plus",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/finly/paseo-cockpit-plus.git",
+    "commit": "a890cca351a690e7f62503326accc00fa29632ba",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/finly/paseo-cockpit-plus",
+    "commit": "a890cca351a690e7f62503326accc00fa29632ba"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-29T19:26:00Z",
+  "submittedBy": "finly",
+  "publishedAt": "2026-12-29T20:03:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is requested."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.cockpit-plus",
+        "label": "GitHub administration",
+        "summary": "Uses authenticated gh and git to manage repositories, deployments and access, uploads pasted images and stores wiki and artifact files locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7958"
+  },
+  "reviewedAt": "2026-12-29T20:03:06Z"
+}

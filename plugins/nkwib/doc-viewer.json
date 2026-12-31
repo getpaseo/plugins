@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/nkwib/paseo-doc-viewer.git",
-    "commit": "0f39c81883aef30711e0c5bce4fb2d41a544de0d",
-    "tag": "v0.7.0"
+    "commit": "ef535f7ec6d5ec4921eb85706462223cf5ffb36e",
+    "tag": "v0.8.1"
   },
   "repository": {
-    "url": "https://github.com/nkwib/paseo-doc-viewer"
+    "url": "https://github.com/nkwib/paseo-doc-viewer",
+    "commit": "ef535f7ec6d5ec4921eb85706462223cf5ffb36e"
   },
   "categories": [
     "workspaces",
@@ -17,5 +18,34 @@
   "submittedAt": "2026-10-16T11:52:38Z",
   "submittedBy": "nkwib",
   "publishedAt": "2026-10-16T12:04:40Z",
-  "reviewedAt": "2026-10-30T16:02:15Z"
+  "reviewedAt": "2026-12-23T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6953",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Workspace documents",
+        "summary": "Reads workspace files for previews and lets users send annotated pages and slides to agents."
+      }
+    ]
+  }
 }

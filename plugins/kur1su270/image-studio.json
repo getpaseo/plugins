@@ -1,0 +1,49 @@
+{
+  "id": "kur1su270/image-studio",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "kur1su270",
+  "submittedAt": "2026-12-21T16:17:58Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kur1su270/paseo-image-studio.git",
+    "commit": "0d790b65de1740ace62466dc1c619ec22a0ed57d"
+  },
+  "repository": {
+    "url": "https://github.com/kur1su270/paseo-image-studio",
+    "commit": "0d790b65de1740ace62466dc1c619ec22a0ed57d"
+  },
+  "reviewedAt": "2026-12-23T04:04:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6720",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses a locked npm tree with integrity hashes and disables lifecycle scripts."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.image",
+        "label": "Image services",
+        "summary": "Sends prompts and reference images to the selected image service.",
+        "details": "The server reads configured Codex or custom credentials, stores local keys with mode 0600 and limits local references to workspace or attachment paths."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T04:04:08Z"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "terrorboy/scratchpad",
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-23T00:54:24Z",
+  "submittedBy": "Terrorboy",
+  "publishedAt": "2026-12-23T04:52:29Z",
+  "artifact": {
+    "remote": "https://github.com/Terrorboy/paseo_scratchpad.git",
+    "kind": "git",
+    "commit": "cc341d1c89bb4cfab778c65e4159e051f90e1bc0"
+  },
+  "repository": {
+    "url": "https://github.com/Terrorboy/paseo_scratchpad",
+    "commit": "cc341d1c89bb4cfab778c65e4159e051f90e1bc0"
+  },
+  "reviewedAt": "2026-12-29T12:03:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7878",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No manifest install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.local-notes",
+        "label": "Local notes",
+        "summary": "Keeps drafts in plugin storage and saves new files inside the selected workspace on request."
+      }
+    ]
+  }
+}

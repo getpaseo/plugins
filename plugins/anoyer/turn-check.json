@@ -1,0 +1,48 @@
+{
+  "id": "anoyer/turn-check",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "Anoyer",
+  "submittedAt": "2026-12-23T13:46:55Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Anoyer/paseo-turn-check.git",
+    "commit": "e50cc105505538888521a6785a4933f5e6296efa"
+  },
+  "repository": {
+    "url": "https://github.com/Anoyer/paseo-turn-check",
+    "commit": "e50cc105505538888521a6785a4933f5e6296efa"
+  },
+  "reviewedAt": "2026-12-23T16:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6948",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Reviewed readable source for the plugin behavior."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.models",
+        "label": "Model access",
+        "summary": "Sends recent conversation context to the selected provider and can follow up under user rules."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T16:03:11Z"
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/fidelix/paseo-plugins.git",
-    "commit": "7757664e7209a7d118baef967c5f70edf7e3d408",
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0",
     "pluginPath": "plugins/fdx-sidebar"
   },
   "repository": {
     "url": "https://github.com/fidelix/paseo-plugins",
-    "commit": "7757664e7209a7d118baef967c5f70edf7e3d408"
+    "commit": "625c3cb85d12ce87755f58e83d9e56dab13049e0"
   },
   "categories": [
     "orchestration",
@@ -18,35 +18,30 @@
   "submittedAt": "2026-12-08T16:12:00Z",
   "submittedBy": "fidelix",
   "publishedAt": "2026-12-14T10:02:35Z",
-  "reviewedAt": "2026-12-18T04:05:40Z",
+  "reviewedAt": "2026-12-28T20:03:48Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6228",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7762",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "legacy-copy",
-        "summary": "The server entry copies settings files from the author's earlier better-sidebar plugin once on first start, and the overview does not mention it."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The listing pins the reviewed Git tree at 7757664e72."
+        "summary": "Verified the Git commit and plugin entry points."
       },
       {
         "id": "dependencies",
-        "summary": "Only development dependencies changed and no install step is needed."
+        "summary": "No dependency installation or build is required."
       },
       {
-        "id": "changes",
-        "summary": "Worktree grouping, domain controls and pending decision indicators use existing Paseo data."
+        "id": "update",
+        "summary": "The sidebar footer reads agent status across connected hosts to list agents waiting for input."
       }
     ],
     "capabilities": [
@@ -73,6 +68,11 @@
         "label": "Opens links",
         "summary": "Opens pull request links in the browser when the user selects them.",
         "details": "client/web.ts uses window.open with noopener or Linking.openURL."
+      },
+      {
+        "id": "cap.workspace-organization",
+        "label": "Workspace organization",
+        "summary": "Lets users reorder workspace rows and archive selected workspaces."
       }
     ]
   }

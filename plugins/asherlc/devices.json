@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asherlc/paseo-plugins.git",
-    "commit": "5212e96d5c1fa258ab87715754332a25b9554feb",
+    "commit": "4536112f9c014e9094db0a2e4318f93cfa77fc01",
     "pluginPath": "plugins/devices"
   },
   "repository": {
     "url": "https://github.com/Asherlc/paseo-plugins",
-    "commit": "5212e96d5c1fa258ab87715754332a25b9554feb"
+    "commit": "4536112f9c014e9094db0a2e4318f93cfa77fc01"
   },
   "categories": [
     "workspaces",
@@ -17,5 +17,39 @@
   "submittedAt": "2026-11-20T10:12:35Z",
   "submittedBy": "Asherlc",
   "publishedAt": "2026-11-20T10:12:35Z",
-  "reviewedAt": "2026-11-20T10:12:35Z"
+  "reviewedAt": "2026-12-23T18:03:42Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Device controls",
+        "summary": "Runs local simulator and Android tools and can build SwiftUI previews."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent access",
+        "summary": "Sends annotated screenshots to selected workspace agents and allows device helpers after tool opt-in."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6971",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Uses a locked npm tree with lifecycle scripts disabled."
+      }
+    ]
+  }
 }

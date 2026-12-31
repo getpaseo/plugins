@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/AngleNaris/paseo-fanframe.git",
-    "commit": "19f677281bbfd7193f92436b18c62c098723d8e0",
-    "tag": "v0.3.7"
+    "commit": "a3976eb0da0a67aa0cde03bc84d6daae8867ef36",
+    "tag": "v0.4.2"
   },
   "repository": {
     "url": "https://github.com/AngleNaris/paseo-fanframe",
-    "commit": "19f677281bbfd7193f92436b18c62c098723d8e0"
+    "commit": "a3976eb0da0a67aa0cde03bc84d6daae8867ef36"
   },
   "categories": [
     "themes",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-25T02:25:51Z",
   "submittedBy": "AngleNaris",
   "publishedAt": "2026-11-25T02:25:51Z",
-  "reviewedAt": "2026-12-15T04:02:56Z",
+  "reviewedAt": "2026-12-24T04:02:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5648",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7066",
     "platforms": [
       "desktop",
       "web",
@@ -33,20 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.3.7 resolves to pinned commit 19f6772, a direct child of the previous pin 1c50a62."
+        "summary": "Verified the pinned Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency changes; only the version string changed in package.json and the lockfile."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; no bundled or obfuscated code."
-      },
-      {
-        "id": "changes",
-        "summary": "Sidebar hotfix: handles waiting and unrecognized workspace states in the status-by-project view; adds a test file.",
-        "details": "Diff is limited to client/sidebar-status-projects.tsx, tests/sidebar-status.test.mjs and version strings; no network, process, or filesystem calls added."
+        "summary": "No dependency installation is required."
       }
     ],
     "capabilities": [
@@ -59,8 +50,19 @@
       {
         "id": "cap.filesystem",
         "label": "Local files",
-        "summary": "Reads files inside the workspace to show media and stores transferred files under the Paseo home directory.",
+        "summary": "Reads permitted media and saves transfers and sent images on the host.",
         "details": "server/cross-file.ts, server/cross-image.ts and index.server.ts read and write under PASEO_HOME or the workspace."
+      },
+      {
+        "id": "cap.attachments",
+        "label": "Agent attachments",
+        "summary": "Sends selected attachments to the agent provider.",
+        "details": "server/native-images.ts stages image copies in private upload directories on compatible hosts."
+      },
+      {
+        "id": "cap.charts",
+        "label": "Interactive charts",
+        "summary": "Runs generated chart scripts in a sandboxed frame."
       }
     ]
   }

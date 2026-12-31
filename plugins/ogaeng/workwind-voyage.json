@@ -1,0 +1,49 @@
+{
+  "id": "ogaeng/workwind-voyage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ogaeng/workwind-voyage.git",
+    "commit": "e40906a877d0ce8e17765242ff5e233a67e1e5bd"
+  },
+  "repository": {
+    "url": "https://github.com/ogaeng/workwind-voyage",
+    "commit": "e40906a877d0ce8e17765242ff5e233a67e1e5bd"
+  },
+  "submittedAt": "2026-12-30T20:02:38Z",
+  "submittedBy": "ogaeng",
+  "publishedAt": "2026-12-30T20:02:38Z",
+  "categories": [
+    "extras",
+    "sidebar"
+  ],
+  "reviewedAt": "2026-12-30T20:02:38Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8203",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is declared."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.activity",
+        "label": "Shared voyage",
+        "summary": "Uses agent activity and saves task titles, identifiers and game progress on the daemon."
+      }
+    ]
+  }
+}

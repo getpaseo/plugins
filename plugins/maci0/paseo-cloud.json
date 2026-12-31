@@ -1,0 +1,55 @@
+{
+  "id": "maci0/paseo-cloud",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/maci0/paseo-cloud.git",
+    "commit": "a29024bf2c782a81d01c4c33d3b7fd89af6c00d5"
+  },
+  "repository": {
+    "url": "https://github.com/maci0/paseo-cloud",
+    "commit": "a29024bf2c782a81d01c4c33d3b7fd89af6c00d5"
+  },
+  "categories": [
+    "providers"
+  ],
+  "submittedBy": "maci0",
+  "submittedAt": "2026-12-28T12:34:50Z",
+  "publishedAt": "2026-12-28T14:02:49Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Cloud providers",
+        "summary": "Runs authenticated vendor CLIs to send prompts and repository context to cloud agents.",
+        "details": "server/process.ts starts local commands with argument arrays on Linux or macOS."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local account and session data",
+        "summary": "Reads optional Paseo Subscriptions account settings and saves recent conversation data locally.",
+        "details": "server/accounts.ts selects CLI login directories and server/records.ts writes session records."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7710"
+  },
+  "reviewedAt": "2026-12-28T14:02:49Z"
+}

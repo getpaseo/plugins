@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/js2me/paseo-pulse.git",
-    "commit": "f122c8618c8a22c8978a00f89e7ebc2e6ab6a27b"
+    "commit": "2f68f0aaa7dcf94f97d3e4e4ea56a4ac8ab7e320"
   },
   "repository": {
     "url": "https://github.com/js2me/paseo-pulse",
-    "commit": "f122c8618c8a22c8978a00f89e7ebc2e6ab6a27b"
+    "commit": "2f68f0aaa7dcf94f97d3e4e4ea56a4ac8ab7e320"
   },
   "categories": [
     "workspaces",
@@ -17,5 +17,34 @@
   "submittedAt": "2026-11-11T21:19:58Z",
   "submittedBy": "js2me",
   "publishedAt": "2026-11-11T21:30:41Z",
-  "reviewedAt": "2026-11-20T14:24:37Z"
+  "reviewedAt": "2026-12-24T12:07:12Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Session status",
+        "summary": "Reads session status, reply previews and project icons to group sessions and show attention badges."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7141",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "Requires no dependency installation or build."
+      }
+    ]
+  }
 }

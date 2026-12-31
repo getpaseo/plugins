@@ -1,0 +1,68 @@
+{
+  "id": "n0ctx/claude-quota",
+  "submittedBy": "n0ctx",
+  "submittedAt": "2026-12-25T15:16:28Z",
+  "categories": [
+    "providers",
+    "sidebar"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/n0ctx/paseo-claude-quota.git",
+    "commit": "32d9fc222c557b3f41d24547ada1c427d0e84558",
+    "tag": "v0.0.6"
+  },
+  "repository": {
+    "url": "https://github.com/n0ctx/paseo-claude-quota",
+    "commit": "32d9fc222c557b3f41d24547ada1c427d0e84558"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8131",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No install or build commands."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.accounts",
+        "label": "Account data",
+        "summary": "Reads account and provider settings and combines saved quota readings for matching accounts across hosts in the connected app."
+      },
+      {
+        "id": "cap.codex",
+        "label": "Codex history",
+        "summary": "Reads local Codex session files for quota information, including sessions outside Paseo."
+      },
+      {
+        "id": "cap.pi",
+        "label": "Pi sessions",
+        "summary": "Loads an extension into interactive Pi sessions to record rate limits from provider responses."
+      },
+      {
+        "id": "cap.alerts",
+        "label": "Usage alerts",
+        "summary": "Stores alert state locally and notifies you when usage crosses configured thresholds."
+      },
+      {
+        "id": "cap.claude",
+        "label": "Claude quota events",
+        "summary": "Reads Claude session output through a local relay and can add collectors to terminal sessions when enabled."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-25T16:03:43Z",
+  "reviewedAt": "2026-12-30T12:04:12Z"
+}

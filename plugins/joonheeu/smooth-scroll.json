@@ -1,0 +1,56 @@
+{
+  "id": "joonheeu/smooth-scroll",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "joonheeu",
+  "submittedAt": "2026-12-21T06:05:37Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/joonheeu/paseo-plugin-collection.git",
+    "commit": "e621ca1256cdf6a3f8f565eb97573e900778322e",
+    "pluginPath": "smooth-scroll"
+  },
+  "repository": {
+    "url": "https://github.com/joonheeu/paseo-plugin-collection",
+    "commit": "e621ca1256cdf6a3f8f565eb97573e900778322e"
+  },
+  "reviewedAt": "2026-12-23T03:38:31Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Chat scrolling",
+        "summary": "Observes chat scrolling to animate automatic updates while preserving manual scroll position."
+      },
+      {
+        "id": "cap.timeline",
+        "label": "Chat scrolling",
+        "summary": "Observes chat scrolling to animate automatic updates while preserving manual scroll position."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6632",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The scroll handler runs locally without a background service."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:31Z"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "joonheeu/auto-title",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "joonheeu",
+  "submittedAt": "2026-12-21T06:31:43Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/joonheeu/paseo-plugin-collection.git",
+    "commit": "387c763bb67ca3c69225b3bf02c86988d49a79e0",
+    "pluginPath": "auto-title"
+  },
+  "repository": {
+    "url": "https://github.com/joonheeu/paseo-plugin-collection",
+    "commit": "387c763bb67ca3c69225b3bf02c86988d49a79e0"
+  },
+  "reviewedAt": "2026-12-23T03:38:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Claude naming",
+        "summary": "Sends conversation excerpts to a Claude helper even for other providers when automatic naming runs or you request a title."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Tab names",
+        "summary": "Can run the Paseo CLI to rename tabs and stores previous names in agent metadata."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Claude naming",
+        "summary": "Sends conversation excerpts to a Claude helper even for other providers when automatic naming runs or you request a title."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Tab names",
+        "summary": "Can run the Paseo CLI to rename tabs and stores previous names in agent metadata."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6657",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git tree includes the manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build command is required."
+      },
+      {
+        "id": "behavior",
+        "summary": "The naming helper denies unmatched tool requests."
+      }
+    ]
+  },
+  "publishedAt": "2026-12-23T03:38:32Z"
+}

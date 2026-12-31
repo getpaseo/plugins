@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-ledger",
-    "version": "0.11.1",
-    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.11.1.tgz",
-    "integrity": "sha512-XMYe6EpLceDRtMmQQHW0XnkgFBbOIeKtm4o8KUNupls2WBDMWuocjeQxfKrPn4DS7DYn4sr6ujRotbaW+iVChw=="
+    "version": "0.12.0",
+    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.12.0.tgz",
+    "integrity": "sha512-tAMsMGy/PhDEaCy4r/48FLaYHo27BGevNbYVuqoE7rf4hBVn3P3rzr33SmazBKVIyQ6TYQNHG9yJTWcuRHzXZw=="
   },
   "repository": {
     "url": "https://github.com/stv1024/token-ledger",
-    "commit": "e898cc4f7158e97e8ea7449c3530c8c7d388df68"
+    "commit": "ce968d2a09bd1d1e5b31a6fe192949c46e4a07d3"
   },
   "categories": [
     "sidebar"
@@ -17,26 +17,35 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stv1024",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-09T19:08:14Z",
+  "reviewedAt": "2026-12-24T14:04:04.510Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5143",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7156",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Old and new npm releases match their pinned SHA-512 integrity."
+        "summary": "Both npm tarballs matched their pinned SHA-512 digests."
       },
       {
         "id": "changes",
-        "summary": "0.11.1 changes how the ledger panel is opened (workspace layout API with a fallback); no network, execution or dependency changes."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected."
+        "summary": "The ledger indexes local usage records and stages history updates before renaming the new directory."
       }
     ],
-    "capabilities": []
+    "capabilities": [
+      {
+        "id": "cap.usage",
+        "label": "Usage ledger",
+        "summary": "Stores turn usage locally and requests public model prices from OpenRouter.",
+        "details": "server/pricing.ts fetches the models endpoint and handles Cursor pricing."
+      }
+    ]
   }
 }

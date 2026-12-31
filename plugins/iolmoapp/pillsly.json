@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/pillsly.git",
-    "commit": "d659abb407134d552223f566b6bc86b5c342f2fd"
+    "commit": "b17289a17471d0b6f7a64df765b408862a43c783",
+    "tag": "v1.2.5"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/pillsly",
-    "commit": "d659abb407134d552223f566b6bc86b5c342f2fd"
+    "commit": "b17289a17471d0b6f7a64df765b408862a43c783"
   },
   "categories": [
     "utils",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-17T16:23:25Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-17T20:02:28Z",
-  "reviewedAt": "2026-12-17T20:02:28Z",
+  "reviewedAt": "2026-12-24T18:03:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6207",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7172",
     "platforms": [
       "desktop",
       "web",

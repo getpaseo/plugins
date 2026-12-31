@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Areb-AL/paseo-app-wallpaper.git",
-    "commit": "d7a8ff94f4ee6e9e78546f6f414c19c7271f719b",
-    "tag": "v0.2.1"
+    "commit": "d70ffc05f8b0265d857c88dc3d03ccf8cb6edb18",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/Areb-AL/paseo-app-wallpaper",
-    "commit": "d7a8ff94f4ee6e9e78546f6f414c19c7271f719b"
+    "commit": "d70ffc05f8b0265d857c88dc3d03ccf8cb6edb18"
   },
   "categories": [
     "themes"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-06T20:39:12Z",
   "submittedBy": "Areb-AL",
   "publishedAt": "2026-11-06T21:01:05Z",
-  "reviewedAt": "2026-12-04T12:20:00Z",
+  "reviewedAt": "2026-12-24T12:03:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4427",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7132",
     "platforms": [
       "desktop",
       "web"
@@ -29,23 +29,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit d7a8ff9 is the commit of annotated tag v0.2.1 and the head of the source repository's default branch."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
-        "id": "changes",
-        "summary": "v0.2.1 changes only the client wallpaper code so a single copy of the plugin per window shows the wallpaper, plus the version number."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No install or build step; package.json has only development dependencies."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source with no bundled, minified or generated code."
-      },
-      {
-        "id": "network",
-        "summary": "The plugin makes no network requests and has no eval or dynamic code loading."
+        "id": "installation",
+        "summary": "Requires no dependency installation or build."
       }
     ],
     "capabilities": [
@@ -60,6 +48,11 @@
         "label": "Interface styling",
         "summary": "Adds a style sheet and attributes to the Paseo desktop and web interface to show the wallpaper and its readability layers.",
         "details": "client/web.ts measures the sidebar, right panel and composer and sets CSS variables and data attributes on the page; it relies on internal interface markers."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Media previews",
+        "summary": "Runs local sips or ffmpeg to generate previews and caches resized wallpaper images."
       }
     ]
   }

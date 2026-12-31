@@ -1,0 +1,50 @@
+{
+  "id": "lawzava/linear-link",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lawzava/paseo-plugins.git",
+    "commit": "b242ba37cbb17b0d94a032355829009262855f23",
+    "pluginPath": "plugins/linear-link"
+  },
+  "repository": {
+    "url": "https://github.com/lawzava/paseo-plugins",
+    "commit": "b242ba37cbb17b0d94a032355829009262855f23"
+  },
+  "categories": [
+    "git",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-29T19:45:50Z",
+  "submittedBy": "lawzava",
+  "publishedAt": "2026-12-29T20:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is requested."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.linear-link",
+        "label": "Issue links",
+        "summary": "Reads branches and PR titles and opens matching issues on Linear when clicked."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7968"
+  },
+  "reviewedAt": "2026-12-29T20:03:11Z"
+}

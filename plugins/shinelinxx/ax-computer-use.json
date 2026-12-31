@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/shinelinxx/paseo-ax-computer-use.git",
-    "commit": "fea140a15ec805717f2a7c217269d0d1f7a2a368"
+    "commit": "4d1dd955cbe50fd28b4fd845a4282c108be55745"
   },
   "repository": {
     "url": "https://github.com/shinelinxx/paseo-ax-computer-use",
-    "commit": "fea140a15ec805717f2a7c217269d0d1f7a2a368"
+    "commit": "4d1dd955cbe50fd28b4fd845a4282c108be55745"
   },
   "categories": [
     "extras",
@@ -16,31 +16,23 @@
   "submittedAt": "2026-12-09T17:18:22Z",
   "submittedBy": "shinelinxx",
   "publishedAt": "2026-12-14T14:01:46Z",
-  "reviewedAt": "2026-12-17T10:01:51Z",
+  "reviewedAt": "2026-12-30T02:02:51Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6127",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8013",
     "platforms": [
       "desktop"
     ],
     "notes": [],
     "passed": [
       {
-        "id": "commit",
-        "summary": "Pinned commit exists and matches the reviewed tree."
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected; TypeScript, MJS and Swift sources are readable."
-      },
-      {
-        "id": "lockfile",
-        "summary": "package-lock.json fixes dependencies; all resolved sources are registry.npmjs.org."
-      },
-      {
-        "id": "network",
-        "summary": "No network requests in plugin code."
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
       }
     ],
     "capabilities": [
@@ -55,6 +47,16 @@
         "label": "Screen and input control",
         "summary": "Captures window screenshots and sends clicks and keystrokes to other macOS apps.",
         "details": "ScreenCaptureKit and CGEvent.postToPid in native/ax-helper.swift; terminals, password managers and auth agents are blocked."
+      },
+      {
+        "id": "cap.ocr",
+        "label": "Screen recognition",
+        "summary": "Uses a resident local Swift process for OCR and sequences of accessibility actions."
+      },
+      {
+        "id": "cap.recipes",
+        "label": "Local recipes",
+        "summary": "Saves action sequences in the local user cache for later replay."
       }
     ]
   }

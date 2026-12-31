@@ -164,6 +164,12 @@ Decide whether they show the plugin clearly and are suitable for its page; routi
 selection and presentation judgments belong to the reviewer. Improving an already adequate
 image is advice for a later release, not a reason to hold this one.
 
+Check the actual images, not just file metadata or the first thumbnail. Every icon and
+screenshot must accurately represent this plugin and its own features. Images that show
+the wrong plugin, copy another listed plugin's icon or promo graphics (including in a
+fork), or are broken, blank, or misleading are blockers — not adequate images to defer
+to a later release.
+
 Registry media entries follow the metadata format: HTTPS image URLs with png, jpg, jpeg,
 webp or gif extensions, or mp4/webm video URLs, case-insensitively. They must resolve with
 the corresponding image or video content type. SVG is not accepted. The first image is

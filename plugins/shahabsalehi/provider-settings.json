@@ -1,0 +1,63 @@
+{
+  "id": "shahabsalehi/provider-settings",
+  "submittedBy": "shahabsalehi",
+  "submittedAt": "2026-12-26T14:49:50Z",
+  "categories": [
+    "providers"
+  ],
+  "publishedAt": "2026-12-26T16:04:31Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/shahabsalehi/paseo-runtime-provider-settings.git",
+    "commit": "b853bf47567879892b34459e69591e77ad79af31"
+  },
+  "repository": {
+    "url": "https://github.com/shahabsalehi/paseo-runtime-provider-settings",
+    "commit": "b853bf47567879892b34459e69591e77ad79af31"
+  },
+  "reviewedAt": "2026-12-29T02:04:07Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and compared its plugin tree with the previous version."
+      },
+      {
+        "id": "changes",
+        "summary": "The workspace settings guide adds a local image without changing configuration access."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Runtime settings",
+        "summary": "Reads and backs up runtime configuration before saving edits, and displays stored credentials in raw mode."
+      },
+      {
+        "id": "cap.network",
+        "label": "Schema updates",
+        "summary": "Downloads public configuration schemas without sending your settings."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Checks runtime versions and queries OMP defaults in a temporary directory."
+      },
+      {
+        "id": "cap.runtime-customizations",
+        "label": "Runtime customizations",
+        "summary": "Customization edits use the local file preview and save workflow."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7800"
+  }
+}

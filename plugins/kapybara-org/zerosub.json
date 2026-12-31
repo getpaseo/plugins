@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.41.0",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.41.0.tgz",
-    "integrity": "sha512-9OuozJ5uFpKDNbxKbg15w/pE48froORK69jaC96IbpI81WpL4LZx/nBmjd3J6kt9rGBZdWCjSS9z/IM5DDzE7g=="
+    "version": "1.48.4",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.48.4.tgz",
+    "integrity": "sha512-4OwPJxtorVoB17rXoij1oDhMHF21iM2jZM7RLarDQIrkLYgtU++8kjCHvDsYcNM14oS6P47+oWRbi6UaTQucbg=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-18T04:04:32Z",
+  "reviewedAt": "2026-12-30T00:02:53Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6224",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7990",
     "platforms": [
       "desktop",
       "web",
@@ -38,15 +38,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both tarballs match the pinned SHA-512 hashes and npm metadata."
-      },
-      {
-        "id": "dependencies",
-        "summary": "The package has no runtime dependencies or installation hooks."
+        "summary": "Verified both published npm archives against their pinned SHA-512 hashes."
       },
       {
         "id": "changes",
-        "summary": "Optional Linux routing keeps a separate Claude sign-in for each account and provider configuration folder."
+        "summary": "Account changes check caller access before reopening agents."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation or build commands are declared."
       }
     ],
     "capabilities": [
@@ -70,6 +70,21 @@
         "id": "cap.network",
         "label": "Provider requests",
         "summary": "Checks usage and account information through provider APIs and configured proxies."
+      },
+      {
+        "id": "cap.gateway",
+        "label": "Gateway credentials",
+        "summary": "Supports OpenAI API keys and routes Antigravity requests with credentials to the gateway the user selects."
+      },
+      {
+        "id": "cap.continuation",
+        "label": "Automatic follow-ups",
+        "summary": "With automatic switching and continuation enabled, an optional setting sends a follow-up when subscription capacity returns."
+      },
+      {
+        "id": "cap.quota-checks",
+        "label": "Quota checks",
+        "summary": "Blocks new prompts at configured account limits on hosts that support pre-send hooks."
       }
     ]
   }

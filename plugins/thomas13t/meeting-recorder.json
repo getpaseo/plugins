@@ -1,0 +1,83 @@
+{
+  "id": "thomas13t/meeting-recorder",
+  "artifact": {
+    "remote": "https://github.com/Thomas13t/paseo-plugin-meeting-recorder.git",
+    "kind": "git",
+    "commit": "5bd857f9add1ae3807b657596cd605d906ed8b3a",
+    "tag": "v1.5.0"
+  },
+  "repository": {
+    "url": "https://github.com/Thomas13t/paseo-plugin-meeting-recorder",
+    "commit": "5bd857f9add1ae3807b657596cd605d906ed8b3a"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2026-12-25T18:13:29Z",
+  "submittedBy": "Thomas13t",
+  "publishedAt": "2026-12-25T20:01:47Z",
+  "reviewedAt": "2026-12-29T16:02:03Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7917",
+    "platforms": [
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Compiles the audio helper locally with Swift."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Audio capture",
+        "summary": "Compiles and runs a helper on Apple Silicon Macs to record microphone and system audio with macOS permission."
+      },
+      {
+        "id": "cap.files",
+        "label": "Meeting records",
+        "summary": "Stores audio and transcripts in Paseo home and can export notes to a folder or Apple Notes."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Meeting search",
+        "summary": "Foreground agents can read transcripts across workspaces by default unless you restrict the tools to one workspace or disable access."
+      },
+      {
+        "id": "cap.network",
+        "label": "Summaries and exports",
+        "summary": "Sends transcripts to your chosen summary engine and meeting content to enabled destinations including Notion and webhooks."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Keychain",
+        "summary": "Stores and retrieves configured service credentials in the macOS Keychain."
+      },
+      {
+        "id": "cap.models",
+        "label": "Speech models",
+        "summary": "With your permission, downloads missing speech models from GitHub and verifies their checksums."
+      },
+      {
+        "id": "cap.signal",
+        "label": "Signal monitoring",
+        "summary": "Displays a warning when audio is missing during recording.",
+        "details": "native/audio-capture.swift tracks silence and displays a menu warning. The build compiles the bundled Swift helper with xcrun and signs it locally."
+      },
+      {
+        "id": "cap.workspace-creation",
+        "label": "Workspace creation",
+        "summary": "Creates a workspace folder under the meetings directory from the picker."
+      }
+    ]
+  }
+}

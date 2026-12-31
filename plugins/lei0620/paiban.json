@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@lei0620/paiban-paseo",
-    "version": "0.7.2",
-    "resolved": "https://registry.npmjs.org/@lei0620/paiban-paseo/-/paiban-paseo-0.7.2.tgz",
-    "integrity": "sha512-E/KyDW6TRT6/D2ItX8OdIeEjNIPVzHWDZT4BqbzY/0l9CvxqLgOaCNytk/IEQxdGCEV/VVyMtqI0Oph5H36GVA=="
+    "version": "0.7.3",
+    "resolved": "https://registry.npmjs.org/@lei0620/paiban-paseo/-/paiban-paseo-0.7.3.tgz",
+    "integrity": "sha512-hsOlaC4l7qFcKxol5dLTJXIT546qet+OelTrEMf5VHoY/JERX3REI/b5VCmL1BN3+EtSGkSWOoqpXMiFO0vSdw=="
   },
   "repository": {
     "url": "https://github.com/lei0620/paiban-task-paseo"
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-14T20:13:38Z",
   "submittedBy": "lei0620",
   "publishedAt": "2026-12-14T20:13:38Z",
-  "reviewedAt": "2026-12-14T20:13:38Z",
+  "reviewedAt": "2026-12-23T02:39:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5409",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6493",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches the pinned npm SHA-512 integrity hash and the version published by the submitter's npm account."
+        "summary": "Verified the npm tarball against the pinned SHA-512 digest."
       },
       {
-        "id": "install",
-        "summary": "The package has no install scripts or dependencies, and it ships bundled server and client code with no build step."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
       },
       {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected, the bundled code is unminified and readable."
+        "id": "scope",
+        "summary": "Lets you browse host folders and link a planning card to a workspace or request a new folder."
       }
     ],
     "capabilities": [
@@ -68,6 +68,11 @@
         "label": "Agent access",
         "summary": "Creates and prompts Paseo agents with card content and attachments for the chosen provider and model.",
         "details": "Execution lanes in index.server.ts use the Paseo agent API with the user's configured providers."
+      },
+      {
+        "id": "cap.project-folders",
+        "label": "Project folders",
+        "summary": "Lets you browse host folders and link a planning card to a workspace or request a new folder."
       }
     ]
   }

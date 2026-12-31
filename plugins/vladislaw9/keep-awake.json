@@ -1,0 +1,49 @@
+{
+  "id": "vladislaw9/keep-awake",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/VLADISLAW9/paseo-keep-awake.git",
+    "commit": "491b6102b1ce41b8499b5392ad25db974b4724eb"
+  },
+  "repository": {
+    "url": "https://github.com/VLADISLAW9/paseo-keep-awake",
+    "commit": "491b6102b1ce41b8499b5392ad25db974b4724eb"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2026-12-19T08:35:47Z",
+  "submittedBy": "VLADISLAW9",
+  "publishedAt": "2026-12-23T02:26:38Z",
+  "reviewedAt": "2026-12-23T02:27:50Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Sleep prevention",
+        "summary": "Runs the local Paseo CLI to check agent activity and uses caffeinate to prevent idle sleep while agents work."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6445",
+    "platforms": [
+      "desktop"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned Git commit matches the reviewed tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requires no dependency installation or build command."
+      },
+      {
+        "id": "scope",
+        "summary": "Runs the local Paseo CLI to check agent activity and uses caffeinate to prevent idle sleep while agents work."
+      }
+    ]
+  }
+}

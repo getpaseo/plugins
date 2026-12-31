@@ -1,0 +1,65 @@
+{
+  "id": "fiyen/dark-doc-editor",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/fiyen/paseo-dark-doc-editor.git",
+    "commit": "46a1711906a2f920a57f0b91005bb495111b0bf1",
+    "tag": "v2.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/fiyen/paseo-dark-doc-editor",
+    "commit": "46a1711906a2f920a57f0b91005bb495111b0bf1"
+  },
+  "submittedAt": "2026-12-24T01:41:47Z",
+  "submittedBy": "fiyen",
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Documents",
+        "summary": "Reads and edits workspace documents and stores local backups and review notes."
+      },
+      {
+        "id": "cap.network",
+        "label": "Document bridge",
+        "summary": "Listens on host network interfaces and uses session tokens to exchange documents with clients and ONLYOFFICE."
+      },
+      {
+        "id": "cap.commands",
+        "label": "Rendering and fonts",
+        "summary": "Runs local conversion tools and can refresh fonts through Docker or a configured privileged helper."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent collaboration",
+        "summary": "Shares selected document content, note attachments and requested file paths with the chosen agent."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8241",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "Label batches check the workspace and agent before accepting results."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-31T00:03:21Z",
+  "publishedAt": "2026-12-24T04:02:35Z"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "jie-lyu/paseo-theme-ayu",
+  "categories": [
+    "themes"
+  ],
+  "submittedAt": "2026-12-22T04:47:33Z",
+  "submittedBy": "jie-lyu",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jie-lyu/paseo-theme-ayu.git",
+    "commit": "3f04d6043128f1e0757149b3593b5602104a5866"
+  },
+  "repository": {
+    "url": "https://github.com/jie-lyu/paseo-theme-ayu",
+    "commit": "3f04d6043128f1e0757149b3593b5602104a5866"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.theme",
+        "label": "Theme",
+        "summary": "Registers a light color palette in the client."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6759",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit and plugin directory."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-23T04:08:25Z",
+  "publishedAt": "2026-12-23T04:08:25Z"
+}

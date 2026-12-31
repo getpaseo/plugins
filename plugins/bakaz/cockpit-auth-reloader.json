@@ -1,0 +1,20 @@
+{
+  "id": "bakaz/cockpit-auth-reloader",
+  "categories": [
+    "providers"
+  ],
+  "submittedBy": "bakaz",
+  "submittedAt": "2026-12-31T05:19:01Z",
+  "publishedAt": "2026-12-31T06:03:01Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/bakaz/paseo-cockpit-auth-reloader.git",
+    "commit": "071fcedf87ad7af757d64a5c8c854ff63b84a775",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/bakaz/paseo-cockpit-auth-reloader",
+    "commit": "071fcedf87ad7af757d64a5c8c854ff63b84a775"
+  },
+  "reviewedAt": "2026-12-31T06:03:01Z"
+}

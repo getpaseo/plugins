@@ -33,7 +33,7 @@
       {
         "id": "prerelease",
         "summary": "0.1.0-beta.10 is a beta. There is no stable version yet.",
-        "details": "Tested in a real Paseo with stand-ins for Cloudflare and the voice apps, and used with the real ChatGPT and Cloudflare. It was never tried with the real Claude app, and a Cloudflare account the user already had was tried with a stand-in only. Looking up the name of a new address was tried with stand-in name servers only."
+        "details": "Tested in a real Paseo with stand-ins for Cloudflare and the voice apps, and used with the real ChatGPT and Cloudflare. It was never tried with the real Claude app, and a Cloudflare account the user already had was tried with a stand-in only. Looking up the name of a new address was tried with stand-in name servers only. The new way of telling answers one at a time was tried in a real Paseo with a stand-in for the voice app, not yet with the real ChatGPT."
       },
       {
         "id": "orders-in-text",
@@ -70,7 +70,7 @@
       {
         "id": "cap.network",
         "label": "ChatGPT or Claude, through Cloudflare",
-        "summary": "Receives what the user says in the ChatGPT or Claude app and sends back the chosen chat's answers and, if the user switches that on, what all agents are doing and said last.",
+        "summary": "Receives what the user says in the ChatGPT or Claude app and sends back the chosen chat's answers, what it wrote so far while it works and, if the user switches that on, what all agents are doing and said last.",
         "details": "server/relay/line.ts keeps a WebSocket to the user's own relay; nothing listens on the computer. While a new address waits for its first answer, server/relay/names.ts asks the name servers of workers.dev whether they have its name, and cloudflare-dns.com by HTTPS where that gets no answer or keeps saying no. server/mcp.ts offers two tools, and two more that only read while \"All my agents\" is on. OpenAI or Anthropic gets this text, and whoever controls the Cloudflare account could read it and speak in the user's name. Projects can be left out."
       },
       {

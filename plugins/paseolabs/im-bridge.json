@@ -1,0 +1,77 @@
+{
+  "id": "paseolabs/im-bridge",
+  "submittedAt": "2026-12-31T10:03:35Z",
+  "submittedBy": "ldming",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/PaseoLabs/paseo-im-bridge.git",
+    "commit": "d1a5dc99eb6dbb6a7bd585e3c97828f23c328fd9",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/PaseoLabs/paseo-im-bridge",
+    "commit": "d1a5dc99eb6dbb6a7bd585e3c97828f23c328fd9"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/PaseoLabs/paseo-im-bridge/d1a5dc99eb6dbb6a7bd585e3c97828f23c328fd9/docs/images/connections-en.png"
+    ],
+    "translations": {
+      "zh-CN": {
+        "media": [
+          "https://raw.githubusercontent.com/PaseoLabs/paseo-im-bridge/d1a5dc99eb6dbb6a7bd585e3c97828f23c328fd9/docs/images/connections-zh.png"
+        ]
+      }
+    }
+  },
+  "reviewedAt": "2026-12-31T10:03:35Z",
+  "publishedAt": "2026-12-31T10:03:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8314",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the submitted Git tag and inspected the pinned tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses the committed npm lock with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Feishu messages",
+        "summary": "Receives Feishu messages and attachments and sends replies and progress to the originating chat."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent access",
+        "summary": "Allowed senders can use the configured session or start group tasks in the selected workspace."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Conversation storage",
+        "summary": "Stores messages and delivery state in SQLite and reads requested task files."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses gh for optional GitHub lookups and Python to read bounded task files."
+      }
+    ]
+  }
+}

@@ -21,7 +21,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8178",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8302",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the Git commit, manifest and both entry files."
       },
       {
         "id": "dependencies",
         "summary": "npm ci uses integrity-pinned packages from registry.npmjs.org with development dependencies omitted and lifecycle scripts disabled."
-      },
-      {
-        "id": "behavior",
-        "summary": "Activities reads paginated turn history and the composer changes handle pasted images in the rich text editor."
       }
     ],
     "capabilities": [

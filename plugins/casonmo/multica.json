@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-multica.git",
-    "commit": "15b1b75da02e9afaaca225667573cbf088b88cca"
+    "commit": "bc8e12c1412bae008b0b246ecd5afd2a047393de"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-multica",
-    "commit": "15b1b75da02e9afaaca225667573cbf088b88cca"
+    "commit": "bc8e12c1412bae008b0b246ecd5afd2a047393de"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-20T13:03:24Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-11-21T10:03:06Z",
-  "reviewedAt": "2026-12-24T08:03:27Z",
+  "reviewedAt": "2026-12-31T12:03:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8301",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8350",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and both entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "No dependency installation or build is requested."
+      },
+      {
+        "id": "changes",
+        "summary": "Matching Multica issue links open inside the plugin while other links retain external handling."
       }
     ],
     "capabilities": [
@@ -60,16 +64,16 @@
   },
   "listing": {
     "media": [
-      "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/en/overview.png",
-      "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/en/kanban.png",
-      "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/en/issue-detail.png"
+      "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/en/overview.png",
+      "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/en/kanban.png",
+      "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/en/issue-detail.png"
     ],
     "translations": {
       "zh-CN": {
         "media": [
-          "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/zh/overview.png",
-          "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/zh/kanban.png",
-          "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/zh/issue-detail.png"
+          "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/zh/overview.png",
+          "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/zh/kanban.png",
+          "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/zh/issue-detail.png"
         ]
       }
     }

@@ -1,0 +1,42 @@
+{
+  "id": "edheltzel/eldritch",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/edheltzel/paseo-eldritch.git",
+    "commit": "ebcc53805bcdaebed7ed22ce6ec105a66b9341ba"
+  },
+  "repository": {
+    "url": "https://github.com/edheltzel/paseo-eldritch",
+    "commit": "ebcc53805bcdaebed7ed22ce6ec105a66b9341ba"
+  },
+  "categories": [
+    "themes"
+  ],
+  "submittedBy": "edheltzel",
+  "submittedAt": "2026-12-30T23:32:15Z",
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [],
+    "notes": [],
+    "score": 4,
+    "status": "passed",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8238",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "The client registers three static palettes without a server or build step."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-31T00:03:21Z",
+  "publishedAt": "2026-12-31T00:03:21Z"
+}

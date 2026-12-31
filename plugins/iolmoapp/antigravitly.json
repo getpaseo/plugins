@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/antigravitly.git",
-    "commit": "8909e252f2e2d5fe3bea29029dbb343591fed7ca",
-    "tag": "v1.0.21"
+    "commit": "52969fc1827e418aea582fd40379e624d43ca52e",
+    "tag": "v1.0.22"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/antigravitly",
-    "commit": "8909e252f2e2d5fe3bea29029dbb343591fed7ca"
+    "commit": "52969fc1827e418aea582fd40379e624d43ca52e"
   },
   "categories": [
     "providers",
@@ -19,7 +19,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8220",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8387",
     "platforms": [
       "desktop",
       "web",
@@ -76,5 +76,5 @@
     ]
   },
   "publishedAt": "2026-12-24T00:06:35Z",
-  "reviewedAt": "2026-12-30T22:02:20Z"
+  "reviewedAt": "2026-12-31T16:02:56Z"
 }

@@ -1,0 +1,21 @@
+{
+  "id": "smrtl/waypoint",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/smrtl/paseo-plugin-waypoint.git",
+    "commit": "4be41903962edbc450ad5abbceb976efd6ab4f33"
+  },
+  "repository": {
+    "url": "https://github.com/smrtl/paseo-plugin-waypoint",
+    "commit": "4be41903962edbc450ad5abbceb976efd6ab4f33"
+  },
+  "categories": [
+    "orchestration",
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2026-12-31T22:01:14Z",
+  "submittedBy": "smrtl",
+  "publishedAt": "2026-12-31T22:01:14Z",
+  "reviewedAt": "2026-12-31T22:01:14Z"
+}

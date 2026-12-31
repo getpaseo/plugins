@@ -9,18 +9,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/steven203011/paseo-read-aloud.git",
-    "commit": "9c578299dafb9a0d84bd1dedfe27a05d4bc59f80",
-    "tag": "v1.0.0"
+    "commit": "a3fdb36f6d9e5aa62abfaada8d719808269aa1c8",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/steven203011/paseo-read-aloud",
-    "commit": "9c578299dafb9a0d84bd1dedfe27a05d4bc59f80"
+    "commit": "a3fdb36f6d9e5aa62abfaada8d719808269aa1c8"
   },
-  "reviewedAt": "2026-12-23T16:03:11Z",
+  "reviewedAt": "2026-12-31T06:03:01Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6952",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8280",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "obfuscation",
-        "summary": "Reviewed readable source for the plugin behavior."
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

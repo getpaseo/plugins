@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-tally",
-    "version": "0.7.1",
-    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.7.1.tgz",
-    "integrity": "sha512-3Mm3PzJcwvLqH+vF7B2X+ZklsB20zf2PM9vsfQbqyP9I4qpxT2s24S/tje7us79dQD1jtCGy1k700Epbc82kuA=="
+    "version": "0.7.2",
+    "resolved": "https://registry.npmjs.org/paseo-token-tally/-/paseo-token-tally-0.7.2.tgz",
+    "integrity": "sha512-N99jlDh+xs+VgShTOMb+VapTJuFlqBMWLfEwz/Vzs6bBHsdjycE0i/I5O54ylyptOEO4KZsKRTkT/50FMyOCjQ=="
   },
   "repository": {
     "url": "https://github.com/matchy233/paseo-token-tally",
-    "commit": "d6e3181b6b7941dc8d1e21e5b10954d93f51e5be"
+    "commit": "77ec58f427c9cfa509d710d00c3aed12f1797021"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-02T06:52:29Z",
   "submittedBy": "matchy233",
   "publishedAt": "2026-12-02T08:02:36Z",
-  "reviewedAt": "2026-12-30T00:02:54Z",
+  "reviewedAt": "2026-12-31T14:03:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7991",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8367",
     "platforms": [
       "desktop",
       "web"

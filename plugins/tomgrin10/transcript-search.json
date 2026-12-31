@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-transcript-search",
-    "version": "1.2.3",
-    "resolved": "https://registry.npmjs.org/paseo-transcript-search/-/paseo-transcript-search-1.2.3.tgz",
-    "integrity": "sha512-2b5BLxMT+OGD3NwU0jFpKmbyyxP/IHlXb1ZoH9kLz9LlLy8ljCwouZuhUkYfJ5ggFei0XcxDP26GUG0shMldWg=="
+    "version": "1.2.4",
+    "resolved": "https://registry.npmjs.org/paseo-transcript-search/-/paseo-transcript-search-1.2.4.tgz",
+    "integrity": "sha512-uw4OXaX5fXhy6i1h7dXvayJtlxCou2rqiskYowVhx1bz9njsH76IEgUioXl9+fatalkBwKBp0AS2jin/WIy7lA=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-transcript-search",
-    "commit": "528b1bd725ef2fe6a9da305c55d46375a8b14216"
+    "commit": "d41fd935f8216daf125e8fea664d27c7ef913607"
   },
   "categories": [
     "utils"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-12T10:24:18Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-10-23T13:05:02Z",
-  "reviewedAt": "2026-12-29T17:47:36Z",
+  "reviewedAt": "2026-12-31T02:27:20Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -34,8 +34,8 @@
       },
       {
         "id": "changes",
-        "summary": "1.2.3 reads only the chats that changed since the last listing, instead of every chat each time. Access is unchanged.",
-        "details": "Three changed files, none added or removed: package.json, server/census.ts and server/daemon.ts. Listings on the plugin's own daemon connection use the client's fetchAgentHistory request, and read the whole list on the first listing and again when it is more than 10 minutes old. No new dependencies, install scripts, subprocesses or remote destinations."
+        "summary": "In 1.2.4, exact-phrase searches by agents also match partial words, Claude session titles and last prompts. Access is unchanged.",
+        "details": "Eight changed files, none added or removed: package.json, README.md, OVERVIEW.md, and server/census.ts, index-db.ts, indexer.ts, native-tools.ts and phrase-search.ts. Titles and last prompts come from the Claude transcripts the plugin already reads. The index format changed, so the plugin deletes its own search index and rebuilds it from the transcripts once after the update. No new dependencies, install scripts, subprocesses or remote destinations."
       }
     ],
     "capabilities": [
@@ -49,7 +49,7 @@
         "id": "cap.filesystem",
         "label": "Transcript access",
         "summary": "Reads Claude, Codex, Antigravity and OpenCode transcripts and the Codex home folder set in Paseo's configuration, and writes only its own search index and OpenCode export cache.",
-        "details": "server/transcripts.ts parses $PASEO_HOME/config.json and uses only agents.providers.codex.env.CODEX_HOME. OpenCode's database is opened read-only in server/opencode.ts; caches live under $PASEO_HOME/plugin-data/agents-history/."
+        "details": "server/transcripts.ts parses $PASEO_HOME/config.json and uses only agents.providers.codex.env.CODEX_HOME. OpenCode's database is opened read-only in server/opencode.ts; caches live under $PASEO_HOME/plugin-data/agents-history/ by default, and PASEO_AGENTS_HISTORY_DB overrides the index file path."
       },
       {
         "id": "cap.daemon",

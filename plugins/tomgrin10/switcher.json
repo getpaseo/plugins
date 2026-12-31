@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-switcher",
-    "version": "1.4.4",
-    "resolved": "https://registry.npmjs.org/paseo-switcher/-/paseo-switcher-1.4.4.tgz",
-    "integrity": "sha512-jq7vLRLCrWsfz++2YG+HlG7TO7OJDvQ5ug1yWEpprgTy+EbfUc7wzv9sfN+ExseRwla3SlEjb+o+G/v5U2GCAA=="
+    "version": "1.4.5",
+    "resolved": "https://registry.npmjs.org/paseo-switcher/-/paseo-switcher-1.4.5.tgz",
+    "integrity": "sha512-Dj22xv8C0B02Flb9otTdx6YdKIPax4hCGWzJvPJyWBbJFKlqme+Cmmmo3IT2q/at9rKLrxveMJH/Hvi93xoCbw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-switcher",
-    "commit": "f42e39b6982a2437020ca7232b7818628b756e1f"
+    "commit": "9660199f7c53dab9afedb1e0f2a9d6b014ec23d8"
   },
   "categories": [
     "workspaces",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-11-03T16:01:16Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-11-03T16:31:19Z",
-  "reviewedAt": "2026-12-15T22:12:55Z",
+  "reviewedAt": "2026-12-31T09:17:48Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 1.4.4 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 1.4.5 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -43,8 +43,8 @@
       },
       {
         "id": "changes",
-        "summary": "Patch release: only the icon, README, package description and version constant changed; no code, dependency or access changes.",
-        "details": "Compared 1.4.3 and 1.4.4 tarballs: differences are assets/icon.png and icon.svg, README.md, the package.json description and version. No dependency, script or network changes."
+        "summary": "Patch release: the keyboard-layout search helper was replaced with a copy from the author's shared plugin kit; no access changes.",
+        "details": "Compared 1.4.4 and 1.4.5 tarballs: client/layout-swap.ts became client/layout-swap/index.mjs and index.d.mts, with the same functions plus three pure search helpers the plugin does not import. client/model.ts and client/switcher.ts only change that import. README.md and package.json (version, verify scripts, a development-only dependency on paseo-plugin-kit) changed too. No runtime dependency, network, storage or filesystem changes."
       }
     ],
     "capabilities": [

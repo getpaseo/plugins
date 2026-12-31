@@ -1,0 +1,49 @@
+{
+  "id": "0-captain/auto-sort-projects",
+  "categories": [
+    "sidebar"
+  ],
+  "submittedBy": "0-Captain",
+  "submittedAt": "2026-12-31T03:34:20Z",
+  "publishedAt": "2026-12-31T04:02:52Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/0-Captain/paseo-auto-sort-projects.git",
+    "commit": "9eaeaa1d60661b5861dbabab94fa78bb26ae9cd9",
+    "tag": "v0.2.0"
+  },
+  "repository": {
+    "url": "https://github.com/0-Captain/paseo-auto-sort-projects",
+    "commit": "9eaeaa1d60661b5861dbabab94fa78bb26ae9cd9"
+  },
+  "reviewedAt": "2026-12-31T04:02:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.sidebar",
+        "label": "Workspace activity",
+        "summary": "Uses project and workspace activity to sort the sidebar."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8267",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
+}

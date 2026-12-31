@@ -1,13 +1,13 @@
 {
   "id": "ximendatie/side-work",
   "artifact": {
-    "remote": "https://github.com/ximendatie/paseo-side-work.git",
     "kind": "git",
-    "commit": "93e83861ff93d45f51296620959a215806e54714"
+    "remote": "https://github.com/ximendatie/paseo-side-work.git",
+    "commit": "0942c8b760a169f5aa03dbc9673764d553a0e037"
   },
   "repository": {
     "url": "https://github.com/ximendatie/paseo-side-work",
-    "commit": "93e83861ff93d45f51296620959a215806e54714"
+    "commit": "0942c8b760a169f5aa03dbc9673764d553a0e037"
   },
   "categories": [
     "orchestration",
@@ -20,7 +20,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8216",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8329",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and compared it with the previous pin."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build command is declared."
+        "summary": "No dependency installation or build is requested."
+      },
+      {
+        "id": "changes",
+        "summary": "Side Work prefills a side chat with selected text and reads the parent timeline for context."
       }
     ],
     "capabilities": [
@@ -56,5 +60,5 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-30T20:02:50Z"
+  "reviewedAt": "2026-12-31T12:03:04Z"
 }

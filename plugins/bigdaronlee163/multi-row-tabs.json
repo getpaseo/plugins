@@ -8,17 +8,18 @@
   "submittedAt": "2026-12-29T15:38:04Z",
   "repository": {
     "url": "https://github.com/bigdaronlee163/paseo-multi-row-tabs",
-    "commit": "a212ccf660c1e7cba0c51d4549fd08b8714ee9b3"
+    "commit": "128f6a567f16bfc894d5b68f6b573916d60ee0b9"
   },
   "artifact": {
     "remote": "https://github.com/bigdaronlee163/paseo-multi-row-tabs.git",
     "kind": "git",
-    "commit": "a212ccf660c1e7cba0c51d4549fd08b8714ee9b3"
+    "commit": "128f6a567f16bfc894d5b68f6b573916d60ee0b9",
+    "tag": "v0.1.2"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8067",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8382",
     "platforms": [
       "desktop",
       "web"
@@ -42,6 +43,6 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-30T08:03:21Z",
+  "reviewedAt": "2026-12-31T16:02:54Z",
   "publishedAt": "2026-12-29T16:02:14Z"
 }

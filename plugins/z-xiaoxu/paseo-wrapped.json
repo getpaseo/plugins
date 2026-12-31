@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/z-xiaoxu/paseo-wrapped.git",
-    "commit": "a177e5ad3c7c6355748b2b8a4b8af52c3e15e7f4"
+    "commit": "f8cbbf6afca528f81fc88dd8046634cf2170a70b"
   },
   "repository": {
     "url": "https://github.com/z-xiaoxu/paseo-wrapped",
-    "commit": "a177e5ad3c7c6355748b2b8a4b8af52c3e15e7f4"
+    "commit": "f8cbbf6afca528f81fc88dd8046634cf2170a70b"
   },
   "categories": [
     "sidebar",
@@ -43,7 +43,7 @@
         "summary": "Runs zstd to read compressed DSH sessions for usage counts."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7827",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8239",
     "platforms": [
       "desktop",
       "web",
@@ -56,10 +56,10 @@
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked shared usage scanning, SSH cache fallback and skill counts."
+        "id": "behavior",
+        "summary": "The date filters and workspace labels use existing session sources."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T08:04:05Z"
+  "reviewedAt": "2026-12-31T00:03:32Z"
 }

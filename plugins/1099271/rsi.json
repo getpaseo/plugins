@@ -1,7 +1,8 @@
 {
   "artifact": {
     "remote": "https://github.com/1099271/paseo-rsi.git",
-    "commit": "40c13e416694ec24b092464e035d263b3014e466"
+    "commit": "40c13e416694ec24b092464e035d263b3014e466",
+    "kind": "git"
   },
   "id": "1099271/rsi",
   "submittedBy": "1099271",
@@ -15,5 +16,7 @@
   "repository": {
     "url": "https://github.com/1099271/paseo-rsi",
     "commit": "40c13e416694ec24b092464e035d263b3014e466"
-  }
+  },
+  "publishedAt": "2026-12-31T08:03:58Z",
+  "reviewedAt": "2026-12-31T08:03:58Z"
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/0xCosmosly/paseo-auto-compact.git",
-    "commit": "a9cd2c42b2e6414400180d36b7bc875166ca0f7a",
-    "tag": "v0.2.1"
+    "commit": "4eba06419a4790b885ac746b9ab6af8a047b38a2",
+    "tag": "v0.2.3"
   },
   "repository": {
     "url": "https://github.com/0xCosmosly/paseo-auto-compact",
-    "commit": "a9cd2c42b2e6414400180d36b7bc875166ca0f7a"
+    "commit": "4eba06419a4790b885ac746b9ab6af8a047b38a2"
   },
   "categories": [
     "utils"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-15T21:18:35Z",
   "submittedBy": "0xCosmosly",
   "publishedAt": "2026-12-16T00:04:10Z",
-  "reviewedAt": "2026-12-23T02:52:05Z",
+  "reviewedAt": "2026-12-31T04:02:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6509",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8261",
     "platforms": [
       "desktop",
       "web",
@@ -35,7 +35,7 @@
       },
       {
         "id": "installation",
-        "summary": "No dependency installation or build step is required."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

@@ -3,13 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/MinLeeV5/paseo-deck.git",
-    "commit": "650ddb9699fb08351eb7e61023343b2a4b0c93a6",
-    "tag": "v1.9.0",
+    "commit": "6f0daeb61d6fce25a8e24b2e33fb38d4fe574d49",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/MinLeeV5/paseo-deck",
-    "commit": "650ddb9699fb08351eb7e61023343b2a4b0c93a6"
+    "commit": "6f0daeb61d6fce25a8e24b2e33fb38d4fe574d49"
   },
   "categories": [
     "workspaces",
@@ -18,11 +17,11 @@
   "submittedAt": "2026-11-12T06:30:58Z",
   "submittedBy": "MinLeeV5",
   "publishedAt": "2026-11-12T06:30:58Z",
-  "reviewedAt": "2026-12-30T18:03:02Z",
+  "reviewedAt": "2026-12-31T04:02:52Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8164",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8255",
     "platforms": [
       "desktop",
       "web",
@@ -38,11 +37,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No install or build commands."
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -80,6 +79,11 @@
         "id": "cap.browser",
         "label": "Browser links",
         "summary": "Can open workspace HTML previews and send selected HTTP or HTTPS links to the default browser."
+      },
+      {
+        "id": "cap.layout",
+        "label": "Workspace layout",
+        "summary": "Follows workspace tabs and removes linked views when a workspace is archived."
       }
     ]
   }

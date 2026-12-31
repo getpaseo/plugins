@@ -1,0 +1,51 @@
+{
+  "submittedAt": "2026-12-31T15:50:33Z",
+  "submittedBy": "pyrevo",
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/pyrevo/paseo-openghost.git",
+    "pluginPath": "plugin",
+    "tag": "v0.2.0",
+    "commit": "5dff47ca4f4ecee91f05b4f3f76da0753c33e6a9"
+  },
+  "repository": {
+    "url": "https://github.com/pyrevo/paseo-openghost",
+    "commit": "5dff47ca4f4ecee91f05b4f3f76da0753c33e6a9"
+  },
+  "id": "pyrevo/paseo-openghost",
+  "publishedAt": "2026-12-31T18:02:45Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent",
+        "label": "Agent instructions",
+        "summary": "Adds formatting instructions when an agent opens and renders structured chat blocks locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8395"
+  },
+  "reviewedAt": "2026-12-31T18:02:45Z"
+}

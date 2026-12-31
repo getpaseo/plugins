@@ -1,0 +1,59 @@
+{
+  "id": "jevonswang/feishu-connect",
+  "submittedBy": "jevonswang",
+  "submittedAt": "2026-12-31T13:36:42Z",
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jevonswang/paseo-feishu-notify.git",
+    "commit": "926ba8faf06250c64fdc477be31685be674122af"
+  },
+  "repository": {
+    "url": "https://github.com/jevonswang/paseo-feishu-notify",
+    "commit": "926ba8faf06250c64fdc477be31685be674122af"
+  },
+  "publishedAt": "2026-12-31T16:03:01Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.feishu",
+        "label": "Feishu messages",
+        "summary": "Sends prompts and results from top-level conversations to the configured Feishu recipient."
+      },
+      {
+        "id": "cap.agent",
+        "label": "Agent access",
+        "summary": "Routes direct replies through the local owner socket with the selected agent’s permissions."
+      },
+      {
+        "id": "cap.local",
+        "label": "Local storage",
+        "summary": "Stores app credentials in plaintext and message routing data in SQLite."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8377",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Production dependencies are locked with lifecycle scripts disabled."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-31T16:03:02Z"
+}

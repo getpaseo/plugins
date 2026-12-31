@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "891084d810de277142b9bc3cee880f216b4034d7",
-    "tag": "v1.5.13"
+    "commit": "15fd00c76bbe67e722c4a4879576cfb4ab8e500c",
+    "tag": "v1.5.14"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "891084d810de277142b9bc3cee880f216b4034d7"
+    "commit": "15fd00c76bbe67e722c4a4879576cfb4ab8e500c"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-30T22:02:20Z",
+  "reviewedAt": "2026-12-31T00:03:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8224",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8236",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "Uses locked npm dependencies with lifecycle scripts disabled."
+        "id": "behavior",
+        "summary": "The timestamp change affects chat display and leaves the locked install unchanged."
       }
     ],
     "capabilities": [

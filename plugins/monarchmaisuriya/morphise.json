@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/monarchmaisuriya/morphise-paseo-plugin.git",
-    "commit": "b26bf6e920ffc0ef1848fa6bccdb3a576d2e63b4",
-    "tag": "v0.227.1"
+    "commit": "54abd318dae7114690565f042bb3df42caec6800",
+    "tag": "v0.227.3"
   },
   "repository": {
     "url": "https://github.com/monarchmaisuriya/morphise-paseo-plugin",
-    "commit": "b26bf6e920ffc0ef1848fa6bccdb3a576d2e63b4"
+    "commit": "54abd318dae7114690565f042bb3df42caec6800"
   },
   "categories": [
     "sidebar",
@@ -21,7 +21,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8178",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8302",
     "platforms": [
       "desktop",
       "web",
@@ -32,15 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the Git commit, manifest and both entry files."
       },
       {
         "id": "dependencies",
         "summary": "npm ci uses integrity-pinned packages from registry.npmjs.org with development dependencies omitted and lifecycle scripts disabled."
-      },
-      {
-        "id": "behavior",
-        "summary": "Activities reads paginated turn history and the composer changes handle pasted images in the rich text editor."
       }
     ],
     "capabilities": [

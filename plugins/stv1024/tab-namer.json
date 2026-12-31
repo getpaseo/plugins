@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-tab-namer",
-    "version": "0.6.0",
-    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.6.0.tgz",
-    "integrity": "sha512-ofJi1a16/NapfYPZYgM6Xc3dHWC9Zir04FryRS7C85D+bKH3aGl2Gd0JbWJgxN9X/F7Wm9YiXO+Ndigr1CLhAg=="
+    "version": "0.6.1",
+    "resolved": "https://registry.npmjs.org/paseo-tab-namer/-/paseo-tab-namer-0.6.1.tgz",
+    "integrity": "sha512-zvr/nf8gj07OSsTZrE+tshjZYe3hxLAZaakrZ//7kzqVNUeO4cgpWdb3Ygqxm6B6dKnlD2pYuamsyWax5EFymg=="
   },
   "repository": {
     "url": "https://github.com/stv1024/paseo-tab-namer",
-    "commit": "b4a7c2c870160cd78f73b442147a17f2d0196487"
+    "commit": "b704a3dde1b6f929aaf4ea0eedf979a6afc096a1"
   },
   "categories": [
     "workspaces"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-10-28T13:00:59Z",
   "submittedBy": "stv1024",
   "publishedAt": "2026-10-28T13:00:59Z",
-  "reviewedAt": "2026-12-24T22:05:52Z",
+  "reviewedAt": "2026-12-31T16:02:34Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7198",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8370",
     "platforms": [
       "desktop",
       "web",

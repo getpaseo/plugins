@@ -1,0 +1,1 @@
+Eldritch adds three color themes to Paseo. Choose Cthulhu for a dark blue background, Abyss for a deeper navy, or Dusk for a light background. All three use purple accents. The themes run on the client and need no account or external tools.

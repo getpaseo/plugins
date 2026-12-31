@@ -1,0 +1,61 @@
+{
+  "id": "plufengs/aisw",
+  "submittedAt": "2026-12-31T10:03:37Z",
+  "submittedBy": "plufengs",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/plufengs/aisw.git",
+    "commit": "f300806cffa1263ced7a97e1c71e8ec3fd22e435",
+    "tag": "v0.1.0",
+    "pluginPath": "paseo-plugin"
+  },
+  "repository": {
+    "url": "https://github.com/plufengs/aisw",
+    "commit": "f300806cffa1263ced7a97e1c71e8ec3fd22e435"
+  },
+  "categories": [
+    "providers",
+    "sidebar"
+  ],
+  "reviewedAt": "2026-12-31T10:03:37Z",
+  "publishedAt": "2026-12-31T10:03:37Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8316",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the submitted Git tag and inspected the pinned tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Uses separately installed aisw and provider CLIs without installing packages."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Account commands",
+        "summary": "Runs aisw on the selected host to check quotas, sign in and switch active CLI accounts."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Sign-in details",
+        "summary": "Passes login codes or a supplied API key to the sign-in process and forwards local Codex callbacks."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Usage settings",
+        "summary": "By default disables the built-in usage check once to avoid duplicate queries."
+      }
+    ]
+  }
+}

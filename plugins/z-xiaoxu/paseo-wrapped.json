@@ -43,7 +43,7 @@
         "summary": "Runs zstd to read compressed DSH sessions for usage counts."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7827",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8239",
     "platforms": [
       "desktop",
       "web",
@@ -56,10 +56,10 @@
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked shared usage scanning, SSH cache fallback and skill counts."
+        "id": "behavior",
+        "summary": "The date filters and workspace labels use existing session sources."
       }
     ]
   },
-  "reviewedAt": "2026-12-29T08:04:05Z"
+  "reviewedAt": "2026-12-31T00:03:32Z"
 }

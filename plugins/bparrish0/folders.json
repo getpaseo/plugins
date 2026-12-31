@@ -1,0 +1,48 @@
+{
+  "id": "bparrish0/folders",
+  "categories": [
+    "sidebar"
+  ],
+  "submittedBy": "bparrish0",
+  "submittedAt": "2026-12-31T04:52:00Z",
+  "publishedAt": "2026-12-31T06:03:01Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/bparrish0/paseo-folders.git",
+    "commit": "ca3a265799cbc0666f46ed17d47101f31497dd8b"
+  },
+  "repository": {
+    "url": "https://github.com/bparrish0/paseo-folders",
+    "commit": "ca3a265799cbc0666f46ed17d47101f31497dd8b"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local files",
+        "summary": "Manages folder sessions, can delete confirmed quick chats and edits Codex trust settings when you customize context size."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8286",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-31T06:03:01Z"
+}

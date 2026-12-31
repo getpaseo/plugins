@@ -60,16 +60,16 @@
   },
   "listing": {
     "media": [
-      "assets/screenshots/en/overview.png",
-      "assets/screenshots/en/kanban.png",
-      "assets/screenshots/en/issue-detail.png"
+      "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/en/overview.png",
+      "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/en/kanban.png",
+      "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/en/issue-detail.png"
     ],
     "translations": {
       "zh-CN": {
         "media": [
-          "assets/screenshots/zh/overview.png",
-          "assets/screenshots/zh/kanban.png",
-          "assets/screenshots/zh/issue-detail.png"
+          "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/zh/overview.png",
+          "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/zh/kanban.png",
+          "https://raw.githubusercontent.com/CasonMo/paseo-multica/15b1b75da02e9afaaca225667573cbf088b88cca/assets/screenshots/zh/issue-detail.png"
         ]
       }
     }

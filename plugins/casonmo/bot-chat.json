@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-03T08:57:43Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-12-03T10:02:04Z",
-  "reviewedAt": "2026-12-30T20:02:33Z",
+  "reviewedAt": "2026-12-31T12:03:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8195",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8351",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and compared it with the previous pin."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked npm locks and registry integrity fields for installation with scripts disabled."
+        "summary": "The build uses locked npm dependencies with lifecycle scripts disabled."
+      },
+      {
+        "id": "changes",
+        "summary": "The client asks for confirmation before granting persistent shell permission."
       }
     ],
     "capabilities": [

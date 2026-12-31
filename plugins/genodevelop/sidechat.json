@@ -16,6 +16,38 @@
     "url": "https://github.com/GenoDevelop/paseo-sidechat",
     "commit": "a729b3b55f66e93f14b6183e176cdc114117c6a8"
   },
-  "reviewedAt": "2026-12-30T02:02:39Z",
-  "publishedAt": "2026-12-30T00:12:32Z"
+  "reviewedAt": "2026-12-31T16:02:51Z",
+  "publishedAt": "2026-12-30T00:12:32Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8380",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "Checked installation requirements and dependency sources."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sessions",
+        "label": "Conversation access",
+        "summary": "Reads saved agent metadata and forks the selected session to answer side questions."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the signed-in Codex or Claude CLI on the daemon host to send questions and supported attachments to the provider."
+      }
+    ]
+  }
 }

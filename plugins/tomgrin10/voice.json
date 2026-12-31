@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-by-voice",
-    "version": "0.1.0-beta.9",
-    "resolved": "https://registry.npmjs.org/paseo-by-voice/-/paseo-by-voice-0.1.0-beta.9.tgz",
-    "integrity": "sha512-Vw54NTSZUqrLwNolzDoECft9rMdovlJmbIjlxLrwRKa8/qE38P32PgmxMGi4X2B3mHlQfPZVsDj+Jxowb/zxyw=="
+    "version": "0.1.0-beta.10",
+    "resolved": "https://registry.npmjs.org/paseo-by-voice/-/paseo-by-voice-0.1.0-beta.10.tgz",
+    "integrity": "sha512-+56yXWRZalmXhFasaksNabqnKiKrXC9Pslp83TD4z4nfNp6z1ZOy4n4/3dGM3145a/CHGYEQoHExp4Gmg5hH9Q=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-by-voice",
-    "commit": "4227ecd076967e51a5fc4165e2674fc2dd54ab44"
+    "commit": "14856648261876c9211d23bd797cb4515d0d3fc7"
   },
   "categories": [
     "orchestration",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-12-30T13:41:22Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-12-30T13:41:22Z",
-  "reviewedAt": "2026-12-30T18:28:23Z",
+  "reviewedAt": "2026-12-31T09:29:03Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
@@ -32,8 +32,8 @@
     "notes": [
       {
         "id": "prerelease",
-        "summary": "0.1.0-beta.9 is a beta. There is no stable version yet.",
-        "details": "Tested in a real Paseo with stand-ins for Cloudflare and the voice apps, and used with the real ChatGPT and Cloudflare. It was never tried with the real Claude app, and a Cloudflare account the user already had was tried with a stand-in only. Looking up the name of a new address was tried with stand-in name servers only."
+        "summary": "0.1.0-beta.10 is a beta. There is no stable version yet.",
+        "details": "Tested in a real Paseo with stand-ins for Cloudflare and the voice apps, and used with the real ChatGPT and Cloudflare. It was never tried with the real Claude app, and a Cloudflare account the user already had was tried with a stand-in only. Looking up the name of a new address was tried with stand-in name servers only. The new way of telling answers one at a time was tried in a real Paseo with a stand-in for the voice app, not yet with the real ChatGPT."
       },
       {
         "id": "orders-in-text",
@@ -44,7 +44,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 0.1.0-beta.9 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 0.1.0-beta.10 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "dependencies",
@@ -70,7 +70,7 @@
       {
         "id": "cap.network",
         "label": "ChatGPT or Claude, through Cloudflare",
-        "summary": "Receives what the user says in the ChatGPT or Claude app and sends back the chosen chat's answers and, if the user switches that on, what all agents are doing and said last.",
+        "summary": "Receives what the user says in the ChatGPT or Claude app and sends back the chosen chat's answers, what it wrote so far while it works and, if the user switches that on, what all agents are doing and said last.",
         "details": "server/relay/line.ts keeps a WebSocket to the user's own relay; nothing listens on the computer. While a new address waits for its first answer, server/relay/names.ts asks the name servers of workers.dev whether they have its name, and cloudflare-dns.com by HTTPS where that gets no answer or keeps saying no. server/mcp.ts offers two tools, and two more that only read while \"All my agents\" is on. OpenAI or Anthropic gets this text, and whoever controls the Cloudflare account could read it and speak in the user's name. Projects can be left out."
       },
       {

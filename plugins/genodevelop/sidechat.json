@@ -9,18 +9,19 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/GenoDevelop/paseo-sidechat.git",
-    "commit": "4758fb3918a740acff50d92b78c9e8c911a066f8",
-    "tag": "v1.0.0"
+    "commit": "a729b3b55f66e93f14b6183e176cdc114117c6a8",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/GenoDevelop/paseo-sidechat",
-    "commit": "4758fb3918a740acff50d92b78c9e8c911a066f8"
+    "commit": "a729b3b55f66e93f14b6183e176cdc114117c6a8"
   },
-  "reviewedAt": "2026-12-30T02:02:39Z",
+  "reviewedAt": "2026-12-31T16:02:51Z",
+  "publishedAt": "2026-12-30T00:12:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7999",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8380",
     "platforms": [
       "desktop",
       "web"
@@ -48,6 +49,5 @@
         "summary": "Runs the signed-in Codex or Claude CLI on the daemon host to send questions and supported attachments to the provider."
       }
     ]
-  },
-  "publishedAt": "2026-12-30T00:12:32Z"
+  }
 }

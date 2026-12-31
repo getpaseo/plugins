@@ -41,7 +41,7 @@
       },
       {
         "id": "changes",
-        "summary": "Matching Multica issue links open inside the plugin while other links retain external handling."
+        "summary": "Confirmed board moves update only the issue status on the configured Multica server."
       }
     ],
     "capabilities": [

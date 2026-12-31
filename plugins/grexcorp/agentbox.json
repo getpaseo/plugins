@@ -68,7 +68,7 @@
       {
         "id": "cap.git",
         "label": "Git access",
-        "summary": "Brokers Git requests from project boxes using configured credentials."
+        "summary": "Runs supported Paseo fetch, pull and push requests inside the project box using a short-lived session."
       }
     ]
   }

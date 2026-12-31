@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/yanyanlong/paseo-pstack.git",
-    "commit": "aa2bd2871b5dc15cf5862e913693cf34d51e186d"
+    "commit": "1ba37fb61994e78e6e96eb0531e42735bdbffdb9",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/yanyanlong/paseo-pstack",
-    "commit": "aa2bd2871b5dc15cf5862e913693cf34d51e186d"
+    "commit": "1ba37fb61994e78e6e96eb0531e42735bdbffdb9"
   },
   "categories": [
     "orchestration",
@@ -16,28 +17,26 @@
   "submittedAt": "2026-12-17T10:02:05Z",
   "submittedBy": "yanyanlong",
   "publishedAt": "2026-12-17T10:02:05Z",
-  "reviewedAt": "2026-12-17T10:02:05Z",
+  "reviewedAt": "2026-12-31T10:03:40Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6139",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8319",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit aa2bd28 is the current main of the author repository; the tree was fetched at that exact commit and inspected."
+        "summary": "Verified the submitted Git tag and inspected the pinned tree."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependencies and no install or build step; package.json lists only development dependencies and has no lifecycle scripts."
-      },
-      {
-        "id": "network",
-        "summary": "The server code makes no network requests; model calls go through Paseo providers."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Plain TypeScript source and Markdown; no obfuscated or generated code."
+        "summary": "Compared with aa2bd28 and verified the profile routing changes require no dependency installation."
       }
     ],
     "capabilities": [
@@ -52,6 +51,11 @@
         "label": "Skill sync",
         "summary": "When you click sync in Settings, links bundled skills into ~/.agents/skills and removes only entries it created.",
         "details": "server/global-skills.ts creates pstack-* symlinks (copy fallback on Windows) and removes entries only if they point into the plugin or carry its marker file."
+      },
+      {
+        "id": "cap.profiles",
+        "label": "Host profiles",
+        "summary": "Creates host agent profiles when you apply the preview or enable automatic creation and routes worker tasks to linked profiles."
       }
     ]
   }

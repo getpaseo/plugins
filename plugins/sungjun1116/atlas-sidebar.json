@@ -1,0 +1,49 @@
+{
+  "id": "sungjun1116/atlas-sidebar",
+  "categories": [
+    "sidebar"
+  ],
+  "submittedBy": "sungjun1116",
+  "submittedAt": "2026-12-31T02:47:21Z",
+  "publishedAt": "2026-12-31T04:02:52Z",
+  "artifact": {
+    "kind": "npm",
+    "package": "@sungjun1116/paseo-atlas-sidebar",
+    "version": "0.0.1",
+    "resolved": "https://registry.npmjs.org/@sungjun1116/paseo-atlas-sidebar/-/paseo-atlas-sidebar-0.0.1.tgz",
+    "integrity": "sha512-TKtsi136vCvybiruZ8dieMOZyZOEKVMwD8+MsHDNkmum/Afh/VOGduKsCp9o4cQ6yhiFdCNhWjTF4ZmzRIkJbg=="
+  },
+  "repository": {
+    "url": "https://github.com/sungjun1116/paseo-atlas-sidebar"
+  },
+  "reviewedAt": "2026-12-31T04:02:52Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Groups workspace, chat and terminal activity across connected hosts."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8265",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 digest and client entry point."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
+}

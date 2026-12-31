@@ -9,13 +9,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/0xCosmosly/api-tracker-usage.git",
-    "commit": "3ce77c57d5a64c189d84dec580a7a802a5115973"
+    "commit": "55f680e6fc40f9e4b94aade29e1622601063b7b0"
   },
   "repository": {
     "url": "https://github.com/0xCosmosly/api-tracker-usage",
-    "commit": "3ce77c57d5a64c189d84dec580a7a802a5115973"
+    "commit": "55f680e6fc40f9e4b94aade29e1622601063b7b0"
   },
-  "reviewedAt": "2026-12-23T03:28:49Z",
+  "reviewedAt": "2026-12-31T04:02:52Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -24,19 +24,15 @@
       "desktop",
       "web"
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6626",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8263",
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git tree contains the manifest and entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No plugin install or build command is required."
-      },
-      {
-        "id": "changes",
-        "summary": "The plugin checks provider IDs before copying icons and requests a plugin reload when icons change."
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -48,7 +44,7 @@
       {
         "id": "cap.storage",
         "label": "Sidebar sync",
-        "summary": "Syncs sidebar settings through browser storage and a daemon file and may reload idle windows."
+        "summary": "Syncs sidebar settings through browser storage, the daemon and optional iCloud Drive copies."
       },
       {
         "id": "cap.subprocesses",

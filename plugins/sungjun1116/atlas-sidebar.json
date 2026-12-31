@@ -32,6 +32,11 @@
         "id": "cap.hosts",
         "label": "Connected hosts",
         "summary": "Groups workspace, chat and terminal activity across connected hosts."
+      },
+      {
+        "id": "cap.actions",
+        "label": "Sidebar actions",
+        "summary": "Offers rename, archive and clipboard actions and confirms project removal before archiving its workspaces."
       }
     ],
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/8265",

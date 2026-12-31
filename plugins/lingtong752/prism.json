@@ -13,18 +13,18 @@
   "artifact": {
     "remote": "https://github.com/lingtong752/paseo-prism.git",
     "kind": "git",
-    "commit": "8c4c984718852e0c3d774344249648c921d50017",
-    "tag": "v1.3.1"
+    "commit": "8f4386f0311352919ea985a7dd14db5a6a299d21",
+    "tag": "v1.3.2"
   },
   "repository": {
     "url": "https://github.com/lingtong752/paseo-prism",
-    "commit": "8c4c984718852e0c3d774344249648c921d50017"
+    "commit": "8f4386f0311352919ea985a7dd14db5a6a299d21"
   },
   "reviewedAt": "2026-12-29T14:02:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7902",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8304",
     "platforms": [
       "desktop",
       "web",
@@ -35,11 +35,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git commit, manifest and both entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No manifest install or build commands."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [

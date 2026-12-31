@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asuka22687/paseo-office-mobile.git",
-    "commit": "5e0a4d4522df3fea9aedb91303091d42dfa12426"
+    "commit": "2b21f4613cccadc4c725092d060430bc6be0b33e"
   },
   "repository": {
     "url": "https://github.com/Asuka22687/paseo-office-mobile",
-    "commit": "5e0a4d4522df3fea9aedb91303091d42dfa12426"
+    "commit": "2b21f4613cccadc4c725092d060430bc6be0b33e"
   },
   "categories": [
     "git",
@@ -22,7 +22,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8029",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8234",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and compared it with the previous release."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "Checked locked npm sources and integrity values with lifecycle scripts disabled."
+        "id": "behavior",
+        "summary": "Windows setup checks the TailRemote archive hash before staging the helper."
       }
     ],
     "capabilities": [
@@ -79,5 +79,5 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-29T16:02:15Z"
+  "reviewedAt": "2026-12-31T00:03:32Z"
 }

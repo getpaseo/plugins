@@ -5,35 +5,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/PaseoLabs/paseo-im-bridge.git",
-    "commit": "d1a5dc99eb6dbb6a7bd585e3c97828f23c328fd9",
-    "tag": "v0.1.0"
+    "commit": "a5daa6242bc7c4398fa847d9074f74e624b12db0",
+    "tag": "v0.1.1"
   },
   "repository": {
     "url": "https://github.com/PaseoLabs/paseo-im-bridge",
-    "commit": "d1a5dc99eb6dbb6a7bd585e3c97828f23c328fd9"
+    "commit": "a5daa6242bc7c4398fa847d9074f74e624b12db0"
   },
   "categories": [
     "orchestration",
     "utils"
   ],
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/PaseoLabs/paseo-im-bridge/d1a5dc99eb6dbb6a7bd585e3c97828f23c328fd9/docs/images/connections-en.png"
-    ],
-    "translations": {
-      "zh-CN": {
-        "media": [
-          "https://raw.githubusercontent.com/PaseoLabs/paseo-im-bridge/d1a5dc99eb6dbb6a7bd585e3c97828f23c328fd9/docs/images/connections-zh.png"
-        ]
-      }
-    }
-  },
-  "reviewedAt": "2026-12-31T10:03:35Z",
+  "reviewedAt": "2026-12-31T14:03:22Z",
   "publishedAt": "2026-12-31T10:03:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8314",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8362",
     "platforms": [
       "desktop",
       "web",

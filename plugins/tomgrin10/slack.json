@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-slack",
-    "version": "0.1.0-beta.10",
-    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.10.tgz",
-    "integrity": "sha512-OZunYtjtsXEKVHmt+fQ8aYRdNsi7RKsEZ69yD86lddSe/5WDTjHheDxfvbDW4uYE7yAqnt16SWCFO3FYHKlxwg=="
+    "version": "0.1.0-beta.12",
+    "resolved": "https://registry.npmjs.org/paseo-slack/-/paseo-slack-0.1.0-beta.12.tgz",
+    "integrity": "sha512-OztKqL8DmyZ/GwayzHoXElBLs/B4z2IRlNbI2B3IyvT9WB/3ibTxnJo5j7iC/51UQSDK5eDN5co45i3CrThDow=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-slack",
-    "commit": "826029b8beeb9c4f35d695c9e40510e2aa4097fd"
+    "commit": "29acc89d858f2aa4d7e267b4b451a9ef9eede6b5"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-29T09:12:09Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-12-29T09:12:09Z",
-  "reviewedAt": "2026-12-30T13:52:14Z",
+  "reviewedAt": "2026-12-31T16:02:37Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8163",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8373",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "notes": [
       {
         "id": "prerelease",
-        "summary": "0.1.0-beta.10 is a beta, and sharing one app with a team is still new.",
+        "summary": "0.1.0-beta.12 is a beta, and sharing one app with a team is still new.",
         "details": "Tested in a real Paseo with stand-ins for Slack and Cloudflare. An app of one's own was used on one real Slack workspace. Joining with a link wasn't tried on a real workspace yet. Putting the relay into a Cloudflare account the user already has was tested with a stand-in for Cloudflare only. Slack showing the app as an agent, that the agent works, and Slack's Stop button were tested with a stand-in for Slack only."
       }
     ],

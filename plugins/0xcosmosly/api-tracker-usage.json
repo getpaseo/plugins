@@ -44,7 +44,7 @@
       {
         "id": "cap.storage",
         "label": "Sidebar sync",
-        "summary": "Syncs sidebar settings through browser storage, the daemon and optional iCloud Drive copies."
+        "summary": "Mirrors sidebar settings to a configurable folder that defaults to iCloud Drive and can be disabled."
       },
       {
         "id": "cap.subprocesses",

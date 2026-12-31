@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/evilgaoshu/paseo-mux.git",
-    "commit": "dfab559fc537b418cb9bba9f1dc7125b2a353115",
-    "tag": "v0.6.3",
-    "pluginPath": "plugin"
+    "commit": "9dff492feff58f80e394e6fb158b5ff77e6e396c",
+    "pluginPath": "plugin",
+    "tag": "v0.6.4"
   },
   "repository": {
     "url": "https://github.com/evilgaoshu/paseo-mux",
-    "commit": "dfab559fc537b418cb9bba9f1dc7125b2a353115"
+    "commit": "9dff492feff58f80e394e6fb158b5ff77e6e396c"
   },
   "categories": [
     "providers",
@@ -17,47 +17,5 @@
   ],
   "submittedAt": "2026-12-14T14:09:00Z",
   "submittedBy": "evilgaoshu",
-  "publishedAt": "2026-12-15T06:04:11Z",
-  "reviewedAt": "2026-12-27T14:03:05Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7577",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No install or build step."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Terminal control",
-        "summary": "Reads local transcripts and sends prompts, answers and approval choices to CLI panes.",
-        "details": "Server backends check the foreground process before sending input and use local CLI probes."
-      },
-      {
-        "id": "cap.optional-hooks",
-        "label": "Optional hooks",
-        "summary": "Can install local session hooks and a Pi input companion when requested."
-      },
-      {
-        "id": "cap.agent",
-        "label": "Agent configuration",
-        "summary": "Runs agent CLIs to load options and sends model and permission selections to local terminal panes.",
-        "details": "backend/guarded-write.ts rechecks the screen before input. Reviewed process discovery and optional hook management."
-      }
-    ]
-  }
+  "publishedAt": "2026-12-15T06:04:11Z"
 }

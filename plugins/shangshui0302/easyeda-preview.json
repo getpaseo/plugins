@@ -2,7 +2,7 @@
   "id": "shangshui0302/easyeda-preview",
   "repository": {
     "url": "https://github.com/Shangshui0302/paseo-easyeda-preview",
-    "commit": "5fe1d35a7f3333c474289786c6d1b4081a4d325c"
+    "commit": "bf4efbc35b614f1d46d527ac2f695dc807146101"
   },
   "categories": [
     "workspaces",
@@ -31,7 +31,7 @@
         "summary": "The client previews selected drawings and the host stores annotations by hashed path and revision."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8348",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8360",
     "passed": [
       {
         "id": "integrity",
@@ -50,7 +50,7 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Shangshui0302/paseo-easyeda-preview.git",
-    "commit": "5fe1d35a7f3333c474289786c6d1b4081a4d325c"
+    "commit": "bf4efbc35b614f1d46d527ac2f695dc807146101"
   },
-  "reviewedAt": "2026-12-31T12:03:17Z"
+  "reviewedAt": "2026-12-31T14:03:21Z"
 }

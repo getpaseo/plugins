@@ -3,9 +3,12 @@
   "artifact": {
     "kind": "npm",
     "package": "@xmmx/paseo-quote-notes",
-    "version": "0.3.1",
-    "resolved": "https://registry.npmjs.org/@xmmx/paseo-quote-notes/-/paseo-quote-notes-0.3.1.tgz",
-    "integrity": "sha512-scMv9DPWbq23IxOflaxmz/4++OxCMKgFff3+UKf+p2072bRvG+VFk3X8wmx/v45UPfPARNwNz5Ba1C/FNw1VNA=="
+    "version": "0.3.2",
+    "resolved": "https://registry.npmjs.org/@xmmx/paseo-quote-notes/-/paseo-quote-notes-0.3.2.tgz",
+    "integrity": "sha512-RLobyDIdAvUcQMfvyDFjnFtz6ZwTZ1c3p3e45I8klwOu8bj+Z9xl84xJxH9NZyRUOwFUMNER3xFxDuWBw30G0Q=="
+  },
+  "repository": {
+    "url": "https://github.com/wooly99/paseo-plugins/tree/HEAD/plugins/quote-notes"
   },
   "categories": [
     "workspaces",
@@ -14,11 +17,11 @@
   "submittedAt": "2026-12-23T02:48:49Z",
   "submittedBy": "wooly99",
   "publishedAt": "2026-12-23T02:48:49Z",
-  "reviewedAt": "2026-12-29T16:02:06Z",
+  "reviewedAt": "2026-12-31T16:02:42Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7924",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8375",
     "platforms": [
       "desktop",
       "web",
@@ -49,8 +52,5 @@
         "summary": "Reads same-origin host scripts as text to locate editor components for quoting."
       }
     ]
-  },
-  "repository": {
-    "url": "https://github.com/wooly99/paseo-plugins"
   }
 }

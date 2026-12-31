@@ -1,7 +1,8 @@
 {
   "artifact": {
     "remote": "https://github.com/1099271/paseo-composer-predictions.git",
-    "commit": "37ebc5ef7be3c66aec752ec6ca2ff52d838de7f5"
+    "commit": "37ebc5ef7be3c66aec752ec6ca2ff52d838de7f5",
+    "kind": "git"
   },
   "id": "1099271/composer-predictions",
   "submittedBy": "1099271",
@@ -13,5 +14,7 @@
   "repository": {
     "url": "https://github.com/1099271/paseo-composer-predictions",
     "commit": "37ebc5ef7be3c66aec752ec6ca2ff52d838de7f5"
-  }
+  },
+  "publishedAt": "2026-12-31T08:03:57Z",
+  "reviewedAt": "2026-12-31T08:03:57Z"
 }

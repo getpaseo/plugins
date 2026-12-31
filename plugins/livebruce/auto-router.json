@@ -1,14 +1,14 @@
 {
   "id": "livebruce/auto-router",
   "artifact": {
-    "kind": "npm",
-    "package": "paseo-auto-router",
-    "version": "1.7.1",
-    "resolved": "https://registry.npmjs.org/paseo-auto-router/-/paseo-auto-router-1.7.1.tgz",
-    "integrity": "sha512-U65fxXNhfxfhdrmfgSSEhcoBI5dHMUWph/ANpghpS9ASuGenz6KcK0KOGdJZlpGyYDJH5gEkiW73BJZm9hb/Yw=="
+    "kind": "git",
+    "remote": "https://github.com/livebruce/paseo-auto-router.git",
+    "commit": "0a37e08a398ffccfe5a6bc5185a84b39fb47fabc",
+    "pluginPath": "plugin"
   },
   "repository": {
-    "url": "https://github.com/livebruce/paseo-auto-router"
+    "url": "https://github.com/livebruce/paseo-auto-router",
+    "commit": "0a37e08a398ffccfe5a6bc5185a84b39fb47fabc"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-30T22:02:20Z",
+  "reviewedAt": "2026-12-31T02:01:51Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8230",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8243",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published npm tarball against its SHA-512 hash."
+        "summary": "Verified the pinned Git tree, manifest and entry files."
       },
       {
         "id": "dependencies",

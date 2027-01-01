@@ -1,0 +1,64 @@
+{
+  "id": "clarephang/bots-plus",
+  "submittedBy": "ClarePhang",
+  "submittedAt": "2027-01-01T14:13:58Z",
+  "categories": [
+    "orchestration",
+    "sidebar"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ClarePhang/paseo-bots-plus.git",
+    "commit": "a8800d0a3617a27c774645dd1e08a50e67fcbd5d",
+    "tag": "v0.1.0-rc.5"
+  },
+  "repository": {
+    "url": "https://github.com/ClarePhang/paseo-bots-plus",
+    "commit": "a8800d0a3617a27c774645dd1e08a50e67fcbd5d"
+  },
+  "reviewedAt": "2027-01-01T16:03:18Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8518",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git tag, commit, manifest and entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "Skill imports fetch GitHub files into drafts for review before workspace use."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sessions",
+        "label": "Agent sessions",
+        "summary": "Starts chats and scheduled routines using workspace permissions and configured model providers."
+      },
+      {
+        "id": "cap.files",
+        "label": "Local files",
+        "summary": "Stores bot history, credentials and audit logs locally and writes skills and memory in bot workspaces."
+      },
+      {
+        "id": "cap.commands",
+        "label": "Local commands",
+        "summary": "Runs configured MCP commands, checks the local daemon and uses Git for requested skill imports."
+      },
+      {
+        "id": "cap.network",
+        "label": "Network connections",
+        "summary": "Contacts configured MCP servers and can enable a webhook listener and a local relay."
+      }
+    ]
+  }
+}

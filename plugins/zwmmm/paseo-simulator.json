@@ -65,25 +65,26 @@
       {
         "id": "cap.agents",
         "label": "Agent control",
-        "summary": "Foreground agents can control a verified Android emulator during preview and physical phones require explicit access."
+        "summary": "Foreground agents in the workspace can control physical phones and Android emulators by default while the preview is visible."
+      },
+      {
+        "id": "cap.apk",
+        "label": "Standalone APK control",
+        "summary": "Workspace agents retain full control of a standalone APK preview until it exits, even when hidden."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6884",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8458",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin directory."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
-      },
-      {
-        "id": "changes",
-        "summary": "The release adds English and Chinese listing media without changing runtime code."
+        "summary": "Verified npm lock sources, integrity hashes and disabled lifecycle scripts."
       }
     ]
   },
-  "reviewedAt": "2026-12-23T06:02:09Z",
+  "reviewedAt": "2027-01-01T08:05:27.267Z",
   "publishedAt": "2026-12-23T04:33:20Z"
 }

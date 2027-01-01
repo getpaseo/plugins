@@ -15,5 +15,60 @@
   "submittedAt": "2026-12-23T19:28:44Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-23T20:02:32Z",
-  "reviewedAt": "2027-01-01T00:02:15Z"
+  "reviewedAt": "2027-01-01T00:02:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8435",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the tagged Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace management",
+        "summary": "Lists sessions across hosts and lets you pin, rename or archive selected workspaces.",
+        "details": "client/archive-dialog.tsx asks again before forcing an archive."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Device preferences",
+        "summary": "Stores sidebar preferences on this device and shares host colors and icons with other client plugins."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent navigation",
+        "summary": "Shows nested agents and opens selected conversations across connected hosts."
+      },
+      {
+        "id": "cap.workspace-labels",
+        "label": "Workspace labels",
+        "summary": "The client groups sessions by pending questions and supports workspace labels."
+      },
+      {
+        "id": "cap.archiving",
+        "label": "Archiving",
+        "summary": "Archives selected workspaces and restores items from the Archived screen."
+      },
+      {
+        "id": "cap.sidebar-plus",
+        "label": "Project actions",
+        "summary": "Shows workspace activity across hosts and supports group archiving and second opinions through Split view."
+      }
+    ]
+  }
 }

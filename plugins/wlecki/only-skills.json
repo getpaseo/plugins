@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-only-skills.git",
-    "commit": "f1c7de1abc67253ee2b6230ebe2c04845296c25b",
-    "tag": "v1.1.1"
+    "commit": "ada0170579e209f21f9738ce4f922e0713b8cd5c",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-only-skills",
-    "commit": "f1c7de1abc67253ee2b6230ebe2c04845296c25b"
+    "commit": "ada0170579e209f21f9738ce4f922e0713b8cd5c"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-18T15:37:39Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-12-21T10:03:05Z",
-  "reviewedAt": "2026-12-31T12:03:11Z",
+  "reviewedAt": "2027-01-01T14:04:14Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8339",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8507",
     "platforms": [
       "desktop",
       "web",
@@ -36,11 +36,7 @@
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is requested."
-      },
-      {
-        "id": "changes",
-        "summary": "This release updates listing images and documentation without changing the skill loader."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -49,6 +45,11 @@
         "label": "Local instructions",
         "summary": "Reads instructions and skill metadata from the configured folder and adds them to interactive agent prompts.",
         "details": "The hook reads instructions.md, follows skill directory symlinks and includes skill names, descriptions and paths in the prompt sent to supporting providers. An optional rollout.json limits workspaces."
+      },
+      {
+        "id": "cap.chat-commands",
+        "label": "Chat commands",
+        "summary": "Queues skill instructions and your arguments in the current agent chat."
       }
     ]
   }

@@ -1,0 +1,42 @@
+{
+  "id": "ximendatie/muzhi-intelligent-ui",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/ximendatie/paseo-intelligent-ui.git",
+    "commit": "226506ee5a25e2c2f77894f5e010e7081186a841"
+  },
+  "repository": {
+    "url": "https://github.com/ximendatie/paseo-intelligent-ui",
+    "commit": "226506ee5a25e2c2f77894f5e010e7081186a841"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "ximendatie",
+  "submittedAt": "2027-01-01T16:12:05Z",
+  "publishedAt": "2027-01-01T18:03:13Z",
+  "reviewedAt": "2027-01-01T18:03:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agents",
+        "label": "Conversation access",
+        "summary": "Stores card state and sends selections to the originating agent."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8528"
+  }
+}

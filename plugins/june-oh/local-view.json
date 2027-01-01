@@ -8,18 +8,19 @@
   ],
   "repository": {
     "url": "https://github.com/june-oh/paseo-local-view",
-    "commit": "7dc12f10d857feff237d70477c3ed8d6fc565b62"
+    "commit": "69c5851b0ea0f6390988683956e62aa713814554"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/paseo-local-view.git",
-    "commit": "7dc12f10d857feff237d70477c3ed8d6fc565b62",
-    "tag": "v0.3.0"
+    "commit": "69c5851b0ea0f6390988683956e62aa713814554",
+    "tag": "v0.4.0"
   },
-  "reviewedAt": "2026-12-27T18:03:04Z",
+  "reviewedAt": "2027-01-01T14:03:55Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8499",
     "platforms": [
       "desktop",
       "web",
@@ -30,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and plugin entry points."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "installation",
-        "summary": "No build or dependency installation is required."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -57,8 +58,12 @@
         "id": "cap.tasks",
         "label": "Markdown tasks",
         "summary": "Checking a task updates its checkbox in the original Markdown file."
+      },
+      {
+        "id": "cap.chat-images",
+        "label": "Chat images",
+        "summary": "Reads chat timelines for the gallery and can copy tables as images or text."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7596"
+    ]
   }
 }

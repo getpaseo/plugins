@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/ryugi-paseo-plugin.git",
-    "commit": "81d2866e6646461a8bb860ec7cfd3850230a923d",
-    "tag": "v0.4.2"
+    "commit": "0bfc970bb54c70c10667c9b5f3a032a528002ac9",
+    "tag": "v0.4.3"
   },
   "repository": {
     "url": "https://github.com/zwmmm/ryugi-paseo-plugin",
-    "commit": "81d2866e6646461a8bb860ec7cfd3850230a923d"
+    "commit": "0bfc970bb54c70c10667c9b5f3a032a528002ac9"
   },
   "categories": [
     "orchestration",
@@ -17,15 +17,15 @@
   "submittedAt": "2026-11-25T14:04:28Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-25T14:04:28Z",
-  "reviewedAt": "2027-01-01T08:05:37.386Z",
+  "reviewedAt": "2027-01-01T18:03:13Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8460",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8533",
     "notes": [
       {
         "id": "dependency-scope",
-        "summary": "The bundled Artideck runtime (artideck 1.122.0, about 9 MB of compiled JavaScript and WebAssembly) was checked for integrity, install scripts and network destinations, not read in full."
+        "summary": "Checked the locked Artideck 2.3.17 installation and the mobile button change without auditing the entire compiled runtime."
       }
     ],
     "passed": [

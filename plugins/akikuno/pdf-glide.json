@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "pdf-glide",
-    "version": "0.21.0",
-    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.21.0.tgz",
-    "integrity": "sha512-w0g8D7QJ42lyeko5DIdiEV1z4vJqNqpKvux3AI0EKJG+jSKO8n3vUSzZG44rvabjHTI3p4Xxn/bOWyETG/F9ew=="
+    "version": "0.22.0",
+    "resolved": "https://registry.npmjs.org/pdf-glide/-/pdf-glide-0.22.0.tgz",
+    "integrity": "sha512-3fItQhjMJg66ljqyA9bmuFGHEUurqv8vTVwVkoK4XmNtbxjNZi1e8qyxlmnqQgWPhvSXZpt2h+nUn8pYS2lwAA=="
   },
   "repository": {
     "url": "https://github.com/akikuno/pdf-glide",
-    "commit": "19610b935077f6c06a43c9154c0f4b2f1ed5fb47"
+    "commit": "2edac1ab48c5d30632f0091c9d03192cafa3e0d7"
   },
   "categories": [
     "workspaces"
@@ -17,39 +17,5 @@
   "submittedAt": "2026-12-19T11:33:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:26:41Z",
-  "reviewedAt": "2026-12-29T02:03:59Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7794",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified both published tarballs against their npm SHA-512 digests."
-      },
-      {
-        "id": "changes",
-        "summary": "The embedded PDF reader uses the existing host and workspace checks."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.files",
-        "label": "Local PDF rendering",
-        "summary": "Reads workspace PDFs after checking their real paths and renders pages locally in a PDFium worker."
-      },
-      {
-        "id": "cap.sharing",
-        "label": "PDF sharing",
-        "summary": "Search and text selection use local PDF data and users can share the original file."
-      }
-    ]
-  }
+  "reviewedAt": "2027-01-01T13:46:50Z"
 }

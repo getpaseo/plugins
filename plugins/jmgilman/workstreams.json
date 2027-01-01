@@ -17,5 +17,49 @@
   "submittedAt": "2027-01-01T06:03:15Z",
   "submittedBy": "jmgilman",
   "publishedAt": "2027-01-01T06:03:15Z",
-  "reviewedAt": "2027-01-01T13:49:17Z"
+  "reviewedAt": "2027-01-01T14:04:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8511",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Workspace files",
+        "summary": "Stores briefs, notes and scratch files under ~/.streams and can create Git worktrees."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Git and GitHub CLI",
+        "summary": "Runs Git and optionally gh for stream sync and pull request status."
+      },
+      {
+        "id": "cap.sync",
+        "label": "Remote storage",
+        "summary": "By default, enabled projects push notes and scratch files to origin where repository readers can see them."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent summaries",
+        "summary": "Sends recent messages to the selected agent provider for background summaries unless disabled."
+      }
+    ]
+  }
 }

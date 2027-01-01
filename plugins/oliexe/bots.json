@@ -19,11 +19,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "oliexe",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-30T10:03:22Z",
+  "reviewedAt": "2027-01-01T10:04:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8084",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8473",
     "platforms": [
       "desktop",
       "web",
@@ -34,11 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
+        "summary": "Verified the npm SHA-512 hash and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build commands."
+        "summary": "Checked the npm shrinkwrap including the updated ws dependency."
       }
     ],
     "capabilities": [
@@ -57,6 +57,11 @@
         "id": "cap.daemon",
         "label": "Daemon connection",
         "summary": "Uses the private owner endpoint when available to connect bots to the local daemon."
+      },
+      {
+        "id": "cap.chat-rpc",
+        "label": "Local chat creation",
+        "summary": "Lets other callers on the same host list available bots and open idle chats."
       }
     ]
   }

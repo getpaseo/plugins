@@ -1,0 +1,21 @@
+{
+  "id": "pyrevo/plugin",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/pyrevo/paseo-chalkblocks.git",
+    "commit": "653f47a34f9b24298363e68d07589105cff91120",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/pyrevo/paseo-chalkblocks",
+    "commit": "653f47a34f9b24298363e68d07589105cff91120"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2027-01-01T00:02:17Z",
+  "submittedBy": "pyrevo",
+  "publishedAt": "2027-01-01T00:02:17Z",
+  "reviewedAt": "2027-01-01T00:02:17Z"
+}

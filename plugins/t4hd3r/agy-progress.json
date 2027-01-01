@@ -1,0 +1,50 @@
+{
+  "id": "t4hd3r/agy-progress",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/T4HD3R/paseo-agy-progress.git",
+    "commit": "def47b7097cf2ffe9b7436730876f83865ff49d6",
+    "tag": "v0.1.0"
+  },
+  "repository": {
+    "url": "https://github.com/T4HD3R/paseo-agy-progress",
+    "commit": "def47b7097cf2ffe9b7436730876f83865ff49d6"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2027-01-01T18:54:05Z",
+  "submittedBy": "T4HD3R",
+  "publishedAt": "2027-01-01T20:01:25Z",
+  "reviewedAt": "2027-01-01T20:01:25Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8541",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the release tag against the pinned Git commit."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client and server ship readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.prompts",
+        "label": "Session instructions",
+        "summary": "Adds the selected progress instruction to new Antigravity sessions."
+      }
+    ]
+  }
+}

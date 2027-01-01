@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-changes-plus",
-    "version": "0.1.1",
-    "resolved": "https://registry.npmjs.org/paseo-changes-plus/-/paseo-changes-plus-0.1.1.tgz",
-    "integrity": "sha512-B6xfU4vnB1D7Dc59Njd9iqBKecAk5tV5/Emfn6y8iS+3viMWlQ1dO9gCzfI137dY19QjXPqPW2nx+fzR/IGLRg=="
+    "version": "0.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-changes-plus/-/paseo-changes-plus-0.2.0.tgz",
+    "integrity": "sha512-5RmrTRrGZLmEwr+4Ck6Dd9Be2L1Gzn9MwB65Ugr28sgxS2P1c4BBeh7pAbK2pcVPCwyBJiWtbAnD+VDI9sn5HQ=="
   },
   "repository": {
     "url": "https://github.com/hichamboushaba/paseo-plugins/tree/HEAD/changes-plus",
-    "commit": "80262fc1909d84852f8d12bb4d46e84066bb4172"
+    "commit": "9523fec00f83de8d4b8d9b6c1197276e4c16c2c8"
   },
   "categories": [
     "git",
@@ -18,40 +18,5 @@
   "submittedAt": "2026-12-31T22:00:58Z",
   "submittedBy": "hichamboushaba",
   "publishedAt": "2026-12-31T22:00:58Z",
-  "reviewedAt": "2027-01-01T14:04:18Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8510",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the published npm tarball against its SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build step is required."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Local Git commands",
-        "summary": "Runs Git to read changes and commit history."
-      },
-      {
-        "id": "cap.agents",
-        "label": "AI threads",
-        "summary": "Sends selected lines and optional chat context to a background agent that can edit workspace files.",
-        "details": "Ask mode enforcement depends on the provider. The plugin stores thread data and undo snapshots on the host and checks file hashes before restoring edits."
-      }
-    ]
-  }
+  "reviewedAt": "2027-01-01T22:48:56Z"
 }

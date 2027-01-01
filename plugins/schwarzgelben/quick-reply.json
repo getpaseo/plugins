@@ -1,13 +1,15 @@
 {
   "id": "schwarzgelben/quick-reply",
   "artifact": {
-    "kind": "git",
-    "remote": "https://github.com/schwarzgelben/paseo-quick-reply.git",
-    "commit": "a64773a143d0d0c6a0de86979446f0112804548f"
+    "kind": "npm",
+    "package": "paseo-quick-reply",
+    "version": "0.2.3",
+    "resolved": "https://registry.npmjs.org/paseo-quick-reply/-/paseo-quick-reply-0.2.3.tgz",
+    "integrity": "sha512-tfmw3JmaW76IF2xu0aSqoN+FDC7HHFvIHAKGZo5kO5600A0Ia8FuQnSQY6e2AICHWnuOHtZw1B6bJdWuDUHpEQ=="
   },
   "repository": {
     "url": "https://github.com/schwarzgelben/paseo-quick-reply",
-    "commit": "a64773a143d0d0c6a0de86979446f0112804548f"
+    "commit": "dfb10dde62d9f684b6eab7e31d033dc01444a840"
   },
   "categories": [
     "extras",
@@ -16,10 +18,11 @@
   "submittedAt": "2027-01-01T08:02:21.557Z",
   "submittedBy": "schwarzgelben",
   "publishedAt": "2027-01-01T08:02:21.557Z",
-  "reviewedAt": "2027-01-01T10:04:50Z",
+  "reviewedAt": "2027-01-01T20:01:50Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8539",
     "platforms": [
       "desktop",
       "web",
@@ -27,22 +30,26 @@
       "android"
     ],
     "notes": [],
-    "capabilities": [
-      {
-        "id": "cap.chat",
-        "label": "Chat suggestions",
-        "summary": "Adds prompt instructions, reads recent replies and fills your draft when you select a suggestion."
-      }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8479",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the npm archive against its published SHA-512 digest."
       },
       {
-        "id": "dependencies",
-        "summary": "No runtime dependency installation or build command required."
+        "id": "obfuscation",
+        "summary": "The client and server ship readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.prompts",
+        "label": "Session instructions",
+        "summary": "Asks the agent to suggest follow-up replies."
+      },
+      {
+        "id": "cap.timeline",
+        "label": "Conversation history",
+        "summary": "Reads recent agent messages to offer replies you can add to your draft."
       }
     ]
   }

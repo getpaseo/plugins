@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/xenowei/paseo-skills-sh.git",
-    "commit": "69e300398bf1fd2a1e092aaab7cd156ae9fd6871"
+    "commit": "d26cbc1e9423774dd5c250c8e311200ee4d10f2f",
+    "tag": "v0.2.1"
   },
   "repository": {
     "url": "https://github.com/xenowei/paseo-skills-sh",
-    "commit": "69e300398bf1fd2a1e092aaab7cd156ae9fd6871"
+    "commit": "d26cbc1e9423774dd5c250c8e311200ee4d10f2f"
   },
   "categories": [
     "sidebar",
@@ -16,11 +17,11 @@
   "submittedAt": "2026-12-04T04:06:11Z",
   "submittedBy": "xenowei",
   "publishedAt": "2026-12-04T06:02:01Z",
-  "reviewedAt": "2026-12-15T14:02:29Z",
+  "reviewedAt": "2027-01-01T18:03:13Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5772",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8530",
     "platforms": [
       "desktop",
       "web"

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-quick-reply",
-    "version": "0.2.3",
-    "resolved": "https://registry.npmjs.org/paseo-quick-reply/-/paseo-quick-reply-0.2.3.tgz",
-    "integrity": "sha512-tfmw3JmaW76IF2xu0aSqoN+FDC7HHFvIHAKGZo5kO5600A0Ia8FuQnSQY6e2AICHWnuOHtZw1B6bJdWuDUHpEQ=="
+    "version": "0.2.4",
+    "resolved": "https://registry.npmjs.org/paseo-quick-reply/-/paseo-quick-reply-0.2.4.tgz",
+    "integrity": "sha512-jrwc2F5vzcpj+e2pEDqhGtBSAet3jbZACrNtz79WZvSXmErIJ2cBVsErS9L2duhwFK3LjLrSdNN5tofC8ATh/g=="
   },
   "repository": {
     "url": "https://github.com/schwarzgelben/paseo-quick-reply",
-    "commit": "dfb10dde62d9f684b6eab7e31d033dc01444a840"
+    "commit": "cf54a208d34a51c911f3cd2fd572b1a6353e9063"
   },
   "categories": [
     "extras",
@@ -18,39 +18,5 @@
   "submittedAt": "2027-01-01T08:02:21.557Z",
   "submittedBy": "schwarzgelben",
   "publishedAt": "2027-01-01T08:02:21.557Z",
-  "reviewedAt": "2027-01-01T20:01:50Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8539",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the npm archive against its published SHA-512 digest."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "The client and server ship readable source."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.prompts",
-        "label": "Session instructions",
-        "summary": "Asks the agent to suggest follow-up replies."
-      },
-      {
-        "id": "cap.timeline",
-        "label": "Conversation history",
-        "summary": "Reads recent agent messages to offer replies you can add to your draft."
-      }
-    ]
-  }
+  "reviewedAt": "2027-01-01T22:51:15Z"
 }

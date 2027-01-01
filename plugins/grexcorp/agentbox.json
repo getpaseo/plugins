@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-agentbox",
-    "version": "1.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-agentbox/-/paseo-agentbox-1.1.0.tgz",
-    "integrity": "sha512-potlEFkVE+cOaK1yV7i6eYVt8tN6pjKPVO+EffYKBieJynt20LInv4Dv6PfzJWGzx11/PHp9C1bzySharSmktw=="
+    "version": "1.2.0",
+    "resolved": "https://registry.npmjs.org/paseo-agentbox/-/paseo-agentbox-1.2.0.tgz",
+    "integrity": "sha512-AweWd6/nnZNJ8yXt34O3E3WsyRf2OdFYMlhv5zGURgEV9BxYqtrDT9JwjwoWo0h62cCqVRD/oqtHVtf1M2+0YA=="
   },
   "repository": {
     "url": "https://github.com/grexcorp/paseo-agentbox",
-    "commit": "b917bb0de2c9ddf76ea3a87bcee8ce1dbe05b413"
+    "commit": "087ffa1ff7c34792e362ad0fa79eb45ff45caaf2"
   },
   "categories": [
     "daemon-management",
@@ -19,57 +19,5 @@
   "submittedAt": "2026-12-25T00:01:12Z",
   "submittedBy": "mygrexit",
   "publishedAt": "2026-12-25T00:01:12Z",
-  "reviewedAt": "2026-12-31T14:03:28Z",
-  "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8365",
-    "platforms": [
-      "desktop",
-      "web"
-    ],
-    "notes": [
-      {
-        "id": "seccomp",
-        "summary": "The review covered the packaged seccomp filters as binary data without independently rebuilding them."
-      }
-    ],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the npm version and SHA-512 digest."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation is required."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.subprocesses",
-        "label": "Local commands",
-        "summary": "Runs Podman and system tools to manage project containers and can patch the local Paseo service in box mode."
-      },
-      {
-        "id": "cap.network",
-        "label": "Downloads",
-        "summary": "Builds images from Docker Hub, Debian and npm after setup consent and can run scheduled updates."
-      },
-      {
-        "id": "cap.credentials",
-        "label": "Credentials",
-        "summary": "Uses configured Claude accounts and optional Infisical credentials for agent sessions."
-      },
-      {
-        "id": "cap.files",
-        "label": "Box files",
-        "summary": "Transfers files between connected clients and project boxes and manages snapshots."
-      },
-      {
-        "id": "cap.git",
-        "label": "Git access",
-        "summary": "Runs supported Paseo fetch, pull and push requests inside the project box using a short-lived session."
-      }
-    ]
-  }
+  "reviewedAt": "2027-01-01T22:48:15Z"
 }

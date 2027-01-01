@@ -3,12 +3,12 @@
   "artifact": {
     "remote": "https://github.com/Mr-DooSun/atrium.git",
     "kind": "git",
-    "commit": "7241c14e56bf85b62a30db46dc492de625e09a1e",
-    "tag": "v0.55.0"
+    "commit": "2b42feb52b14db462b0c42d0c95fb542b923ab68",
+    "tag": "v0.56.0"
   },
   "repository": {
     "url": "https://github.com/Mr-DooSun/atrium",
-    "commit": "7241c14e56bf85b62a30db46dc492de625e09a1e"
+    "commit": "2b42feb52b14db462b0c42d0c95fb542b923ab68"
   },
   "categories": [
     "sidebar",
@@ -19,11 +19,11 @@
   "submittedAt": "2026-11-20T11:12:21Z",
   "submittedBy": "Mr-DooSun",
   "publishedAt": "2026-11-20T12:03:22Z",
-  "reviewedAt": "2026-12-30T06:03:45Z",
+  "reviewedAt": "2027-01-01T14:04:08Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8037",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8501",
     "platforms": [
       "desktop",
       "web",
@@ -34,15 +34,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build step."
-      },
-      {
-        "id": "behavior",
-        "summary": "The delivery check reads the target team session timeline to reconcile unconfirmed messages before releasing a sender."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -144,6 +140,11 @@
         "id": "cap.delivery",
         "label": "Message delivery",
         "summary": "The delivery check reads the target team session timeline to reconcile unconfirmed messages before releasing a sender."
+      },
+      {
+        "id": "cap.external-programs",
+        "label": "External programs",
+        "summary": "When enabled, local programs can run teams without per-team approval and resume them on listed profiles."
       }
     ]
   }

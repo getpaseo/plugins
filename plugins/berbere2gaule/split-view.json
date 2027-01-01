@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
-    "commit": "30f7a6baf30649face39a4fce60ce8b3cbfaea06",
-    "tag": "v1.1.0"
+    "commit": "f2a1210feb32093ed9f2a34aeb9a8324b57f0d18",
+    "tag": "v1.2.0"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-split-view",
-    "commit": "30f7a6baf30649face39a4fce60ce8b3cbfaea06"
+    "commit": "f2a1210feb32093ed9f2a34aeb9a8324b57f0d18"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-18T19:24:22Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-21T20:00:55Z",
-  "reviewedAt": "2026-12-29T22:02:51Z",
+  "reviewedAt": "2027-01-01T20:04:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7989",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8548",
     "platforms": [
       "desktop",
       "web",
@@ -67,6 +67,11 @@
         "id": "cap.split-view",
         "label": "Conversation sharing",
         "summary": "On request, sends the last reply or full history to a new agent with your chosen provider."
+      },
+      {
+        "id": "cap.browser",
+        "label": "Local servers",
+        "summary": "Displays a temporary local site pane through Easy Browser on the selected host."
       }
     ]
   }

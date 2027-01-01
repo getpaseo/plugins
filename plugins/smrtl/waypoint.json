@@ -1,0 +1,21 @@
+{
+  "id": "smrtl/waypoint",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-plugin-waypoint",
+    "version": "1.0.0",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-waypoint/-/paseo-plugin-waypoint-1.0.0.tgz",
+    "integrity": "sha512-Im+9wdwLIxN1CUPtLiiXqMmjB2SOV41GE+ffH7fVzEihSdBQNjAN/fczXoGwXARx+tfbJpcFDH3BEfuzBL/Gtw=="
+  },
+  "repository": {
+    "url": "https://github.com/smrtl/paseo-plugin-waypoint",
+    "commit": "f072ad9de8ba0dc06cb3a3af85432b04903af36b"
+  },
+  "categories": [
+    "orchestration"
+  ],
+  "submittedAt": "2027-01-01T00:02:13Z",
+  "submittedBy": "smrtl",
+  "publishedAt": "2027-01-01T00:02:13Z",
+  "reviewedAt": "2027-01-01T00:02:13Z"
+}

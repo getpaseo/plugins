@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-workstreams",
-    "version": "0.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-workstreams/-/paseo-plugin-workstreams-0.1.0.tgz",
-    "integrity": "sha512-+M8qWxyIpcyAM2Wj9wp3QCHqRNQkCXRXMRunQWR1ok8rnCk8xh0QsisNXALgaa5W+nVZZn38Cl2P1lAS8zyIkg=="
+    "version": "0.1.1",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-workstreams/-/paseo-plugin-workstreams-0.1.1.tgz",
+    "integrity": "sha512-LV6L0rmbPgHURmW//eH7uDoroo+N0/Cp7SnLOcLUZp5u5lU5qopcsWN5LNDh7+4k2J1A4EM4RKWl2gdV2XWi1Q=="
   },
   "repository": {
     "url": "https://github.com/jmgilman/workstreams",
-    "commit": "d744e3751fc0ab8c8ab06f911e587f3e2d19f8e3"
+    "commit": "1a27a803891c90debea8ce5263fc64677c7ac6b5"
   },
   "categories": [
     "workspaces"
@@ -17,11 +17,11 @@
   "submittedAt": "2027-01-01T06:03:15Z",
   "submittedBy": "jmgilman",
   "publishedAt": "2027-01-01T06:03:15Z",
-  "reviewedAt": "2027-01-01T06:03:24Z",
+  "reviewedAt": "2027-01-01T14:04:19Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8457",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8511",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the published npm package against its SHA-512 digest."
+        "summary": "Verified the published npm tarball against its SHA-512 digest."
       },
       {
-        "id": "installation",
-        "summary": "No dependency installation or build is required."
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [

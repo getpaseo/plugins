@@ -1,0 +1,20 @@
+{
+  "id": "sudosubin/meeting-notes",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/sudosubin/paseo-plugins.git",
+    "pluginPath": "paseo-meeting-notes/src",
+    "commit": "1fa6fbbfbae5143d37e850bed1a3355aad8628e6"
+  },
+  "repository": {
+    "url": "https://github.com/sudosubin/paseo-plugins",
+    "commit": "1fa6fbbfbae5143d37e850bed1a3355aad8628e6"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "sudosubin",
+  "submittedAt": "2027-01-01T17:53:24Z",
+  "publishedAt": "2027-01-01T18:03:13Z",
+  "reviewedAt": "2027-01-01T18:03:13Z"
+}

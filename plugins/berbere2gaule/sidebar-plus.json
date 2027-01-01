@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "d505b15df23f8e3aabfbcf8c8c143aadef6fdddc"
+    "commit": "a3eacee0a441ba61ca1feb434bb146a7784ef199",
+    "tag": "v1.6.0"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "d505b15df23f8e3aabfbcf8c8c143aadef6fdddc"
+    "commit": "a3eacee0a441ba61ca1feb434bb146a7784ef199"
   },
   "categories": [
     "sidebar"
@@ -15,11 +16,11 @@
   "submittedAt": "2026-12-23T19:28:44Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-23T20:02:32Z",
-  "reviewedAt": "2027-01-01T00:02:15Z",
+  "reviewedAt": "2027-01-01T20:04:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8435",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8549",
     "platforms": [
       "desktop",
       "web",
@@ -68,6 +69,11 @@
         "id": "cap.sidebar-plus",
         "label": "Project actions",
         "summary": "Shows workspace activity across hosts and supports group archiving and second opinions through Split view."
+      },
+      {
+        "id": "cap.browser",
+        "label": "Local servers",
+        "summary": "Opens the selected workspace’s local servers tab through Easy Browser on the same host."
       }
     ]
   }

@@ -1,0 +1,50 @@
+{
+  "id": "pyrevo/paseo-chalkblocks",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/pyrevo/paseo-chalkblocks.git",
+    "commit": "653f47a34f9b24298363e68d07589105cff91120",
+    "pluginPath": "plugin"
+  },
+  "repository": {
+    "url": "https://github.com/pyrevo/paseo-chalkblocks",
+    "commit": "653f47a34f9b24298363e68d07589105cff91120"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "submittedAt": "2027-01-01T00:02:17Z",
+  "submittedBy": "pyrevo",
+  "publishedAt": "2027-01-01T00:02:17Z",
+  "reviewedAt": "2027-01-01T00:02:17Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the tagged Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.agent",
+        "label": "Agent instructions",
+        "summary": "Adds formatting instructions when an agent opens and renders structured chat blocks locally."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8437"
+  }
+}

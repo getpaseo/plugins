@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@ajma/paseo-workspace-organizer",
-    "version": "0.1.5",
-    "resolved": "https://registry.npmjs.org/@ajma/paseo-workspace-organizer/-/paseo-workspace-organizer-0.1.5.tgz",
-    "integrity": "sha512-2udBhUiFBrkWZ2+A9fNyh+cxIzwpNUJagPgnKYKS8m2nmLQ5n1DGcdfvAt16y2fX9ytEtiL5N/Bgtna3oaAxWA=="
+    "version": "0.1.6",
+    "resolved": "https://registry.npmjs.org/@ajma/paseo-workspace-organizer/-/paseo-workspace-organizer-0.1.6.tgz",
+    "integrity": "sha512-fR1kprUOSL7pyzv9tCWPfxoFPaZT4aOM01qYCulThenIlnEPh6kNyVhj1yyr5OMMrsb6RTMRhjMomvtWcGfa/g=="
   },
   "repository": {
     "url": "https://github.com/ajma/paseo-workspace-organizer"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-18T20:13:30Z",
   "submittedBy": "ajma",
   "publishedAt": "2026-11-18T21:00:58Z",
-  "reviewedAt": "2026-12-14T22:25:00Z",
+  "reviewedAt": "2026-12-31T14:03:24Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5473",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8363",
     "platforms": [
       "desktop",
       "web",

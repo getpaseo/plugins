@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/versun/paseo-todo.git",
-    "commit": "3607f374dc3f873d4843ccf5617602a89d6244fe",
-    "tag": "v0.6.1"
+    "commit": "7beffcc32e22bb28c15c0567880d04b4e23d09b9",
+    "tag": "v0.6.2"
   },
   "repository": {
     "url": "https://github.com/versun/paseo-todo",
-    "commit": "3607f374dc3f873d4843ccf5617602a89d6244fe"
+    "commit": "7beffcc32e22bb28c15c0567880d04b4e23d09b9"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-16T12:56:20Z",
   "submittedBy": "versun",
   "publishedAt": "2026-11-16T13:01:30Z",
-  "reviewedAt": "2026-12-15T16:04:45Z",
+  "reviewedAt": "2026-12-31T02:01:59Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5813",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8247",
     "platforms": [
       "desktop",
       "web",
@@ -32,7 +32,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Tag v0.6.1 matches the reviewed Git commit."
+        "summary": "Verified the pinned Git tree, manifest and entry files."
       },
       {
         "id": "dependencies",
@@ -40,8 +40,7 @@
       },
       {
         "id": "update",
-        "summary": "Starts the reminder scanner when the plugin loads and caches known project paths so reminders fire after a daemon restart.",
-        "details": "server/reminders.ts adds a targets.json cache written beside the reminder state; index.server.ts registers observation hooks only to capture the daemon API. No new network or process access."
+        "summary": "Background reminders use the daemon service account when available and retain the legacy fallback."
       }
     ],
     "capabilities": [

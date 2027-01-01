@@ -8,13 +8,14 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/0xCosmosly/magic-to-do-list.git",
-    "commit": "bd0e3971e6a3ff1fbcb7afed73363d3b05a938f4"
+    "commit": "5a3e199af52bd67b8318752b1a030ab0deac73d1",
+    "tag": "v0.1.2"
   },
   "repository": {
     "url": "https://github.com/0xCosmosly/magic-to-do-list",
-    "commit": "bd0e3971e6a3ff1fbcb7afed73363d3b05a938f4"
+    "commit": "5a3e199af52bd67b8318752b1a030ab0deac73d1"
   },
-  "reviewedAt": "2026-12-23T03:48:31Z",
+  "reviewedAt": "2026-12-31T04:02:52Z",
   "publishedAt": "2026-12-23T03:48:31Z",
   "review": {
     "status": "passed",
@@ -32,7 +33,7 @@
         "summary": "Stores task details and links to chat turns."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6668",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8260",
     "platforms": [
       "desktop",
       "web",
@@ -42,11 +43,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned Git tree includes the manifest and both entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation or build step is required."
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
       }
     ]
   }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "3a8d4433528fa52cfc35b2b54fc6c7da7be16cbc",
+    "commit": "73eb365303b87b4420b7adb1774e677411f1b54e",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "3a8d4433528fa52cfc35b2b54fc6c7da7be16cbc"
+    "commit": "73eb365303b87b4420b7adb1774e677411f1b54e"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-30T20:02:42Z",
+  "reviewedAt": "2026-12-31T06:03:01Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8207",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8311",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and compared it with the previous pin."
+        "summary": "Verified the Git commit, manifest and both entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build command is declared."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -98,6 +98,11 @@
         "id": "cap.git",
         "label": "Change review",
         "summary": "Runs Git with a temporary index to capture workspace changes for a reviewer agent."
+      },
+      {
+        "id": "cap.recovery",
+        "label": "Provider fallback",
+        "summary": "Can move a request after quota or service failures automatically or with your approval."
       }
     ]
   }

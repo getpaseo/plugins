@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-agent-usage.git",
-    "commit": "609903de7466d7d68c5f97a9e60d4a51769f5a25"
+    "commit": "cb5c0703e7ca399cf936f3e92d411082e9d76ffa"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-agent-usage",
-    "commit": "609903de7466d7d68c5f97a9e60d4a51769f5a25"
+    "commit": "cb5c0703e7ca399cf936f3e92d411082e9d76ffa"
   },
   "categories": [
     "utils",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-10-16T03:37:23Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-10-16T04:07:01Z",
-  "reviewedAt": "2026-12-03T10:20:00Z",
+  "reviewedAt": "2026-12-31T14:03:12Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4233",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8352",
     "platforms": [
       "desktop",
       "web",
@@ -31,20 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 609903d is the v0.9.1 release on CasonMo/paseo-agent-usage, owned by the submitting account."
-      },
-      {
-        "id": "update-scope",
-        "summary": "Compared with the previously reviewed 5ff8b42, only the version number changes in package.json, package-lock.json and shared/version.ts.",
-        "details": "The author rewrote the repository history; commit 10de85e on the new history has the same tree as the old pin 5ff8b42, and git diff 5ff8b42 609903d touches 3 files, +4/-4."
+        "summary": "Verified the pinned Git tree and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build step; package.json lists only development dependencies."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source; the bundled SSH collector is generated from server/remote/collector.ts and is unchanged in this update."
+        "summary": "No install or build commands are required."
       }
     ],
     "capabilities": [
@@ -57,7 +48,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Runs ssh",
-        "summary": "Connects with the system ssh command to remote hosts you configure and runs a read-only usage collector there.",
+        "summary": "Runs the usage collector over SSH on configured hosts and maintains its remote cache.",
         "details": "server/remote/ssh.ts calls spawnProcess(\"ssh\", args); the collector writes only an incremental cache under ~/.cache/agent-usage-plugin on the remote host."
       },
       {

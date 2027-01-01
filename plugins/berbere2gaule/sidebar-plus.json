@@ -3,22 +3,23 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "96905c0c992c78ee88215f5b5a71733c0cb21805",
-    "tag": "v1.3.0"
+    "commit": "d505b15df23f8e3aabfbcf8c8c143aadef6fdddc"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "96905c0c992c78ee88215f5b5a71733c0cb21805"
+    "commit": "d505b15df23f8e3aabfbcf8c8c143aadef6fdddc"
   },
   "categories": [
     "sidebar"
   ],
-  "submittedBy": "Berbere2Gaule",
   "submittedAt": "2026-12-23T19:28:44Z",
+  "submittedBy": "Berbere2Gaule",
+  "publishedAt": "2026-12-23T20:02:32Z",
+  "reviewedAt": "2027-01-01T00:02:15Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7987",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8435",
     "platforms": [
       "desktop",
       "web",
@@ -29,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the tagged Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No manifest install or build commands."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -61,7 +62,7 @@
       {
         "id": "cap.archiving",
         "label": "Archiving",
-        "summary": "Archives selected workspaces from project and agent menus after confirmation."
+        "summary": "Archives selected workspaces and restores items from the Archived screen."
       },
       {
         "id": "cap.sidebar-plus",
@@ -69,7 +70,5 @@
         "summary": "Shows workspace activity across hosts and supports group archiving and second opinions through Split view."
       }
     ]
-  },
-  "reviewedAt": "2026-12-29T22:02:49Z",
-  "publishedAt": "2026-12-23T20:02:32Z"
+  }
 }

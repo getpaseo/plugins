@@ -3,25 +3,24 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/edynasty/paseo-plugin-agy-telemetry.git",
-    "commit": "6dd3a8fd65462d369c21213ca350faa9158f04be",
-    "pluginPath": "plugins/session-stats",
-    "tag": "session-stats-v0.1.2"
+    "commit": "bbefdc737666c760eb3766ad6cd148d043a2b714",
+    "pluginPath": "plugins/session-stats"
   },
   "repository": {
     "url": "https://github.com/edynasty/paseo-plugin-agy-telemetry",
-    "commit": "6dd3a8fd65462d369c21213ca350faa9158f04be"
+    "commit": "bbefdc737666c760eb3766ad6cd148d043a2b714"
   },
   "categories": [
     "utils"
   ],
   "submittedAt": "2026-12-20T14:55:08Z",
   "submittedBy": "edynasty",
-  "reviewedAt": "2026-12-24T02:02:55Z",
+  "reviewedAt": "2026-12-31T04:02:52Z",
   "publishedAt": "2026-12-23T04:58:52Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7036",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8275",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "No dependency installation is required."
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
@@ -44,6 +43,11 @@
         "id": "cap.usage-history",
         "label": "Usage history",
         "summary": "Reads local transcripts and provider usage databases and stores coordination state on the host."
+      },
+      {
+        "id": "cap.lumen",
+        "label": "Lumen Cortex usage",
+        "summary": "Reads local Lumen Cortex usage data for session statistics."
       }
     ]
   }

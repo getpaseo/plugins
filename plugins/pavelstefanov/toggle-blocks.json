@@ -1,0 +1,49 @@
+{
+  "id": "pavelstefanov/toggle-blocks",
+  "categories": [
+    "utils"
+  ],
+  "submittedBy": "PavelStefanov",
+  "submittedAt": "2026-12-31T05:07:37Z",
+  "publishedAt": "2026-12-31T06:03:01Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/PavelStefanov/paseo-toggle-blocks.git",
+    "commit": "ac6c31d7ffa16168d79334922081d2a67ac9397d",
+    "tag": "v0.1.2"
+  },
+  "repository": {
+    "url": "https://github.com/PavelStefanov/paseo-toggle-blocks",
+    "commit": "ac6c31d7ffa16168d79334922081d2a67ac9397d"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.instructions",
+        "label": "Agent instructions",
+        "summary": "Adds toggle syntax to agent prompts and renders collapsible Markdown sections."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8289",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and plugin entry files."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-31T06:03:01Z"
+}

@@ -9,13 +9,13 @@
   "publishedAt": "2026-12-26T18:04:00Z",
   "repository": {
     "url": "https://github.com/olsonwangyj/paseo-omni-quote",
-    "commit": "26e924c242a5086845238a70438cd2bf641e5c05"
+    "commit": "d71a9f1f82bf08e6101370b9c72a1c0e6ff1ac55"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/olsonwangyj/paseo-omni-quote.git",
-    "commit": "26e924c242a5086845238a70438cd2bf641e5c05",
-    "tag": "v1.2.2"
+    "commit": "d71a9f1f82bf08e6101370b9c72a1c0e6ff1ac55",
+    "tag": "v1.2.3"
   },
   "review": {
     "status": "passed",
@@ -42,14 +42,14 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the Git commit, manifest and both entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No plugin installation commands or build steps."
+        "summary": "No dependency installation or build is required."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7466"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8299"
   },
   "reviewedAt": "2026-12-30T08:03:32Z"
 }

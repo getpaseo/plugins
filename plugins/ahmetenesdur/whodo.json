@@ -3,13 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ahmetenesdur/whodo.git",
-    "commit": "240bcc30fd6dddb422982f71eb15daea44133d6a",
-    "pluginPath": "plugins/paseo",
-    "tag": "v1.6.0"
+    "commit": "eca3c773a27d1fe9f40d9a361a1434ac0b596a5d",
+    "pluginPath": "plugins/paseo"
   },
   "repository": {
     "url": "https://github.com/ahmetenesdur/whodo",
-    "commit": "240bcc30fd6dddb422982f71eb15daea44133d6a"
+    "commit": "eca3c773a27d1fe9f40d9a361a1434ac0b596a5d"
   },
   "categories": [
     "sidebar",
@@ -18,11 +17,11 @@
   "submittedAt": "2026-12-28T00:19:58Z",
   "submittedBy": "ahmetenesdur",
   "publishedAt": "2026-12-28T02:01:12Z",
-  "reviewedAt": "2026-12-28T20:03:37Z",
+  "reviewedAt": "2027-01-01T06:02:39Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7748",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8455",
     "platforms": [
       "desktop",
       "web",
@@ -42,7 +41,7 @@
       },
       {
         "id": "changes",
-        "summary": "Checked notification and finished-agent handling."
+        "summary": "Compared the updated agent labels and settings with the previous release."
       }
     ],
     "capabilities": [

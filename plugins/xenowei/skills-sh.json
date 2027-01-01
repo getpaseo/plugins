@@ -30,7 +30,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Pinned commit 69e3003 is the commit behind tag v0.2.0 in xenowei/paseo-skills-sh and holds the manifest and entry files."
+        "summary": "Verified the v0.2.1 tag, Git pin, manifest and entry files."
       },
       {
         "id": "dependencies",
@@ -46,7 +46,7 @@
       },
       {
         "id": "changes",
-        "summary": "The v0.2.0 additions (symlink deploy, Antigravity permission sync) act only on the folders you configure and are described in the overview."
+        "summary": "The new Discover cache holds public leaderboard results in memory."
       }
     ],
     "capabilities": [

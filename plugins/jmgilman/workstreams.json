@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-plugin-workstreams",
-    "version": "0.1.0",
-    "resolved": "https://registry.npmjs.org/paseo-plugin-workstreams/-/paseo-plugin-workstreams-0.1.0.tgz",
-    "integrity": "sha512-+M8qWxyIpcyAM2Wj9wp3QCHqRNQkCXRXMRunQWR1ok8rnCk8xh0QsisNXALgaa5W+nVZZn38Cl2P1lAS8zyIkg=="
+    "version": "0.1.1",
+    "resolved": "https://registry.npmjs.org/paseo-plugin-workstreams/-/paseo-plugin-workstreams-0.1.1.tgz",
+    "integrity": "sha512-LV6L0rmbPgHURmW//eH7uDoroo+N0/Cp7SnLOcLUZp5u5lU5qopcsWN5LNDh7+4k2J1A4EM4RKWl2gdV2XWi1Q=="
   },
   "repository": {
     "url": "https://github.com/jmgilman/workstreams",
-    "commit": "d744e3751fc0ab8c8ab06f911e587f3e2d19f8e3"
+    "commit": "1a27a803891c90debea8ce5263fc64677c7ac6b5"
   },
   "categories": [
     "workspaces"
@@ -17,49 +17,5 @@
   "submittedAt": "2027-01-01T06:03:15Z",
   "submittedBy": "jmgilman",
   "publishedAt": "2027-01-01T06:03:15Z",
-  "reviewedAt": "2027-01-01T06:03:24Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8457",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the published npm package against its SHA-512 digest."
-      },
-      {
-        "id": "installation",
-        "summary": "No dependency installation or build is required."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.files",
-        "label": "Workspace files",
-        "summary": "Stores briefs, notes and scratch files under ~/.streams and can create Git worktrees."
-      },
-      {
-        "id": "cap.subprocesses",
-        "label": "Git and GitHub CLI",
-        "summary": "Runs Git and optionally gh for stream sync and pull request status."
-      },
-      {
-        "id": "cap.sync",
-        "label": "Remote storage",
-        "summary": "By default, enabled projects push notes and scratch files to origin where repository readers can see them."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agent summaries",
-        "summary": "Sends recent messages to the selected agent provider for background summaries unless disabled."
-      }
-    ]
-  }
+  "reviewedAt": "2027-01-01T13:49:17Z"
 }

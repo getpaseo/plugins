@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "send-to-paseo",
-    "version": "2.10.1",
-    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.10.1.tgz",
-    "integrity": "sha512-10OLTH7sWuiLOGBfpOJIPHSeS+OJLn8Mu+SXPUqOsr/tZybjcM2+hsyApGnyDAJMKj64ucviHlZGz4IGUpZqJw=="
+    "version": "2.11.0",
+    "resolved": "https://registry.npmjs.org/send-to-paseo/-/send-to-paseo-2.11.0.tgz",
+    "integrity": "sha512-WsF/jNpq/qnzJww2iFIVyJInWM1qmAJLXoICe2cJ7e4hxky74m1QEdYkvcqcW3UpPnnsJ9fpq6YAU4HZ4cZSog=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/send-to-paseo/tree/HEAD/plugin",
-    "commit": "e2a8e6a00f1de7035ed0fd656ee9eb501d1da69a"
+    "commit": "7cbb2c5dceb143c9282311aad430569d2a32198a"
   },
   "categories": [
     "git"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-09-10T00:00:00Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-09-10T00:00:00Z",
-  "reviewedAt": "2026-12-29T07:14:07Z",
+  "reviewedAt": "2026-12-31T15:37:28Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7837",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8393",
     "platforms": [
       "desktop",
       "web",
@@ -32,12 +32,12 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The 2.10.1 tarball matches the registry pin and npm SHA-512 metadata."
+        "summary": "The 2.11.0 tarball matches the registry pin and npm SHA-512 metadata."
       },
       {
         "id": "changes",
-        "summary": "Patch release: the Slack setup names your Slack app with characters Slack accepts, asks before making one without a name, and shows the optional icon step after you press Create on a computer; access is unchanged.",
-        "details": "Compared with the previously listed 2.10.0 tarball: 18 files changed, none added or removed. shared/slack-setup/index.mjs builds the names in the Slack app manifest as \"Send to Paseo (name)\" and keeps only English letters, digits, spaces, dots, dashes and underscores from the name. client/slack-setup.tsx shows the resulting name, asks in the page before opening the create link without one, and notices the press on that link on the web. The other changes are version numbers, a test and comments. No new hosts, commands, dependencies or install scripts."
+        "summary": "Minor release: with the plugin Changed My Mind installed, the pull request card gets buttons to edit or take back your message, and settings that can't be read for a moment are no longer replaced; no new network, command or file access.",
+        "details": "Compared with the previously listed tarball: 2 files added (client/cards.ts and a test), 9 changed, none removed. client/cards.ts and client/chat.tsx offer the card's message to Changed My Mind (tomgrin10/edit-messages) through an object on globalThis in the app; without that plugin the card has no buttons. server/settings.ts tries again when settings.json can't be read, and leaves the file as it is instead of writing new settings. Until it can be read, server/bridge.ts doesn't listen and tries again every 15 seconds, and server/slack/index.ts starts Slack once the settings can be read. The other changes are version numbers and tests. No new hosts, commands, dependencies or install scripts."
       }
     ],
     "capabilities": [
@@ -51,7 +51,7 @@
         "id": "cap.agents",
         "label": "Agents and workspaces",
         "summary": "Creates workspaces and agents, or messages an existing agent (also in a workspace that has no project), when the paired extension sends a pull request or, with Slack on, when the Slack user you allowed sends a message; a Slack-started agent is told to reply in that Slack thread as you unless you choose a draft or no reply.",
-        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, messages an existing root agent, or starts an agent in a chosen workspace that has none. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint). server/send-message.ts sends every message to an existing agent: it reads the agent's state and recent timeline, steers a turn that is under way, and otherwise queues the message so it doesn't replace a turn that is still starting."
+        "details": "server/slack/send.ts creates a branch-off worktree in the chosen project and an agent, messages an existing root agent, or starts an agent in a chosen workspace that has none. The prompt carries the Slack message text, file names, author, channel, team and thread ids and the permalink. The reply instruction names the user's own Slack tools (slack_send_message / slack_send_message_draft) or a user-set override (settings.slack.postHint). server/send-message.ts sends every message to an existing agent: it reads the agent's state and recent timeline, steers a turn that is under way, and otherwise queues the message so it doesn't replace a turn that is still starting. A message sent from a pull request carries an id that marks it as written by the user; one that quotes Slack doesn't."
       },
       {
         "id": "cap.subprocesses",
@@ -67,9 +67,9 @@
       },
       {
         "id": "cap.plugin-rpc",
-        "label": "Follow-up",
-        "summary": "Shares the latest failed send's label (a pull request, or a Slack channel) and error with Follow-up through the daemon, and, for the Slack pop-up's search, reads its workspaces' titles, goals, pull requests, linked items and main agents.",
-        "details": "server/slack/send.ts calls follow.list and follow.linked-index when the pop-up opens. Without Follow-up the search covers what Paseo itself knows."
+        "label": "Other plugins",
+        "summary": "Shares the latest failed send's label (a pull request, or a Slack channel) and error with Follow-up through the daemon, for the Slack pop-up's search reads its workspaces' titles, goals, pull requests, linked items and main agents, and lets Changed My Mind edit or take back a pull request message you sent.",
+        "details": "server/slack/send.ts calls follow.list and follow.linked-index when the pop-up opens. Without Follow-up the search covers what Paseo itself knows. client/cards.ts shares an object on globalThis with Changed My Mind in the app; when you press Edit message or Take back message, that plugin gets the agent id, the message ids, your own words and the time you sent it, and does the change itself."
       },
       {
         "id": "cap.slack",

@@ -1,0 +1,65 @@
+{
+  "id": "paseolabs/im-bridge",
+  "submittedAt": "2026-12-31T10:03:35Z",
+  "submittedBy": "ldming",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/PaseoLabs/paseo-im-bridge.git",
+    "commit": "a5daa6242bc7c4398fa847d9074f74e624b12db0",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/PaseoLabs/paseo-im-bridge",
+    "commit": "a5daa6242bc7c4398fa847d9074f74e624b12db0"
+  },
+  "categories": [
+    "orchestration",
+    "utils"
+  ],
+  "reviewedAt": "2026-12-31T14:03:22Z",
+  "publishedAt": "2026-12-31T10:03:35Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8362",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the submitted Git tag and inspected the pinned tree."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses the committed npm lock with lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.network",
+        "label": "Feishu messages",
+        "summary": "Receives Feishu messages and attachments and sends replies and progress to the originating chat."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent access",
+        "summary": "Allowed senders can use the configured session or start group tasks in the selected workspace."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Conversation storage",
+        "summary": "Stores messages and delivery state in SQLite and reads requested task files."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Uses gh for optional GitHub lookups and Python to read bounded task files."
+      }
+    ]
+  }
+}

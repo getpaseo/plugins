@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-omp",
-    "version": "6.7.0",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.7.0.tgz",
-    "integrity": "sha512-7tDzKq0a10pm2MkAkBv6MQglEPqLsYIriiIEwp8VPVm7dJzKBp+8BETJ1c6xXKzAvlKDoyMajbrVNl6yvTYB1A=="
+    "version": "6.7.1",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.7.1.tgz",
+    "integrity": "sha512-5zfdV04CCagKkvKyBr1TeolP3VfrmwRvH+pC0uGOJq7WYR2z8OUa2EO4twFfklWmWX2sUlDFGmpQZs9/OV1hfA=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-omp",
-    "commit": "9de834cac3694687ea3dc2cb42a136da31b9acfe"
+    "commit": "fb6d215e5c82ab4b5ffcba8545a30358e89070ae"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-13",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-13",
-  "reviewedAt": "2026-12-31T00:03:32Z",
+  "reviewedAt": "2026-12-31T14:03:34Z",
   "listing": {
     "name": "OMP",
     "media": [
@@ -28,7 +28,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8233",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8368",
     "platforms": [
       "desktop",
       "web",

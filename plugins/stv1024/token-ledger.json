@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-token-ledger",
-    "version": "0.12.0",
-    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.12.0.tgz",
-    "integrity": "sha512-tAMsMGy/PhDEaCy4r/48FLaYHo27BGevNbYVuqoE7rf4hBVn3P3rzr33SmazBKVIyQ6TYQNHG9yJTWcuRHzXZw=="
+    "version": "0.12.1",
+    "resolved": "https://registry.npmjs.org/paseo-token-ledger/-/paseo-token-ledger-0.12.1.tgz",
+    "integrity": "sha512-HE/M/jfKs3fh9gvnByBwv3vM98bhoVBkAGl2YQQglAKsrjLO8aVg206GmckWcYfUN14h2Yx9ElT2WbdRgnQR9A=="
   },
   "repository": {
     "url": "https://github.com/stv1024/token-ledger",
-    "commit": "ce968d2a09bd1d1e5b31a6fe192949c46e4a07d3"
+    "commit": "735c8cc7136ea8ae9a6ee8f31588ca32238ce362"
   },
   "categories": [
     "sidebar"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-09-29",
   "submittedBy": "stv1024",
   "publishedAt": "2026-09-29",
-  "reviewedAt": "2026-12-24T14:04:04.510Z",
+  "reviewedAt": "2026-12-31T16:02:35Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7156",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8371",
     "platforms": [
       "desktop",
       "web",

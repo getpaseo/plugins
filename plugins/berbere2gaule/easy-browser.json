@@ -1,0 +1,65 @@
+{
+  "id": "berbere2gaule/easy-browser",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Berbere2Gaule/paseo-easy-browser.git",
+    "commit": "6769a01e9c70102b4cd7300b1778f73970934683",
+    "tag": "v0.1.1"
+  },
+  "repository": {
+    "url": "https://github.com/Berbere2Gaule/paseo-easy-browser",
+    "commit": "6769a01e9c70102b4cd7300b1778f73970934683"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2027-01-01T02:42:22Z",
+  "submittedBy": "Berbere2Gaule",
+  "publishedAt": "2027-01-01T04:02:06Z",
+  "reviewedAt": "2027-01-01T08:02:17.412Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Lists listening processes and launches Chrome or Edge with a separate browser profile."
+      },
+      {
+        "id": "cap.network",
+        "label": "Browser and video connections",
+        "summary": "Probes local pages and uses WebRTC with Cloudflare STUN for cross-network video or streams through Paseo."
+      },
+      {
+        "id": "cap.files",
+        "label": "File uploads",
+        "summary": "Keeps selected files in plugin storage until the page closes."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace names",
+        "summary": "Reads workspace paths, branches and script ports to label local servers."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8465",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
+}

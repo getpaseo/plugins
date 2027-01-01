@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/chathtml.git",
-    "commit": "993498117bf115da200320ac106706c07bd66f72",
-    "tag": "v0.1.1"
+    "commit": "4a294076a669193cde81405558558e2ed0bf6e06",
+    "tag": "v0.1.2"
   },
   "repository": {
     "url": "https://github.com/zwmmm/chathtml",
-    "commit": "993498117bf115da200320ac106706c07bd66f72"
+    "commit": "4a294076a669193cde81405558558e2ed0bf6e06"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-12-24T08:55:15Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-12-24T10:06:16Z",
-  "reviewedAt": "2026-12-30T02:02:57Z",
+  "reviewedAt": "2027-01-01T08:05:32.675Z",
   "listing": {
     "media": [
       "https://cdn.jsdelivr.net/gh/zwmmm/chathtml@a26abe9f6af9d3e34b99b9d74711b9768134185c/assets/promo/cover.en.png",
@@ -34,7 +34,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8017",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8459",
     "platforms": [
       "desktop",
       "web"
@@ -43,11 +43,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked installation requirements and dependency sources."
+        "summary": "Verified npm lock sources, integrity hashes and disabled lifecycle scripts."
       }
     ],
     "capabilities": [

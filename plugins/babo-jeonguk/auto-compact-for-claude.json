@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/babo-jeonguk/paseo-auto-compact-for-claude.git",
-    "commit": "778b088b7974d36e4a8fe01249eec71a21fcd09f",
-    "tag": "v1.3.2"
+    "commit": "9a888cc4e295557798b2ba1fbaf5a4310e401e34",
+    "tag": "v1.3.3"
   },
   "repository": {
     "url": "https://github.com/babo-jeonguk/paseo-auto-compact-for-claude",
-    "commit": "778b088b7974d36e4a8fe01249eec71a21fcd09f"
+    "commit": "9a888cc4e295557798b2ba1fbaf5a4310e401e34"
   },
   "categories": [
     "utils"
@@ -20,7 +20,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7517",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8418",
     "platforms": [
       "desktop",
       "web",

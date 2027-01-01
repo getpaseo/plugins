@@ -8,17 +8,18 @@
   "submittedAt": "2026-12-29T15:38:04Z",
   "repository": {
     "url": "https://github.com/bigdaronlee163/paseo-multi-row-tabs",
-    "commit": "a212ccf660c1e7cba0c51d4549fd08b8714ee9b3"
+    "commit": "4ee5be79ffedde2670d543b6973b9c4cbec2bc2f"
   },
   "artifact": {
     "remote": "https://github.com/bigdaronlee163/paseo-multi-row-tabs.git",
     "kind": "git",
-    "commit": "a212ccf660c1e7cba0c51d4549fd08b8714ee9b3"
+    "commit": "4ee5be79ffedde2670d543b6973b9c4cbec2bc2f",
+    "tag": "v0.1.3"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8067",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8442",
     "platforms": [
       "desktop",
       "web"
@@ -31,17 +32,17 @@
       },
       {
         "id": "dependencies",
-        "summary": "No plugin installation commands or build steps."
+        "summary": "No dependency installation or build is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.workspace-tabs",
         "label": "Workspace tabs",
-        "summary": "Adjusts the web workspace tab layout to wrap across rows."
+        "summary": "Changes the tab bar layout in the browser and desktop app."
       }
     ]
   },
-  "reviewedAt": "2026-12-30T08:03:21Z",
+  "reviewedAt": "2027-01-01T02:02:14Z",
   "publishedAt": "2026-12-29T16:02:14Z"
 }

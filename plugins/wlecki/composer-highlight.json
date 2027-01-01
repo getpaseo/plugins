@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-composer-highlight.git",
-    "commit": "962b89abd544f6de6209d029bdf03c64a873f20f",
-    "tag": "v1.2.0"
+    "commit": "82cbe68f73c88013686cf76c7b23b57d56d06feb",
+    "tag": "v1.2.1"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-composer-highlight",
-    "commit": "962b89abd544f6de6209d029bdf03c64a873f20f"
+    "commit": "82cbe68f73c88013686cf76c7b23b57d56d06feb"
   },
   "categories": [
     "extras",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-13T20:01:11Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-12-13T20:01:11Z",
-  "reviewedAt": "2026-12-23T04:52:29Z",
+  "reviewedAt": "2026-12-31T12:03:06Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/6846",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8334",
     "platforms": [
       "desktop",
       "web"
@@ -30,15 +30,15 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "The submitted Git revision resolves to the pinned commit."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "The manifest requests no install or build commands."
+        "summary": "No dependency installation or build is requested."
       },
       {
-        "id": "obfuscation",
-        "summary": "The reviewed TypeScript is readable."
+        "id": "changes",
+        "summary": "The web client styles code inside the composer using the active theme."
       }
     ],
     "capabilities": [

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/livebruce/paseo-auto-router.git",
-    "commit": "73eb365303b87b4420b7adb1774e677411f1b54e",
+    "commit": "eb73d686cd9679977a9ec5586da77d4c052a9848",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/livebruce/paseo-auto-router",
-    "commit": "73eb365303b87b4420b7adb1774e677411f1b54e"
+    "commit": "eb73d686cd9679977a9ec5586da77d4c052a9848"
   },
   "categories": [
     "providers",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T22:46:47Z",
   "submittedBy": "livebruce",
   "publishedAt": "2026-12-03T00:02:02Z",
-  "reviewedAt": "2026-12-31T06:03:01Z",
+  "reviewedAt": "2027-01-01T10:04:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8311",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8487",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and both entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "No runtime dependency installation or build command required."
       }
     ],
     "capabilities": [
@@ -103,6 +103,11 @@
         "id": "cap.recovery",
         "label": "Provider fallback",
         "summary": "Can move a request after quota or service failures automatically or with your approval."
+      },
+      {
+        "id": "cap.classifier-fallback",
+        "label": "Classifier fallback",
+        "summary": "When classifier quota runs out, another configured tier may receive the same request text through a different provider."
       }
     ]
   }

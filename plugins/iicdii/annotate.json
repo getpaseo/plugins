@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-annotate",
-    "version": "0.5.2",
-    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.5.2.tgz",
-    "integrity": "sha512-XJMdrpNnQVWfYrMBpyXFSoUo1iMvG9Zx3zHW9bqocjK/N/5oN20w3uGPwMkBcavkUSyb/e407JqhB7rrvWZ4OA=="
+    "version": "0.5.3",
+    "resolved": "https://registry.npmjs.org/paseo-annotate/-/paseo-annotate-0.5.3.tgz",
+    "integrity": "sha512-wCJcof/6WyKDiEV9Rqf6YEeCiFDp/DxuxDWB3lkL7i6uylmQ1wnP2+8WGLjFCF5WS2hieMwV3MP+wx7Hd1YfGw=="
   },
   "repository": {
     "url": "https://github.com/iicdii/paseo-annotate",
-    "commit": "9e046d8a339d7a71dba0cc60a06422e1e550e93c"
+    "commit": "ab37f80696005f356c2e5f86d10e38c7e77f633a"
   },
   "categories": [
     "utils"
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T15:02:53Z",
   "submittedBy": "iicdii",
   "publishedAt": "2026-12-02T16:02:47Z",
-  "reviewedAt": "2026-12-30T14:02:56Z",
+  "reviewedAt": "2026-12-31T14:03:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8158",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8366",
     "platforms": [
       "desktop",
       "web"

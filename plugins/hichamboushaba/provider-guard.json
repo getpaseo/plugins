@@ -1,0 +1,50 @@
+{
+  "submittedAt": "2026-12-31T15:10:25Z",
+  "submittedBy": "hichamboushaba",
+  "categories": [
+    "providers",
+    "orchestration"
+  ],
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-provider-guard",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/paseo-provider-guard/-/paseo-provider-guard-0.1.0.tgz",
+    "integrity": "sha512-w13M90cLjnCFjGsXPHcPliw0CwIZExSacSSB8P3QRgxVHXobi2qxJvmSmiXt1HryWRlo3EhGbr3/HOlHdc3KuQ=="
+  },
+  "id": "hichamboushaba/provider-guard",
+  "publishedAt": "2026-12-31T18:03:18Z",
+  "repository": {
+    "url": "https://github.com/hichamboushaba/paseo-plugins"
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.git",
+        "label": "Git repositories",
+        "summary": "Reads the origin remote with Git to enforce per-provider launch rules."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8392"
+  },
+  "reviewedAt": "2026-12-31T18:03:18Z"
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "15fd00c76bbe67e722c4a4879576cfb4ab8e500c",
-    "tag": "v1.5.14"
+    "commit": "a68eb5bab90ebdeb6b2e58597226737577b2e6b1",
+    "tag": "v1.5.15"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "15fd00c76bbe67e722c4a4879576cfb4ab8e500c"
+    "commit": "a68eb5bab90ebdeb6b2e58597226737577b2e6b1"
   },
   "categories": [
     "orchestration",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-31T00:03:21Z",
+  "reviewedAt": "2026-12-31T16:02:59Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8236",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8388",
     "platforms": [
       "desktop",
       "web",

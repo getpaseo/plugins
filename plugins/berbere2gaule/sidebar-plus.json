@@ -3,73 +3,17 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "1edaa35abe9d14eaa1b8f0bf17986c2415ad423a",
-    "tag": "v1.4.0"
+    "commit": "d505b15df23f8e3aabfbcf8c8c143aadef6fdddc"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "1edaa35abe9d14eaa1b8f0bf17986c2415ad423a"
+    "commit": "d505b15df23f8e3aabfbcf8c8c143aadef6fdddc"
   },
   "categories": [
     "sidebar"
   ],
-  "submittedBy": "Berbere2Gaule",
   "submittedAt": "2026-12-23T19:28:44Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8423",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No manifest install or build commands."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.workspaces",
-        "label": "Workspace management",
-        "summary": "Lists sessions across hosts and lets you pin, rename or archive selected workspaces.",
-        "details": "client/archive-dialog.tsx asks again before forcing an archive."
-      },
-      {
-        "id": "cap.settings",
-        "label": "Device preferences",
-        "summary": "Stores sidebar preferences on this device and shares host colors and icons with other client plugins."
-      },
-      {
-        "id": "cap.agents",
-        "label": "Agent navigation",
-        "summary": "Shows nested agents and opens selected conversations across connected hosts."
-      },
-      {
-        "id": "cap.workspace-labels",
-        "label": "Workspace labels",
-        "summary": "The client groups sessions by pending questions and supports workspace labels."
-      },
-      {
-        "id": "cap.archiving",
-        "label": "Archiving",
-        "summary": "Archives selected workspaces from project and agent menus after confirmation."
-      },
-      {
-        "id": "cap.sidebar-plus",
-        "label": "Project actions",
-        "summary": "Shows workspace activity across hosts and supports group archiving and second opinions through Split view."
-      }
-    ]
-  },
-  "reviewedAt": "2026-12-29T22:02:49Z",
-  "publishedAt": "2026-12-23T20:02:32Z"
+  "submittedBy": "Berbere2Gaule",
+  "publishedAt": "2026-12-23T20:02:32Z",
+  "reviewedAt": "2027-01-01T00:02:15Z"
 }

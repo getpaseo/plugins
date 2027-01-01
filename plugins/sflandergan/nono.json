@@ -1,0 +1,23 @@
+{
+  "id": "sflandergan/nono",
+  "artifact": {
+    "kind": "npm",
+    "package": "@sflandergan/nono-paseo",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/@sflandergan/nono-paseo/-/nono-paseo-0.1.0.tgz",
+    "integrity": "sha512-DtOX3t4EzAhXwwOmVAhmMyovVVgNsT6LW1T5A4y1eyrxRR5z2b8IPuNzbrA/6cBhfUvK0gq3Xlhb6D4Xg4G/Cw=="
+  },
+  "repository": {
+    "url": "https://github.com/sflandergan/nono-paseo",
+    "commit": "36b2a6aa1d4bead313d1a4ace5aa92f2dbb52a3b"
+  },
+  "categories": [
+    "daemon-management",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2027-01-01T22:02:49Z",
+  "submittedBy": "sflandergan",
+  "publishedAt": "2027-01-01T22:02:49Z",
+  "reviewedAt": "2027-01-01T22:02:49Z"
+}

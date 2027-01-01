@@ -3,20 +3,20 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/schwarzgelben/paseo-quick-reply.git",
-    "commit": "5711c0da2b228d4327312ca5decda62d617f5814"
+    "commit": "a64773a143d0d0c6a0de86979446f0112804548f"
   },
   "repository": {
     "url": "https://github.com/schwarzgelben/paseo-quick-reply",
-    "commit": "5711c0da2b228d4327312ca5decda62d617f5814"
+    "commit": "a64773a143d0d0c6a0de86979446f0112804548f"
   },
   "categories": [
     "extras",
     "utils"
   ],
-  "submittedBy": "schwarzgelben",
   "submittedAt": "2027-01-01T08:02:21.557Z",
-  "reviewedAt": "2027-01-01T08:02:21.557Z",
+  "submittedBy": "schwarzgelben",
   "publishedAt": "2027-01-01T08:02:21.557Z",
+  "reviewedAt": "2027-01-01T10:04:50Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -34,15 +34,15 @@
         "summary": "Adds prompt instructions, reads recent replies and fills your draft when you select a suggestion."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8471",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8479",
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "No runtime dependency installation or build command required."
       }
     ]
   }

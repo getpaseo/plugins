@@ -25,7 +25,7 @@
     "notes": [
       {
         "id": "dependency-scope",
-        "summary": "The bundled Artideck runtime (artideck 1.122.0, about 9 MB of compiled JavaScript and WebAssembly) was checked for integrity, install scripts and network destinations, not read in full."
+        "summary": "Checked the locked Artideck 2.3.17 installation and the mobile button change without auditing the entire compiled runtime."
       }
     ],
     "passed": [

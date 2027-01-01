@@ -3,11 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/ryugi-paseo-plugin.git",
-    "commit": "a7f409fe0b87e885e5c6b6a8710cdcc7cfa6af5f"
+    "commit": "81d2866e6646461a8bb860ec7cfd3850230a923d",
+    "tag": "v0.4.2"
   },
   "repository": {
     "url": "https://github.com/zwmmm/ryugi-paseo-plugin",
-    "commit": "a7f409fe0b87e885e5c6b6a8710cdcc7cfa6af5f"
+    "commit": "81d2866e6646461a8bb860ec7cfd3850230a923d"
   },
   "categories": [
     "orchestration",

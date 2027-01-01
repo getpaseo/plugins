@@ -16,5 +16,39 @@
   "submittedAt": "2027-01-01T00:02:03Z",
   "submittedBy": "matthewpwatkins",
   "publishedAt": "2027-01-01T00:02:03Z",
-  "reviewedAt": "2027-01-01T00:02:03Z"
+  "reviewedAt": "2027-01-01T00:02:03Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local Git",
+        "summary": "Runs Git to identify worktrees and check ignore rules."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Worktree location",
+        "summary": "Sets the worktree path and adds an exclusion to the local Git repository for in-project worktrees."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8429",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the tagged Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
 }

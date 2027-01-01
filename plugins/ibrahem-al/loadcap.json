@@ -1,0 +1,44 @@
+{
+  "id": "ibrahem-al/loadcap",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Ibrahem-al/loadcap-panel.git",
+    "pluginPath": "paseo/loadcap",
+    "commit": "24d1276bb027fca1225baa3bc461b7d398bacb2a"
+  },
+  "repository": {
+    "url": "https://github.com/Ibrahem-al/loadcap-panel",
+    "commit": "24d1276bb027fca1225baa3bc461b7d398bacb2a"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedBy": "Ibrahem-al",
+  "submittedAt": "2027-01-01T17:16:33Z",
+  "publishedAt": "2027-01-01T18:03:13Z",
+  "reviewedAt": "2027-01-01T18:03:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Reads loadcap status on the host and displays command labels in connected apps."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8535"
+  }
+}

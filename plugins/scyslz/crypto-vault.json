@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/scyslz/paseo-crypto-vault.git",
-    "commit": "35cf23c50757e03083970330367d7ee21c16bdbe",
-    "tag": "v1.0.0"
+    "commit": "b3f695a51ba2d28611719e3bb125b0e795b49fda",
+    "tag": "v1.0.2"
   },
   "repository": {
     "url": "https://github.com/scyslz/paseo-crypto-vault",
-    "commit": "35cf23c50757e03083970330367d7ee21c16bdbe"
+    "commit": "b3f695a51ba2d28611719e3bb125b0e795b49fda"
   },
   "categories": [
     "utils"
@@ -16,5 +16,34 @@
   "submittedBy": "scyslz",
   "submittedAt": "2027-01-01T08:02:18.813Z",
   "publishedAt": "2027-01-01T08:02:46.509Z",
-  "reviewedAt": "2027-01-01T08:02:46.509Z"
+  "reviewedAt": "2027-01-01T14:04:23Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8467",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.secret-storage",
+        "label": "Secret storage",
+        "summary": "Stores encrypted values and a local key on the host and sends plaintext mappings to the client for display."
+      }
+    ]
+  }
 }

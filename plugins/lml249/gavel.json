@@ -7,18 +7,18 @@
   "submittedAt": "2027-01-01T01:36:41Z",
   "repository": {
     "url": "https://github.com/lml249/gavel",
-    "commit": "99a3abb5f201a61c15a7fed61291253dbe943ba3"
+    "commit": "3830177475eb8950b721459642bfa22afa65ebb5"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lml249/gavel.git",
-    "commit": "99a3abb5f201a61c15a7fed61291253dbe943ba3"
+    "commit": "3830177475eb8950b721459642bfa22afa65ebb5"
   },
-  "reviewedAt": "2027-01-01T02:02:15Z",
+  "reviewedAt": "2027-01-01T08:02:19.448Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8444",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8469",
     "platforms": [
       "desktop",
       "web",
@@ -29,7 +29,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the Git pin, manifest and entry files."
       },
       {
         "id": "dependencies",
@@ -51,6 +51,11 @@
         "id": "cap.agent-messages",
         "label": "Agent messages",
         "summary": "Delivers your decisions to the requesting agent."
+      },
+      {
+        "id": "cap.prompt",
+        "label": "Agent setup",
+        "summary": "Can add decision tools and prompt instructions to interactive sessions when you enable automatic use."
       }
     ]
   },

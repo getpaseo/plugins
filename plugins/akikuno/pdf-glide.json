@@ -17,5 +17,44 @@
   "submittedAt": "2026-12-19T11:33:01Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:26:41Z",
-  "reviewedAt": "2027-01-01T13:46:50Z"
+  "reviewedAt": "2027-01-01T14:04:15Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8508",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Local PDF rendering",
+        "summary": "Reads workspace PDFs after checking their real paths and renders pages locally in a PDFium worker."
+      },
+      {
+        "id": "cap.sharing",
+        "label": "PDF sharing",
+        "summary": "Search and text selection use local PDF data and users can share the original file."
+      },
+      {
+        "id": "cap.highlights",
+        "label": "Highlights",
+        "summary": "Saves selected PDF text ranges in the current tab state."
+      }
+    ]
+  }
 }

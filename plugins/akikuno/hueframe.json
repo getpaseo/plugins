@@ -18,5 +18,32 @@
   "submittedAt": "2026-12-23T02:53:28Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-23T02:53:28Z",
-  "reviewedAt": "2027-01-01T04:55:51Z"
+  "reviewedAt": "2027-01-01T06:01:27Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8453",
+    "platforms": [
+      "desktop",
+      "web"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified both npm checksums and confirmed the only code change returns a cleanup function on devices without a browser window."
+      },
+      {
+        "id": "installation",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.settings",
+        "label": "Window colors",
+        "summary": "Shares workspace colors through host settings and caches them in each browser."
+      }
+    ]
+  }
 }

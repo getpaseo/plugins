@@ -17,5 +17,49 @@
   "submittedAt": "2027-01-01T00:02:13Z",
   "submittedBy": "smrtl",
   "publishedAt": "2027-01-01T00:02:13Z",
-  "reviewedAt": "2027-01-01T00:02:13Z"
+  "reviewedAt": "2027-01-01T00:02:13Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.agent",
+        "label": "Agent sessions",
+        "summary": "Sends task and review context to the configured agents."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git, GitHub CLI and the configured shell check on reviewed work."
+      },
+      {
+        "id": "cap.github",
+        "label": "Pull requests",
+        "summary": "Uses your GitHub login to manage pull requests and merge approved work."
+      },
+      {
+        "id": "cap.storage",
+        "label": "Local task data",
+        "summary": "Stores tasks in SQLite and writes a CLI and access token for a local bridge."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8431",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm package against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ]
+  }
 }

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "b145071078d3f8fa469a0d64fe4b6926e9179303",
-    "tag": "v0.6.0"
+    "commit": "5b78b276878b9b1508eb67e1d0e1aa90234d459f",
+    "tag": "v0.7.0"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "b145071078d3f8fa469a0d64fe4b6926e9179303"
+    "commit": "5b78b276878b9b1508eb67e1d0e1aa90234d459f"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-12-30T12:03:55Z",
+  "reviewedAt": "2027-01-01T12:02:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8113",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8493",
     "platforms": [
       "desktop",
       "web",
@@ -50,13 +50,18 @@
       {
         "id": "cap.workspaces",
         "label": "Workspaces",
-        "summary": "Prepares Local or Worktree workspaces for the selected projects.",
+        "summary": "Creates project workspaces and can place the coordinator in a separate managed directory.",
         "details": "Worktrees are created only for Git projects when you choose Worktree."
       },
       {
         "id": "cap.branches",
         "label": "Branch names",
         "summary": "Current branch mode reads project branches with Git and shares their names with the configured agent provider."
+      },
+      {
+        "id": "cap.attachments",
+        "label": "Attachments",
+        "summary": "Stores copies of task attachments on the daemon host and sends them to the coordinator."
       }
     ]
   }

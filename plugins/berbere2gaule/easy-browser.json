@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-easy-browser.git",
-    "commit": "7bf6f91df1a8241b722cf44e3d833ed9f8405f92",
-    "tag": "v0.2.0"
+    "commit": "43bf203e617e0edc166daa4806de638237611e3c",
+    "tag": "v0.3.0"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-easy-browser",
-    "commit": "7bf6f91df1a8241b722cf44e3d833ed9f8405f92"
+    "commit": "43bf203e617e0edc166daa4806de638237611e3c"
   },
   "categories": [
     "workspaces",
@@ -17,7 +17,7 @@
   "submittedAt": "2027-01-01T02:42:22Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2027-01-01T04:02:06Z",
-  "reviewedAt": "2027-01-01T18:03:13Z",
+  "reviewedAt": "2027-01-01T20:04:24Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -53,9 +53,14 @@
         "id": "cap.history",
         "label": "Browsing data",
         "summary": "Stores up to 12 recent local addresses and can clear them and the dedicated Chrome profile."
+      },
+      {
+        "id": "cap.browser",
+        "label": "Local servers",
+        "summary": "Shares a local site view and workspace tab opener with other plugins in the app."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8532",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8547",
     "passed": [
       {
         "id": "integrity",

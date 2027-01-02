@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/pyrevo/paseo-chalkblocks.git",
-    "commit": "f56e210b4ce0fbed5d827e2bbcbf59532ba60f66",
-    "tag": "v0.3.2",
+    "commit": "dac437ba49171ffc7aa9fcdfb2f69efedfb1b417",
+    "tag": "v0.4.0",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/pyrevo/paseo-chalkblocks",
-    "commit": "f56e210b4ce0fbed5d827e2bbcbf59532ba60f66"
+    "commit": "dac437ba49171ffc7aa9fcdfb2f69efedfb1b417"
   },
   "categories": [
     "extras",
@@ -18,7 +18,7 @@
   "submittedAt": "2027-01-01T00:02:17Z",
   "submittedBy": "pyrevo",
   "publishedAt": "2027-01-01T00:02:17Z",
-  "reviewedAt": "2027-01-01T10:04:50Z",
+  "reviewedAt": "2027-01-02T12:04:09Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
+        "summary": "Verified the Git pin, manifest and entry files against the submitted release."
       },
       {
         "id": "dependencies",
-        "summary": "No runtime dependency installation or build command required."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -46,6 +46,6 @@
         "summary": "Adds formatting instructions when an agent opens and renders structured chat blocks locally."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8477"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8618"
   }
 }

@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@ajma/paseo-workspace-organizer",
-    "version": "0.1.6",
-    "resolved": "https://registry.npmjs.org/@ajma/paseo-workspace-organizer/-/paseo-workspace-organizer-0.1.6.tgz",
-    "integrity": "sha512-fR1kprUOSL7pyzv9tCWPfxoFPaZT4aOM01qYCulThenIlnEPh6kNyVhj1yyr5OMMrsb6RTMRhjMomvtWcGfa/g=="
+    "version": "0.1.8",
+    "resolved": "https://registry.npmjs.org/@ajma/paseo-workspace-organizer/-/paseo-workspace-organizer-0.1.8.tgz",
+    "integrity": "sha512-6zIOcY+HkplVoRuOsm8/kTsGYzQYsEVC0JyOyeTd1RojrlUEvAVLWW5KzUZWcIEmu/r/QR7/iIdnkNXL14m2Ng=="
   },
   "repository": {
     "url": "https://github.com/ajma/paseo-workspace-organizer"
@@ -17,30 +17,24 @@
   "submittedAt": "2026-11-18T20:13:30Z",
   "submittedBy": "ajma",
   "publishedAt": "2026-11-18T21:00:58Z",
-  "reviewedAt": "2026-12-31T14:03:24Z",
+  "reviewedAt": "2027-01-02T14:03:14Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8363",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8626",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Artifact matches pinned npm SHA-512 integrity hash."
+        "summary": "Verified the published npm archive against its SHA-512 digest."
       },
       {
         "id": "dependencies",
-        "summary": "The package has only development dependencies and no lifecycle scripts."
+        "summary": "The manifest requests no build command."
       },
       {
-        "id": "obfuscation",
-        "summary": "No obfuscation detected, the TypeScript source is published."
+        "id": "behavior",
+        "summary": "The sidebar routes archive actions through workspace confirmation controls."
       }
     ],
     "capabilities": [
@@ -68,6 +62,12 @@
         "summary": "Saves groups, notes and preferences with Paseo plugin settings and browser storage for per-window view.",
         "details": "client/window-view.ts keeps collapsed groups, sort and grouping in sessionStorage and localStorage under its own keys."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

@@ -17,5 +17,57 @@
   "submittedAt": "2026-11-18T20:13:30Z",
   "submittedBy": "ajma",
   "publishedAt": "2026-11-18T21:00:58Z",
-  "reviewedAt": "2027-01-02T12:24:35Z"
+  "reviewedAt": "2027-01-02T14:03:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8626",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm archive against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no build command."
+      },
+      {
+        "id": "behavior",
+        "summary": "The sidebar routes archive actions through workspace confirmation controls."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the GitHub CLI and git on the daemon host to read PR and issue status.",
+        "details": "server/github-status.ts, server/pr-lookup.ts, server/link-resolve.ts and server/celebration/github.ts call execFile(\"gh\", ...) or git without a shell, with fixed arguments and a timeout."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Paseo files",
+        "summary": "Reads project icons and label colors from the Paseo home folder and watches its own settings file.",
+        "details": "server/project-icons.ts, server/label-colors.ts and server/settings-watch.ts read under PASEO_HOME and watch plugin-settings; nothing is written or deleted."
+      },
+      {
+        "id": "cap.hosts",
+        "label": "Connected hosts",
+        "summary": "Reads workspaces, agents and projects from Paseo and opens links in the browser.",
+        "details": "client/sidebar.tsx uses the Paseo client and openExternalUrl for links the user clicks."
+      },
+      {
+        "id": "cap.settings",
+        "label": "Plugin settings",
+        "summary": "Saves groups, notes and preferences with Paseo plugin settings and browser storage for per-window view.",
+        "details": "client/window-view.ts keeps collapsed groups, sort and grouping in sessionStorage and localStorage under its own keys."
+      }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ]
+  }
 }

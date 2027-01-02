@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-jira-sprint-workspace",
-    "version": "2.2.0",
-    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-2.2.0.tgz",
-    "integrity": "sha512-RnApoCYEdzfcD7qpXWMhdubn6diDDvDTWBILDdQikRnSWo12g9FcF0k9LTh3ei9CuSQGmmKlhuxp9KiyiT+PnQ=="
+    "version": "2.2.2",
+    "resolved": "https://registry.npmjs.org/paseo-jira-sprint-workspace/-/paseo-jira-sprint-workspace-2.2.2.tgz",
+    "integrity": "sha512-+kmfTsK9Oh3lizSDqqXqiaWKBLOUWV9teBZBRwxatEuGK33uB+iXlARfIsz7nmO6giGkMtFvKGgzmM/R6NmqzA=="
   },
   "repository": {
     "url": "https://github.com/mbranicky/jira-dashboard",
-    "commit": "312e60dfdf736e10affaee5d464cd5e9c3308659"
+    "commit": "510e17dd3c016b7b84ccaa50b2cd6e73c920851e"
   },
   "categories": [
     "orchestration",
@@ -19,30 +19,24 @@
   "submittedAt": "2026-11-06T21:43:59Z",
   "submittedBy": "mbranicky",
   "publishedAt": "2026-11-06T22:01:47Z",
-  "reviewedAt": "2026-12-25T22:04:50Z",
+  "reviewedAt": "2027-01-02T14:03:30Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7337",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8639",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm archive against its published SHA-512 digest."
+        "summary": "Verified the published npm archive against its SHA-512 digest."
       },
       {
-        "id": "obfuscation",
-        "summary": "The reviewed source is readable."
+        "id": "dependencies",
+        "summary": "The locked install skips lifecycle scripts and records the local keyring module path."
       },
       {
-        "id": "changes",
-        "summary": "Dependency installation skips lifecycle scripts and preparation records the keyring location."
+        "id": "behavior",
+        "summary": "The credential helper checks the installed build and passes keyring requests through private pipes."
       }
     ],
     "capabilities": [
@@ -79,6 +73,12 @@
         "label": "Agent notifications",
         "summary": "Can send generic alerts for linked agents when you enable them."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

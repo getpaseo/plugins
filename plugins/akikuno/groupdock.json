@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-groupdock",
-    "version": "0.13.2",
-    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.13.2.tgz",
-    "integrity": "sha512-lMA3IQ4FctWmNc6lMR+hBW2RNtkrHsi0aGXeX8whmT6Q7/vknMbcbArAscES7fwYWdbd0Uuai9lnr0x4IHqN2Q=="
+    "version": "0.14.2",
+    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.14.2.tgz",
+    "integrity": "sha512-8W4hj7+vgTENIjOpNLc5hFSCoG3zifR0633XueGwS4LDvyxB9x/JYtTmQg7mpfsuugZ8ifRQ0/DcTPbHpKfYVg=="
   },
   "repository": {
     "url": "https://github.com/akikuno/paseo-groupdock",
-    "commit": "d9771317fee99bc6a4f81fb3378ee371aa473d04"
+    "commit": "3c85a3ee2462c0b3a1b87d085505fa64fb26b00c"
   },
   "categories": [
     "sidebar"
@@ -17,59 +17,5 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-31T14:03:25Z",
-  "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8364",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
-    "notes": [],
-    "passed": [
-      {
-        "id": "integrity",
-        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No install or build commands in the manifest."
-      }
-    ],
-    "capabilities": [
-      {
-        "id": "cap.filesystem",
-        "label": "Host folders",
-        "summary": "Reads local files and folders you open from chat links and creates folders you name on the host."
-      },
-      {
-        "id": "cap.workspaces",
-        "label": "Workspace actions",
-        "summary": "Lets you pin and label workspaces, organize projects, and create or archive workspaces."
-      },
-      {
-        "id": "cap.schedules",
-        "label": "Scheduled tasks",
-        "summary": "When enabled, runs the Paseo CLI to show scheduled tasks and their latest results."
-      },
-      {
-        "id": "cap.history",
-        "label": "Activity history",
-        "summary": "Reads local Paseo activity data and opens chat search through Chat Finder when available."
-      },
-      {
-        "id": "cap.dashboard",
-        "label": "Dashboard",
-        "summary": "Reads workspace files for previews and starts agents from dashboard controls."
-      },
-      {
-        "id": "cap.preview",
-        "label": "HTML previews",
-        "summary": "Opening a local HTML page in the browser serves its assets on loopback and allows page scripts to access the network."
-      }
-    ]
-  }
+  "reviewedAt": "2027-01-02T12:25:07Z"
 }

@@ -8,18 +8,20 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/a-turn-paseo.git",
-    "commit": "718cc5614fcc6843f553ca0352c57342e3115107"
+    "commit": "2d42e2cdad909ac1ea6cba3a1f9ed9de95298f04",
+    "tag": "v0.2.0"
   },
   "repository": {
     "url": "https://github.com/june-oh/a-turn-paseo",
-    "commit": "718cc5614fcc6843f553ca0352c57342e3115107"
+    "commit": "2d42e2cdad909ac1ea6cba3a1f9ed9de95298f04"
   },
-  "reviewedAt": "2027-01-01T12:02:29Z",
+  "reviewedAt": "2027-01-02T12:03:47Z",
   "publishedAt": "2027-01-01T12:02:29Z",
   "review": {
     "status": "passed",
     "score": 4,
     "platforms": [
+      "desktop",
       "web",
       "ios",
       "android"
@@ -28,11 +30,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the Git pin, manifest and entry files against the submitted release."
       },
       {
         "id": "dependencies",
-        "summary": "No installation or build commands are required."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -42,6 +44,6 @@
         "summary": "Reads the active chat to navigate prompts and display replies."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8489"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8605"
   }
 }

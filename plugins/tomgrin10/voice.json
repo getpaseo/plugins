@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-by-voice",
-    "version": "0.1.0-beta.10",
-    "resolved": "https://registry.npmjs.org/paseo-by-voice/-/paseo-by-voice-0.1.0-beta.10.tgz",
-    "integrity": "sha512-+56yXWRZalmXhFasaksNabqnKiKrXC9Pslp83TD4z4nfNp6z1ZOy4n4/3dGM3145a/CHGYEQoHExp4Gmg5hH9Q=="
+    "version": "0.1.0-beta.11",
+    "resolved": "https://registry.npmjs.org/paseo-by-voice/-/paseo-by-voice-0.1.0-beta.11.tgz",
+    "integrity": "sha512-BeZ3+OPZZ+2UFd1u9ab2NJqSIi9xNhViaA8Zx52kTEAsa3ZSxuM7GXpNSr2Vte0mNKltOiNXxs3Nurpg4n0BHw=="
   },
   "repository": {
     "url": "https://github.com/tomgrin10/paseo-by-voice",
-    "commit": "14856648261876c9211d23bd797cb4515d0d3fc7"
+    "commit": "a51fc7d892c13d3469b82f8ba820755b2f3c11f6"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-12-30T13:41:22Z",
   "submittedBy": "tomgrin10",
   "publishedAt": "2026-12-30T13:41:22Z",
-  "reviewedAt": "2026-12-31T16:02:39Z",
+  "reviewedAt": "2027-01-02T00:04:33Z",
   "review": {
     "status": "passed_with_notes",
     "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8374",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8562",
     "platforms": [
       "desktop",
       "web",
@@ -32,8 +32,7 @@
     "notes": [
       {
         "id": "prerelease",
-        "summary": "0.1.0-beta.10 is a beta. There is no stable version yet.",
-        "details": "Tested in a real Paseo with stand-ins for Cloudflare and the voice apps, and used with the real ChatGPT and Cloudflare. It was never tried with the real Claude app, and a Cloudflare account the user already had was tried with a stand-in only. Looking up the name of a new address was tried with stand-in name servers only."
+        "summary": "This beta relies on the connected voice app to request images only when asked."
       },
       {
         "id": "orders-in-text",
@@ -70,7 +69,7 @@
       {
         "id": "cap.network",
         "label": "ChatGPT or Claude, through Cloudflare",
-        "summary": "Receives what the user says in the ChatGPT or Claude app and sends back the chosen chat's answers and, if the user switches that on, what all agents are doing and said last.",
+        "summary": "Receives what the user says in the ChatGPT or Claude app and sends back the chosen chat's answers, what it wrote so far while it works and, if the user switches that on, what all agents are doing and said last.",
         "details": "server/relay/line.ts keeps a WebSocket to the user's own relay; nothing listens on the computer. While a new address waits for its first answer, server/relay/names.ts asks the name servers of workers.dev whether they have its name, and cloudflare-dns.com by HTTPS where that gets no answer or keeps saying no. server/mcp.ts offers two tools, and two more that only read while \"All my agents\" is on. OpenAI or Anthropic gets this text, and whoever controls the Cloudflare account could read it and speak in the user's name. Projects can be left out."
       },
       {
@@ -96,6 +95,11 @@
         "label": "Other plugins",
         "summary": "Reads what matters from Follow-up when it is installed, and tells other plugins whether a message is the user's own spoken word.",
         "details": "server/follow-up.ts can make four reading calls by name and no other. voice.vouch answers yes or no, and with a yes the ids and times of the answers the app was given before, never their words."
+      },
+      {
+        "id": "cap.pictures",
+        "label": "Picture sharing",
+        "summary": "Can send images named in agent answers from workspace or temporary folders through Cloudflare to OpenAI or Anthropic."
       }
     ]
   }

@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/evilgaoshu/paseo-mux.git",
-    "commit": "dfab559fc537b418cb9bba9f1dc7125b2a353115",
-    "tag": "v0.6.3",
+    "commit": "4c828461d1c18af8453420de9e6a17e69ed36cc2",
+    "tag": "v0.6.5",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/evilgaoshu/paseo-mux",
-    "commit": "dfab559fc537b418cb9bba9f1dc7125b2a353115"
+    "commit": "4c828461d1c18af8453420de9e6a17e69ed36cc2"
   },
   "categories": [
     "providers",
@@ -22,7 +22,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7577",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8249",
     "platforms": [
       "desktop",
       "web",
@@ -57,6 +57,11 @@
         "label": "Agent configuration",
         "summary": "Runs agent CLIs to load options and sends model and permission selections to local terminal panes.",
         "details": "backend/guarded-write.ts rechecks the screen before input. Reviewed process discovery and optional hook management."
+      },
+      {
+        "id": "cap.panes",
+        "label": "Host-wide pane access",
+        "summary": "Daemon managers can see pane titles, folders and last replies across projects, list saved sessions and restart agents."
       }
     ]
   }

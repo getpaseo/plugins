@@ -1,0 +1,47 @@
+{
+  "id": "june-oh/a-turn",
+  "submittedBy": "june-oh",
+  "submittedAt": "2027-01-01T10:19:17Z",
+  "categories": [
+    "utils"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/june-oh/a-turn-paseo.git",
+    "commit": "718cc5614fcc6843f553ca0352c57342e3115107"
+  },
+  "repository": {
+    "url": "https://github.com/june-oh/a-turn-paseo",
+    "commit": "718cc5614fcc6843f553ca0352c57342e3115107"
+  },
+  "reviewedAt": "2027-01-01T12:02:29Z",
+  "publishedAt": "2027-01-01T12:02:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation or build commands are required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Chat history",
+        "summary": "Reads the active chat to navigate prompts and display replies."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8489"
+  }
+}

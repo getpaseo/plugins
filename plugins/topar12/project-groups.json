@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/topar12/paseo-project-groups.git",
-    "commit": "96c13efc31a3c67581c5cc296d5294a6029c2b06",
-    "tag": "v1.17.1"
+    "commit": "3b3d28963ee0487d7bc4432a53784ac8813b5ecd",
+    "tag": "v1.18.1"
   },
   "repository": {
     "url": "https://github.com/topar12/paseo-project-groups",
-    "commit": "96c13efc31a3c67581c5cc296d5294a6029c2b06"
+    "commit": "3b3d28963ee0487d7bc4432a53784ac8813b5ecd"
   },
   "categories": [
     "sidebar",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T15:27:14Z",
   "submittedBy": "topar12",
   "publishedAt": "2026-11-15T16:02:32Z",
-  "reviewedAt": "2026-12-30T18:03:06Z",
+  "reviewedAt": "2027-01-01T16:03:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8168",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8516",
     "platforms": [
       "desktop",
       "web",
@@ -33,15 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "No dependency installation or build step."
+        "summary": "Verified the Git tag, commit, manifest and entry files."
       },
       {
         "id": "behavior",
-        "summary": "The sidebar moves related agent tabs into Explorer and colors relationship lines locally."
+        "summary": "The native desktop sidebar changes affect layout and drag handling without adding server access."
       }
     ],
     "capabilities": [

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/CasonMo/paseo-multica.git",
-    "commit": "bc8e12c1412bae008b0b246ecd5afd2a047393de"
+    "commit": "008a87de8cd55f3b310d8ae759f8b8bb19cc3ac9"
   },
   "repository": {
     "url": "https://github.com/CasonMo/paseo-multica",
-    "commit": "bc8e12c1412bae008b0b246ecd5afd2a047393de"
+    "commit": "008a87de8cd55f3b310d8ae759f8b8bb19cc3ac9"
   },
   "categories": [
     "workspaces",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-20T13:03:24Z",
   "submittedBy": "CasonMo",
   "publishedAt": "2026-11-21T10:03:06Z",
-  "reviewedAt": "2026-12-31T12:03:18Z",
+  "reviewedAt": "2026-12-31T18:02:47Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8350",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8397",
     "platforms": [
       "desktop",
       "web",
@@ -41,7 +41,7 @@
       },
       {
         "id": "changes",
-        "summary": "Matching Multica issue links open inside the plugin while other links retain external handling."
+        "summary": "Confirmed board moves update only the issue status on the configured Multica server."
       }
     ],
     "capabilities": [
@@ -61,21 +61,5 @@
         "summary": "Checks local status and logs and lets you control the Multica daemon and autostart."
       }
     ]
-  },
-  "listing": {
-    "media": [
-      "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/en/overview.png",
-      "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/en/kanban.png",
-      "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/en/issue-detail.png"
-    ],
-    "translations": {
-      "zh-CN": {
-        "media": [
-          "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/zh/overview.png",
-          "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/zh/kanban.png",
-          "https://raw.githubusercontent.com/CasonMo/paseo-multica/bc8e12c1412bae008b0b246ecd5afd2a047393de/assets/screenshots/zh/issue-detail.png"
-        ]
-      }
-    }
   }
 }

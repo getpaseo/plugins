@@ -1,0 +1,59 @@
+{
+  "id": "enahomurphy/pocket-preview",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/enahomurphy/paseo-pocket-preview.git",
+    "commit": "9579d8058f99d40d2bc5573558eb9f53852295ec"
+  },
+  "repository": {
+    "url": "https://github.com/enahomurphy/paseo-pocket-preview",
+    "commit": "9579d8058f99d40d2bc5573558eb9f53852295ec"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2027-01-01T02:53:18Z",
+  "submittedBy": "enahomurphy",
+  "publishedAt": "2027-01-01T04:02:08Z",
+  "reviewedAt": "2027-01-01T04:02:08Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "Workspace previews",
+        "summary": "Reads workspace files and sends previews to the connected client."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Mac readers",
+        "summary": "Runs local tools to render documents and inspect media."
+      },
+      {
+        "id": "cap.installation",
+        "label": "Optional software",
+        "summary": "After a daemon manager confirms, Homebrew installs FFmpeg, Poppler or Python and may upgrade shared dependencies."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8450",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git pin, manifest and entry files."
+      },
+      {
+        "id": "behavior",
+        "summary": "The locked HTML parser and its dependency install with lifecycle scripts disabled."
+      }
+    ]
+  }
+}

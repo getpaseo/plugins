@@ -5,24 +5,24 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/plufengs/aisw.git",
-    "commit": "f300806cffa1263ced7a97e1c71e8ec3fd22e435",
-    "tag": "v0.1.0",
-    "pluginPath": "paseo-plugin"
+    "pluginPath": "paseo-plugin",
+    "tag": "v0.1.1",
+    "commit": "fa92df9bcfe91ae6b8f4e9827f54492f38563f52"
   },
   "repository": {
     "url": "https://github.com/plufengs/aisw",
-    "commit": "f300806cffa1263ced7a97e1c71e8ec3fd22e435"
+    "commit": "fa92df9bcfe91ae6b8f4e9827f54492f38563f52"
   },
   "categories": [
     "providers",
     "sidebar"
   ],
-  "reviewedAt": "2026-12-31T10:03:37Z",
+  "reviewedAt": "2026-12-31T18:02:51Z",
   "publishedAt": "2026-12-31T10:03:37Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8316",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8401",
     "platforms": [
       "desktop",
       "web",

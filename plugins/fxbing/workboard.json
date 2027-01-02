@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-workboard",
-    "version": "0.5.0",
-    "resolved": "https://registry.npmjs.org/paseo-workboard/-/paseo-workboard-0.5.0.tgz",
-    "integrity": "sha512-rpjuythT+U8VWv4efZLaJ5/KqGCg9WxcDbnb+JNhUFbhNXCbwFGSrm10/5dQgPp1DoAxTX16HnbZTVbqjSBmFg=="
+    "version": "0.6.0",
+    "resolved": "https://registry.npmjs.org/paseo-workboard/-/paseo-workboard-0.6.0.tgz",
+    "integrity": "sha512-mNzPDnjUQiFjtF6F0nPJmD119ihCs97qd5ld0jUim2BnERa/6HbGpsnjyCIUjCdf0DovxNIXxtrsFvVBzMe2uw=="
   },
   "repository": {
     "url": "https://github.com/fxbing/paseo-workboard"
@@ -17,5 +17,44 @@
   "submittedAt": "2026-09-25",
   "submittedBy": "fxbing",
   "publishedAt": "2026-09-25",
-  "reviewedAt": "2026-11-06T13:02:26Z"
+  "reviewedAt": "2027-01-01T14:04:17Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8509",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.workspace-archive",
+        "label": "Workspace archive",
+        "summary": "Optional automatic archiving checks Git and agent activity and can remove managed worktrees."
+      },
+      {
+        "id": "cap.conversation-history",
+        "label": "Conversation history",
+        "summary": "Reads parent and child agent timelines and the local Paseo database to check archive eligibility."
+      },
+      {
+        "id": "cap.project-status",
+        "label": "Project status",
+        "summary": "Reads workspace and pull request status for the board."
+      }
+    ]
+  }
 }

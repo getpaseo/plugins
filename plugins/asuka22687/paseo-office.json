@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Asuka22687/paseo-office-mobile.git",
-    "commit": "2b21f4613cccadc4c725092d060430bc6be0b33e"
+    "commit": "09a02c82b02f822dc5bb3ac4f0d51ba207f81c7d"
   },
   "repository": {
     "url": "https://github.com/Asuka22687/paseo-office-mobile",
-    "commit": "2b21f4613cccadc4c725092d060430bc6be0b33e"
+    "commit": "09a02c82b02f822dc5bb3ac4f0d51ba207f81c7d"
   },
   "categories": [
     "git",
@@ -22,7 +22,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8234",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8408",
     "platforms": [
       "desktop",
       "web",
@@ -79,5 +79,5 @@
       }
     ]
   },
-  "reviewedAt": "2026-12-31T00:03:32Z"
+  "reviewedAt": "2026-12-31T18:02:59Z"
 }

@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/lzyxion/paseo-material-you.git",
-    "commit": "32d418cb95c3b1ed6bd1ae66a084a38512877f6d"
+    "commit": "7a5d0a184edf22586d84764585cb7172ded5efae"
   },
   "repository": {
     "url": "https://github.com/lzyxion/paseo-material-you",
-    "commit": "32d418cb95c3b1ed6bd1ae66a084a38512877f6d"
+    "commit": "7a5d0a184edf22586d84764585cb7172ded5efae"
   },
   "submittedAt": "2026-12-30T20:02:30Z",
   "submittedBy": "lzyxion",
@@ -16,11 +16,11 @@
     "themes",
     "sidebar"
   ],
-  "reviewedAt": "2026-12-31T04:02:52Z",
+  "reviewedAt": "2027-01-01T14:04:11Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8253",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8503",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "Checked npm locks and registry integrity fields for installation with scripts disabled."
+        "summary": "npm ci uses locked npm registry packages with integrity hashes and lifecycle scripts disabled."
       }
     ],
     "capabilities": [
@@ -48,6 +48,11 @@
         "id": "cap.network",
         "label": "Random wallpapers",
         "summary": "Fetches safe-rated Konachan images or a configured URL on request or during automatic rotation."
+      },
+      {
+        "id": "cap.appearance",
+        "label": "Appearance",
+        "summary": "Applies the selected color and wallpaper to the workspace and composer."
       }
     ]
   }

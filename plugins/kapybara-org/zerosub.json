@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.48.4",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.48.4.tgz",
-    "integrity": "sha512-4OwPJxtorVoB17rXoij1oDhMHF21iM2jZM7RLarDQIrkLYgtU++8kjCHvDsYcNM14oS6P47+oWRbi6UaTQucbg=="
+    "version": "1.49.2",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.49.2.tgz",
+    "integrity": "sha512-C2r0XKA05Hw3JjHzdny/ho+y2eRkYwKCaxbF0q9sXgJQH9y+P75LqC/+shjYdgaomQe6ECUbco5Xl+uCoYtxzg=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2026-12-30T00:02:53Z",
+  "reviewedAt": "2027-01-02T00:04:02Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7990",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8560",
     "platforms": [
       "desktop",
       "web",
@@ -38,15 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both published npm archives against their pinned SHA-512 hashes."
-      },
-      {
-        "id": "changes",
-        "summary": "Account changes check caller access before reopening agents."
+        "summary": "Verified the published npm tarball against its SHA-512 digest."
       },
       {
         "id": "dependencies",
-        "summary": "No installation or build commands are declared."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -85,6 +81,11 @@
         "id": "cap.quota-checks",
         "label": "Quota checks",
         "summary": "Blocks new prompts at configured account limits on hosts that support pre-send hooks."
+      },
+      {
+        "id": "cap.windows-sign-ins",
+        "label": "Windows sign-ins",
+        "summary": "Runs agy with an isolated home and stores each Windows account token in a file."
       }
     ]
   }

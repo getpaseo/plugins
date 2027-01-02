@@ -3,12 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sfwn/paseo-one-board.git",
-    "commit": "b946c8bb840450c45392e037fb10f7d8104f4420",
-    "tag": "v0.1.0"
+    "commit": "055e14685768f25cd89afdb65c2c4dc9309bec2d"
   },
   "repository": {
     "url": "https://github.com/sfwn/paseo-one-board",
-    "commit": "b946c8bb840450c45392e037fb10f7d8104f4420"
+    "commit": "055e14685768f25cd89afdb65c2c4dc9309bec2d"
   },
   "categories": [
     "orchestration",
@@ -18,59 +17,53 @@
   "submittedAt": "2026-12-14T13:37:07Z",
   "submittedBy": "sfwn",
   "publishedAt": "2026-12-15T06:04:11Z",
-  "reviewedAt": "2026-12-15T06:04:12Z",
+  "reviewedAt": "2027-01-02T10:02:30Z",
   "review": {
-    "status": "passed_with_notes",
-    "score": 3,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/5680",
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8595",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [
-      {
-        "id": "language",
-        "summary": "The interface is in Simplified Chinese only, so the default screenshot and in-app text are Chinese; the listing description and overview are in English."
-      }
-    ],
+    "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "The pinned commit b946c8b is the commit tag v0.1.0 and the repository's default branch point to, and the tree has no submodules."
+        "summary": "Verified the pinned Git commit and both plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No build or install command; package.json lists only development dependencies, and the lockfile resolves from registry.npmjs.org."
-      },
-      {
-        "id": "obfuscation",
-        "summary": "Readable TypeScript source with no bundled, minified or encoded code."
-      },
-      {
-        "id": "network",
-        "summary": "The plugin makes no network requests of its own."
+        "summary": "No install or build step is required."
       }
     ],
     "capabilities": [
       {
         "id": "cap.filesystem",
-        "label": "Files",
-        "summary": "Stores tasks in its own data file and, only when Bots integration is enabled, reads the Paseo Bots roster file.",
-        "details": "server/store.ts writes $PASEO_HOME/plugin-data/one-board/tasks.json (mode 0600, atomic rename); server/directory.ts reads plugin-data/personal-assistants/assistants.json after realpath, parses it with a zod schema and uses only bot id, name, workspace and agent config."
+        "label": "Local files",
+        "summary": "Stores tasks and images locally and reads provider configuration and the optional Bots roster."
       },
       {
         "id": "cap.agents",
-        "label": "Agents",
-        "summary": "Reads session metadata and starts a conversation with a task's title and notes after the user confirms an assignment.",
-        "details": "index.server.ts creates agents through paseo.workspaces.ref(...).agents.create with a prompt built from the task; a planner-only tool (one_board) can list tasks, add inbox items and propose assignments but not confirm them."
+        "label": "Sessions",
+        "summary": "Reads conversation history and opens sessions for tasks you assign."
+      },
+      {
+        "id": "cap.models",
+        "label": "Titles and reviews",
+        "summary": "Title generation can send task images and excerpts to fallback providers, and AI review sends text to the original provider."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Paseo CLI",
+        "summary": "Runs Paseo commands to rename sessions and delete temporary helper agents."
       },
       {
         "id": "cap.mcp",
         "label": "Planner tool",
-        "summary": "Exposes a board tool to one user-selected planning Bot so it can read tasks and propose a plan.",
-        "details": "index.server.ts execute() rejects any agent that is not the selected planner's foreground, non-child agent."
+        "summary": "The selected planning bot can read tasks, add inbox items and propose assignments."
       }
     ]
   }

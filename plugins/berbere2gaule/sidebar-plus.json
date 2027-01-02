@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-sidebar-plus.git",
-    "commit": "a3eacee0a441ba61ca1feb434bb146a7784ef199",
-    "tag": "v1.6.0"
+    "commit": "21f4b2ea8971b206c88080771f43f5307b829ee2",
+    "tag": "v1.6.1"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-sidebar-plus",
-    "commit": "a3eacee0a441ba61ca1feb434bb146a7784ef199"
+    "commit": "21f4b2ea8971b206c88080771f43f5307b829ee2"
   },
   "categories": [
     "sidebar"
@@ -16,11 +16,11 @@
   "submittedAt": "2026-12-23T19:28:44Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-23T20:02:32Z",
-  "reviewedAt": "2027-01-01T20:04:24Z",
+  "reviewedAt": "2027-01-02T02:02:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8549",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8579",
     "platforms": [
       "desktop",
       "web",
@@ -74,6 +74,11 @@
         "id": "cap.browser",
         "label": "Local servers",
         "summary": "Opens the selected workspace’s local servers tab through Easy Browser on the same host."
+      },
+      {
+        "id": "cap.clipboard",
+        "label": "Clipboard",
+        "summary": "Copies the selected conversation’s agent ID to the clipboard on request."
       }
     ]
   }

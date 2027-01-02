@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-03T08:42:02Z",
   "submittedBy": "wangfh5",
   "publishedAt": "2026-11-03T09:01:38Z",
-  "reviewedAt": "2026-12-26T12:04:45Z",
+  "reviewedAt": "2027-01-02T10:02:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7401",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8599",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry points."
+        "summary": "Verified the pinned Git commit and both plugin entry files."
       },
       {
         "id": "dependencies",
@@ -53,6 +53,11 @@
         "id": "cap.speech-preparation",
         "label": "Speech preparation",
         "summary": "Can send reply text to the selected model for cleanup before speech synthesis."
+      },
+      {
+        "id": "cap.speech",
+        "label": "Speech requests",
+        "summary": "Other plugins on the same host can send text to MiniMax for speech billed to your account."
       }
     ]
   }

@@ -1,0 +1,26 @@
+{
+  "submittedAt": "2026-12-31T17:15:20Z",
+  "submittedBy": "kholgade",
+  "categories": [
+    "workspaces",
+    "orchestration"
+  ],
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/kholgade/paseo-plugins.git",
+    "pluginPath": "runboard",
+    "commit": "8dd2c218d2aa1a69d6794f46e25327274deef37f846a33d6830623a5540e90d5"
+  },
+  "repository": {
+    "url": "https://github.com/kholgade/paseo-plugins",
+    "commit": "8dd2c218d2aa1a69d6794f46e25327274deef37f846a33d6830623a5540e90d5"
+  },
+  "id": "kholgade/runboard",
+  "publishedAt": "2026-12-31T18:03:00Z",
+  "reviewedAt": "2026-12-31T18:03:00Z",
+  "listing": {
+    "media": [
+      "https://raw.githubusercontent.com/kholgade/paseo-plugins/1b1672b3f10993181b3422e4278a9aeebb509c0d143617ed0a19a136faa9fb47/runboard/assets/screenshot-en.png"
+    ]
+  }
+}

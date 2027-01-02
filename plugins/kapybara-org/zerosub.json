@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "@kapybara/zerosub",
-    "version": "1.49.1",
-    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.49.1.tgz",
-    "integrity": "sha512-sIhd9Wmdl6gAVVVIcYihwyT/qEzoXlQxfjvnAc+OECZf26yFXw9TT5smdjZ6SHVy7kBXY9szbrZJEkF9M5vQcQ=="
+    "version": "1.49.2",
+    "resolved": "https://registry.npmjs.org/@kapybara/zerosub/-/zerosub-1.49.2.tgz",
+    "integrity": "sha512-C2r0XKA05Hw3JjHzdny/ho+y2eRkYwKCaxbF0q9sXgJQH9y+P75LqC/+shjYdgaomQe6ECUbco5Xl+uCoYtxzg=="
   },
   "repository": {
     "url": "https://github.com/kapybara-org/zerosub"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-09-24",
   "submittedBy": "sanjaydotpro",
   "publishedAt": "2026-09-24",
-  "reviewedAt": "2027-01-01T14:04:20Z",
+  "reviewedAt": "2027-01-02T00:04:02Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/kapybara-org/zerosub/2354700ad8749bebc3cff142190c37e1a7bd8999/images/1.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8512",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8560",
     "platforms": [
       "desktop",
       "web",

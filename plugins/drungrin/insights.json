@@ -1,0 +1,60 @@
+{
+  "id": "drungrin/insights",
+  "artifact": {
+    "kind": "npm",
+    "package": "@drungrin/paseo-insights",
+    "version": "0.4.1",
+    "resolved": "https://registry.npmjs.org/@drungrin/paseo-insights/-/paseo-insights-0.4.1.tgz",
+    "integrity": "sha512-0hM0ARCnhRfGVP/gL6+EvuDgfjJPcwG5jx0ukfye1q8Oc5iN9saP8vIqNkSSsBd+5YSxQJj8xwhfqDPA7Xm21g=="
+  },
+  "repository": {
+    "url": "https://github.com/drungrin/paseo-insights"
+  },
+  "categories": [
+    "sidebar",
+    "utils"
+  ],
+  "submittedAt": "2027-01-02T15:15:30Z",
+  "submittedBy": "drungrin",
+  "publishedAt": "2027-01-02T16:02:47Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm tarball against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The npm shrinkwrap pins dependencies to registry tarballs with integrity hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.history",
+        "label": "Agent activity",
+        "summary": "Reads Paseo history and usage and stores metrics and budgets on the host."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Pull request lookup",
+        "summary": "When enabled, runs Git and the GitHub CLI to match workspace branches to pull requests."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Budget controls",
+        "summary": "Can stop workspace agents when you enable spending limits."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8654"
+  },
+  "reviewedAt": "2027-01-02T16:02:47Z"
+}

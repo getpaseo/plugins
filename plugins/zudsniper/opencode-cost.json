@@ -1,0 +1,48 @@
+{
+  "id": "zudsniper/opencode-cost",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/zudsniper/paseo-opencode-cost.git",
+    "commit": "b49ea8f18f394a77241cfb5ba5557d443a471a61"
+  },
+  "repository": {
+    "url": "https://github.com/zudsniper/paseo-opencode-cost",
+    "commit": "b49ea8f18f394a77241cfb5ba5557d443a471a61"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2027-01-02T08:02:47Z",
+  "submittedBy": "zudsniper",
+  "publishedAt": "2027-01-02T08:02:47Z",
+  "reviewedAt": "2027-01-02T08:03:06Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git tree and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependency install or build step."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.files",
+        "label": "OpenCode database",
+        "summary": "Reads session and subagent usage from the local OpenCode database in read-only mode."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8591"
+  }
+}

@@ -9,32 +9,30 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/semisemil/interactive-ui.git",
-    "commit": "25d5fa69ea806e8d7e531612abc00cefbdc40f9c",
+    "commit": "14d5061d11290790e2a69576ee8cbf8fa3529902",
     "pluginPath": "plugin"
   },
   "repository": {
     "url": "https://github.com/semisemil/interactive-ui",
-    "commit": "25d5fa69ea806e8d7e531612abc00cefbdc40f9c"
+    "commit": "14d5061d11290790e2a69576ee8cbf8fa3529902"
   },
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8105",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8635",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "npm ci uses integrity-pinned npm registry packages with development dependencies and lifecycle scripts disabled. The build embeds the locked Pele library."
+        "summary": "The locked install skips lifecycle scripts and copies the diagram library into a local source file."
+      },
+      {
+        "id": "behavior",
+        "summary": "Interactive answers check visible actions and queue local pane updates by agent."
       }
     ],
     "capabilities": [
@@ -76,8 +74,14 @@
         "label": "Clipboard",
         "summary": "Copies table data to the clipboard when you choose Copy."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   },
-  "reviewedAt": "2026-12-30T10:03:38Z",
+  "reviewedAt": "2027-01-02T14:03:25Z",
   "publishedAt": "2026-12-12T08:14:45Z"
 }

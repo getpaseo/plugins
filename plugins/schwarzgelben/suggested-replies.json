@@ -1,0 +1,51 @@
+{
+  "id": "schwarzgelben/suggested-replies",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-suggested-replies",
+    "version": "0.3.1",
+    "resolved": "https://registry.npmjs.org/paseo-suggested-replies/-/paseo-suggested-replies-0.3.1.tgz",
+    "integrity": "sha512-cB4B2maF4WCY1k5pAamwIyib4/KfthtvuWANHWFFmr4JBbcKlet6qm7Zi9D3hbQlge8NboSszJEt6JC+XrIx1Q=="
+  },
+  "repository": {
+    "url": "https://github.com/schwarzgelben/paseo-suggested-replies",
+    "commit": "f0a1aaa149b48d9b3ec65f13dee253f4a2555252"
+  },
+  "submittedBy": "schwarzgelben",
+  "submittedAt": "2027-01-02T11:00:30Z",
+  "publishedAt": "2027-01-02T12:04:19Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Chat suggestions",
+        "summary": "Adds reply instructions to interactive sessions and reads recent messages to suggest editable drafts."
+      }
+    ],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8614"
+  },
+  "categories": [
+    "extras",
+    "utils"
+  ],
+  "reviewedAt": "2027-01-02T12:04:19Z"
+}

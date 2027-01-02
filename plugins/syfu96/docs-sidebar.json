@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/SyFu96/paseo-docs-sidebar.git",
-    "commit": "ca3693856e88b2cbb3883c7dd4d9bb46a9603b8c",
-    "tag": "v1.8.2"
+    "commit": "f94448e980e92c31e448ef026e82f32bddc48b50",
+    "tag": "v1.8.3"
   },
   "repository": {
     "url": "https://github.com/SyFu96/paseo-docs-sidebar",
-    "commit": "ca3693856e88b2cbb3883c7dd4d9bb46a9603b8c"
+    "commit": "f94448e980e92c31e448ef026e82f32bddc48b50"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-25T09:25:34Z",
   "submittedBy": "SyFu96",
   "publishedAt": "2026-11-25T16:02:32Z",
-  "reviewedAt": "2026-12-30T02:02:53Z",
+  "reviewedAt": "2027-01-02T05:07:25Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8014",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8586",
     "platforms": [
       "desktop",
       "web",
@@ -44,7 +44,7 @@
         "id": "cap.workspace-files",
         "label": "Workspace files",
         "summary": "Lists, searches, reads and edits files in the current registered workspace to show the file tree and document previews and to save text edits.",
-        "details": "server/workspace.ts and index.server.ts confirm every root-taking document RPC is for an active workspace directory registered on the daemon before handling it. server/docs.ts resolves every path against that workspace root and its real path and refuses paths, including symlink targets, outside it; reads are capped at 2 MB for text and 30 MB for binary files. server/quote-images.ts resolves quote-reply images only inside the active workspace or the daemon's own paseo-attachments and desktop-attachments folders under its Paseo home, checks real paths after resolving symlinks, caps quote images at 12 MB, and ignores other paths and non-image files. Edits can replace existing regular Markdown, HTML or plain text files up to 2 MB inside the workspace only when the expected SHA-256 version matches; saves preserve permissions and the existing CRLF or LF line endings, write a temporary file in the same folder and atomically rename it over the target, and never create or delete documents. Directories, binary, Word, PDF and image files cannot be edited; rendered previews and scripts do not write files."
+        "details": "server/workspace.ts and index.server.ts confirm every root-taking document RPC is for an active workspace directory registered on the daemon before handling it. server/docs.ts resolves every path against that workspace root and its real path and refuses paths, including symlink targets, outside it; reads are capped at 2 MB for text and 30 MB for binary files. server/quote-images.ts resolves quote-reply images only inside the active workspace, the daemon's own paseo-attachments and desktop-attachments folders under its Paseo home, or Antigravity's daemon-resolved brain/<conversation>/scratch folders under ~/.gemini/antigravity and ~/.gemini/antigravity-cli. It checks real paths after resolving symlinks, caps quote images at 12 MB, and ignores other paths and non-image files. Edits can replace existing regular Markdown, HTML or plain text files up to 2 MB inside the workspace only when the expected SHA-256 version matches; saves preserve permissions and the existing CRLF or LF line endings, write a temporary file in the same folder and atomically rename it over the target, and never create or delete documents. Directories, binary, Word, PDF and image files cannot be edited; rendered previews and scripts do not write files."
       },
       {
         "id": "cap.reading-position",
@@ -68,7 +68,7 @@
         "id": "cap.document-quote",
         "label": "Document quotes",
         "summary": "When you choose Quote & ask, sends the selected passage and document path to a new child agent in the same workspace.",
-        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create as a background agent (hidden from the workspace's default agent lists, tabs, parent subagent track and notifications while addressable by id), using the configured host-scoped default quote model (provider, model, optional thinking level and mode) when set, otherwise the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. A configured mode applies when the selected provider supports it; otherwise Auto prefers the provider's auto-review mode when available, then auto, then the provider default. The child agent gets the same tool permissions as the quote mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window streams the conversation by agent ID, allows native text selection, renders tables and math, and is saved per workspace in the explorer tab state. The Open button calls navigation.openAgent so the user can explicitly open the child agent as a regular tab. The minus button collapses the window into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the background child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
+        "details": "Desktop client only. client/doc-quote.ts creates the child agent with agents.create as a background agent (hidden from the workspace's default agent lists, tabs, parent subagent track and notifications while addressable by id), using the configured host-scoped default quote model (provider, model, optional thinking level and mode) when set, otherwise the most recent agent's provider, model, mode and thinking level, or the provider, model and thinking level picked in the quote card. A configured mode applies when the selected provider supports it; otherwise Auto prefers the provider's auto-review mode when available, then auto, then the provider default. The child agent gets the same tool permissions as the quote mode; its system prompt asks it not to change files or state unless asked. Follow-up messages use agents.send. The side window streams the conversation by agent ID, renders tables, math and local images referenced by Markdown image syntax or local image links (including workspace images, Paseo attachment folders, and Antigravity brain scratch previews through the daemon's root checks), allows native text selection, and is saved per workspace in the explorer tab state. The Open button calls navigation.openAgent so the user can explicitly open the child agent as a regular tab. The minus button collapses the window into a restore pill; the × in the header or on the pill closes it. Closing stops tracking the chat; the background child agent stays in Paseo like any other agent. Text in rendered HTML, PDF and Word previews cannot be selected for quoting."
       }
     ]
   },

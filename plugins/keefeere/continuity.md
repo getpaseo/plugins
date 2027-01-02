@@ -25,7 +25,7 @@ Entries for the agent's own provider are tried first. A model that failed is ski
 
 The next provider receives the original task, your latest request, the latest task list, and a bounded copy of the recent conversation and tool activity. Common credential patterns are replaced with `[REDACTED]`, but pattern matching cannot catch every secret, so treat the transcript as leaving the failed provider's session.
 
-Optionally, you can name a separate summary provider and model. It receives the conversation first and writes a condensed summary that goes ahead of a short excerpt. If the summary fails, the plain conversation is used.
+Optionally, you can name a separate summary provider and model. It receives the conversation first and writes a condensed summary that goes ahead of a recent excerpt limited to 15,000 characters. If the summary fails, the plain conversation is used.
 
 Compact & move, and manual switches that request it, can write the handoff to `.paseo/continuity/` in the project instead. The folder ignores itself in git and the plugin does not delete the files.
 

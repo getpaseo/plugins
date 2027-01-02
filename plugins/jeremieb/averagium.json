@@ -1,0 +1,48 @@
+{
+  "id": "jeremieb/averagium",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/jeremieb/averagium-paseo.git",
+    "commit": "aab7585d46583c6b9dd4b55de4b9fb4a1f6d39b0"
+  },
+  "repository": {
+    "url": "https://github.com/jeremieb/averagium-paseo",
+    "commit": "aab7585d46583c6b9dd4b55de4b9fb4a1f6d39b0"
+  },
+  "categories": [
+    "git",
+    "workspaces",
+    "utils"
+  ],
+  "submittedAt": "2027-01-02T12:45:22Z",
+  "submittedBy": "jeremieb",
+  "publishedAt": "2027-01-02T14:03:23Z",
+  "reviewedAt": "2027-01-02T14:03:23Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8633",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the pinned Git commit and plugin entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no build command."
+      },
+      {
+        "id": "behavior",
+        "summary": "Ticket edits check resolved paths against the repository root before replacing files."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.tickets",
+        "label": "Repository files",
+        "summary": "Reads and updates Averagium Markdown tickets and associates them with workspaces."
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@
     "sidebar",
     "utils"
   ],
-  "submittedAt": "2027-01-02T15:15:46Z",
+  "submittedAt": "2027-01-02T15:15:30Z",
   "submittedBy": "drungrin",
   "publishedAt": "2027-01-02T16:02:47Z",
   "review": {
@@ -47,6 +47,11 @@
         "id": "cap.subprocesses",
         "label": "Pull request lookup",
         "summary": "When enabled, runs Git and the GitHub CLI to match workspace branches to pull requests."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Budget controls",
+        "summary": "Can stop workspace agents when you enable spending limits."
       }
     ],
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/8654"

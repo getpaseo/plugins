@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Berbere2Gaule/paseo-split-view.git",
-    "commit": "f2a1210feb32093ed9f2a34aeb9a8324b57f0d18",
-    "tag": "v1.2.0"
+    "commit": "bb06d36995cbf43e8a8b2fbf6866c65d25e3ef65",
+    "tag": "v1.2.1"
   },
   "repository": {
     "url": "https://github.com/Berbere2Gaule/paseo-split-view",
-    "commit": "f2a1210feb32093ed9f2a34aeb9a8324b57f0d18"
+    "commit": "bb06d36995cbf43e8a8b2fbf6866c65d25e3ef65"
   },
   "categories": [
     "workspaces",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-18T19:24:22Z",
   "submittedBy": "Berbere2Gaule",
   "publishedAt": "2026-12-21T20:00:55Z",
-  "reviewedAt": "2027-01-01T20:04:24Z",
+  "reviewedAt": "2027-01-02T02:02:34Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8548",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8577",
     "platforms": [
       "desktop",
       "web",

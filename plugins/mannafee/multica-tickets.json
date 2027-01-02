@@ -11,18 +11,18 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Mannafee/paseo-multica-tickets.git",
-    "commit": "f8caaacd6f40ed7797d8137a8212b4ebfd3f4808",
-    "tag": "v1.0.0"
+    "commit": "64581451c1bd0f606e1f22ed46061fc768c43aae",
+    "tag": "v1.1.0"
   },
   "repository": {
     "url": "https://github.com/Mannafee/paseo-multica-tickets",
-    "commit": "f8caaacd6f40ed7797d8137a8212b4ebfd3f4808"
+    "commit": "64581451c1bd0f606e1f22ed46061fc768c43aae"
   },
-  "reviewedAt": "2027-01-02T00:05:41Z",
+  "reviewedAt": "2027-01-02T02:02:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8569",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8571",
     "platforms": [
       "desktop",
       "web",

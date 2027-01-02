@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@omercnet/paseo-omp",
-    "version": "6.7.1",
-    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.7.1.tgz",
-    "integrity": "sha512-5zfdV04CCagKkvKyBr1TeolP3VfrmwRvH+pC0uGOJq7WYR2z8OUa2EO4twFfklWmWX2sUlDFGmpQZs9/OV1hfA=="
+    "version": "6.8.0",
+    "resolved": "https://registry.npmjs.org/@omercnet/paseo-omp/-/paseo-omp-6.8.0.tgz",
+    "integrity": "sha512-ppJvKr+2jlizH6LIQ4r2swyLGpF06C3R44wh8Q1tqxylW+s97tuFE5Te0dHLweWZA+A4rbLWXLLCqNahXP6Fdg=="
   },
   "repository": {
     "url": "https://github.com/omercnet/paseo-plugins/tree/HEAD/paseo-omp",
-    "commit": "fb6d215e5c82ab4b5ffcba8545a30358e89070ae"
+    "commit": "8c959e723cd371cd0cd9d588ffd2b86a4b067f02"
   },
   "categories": [
     "providers"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-13",
   "submittedBy": "omercnet",
   "publishedAt": "2026-09-13",
-  "reviewedAt": "2026-12-31T14:03:34Z",
+  "reviewedAt": "2027-01-02T14:03:19Z",
   "listing": {
     "name": "OMP",
     "media": [
@@ -28,22 +28,20 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8368",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8630",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Both published packages matched their npm SHA-512 hashes."
+        "summary": "Verified the published npm archive against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The preparation script conditionally runs locked npm installation with lifecycle scripts disabled."
       },
       {
         "id": "behavior",
-        "summary": "The tool policy warnings use local settings and the build uses a locked npm install with scripts disabled."
+        "summary": "The plugin tracks background subagents by agent and clears idle watchers."
       }
     ],
     "capabilities": [
@@ -70,6 +68,12 @@
         "label": "Account management",
         "summary": "Manages OMP account selections and local sign-in state."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

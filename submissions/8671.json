@@ -1,0 +1,15 @@
+{
+  "issue": 8671,
+  "title": "Auto router (1.11.0)",
+  "submittedBy": "livebruce",
+  "source": {
+    "kind": "git",
+    "source": "https://github.com/livebruce/paseo-auto-router",
+    "ref": "b659fd5432daef760a97f173e4d3b1418ee55eda",
+    "pluginPath": "plugin"
+  },
+  "categories": [
+    "providers",
+    "orchestration"
+  ]
+}

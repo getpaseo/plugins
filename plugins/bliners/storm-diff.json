@@ -1,0 +1,20 @@
+{
+  "id": "bliners/storm-diff",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Bliners/paseo-storm-diff.git",
+    "commit": "716f45e58eb9fe389f01fe624063cc4999bbd8f2"
+  },
+  "repository": {
+    "url": "https://github.com/Bliners/paseo-storm-diff",
+    "commit": "716f45e58eb9fe389f01fe624063cc4999bbd8f2"
+  },
+  "categories": [
+    "git",
+    "workspaces"
+  ],
+  "submittedAt": "2027-01-02T14:29:25Z",
+  "submittedBy": "Bliners",
+  "publishedAt": "2027-01-02T16:03:21Z",
+  "reviewedAt": "2027-01-02T16:03:21Z"
+}

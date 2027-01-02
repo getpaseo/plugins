@@ -1,0 +1,21 @@
+{
+  "id": "subocn/callmartine-toggle",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/subocn/callmartine.git",
+    "commit": "adf18bd3776fb90d8e1d1b4f9bc06a5eb5541295",
+    "pluginPath": "plugins/callmartine-toggle"
+  },
+  "repository": {
+    "url": "https://github.com/subocn/callmartine",
+    "commit": "adf18bd3776fb90d8e1d1b4f9bc06a5eb5541295"
+  },
+  "categories": [
+    "utils",
+    "sidebar"
+  ],
+  "submittedAt": "2026-12-23T05:09:20Z",
+  "submittedBy": "subocn",
+  "publishedAt": "2026-12-23T05:09:20Z",
+  "reviewedAt": "2026-12-23T05:09:20Z"
+}

@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "a5646f5ad85137d1d56f5e98761583301c336e76",
-    "tag": "v0.7.1"
+    "commit": "55ae240119aa702e6c8be7a456fdf67863874b11",
+    "tag": "v0.8.0"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "a5646f5ad85137d1d56f5e98761583301c336e76"
+    "commit": "55ae240119aa702e6c8be7a456fdf67863874b11"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2027-01-01T14:04:21Z",
+  "reviewedAt": "2027-01-02T12:04:05Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8514",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8616",
     "platforms": [
       "desktop",
       "web",
@@ -33,7 +33,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git pin, manifest and entry files against the submitted release."
       },
       {
         "id": "dependencies",

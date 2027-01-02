@@ -3,9 +3,9 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-adb",
-    "version": "0.2.1",
-    "resolved": "https://registry.npmjs.org/paseo-adb/-/paseo-adb-0.2.1.tgz",
-    "integrity": "sha512-taWgvqquAVa7UDf5+d+lrDQE9r+M1ZPN1L1GuhJhuiVteNy5zRBGFh87C4QMpMA4WKqX8hcS2VOOZJhBbS7coQ=="
+    "version": "0.2.2",
+    "resolved": "https://registry.npmjs.org/paseo-adb/-/paseo-adb-0.2.2.tgz",
+    "integrity": "sha512-mW2pOwaxeugRpDAamGEhVX0yD1L+XBK7CgJ8ATRyMCrP6m8lg/W/NcbZQva2YZGcthJ+TmjnSjFXapP7QSGvUQ=="
   },
   "repository": {
     "url": "https://github.com/ajma/paseo-adb"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-10-21T04:30:41Z",
   "submittedBy": "ajma",
   "publishedAt": "2026-10-21T04:36:27Z",
-  "reviewedAt": "2026-11-21T13:33:10Z",
+  "reviewedAt": "2027-01-02T12:24:01Z",
   "listing": {
     "name": "Paseo ADB"
   }

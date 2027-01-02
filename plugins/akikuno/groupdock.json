@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "paseo-groupdock",
-    "version": "0.13.2",
-    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.13.2.tgz",
-    "integrity": "sha512-lMA3IQ4FctWmNc6lMR+hBW2RNtkrHsi0aGXeX8whmT6Q7/vknMbcbArAscES7fwYWdbd0Uuai9lnr0x4IHqN2Q=="
+    "version": "0.14.2",
+    "resolved": "https://registry.npmjs.org/paseo-groupdock/-/paseo-groupdock-0.14.2.tgz",
+    "integrity": "sha512-8W4hj7+vgTENIjOpNLc5hFSCoG3zifR0633XueGwS4LDvyxB9x/JYtTmQg7mpfsuugZ8ifRQ0/DcTPbHpKfYVg=="
   },
   "repository": {
     "url": "https://github.com/akikuno/paseo-groupdock",
-    "commit": "d9771317fee99bc6a4f81fb3378ee371aa473d04"
+    "commit": "3c85a3ee2462c0b3a1b87d085505fa64fb26b00c"
   },
   "categories": [
     "sidebar"
@@ -17,26 +17,24 @@
   "submittedAt": "2026-12-25T04:34:11Z",
   "submittedBy": "akikuno",
   "publishedAt": "2026-12-25T06:03:50Z",
-  "reviewedAt": "2026-12-31T14:03:25Z",
+  "reviewedAt": "2027-01-02T14:03:15Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8364",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8627",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the npm SHA-512 hash, manifest and entry files."
+        "summary": "Verified the published npm archive against its SHA-512 digest."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build commands in the manifest."
+        "summary": "The manifest requests no build command."
+      },
+      {
+        "id": "behavior",
+        "summary": "The sidebar updates chat links and workspace actions within the selected group."
       }
     ],
     "capabilities": [
@@ -70,6 +68,12 @@
         "label": "HTML previews",
         "summary": "Opening a local HTML page in the browser serves its assets on loopback and allows page scripts to access the network."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

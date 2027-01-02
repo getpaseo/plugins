@@ -1,0 +1,55 @@
+{
+  "id": "presswow/tabbed-sidebar",
+  "artifact": {
+    "kind": "npm",
+    "package": "@presswow/paseo-tabbed-sidebar",
+    "version": "1.0.2",
+    "resolved": "https://registry.npmjs.org/@presswow/paseo-tabbed-sidebar/-/paseo-tabbed-sidebar-1.0.2.tgz",
+    "integrity": "sha512-fI6MqpCMLOPFSY/HsnIPz4h6S3VKlRvTitOHQ20rLRj0Fq4eeJYMoHCpprS85sdeRE9SFv7QC3cVniIzQGy5zQ=="
+  },
+  "repository": {
+    "url": "https://github.com/PressWOW/paseo-plugin-tabbed-sidebar",
+    "commit": "8159f7e023e4df4013a5a3e964f82499ea15f156"
+  },
+  "categories": [
+    "sidebar"
+  ],
+  "submittedAt": "2027-01-01T10:02:06Z",
+  "submittedBy": "ms-hetty",
+  "publishedAt": "2027-01-01T10:02:06Z",
+  "reviewedAt": "2027-01-01T10:04:50Z",
+  "review": {
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "capabilities": [
+      {
+        "id": "cap.sidebar",
+        "label": "Connected hosts",
+        "summary": "Reads projects and workspaces across your connected hosts and saves tab assignments in settings."
+      },
+      {
+        "id": "cap.workspaces",
+        "label": "Workspace actions",
+        "summary": "Lets you rename, pin and archive workspaces, including a confirmed batch of finished workspaces."
+      }
+    ],
+    "status": "passed",
+    "score": 4,
+    "notes": [],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8475",
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm SHA-512 hash and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependency installation or build command required."
+      }
+    ]
+  }
+}

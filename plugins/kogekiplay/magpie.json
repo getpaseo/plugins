@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-magpie.git",
-    "commit": "948a1140598dc063a94227fee518e42c83349ca7"
+    "commit": "09b80977eb44fa76f5aa93a41f5d6b3204187b21"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-magpie",
-    "commit": "948a1140598dc063a94227fee518e42c83349ca7"
+    "commit": "09b80977eb44fa76f5aa93a41f5d6b3204187b21"
   },
   "categories": [
     "extras",
@@ -16,11 +16,11 @@
   "submittedAt": "2026-11-18T01:36:14Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-18T02:00:57Z",
-  "reviewedAt": "2026-12-28T08:03:54Z",
+  "reviewedAt": "2027-01-01T10:04:50Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7668",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8481",
     "platforms": [
       "desktop",
       "web",
@@ -31,11 +31,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Checked request history filters and background refresh controls."
+        "id": "dependencies",
+        "summary": "No runtime dependency installation or build command required."
       }
     ],
     "capabilities": [
@@ -56,6 +56,11 @@
         "label": "Local Codex session logs",
         "summary": "Reads the local Codex session log and Magpie Paseo Bridge records to match a completed reply to its gateway requests; it does not modify them.",
         "details": "server/codex-turn.ts and server/codex-reply-route.ts read a bounded tail under CODEX_HOME (or ~/.codex) and the Bridge index under XDG_CONFIG_HOME after owner, file-type and session-ID checks."
+      },
+      {
+        "id": "cap.refresh",
+        "label": "Refresh preference",
+        "summary": "Saves the usage refresh interval on this device."
       }
     ]
   }

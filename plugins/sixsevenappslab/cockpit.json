@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/sixsevenappslab/paseo-cockpit.git",
-    "commit": "fa56389e5a03c3956b94bee54336172c3f3b7085",
-    "tag": "v1.1.0"
+    "tag": "v1.2.0",
+    "commit": "e6de9f9be31eb4ea0e1cb6520ce3ef6bac7ba865"
   },
   "repository": {
     "url": "https://github.com/sixsevenappslab/paseo-cockpit",
-    "commit": "fa56389e5a03c3956b94bee54336172c3f3b7085"
+    "commit": "e6de9f9be31eb4ea0e1cb6520ce3ef6bac7ba865"
   },
   "categories": [
     "sidebar",
@@ -18,7 +18,7 @@
   "submittedAt": "2026-12-26T02:02:48Z",
   "submittedBy": "jesusmartincalvo",
   "publishedAt": "2026-12-26T02:02:48Z",
-  "reviewedAt": "2026-12-27T10:03:36Z",
+  "reviewedAt": "2026-12-31T18:02:56Z",
   "review": {
     "status": "passed",
     "score": 4,
@@ -66,6 +66,6 @@
         "summary": "No install or build commands are required."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7550"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8405"
   }
 }

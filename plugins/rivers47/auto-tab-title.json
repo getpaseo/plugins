@@ -1,0 +1,54 @@
+{
+  "id": "rivers47/auto-tab-title",
+  "submittedAt": "2026-12-31T10:03:43Z",
+  "submittedBy": "Rivers47",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Rivers47/paseo-auto-tab-title.git",
+    "commit": "e41d6b3105743041666db1b6f714ec6dc209c603"
+  },
+  "repository": {
+    "url": "https://github.com/Rivers47/paseo-auto-tab-title",
+    "commit": "e41d6b3105743041666db1b6f714ec6dc209c603"
+  },
+  "categories": [
+    "workspaces",
+    "utils"
+  ],
+  "reviewedAt": "2027-01-01T12:02:29Z",
+  "publishedAt": "2027-01-01T12:02:29Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "web",
+      "ios",
+      "android",
+      "desktop"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No installation or build commands are required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.timeline",
+        "label": "Chat history",
+        "summary": "Reads recent messages and changes the tab title on command or after the first turn if enabled."
+      },
+      {
+        "id": "cap.model",
+        "label": "Model access",
+        "summary": "Model mode sends conversation text to your session provider through a background agent with tools disabled."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8322"
+  }
+}

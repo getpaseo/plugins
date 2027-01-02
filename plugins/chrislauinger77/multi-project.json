@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ChrisLauinger77/paseo-multi-project.git",
-    "commit": "b145071078d3f8fa469a0d64fe4b6926e9179303",
-    "tag": "v0.6.0"
+    "commit": "a5646f5ad85137d1d56f5e98761583301c336e76",
+    "tag": "v0.7.1"
   },
   "repository": {
     "url": "https://github.com/ChrisLauinger77/paseo-multi-project",
-    "commit": "b145071078d3f8fa469a0d64fe4b6926e9179303"
+    "commit": "a5646f5ad85137d1d56f5e98761583301c336e76"
   },
   "categories": [
     "orchestration",
@@ -18,11 +18,11 @@
   "submittedAt": "2026-11-15T14:47:57Z",
   "submittedBy": "ChrisLauinger77",
   "publishedAt": "2026-11-15T15:01:31Z",
-  "reviewedAt": "2026-12-30T12:03:55Z",
+  "reviewedAt": "2027-01-01T14:04:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8113",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8514",
     "platforms": [
       "desktop",
       "web",
@@ -33,11 +33,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No install or build commands."
+        "summary": "No dependency installation or build step is required."
       }
     ],
     "capabilities": [
@@ -50,13 +50,23 @@
       {
         "id": "cap.workspaces",
         "label": "Workspaces",
-        "summary": "Prepares Local or Worktree workspaces for the selected projects.",
+        "summary": "Creates project workspaces and can place the coordinator in a separate managed directory.",
         "details": "Worktrees are created only for Git projects when you choose Worktree."
       },
       {
         "id": "cap.branches",
         "label": "Branch names",
         "summary": "Current branch mode reads project branches with Git and shares their names with the configured agent provider."
+      },
+      {
+        "id": "cap.attachments",
+        "label": "Attachments",
+        "summary": "Stores copies of task attachments on the daemon host and sends them to the coordinator."
+      },
+      {
+        "id": "cap.workspace-cleanup",
+        "label": "Workspace cleanup",
+        "summary": "Optional cleanup archives unused local workspaces and can remove the coordinator’s empty No project directory."
       }
     ]
   }

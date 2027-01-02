@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "bd33f7ab351d313ef97fb020b366c29ff54b83ce",
-    "tag": "v0.12.0"
+    "commit": "fe56fd76a3564c9516241fda18025a8f5dbf72cb",
+    "tag": "v0.13.0"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "bd33f7ab351d313ef97fb020b366c29ff54b83ce"
+    "commit": "fe56fd76a3564c9516241fda18025a8f5dbf72cb"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2026-12-30T10:03:27Z",
+  "reviewedAt": "2027-01-01T16:03:18Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8088",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8523",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit, manifest and entry files."
+        "summary": "Verified the Git tag, commit, manifest and entry files."
       },
       {
-        "id": "dependencies",
-        "summary": "npm ci uses integrity-pinned npm registry packages with development dependencies and lifecycle scripts disabled. Esbuild bundles client and server dependencies."
+        "id": "behavior",
+        "summary": "Composio checks that write actions require approval when configuring connected tools."
       }
     ],
     "capabilities": [

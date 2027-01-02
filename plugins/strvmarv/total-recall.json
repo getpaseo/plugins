@@ -1,0 +1,55 @@
+{
+  "id": "strvmarv/total-recall",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/strvmarv/total-recall.git",
+    "commit": "07a360ddcc272702b0cc399f7b3dbca66ecc8253",
+    "tag": "v4.34.0",
+    "pluginPath": "paseo"
+  },
+  "repository": {
+    "url": "https://github.com/strvmarv/total-recall",
+    "commit": "07a360ddcc272702b0cc399f7b3dbca66ecc8253"
+  },
+  "categories": [
+    "utils"
+  ],
+  "submittedAt": "2027-01-01T22:01:20Z",
+  "submittedBy": "strvmarv",
+  "publishedAt": "2027-01-01T22:01:20Z",
+  "reviewedAt": "2027-01-01T22:01:20Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8554",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the release tag and both plugin entries."
+      },
+      {
+        "id": "execution",
+        "summary": "Checked command arguments and memory edits sent through standard input."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs the installed total-recall engine and uses git and gh to list GitHub issues and pull requests."
+      },
+      {
+        "id": "cap.memory",
+        "label": "Memory access",
+        "summary": "Reads the focused timeline and lets you search, change or sync memories through your configured providers."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "hichamboushaba/issue-desk",
+  "artifact": {
+    "kind": "npm",
+    "package": "paseo-issue-desk",
+    "version": "0.1.0",
+    "resolved": "https://registry.npmjs.org/paseo-issue-desk/-/paseo-issue-desk-0.1.0.tgz",
+    "integrity": "sha512-9KAtmRdDvWQKTRz1QLwiOxVCbcbl539yPqxDZU4aUNzYYdpO39SLLcbFxNsY9z3YUMFIk0rOOKPNkgnZ0e7HJA=="
+  },
+  "repository": {
+    "url": "https://github.com/hichamboushaba/paseo-plugins/tree/HEAD/issue-desk",
+    "commit": "4ca2b7f9dc40021470274cebbc00a03080108f25"
+  },
+  "categories": [
+    "workspaces",
+    "sidebar",
+    "extras"
+  ],
+  "submittedAt": "2026-12-31T20:01:53Z",
+  "submittedBy": "hichamboushaba",
+  "publishedAt": "2026-12-31T20:01:53Z",
+  "reviewedAt": "2026-12-31T20:01:53Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The npm archive matches the published SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.linear",
+        "label": "Linear account",
+        "summary": "Uses your API key to read issues and submit edits and comments to Linear."
+      },
+      {
+        "id": "cap.credentials",
+        "label": "Local credentials",
+        "summary": "Reads the Linear key from the environment or saves it in a private file on the host."
+      },
+      {
+        "id": "cap.subprocesses",
+        "label": "Git commands",
+        "summary": "Checks local and remote branches for the selected project."
+      },
+      {
+        "id": "cap.agents",
+        "label": "Agent launch",
+        "summary": "Starts an agent in a chosen or new workspace with the issue text and optionally its comments."
+      }
+    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8416"
+  }
+}

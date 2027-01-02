@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/zwmmm/paseo-bots-plugin.git",
-    "commit": "fe56fd76a3564c9516241fda18025a8f5dbf72cb",
-    "tag": "v0.13.0"
+    "commit": "750ce03dd9f74e9b50af06f19c3c095d42847b34",
+    "tag": "v0.13.2"
   },
   "repository": {
     "url": "https://github.com/zwmmm/paseo-bots-plugin",
-    "commit": "fe56fd76a3564c9516241fda18025a8f5dbf72cb"
+    "commit": "750ce03dd9f74e9b50af06f19c3c095d42847b34"
   },
   "categories": [
     "sidebar",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-11-28T01:27:36Z",
   "submittedBy": "zwmmm",
   "publishedAt": "2026-11-28T04:02:15Z",
-  "reviewedAt": "2027-01-01T16:03:18Z",
+  "reviewedAt": "2027-01-02T12:03:38Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8523",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8603",
     "platforms": [
       "desktop",
       "web",
@@ -32,11 +32,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git tag, commit, manifest and entry files."
+        "summary": "Verified the Git pin, manifest and entry files against the submitted release."
       },
       {
-        "id": "behavior",
-        "summary": "Composio checks that write actions require approval when configuring connected tools."
+        "id": "dependencies",
+        "summary": "The build installs locked npm dependencies with lifecycle scripts disabled and bundles local modules."
       }
     ],
     "capabilities": [
@@ -96,6 +96,11 @@
         "id": "cap.meetings",
         "label": "Meeting recording on macOS",
         "summary": "Compiles a local Swift helper to capture meeting audio and runs an existing offline speech engine to transcribe it."
+      },
+      {
+        "id": "cap.delegation",
+        "label": "Bot handoffs",
+        "summary": "Sends requested tasks and context to uniquely identified bots on connected hosts without a second confirmation."
       }
     ]
   }

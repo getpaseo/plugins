@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Pertical/quota-relay.git",
-    "commit": "9d1021e4be7a7a105ac90c50d96f20964c6700b0",
-    "tag": "v0.5.2"
+    "commit": "bc02118f99fb7d6f63127fec2bce002f78dc3d88",
+    "tag": "v0.6.0"
   },
   "repository": {
     "url": "https://github.com/Pertical/quota-relay",
-    "commit": "9d1021e4be7a7a105ac90c50d96f20964c6700b0"
+    "commit": "bc02118f99fb7d6f63127fec2bce002f78dc3d88"
   },
   "categories": [
     "providers",
@@ -17,26 +17,24 @@
   "submittedAt": "2026-11-25T06:02:46Z",
   "submittedBy": "Pertical",
   "publishedAt": "2026-11-25T06:02:46Z",
-  "reviewedAt": "2027-01-01T22:02:26Z",
+  "reviewedAt": "2027-01-02T14:03:21Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8552",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8631",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin and plugin entry files."
+        "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
-        "id": "changes",
-        "summary": "Verified mobile sidebar placement and unchanged server code."
+        "id": "dependencies",
+        "summary": "The manifest requests no build command."
+      },
+      {
+        "id": "behavior",
+        "summary": "Quota checks read recent agent activity to decide when to resume or switch accounts."
       }
     ],
     "capabilities": [
@@ -64,6 +62,12 @@
         "summary": "Keeps sent resumes for a day and handoff records for two weeks of inactivity in local plugin storage.",
         "details": "$PASEO_HOME/plugin-data/quota-relay/ with 0600 files and 0700 directories (server/jobs.ts, server/accounts-store.ts, server/history.ts)."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

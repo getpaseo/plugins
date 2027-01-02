@@ -8,19 +8,19 @@
   ],
   "repository": {
     "url": "https://github.com/june-oh/paseo-local-view",
-    "commit": "69c5851b0ea0f6390988683956e62aa713814554"
+    "commit": "6494d64c615d461ece44f924a6fe9ed8294556a8"
   },
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/paseo-local-view.git",
-    "commit": "69c5851b0ea0f6390988683956e62aa713814554",
-    "tag": "v0.4.0"
+    "commit": "6494d64c615d461ece44f924a6fe9ed8294556a8",
+    "tag": "v0.4.1"
   },
-  "reviewedAt": "2027-01-01T14:03:55Z",
+  "reviewedAt": "2027-01-02T12:04:00Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8499",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8611",
     "platforms": [
       "desktop",
       "web",
@@ -31,7 +31,7 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git commit and plugin entry files."
+        "summary": "Verified the Git pin, manifest and entry files against the submitted release."
       },
       {
         "id": "dependencies",

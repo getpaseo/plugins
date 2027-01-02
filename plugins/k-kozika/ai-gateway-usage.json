@@ -1,0 +1,20 @@
+{
+  "id": "k-kozika/ai-gateway-usage",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/k-kozika/paseo-ai-gateway-usage.git",
+    "commit": "c4c759faa787fd3ec217b3ce29668fc892220955"
+  },
+  "repository": {
+    "url": "https://github.com/k-kozika/paseo-ai-gateway-usage",
+    "commit": "c4c759faa787fd3ec217b3ce29668fc892220955"
+  },
+  "categories": [
+    "extras"
+  ],
+  "submittedAt": "2027-01-02T14:13:20Z",
+  "submittedBy": "k-kozika",
+  "listing": {
+    "description": "See your team’s Vercel AI Gateway credits and Token Pass usage in Paseo."
+  }
+}

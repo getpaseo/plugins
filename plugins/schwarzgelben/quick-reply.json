@@ -18,5 +18,39 @@
   "submittedAt": "2027-01-01T08:02:21.557Z",
   "submittedBy": "schwarzgelben",
   "publishedAt": "2027-01-01T08:02:21.557Z",
-  "reviewedAt": "2027-01-01T22:51:15Z"
+  "reviewedAt": "2027-01-02T00:04:17Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8561",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the npm archive against its published SHA-512 digest."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "The client and server ship readable source."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.prompts",
+        "label": "Session instructions",
+        "summary": "Asks the agent to suggest follow-up replies."
+      },
+      {
+        "id": "cap.timeline",
+        "label": "Conversation history",
+        "summary": "Reads recent agent messages to offer replies you can add to your draft."
+      }
+    ]
+  }
 }

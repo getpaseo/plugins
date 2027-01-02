@@ -1,0 +1,57 @@
+{
+  "id": "mnbny/tagalong",
+  "artifact": {
+    "kind": "npm",
+    "package": "@mnbny/tagalong",
+    "version": "0.1.0",
+    "integrity": "sha512-saZVP07prCCeI4DPHHA40dOmbLLCcED8ZcT8Vh2Vtxd8PjmUfAeEiSWmUUYS41OGzZVkxtcKfwBH/m2/1GnN8w==",
+    "resolved": "https://registry.npmjs.org/@mnbny/tagalong/-/tagalong-0.1.0.tgz"
+  },
+  "repository": {
+    "url": "https://github.com/mnbny/paseo-tagalong"
+  },
+  "categories": [
+    "orchestration"
+  ],
+  "submittedAt": "2027-01-02T12:13:58Z",
+  "submittedBy": "yulolimum",
+  "publishedAt": "2027-01-02T14:03:11Z",
+  "reviewedAt": "2027-01-02T14:03:11Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8623",
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the published npm archive against its SHA-512 digest."
+      },
+      {
+        "id": "dependencies",
+        "summary": "The manifest requests no build command."
+      },
+      {
+        "id": "behavior",
+        "summary": "Telegram replies and approvals require the linked owner, and optional speech downloads are checked against fixed hashes."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.telegram",
+        "label": "Telegram",
+        "summary": "Sends selected sessions and attachments to your Telegram group and relays owner commands using a locally stored bot token."
+      },
+      {
+        "id": "cap.speech",
+        "label": "Voice messages",
+        "summary": "Downloads a speech engine and model on request and uses local ffmpeg for audio."
+      },
+      {
+        "id": "cap.summary",
+        "label": "Session summaries",
+        "summary": "Sends conversation excerpts to the selected agent provider for summaries."
+      }
+    ]
+  }
+}

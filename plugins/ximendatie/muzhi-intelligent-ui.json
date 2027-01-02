@@ -3,11 +3,11 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/ximendatie/paseo-intelligent-ui.git",
-    "commit": "226506ee5a25e2c2f77894f5e010e7081186a841"
+    "commit": "8088edcee5220298380991182e3ddb2356de1be5"
   },
   "repository": {
     "url": "https://github.com/ximendatie/paseo-intelligent-ui",
-    "commit": "226506ee5a25e2c2f77894f5e010e7081186a841"
+    "commit": "8088edcee5220298380991182e3ddb2356de1be5"
   },
   "categories": [
     "utils"
@@ -15,28 +15,33 @@
   "submittedBy": "ximendatie",
   "submittedAt": "2027-01-01T16:12:05Z",
   "publishedAt": "2027-01-01T18:03:13Z",
-  "reviewedAt": "2027-01-01T18:03:13Z",
+  "reviewedAt": "2027-01-02T04:03:09Z",
   "review": {
     "status": "passed",
     "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8583",
     "notes": [],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git pin, manifest and entry files."
+        "summary": "Verified the Git commit, manifest and entry files."
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is required."
+        "summary": "Uses host libraries without a dependency installation step."
       }
     ],
     "capabilities": [
       {
         "id": "cap.agents",
         "label": "Conversation access",
-        "summary": "Stores card state and sends selections to the originating agent."
+        "summary": "Adds tools by default to interactive workspace sessions and sends confirmed selections to the original agent."
+      },
+      {
+        "id": "cap.execution",
+        "label": "Interactive cards",
+        "summary": "New HTML cards can run agent-generated JavaScript when you launch them in a frame."
       }
-    ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8528"
+    ]
   }
 }

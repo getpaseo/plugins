@@ -1,0 +1,55 @@
+{
+  "id": "lofcgi/agent-map",
+  "submittedBy": "lofcgi",
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedAt": "2027-01-01T01:03:25Z",
+  "repository": {
+    "url": "https://github.com/lofcgi/agent-map",
+    "commit": "5c163e576806fcafc800281b64a11cdb88db02d0"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/lofcgi/agent-map.git",
+    "commit": "5c163e576806fcafc800281b64a11cdb88db02d0"
+  },
+  "reviewedAt": "2027-01-01T02:02:14Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8440",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the Git commit, manifest and entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.connected-devices",
+        "label": "Connected devices",
+        "summary": "Reads sessions, pending requests and timeline excerpts across connected hosts to map handoffs."
+      },
+      {
+        "id": "cap.messages",
+        "label": "Messages",
+        "summary": "Sends messages to the orchestrator when you write from the map."
+      }
+    ]
+  },
+  "publishedAt": "2027-01-01T02:02:14Z"
+}

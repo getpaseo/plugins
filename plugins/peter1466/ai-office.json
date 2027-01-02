@@ -6,22 +6,22 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/Peter1466/ai-office.git",
-    "commit": "e42fc8ed5e04c7b804a96ce81e2d6965476ff73f",
-    "tag": "v1.11.1"
+    "commit": "a97e54ca70efa711e24cb10ce9ae7cf4a878795c",
+    "tag": "v1.14.0"
   },
   "repository": {
     "url": "https://github.com/Peter1466/ai-office",
-    "commit": "e42fc8ed5e04c7b804a96ce81e2d6965476ff73f"
+    "commit": "a97e54ca70efa711e24cb10ce9ae7cf4a878795c"
   },
   "categories": [
     "workspaces",
     "utils"
   ],
-  "reviewedAt": "2026-12-30T22:02:20Z",
+  "reviewedAt": "2027-01-01T12:02:29Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8228",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8495",
     "platforms": [
       "desktop",
       "web"
@@ -51,7 +51,7 @@
       {
         "id": "cap.tools",
         "label": "Local commands",
-        "summary": "Uses Git and GitHub CLI to check worktrees and pull requests and reads process information to identify sessions."
+        "summary": "Runs Git and GitHub CLI checks, reads process information and checks Codex login status."
       },
       {
         "id": "cap.hiring",

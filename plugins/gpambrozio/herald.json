@@ -3,13 +3,13 @@
   "artifact": {
     "kind": "npm",
     "package": "@gpambrozio/paseo-herald",
-    "version": "0.10.0",
-    "resolved": "https://registry.npmjs.org/@gpambrozio/paseo-herald/-/paseo-herald-0.10.0.tgz",
-    "integrity": "sha512-rk/3Tx8XqKXbFiviDZ+2gOyFfqzPH94l9/f0qZrbx/HfLhR1AK7848Kd6GA6L5RhxBqvRsq8eMAkEl3eI9kaAg=="
+    "version": "0.11.0",
+    "resolved": "https://registry.npmjs.org/@gpambrozio/paseo-herald/-/paseo-herald-0.11.0.tgz",
+    "integrity": "sha512-Rti3qzChF5rutZlBCIcruy44DHViiSWO2ePWMutb959wX3BhBQsbqNMjCdDCCxxyKCRs/95jnyfMOVEoXZ47pA=="
   },
   "repository": {
     "url": "https://github.com/gpambrozio/paseo-plugins/tree/HEAD/herald",
-    "commit": "b4cd39b0b0600bc22fe1594d948ddb3b3446973b"
+    "commit": "fce481d97b2e7a29dcc1bd4381e84e2b13511c60"
   },
   "categories": [
     "sidebar"
@@ -17,7 +17,7 @@
   "submittedAt": "2026-09-18",
   "submittedBy": "gpambrozio",
   "publishedAt": "2026-09-18",
-  "reviewedAt": "2026-12-23T22:01:57Z",
+  "reviewedAt": "2026-12-31T22:42:41Z",
   "listing": {
     "media": [
       "https://raw.githubusercontent.com/gpambrozio/paseo-plugins/385af515bbaaeceb2a0dc0bc05b5b9a038b93c30/herald/docs/panel.png",
@@ -27,7 +27,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7001",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8432",
     "platforms": [
       "desktop",
       "web",
@@ -38,15 +38,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified both npm tarballs against registry SHA-512 values."
+        "summary": "Verified the npm package against its SHA-512 digest."
       },
       {
         "id": "dependencies",
         "summary": "No dependency installation or build is required."
-      },
-      {
-        "id": "changes",
-        "summary": "Find matches literal text in Herald cards locally."
       }
     ],
     "capabilities": [

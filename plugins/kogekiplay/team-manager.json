@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/kogekiplay/paseo-team-manager.git",
-    "commit": "cc7ea0f149a68cc09672bc7bb379aca69e33f693",
-    "tag": "v0.16.0"
+    "commit": "053b1a11ab4c0160f4c3f5e72045ac1c9eb5a740",
+    "tag": "v0.24.3"
   },
   "repository": {
     "url": "https://github.com/kogekiplay/paseo-team-manager",
-    "commit": "cc7ea0f149a68cc09672bc7bb379aca69e33f693"
+    "commit": "053b1a11ab4c0160f4c3f5e72045ac1c9eb5a740"
   },
   "categories": [
     "orchestration",
@@ -19,26 +19,35 @@
   "submittedAt": "2026-11-23T04:01:17Z",
   "submittedBy": "kogekiplay",
   "publishedAt": "2026-11-23T04:01:17Z",
-  "reviewedAt": "2026-12-26T08:03:53Z",
+  "reviewedAt": "2027-01-02T02:02:31Z",
   "review": {
-    "status": "passed",
-    "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7384",
+    "status": "passed_with_notes",
+    "score": 3,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8575",
     "platforms": [
       "desktop",
       "web",
       "ios",
       "android"
     ],
-    "notes": [],
+    "notes": [
+      {
+        "id": "scope",
+        "summary": "This review covers changes to worker scheduling, stall detection and notification recovery in the larger orchestration plugin."
+      }
+    ],
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the Git commit and plugin entry files."
+        "summary": "Verified the pinned Git tree and plugin entry files."
       },
       {
-        "id": "installation",
-        "summary": "Checked preparation commands and dependency requirements."
+        "id": "dependencies",
+        "summary": "No runtime dependency installation or build command required."
+      },
+      {
+        "id": "recovery",
+        "summary": "Worker recovery checks the host session before releasing an unassigned worker’s lease."
       }
     ],
     "capabilities": [
@@ -98,6 +107,11 @@
         "id": "cap.swarm",
         "label": "Temporary concurrency",
         "summary": "Swarm mode can temporarily switch role providers and share a concurrency limit across a commander’s agents."
+      },
+      {
+        "id": "cap.swarm-state",
+        "label": "Swarm workers and files",
+        "summary": "Manages worker sessions, saves task snapshots and can export files to the workspace."
       }
     ]
   }

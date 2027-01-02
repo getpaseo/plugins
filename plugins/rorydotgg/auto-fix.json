@@ -3,11 +3,11 @@
   "artifact": {
     "remote": "https://github.com/RoryDotGG/paseo-auto-fix.git",
     "kind": "git",
-    "commit": "70372c26b456e00a505ba8159549416f27b087fc"
+    "commit": "b8f3e7a1ae4df88f8edc021c626fec54ab8203cd"
   },
   "repository": {
     "url": "https://github.com/RoryDotGG/paseo-auto-fix",
-    "commit": "70372c26b456e00a505ba8159549416f27b087fc"
+    "commit": "b8f3e7a1ae4df88f8edc021c626fec54ab8203cd"
   },
   "categories": [
     "git",
@@ -17,11 +17,11 @@
   "submittedAt": "2026-12-02T15:26:12Z",
   "submittedBy": "RoryDotGG",
   "publishedAt": "2026-12-02T16:02:42Z",
-  "reviewedAt": "2026-12-29T14:02:51Z",
+  "reviewedAt": "2027-01-02T00:05:20Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/7905",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8567",
     "platforms": [
       "desktop",
       "web",
@@ -61,7 +61,7 @@
       {
         "id": "cap.pr-monitoring",
         "label": "PR monitoring",
-        "summary": "While enabled, adds open branch pull requests automatically and forwards feedback to the agent."
+        "summary": "Restores active watches at startup and uses the plugin service account for background checks and agent messages."
       }
     ]
   }

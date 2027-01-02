@@ -1,14 +1,14 @@
 {
   "id": "jasonhnd/clear-chat",
   "artifact": {
-    "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
     "kind": "git",
-    "commit": "8ee90c186d901e2922e0d5f73482cec2c6a7fb1c",
-    "tag": "v0.23.2.1"
+    "remote": "https://github.com/jasonhnd/paseo-clear-chat.git",
+    "commit": "9d51a4667fd1ab2c0417d86e2b1217faec808444",
+    "tag": "v0.23.3.1"
   },
   "repository": {
     "url": "https://github.com/jasonhnd/paseo-clear-chat",
-    "commit": "8ee90c186d901e2922e0d5f73482cec2c6a7fb1c"
+    "commit": "9d51a4667fd1ab2c0417d86e2b1217faec808444"
   },
   "categories": [
     "utils"
@@ -16,7 +16,7 @@
   "submittedAt": "2026-11-03T13:36:07Z",
   "submittedBy": "jasonhnd",
   "publishedAt": "2026-11-03T14:02:47Z",
-  "reviewedAt": "2026-12-30T06:03:52Z",
+  "reviewedAt": "2027-01-01T16:03:18Z",
   "listing": {
     "translations": {
       "zh-CN": {
@@ -85,7 +85,7 @@
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8045",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8525",
     "platforms": [
       "desktop",
       "web",
@@ -96,15 +96,11 @@
     "passed": [
       {
         "id": "integrity",
-        "summary": "Verified the pinned Git tree and plugin entry files."
-      },
-      {
-        "id": "dependencies",
-        "summary": "scripts/install.cjs uses npm ci with integrity-pinned npm packages including development tools and disables lifecycle scripts before updating local version files."
+        "summary": "Verified the Git tag, commit, manifest and entry files."
       },
       {
         "id": "behavior",
-        "summary": "The new history views group repeated messages and filter unanswered questions using conversation history."
+        "summary": "Conversation search continues from partial results and the client handles access denial separately."
       }
     ],
     "capabilities": [

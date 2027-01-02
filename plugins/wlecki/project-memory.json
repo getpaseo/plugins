@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/wlecki/paseo-project-memory.git",
-    "commit": "342eb02d072462d4acdc65310a08e2715a52878d",
-    "tag": "v2.1.1"
+    "commit": "33aac3e665782cd0bb5d937a703c76d97d056257",
+    "tag": "v2.2.0"
   },
   "repository": {
     "url": "https://github.com/wlecki/paseo-project-memory",
-    "commit": "342eb02d072462d4acdc65310a08e2715a52878d"
+    "commit": "33aac3e665782cd0bb5d937a703c76d97d056257"
   },
   "categories": [
     "orchestration",
@@ -17,17 +17,11 @@
   "submittedAt": "2026-11-30T18:08:07Z",
   "submittedBy": "wlecki",
   "publishedAt": "2026-11-30T22:03:40Z",
-  "reviewedAt": "2026-12-31T12:03:10Z",
+  "reviewedAt": "2027-01-02T14:03:32Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8337",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8641",
     "notes": [],
     "passed": [
       {
@@ -36,11 +30,11 @@
       },
       {
         "id": "dependencies",
-        "summary": "No dependency installation or build is requested."
+        "summary": "The manifest requests no build command."
       },
       {
-        "id": "changes",
-        "summary": "Agent Memory checks the active provider before reloading memory or changing native memory options."
+        "id": "behavior",
+        "summary": "The plugin limits the notes sent to new agents while keeping a larger shared project store."
       }
     ],
     "capabilities": [
@@ -49,6 +43,12 @@
         "label": "Project memory",
         "summary": "Reads and updates project notes and can disable native Claude or Codex memory for new sessions."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

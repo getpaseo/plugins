@@ -8,14 +8,14 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/june-oh/a-turn-paseo.git",
-    "commit": "2d42e2cdad909ac1ea6cba3a1f9ed9de95298f04",
-    "tag": "v0.2.0"
+    "commit": "01b9a2c520c0af0570e8bb823affb823776b992d",
+    "tag": "v0.2.4"
   },
   "repository": {
     "url": "https://github.com/june-oh/a-turn-paseo",
-    "commit": "2d42e2cdad909ac1ea6cba3a1f9ed9de95298f04"
+    "commit": "01b9a2c520c0af0570e8bb823affb823776b992d"
   },
-  "reviewedAt": "2027-01-02T12:03:47Z",
+  "reviewedAt": "2027-01-02T16:02:49Z",
   "publishedAt": "2027-01-01T12:02:29Z",
   "review": {
     "status": "passed",
@@ -44,6 +44,6 @@
         "summary": "Reads the active chat to navigate prompts and display replies."
       }
     ],
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8605"
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8656"
   }
 }

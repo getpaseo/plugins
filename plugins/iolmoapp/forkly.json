@@ -3,12 +3,12 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/iolmoapp/forkly.git",
-    "commit": "a68eb5bab90ebdeb6b2e58597226737577b2e6b1",
-    "tag": "v1.5.15"
+    "commit": "5533fce3bb19008978febbdfd3efa002d19ed342",
+    "tag": "v1.5.17"
   },
   "repository": {
     "url": "https://github.com/iolmoapp/forkly",
-    "commit": "a68eb5bab90ebdeb6b2e58597226737577b2e6b1"
+    "commit": "5533fce3bb19008978febbdfd3efa002d19ed342"
   },
   "categories": [
     "orchestration",
@@ -17,17 +17,11 @@
   "submittedAt": "2026-12-10T12:36:31Z",
   "submittedBy": "iolmoapp",
   "publishedAt": "2026-12-10T14:02:06Z",
-  "reviewedAt": "2026-12-31T16:02:59Z",
+  "reviewedAt": "2027-01-02T14:03:27Z",
   "review": {
     "status": "passed",
     "score": 4,
-    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8388",
-    "platforms": [
-      "desktop",
-      "web",
-      "ios",
-      "android"
-    ],
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8637",
     "notes": [],
     "passed": [
       {
@@ -35,8 +29,12 @@
         "summary": "Verified the pinned Git commit and plugin entry files."
       },
       {
+        "id": "dependencies",
+        "summary": "Installation uses locked npm dependencies with lifecycle scripts disabled."
+      },
+      {
         "id": "behavior",
-        "summary": "The timestamp change affects chat display and leaves the locked install unchanged."
+        "summary": "Scheduled sends can use a connected account selected when creating or editing a message."
       }
     ],
     "capabilities": [
@@ -110,6 +108,12 @@
         "label": "Scheduled messages",
         "summary": "Stores scheduled prompts locally and sends them through the daemon with the selected agent settings when due."
       }
+    ],
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
     ]
   }
 }

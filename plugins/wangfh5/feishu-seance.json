@@ -35,7 +35,7 @@
       {
         "id": "cap.subprocesses",
         "label": "Agent control",
-        "summary": "Uses the local Paseo CLI to stop a turn for a new Feishu message."
+        "summary": "Uses the local Paseo CLI when you send /stop in Feishu to interrupt the linked agent."
       }
     ],
     "reviewUrl": "https://github.com/getpaseo/plugins/pull/8602",

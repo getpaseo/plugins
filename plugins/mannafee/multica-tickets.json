@@ -1,0 +1,61 @@
+{
+  "id": "mannafee/multica-tickets",
+  "categories": [
+    "orchestration",
+    "workspaces",
+    "sidebar"
+  ],
+  "submittedBy": "Mannafee",
+  "submittedAt": "2027-01-02T00:00:33Z",
+  "publishedAt": "2027-01-02T00:05:41Z",
+  "artifact": {
+    "kind": "git",
+    "remote": "https://github.com/Mannafee/paseo-multica-tickets.git",
+    "commit": "f8caaacd6f40ed7797d8137a8212b4ebfd3f4808",
+    "tag": "v1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/Mannafee/paseo-multica-tickets",
+    "commit": "f8caaacd6f40ed7797d8137a8212b4ebfd3f4808"
+  },
+  "reviewedAt": "2027-01-02T00:05:41Z",
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/8569",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "Verified the tagged Git commit and both entry files."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No dependency installation or build step is required."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs Git and the signed-in Multica CLI to match projects and read tickets."
+      },
+      {
+        "id": "cap.tickets",
+        "label": "Ticket access",
+        "summary": "Workspace readers can read tickets from boards used by projects on the host."
+      },
+      {
+        "id": "cap.prompts",
+        "label": "Agent context",
+        "summary": "Adds ticket details to the system prompt sent to the agent provider when a ticket workspace agent opens."
+      }
+    ]
+  }
+}
